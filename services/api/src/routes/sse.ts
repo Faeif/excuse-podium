@@ -88,9 +88,16 @@ export function isRoomHost(snapshot: RoomSnapshot, userId: string): boolean {
 /** Hosting does not pass on that a visitor left, so a stream ends once its page stops saying so. */
 function watchReader(openRooms: OpenRoomIndex | undefined, streamId: string | undefined) {
   const openedAt = Date.now()
+  let lastCheckedAt = 0
   return async (): Promise<boolean> => {
     if (!openRooms || !streamId) return false
-    if (Date.now() - openedAt < openRooms.presenceSeconds * 1000) return false
+    const now = Date.now()
+    const leaseMs = openRooms.presenceSeconds * 1000
+    if (now - openedAt < leaseMs) return false
+    // Throttle EXISTS checks to at most once per half-lease instead of every SSE ping frame.
+    const checkEveryMs = Math.max(250, Math.floor(leaseMs / 2))
+    if (now - lastCheckedAt < checkEveryMs) return false
+    lastCheckedAt = now
     return !(await openRooms.isStreamRead(streamId).catch(() => true))
   }
 }

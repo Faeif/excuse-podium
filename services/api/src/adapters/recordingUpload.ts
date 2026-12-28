@@ -7,6 +7,7 @@ import {
   MAX_AUDIO_CLIP_BYTES,
   UPLOAD_PUT_TTL_SECONDS,
 } from '../domain/voice.ts'
+import { runLuaScript } from './redisLua.ts'
 
 const Intent = z
   .object({
@@ -106,7 +107,8 @@ export class RecordingUploadStorage {
     // Strictly exceed the 60s signed URL window so late uploads never fail Redis eviction early
     const ttl = UPLOAD_PUT_TTL_SECONDS + 30 + Math.floor(Math.random() * 10)
     return String(
-      await this.redis.eval(
+      await runLuaScript(
+        this.redis,
         CREATE,
         4,
         `ep:room:${intent.roomCode}:state`,
@@ -198,7 +200,8 @@ export class RecordingUploadStorage {
     const script = `local raw = redis.call('GET', KEYS[1]); if not raw then return 0 end; local ok, value = pcall(cjson.decode, raw); if not ok or type(value) ~= 'table' or value.id ~= ARGV[1] then return 0 end; local ttl = redis.call('PTTL', KEYS[1]); if ttl <= 0 then return 0 end; redis.call('SET', KEYS[2], ARGV[2], 'PX', ttl); return 1`
     return (
       Number(
-        await this.redis.eval(
+        await runLuaScript(
+          this.redis,
           script,
           2,
           `${prefix}intent:${intent.id}`,
@@ -223,7 +226,8 @@ export class RecordingUploadStorage {
     const normalizedMime = contentType.trim().toLowerCase().replace(/\s+/g, '')
     const prefix = `ep:room:${roomCode}:recording-upload:`
     return String(
-      await this.redis.eval(
+      await runLuaScript(
+        this.redis,
         PUT,
         4,
         `${prefix}intent:${id}`,
