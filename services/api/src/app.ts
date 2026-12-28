@@ -199,7 +199,7 @@ export function createApp(deps: AppDeps) {
     liveMeterLeases,
     ...deps.billing,
   })
-  registerCatalogRoutes(app)
+  registerCatalogRoutes(app, { pool: deps.pool })
   const getUserId = deps.billing?.getAuthUserId
   const walletStore = deps.billing?.walletStore
   const plans = loadPlans()

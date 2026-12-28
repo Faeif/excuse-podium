@@ -456,7 +456,9 @@
       "difficulty": "Difficulty {{count}}/5",
       "castHeading": "Cast",
       "situationsHeading": "Situations to talk your way out of",
-      "secretEnding": "??? Secret ending"
+      "secretEnding": "??? Secret ending",
+      "newBadge": "NEW",
+      "turnsAria": "{{count}} exchanges played"
     },
     "explore": {
       "genres": "Kinds of stories",

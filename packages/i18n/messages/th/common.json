@@ -456,7 +456,9 @@
       "difficulty": "ความยาก {{count}}/5",
       "castHeading": "ตัวละครในเรื่อง",
       "situationsHeading": "สถานการณ์ที่ต้องแถ",
-      "secretEnding": "??? ฉากจบลับ"
+      "secretEnding": "??? ฉากจบลับ",
+      "newBadge": "ใหม่",
+      "turnsAria": "มีการโต้ตอบแล้ว {{count}} ข้อความ"
     },
     "explore": {
       "genres": "หมวดเรื่อง",

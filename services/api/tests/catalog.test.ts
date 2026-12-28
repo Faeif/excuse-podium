@@ -1,6 +1,7 @@
 import { CatalogListResponse, PublicCatalogEpisode, SharedEpisode } from '@ep/contracts'
 import { Hono } from 'hono'
-import { describe, expect, test } from 'vitest'
+import type { Pool } from 'pg'
+import { describe, expect, test, vi } from 'vitest'
 import { AppError } from '../src/lib/errors.ts'
 import { registerCatalogRoutes } from '../src/routes/catalog.ts'
 import { registerEpisodeRoutes } from '../src/routes/episodes.ts'
@@ -72,5 +73,20 @@ describe('catalog routes', () => {
 
   test('returns 404 for an unknown episode', async () => {
     expect((await app.request('/api/catalog/not-a-real-episode')).status).toBe(404)
+  })
+
+  test('attaches real turn counts from story_plays and caches across requests', async () => {
+    const query = vi.fn().mockResolvedValue({
+      rows: [{ slug: 's10-dentist-floss-lie', turns: 148 }],
+    })
+    const pooledApp = new Hono<{ Variables: { requestId: string } }>()
+    registerCatalogRoutes(pooledApp, { pool: { query } as unknown as Pool })
+
+    const first = CatalogListResponse.parse(await (await pooledApp.request('/api/catalog')).json())
+    const second = CatalogListResponse.parse(await (await pooledApp.request('/api/catalog')).json())
+
+    expect(first.items.find((i) => i.id === 's10-dentist-floss-lie')?.turns).toBe(148)
+    expect(second.items.find((i) => i.id === 's10-dentist-floss-lie')?.turns).toBe(148)
+    expect(query).toHaveBeenCalledTimes(1)
   })
 })

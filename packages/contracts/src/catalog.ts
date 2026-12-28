@@ -217,6 +217,8 @@ export const CatalogSummaryItem = z
     part: CatalogPart.optional(),
     /** True when the player can type or speak an excuse at the very first question. */
     speaksFirst: z.boolean().optional(),
+    /** Total interactive turns/exchanges recorded in story_plays for social proof badges. */
+    turns: z.number().int().nonnegative().optional(),
   })
   .strict()
 export type CatalogSummaryItem = z.infer<typeof CatalogSummaryItem>

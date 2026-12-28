@@ -46,6 +46,7 @@ export const ListedStory = StoryPoster.pick({
       .strict()
       .nullable(),
     plays: z.number().int().nonnegative(),
+    turns: z.number().int().nonnegative().optional(),
     hearts: z.number().int().nonnegative(),
   })
   .strict()
