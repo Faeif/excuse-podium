@@ -182,12 +182,12 @@ steps:
           --update-env-vars="$${ENV_VARS}" \
           --update-secrets="$${SECRETS}"
         if [ -n "$${EXISTING_API_URL}" ]; then
-          CANARY_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format=json | python3 -c "import json,sys; d=json.load(sys.stdin); print(next((t['url'] for t in d.get('status',{}).get('traffic',[]) if t.get('tag')=='canary' and t.get('url')), ''))")
+          CANARY_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='yaml(status.traffic)' | awk '/^-/{if(t=="canary"&&u!=""){print u;exit};t="";u=""} /tag:/{t=$$2} /url:/{u=$$2} END{if(t=="canary"&&u!="")print u}')
           test -n "$${CANARY_URL}" || { echo "ABORT: could not resolve API canary tag URL" >&2; exit 1; }
           echo "Smoke-testing API canary revision: $${CANARY_URL}/readyz"
           smoke_ok=0
           for attempt in 1 2 3 4; do
-            if python3 -c "import json,sys,urllib.request; r=urllib.request.urlopen(sys.argv[1],timeout=10); d=json.loads(r.read().decode()); sys.exit(0 if r.status==200 and d.get('ok') is True else 1)" "$${CANARY_URL}/readyz"; then
+            if curl -sf --max-time 10 "$${CANARY_URL}/readyz" | grep -q '"ok":true'; then
               smoke_ok=1
               break
             fi
@@ -233,12 +233,12 @@ steps:
           $${TRAFFIC_FLAGS} \
           --update-env-vars="API_UPSTREAM=$${API_URL}"
         if [ -n "$${EXISTING_WEB_URL}" ]; then
-          CANARY_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format=json | python3 -c "import json,sys; d=json.load(sys.stdin); print(next((t['url'] for t in d.get('status',{}).get('traffic',[]) if t.get('tag')=='canary' and t.get('url')), ''))")
+          CANARY_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='yaml(status.traffic)' | awk '/^-/{if(t=="canary"&&u!=""){print u;exit};t="";u=""} /tag:/{t=$$2} /url:/{u=$$2} END{if(t=="canary"&&u!="")print u}')
           test -n "$${CANARY_WEB_URL}" || { echo "ABORT: could not resolve Web canary tag URL" >&2; exit 1; }
           echo "Smoke-testing Web canary revision: $${CANARY_WEB_URL}/api/config"
           smoke_ok=0
           for attempt in 1 2 3 4; do
-            if python3 -c "import json,sys,urllib.request; r1=urllib.request.urlopen(sys.argv[1]+'/api/config',timeout=10); d1=json.loads(r1.read().decode()); r2=urllib.request.urlopen(sys.argv[1]+'/readyz',timeout=10); d2=json.loads(r2.read().decode()); sys.exit(0 if r1.status==200 and 'modes' in d1 and r2.status==200 and d2.get('ok') is True else 1)" "$${CANARY_WEB_URL}"; then
+            if curl -sf --max-time 10 "$${CANARY_WEB_URL}/api/config" | grep -q '"modes"' && curl -sf --max-time 10 "$${CANARY_WEB_URL}/readyz" | grep -q '"ok":true'; then
               smoke_ok=1
               break
             fi
@@ -257,6 +257,7 @@ steps:
             --region="${_REGION}" \
             --update-env-vars="APP_ORIGIN=$${WEB_URL},BETTER_AUTH_URL=$${WEB_URL}"
         fi
-        python3 -c "import json,sys,urllib.request; r1=urllib.request.urlopen(sys.argv[1]+'/readyz',timeout=10); d1=json.loads(r1.read().decode()); r2=urllib.request.urlopen(sys.argv[1]+'/api/config',timeout=10); d2=json.loads(r2.read().decode()); assert r1.status==200 and d1.get('ok') is True and r2.status==200 and 'modes' in d2" "$${WEB_URL}"
+        curl -sf --max-time 10 "$${WEB_URL}/readyz" | grep -q '"ok":true'
+        curl -sf --max-time 10 "$${WEB_URL}/api/config" | grep -q '"modes"'
         echo "Deployed & verified WEB=$${WEB_URL} -> API=$${API_URL}"
     waitFor: [deploy-api, push-web]
