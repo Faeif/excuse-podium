@@ -1,11 +1,20 @@
-"""Cloud Functions Gen 2 entrypoints for Pub/Sub triggers (`billing-alerts` & `game-ended`)."""
+"""Cloud Functions Gen 2 entrypoints for Pub/Sub triggers (billing, ops, moderation, digest)."""
 
 import os
 
 import functions_framework
 from cloudevents.http import CloudEvent
 
-from ops_fn.handler import handle_billing_alert, handle_game_ended
+from ops_fn.handler import (
+    AlertDedupeCache,
+    handle_billing_alert,
+    handle_daily_digest,
+    handle_game_ended,
+    handle_moderation_alert,
+    handle_ops_alert,
+)
+
+_DEDUPE_CACHE = AlertDedupeCache()
 
 
 def _stop_proxmox_vm() -> None:
@@ -24,9 +33,10 @@ def _stop_proxmox_vm() -> None:
 @functions_framework.cloud_event
 def billing_alert(cloud_event: CloudEvent) -> None:
     encoded = cloud_event.data["message"]["data"]
+    webhook = os.environ.get("DISCORD_WEBHOOK_CRITICAL") or os.environ.get("DISCORD_WEBHOOK_URL")
     handle_billing_alert(
         encoded,
-        discord_webhook_url=os.environ.get("DISCORD_WEBHOOK_URL"),
+        discord_webhook_url=webhook,
         stop_vm=_stop_proxmox_vm,
         vm_name=os.environ.get("PROXMOX_VM", "my-proxmox-host"),
     )
@@ -38,4 +48,37 @@ def game_ended(cloud_event: CloudEvent) -> None:
     handle_game_ended(
         encoded,
         discord_webhook_url=os.environ.get("DISCORD_WEBHOOK_URL"),
+    )
+
+
+@functions_framework.cloud_event
+def ops_alert(cloud_event: CloudEvent) -> None:
+    encoded = cloud_event.data["message"]["data"]
+    handle_ops_alert(
+        encoded,
+        critical_webhook_url=os.environ.get("DISCORD_WEBHOOK_CRITICAL")
+        or os.environ.get("DISCORD_WEBHOOK_URL"),
+        ops_webhook_url=os.environ.get("DISCORD_WEBHOOK_OPS")
+        or os.environ.get("DISCORD_WEBHOOK_URL"),
+        dedupe=_DEDUPE_CACHE,
+    )
+
+
+@functions_framework.cloud_event
+def moderation_alert(cloud_event: CloudEvent) -> None:
+    encoded = cloud_event.data["message"]["data"]
+    handle_moderation_alert(
+        encoded,
+        mod_webhook_url=os.environ.get("DISCORD_WEBHOOK_MOD")
+        or os.environ.get("DISCORD_WEBHOOK_URL"),
+    )
+
+
+@functions_framework.cloud_event
+def daily_digest(cloud_event: CloudEvent) -> None:
+    encoded = cloud_event.data["message"]["data"]
+    handle_daily_digest(
+        encoded,
+        ops_webhook_url=os.environ.get("DISCORD_WEBHOOK_OPS")
+        or os.environ.get("DISCORD_WEBHOOK_URL"),
     )

@@ -78,6 +78,8 @@ const RawEnv = z
     MAX_SSE_PER_IP: z.coerce.number().int().min(1).max(2000).default(120),
     MAX_SSE_PER_ACTOR: z.coerce.number().int().min(1).max(64).default(4),
     MAX_SSE_PER_INSTANCE: z.coerce.number().int().min(1).max(2000).default(180),
+    MAX_INSTANCES: z.coerce.number().int().min(1).max(200).default(4),
+    API_ROLE: z.enum(['all', 'realtime', 'studio']).default('all'),
     PUBLIC_DB_BULKHEAD: z.coerce.number().int().min(1).max(50).default(3),
     INTERNAL_PROXY_SECRET: z.string().trim().min(16).optional(),
     SSE_VOTE_COALESCE_MS: z.coerce.number().int().min(0).max(2000).default(250),

@@ -103,7 +103,7 @@ const app = createApp({
   checkWorkerHeartbeat,
   orderResultStore,
   authHandler: (req) => auth.handler(req),
-  fetchFn: capDailySpend(redis, loadSpendLimits(), fetch, undefined, logger),
+  fetchFn: capDailySpend(redis, loadSpendLimits(), fetch, undefined, logger, env.MAX_INSTANCES),
   chatPurse: chatPurse(redis, storyChatRules.dailyUsd, undefined, storyChatRules.paidDailyUsd),
   dailyCaps: redisDailyCaps(redis, DAILY_CAP_LIMITS, { logger }),
   userQuotas,

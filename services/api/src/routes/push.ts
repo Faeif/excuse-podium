@@ -10,10 +10,14 @@ import {
 } from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { PushSubscriptionStore } from '../adapters/pushSubscriptions.ts'
 import type { WebPushDispatcher } from '../adapters/webPush.ts'
 import { validatePushSubscriptionInput } from '../domain/pushEndpoint.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 
 const PUSH_MUTATION_LIMIT = 20
@@ -30,6 +34,7 @@ export type PushRouteDeps = {
   dispatcher: WebPushDispatcher
   getAuthUserId?: (req: Request) => Promise<string | null>
   dispatchSecret?: string
+  rateLimiter?: RateLimiterStore | undefined
 }
 
 function secretsEqual(expected: string, provided: string): boolean {
@@ -43,7 +48,7 @@ export function registerPushRoutes<E extends { Variables: { requestId: string } 
   app: Hono<E>,
   deps: PushRouteDeps,
 ): void {
-  const limiter = new SlidingWindowLimiter(PUSH_MUTATION_LIMIT, PUSH_MUTATION_WINDOW_MS)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   app.get('/api/push/vapid-key', (c) => {
     c.header('Cache-Control', 'public, max-age=300')
@@ -76,7 +81,13 @@ export function registerPushRoutes<E extends { Variables: { requestId: string } 
   app.post('/api/push/subscribe', async (c) => {
     const userId = await deps.getAuthUserId?.(c.req.raw)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!limiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(
+      rateLimiter,
+      'push:mut',
+      userId,
+      PUSH_MUTATION_LIMIT,
+      PUSH_MUTATION_WINDOW_MS,
+    )
     if (!deps.dispatcher.enabled) throw new AppError(503, 'INTERNAL_ERROR')
 
     const parsed = PushSubscribeRequest.safeParse(await c.req.json().catch(() => null))
@@ -117,7 +128,13 @@ export function registerPushRoutes<E extends { Variables: { requestId: string } 
   app.delete('/api/push/subscribe', async (c) => {
     const userId = await deps.getAuthUserId?.(c.req.raw)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!limiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(
+      rateLimiter,
+      'push:mut',
+      userId,
+      PUSH_MUTATION_LIMIT,
+      PUSH_MUTATION_WINDOW_MS,
+    )
 
     const parsed = PushUnsubscribeRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
@@ -140,7 +157,13 @@ export function registerPushRoutes<E extends { Variables: { requestId: string } 
   app.put('/api/push/prefs', async (c) => {
     const userId = await deps.getAuthUserId?.(c.req.raw)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!limiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(
+      rateLimiter,
+      'push:mut',
+      userId,
+      PUSH_MUTATION_LIMIT,
+      PUSH_MUTATION_WINDOW_MS,
+    )
 
     const parsed = PushPrefsUpdateRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')

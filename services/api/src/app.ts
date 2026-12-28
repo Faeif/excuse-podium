@@ -45,6 +45,7 @@ import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
 import { createSseSlotTracker } from './lib/sseSlots.ts'
+import { resolveTraceContext } from './lib/trace.ts'
 import { type AccountRouteDeps, registerAccountRoutes } from './routes/account.ts'
 import { registerAgeRoutes } from './routes/age.ts'
 import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
@@ -157,8 +158,10 @@ export function createApp(deps: AppDeps) {
   app.use('*', async (c, next) => {
     const start = performance.now()
     const requestId = sanitizeRequestId(c.req.header('x-request-id'))
+    const trace = resolveTraceContext(c.req.header('traceparent'))
     c.set('requestId', requestId)
     c.header('X-Request-Id', requestId)
+    c.header('traceparent', trace.traceparent)
     c.header('X-Content-Type-Options', 'nosniff')
     c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
     c.header('Content-Security-Policy', "frame-ancestors 'none'")
@@ -168,6 +171,7 @@ export function createApp(deps: AppDeps) {
     await next()
     deps.logger.info({
       requestId,
+      traceId: trace.traceId,
       method: c.req.method,
       path: c.req.path,
       status: c.res.status,
@@ -179,7 +183,7 @@ export function createApp(deps: AppDeps) {
     '/api/*',
     cors({
       origin: (origin) => (allowedOrigins.includes(origin) ? origin : ''),
-      allowHeaders: ['Content-Type', 'Authorization', 'X-Idempotency-Key'],
+      allowHeaders: ['Content-Type', 'Authorization', 'X-Idempotency-Key', 'traceparent'],
       allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       credentials: true,
     }),
@@ -371,22 +375,29 @@ export function createApp(deps: AppDeps) {
           deps.env.PUSH_DISPATCH_SECRET,
       ),
     })
+  const apiRole = deps.env.API_ROLE
+  const includeRealtime = apiRole === 'all' || apiRole === 'realtime'
+  const includeStudio = apiRole === 'all' || apiRole === 'studio'
+
   registerPushRoutes(app, {
     store: pushStore,
     dispatcher: pushDispatcher,
     getAuthUserId: getUserId,
     dispatchSecret: deps.env.PUSH_DISPATCH_SECRET,
-  })
-  registerVoiceCloneRoutes(app, {
-    env: deps.env,
-    files,
-    walletStore,
-    getAuthUserId: getUserId,
-    fetchFn: deps.fetchFn,
     rateLimiter,
-    push: pushDispatcher,
-    ...deps.voiceClone,
   })
+  if (includeStudio) {
+    registerVoiceCloneRoutes(app, {
+      env: deps.env,
+      files,
+      walletStore,
+      getAuthUserId: getUserId,
+      fetchFn: deps.fetchFn,
+      rateLimiter,
+      push: pushDispatcher,
+      ...deps.voiceClone,
+    })
+  }
   const liveMeterLeases = deps.liveMeterLeases ?? new InMemoryLiveMeterLeaseStore()
   registerBillingRoutes(app, {
     env: deps.env,
@@ -504,41 +515,45 @@ export function createApp(deps: AppDeps) {
     publicReadBulkhead,
     push: pushDispatcher,
   })
-  registerSoloWatchRoutes(app, {
-    hub: deps.soloWatchHub ?? new SoloWatchHub({ logger: deps.logger }),
-    secret: deps.env.ROOM_TOKEN_SECRET,
-    maxConnectionsPerInstance: deps.env.MAX_SSE_PER_INSTANCE,
-    sseSlots,
-    rateLimiter,
-    ipOptions,
-  })
-  registerStoryChatRoutes(app, {
-    env: deps.env,
-    logger: deps.logger,
-    fetchFn: deps.fetchFn,
-    pool: deps.pool,
-    purse: deps.chatPurse,
-    walletStore: deps.billing?.walletStore,
-    getAuthUserId: getUserId,
-    concurrencyLocks,
-    rateLimiter,
-    workshop,
-  })
-  if (deps.connector && deps.pool && getUserId && deps.billing?.walletStore) {
-    registerConnectorRoutes(app, {
-      env: deps.env,
-      auth: deps.connector.auth,
-      pool: deps.pool,
-      limitsOf,
-      making: workshop &&
-        till && {
-          workshop,
-          orders: createOrderBook(createTill(till), undefined, deps.orderResultStore),
-        },
-      getAuthUserId: getUserId,
+  if (includeRealtime) {
+    registerSoloWatchRoutes(app, {
+      hub: deps.soloWatchHub ?? new SoloWatchHub({ logger: deps.logger }),
+      secret: deps.env.ROOM_TOKEN_SECRET,
+      maxConnectionsPerInstance: deps.env.MAX_SSE_PER_INSTANCE,
+      sseSlots,
       rateLimiter,
-      logger: deps.logger,
+      ipOptions,
     })
+  }
+  if (includeStudio) {
+    registerStoryChatRoutes(app, {
+      env: deps.env,
+      logger: deps.logger,
+      fetchFn: deps.fetchFn,
+      pool: deps.pool,
+      purse: deps.chatPurse,
+      walletStore: deps.billing?.walletStore,
+      getAuthUserId: getUserId,
+      concurrencyLocks,
+      rateLimiter,
+      workshop,
+    })
+    if (deps.connector && deps.pool && getUserId && deps.billing?.walletStore) {
+      registerConnectorRoutes(app, {
+        env: deps.env,
+        auth: deps.connector.auth,
+        pool: deps.pool,
+        limitsOf,
+        making: workshop &&
+          till && {
+            workshop,
+            orders: createOrderBook(createTill(till), undefined, deps.orderResultStore),
+          },
+        getAuthUserId: getUserId,
+        rateLimiter,
+        logger: deps.logger,
+      })
+    }
   }
   registerEpisodeRoutes(app, {
     pool: deps.pool,
@@ -563,17 +578,19 @@ export function createApp(deps: AppDeps) {
     getAuthUserId: deps.billing?.getAuthUserId,
     ...deps.account,
   })
-  registerLiveTalkRoutes(app, {
-    env: deps.env,
-    walletStore: deps.billing?.walletStore,
-    getAuthUserId: getUserId,
-    liveMeterLeases,
-    fetchFn: deps.fetchFn,
-    rateLimiter,
-    ...deps.liveTalk,
-    isPlayerRevoked: sharedIsPlayerRevoked,
-  })
-  if (deps.roomRealtime) {
+  if (includeRealtime) {
+    registerLiveTalkRoutes(app, {
+      env: deps.env,
+      walletStore: deps.billing?.walletStore,
+      getAuthUserId: getUserId,
+      liveMeterLeases,
+      fetchFn: deps.fetchFn,
+      rateLimiter,
+      ...deps.liveTalk,
+      isPlayerRevoked: sharedIsPlayerRevoked,
+    })
+  }
+  if (includeRealtime && deps.roomRealtime) {
     const { pool } = deps
     const { VOICE_MODE, SONIOX_API_KEY, ROOM_TOKEN_SECRET } = deps.env
     const hasVoice = VOICE_MODE === 'soniox' && SONIOX_API_KEY !== undefined

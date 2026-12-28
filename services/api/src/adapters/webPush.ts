@@ -174,6 +174,48 @@ export class WebPushDispatcher {
     })
   }
 
+  /**
+   * Fan-out batching helper for mass announcements: chunks jobs into bounded batches (default 100)
+   * so Cloud Pub/Sub or direct dispatch never bursts tens of thousands of concurrent HTTP calls.
+   */
+  async enqueueBatch(rawJobs: readonly PushDispatchJob[], chunkSize = 100): Promise<number> {
+    if (!this.vapid || rawJobs.length === 0) return 0
+    const safeChunk = Math.max(1, Math.min(500, Math.floor(chunkSize)))
+    let accepted = 0
+    for (let i = 0; i < rawJobs.length; i += safeChunk) {
+      const slice = rawJobs.slice(i, i + safeChunk)
+      const valid: PushDispatchJob[] = []
+      for (const raw of slice) {
+        const parsed = PushDispatchJobSchema.safeParse(raw)
+        if (parsed.success) valid.push(parsed.data)
+      }
+      if (valid.length === 0) continue
+      if (this.usePubSub && this.gcpProjectId) {
+        const token = this.getAccessToken
+          ? await this.getAccessToken()
+          : await fetchMetadataAccessToken(this.fetchFn)
+        const endpoint = `https://pubsub.googleapis.com/v1/projects/${encodeURIComponent(this.gcpProjectId)}/topics/${encodeURIComponent(this.pubsubTopic)}:publish`
+        const messages = valid.map((job) => ({
+          data: Buffer.from(JSON.stringify(job), 'utf8').toString('base64'),
+          attributes: { category: job.category },
+        }))
+        const res = await this.fetchFn(endpoint, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages }),
+          signal: AbortSignal.timeout(5_000),
+        })
+        if (res.ok) accepted += valid.length
+      } else {
+        for (const job of valid) {
+          this.enqueue(job)
+          accepted += 1
+        }
+      }
+    }
+    return accepted
+  }
+
   async publishToPubSub(job: PushDispatchJob): Promise<boolean> {
     if (!this.gcpProjectId) return false
     const token = this.getAccessToken
