@@ -26,6 +26,7 @@ import {
   resolveStoryForExtras,
 } from '../adapters/storyExtras.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
+import type { WebPushDispatcher } from '../adapters/webPush.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { judgeExcuse } from '../domain/soloPlay.ts'
@@ -47,11 +48,12 @@ export interface StoryExtrasDeps {
   getUserId?: ((req: Request) => Promise<string | null>) | undefined
   fetchFn?: typeof fetch | undefined
   logger?: Pick<Logger, 'warn'> | undefined
+  push?: WebPushDispatcher | undefined
 }
 
 export function registerStoryExtrasRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, pool, progress, getUserId, fetchFn, logger }: StoryExtrasDeps,
+  { env, pool, progress, getUserId, fetchFn, logger, push }: StoryExtrasDeps,
 ): void {
   const challengeCreateLimiter = new SlidingWindowLimiter(20, HOUR_MS)
   const challengeAnswerLimiter = new SlidingWindowLimiter(12, MINUTE_MS)
@@ -191,6 +193,19 @@ export function registerStoryExtrasRoutes(
       reply: replyText.slice(0, 320),
       believed,
     })
+    if (push && loaded.creatorId && loaded.creatorId !== user) {
+      push.enqueue({
+        userId: loaded.creatorId,
+        category: 'challenge_reply',
+        urgent: false,
+        dedupeKey: `challenge-reply:${saved.id}`,
+        topic: `ch_${id.data.replace(/-/g, '').slice(0, 24)}`,
+        ttlSeconds: 86_400,
+        tag: `challenge-${id.data}`,
+        url: `/challenge/${id.data}`,
+        event: { kind: 'challenge_reply', responderName: responderName.slice(0, 48) },
+      })
+    }
     const refreshed = await loadChallenge(pool, id.data)
     return c.json({ reply: saved, challenge: ChallengeView.parse(refreshed?.view ?? view) }, 201)
   })

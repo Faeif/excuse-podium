@@ -6,8 +6,17 @@ import type { ChatPurse } from './adapters/chatPurse.ts'
 import type { DailyCaps } from './adapters/dailyCaps.ts'
 import type { UserDailyQuotaStore } from './adapters/dailyQuotas.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
+import {
+  InMemoryPushSubscriptionStore,
+  type PushSubscriptionStore,
+} from './adapters/pushSubscriptions.ts'
 import { SoloWatchHub } from './adapters/soloWatch.ts'
 import { storyProgress } from './adapters/storyProgress.ts'
+import {
+  createInMemoryPushGuardStore,
+  type PushGuardStore,
+  WebPushDispatcher,
+} from './adapters/webPush.ts'
 import { createOrderBook } from './domain/appOrders.ts'
 import { forgetVoice } from './domain/clonedVoices.ts'
 import { createDrawer } from './domain/drawer.ts'
@@ -44,6 +53,7 @@ import { registerLibraryRoutes } from './routes/library.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { createTill } from './routes/paidOrder.ts'
 import { registerPlanRoutes } from './routes/plan.ts'
+import { registerPushRoutes } from './routes/push.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
 import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
@@ -81,6 +91,9 @@ export type AppDeps = {
   connector?: Pick<ConnectorRouteDeps, 'auth'>
   roomRealtime?: RoomRealtimeDeps
   soloWatchHub?: SoloWatchHub
+  pushStore?: PushSubscriptionStore
+  pushGuards?: PushGuardStore
+  pushDispatcher?: WebPushDispatcher
 }
 
 type AppVariables = {
@@ -184,12 +197,46 @@ export function createApp(deps: AppDeps) {
   })
   const { STORY_VOICE_BUCKET: bucket } = deps.env
   const files = deps.files ?? (bucket ? createFileStore(bucket, deps.fetchFn) : undefined)
+  const getUserId = deps.billing?.getAuthUserId
+  const walletStore = deps.billing?.walletStore
+  const pushStore = deps.pushStore ?? new InMemoryPushSubscriptionStore()
+  const vapidConfig =
+    deps.env.VAPID_PUBLIC_KEY && deps.env.VAPID_PRIVATE_KEY && deps.env.VAPID_SUBJECT
+      ? {
+          publicKey: deps.env.VAPID_PUBLIC_KEY,
+          privateKey: deps.env.VAPID_PRIVATE_KEY,
+          subject: deps.env.VAPID_SUBJECT,
+        }
+      : undefined
+  const pushDispatcher =
+    deps.pushDispatcher ??
+    new WebPushDispatcher({
+      store: pushStore,
+      vapid: vapidConfig,
+      guards: deps.pushGuards ?? createInMemoryPushGuardStore(),
+      fetchFn: deps.fetchFn,
+      logger: deps.logger,
+      gcpProjectId: deps.env.GCP_PROJECT_ID,
+      pubsubTopic: deps.env.PUBSUB_PUSH_TOPIC,
+      usePubSub: Boolean(
+        deps.env.NODE_ENV === 'production' &&
+          deps.env.GCP_PROJECT_ID &&
+          deps.env.PUSH_DISPATCH_SECRET,
+      ),
+    })
+  registerPushRoutes(app, {
+    store: pushStore,
+    dispatcher: pushDispatcher,
+    getAuthUserId: getUserId,
+    dispatchSecret: deps.env.PUSH_DISPATCH_SECRET,
+  })
   registerVoiceCloneRoutes(app, {
     env: deps.env,
     files,
-    walletStore: deps.billing?.walletStore,
-    getAuthUserId: deps.billing?.getAuthUserId,
+    walletStore,
+    getAuthUserId: getUserId,
     fetchFn: deps.fetchFn,
+    push: pushDispatcher,
     ...deps.voiceClone,
   })
   const liveMeterLeases = deps.liveMeterLeases ?? new InMemoryLiveMeterLeaseStore()
@@ -200,8 +247,6 @@ export function createApp(deps: AppDeps) {
     ...deps.billing,
   })
   registerCatalogRoutes(app)
-  const getUserId = deps.billing?.getAuthUserId
-  const walletStore = deps.billing?.walletStore
   const plans = loadPlans()
   const limitsOf = async (user: string) =>
     plans[walletStore ? planOf(await walletStore.getOrInitWallet(user)) : 'free']
@@ -231,7 +276,13 @@ export function createApp(deps: AppDeps) {
     const { pool, env } = deps
     registerAgeRoutes(app, { pool, getUserId })
     const { STORY_REVIEWERS: reviewers, ROOM_TOKEN_SECRET: secret } = env
-    registerStoryListingRoutes(app, { pool, getUserId, reviewers, secret })
+    registerStoryListingRoutes(app, {
+      pool,
+      getUserId,
+      reviewers,
+      secret,
+      push: pushDispatcher,
+    })
     registerCreatorRoutes(app, { pool, getUserId, walletStore: deps.billing?.walletStore })
   }
   registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
@@ -264,6 +315,9 @@ export function createApp(deps: AppDeps) {
     dailyCaps: deps.dailyCaps,
     walletStore,
     userQuotas: deps.userQuotas,
+    onActivePlay: (userId) => {
+      void pushDispatcher.markUserActivePlay(userId)
+    },
   })
   registerStoryExtrasRoutes(app, {
     env: deps.env,
@@ -272,6 +326,7 @@ export function createApp(deps: AppDeps) {
     getUserId,
     fetchFn: deps.fetchFn,
     logger: deps.logger,
+    push: pushDispatcher,
   })
   registerSoloWatchRoutes(app, {
     hub: deps.soloWatchHub ?? new SoloWatchHub({ logger: deps.logger }),

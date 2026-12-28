@@ -1,0 +1,102 @@
+{
+  "push": {
+    "challenge_reply": {
+      "title": "{{responderName}} answered your challenge",
+      "body": "Tap to see whether the judge bought their excuse."
+    },
+    "voice_ready": {
+      "title": "Voice “{{voiceName}}” is ready",
+      "body": "Tap to preview your new voice."
+    },
+    "story_review_approved": {
+      "title": "“{{storyTitle}}” is now live",
+      "body": "Your story passed review and is live on the community page."
+    },
+    "story_review_changes": {
+      "title": "Review update for “{{storyTitle}}”",
+      "body": "Open your story to view feedback and resubmit."
+    },
+    "story_milestone": {
+      "title": "“{{storyTitle}}” reached {{playCount}} plays!",
+      "body": "Open your story to see how players responded."
+    },
+    "inbox_message": {
+      "title": "New message from {{characterName}}",
+      "body": "Open your inbox to see what they had to say."
+    },
+    "daily_reminder": {
+      "title": "Don't miss today's check-in",
+      "body": "Keep your streak alive and check out this week's prompt."
+    }
+  },
+  "install": {
+    "heading": "Add to Home Screen",
+    "desc": "Launch full-screen directly from your home screen with no browser bar in the way.",
+    "button": "Add app",
+    "installedBadge": "Running in app mode",
+    "iosTitle": "How to add on iPhone / iPad",
+    "iosStep1": "1. Tap the Share button at the bottom of your browser.",
+    "iosStep2": "2. Scroll down and choose “Add to Home Screen”.",
+    "unsupportedHint": "Use your browser menu and select “Install app” or “Add to Home Screen”."
+  },
+  "update": {
+    "ready": "A new version is ready",
+    "action": "Update now",
+    "dismiss": "Later"
+  },
+  "settings": {
+    "heading": "Notifications",
+    "desc": "Get notified when friends answer challenges, cloned voices finish, or story reviews arrive — always silent while you play.",
+    "signInHint": "Sign in to manage notifications on this device.",
+    "notConfigured": "Device notifications are not enabled right now.",
+    "unsupported": "This browser does not support device notifications.",
+    "iosInstallRequired": "On iPhone / iPad, add this app to your Home Screen and open it from there before turning on notifications.",
+    "permissionDenied": "Notifications are blocked in your browser. Allow notifications for this site in browser settings to re-enable them.",
+    "masterTitle": "Enable notifications on this device",
+    "masterDesc": "Active on {{count}} device(s)",
+    "masterDescOff": "Off — tap to receive notifications",
+    "enabling": "Turning on...",
+    "disabling": "Turning off...",
+    "quietHoursTitle": "Quiet hours at night (22:00–08:00)",
+    "quietHoursDesc": "Hold non-urgent alerts overnight while still letting completed voice clones come through.",
+    "categoriesHeading": "Choose what to notify you about",
+    "categories": {
+      "challenge_reply": {
+        "title": "Challenge replies",
+        "desc": "When a friend answers a challenge link you shared."
+      },
+      "voice_ready": {
+        "title": "Cloned voice ready",
+        "desc": "As soon as your cloned voice finishes processing."
+      },
+      "story_review": {
+        "title": "Story review updates",
+        "desc": "When your submitted story is approved or has feedback."
+      },
+      "story_milestone": {
+        "title": "Story play milestones",
+        "desc": "When players reach key play milestones on your stories."
+      },
+      "inbox_message": {
+        "title": "Character inbox messages",
+        "desc": "When a character follows up with you after an episode."
+      },
+      "daily_reminder": {
+        "title": "Daily check-in & weekly prompt",
+        "desc": "At most one gentle nudge on days you haven't checked in yet."
+      }
+    },
+    "errorSave": "Could not save notification settings. Please try again."
+  },
+  "prompt": {
+    "voice": "Get notified as soon as your cloned voice is ready?",
+    "challenge": "Get notified when a friend answers your challenge?",
+    "review": "Get notified when your story review is ready?",
+    "enable": "Turn on",
+    "later": "Not now"
+  },
+  "toast": {
+    "open": "Open",
+    "close": "Close"
+  }
+}

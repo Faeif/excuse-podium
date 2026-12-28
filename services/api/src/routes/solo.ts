@@ -157,6 +157,7 @@ interface SoloRouteDeps {
   dailyCaps?: DailyCaps | undefined
   walletStore?: WalletStore | undefined
   userQuotas?: UserDailyQuotaStore | undefined
+  onActivePlay?: ((userId: string) => void) | undefined
 }
 
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
@@ -172,6 +173,7 @@ export function registerSoloRoutes(
     dailyCaps,
     walletStore,
     userQuotas,
+    onActivePlay,
   }: SoloRouteDeps,
 ): void {
   const visitorLimiter = new SlidingWindowLimiter(AI_REPLIES_PER_VISITOR, MINUTE_MS)
@@ -350,6 +352,7 @@ export function registerSoloRoutes(
   app.post('/api/solo/:id', limitBody, async (c) => {
     const storyId = c.req.param('id')
     const user = await getUserId?.(c.req.raw)
+    if (user) onActivePlay?.(user)
     const isFullGuest = GUEST_STORIES.includes(storyId)
     const isGuestPreview = !user && !isFullGuest
     const player = user ?? extractClientIp(c.req.raw)

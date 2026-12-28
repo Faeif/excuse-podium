@@ -168,6 +168,9 @@ export async function deleteAllUserAccountData(
     if (await tableExists(client, 'public.character_messages')) {
       await client.query('DELETE FROM character_messages WHERE user_id = $1', [userId])
     }
+    if (await tableExists(client, 'public.push_subscriptions')) {
+      await client.query('DELETE FROM push_subscriptions WHERE user_id = $1', [userId])
+    }
     if (await tableExists(client, 'public.story_challenges')) {
       await client.query('UPDATE story_challenges SET creator_id = NULL WHERE creator_id = $1', [
         userId,

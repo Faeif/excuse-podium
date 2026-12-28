@@ -1,0 +1,192 @@
+import { timingSafeEqual } from 'node:crypto'
+import {
+  DEFAULT_PUSH_PREFERENCES,
+  PushDispatchJob,
+  PushPrefsUpdateRequest,
+  PushStatusResponse,
+  PushSubscribeRequest,
+  PushUnsubscribeRequest,
+  PushVapidKeyResponse,
+} from '@ep/contracts'
+import type { Hono } from 'hono'
+import { z } from 'zod'
+import type { PushSubscriptionStore } from '../adapters/pushSubscriptions.ts'
+import type { WebPushDispatcher } from '../adapters/webPush.ts'
+import { validatePushSubscriptionInput } from '../domain/pushEndpoint.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
+import { AppError } from '../lib/errors.ts'
+
+const PUSH_MUTATION_LIMIT = 20
+const PUSH_MUTATION_WINDOW_MS = 60_000
+
+const PubSubPushEnvelope = z.object({
+  message: z.object({
+    data: z.string().min(1),
+  }),
+})
+
+export type PushRouteDeps = {
+  store: PushSubscriptionStore
+  dispatcher: WebPushDispatcher
+  getAuthUserId?: (req: Request) => Promise<string | null>
+  dispatchSecret?: string
+}
+
+function secretsEqual(expected: string, provided: string): boolean {
+  const a = Buffer.from(expected, 'utf8')
+  const b = Buffer.from(provided, 'utf8')
+  if (a.length !== b.length) return false
+  return timingSafeEqual(a, b)
+}
+
+export function registerPushRoutes<E extends { Variables: { requestId: string } }>(
+  app: Hono<E>,
+  deps: PushRouteDeps,
+): void {
+  const limiter = new SlidingWindowLimiter(PUSH_MUTATION_LIMIT, PUSH_MUTATION_WINDOW_MS)
+
+  app.get('/api/push/vapid-key', (c) => {
+    c.header('Cache-Control', 'public, max-age=300')
+    return c.json(
+      PushVapidKeyResponse.parse({
+        enabled: deps.dispatcher.enabled,
+        publicKey: deps.dispatcher.publicKey,
+      }),
+    )
+  })
+
+  app.get('/api/push/status', async (c) => {
+    const userId = await deps.getAuthUserId?.(c.req.raw)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+
+    const subs = await deps.store.listByUser(userId)
+    const latest = subs[0]
+    return c.json(
+      PushStatusResponse.parse({
+        enabled: deps.dispatcher.enabled,
+        subscribed: subs.length > 0,
+        deviceCount: subs.length,
+        locale: latest?.locale ?? 'th',
+        prefs: latest?.prefs ?? DEFAULT_PUSH_PREFERENCES,
+        quietHoursEnabled: latest?.quietHoursEnabled ?? true,
+      }),
+    )
+  })
+
+  app.post('/api/push/subscribe', async (c) => {
+    const userId = await deps.getAuthUserId?.(c.req.raw)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!limiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    if (!deps.dispatcher.enabled) throw new AppError(503, 'INTERNAL_ERROR')
+
+    const parsed = PushSubscribeRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const validated = validatePushSubscriptionInput({
+      endpoint: parsed.data.endpoint,
+      p256dh: parsed.data.keys.p256dh,
+      auth: parsed.data.keys.auth,
+    })
+    if (!validated.ok) throw new AppError(400, 'BAD_REQUEST')
+
+    const saved = await deps.store.upsert({
+      userId,
+      endpoint: validated.value.endpoint,
+      p256dh: parsed.data.keys.p256dh,
+      auth: parsed.data.keys.auth,
+      locale: parsed.data.locale,
+      prefs: parsed.data.prefs,
+      quietHoursEnabled: parsed.data.quietHoursEnabled,
+      userAgent: c.req.header('user-agent') ?? null,
+    })
+
+    const all = await deps.store.listByUser(userId)
+    return c.json(
+      PushStatusResponse.parse({
+        enabled: true,
+        subscribed: true,
+        deviceCount: all.length,
+        locale: saved.locale,
+        prefs: saved.prefs,
+        quietHoursEnabled: saved.quietHoursEnabled,
+      }),
+      201,
+    )
+  })
+
+  app.delete('/api/push/subscribe', async (c) => {
+    const userId = await deps.getAuthUserId?.(c.req.raw)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!limiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+
+    const parsed = PushUnsubscribeRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    await deps.store.deleteByEndpoint(userId, parsed.data.endpoint)
+    const remaining = await deps.store.listByUser(userId)
+    const latest = remaining[0]
+    return c.json(
+      PushStatusResponse.parse({
+        enabled: deps.dispatcher.enabled,
+        subscribed: remaining.length > 0,
+        deviceCount: remaining.length,
+        locale: latest?.locale ?? 'th',
+        prefs: latest?.prefs ?? DEFAULT_PUSH_PREFERENCES,
+        quietHoursEnabled: latest?.quietHoursEnabled ?? true,
+      }),
+    )
+  })
+
+  app.put('/api/push/prefs', async (c) => {
+    const userId = await deps.getAuthUserId?.(c.req.raw)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!limiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+
+    const parsed = PushPrefsUpdateRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const updated = await deps.store.updatePrefs({
+      userId,
+      endpoint: parsed.data.endpoint,
+      locale: parsed.data.locale,
+      prefs: parsed.data.prefs,
+      quietHoursEnabled: parsed.data.quietHoursEnabled,
+    })
+    const latest = updated[0]
+    return c.json(
+      PushStatusResponse.parse({
+        enabled: deps.dispatcher.enabled,
+        subscribed: updated.length > 0,
+        deviceCount: updated.length,
+        locale: latest?.locale ?? 'th',
+        prefs: latest?.prefs ?? DEFAULT_PUSH_PREFERENCES,
+        quietHoursEnabled: latest?.quietHoursEnabled ?? true,
+      }),
+    )
+  })
+
+  // Internal Pub/Sub push receiver: validates shared secret via constant-time compare.
+  app.post('/api/internal/push/dispatch', async (c) => {
+    if (!deps.dispatchSecret) throw new AppError(404, 'NOT_FOUND')
+    const provided = c.req.header('x-ep-push-secret') ?? ''
+    if (!provided || !secretsEqual(deps.dispatchSecret, provided)) {
+      throw new AppError(401, 'UNAUTHORIZED')
+    }
+
+    const envelope = PubSubPushEnvelope.safeParse(await c.req.json().catch(() => null))
+    if (!envelope.success) throw new AppError(400, 'BAD_REQUEST')
+
+    let decoded: unknown
+    try {
+      decoded = JSON.parse(Buffer.from(envelope.data.message.data, 'base64').toString('utf8'))
+    } catch {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
+
+    const job = PushDispatchJob.safeParse(decoded)
+    if (!job.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const summary = await deps.dispatcher.dispatch(job.data)
+    return c.json({ ok: true, summary })
+  })
+}

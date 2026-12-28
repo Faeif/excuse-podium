@@ -13,10 +13,12 @@ import { redisLiveMeterLeases } from './adapters/liveMeterLease.ts'
 import { OpenRoomIndex } from './adapters/openRooms.ts'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
+import { PostgresPushSubscriptionStore } from './adapters/pushSubscriptions.ts'
 import { redisRateLimits } from './adapters/rateLimits.ts'
 import { checkRedis, createRedisClient, createRedisSubscriberClient } from './adapters/redis.ts'
 import { SoloWatchHub } from './adapters/soloWatch.ts'
 import { PostgresWalletStore } from './adapters/wallet.ts'
+import { createRedisPushGuardStore } from './adapters/webPush.ts'
 import { createApp } from './app.ts'
 import { createAuth } from './lib/auth.ts'
 import { parseApiEnv } from './lib/env.ts'
@@ -45,6 +47,7 @@ const soloWatchHub = new SoloWatchHub({ publisher: redis, subscriber: redisSub, 
 const walletStore = new PostgresWalletStore(pool)
 const dmHistoryStore = new PostgresDmHistoryStore(pool)
 const clonedVoiceStore = new PostgresClonedVoiceStore(pool)
+const pushStore = new PostgresPushSubscriptionStore(pool)
 const auth = createAuth(pool, env, { limits: redisRateLimits(redis) })
 
 walletStore.ensureSchema().catch((err) => {
@@ -55,6 +58,9 @@ dmHistoryStore.ensureSchema().catch((err) => {
 })
 clonedVoiceStore.ensureSchema().catch((err) => {
   logger.warn({ err }, 'cloned voices schema init deferred until first request')
+})
+pushStore.ensureSchema().catch((err) => {
+  logger.warn({ err }, 'push subscriptions schema init deferred until first request')
 })
 
 const getAuthUserId = async (req: Request): Promise<string | null> => {
@@ -84,6 +90,8 @@ const app = createApp({
   },
   connector: { auth },
   soloWatchHub,
+  pushStore,
+  pushGuards: createRedisPushGuardStore(redis),
   voiceClone: {
     clonedVoiceStore,
     walletStore,
