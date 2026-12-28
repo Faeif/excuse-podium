@@ -82,3 +82,21 @@ variable "alert_notification_emails" {
   default     = []
   description = "Optional email addresses notified by Cloud Monitoring alert policies"
 }
+
+variable "cloudbuild_github_connection" {
+  type        = string
+  default     = "github-faeif"
+  description = "Cloud Build 2nd-gen GitHub host connection name in var.region"
+}
+
+variable "cloudbuild_github_repo" {
+  type        = string
+  default     = "Faeif-excuse-podium"
+  description = "Cloud Build 2nd-gen linked GitHub repository resource name"
+}
+
+variable "story_reviewers" {
+  type        = string
+  default     = ""
+  description = "Comma-separated Better Auth user IDs allowed to review community stories (injected into Cloud Build CD triggers)"
+}

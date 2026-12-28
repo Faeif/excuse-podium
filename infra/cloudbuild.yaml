@@ -157,6 +157,12 @@ steps:
         if has_secret "GCS_AUDIO_BUCKET" && has_secret "GCS_SIGNER_EMAIL" && has_secret "GCS_SIGNER_PRIVATE_KEY"; then
           SECRETS="$${SECRETS},GCS_AUDIO_BUCKET=GCS_AUDIO_BUCKET:latest,GCS_SIGNER_EMAIL=GCS_SIGNER_EMAIL:latest,GCS_SIGNER_PRIVATE_KEY=GCS_SIGNER_PRIVATE_KEY:latest"
         fi
+        EXISTING_API_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
+        TRAFFIC_FLAGS=""
+        if [ -n "$${EXISTING_API_URL}" ]; then
+          # Zero-downtime pre-traffic smoke gate: route 0% live traffic until /readyz passes on canary tag.
+          TRAFFIC_FLAGS="--no-traffic --tag=canary"
+        fi
         gcloud run deploy "${_API_SERVICE}" \
           --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}" \
           --region="${_REGION}" \
@@ -172,8 +178,28 @@ steps:
           --min-instances="${_MIN_INSTANCES}" \
           --max-instances="${_MAX_INSTANCES}" \
           --cpu-boost \
+          $${TRAFFIC_FLAGS} \
           --update-env-vars="$${ENV_VARS}" \
           --update-secrets="$${SECRETS}"
+        if [ -n "$${EXISTING_API_URL}" ]; then
+          CANARY_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format=json | python3 -c "import json,sys; d=json.load(sys.stdin); print(next((t['url'] for t in d.get('status',{}).get('traffic',[]) if t.get('tag')=='canary' and t.get('url')), ''))")
+          test -n "$${CANARY_URL}" || { echo "ABORT: could not resolve API canary tag URL" >&2; exit 1; }
+          echo "Smoke-testing API canary revision: $${CANARY_URL}/readyz"
+          smoke_ok=0
+          for attempt in 1 2 3 4; do
+            if python3 -c "import json,sys,urllib.request; r=urllib.request.urlopen(sys.argv[1],timeout=10); d=json.loads(r.read().decode()); sys.exit(0 if r.status==200 and d.get('ok') is True else 1)" "$${CANARY_URL}/readyz"; then
+              smoke_ok=1
+              break
+            fi
+            echo "API canary attempt $${attempt} not ready yet; retrying in 3s..."
+            sleep 3
+          done
+          if [ "$${smoke_ok}" != "1" ]; then
+            echo "ABORT: API canary failed /readyz — live traffic remains on previous healthy revision!" >&2
+            exit 1
+          fi
+          gcloud run services update-traffic "${_API_SERVICE}" --region="${_REGION}" --to-latest
+        fi
     waitFor: [push-api, deploy-worker]
 
   - id: deploy-web-and-wire-origin
@@ -185,6 +211,11 @@ steps:
       - -c
       - |
         API_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='value(status.url)')
+        EXISTING_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
+        TRAFFIC_FLAGS=""
+        if [ -n "$${EXISTING_WEB_URL}" ]; then
+          TRAFFIC_FLAGS="--no-traffic --tag=canary"
+        fi
         gcloud run deploy "${_WEB_SERVICE}" \
           --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}" \
           --region="${_REGION}" \
@@ -199,10 +230,33 @@ steps:
           --timeout=3600 \
           --min-instances="${_MIN_INSTANCES}" \
           --max-instances="${_MAX_INSTANCES}" \
+          $${TRAFFIC_FLAGS} \
           --update-env-vars="API_UPSTREAM=$${API_URL}"
+        if [ -n "$${EXISTING_WEB_URL}" ]; then
+          CANARY_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format=json | python3 -c "import json,sys; d=json.load(sys.stdin); print(next((t['url'] for t in d.get('status',{}).get('traffic',[]) if t.get('tag')=='canary' and t.get('url')), ''))")
+          test -n "$${CANARY_WEB_URL}" || { echo "ABORT: could not resolve Web canary tag URL" >&2; exit 1; }
+          echo "Smoke-testing Web canary revision: $${CANARY_WEB_URL}/api/config"
+          smoke_ok=0
+          for attempt in 1 2 3 4; do
+            if python3 -c "import json,sys,urllib.request; r1=urllib.request.urlopen(sys.argv[1]+'/api/config',timeout=10); d1=json.loads(r1.read().decode()); r2=urllib.request.urlopen(sys.argv[1]+'/readyz',timeout=10); d2=json.loads(r2.read().decode()); sys.exit(0 if r1.status==200 and 'modes' in d1 and r2.status==200 and d2.get('ok') is True else 1)" "$${CANARY_WEB_URL}"; then
+              smoke_ok=1
+              break
+            fi
+            echo "Web canary attempt $${attempt} not ready yet; retrying in 3s..."
+            sleep 3
+          done
+          if [ "$${smoke_ok}" != "1" ]; then
+            echo "ABORT: Web canary failed smoke check — live traffic remains on previous healthy revision!" >&2
+            exit 1
+          fi
+          gcloud run services update-traffic "${_WEB_SERVICE}" --region="${_REGION}" --to-latest
+        fi
         WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)')
-        gcloud run services update "${_API_SERVICE}" \
-          --region="${_REGION}" \
-          --update-env-vars="APP_ORIGIN=$${WEB_URL},BETTER_AUTH_URL=$${WEB_URL}"
-        echo "Deployed WEB=$${WEB_URL} -> API=$${API_URL}"
+        if [ "$${EXISTING_WEB_URL}" != "$${WEB_URL}" ]; then
+          gcloud run services update "${_API_SERVICE}" \
+            --region="${_REGION}" \
+            --update-env-vars="APP_ORIGIN=$${WEB_URL},BETTER_AUTH_URL=$${WEB_URL}"
+        fi
+        python3 -c "import json,sys,urllib.request; r1=urllib.request.urlopen(sys.argv[1]+'/readyz',timeout=10); d1=json.loads(r1.read().decode()); r2=urllib.request.urlopen(sys.argv[1]+'/api/config',timeout=10); d2=json.loads(r2.read().decode()); assert r1.status==200 and d1.get('ok') is True and r2.status==200 and 'modes' in d2" "$${WEB_URL}"
+        echo "Deployed & verified WEB=$${WEB_URL} -> API=$${API_URL}"
     waitFor: [deploy-api, push-web]
