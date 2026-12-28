@@ -110,6 +110,26 @@ function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): 
     },
     shelf: async () => shelfWith(await asUser((db) => listOwnThings(db, user))),
     linkTo: (id) => `${origin}/create/${id}`,
+    saveTranslation: ({ storyId, targetLocale, title, tagline, payload, status }) =>
+      asUser(async (db) => {
+        const owned = await db.query<{ id: string }>(
+          'SELECT id FROM created_stories WHERE id = $1 AND author_id = $2',
+          [storyId, user],
+        )
+        if (!owned.rows[0]) return { ok: false as const, why: 'story not found' }
+        await db.query(
+          `INSERT INTO story_translations (story_id, version, locale, author_id, title, tagline, payload, source, status)
+           VALUES ($1, 1, $2, $3, $4, $5, $6::jsonb, 'creator', $7)
+           ON CONFLICT (story_id, version, locale) DO UPDATE SET
+             title = EXCLUDED.title,
+             tagline = EXCLUDED.tagline,
+             payload = EXCLUDED.payload,
+             status = EXCLUDED.status,
+             updated_at = now()`,
+          [storyId, targetLocale, user, title, tagline, JSON.stringify(payload), status],
+        )
+        return { ok: true as const, locale: targetLocale, status }
+      }),
   }
 }
 

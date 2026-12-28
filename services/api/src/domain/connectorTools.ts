@@ -1,4 +1,11 @@
-import { type CreatedStory, findStoryProblems, Locale, playTest, SkillId } from '@ep/contracts'
+import {
+  CONTENT_LOCALES,
+  type CreatedStory,
+  findStoryProblems,
+  Locale,
+  playTest,
+  SkillId,
+} from '@ep/contracts'
 import { type BlankCopy, blankStory, nextPartOf } from '@ep/contracts/story-edit'
 import {
   runStoryTool,
@@ -25,6 +32,17 @@ export interface StoryDesk {
   /** The game's pictures and their own. */
   shelf: () => Promise<PictureShelf>
   linkTo: (id: string) => string
+  /** Optional $0 creator self-translation persistence into story_translations. */
+  saveTranslation?: (input: {
+    storyId: string
+    targetLocale: string
+    title: string
+    tagline: string
+    payload: Record<string, unknown>
+    status: 'draft' | 'published'
+  }) => Promise<
+    { ok: true; locale: string; status: 'draft' | 'published' } | { ok: false; why: string }
+  >
 }
 /** Where an app has pictures and clips made, paid with coins this person allows it to spend. */
 export interface AppWorkshop extends Pick<Workshop, 'drawRules' | 'clipRules'> {
@@ -48,8 +66,23 @@ interface ConnectorOptions {
   blank: Record<Locale, BlankCopy>
 }
 
+export const MAX_MCP_TOOL_OUTPUT_BYTES = 64 * 1024
+
+export function clampMcpText(raw: string): string {
+  if (Buffer.byteLength(raw, 'utf8') <= MAX_MCP_TOOL_OUTPUT_BYTES) return raw
+  const suffix = '\n...[truncated at 64KB]'
+  const limit = MAX_MCP_TOOL_OUTPUT_BYTES - Buffer.byteLength(suffix, 'utf8')
+  const slice = Buffer.from(raw, 'utf8').subarray(0, limit).toString('utf8')
+  return `${slice}${suffix}`
+}
+
 const say = (value: unknown): CallToolResult => ({
-  content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value) }],
+  content: [
+    {
+      type: 'text',
+      text: clampMcpText(typeof value === 'string' ? value : JSON.stringify(value)),
+    },
+  ],
 })
 const refuse = (why: string): CallToolResult => ({ ...say(why), isError: true })
 const NOT_FOUND = 'there is no such story; list_stories shows the ones there are'
@@ -255,6 +288,55 @@ function addManyChanges(server: McpServer, { desk }: ConnectorOptions) {
 const answered = ({ text, isError }: { text: string; isError: boolean }) =>
   isError ? refuse(text) : say(text)
 
+const IDEMPOTENCY_KEY_RE = /^[A-Za-z0-9._:-]{4,64}$/
+const MAKING_IDEM_TTL_MS = 10 * 60_000
+const MAKING_IDEM_MAX_ENTRIES = 500
+const makingIdemCache = new Map<
+  string,
+  { expiresAt: number; result: { text: string; isError: boolean } }
+>()
+
+function addTranslationTool(server: McpServer, { desk }: ConnectorOptions) {
+  if (!desk.saveTranslation) return
+  const saveTranslation = desk.saveTranslation
+  server.registerTool(
+    'save_story_translation',
+    {
+      description:
+        'Save a localized adaptation of one of this person’s own stories (0 server coins). Target locale may be any supported or expansion locale (th, en, vi, id, zh, ja, ko).',
+      inputSchema: z
+        .object({
+          story_id: storyId,
+          target_locale: z.enum(CONTENT_LOCALES as [string, ...string[]]),
+          title: z.string().trim().min(2).max(120),
+          tagline: z.string().trim().max(240).default(''),
+          payload: z.record(z.string(), z.unknown()).default({}),
+          publish: z.boolean().default(false),
+        })
+        .strict(),
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    async ({ story_id, target_locale, title, tagline, payload, publish }) => {
+      const saved = await saveTranslation({
+        storyId: story_id,
+        targetLocale: target_locale,
+        title,
+        tagline,
+        payload,
+        status: publish ? 'published' : 'draft',
+      })
+      if (!saved.ok) return refuse(saved.why)
+      return say({
+        saved: true,
+        story_id,
+        locale: saved.locale,
+        status: saved.status,
+        link: desk.linkTo(story_id),
+      })
+    },
+  )
+}
+
 function addMakingTools(server: McpServer, workshop: AppWorkshop) {
   const { drawRules, clipRules } = workshop
   const pictures = drawRules.models
@@ -275,12 +357,45 @@ function addMakingTools(server: McpServer, workshop: AppWorkshop) {
     server.registerTool(
       name,
       {
-        description: `${description} Coins by model, the first one unless you name another: ${costs[name]}.`,
-        inputSchema: z.object({ ...input.shape, model: z.string().optional() }).strict(),
+        description: `${description} Pass idempotency_key to prevent duplicate coin charges on retries. Coins by model, the first one unless you name another: ${costs[name]}.`,
+        inputSchema: z
+          .object({
+            ...input.shape,
+            model: z.string().optional(),
+            idempotency_key: z.string().regex(IDEMPOTENCY_KEY_RE).optional(),
+          })
+          .strict(),
         annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
       },
-      async ({ model, ...wanted }: { model?: string | undefined }) =>
-        answered(await workshop.place(name, wanted, model)),
+      async ({
+        model,
+        idempotency_key,
+        ...wanted
+      }: {
+        model?: string | undefined
+        idempotency_key?: string | undefined
+      }) => {
+        if (idempotency_key) {
+          const cacheKey = `${name}:${idempotency_key}`
+          const hit = makingIdemCache.get(cacheKey)
+          if (hit && hit.expiresAt > Date.now()) {
+            return answered(hit.result)
+          }
+          const result = await workshop.place(name, wanted, model)
+          if (!result.isError) {
+            if (makingIdemCache.size >= MAKING_IDEM_MAX_ENTRIES) {
+              const oldest = makingIdemCache.keys().next().value
+              if (oldest) makingIdemCache.delete(oldest)
+            }
+            makingIdemCache.set(cacheKey, {
+              expiresAt: Date.now() + MAKING_IDEM_TTL_MS,
+              result,
+            })
+          }
+          return answered(result)
+        }
+        return answered(await workshop.place(name, wanted, model))
+      },
     )
   }
   server.registerTool(
@@ -304,6 +419,7 @@ export function connectorServer(options: ConnectorOptions): McpServer {
   if (options.canEdit) {
     addWritingTools(server, options)
     addManyChanges(server, options)
+    addTranslationTool(server, options)
   }
   if (options.canEdit && options.workshop) addMakingTools(server, options.workshop)
   return server

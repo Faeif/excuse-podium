@@ -24,6 +24,7 @@ export const COIN_COSTS = {
   voiceNote: 2,
   voiceClone: 50,
   soloAi: 2,
+  storyTranslate: 8,
 } as const
 
 /** One-way keyed HMAC of a normalized mailbox (strips Gmail dots and +aliases). Stores zero PII. */
