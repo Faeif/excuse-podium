@@ -42,24 +42,41 @@ export function registerStillHereRoute<E extends { Variables: { requestId: strin
     const snapshot = await store.getSnapshot(code)
     if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
 
-    const session = await deps.getHostSession(c.req.raw)
+    // Avoid host session DB/Redis lookups for anonymous QR players sending only a Bearer room token.
+    const mayHaveHostSession = Boolean(
+      c.req.header('cookie') || c.req.header('x-test-user') || !c.req.header('authorization'),
+    )
     const token = extractBearerToken(c.req.header('authorization'))
-    const player = await authenticatePlayer(token, code, deps)
+    const [session, player] = await Promise.all([
+      mayHaveHostSession ? deps.getHostSession(c.req.raw) : Promise.resolve(null),
+      authenticatePlayer(token, code, deps),
+    ])
     const isHost = session !== null && isRoomHost(snapshot, session.userId)
     // Apart, the host plays too, on the same page.
     const ids = [...(isHost ? [session.userId] : []), ...(player ? [player.playerId] : [])]
     if (ids.length === 0) throw new AppError(401, 'UNAUTHORIZED')
 
-    await openRooms.keepStream(body.data.streamId)
-    if (snapshot.mode !== 'online' || snapshot.phase === 'CLOSED') return c.body(null, 204)
-    if (isHost) await openRooms.keepListed(code)
+    const isOnline = snapshot.mode === 'online' && snapshot.phase !== 'CLOSED'
+    const connected = isOnline
+      ? snapshot.players.filter((other) => other.connected).map(({ id }) => id)
+      : []
+
+    const missing = await openRooms.recordHeartbeat({
+      code,
+      streamId: body.data.streamId,
+      actorIds: ids,
+      connectedIds: connected,
+      isHost,
+      isOnline,
+    })
+
+    if (!isOnline) return c.body(null, 204)
+
     for (const id of ids) {
-      await openRooms.sayHere(code, id)
       const isBack = snapshot.players.some((other) => other.id === id && !other.connected)
       if (isBack) await comeBack(store, code, id)
     }
-    const connected = snapshot.players.filter((other) => other.connected).map(({ id }) => id)
-    for (const id of await openRooms.whoIsMissing(code, connected)) {
+    for (const id of missing) {
       await depart(store, code, id, 'disconnect')
     }
     return c.body(null, 204)
