@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { createConnection } from 'node:net'
+import { getMigrations } from 'better-auth/db/migration'
 import { Hono } from 'hono'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
@@ -13,7 +14,11 @@ import {
 } from '../../src/adapters/postgres.ts'
 import { PostgresWalletStore } from '../../src/adapters/wallet.ts'
 import { runMigrations } from '../../src/db/migrate.ts'
+import { hashNormalizedMailbox } from '../../src/domain/billing.ts'
+import { createAuth } from '../../src/lib/auth.ts'
+import { parseApiEnv } from '../../src/lib/env.ts'
 import { AppError } from '../../src/lib/errors.ts'
+import { deleteAllUserAccountData } from '../../src/routes/account.ts'
 import { registerEpisodeRoutes } from '../../src/routes/episodes.ts'
 
 const ADMIN_DATABASE_URL =
@@ -82,6 +87,13 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
     await runMigrations(adminPool)
     const secondPass = await runMigrations(adminPool)
     expect(secondPass.applied).toEqual([])
+    const authEnv = parseApiEnv({
+      DATABASE_URL: ADMIN_DATABASE_URL,
+      REDIS_URL: 'redis://127.0.0.1:6379/1',
+      BETTER_AUTH_SECRET: 'rls-test-better-auth-secret-32-chars!!',
+      ROOM_TOKEN_SECRET: 'rls-test-room-token-secret-32-chars!!',
+    })
+    await (await getMigrations(createAuth(adminPool, authEnv).options)).runMigrations()
 
     // Seed a dedicated promo code for isolated test redemption
     await adminPool.query(
@@ -105,7 +117,7 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
     appUrl.password = appPassword
     // Pool(max: 1) proves transaction-local set_config(..., true) never leaks across pooled connection reuse
     rlsPool = new Pool({ connectionString: appUrl.toString(), max: 1 })
-  })
+  }, 30_000)
 
   afterAll(async () => {
     await rlsPool?.end()
@@ -345,5 +357,47 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
     // 7. Alice still owns & can delete her own voice cleanly
     expect(await voiceStore.getByUserAndId(aliceId, aliceVoiceId)).not.toBeNull()
     expect(await voiceStore.delete(aliceId, aliceVoiceId)).toBe(true)
+  })
+
+  test('blocks delete-and-resignup free-grant farming across Gmail dot/+aliases without storing raw email', async () => {
+    const grantSecret = `grant-secret-${runId}`
+    const walletStore = new PostgresWalletStore(rlsPool, { grantSecret })
+    const user1 = `farm1-${runId}`
+    const user2 = `farm2-${runId}`
+    const email1 = `farmer.${runId}@gmail.com`
+    const email2 = `farmer${runId}+alt@gmail.com`
+
+    try {
+      await adminPool.query(
+        `INSERT INTO "user" (id, name, email, "emailVerified", "createdAt", "updatedAt")
+         VALUES ($1, 'Farmer 1', $2, true, NOW(), NOW())`,
+        [user1, email1],
+      )
+      const w1 = await walletStore.getOrInitWallet(user1)
+      expect(w1.promoBalance).toBe(100)
+      expect(w1.aiTrialBalance).toBe(20)
+      expect(w1.firstTopupAvailable).toBe(true)
+
+      await deleteAllUserAccountData(rlsPool, user1, grantSecret)
+
+      // Re-signing up with Gmail dot/plus alias gets 0 welcome promo, 0 AI trial, and no first-topup x2!
+      await adminPool.query(
+        `INSERT INTO "user" (id, name, email, "emailVerified", "createdAt", "updatedAt")
+         VALUES ($1, 'Farmer 2', $2, true, NOW(), NOW())`,
+        [user2, email2],
+      )
+      const w2 = await walletStore.getOrInitWallet(user2)
+      expect(w2.promoBalance).toBe(0)
+      expect(w2.aiTrialBalance).toBe(0)
+      expect(w2.firstTopupAvailable).toBe(false)
+    } finally {
+      await deleteAllUserAccountData(adminPool, user1, grantSecret).catch(() => {})
+      await deleteAllUserAccountData(adminPool, user2, grantSecret).catch(() => {})
+      await adminPool
+        .query('DELETE FROM claimed_free_grants WHERE email_hash = $1', [
+          hashNormalizedMailbox(email1, grantSecret),
+        ])
+        .catch(() => {})
+    }
   })
 })

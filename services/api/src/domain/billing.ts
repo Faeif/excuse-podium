@@ -1,5 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
-import { Locale } from '@ep/contracts'
+import { Locale, mailboxOf } from '@ep/contracts'
 import { z } from 'zod'
 import { normalizePromoCode } from './storyFormat.ts'
 
@@ -16,7 +16,6 @@ export const PASS_DAILY_BONUS_COINS = 15
 export const PROMO_COINS_TTL_DAYS = 7
 export const VIP_ACTIVE_DAYS = 30
 export const VIP_RENEW_MIN_POINTS = 39
-export const FREE_ROOMS_PER_DAY = 2
 export const FREE_SOLO_AI_TURNS_PER_DAY = 15
 
 export const COIN_COSTS = {
@@ -24,9 +23,15 @@ export const COIN_COSTS = {
   liveVoicePerMin: 10,
   voiceNote: 2,
   voiceClone: 50,
-  partyRoom: 10,
-  soloAi: 5,
+  soloAi: 2,
 } as const
+
+/** One-way keyed HMAC of a normalized mailbox (strips Gmail dots and +aliases). Stores zero PII. */
+export function hashNormalizedMailbox(email: string, secret: string): string {
+  return createHmac('sha256', secret)
+    .update(`grant:${mailboxOf(email)}`)
+    .digest('hex')
+}
 
 /** Room-scoped anonymous guest players never receive free welcome/trial coins (prevents multi-room farming). */
 export function isAnonymousWalletUser(userId: string): boolean {
@@ -505,6 +510,8 @@ export interface CreditCoinsInput {
   idempotencyKey: string
   refId?: string | null
   markFirstTopupClaimed?: boolean
+  /** If a concurrent second first-topup checkout arrives after the first already claimed x2, credit base coins only. */
+  firstTopupBaseCoins?: number
   extendPassDays?: number
   extendCreatorDays?: number
   vipPointsDelta?: number
@@ -934,7 +941,13 @@ export class InMemoryWalletStore implements WalletStore {
     if (this.seenKeys.has(input.idempotencyKey)) {
       return { applied: false, wallet: this.toSnapshot(row, now) }
     }
-    const paidDelta = Math.max(0, Math.floor(input.paidDelta ?? 0))
+    const rawPaidDelta = Math.max(0, Math.floor(input.paidDelta ?? 0))
+    const paidDelta =
+      input.markFirstTopupClaimed &&
+      row.firstTopupClaimed &&
+      input.firstTopupBaseCoins !== undefined
+        ? Math.min(rawPaidDelta, Math.max(0, Math.floor(input.firstTopupBaseCoins)))
+        : rawPaidDelta
     const promoDelta = Math.max(0, Math.floor(input.promoDelta ?? 0))
     row.paidBalance += paidDelta
     const grant = applyPromoGrant({

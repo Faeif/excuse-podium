@@ -352,6 +352,9 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
           402,
         )
       }
+      if (spend.alreadyProcessed) {
+        return c.json({ error: 'INVALID_PHASE', wallet: spend.wallet }, 409)
+      }
       updatedWallet = spend.wallet
       spentPaid = spend.spentPaid ?? 0
       spentPromo = spend.spentPromo ?? 0

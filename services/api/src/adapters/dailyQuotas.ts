@@ -5,7 +5,7 @@ import type { Logger } from '../lib/logger.ts'
 
 const KEPT_SECONDS = 2 * 24 * 60 * 60
 
-export type UserDailyQuotaKind = 'host_room' | 'solo_ai'
+export type UserDailyQuotaKind = 'solo_ai'
 
 export interface UserDailyQuotaStore {
   /** Atomically consumes 1 free daily slot if under `freeLimit`; returns true when free slot granted. */

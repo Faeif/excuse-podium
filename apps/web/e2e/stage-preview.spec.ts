@@ -27,14 +27,26 @@ test('cycles every stage by button and keyboard, wrapping around', async ({ page
 
 test('every stage shows three cast images that load', async ({ page }) => {
   await page.goto('/preview')
+  const title = page.getByRole('heading', { level: 1 })
   for (let i = 0; i < OFFICIAL_STAGE_COUNT; i++) {
+    const current = (await title.textContent()) ?? ''
     const images = page.locator('figure img')
-    await expect(images).toHaveCount(3)
-    for (const img of await images.all())
-      await expect
-        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
-        .toBe(true)
-    await page.keyboard.press('ArrowRight')
+    await expect
+      .poll(() =>
+        images.evaluateAll(
+          (els) =>
+            els.length === 3 &&
+            els.every((el) => {
+              const img = el as HTMLImageElement
+              return img.complete && img.naturalWidth > 0
+            }),
+        ),
+      )
+      .toBe(true)
+    if (i < OFFICIAL_STAGE_COUNT - 1) {
+      await page.keyboard.press('ArrowRight')
+      await expect(title).not.toHaveText(current)
+    }
   }
 })
 

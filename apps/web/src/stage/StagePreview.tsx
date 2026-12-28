@@ -13,7 +13,8 @@ const CAST_SIDE_PX = 380
 
 const castNeutralId = (assetPrefix: string): AssetId | undefined => {
   const id = `${assetPrefix}.neutral`
-  return hasAsset(id) ? id : undefined
+  if (hasAsset(id)) return id
+  return hasAsset(assetPrefix) ? assetPrefix : undefined
 }
 
 const pressable =

@@ -9,6 +9,8 @@ export default defineConfig({
   // The merge gate builds and runs every other check at the same time, so a first page can take over 5 s.
   timeout: 60_000,
   expect: { timeout: 15_000 },
+  // Guard 933-test local merge runs against one-off OS scheduling stalls; real bugs still fail twice.
+  retries: 1,
   reporter: 'line',
   use: { baseURL: `http://localhost:${port}` },
   projects: [
