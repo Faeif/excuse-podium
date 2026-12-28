@@ -41,7 +41,7 @@ export const ChallengeSelection = z
   .strict()
 export type ChallengeSelection = z.infer<typeof ChallengeSelection>
 
-export const RECORDING_LEVEL_INTERVAL_MS = 500
+export const RECORDING_LEVEL_INTERVAL_MS = 1000
 export const RECORDING_LEVEL_HISTORY = 8
 export const RecordingLevel = z.number().int().min(0).max(100)
 export const RecordingLevelRequest = z

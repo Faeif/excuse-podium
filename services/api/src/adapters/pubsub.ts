@@ -20,6 +20,7 @@ import type { Redis } from 'ioredis'
 import { z } from 'zod'
 import type { Logger } from '../lib/logger.ts'
 import { RecordingUploadStorage } from './recordingUpload.ts'
+import { runLuaScript } from './redisLua.ts'
 
 export const DEADLINES_ZSET_KEY = 'room:deadlines'
 /** The game clock sleeps until the next deadline; whatever changes one leaves a note here. */
@@ -990,7 +991,8 @@ export class RedisRoomStore {
   /** Director notes stay out of the snapshot, which every phone receives. */
   async createRoom(snapshot: RoomSnapshot, directorNotes = ''): Promise<boolean> {
     const valid = RoomSnapshot.parse(snapshot)
-    const rawRes = await this.redis.eval(
+    const rawRes = await runLuaScript(
+      this.redis,
       CREATE_ROOM_LUA,
       3,
       roomStateKey(valid.code),
@@ -1109,7 +1111,8 @@ export class RedisRoomStore {
     const extraWithSentinel = extraEvents.map((extra) =>
       JSON.stringify({ ...SSEEvent.parse(extra), seq: -999999 }),
     )
-    const rawRes = await this.redis.eval(
+    const rawRes = await runLuaScript(
+      this.redis,
       COMMIT_TRANSITION_LUA,
       10,
       roomStateKey(validNext.code),
@@ -1181,7 +1184,8 @@ export class RedisRoomStore {
     maxHistory: number
   }): Promise<'ok' | 'throttled' | 'revoked' | 'forbidden' | 'not_found' | 'invalid_phase'> {
     const res = String(
-      await this.redis.eval(
+      await runLuaScript(
+        this.redis,
         RECORDING_LEVEL_LUA,
         6,
         roomStateKey(input.roomCode),
@@ -1330,7 +1334,8 @@ export class RedisRoomStore {
     predictionCount?: number
   }> {
     const round = input.round ?? 0
-    const raw = await this.redis.eval(
+    const raw = await runLuaScript(
+      this.redis,
       SUBMIT_PREDICTION_LUA,
       4,
       roomStateKey(input.roomCode),
@@ -1386,7 +1391,8 @@ export class RedisRoomStore {
   }> {
     const round = input.round ?? 0
     const prefix = `ep:room:${input.roomCode}:vote:${input.phase}:${round}:${input.seat}`
-    const raw = await this.redis.eval(
+    const raw = await runLuaScript(
+      this.redis,
       SUBMIT_VOTE_LUA,
       7,
       roomStateKey(input.roomCode),
