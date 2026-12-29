@@ -174,7 +174,15 @@ export function SoloStage({
                   const pose = poses[id] ?? poseIn(speaker, id, who)
                   const isPlaced = moves?.some((move) => move.who === id) ?? false
                   const asset = posed(member.portrait, pose)
-                  return { id, name: member.name, pose, isPlaced, spot, asset }
+                  return {
+                    id,
+                    name: member.name,
+                    pose,
+                    isPlaced,
+                    spot,
+                    asset,
+                    ...(member.visual && { visual: member.visual }),
+                  }
                 })}
                 speakerId={speaker?.who ?? null}
                 isSpeaking={isSpeaking && speaker?.who === who}

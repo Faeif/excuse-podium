@@ -401,12 +401,19 @@ export function compileCreatedStory(story: CreatedStory, tries = false): StoryGr
     id: 'created',
     title,
     ...(story.theme && { theme: story.theme }),
-    cast: cast.map(({ about, ...member }) => ({ ...member, want: about, bond: 0 })),
+    cast: cast.map(
+      ({ about, speechExamples: _, stressResponse: __, tensions: ___, ...member }) => ({
+        ...member,
+        want: about,
+        bond: 0,
+      }),
+    ),
     places: [
       ...scenes.map((scene) => ({
         id: `s-${scene.id}`,
         name: scene.name || title,
         backdrop: scene.backdrop,
+        ...(scene.stageVisual && { stageVisual: scene.stageVisual }),
         things: thingsHere(story, scene),
         ...(scene.dark && { dark: true }),
       })),

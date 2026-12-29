@@ -264,10 +264,11 @@ async function hearExcuse(
 function placeOf(story: SoloStory, placeId: string): SoloBeat['place'] {
   const place = story.places.find(({ id }) => id === placeId)
   if (!place) throw new RangeError(`unknown place ${placeId}`)
-  const { name, backdrop, things, dark } = place
+  const { name, backdrop, stageVisual, things, dark } = place
   return {
     name,
     backdrop,
+    ...(stageVisual && { stageVisual }),
     ...(things && { things: things.map(placed) }),
     ...(dark && { dark }),
   }
@@ -580,7 +581,12 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
       now: node.kind === 'ending' ? story.acts : (questionAt(node)?.act ?? 1),
       total: story.acts,
     },
-    cast: story.cast.map(({ id, name, portrait }) => ({ id, name, portrait: portrait as string })),
+    cast: story.cast.map(({ id, name, portrait, visual }) => ({
+      id,
+      name,
+      portrait: portrait as string,
+      ...(visual && { visual }),
+    })),
     meters: metersOf(story).map(({ id, label, goal, look, about }) => {
       const value = toMeter(bonds[id] ?? 0)
       const change = value - toMeter(before.bonds[id] ?? 0)

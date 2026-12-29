@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActorVisual, StageVisual } from './actorVisual.ts'
 import { AnswerChallenge, INTERACTION_LIMITS, TALK_MODES } from './interaction.ts'
 import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { cleanSingleLineText } from './player.ts'
@@ -254,6 +255,7 @@ export const StoryGraph = z
             secret: Line.optional(),
             bond: Bond,
             portrait: AssetId.optional(),
+            visual: ActorVisual.optional(),
             voice: AssetId.optional(),
             meter: z.object({ label: Label, goal: Bond }).strict().optional(),
           })
@@ -268,6 +270,7 @@ export const StoryGraph = z
             id: Slug,
             name: Label,
             backdrop: AssetId,
+            stageVisual: StageVisual.optional(),
             things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
             dark: z.literal(true).optional(),
           })

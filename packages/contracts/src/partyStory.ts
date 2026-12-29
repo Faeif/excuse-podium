@@ -50,11 +50,15 @@ export function partyStory(slug: string, written: CreatedStory): PartyStory | nu
   const parsed = SharedEpisode.safeParse({
     shareSlug: slug,
     backdrop: story.scenes[0]?.backdrop,
-    cast: cast.map(({ id, portrait }, index) => ({
+    ...(story.theme && { theme: story.theme }),
+    ...(story.scenes[0]?.stageVisual && { stageVisual: story.scenes[0].stageVisual }),
+    ...(story.roleBriefs?.length && { roleBriefs: story.roleBriefs }),
+    cast: cast.map(({ id, portrait, visual }, index) => ({
       id,
       role: index === 0 ? 'lead' : 'bubble',
       // The stage adds the expression to the picture's name itself.
       asset: portrait.replace(/\.neutral$/, ''),
+      ...(visual && { visual }),
     })),
     text: {
       locale: story.locale,

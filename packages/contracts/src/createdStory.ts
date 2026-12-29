@@ -1,4 +1,11 @@
 import { z } from 'zod'
+import {
+  ActorVisual,
+  CastTension,
+  RoleBrief,
+  STRESS_RESPONSES,
+  StageVisual,
+} from './actorVisual.ts'
 import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
 import { CatalogSeasonId } from './catalog.ts'
 import { INTERACTION_LIMITS, TALK_MODES } from './interaction.ts'
@@ -214,6 +221,7 @@ export const CreatedScene = z
     id: Id,
     name: text(LIMITS.sceneName),
     backdrop: AssetId,
+    stageVisual: StageVisual.optional(),
     things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
     /** Nothing can be found here before there is some light. */
     dark: z.literal(true).optional(),
@@ -247,10 +255,16 @@ export const CreatedCastMember = z
     id: Id,
     name: text(LIMITS.name),
     portrait: AssetId,
+    /** Optional procedural / 3D / enhanced-motion visual style for this character. */
+    visual: ActorVisual.optional(),
     /** Whose voice they speak with: a game portrait, a catalog speaker (`speaker.<name>`), or a cloned voice. */
     voice: AssetId.optional(),
     about: text(LIMITS.about),
     secret: text(LIMITS.about).optional(),
+    /** Up to 3 short spoken examples so AI voice/dialogue matches this character's exact cadence. */
+    speechExamples: z.array(cleanSingleLineText(1, 100)).max(3).optional(),
+    stressResponse: z.enum(STRESS_RESPONSES).optional(),
+    tensions: z.array(CastTension).max(3).optional(),
   })
   .strict()
 
@@ -317,6 +331,8 @@ export const CreatedStory = z
     mood: StoryMood.optional(),
     /** Optional UI skin (dialogue box style, typography, HUD style, palette). */
     theme: StoryTheme.optional(),
+    /** Optional private role cards per seat for 2P Co-op / 1v1 Duel / Social Deduction rooms. */
+    roleBriefs: z.array(RoleBrief).max(16).optional(),
     cover: StoryCover.optional(),
     cast: z.array(CreatedCastMember).min(1).max(LIMITS.cast),
     meters: z.array(CreatedMeter).max(LIMITS.meters),

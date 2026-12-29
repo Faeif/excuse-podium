@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActorVisual, StageVisual } from './actorVisual.ts'
 import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
 import {
   CatalogCastMember,
@@ -450,6 +451,7 @@ const SoloBeat = z
       .object({
         name: z.string(),
         backdrop: AssetId,
+        stageVisual: StageVisual.optional(),
         things: z.array(PlacedThing).max(THING_LIMITS.inScene).optional(),
         dark: z.literal(true).optional(),
       })
@@ -480,7 +482,16 @@ export const SoloTurnResponse = z
     state: SoloState,
     act: z.object({ now: z.number().int().min(1), total: z.number().int().min(1) }).strict(),
     cast: z
-      .array(z.object({ id: Slug, name: z.string(), portrait: AssetId }).strict())
+      .array(
+        z
+          .object({
+            id: Slug,
+            name: z.string(),
+            portrait: AssetId,
+            visual: ActorVisual.optional(),
+          })
+          .strict(),
+      )
       .max(MAX_CAST),
     meters: z.array(
       z

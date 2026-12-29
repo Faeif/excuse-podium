@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActorVisual, RoleBrief, StageVisual } from './actorVisual.ts'
 import {
   CREATE_TEXT_LIMITS,
   EndingCondition,
@@ -9,6 +10,7 @@ import {
   validateEpisodeReachability,
 } from './episode.ts'
 import { AssetId, CastMember, Locale, Slug, StageSpec } from './scenario.ts'
+import { StoryTheme } from './storyTheme.ts'
 
 const ROOM_SITUATION_MAX = 300
 
@@ -76,11 +78,16 @@ export const HostedMatch = z.object({
 })
 export type HostedMatch = z.infer<typeof HostedMatch>
 
+const SharedCastMember = CastMember.extend({ visual: ActorVisual.optional() })
+
 /** What anyone holding a share link may read: never the notes, secrets or hidden endings. */
 export const SharedEpisode = z.object({
   shareSlug: Slug,
   backdrop: AssetId,
-  cast: z.array(CastMember).min(1).max(3),
+  theme: StoryTheme.optional(),
+  stageVisual: StageVisual.optional(),
+  roleBriefs: z.array(RoleBrief).max(16).optional(),
+  cast: z.array(SharedCastMember).min(1).max(3),
   text: CreatedEpisodeText,
   /** One per round, for a story with more than the single situation in its text. */
   roundSituations: z.array(line(ROOM_SITUATION_MAX, 8)).min(1).max(8).optional(),
