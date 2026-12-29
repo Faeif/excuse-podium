@@ -2971,33 +2971,42 @@ def build_cloud_overview() -> str:
     parts: list[str] = []
     connectors: list[str] = []
 
-    # --- COL 1: USERS & OPERATORS (x=20..248, w=228, y=18..496) ---
+    # --- COL 1: CLIENTS & 6 PLAY MODES (x=20..248, w=228, y=18..496) ---
     parts.append(
-        zone(20, 18, 228, 478, "1. USERS", "2-Screen Web", Z_SLATE, icon="react")
+        zone(
+            20,
+            18,
+            228,
+            478,
+            "1. CLIENTS",
+            "6 Modes PWA",
+            Z_SLATE,
+            icon="monitor",
+        )
     )
     parts.append(
         card(
             34,
             74,
             200,
-            78,
-            "monitor",
-            "Host Projector",
-            "จอเวที 1440×900",
-            "ลำโพงเดียว · 3 เสียง AI",
+            80,
+            "react",
+            "Multi-Mode Web PWA",
+            "Party · Online · Solo 100+",
+            "Lazy i18n 19 KB · Web Push",
             accent=EDGE_CRIT,
         )
     )
     parts.append(
         card(
             34,
-            186,
+            184,
             200,
-            84,
-            "smartphone",
-            "Mobile Players",
-            "Party · Online · Solo",
-            "ไมค์ 15s · การ์ด · โหวต",
+            82,
+            "sparkles",
+            "Creator Studio & Live",
+            "AI Story · Draw · Voice Clone",
+            "LiveKit Talk · Mega-Room",
         )
     )
     parts.append(
@@ -3007,20 +3016,27 @@ def build_cloud_overview() -> str:
             200,
             74,
             "discord",
-            "Discord Ops",
-            "แจ้งเตือน 3 ช่อง",
-            "สรุปงบ · ตัดงบ ฿1,000",
+            "Discord Ops (3 Ch.)",
+            "#critical · #deploys · #trust",
+            "FinOps Guardrail · Daily Margin",
             accent=EDGE_SAFETY,
         )
     )
-    # Helpful compact badge note in empty mid-left space (y=292..382)
+    # Compact mode summary in mid-left slot (y=288..384)
     parts.append(
-        '<rect x="34" y="294" width="200" height="86" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>'
+        '<rect x="34" y="288" width="200" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>'
     )
-    parts.append('<text x="46" y="314" class="f-sec">5 PLAY MODES · 1 ENGINE</text>')
-    parts.append('<text x="46" y="334" class="f-sub">• Party (3 + 64) · Online</text>')
-    parts.append('<text x="46" y="352" class="f-sub">• Solo 100+ ตอน · Studio</text>')
-    parts.append('<text x="46" y="370" class="f-sub">• Live Talk (WebRTC EXT)</text>')
+    parts.append('<text x="46" y="307" class="f-sec">6 MODES · 1 CLOUD ENGINE</text>')
+    parts.append(
+        '<text x="46" y="326" class="f-sub">• Party (3–64+) · Online/Duo</text>'
+    )
+    parts.append(
+        '<text x="46" y="343" class="f-sub">• Solo 100+ Ep (GCS $0 Cache)</text>'
+    )
+    parts.append(
+        '<text x="46" y="360" class="f-sub">• Creator Studio · Live Talk</text>'
+    )
+    parts.append('<text x="46" y="377" class="f-sub">• Mega-Room (5,000+ HLL)</text>')
 
     # --- COL 2: GOOGLE CLOUD PLATFORM HERO ZONE (x=328..882, w=554, y=18..496) ---
     parts.append(
@@ -3030,7 +3046,7 @@ def build_cloud_overview() -> str:
             554,
             478,
             "2. GOOGLE CLOUD PLATFORM (CORE)",
-            "asia-southeast1 · $0 Idle",
+            "asia-southeast1 · $300 Credit · $0 Idle",
             Z_GCP,
             icon="gcp",
         )
@@ -3041,11 +3057,11 @@ def build_cloud_overview() -> str:
             344,
             74,
             522,
-            78,
+            80,
             "gcp-run",
             "Cloud Run · Web & API (ep-web / ep-api)",
-            "React 19 + Hono Node 24 · Built-in GFE HTTPS · 5,000 conn",
-            "1-Sub SSE · EVALSHA Lua · Stripe Live · Web Push VAPID · 300/IP",
+            "React 19 + Hono Node 24 · Built-in GFE HTTPS · API_ROLE=realtime|studio",
+            "5,000 conn · 1-Sub SSE · Outbox · MetricsBuffer · Web Push VAPID · 300/IP",
             accent=EDGE_CRIT,
             badge="0..20",
         )
@@ -3054,24 +3070,24 @@ def build_cloud_overview() -> str:
     parts.append(
         card(
             344,
-            186,
+            184,
             248,
-            84,
+            82,
             "gcs",
             "Cloud Storage (GCS)",
             "Direct Signed PUT (1 MB)",
-            "คลิป 24h · 3× TTS · แคช Solo $0",
+            "Solo Voice/Art $0 Cache · 24h TTL",
         )
     )
     parts.append(
         card(
             618,
-            186,
+            184,
             248,
-            84,
+            82,
             "pubsub",
             "Cloud Pub/Sub (OIDC)",
-            "คิวส่งงาน AI แบบ Async",
+            "Async AI & Event Bus",
             "Push 0→20 + DLQ 5× + Eventarc",
             accent=EDGE_CRIT,
         )
@@ -3080,18 +3096,18 @@ def build_cloud_overview() -> str:
     parts.append(
         card(
             344,
-            304,
+            302,
             522,
             80,
             "python",
             "Cloud Run · Serverless AI Worker (ep-worker-http)",
-            "3× LLM + 3× Parallel TTS (ThreadPool) + Thai M_det (ProcessPool)",
-            "80 เทิร์นพร้อมกัน (20×4) · พิสูจน์สเกล 0→7 ใน <9s · Private OIDC",
+            "ThreadPool (3× LLM + 3× Parallel TTS) + ProcessPool (Thai NLP GIL Bypass)",
+            "80 Concurrent Turns (20×4) · Verified 0→7 Scale in <9s · Private OIDC (403)",
             accent="#EA580C",
             badge="0..20 · $0 IDLE",
         )
     )
-    # Box 5: CI/CD + Secret Manager + Ops Function
+    # Box 5: CI/CD + Migrate Job + Secret Manager + Ops Function
     parts.append(
         card(
             344,
@@ -3099,11 +3115,11 @@ def build_cloud_overview() -> str:
             522,
             74,
             "gcp-fn",
-            "Cloud Build · Secret Manager · Cloud Fn Gen 2 (ops-fn)",
-            "Auto-Migrate Job · Canary Smoke Gate · Artifact Registry · Trivy 0/0",
-            "ตัดงบหยุด VM ที่ ฿1,000 อัตโนมัติ + GCS Monthly Billing Dedupe (0.48s)",
+            "Cloud Build · Migrate Job · Secret Mgr · Cloud Fn Gen 2",
+            "26 SQL Auto-Migrate · Canary Gate · Artifact Registry · Trivy 0/0 · Terraform 95+",
+            "ops-fn v3: GCS Monthly Dedupe (0.48s) · Budget Guardrail · GCE VM Auto-Stop",
             accent=EDGE_SAFETY,
-            badge="CAP ฿1K",
+            badge="FINOPS",
         )
     )
 
@@ -3113,9 +3129,9 @@ def build_cloud_overview() -> str:
             962,
             18,
             278,
-            242,
-            "3. STATE & DB",
-            "Singapore TLS",
+            244,
+            "3. DATA TIER",
+            "Singapore TLS · Portable",
             Z_SLATE,
             icon="database",
         )
@@ -3125,34 +3141,34 @@ def build_cloud_overview() -> str:
             976,
             74,
             250,
-            76,
+            78,
             "upstash",
             "Upstash Redis",
-            "FSM · Lua (-85–95%) · SSE",
-            "TLS <10ms · No Eviction",
+            "1-RTT Lua (-85–95%) · 1-Sub SSE",
+            "roomShardRouter + HLL · Lease",
             accent=EDGE_CRIT,
         )
     )
     parts.append(
         card(
             976,
-            168,
+            170,
             250,
-            76,
+            78,
             "neon",
             "Neon PostgreSQL 16",
-            "26 Migrations · FORCE RLS",
-            "Auth · Matches · Coins · VIP",
+            "PgBouncer · FORCE RLS (26)",
+            "Outbox (026) · MetricsBuffer",
         )
     )
 
     parts.append(
         zone(
             962,
+            280,
             278,
-            278,
-            218,
-            "4. EXTERNAL AI & SAAS",
+            216,
+            "4. AI, MEDIA & SAAS",
             "Outbound HTTPS",
             Z_SLATE,
             icon="openrouter",
@@ -3166,7 +3182,7 @@ def build_cloud_overview() -> str:
             70,
             "openrouter",
             "OpenRouter · Soniox",
-            "4-Tier LLM · STT & 3× TTS",
+            "4-Tier LLM + CB · STT/TTS/Clone",
             accent=EDGE_CRIT,
         )
     )
@@ -3177,31 +3193,31 @@ def build_cloud_overview() -> str:
             250,
             68,
             "stripe",
-            "Stripe Live · LiveKit",
-            "PromptPay/USD · WebRTC EXT",
+            "LiveKit · Stripe Live",
+            "Discord-Stage · PromptPay/PPP",
             dashed=True,
             badge="EXT",
         )
     )
 
-    # --- BOTTOM VERIFIED SLO & FINOPS BAR (y=512..562) ---
+    # --- BOTTOM VERIFIED SLO & INFRA BAR (y=512..562) ---
     parts.append(
         '<rect x="20" y="512" width="1220" height="48" rx="10" fill="#0F172A"/>'
     )
     parts.append(embed_color_icon("terraform", 34, 526, 20))
     parts.append(
         '<text x="64" y="540" class="f-bar-w">'
-        "Terraform IaC (95+ Resources) · 4 Least-Privilege IAM SAs · Trivy 0/0 · k6 534 VU (0.00% 5xx) · Prod Burst p95 368.6 ms · Verified 0→7 Auto-Scale"
+        "Terraform IaC (95+ Resources · Gated Cloud CDN/Armor) · 4 IAM SAs · k6 534 VU (0% 5xx) · Prod Burst p95 368.6 ms · Verified 0→7 Auto-Scale (&lt;9s)"
         "</text>"
     )
 
     # ==========================================================================
     # CLEAN CONNECTORS (DRAWN LAST -> ZERO CROSSINGS, CRISP ARROWHEADS!)
     # ==========================================================================
-    # 1. Host <-> Cloud Run Web & API (straight y=113)
+    # 1. Web PWA <-> Cloud Run Web & API (straight y=114)
     connectors.append(
         edge(
-            [(234, 113), (342, 113)],
+            [(234, 114), (342, 114)],
             color=EDGE_CRIT,
             width=1.8,
             start_marker="arr-c",
@@ -3209,13 +3225,13 @@ def build_cloud_overview() -> str:
         )
     )
     connectors.append(
-        edge_pill(288, 94, "HTTPS · SSE", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+        edge_pill(288, 95, "HTTPS · SSE", bg=EDGE_CRIT, fg="#FFFFFF", border="")
     )
 
-    # 2. Mobile -> Cloud Run Web & API (clean elbow in 80px gutter x=288 -> y=134)
+    # 2. Studio & Live -> Cloud Run Web & API (clean elbow in 80px gutter x=288 -> y=135)
     connectors.append(
         edge(
-            [(234, 206), (288, 206), (288, 134), (342, 134)],
+            [(234, 204), (288, 204), (288, 135), (342, 135)],
             color=EDGE_SYNC,
             width=1.6,
             end_marker="arr-s",
@@ -3223,7 +3239,7 @@ def build_cloud_overview() -> str:
         )
     )
 
-    # 3. Mobile -> GCS (straight y=234, red dashed Signed PUT)
+    # 3. Studio/Players -> GCS (straight y=234, red dashed Signed PUT)
     connectors.append(
         edge(
             [(234, 234), (342, 234)],
@@ -3254,7 +3270,7 @@ def build_cloud_overview() -> str:
     # 5. Internal GCP: Cloud Run API -> Pub/Sub (straight down x=742)
     connectors.append(
         edge(
-            [(742, 152), (742, 184)],
+            [(742, 154), (742, 182)],
             color=EDGE_CRIT,
             width=1.7,
             end_marker="arr-c",
@@ -3263,19 +3279,19 @@ def build_cloud_overview() -> str:
     # 6. Internal GCP: Pub/Sub -> AI Worker (straight down x=742, OIDC Push)
     connectors.append(
         edge(
-            [(742, 270), (742, 302)],
+            [(742, 266), (742, 300)],
             color=EDGE_CRIT,
             width=1.8,
             end_marker="arr-c",
         )
     )
     connectors.append(
-        edge_pill(742, 286, "OIDC Push 0→20", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+        edge_pill(742, 283, "OIDC Push 0→20", bg=EDGE_CRIT, fg="#FFFFFF", border="")
     )
-    # 7. Internal GCP: AI Worker -> GCS (straight UP x=468, 3x TTS 200 OK!)
+    # 7. Internal GCP: AI Worker -> GCS (straight UP x=468, 3x TTS & Cache)
     connectors.append(
         edge(
-            [(468, 304), (468, 272)],
+            [(468, 302), (468, 268)],
             color=EDGE_SAFETY,
             width=1.6,
             dashed=True,
@@ -3284,14 +3300,14 @@ def build_cloud_overview() -> str:
     )
     connectors.append(
         edge_pill(
-            468, 288, "3× TTS (200 OK)", bg="#FEF2F2", fg="#DC2626", border="#FECACA"
+            468, 285, "3× TTS & Cache", bg="#FEF2F2", fg="#DC2626", border="#FECACA"
         )
     )
 
-    # 8. Cloud Run Web/API <-> Upstash Redis (straight y=111)
+    # 8. Cloud Run Web/API <-> Upstash Redis (straight y=112)
     connectors.append(
         edge(
-            [(866, 111), (974, 111)],
+            [(866, 112), (974, 112)],
             color=EDGE_CRIT,
             width=1.8,
             start_marker="arr-c",
@@ -3299,13 +3315,13 @@ def build_cloud_overview() -> str:
         )
     )
     connectors.append(
-        edge_pill(922, 92, "TLS <10ms", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+        edge_pill(922, 93, "TLS <10ms", bg=EDGE_CRIT, fg="#FFFFFF", border="")
     )
 
-    # 9. Cloud Run Web/API -> Neon PG (clean elbow in 80px gutter x=922 -> y=206)
+    # 9. Cloud Run Web/API -> Neon PG (clean elbow in 80px gutter x=922 -> y=208)
     connectors.append(
         edge(
-            [(866, 134), (922, 134), (922, 206), (974, 206)],
+            [(866, 136), (922, 136), (922, 208), (974, 208)],
             color=EDGE_SYNC,
             width=1.6,
             end_marker="arr-s",
@@ -3313,7 +3329,7 @@ def build_cloud_overview() -> str:
         )
     )
 
-    # 10. Cloud Run AI Worker <-> OpenRouter · Soniox (clean straight-ish y=354)
+    # 10. Cloud Run AI Worker <-> OpenRouter · Soniox (straight y=354)
     connectors.append(
         edge(
             [(866, 354), (974, 354)],
@@ -3327,7 +3343,7 @@ def build_cloud_overview() -> str:
         edge_pill(922, 334, "4-Tier AI", bg=EDGE_CRIT, fg="#FFFFFF", border="")
     )
 
-    # 11. AI Worker / API <-> Stripe & LiveKit (dashed y=444 from Ops/GCP boundary to Stripe/LiveKit)
+    # 11. GCP Boundary <-> LiveKit & Stripe (dashed y=444)
     connectors.append(
         edge(
             [(882, 444), (974, 444)],
@@ -3338,13 +3354,545 @@ def build_cloud_overview() -> str:
         )
     )
     connectors.append(
-        edge_pill(922, 424, "Pay · WSS", bg="#FFFFFF", fg="#475569", border="#CBD5E1")
+        edge_pill(922, 424, "Stage · Pay", bg="#FFFFFF", fg="#475569", border="#CBD5E1")
     )
 
     return wrap_svg(
         1260,
         578,
-        "Excuse Podium V3 Simple All-in-One Cloud Architecture Overview (v1.3.0)",
+        "Excuse Podium V3 Complete All-in-One Cloud Architecture Overview (v1.3.0)",
+        "\n  ".join(parts + connectors),
+    )
+
+
+# ==============================================================================
+# 11. STAFF-SWE SCALING TECHNIQUES: BEFORE VS AFTER (4 PILLARS)
+# ==============================================================================
+def build_scale_techniques() -> str:
+    parts: list[str] = []
+
+    def pillar_box(
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        icon: str,
+        title: str,
+        tag: str,
+        accent: str,
+        bg_zone: tuple[str, str, str],
+        before: str,
+        after_lines: list[tuple[str, str]],
+        gain: str,
+    ) -> str:
+        out: list[str] = []
+        out.append(zone(x, y, w, h, title, tag, bg_zone, icon=icon))
+        # Before (Naive) strip
+        out.append(
+            f'<rect x="{x + 14}" y="{y + 52}" width="{w - 28}" height="34" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>'
+        )
+        out.append(
+            f'<rect x="{x + 22}" y="{y + 60}" width="58" height="18" rx="9" fill="#DC2626"/>'
+        )
+        out.append(
+            f'<text x="{x + 51}" y="{y + 72.5}" text-anchor="middle" class="f-pill">แบบเดิม</text>'
+        )
+        out.append(
+            f'<text x="{x + 88}" y="{y + 73}" class="f-sub">{html.escape(before)}</text>'
+        )
+        # After (Staff-SWE Techniques) card
+        out.append(
+            f'<rect x="{x + 14}" y="{y + 94}" width="{w - 28}" height="{h - 144}" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>'
+        )
+        out.append(
+            f'<rect x="{x + 14}" y="{y + 94}" width="4.5" height="{h - 144}" rx="2.2" fill="{accent}"/>'
+        )
+        cy = y + 114
+        for lead, desc in after_lines:
+            out.append(
+                f'<text x="{x + 28}" y="{cy}" class="f-title">▸ {html.escape(lead)}</text>'
+            )
+            out.append(
+                f'<text x="{x + 40}" y="{cy + 15}" class="f-sub">{html.escape(desc)}</text>'
+            )
+            cy += 34
+        # Bottom Gain Pill
+        out.append(
+            f'<rect x="{x + 14}" y="{y + h - 42}" width="{w - 28}" height="30" rx="8" fill="#0F172A"/>'
+        )
+        out.append(
+            f'<text x="{x + w / 2}" y="{y + h - 23}" text-anchor="middle" class="f-bar-w">{html.escape(gain)}</text>'
+        )
+        return "\n  ".join(out)
+
+    # Top-Left: Compute & Async Worker Auto-Scale
+    parts.append(
+        pillar_box(
+            18,
+            14,
+            596,
+            246,
+            "gcp-run",
+            "1. COMPUTE & ASYNC WORKER AUTO-SCALE",
+            "Cloud Run + Pub/Sub OIDC",
+            EDGE_CRIT,
+            Z_GCP,
+            "VM เดี่ยวรับงาน AI ตรงใน API → ค้างที่ ~5 ห้อง + จ่ายไฟ 24 ชม.",
+            [
+                (
+                    "Stateless Edge 0..20 + API_ROLE Split",
+                    "แยกโหลด realtime (Party/SSE) ออกจาก studio (แต่งเรื่อง/วาดรูป/โคลนเสียง)",
+                ),
+                (
+                    "Private Pub/Sub OIDC Push Worker (0..20)",
+                    "ThreadPool (3× LLM + 3× TTS) + ProcessPool (Thai NLP หนี GIL) + DLQ 5×",
+                ),
+            ],
+            "ผลลัพธ์: สเกลจริง 0→7 ใน <9s · 5,000 conn · 80 เทิร์นพร้อมกัน · $0 Idle",
+        )
+    )
+
+    # Top-Right: Redis Real-Time & Mega-Room Scaling
+    parts.append(
+        pillar_box(
+            626,
+            14,
+            596,
+            246,
+            "upstash",
+            "2. REDIS CONCURRENCY & MEGA-ROOM FAN-OUT",
+            "Upstash TLS <10ms",
+            "#DC2626",
+            Z_PROX,
+            "ยิง Redis 6–10 RTT/ครั้ง + เปิด Sub แยกทุก User → แย่งโควตา & คอขวดที่ 100 คน",
+            [
+                (
+                    "1-RTT EVALSHA Lua + 1-Sub-Per-Instance SSE",
+                    "ลดคำสั่ง Redis 85–95%, กัน Race Condition 0%, ใช้ Sub แค่ O(เครื่อง) ไม่ใช่ O(คน)",
+                ),
+                (
+                    "roomShardRouter + HyperLogLog Audience Plane",
+                    "แยก Stage ออกจาก Audience + นับผู้ชม 5,000+ ด้วย RAM คงที่ O(1) + ZSET Timer",
+                ),
+            ],
+            "ผลลัพธ์: ลดคำสั่ง Redis -95% · k6 534 VU (0% 5xx) · พร้อมรับ 5,000+ ผู้ชม/ห้อง",
+        )
+    )
+
+    # Bottom-Left: PostgreSQL Integrity & Write Scaling
+    parts.append(
+        pillar_box(
+            18,
+            274,
+            596,
+            246,
+            "neon",
+            "3. POSTGRESQL WRITE SCALING & INTEGRITY",
+            "Neon PG 16 · 26 Migrations",
+            "#059669",
+            Z_SLATE,
+            "เขียน DB ตรงทุกคลิก + ไม่มี Pooling → Connection เต็ม & เหรียญ/Stripe หลุดตอนพัง",
+            [
+                (
+                    "PgBouncer Pooling + Write-Behind metricsBuffer",
+                    "รวมยอดสถิติการเล่น/ฟีดเป็น Batch ก่อนลง DB ลด Write IOPS มหาศาล",
+                ),
+                (
+                    "Transactional Outbox (026) + FORCE RLS CI Gate",
+                    "รับประกัน Event เหรียญ/Stripe/Push ไม่หาย 100% + แยกสิทธิ์ข้อมูลระดับแถว",
+                ),
+            ],
+            "ผลลัพธ์: เหรียญ/Stripe ปลอดภัย 100% (Auto-Refund) · รองรับ Solo 2,000+ พร้อมกัน",
+        )
+    )
+
+    # Bottom-Right: Storage, Solo $0 Cache & Multi-Language (i18n) Scale
+    parts.append(
+        pillar_box(
+            626,
+            274,
+            596,
+            246,
+            "gcs",
+            "4. STORAGE, SOLO $0 CACHE & LAZY i18n SCALE",
+            "GCS + Vite Code-Split",
+            "#7C3AED",
+            Z_SLATE,
+            "อัปเสียงผ่าน API RAM + พากย์ซ้ำทุกผู้เล่น + ยัดทุกภาษาลง JS ไฟล์เดียว",
+            [
+                (
+                    "Direct GCS Signed PUT (1 MB) + Content-Addressed Cache",
+                    "ไฟล์เสียงเข้า GCS ตรงไม่กิน RAM API · เสียง/รูป Solo 100+ ตอนพากย์ครั้งเดียวใช้ซ้ำฟรี",
+                ),
+                (
+                    "Lazy-Loaded i18n (19 KB gz/ภาษา) + Web Push VAPID",
+                    "โหลดภาษาตามจริง (TH/EN/อนาคต) ไม่ทำให้เว็บอืด + แยก Bundle ตามโหมดเกม",
+                ),
+            ],
+            "ผลลัพธ์: Solo เล่นซ้ำจ่าย AI $0 · API RAM เบา · เพิ่มกี่ภาษาเว็บยังโหลดไว 19 KB",
+        )
+    )
+
+    return wrap_svg(
+        1240,
+        536,
+        "Excuse Podium V3 Staff-SWE Scaling Techniques: Before vs After (4 Pillars)",
+        "\n  ".join(parts),
+    )
+
+
+# ==============================================================================
+# 12. DISCORD-STAGE HYBRID AUDIO & 4-TIER ALGORITHMIC COST FUNNEL
+# ==============================================================================
+def build_discord_stage_cost() -> str:
+    parts: list[str] = []
+    connectors: list[str] = []
+
+    # --- LEFT ZONE: DISCORD-STAGE HYBRID AUDIO (x=18..620, w=602, y=14..468) ---
+    parts.append(
+        zone(
+            18,
+            14,
+            602,
+            454,
+            "A. DISCORD-STAGE HYBRID AUDIO ALGORITHM (discordStage.ts)",
+            "Cuts Live Bandwidth ~20× (-95%)",
+            Z_GCP,
+            icon="radio",
+        )
+    )
+    # Input node
+    parts.append(
+        card(
+            36,
+            68,
+            566,
+            64,
+            "audio-lines",
+            "Live Talk / Mega-Room Participants (1 → 10,000+ Users)",
+            "resolveLiveAudioTransport(participantCount, isSpeaker, broadcastMode)",
+            accent=EDGE_CRIT,
+            badge="ROUTER",
+        )
+    )
+    # Decision pill center
+    parts.append(
+        '<rect x="174" y="152" width="290" height="32" rx="16" fill="#0F172A"/>'
+    )
+    parts.append(
+        '<text x="319" y="172" text-anchor="middle" class="f-bar-w">Threshold Check: Speaker หรือ คน ≤ 50?</text>'
+    )
+    # Two branches
+    parts.append(
+        card(
+            36,
+            218,
+            268,
+            116,
+            "mic",
+            "On-Stage · LiveKit WebRTC",
+            "Speakers + AI Agent (≤ 50 คน)",
+            "ความหน่วงต่ำ <300ms · คุยโต้ตอบสด 2 ทาง",
+            accent=EDGE_CRIT,
+            badge="LOW LATENCY",
+        )
+    )
+    parts.append(
+        card(
+            334,
+            218,
+            268,
+            116,
+            "server",
+            "Audience · LL-HLS via CDN",
+            "Passive Listeners (> 50 → 10,000+)",
+            "Sync 2.5–6s · ทะลุเพดาน WebRTC 100 คน",
+            accent="#059669",
+            badge="~20× CHEAPER",
+        )
+    )
+    # Before vs After Comparison Box (bottom-left)
+    parts.append(
+        '<rect x="36" y="352" width="566" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>'
+    )
+    parts.append(
+        '<text x="52" y="374" class="f-title">เทียบแบบเดิม (All-WebRTC) vs Discord-Stage Pattern</text>'
+    )
+    parts.append(
+        '<text x="52" y="395" class="f-sub">• แบบเดิม: ยัดทุกคนเข้า WebRTC SFU → ตันที่ 100 คน/ห้อง + ค่า Egress แพงตามจำนวนผู้ฟัง</text>'
+    )
+    parts.append(
+        '<text x="52" y="414" class="f-sub">• แบบใหม่: เฉพาะคนพูดอยู่บน SFU + ผู้ฟังหลักพันรับ LL-HLS Cache → ลดต้นทุน ~95% (~20×)</text>'
+    )
+    parts.append(
+        '<text x="52" y="434" class="f-title" fill="#059669">✓ มี liveMeterLease + dailySpend กันค้างสายและเผาเครดิตอัตโนมัติ</text>'
+    )
+
+    # Connectors inside Left Zone
+    connectors.append(
+        edge([(319, 132), (319, 150)], color=EDGE_CRIT, width=1.8, end_marker="arr-c")
+    )
+    connectors.append(
+        edge(
+            [(240, 184), (240, 200), (170, 200), (170, 216)],
+            color=EDGE_CRIT,
+            width=1.8,
+            end_marker="arr-c",
+            radius=6,
+        )
+    )
+    connectors.append(
+        edge_pill(170, 200, "YES (≤50)", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+    connectors.append(
+        edge(
+            [(398, 184), (398, 200), (468, 200), (468, 216)],
+            color="#059669",
+            width=1.8,
+            end_marker="arr-s",
+            radius=6,
+        )
+    )
+    connectors.append(
+        edge_pill(468, 200, "NO (>50)", bg="#059669", fg="#FFFFFF", border="")
+    )
+
+    # --- RIGHT ZONE: 4-TIER ALGORITHMIC COST FUNNEL (x=638..1222, w=584, y=14..468) ---
+    parts.append(
+        zone(
+            638,
+            14,
+            584,
+            454,
+            "B. 4-TIER ALGORITHMIC COST FUNNEL (T0 → T3)",
+            "Stretch $300 GCP Credits",
+            Z_PROX,
+            icon="coins",
+        )
+    )
+    tiers = [
+        (
+            "cpu",
+            "T0 · Local Deterministic Engine (Zero AI Call)",
+            "FSM · กฎการ์ด · Thai NLP M_det · Stock Fallback รันในโค้ดล้วน",
+            "$0 / CALL",
+            "#0F172A",
+        ),
+        (
+            "gcs",
+            "T1 · Content-Addressed GCS Audio & Art Cache",
+            "Solo 100+ ตอน & เสียงพากย์สร้างครั้งเดียว คนที่ 2–10,000 โหลดฟรี",
+            "$0 REPEAT",
+            "#059669",
+        ),
+        (
+            "sparkles",
+            "T2 · Targeted Flash-Lite + Circuit Breaker (L0→L2)",
+            "Parallel 3× Flash-Lite + Overlapped Pipeline + 4-Tier Failover + Lease Cap",
+            "-70% COST",
+            EDGE_CRIT,
+        ),
+        (
+            "gcp-run",
+            "T3 · Zero-Idle Serverless + Built-in GFE + FinOps Fn",
+            "Cloud Run 0..20 + GFE ฟรี (ประหยัด ~฿630/ด.) + หยุด VM อัตโนมัติ + Dedupe 0.48s",
+            "$0 IDLE",
+            "#DC2626",
+        ),
+    ]
+    ty = 68
+    for icon, title, sub, pill_txt, accent in tiers:
+        parts.append(
+            f'<rect x="656" y="{ty + 2.5}" width="548" height="72" rx="10" fill="#0F172A" fill-opacity="0.05"/>'
+        )
+        parts.append(
+            f'<rect x="656" y="{ty}" width="548" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>'
+        )
+        parts.append(
+            f'<rect x="656" y="{ty}" width="4.5" height="72" rx="2.2" fill="{accent}"/>'
+        )
+        parts.append(
+            f'<rect x="670" y="{ty + 18}" width="36" height="36" rx="8" fill="#F1F5F9"/>'
+        )
+        parts.append(embed_color_icon(icon, 677, ty + 25, 22))
+        parts.append(
+            f'<text x="716" y="{ty + 30}" class="f-title">{html.escape(title)}</text>'
+        )
+        parts.append(
+            f'<text x="716" y="{ty + 49}" class="f-sub">{html.escape(sub)}</text>'
+        )
+        parts.append(
+            f'<rect x="1104" y="{ty + 23}" width="88" height="24" rx="12" fill="{accent}"/>'
+        )
+        parts.append(
+            f'<text x="1148" y="{ty + 38.5}" text-anchor="middle" class="f-pill">{html.escape(pill_txt)}</text>'
+        )
+        ty += 82
+
+    # Bottom summary bar inside Right Zone
+    parts.append(
+        '<rect x="656" y="400" width="548" height="50" rx="10" fill="#0F172A"/>'
+    )
+    parts.append(
+        '<text x="930" y="421" text-anchor="middle" class="f-bar-w">'
+        "บริหารเครดิต $300 GCP ให้อยู่ได้หลายเดือน: ไม่เสียค่า Cloud SQL / GLB / VM 24 ชม."
+        "</text>"
+    )
+    parts.append(
+        '<text x="930" y="439" text-anchor="middle" class="f-sub-w">'
+        "Terraform Budget Guardrail + Cloud Fn v3 Dedupe (0.48s) + 3-Channel Discord Margin Report"
+        "</text>"
+    )
+
+    return wrap_svg(
+        1240,
+        482,
+        "Excuse Podium V3 Discord-Stage Hybrid Audio & 4-Tier Algorithmic Cost Funnel",
+        "\n  ".join(parts + connectors),
+    )
+
+
+# ==============================================================================
+# 13. NEXT-STAGE SCALE ROADMAP: LIVE v1.3.0 -> 10K -> 100K+ USERS
+# ==============================================================================
+def build_future_scale_roadmap() -> str:
+    parts: list[str] = []
+    connectors: list[str] = []
+
+    stages = [
+        (
+            18,
+            "STAGE 1 · LIVE NOW (v1.3.0)",
+            "500 – 2,000+ Concurrent",
+            Z_SLATE,
+            "#334155",
+            [
+                (
+                    "gcp-run",
+                    "Edge & Media",
+                    "Built-in GFE HTTPS + GCS Signed PUT",
+                    "Terraform flag enable_cloud_lb พร้อมเปิด",
+                ),
+                (
+                    "python",
+                    "Compute & Workers",
+                    "Cloud Run Edge 0..20 + Worker OIDC 0..20",
+                    "20 vCPU Trial Quota · 80 เทิร์นพร้อมกัน",
+                ),
+                (
+                    "database",
+                    "Data & Real-Time",
+                    "Upstash Redis + Neon PG (PgBouncer/RLS)",
+                    "1-RTT Lua · 1-Sub SSE · roomShardRouter พร้อม",
+                ),
+                (
+                    "bell",
+                    "Live Audio & Ops",
+                    "Discord-Stage Router + W3C traceparent",
+                    "Cloud Build Canary + Discord 3-Ch Ops",
+                ),
+            ],
+        ),
+        (
+            428,
+            "STAGE 2 · GROWTH (10K+ USERS)",
+            "Zero-Code Config Upgrades",
+            Z_GCP,
+            EDGE_CRIT,
+            [
+                (
+                    "shield",
+                    "Edge CDN + WAF + R2",
+                    "เปิด Cloud CDN + Cloud Armor (enable_cloud_lb)",
+                    "หรือ Cloudflare Free + R2 ($0 Egress) สำหรับสื่อ",
+                ),
+                (
+                    "kubernetes",
+                    "Split API & KEDA Fleet",
+                    "แยก Deploy ep-api-realtime vs ep-api-studio",
+                    "ขอขยาย 100+ vCPU หรือเปิด Hybrid K3s+KEDA (>300/วัน)",
+                ),
+                (
+                    "upstash",
+                    "Sharded Redis + Read Replicas",
+                    "Multi-Cell Redis (Shard 0..K) via roomShardRouter",
+                    "Neon/PG Read Replicas สำหรับ Catalog/Feed + Partition",
+                ),
+                (
+                    "radio",
+                    "LL-HLS Egress + OpenTelemetry",
+                    "LiveKit Egress → CDN LL-HLS (10,000+ ผู้ฟัง)",
+                    "Full OTel Distributed Traces (Browser→LLM)",
+                ),
+            ],
+        ),
+        (
+            838,
+            "STAGE 3 · GLOBAL (100K+ USERS)",
+            "Multi-Region Cloud Platform",
+            Z_PROX,
+            "#EA580C",
+            [
+                (
+                    "languages",
+                    "Global Edge & Multi-Locale",
+                    "Anycast Edge CDN + Origin Shield + Multi-i18n",
+                    "โหลดภาษาเพิ่มได้ไม่จำกัด (19 KB/Locale)",
+                ),
+                (
+                    "cpu",
+                    "Multi-Region Serverless + GPU",
+                    "Active-Active Cloud Run (SEA / JP / US)",
+                    "Dedicated AI Gateway + Self-Host TTS GPU Pool",
+                ),
+                (
+                    "neon",
+                    "Geo-Sharded Cells & Analytics",
+                    "Cell-Based Redis + Multi-Region PG Replicas",
+                    "BigQuery / ClickHouse Event Warehouse จาก Outbox",
+                ),
+                (
+                    "workflow",
+                    "SLO Burn-Rate Auto-Rollback",
+                    "Automated Canary Rollback ตาม p95 / 5xx SLO",
+                    "Dynamic FinOps Per-Room Unit Economics Guard",
+                ),
+            ],
+        ),
+    ]
+
+    for x, title, sub, ztheme, accent, rows in stages:
+        parts.append(zone(x, 14, 384, 444, title, sub, ztheme, icon="workflow"))
+        ry = 66
+        for icon, rtitle, l1, l2 in rows:
+            parts.append(
+                card(
+                    x + 14,
+                    ry,
+                    356,
+                    86,
+                    icon,
+                    rtitle,
+                    l1,
+                    l2,
+                    accent=accent,
+                )
+            )
+            ry += 96
+
+    # Stage transition arrows in gutters x=402..428 and x=812..838
+    for ay in (109, 205, 301, 397):
+        connectors.append(
+            edge([(402, ay), (426, ay)], color=EDGE_CRIT, width=2.0, end_marker="arr-c")
+        )
+        connectors.append(
+            edge([(812, ay), (836, ay)], color="#EA580C", width=2.0, end_marker="arr-s")
+        )
+
+    return wrap_svg(
+        1240,
+        472,
+        "Excuse Podium V3 Next-Stage Scaling Roadmap: Live v1.3.0 to 100K+ Users",
         "\n  ".join(parts + connectors),
     )
 
@@ -3366,6 +3914,9 @@ def main() -> None:
         "arch-cost-breakeven.svg": build_cost_breakeven(),
         "arch-cicd-ops-pipeline.svg": build_cicd_ops_pipeline(),
         "arch-cloud-overview.svg": build_cloud_overview(),
+        "arch-scale-techniques.svg": build_scale_techniques(),
+        "arch-discord-stage-cost.svg": build_discord_stage_cost(),
+        "arch-future-scale-roadmap.svg": build_future_scale_roadmap(),
     }
     for name, content in outputs.items():
         p = ROOT / name

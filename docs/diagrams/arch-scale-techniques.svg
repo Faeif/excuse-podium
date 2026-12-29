@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 536" width="1240" height="536">
+  <title>Excuse Podium V3 Staff-SWE Scaling Techniques: Before vs After (4 Pillars)</title>
+  <defs>
+    <style>
+  .f-zone   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
+  .f-loc    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 500; fill: #64748B; }
+  .f-title  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+  .f-sub    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 500; fill: #475569; }
+  .f-sub2   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 400; fill: #64748B; }
+  .f-pill   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #FFFFFF; }
+  .f-pill-d { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #334155; }
+  .f-ext    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 8.2px; font-weight: 700; fill: #64748B; letter-spacing: 0.05em; }
+  .f-leg    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 500; fill: #334155; }
+  .f-leg-b  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 700; fill: #0F172A; }
+  .f-hdr    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f-bar-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #FFFFFF; }
+  .f-bar-d  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #0F172A; }
+  .f-sub-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 400; fill: #CBD5E1; }
+  .f-sec    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #64748B; letter-spacing: 0.07em; }
+</style>
+    
+  <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#64748B"/>
+  </marker>
+  <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#94A3B8"/>
+  </marker>
+
+  </defs>
+  <rect width="1240" height="536" fill="#FFFFFF"/>
+  <rect x="18" y="14" width="596" height="246" rx="14" fill="#F4F8FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <svg x="32.0" y="26.0" width="16.0" height="16.0" viewBox="0 0 256 231" preserveAspectRatio="xMidYMid meet"><title>Gcp Run</title><path fill="#4285f4" d="M75.39 0a23.1 23.1 0 0 0-19.72 11.76L3.054 102.995a22.96 22.96 0 0 0 0 22.879l52.598 91.997a23.54 23.54 0 0 0 19.719 12.18h105.216a23.46 23.46 0 0 0 19.74-12.12l52.598-91.477a23.44 23.44 0 0 0 3.074-11.61c0-4.004-1.025-8.01-3.074-11.61L200.326 11.76A23.12 23.12 0 0 0 180.606 0z"/><path fill-opacity=".07" d="m236.495 155.027l-36.17 62.905a23.46 23.46 0 0 1-19.739 12.12H140.51l-58.472-58.995l17.238-55.583l-17.238-56.22l17.705 11.893l23.806 24.019l-11.12-35.912l83.375 56.008z"/><path fill="#fff" d="m82.038 59.254l17.705 11.893l13.88 44.618l-13.633 43.278l-17.952 12.014l17.343-55.796zm45.347 19.836l8.593 27.792h32.989zm68.42 36.172l-83.376 55.795l17.343-55.795l-17.343-56.008z"/></svg>
+  <text x="54" y="38" class="f-zone" fill="#1D4ED8">1. COMPUTE &amp; ASYNC WORKER AUTO-SCALE</text>
+  <text x="598" y="38" text-anchor="end" class="f-loc">Cloud Run + Pub/Sub OIDC</text>
+  <line x1="32" y1="50" x2="600" y2="50" stroke="#BFDBFE" stroke-width="0.9"/>
+  <rect x="32" y="66" width="568" height="34" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <rect x="40" y="74" width="58" height="18" rx="9" fill="#DC2626"/>
+  <text x="69" y="86.5" text-anchor="middle" class="f-pill">แบบเดิม</text>
+  <text x="106" y="87" class="f-sub">VM เดี่ยวรับงาน AI ตรงใน API → ค้างที่ ~5 ห้อง + จ่ายไฟ 24 ชม.</text>
+  <rect x="32" y="108" width="568" height="102" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="32" y="108" width="4.5" height="102" rx="2.2" fill="#2563EB"/>
+  <text x="46" y="128" class="f-title">▸ Stateless Edge 0..20 + API_ROLE Split</text>
+  <text x="58" y="143" class="f-sub">แยกโหลด realtime (Party/SSE) ออกจาก studio (แต่งเรื่อง/วาดรูป/โคลนเสียง)</text>
+  <text x="46" y="162" class="f-title">▸ Private Pub/Sub OIDC Push Worker (0..20)</text>
+  <text x="58" y="177" class="f-sub">ThreadPool (3× LLM + 3× TTS) + ProcessPool (Thai NLP หนี GIL) + DLQ 5×</text>
+  <rect x="32" y="218" width="568" height="30" rx="8" fill="#0F172A"/>
+  <text x="316.0" y="237" text-anchor="middle" class="f-bar-w">ผลลัพธ์: สเกลจริง 0→7 ใน &lt;9s · 5,000 conn · 80 เทิร์นพร้อมกัน · $0 Idle</text>
+  <rect x="626" y="14" width="596" height="246" rx="14" fill="#FFFBF5" stroke="#FCD9B6" stroke-width="1.2"/>
+  <svg x="640.0" y="26.0" width="16.0" height="16.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Upstash</title><path fill="#00E9A3" d="M13.803 0c-2.61 0-5.22.995-7.211 2.986c-3.982 3.983-3.982 10.44 0 14.422a5.1 5.1 0 0 0 7.21-7.21L12 12a2.55 2.55 0 0 1-3.605 3.605A7.649 7.649 0 0 1 19.21 4.79l1.803-1.803A10.17 10.17 0 0 0 13.803 0M12 12a2.55 2.55 0 0 1 3.605-3.605A7.649 7.649 0 0 1 4.79 19.21l-1.803 1.803c3.983 3.982 10.44 3.982 14.422 0s3.982-10.44 0-14.422A5.08 5.08 0 0 0 13.803 5.1a5.1 5.1 0 0 0-3.605 8.703z"/></svg>
+  <text x="662" y="38" class="f-zone" fill="#C2410C">2. REDIS CONCURRENCY &amp; MEGA-ROOM FAN-OUT</text>
+  <text x="1206" y="38" text-anchor="end" class="f-loc">Upstash TLS &lt;10ms</text>
+  <line x1="640" y1="50" x2="1208" y2="50" stroke="#FCD9B6" stroke-width="0.9"/>
+  <rect x="640" y="66" width="568" height="34" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <rect x="648" y="74" width="58" height="18" rx="9" fill="#DC2626"/>
+  <text x="677" y="86.5" text-anchor="middle" class="f-pill">แบบเดิม</text>
+  <text x="714" y="87" class="f-sub">ยิง Redis 6–10 RTT/ครั้ง + เปิด Sub แยกทุก User → แย่งโควตา &amp; คอขวดที่ 100 คน</text>
+  <rect x="640" y="108" width="568" height="102" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="640" y="108" width="4.5" height="102" rx="2.2" fill="#DC2626"/>
+  <text x="654" y="128" class="f-title">▸ 1-RTT EVALSHA Lua + 1-Sub-Per-Instance SSE</text>
+  <text x="666" y="143" class="f-sub">ลดคำสั่ง Redis 85–95%, กัน Race Condition 0%, ใช้ Sub แค่ O(เครื่อง) ไม่ใช่ O(คน)</text>
+  <text x="654" y="162" class="f-title">▸ roomShardRouter + HyperLogLog Audience Plane</text>
+  <text x="666" y="177" class="f-sub">แยก Stage ออกจาก Audience + นับผู้ชม 5,000+ ด้วย RAM คงที่ O(1) + ZSET Timer</text>
+  <rect x="640" y="218" width="568" height="30" rx="8" fill="#0F172A"/>
+  <text x="924.0" y="237" text-anchor="middle" class="f-bar-w">ผลลัพธ์: ลดคำสั่ง Redis -95% · k6 534 VU (0% 5xx) · พร้อมรับ 5,000+ ผู้ชม/ห้อง</text>
+  <rect x="18" y="274" width="596" height="246" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <svg x="32.0" y="286.0" width="16.0" height="16.0" viewBox="0 0 256 256" preserveAspectRatio="xMidYMid meet"><title>Neon</title><defs><linearGradient id="ic149_SVGZSjXdboi" x1="100%" x2="12.069%" y1="100%" y2="0%"><stop offset="0%" stop-color="#62f755"/><stop offset="100%" stop-color="#8ff986" stop-opacity="0"/></linearGradient><linearGradient id="ic149_SVGMxAgOWFr" x1="100%" x2="40.603%" y1="100%" y2="76.897%"><stop offset="0%" stop-opacity=".9"/><stop offset="100%" stop-color="#1a1a1a" stop-opacity="0"/></linearGradient></defs><path fill="#00e0d9" d="M0 44.139C0 19.762 19.762 0 44.139 0H211.86C236.238 0 256 19.762 256 44.139v142.649c0 25.216-31.915 36.16-47.388 16.256l-48.392-62.251v75.484c0 21.939-17.784 39.723-39.722 39.723h-76.36C19.763 256 0 236.238 0 211.861zm44.139-8.825a8.817 8.817 0 0 0-8.825 8.818v167.73c0 4.878 3.946 8.831 8.818 8.831h77.688c2.44 0 3.087-1.977 3.087-4.416v-101.22c0-25.222 31.914-36.166 47.395-16.255l48.391 62.243V44.14c0-4.879.455-8.825-4.416-8.825z"/><path fill="url(#ic149_SVGZSjXdboi)" d="M0 44.139C0 19.762 19.762 0 44.139 0H211.86C236.238 0 256 19.762 256 44.139v142.649c0 25.216-31.915 36.16-47.388 16.256l-48.392-62.251v75.484c0 21.939-17.784 39.723-39.722 39.723h-76.36C19.763 256 0 236.238 0 211.861zm44.139-8.825a8.817 8.817 0 0 0-8.825 8.818v167.73c0 4.878 3.946 8.831 8.818 8.831h77.688c2.44 0 3.087-1.977 3.087-4.416v-101.22c0-25.222 31.914-36.166 47.395-16.255l48.391 62.243V44.14c0-4.879.455-8.825-4.416-8.825z"/><path fill="url(#ic149_SVGMxAgOWFr)" fill-opacity=".4" d="M0 44.139C0 19.762 19.762 0 44.139 0H211.86C236.238 0 256 19.762 256 44.139v142.649c0 25.216-31.915 36.16-47.388 16.256l-48.392-62.251v75.484c0 21.939-17.784 39.723-39.722 39.723h-76.36C19.763 256 0 236.238 0 211.861zm44.139-8.825a8.817 8.817 0 0 0-8.825 8.818v167.73c0 4.878 3.946 8.831 8.818 8.831h77.688c2.44 0 3.087-1.977 3.087-4.416v-101.22c0-25.222 31.914-36.166 47.395-16.255l48.391 62.243V44.14c0-4.879.455-8.825-4.416-8.825z"/><path fill="#63f655" d="M211.861 0C236.238 0 256 19.762 256 44.139v142.649c0 25.216-31.915 36.16-47.388 16.256l-48.392-62.251v75.484c0 21.939-17.784 39.723-39.722 39.723a4.41 4.41 0 0 0 4.409-4.409V115.058c0-25.223 31.914-36.167 47.395-16.256l48.391 62.243V8.825c0-4.871-3.953-8.825-8.832-8.825"/></svg>
+  <text x="54" y="298" class="f-zone" fill="#334155">3. POSTGRESQL WRITE SCALING &amp; INTEGRITY</text>
+  <text x="598" y="298" text-anchor="end" class="f-loc">Neon PG 16 · 26 Migrations</text>
+  <line x1="32" y1="310" x2="600" y2="310" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="32" y="326" width="568" height="34" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <rect x="40" y="334" width="58" height="18" rx="9" fill="#DC2626"/>
+  <text x="69" y="346.5" text-anchor="middle" class="f-pill">แบบเดิม</text>
+  <text x="106" y="347" class="f-sub">เขียน DB ตรงทุกคลิก + ไม่มี Pooling → Connection เต็ม &amp; เหรียญ/Stripe หลุดตอนพัง</text>
+  <rect x="32" y="368" width="568" height="102" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="32" y="368" width="4.5" height="102" rx="2.2" fill="#059669"/>
+  <text x="46" y="388" class="f-title">▸ PgBouncer Pooling + Write-Behind metricsBuffer</text>
+  <text x="58" y="403" class="f-sub">รวมยอดสถิติการเล่น/ฟีดเป็น Batch ก่อนลง DB ลด Write IOPS มหาศาล</text>
+  <text x="46" y="422" class="f-title">▸ Transactional Outbox (026) + FORCE RLS CI Gate</text>
+  <text x="58" y="437" class="f-sub">รับประกัน Event เหรียญ/Stripe/Push ไม่หาย 100% + แยกสิทธิ์ข้อมูลระดับแถว</text>
+  <rect x="32" y="478" width="568" height="30" rx="8" fill="#0F172A"/>
+  <text x="316.0" y="497" text-anchor="middle" class="f-bar-w">ผลลัพธ์: เหรียญ/Stripe ปลอดภัย 100% (Auto-Refund) · รองรับ Solo 2,000+ พร้อมกัน</text>
+  <rect x="626" y="274" width="596" height="246" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <svg x="640.0" y="286.0" width="16.0" height="16.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Gcs</title><path fill="#4285F4" d="M24 2.4v8.4h-2.4V2.4zM0 10.8h2.4V2.4H0zm3-8.4h18v8.4H3zm12.6 4.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 0 0-3.6 0m-10.8.6H12V6H4.8zm16.8 14.4H24v-8.4h-2.4zM0 21.6h2.4v-8.4H0zm3-8.4h18v8.4H3zm12.6 4.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 0 0-3.6 0M4.8 18H12v-1.2H4.8z"/></svg>
+  <text x="662" y="298" class="f-zone" fill="#334155">4. STORAGE, SOLO $0 CACHE &amp; LAZY i18n SCALE</text>
+  <text x="1206" y="298" text-anchor="end" class="f-loc">GCS + Vite Code-Split</text>
+  <line x1="640" y1="310" x2="1208" y2="310" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="640" y="326" width="568" height="34" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <rect x="648" y="334" width="58" height="18" rx="9" fill="#DC2626"/>
+  <text x="677" y="346.5" text-anchor="middle" class="f-pill">แบบเดิม</text>
+  <text x="714" y="347" class="f-sub">อัปเสียงผ่าน API RAM + พากย์ซ้ำทุกผู้เล่น + ยัดทุกภาษาลง JS ไฟล์เดียว</text>
+  <rect x="640" y="368" width="568" height="102" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="640" y="368" width="4.5" height="102" rx="2.2" fill="#7C3AED"/>
+  <text x="654" y="388" class="f-title">▸ Direct GCS Signed PUT (1 MB) + Content-Addressed Cache</text>
+  <text x="666" y="403" class="f-sub">ไฟล์เสียงเข้า GCS ตรงไม่กิน RAM API · เสียง/รูป Solo 100+ ตอนพากย์ครั้งเดียวใช้ซ้ำฟรี</text>
+  <text x="654" y="422" class="f-title">▸ Lazy-Loaded i18n (19 KB gz/ภาษา) + Web Push VAPID</text>
+  <text x="666" y="437" class="f-sub">โหลดภาษาตามจริง (TH/EN/อนาคต) ไม่ทำให้เว็บอืด + แยก Bundle ตามโหมดเกม</text>
+  <rect x="640" y="478" width="568" height="30" rx="8" fill="#0F172A"/>
+  <text x="924.0" y="497" text-anchor="middle" class="f-bar-w">ผลลัพธ์: Solo เล่นซ้ำจ่าย AI $0 · API RAM เบา · เพิ่มกี่ภาษาเว็บยังโหลดไว 19 KB</text>
+</svg>
