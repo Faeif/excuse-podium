@@ -54,7 +54,10 @@ export interface ShowtimeStageProps {
   createdEpisode?: SharedEpisode
   jurorNamesById?: Record<string, string>
   isCastSpeaking?: boolean
+  /** When true, holds the active judge's speaking beat until live TTS finishes (capped at 9s). */
+  holdWhileSpeaking?: boolean
   getVoiceRmsLevel?: () => number
+  onActiveJudgeChange?: (judgeIndex: number) => void
   scoreChips: readonly ShowtimeScoreChip[]
   reactions: readonly FloatingReaction[]
   onNext?: () => void
@@ -127,8 +130,10 @@ export function resolveStageBackground(
   return backdrop && hasAsset(backdrop) ? assetUrl(backdrop, 1536) : null
 }
 
-/** Time the judge speaks before slamming up their score paddle. */
+/** Minimum time a judge speaks before slamming up their score paddle. */
 const JUDGE_SPEAK_MS = 2_200
+/** Safety cap so a stalled audio stream never blocks the score paddle indefinitely. */
+const JUDGE_SPEAK_MAX_MS = 9_000
 /** How long the giant center-screen judge score pop-up holds before shrinking into its dock. */
 const PADDLE_POPUP_MS = 1_200
 /** Beat after the score paddle docks before auto-advancing to the next judge. */
@@ -218,7 +223,9 @@ export function ShowtimeStage({
   createdEpisode,
   jurorNamesById = {},
   isCastSpeaking = false,
+  holdWhileSpeaking = false,
   getVoiceRmsLevel,
+  onActiveJudgeChange,
   scoreChips,
   reactions,
   onNext,
@@ -245,6 +252,7 @@ export function ShowtimeStage({
     key: '',
     stage: 'speaking',
   })
+  const [speakFloorDoneKey, setSpeakFloorDoneKey] = useState('')
   const judgeStage: 'speaking' | 'popup' | 'docked' = !judgePopupKey
     ? 'speaking'
     : reducedMotion
@@ -253,15 +261,38 @@ export function ShowtimeStage({
         ? beatState.stage
         : 'speaking'
 
+  const onActiveJudgeChangeRef = useRef(onActiveJudgeChange)
+  onActiveJudgeChangeRef.current = onActiveJudgeChange
+  useEffect(() => {
+    if (phase === 'verdict' && judgeStage === 'speaking') {
+      onActiveJudgeChangeRef.current?.(safeJudgeIdx)
+    }
+  }, [phase, judgeStage, safeJudgeIdx])
+
+  useEffect(() => {
+    if (!judgePopupKey || reducedMotion || judgeStage !== 'speaking') return
+    const floorTimer = window.setTimeout(() => setSpeakFloorDoneKey(judgePopupKey), JUDGE_SPEAK_MS)
+    const maxTimer = window.setTimeout(
+      () => setBeatState({ key: judgePopupKey, stage: 'popup' }),
+      JUDGE_SPEAK_MAX_MS,
+    )
+    return () => {
+      window.clearTimeout(floorTimer)
+      window.clearTimeout(maxTimer)
+    }
+  }, [judgePopupKey, judgeStage, reducedMotion])
+
+  useEffect(() => {
+    if (!judgePopupKey || reducedMotion || judgeStage !== 'speaking') return
+    if (speakFloorDoneKey !== judgePopupKey) return
+    if (!holdWhileSpeaking) {
+      setBeatState({ key: judgePopupKey, stage: 'popup' })
+    }
+  }, [judgePopupKey, judgeStage, reducedMotion, speakFloorDoneKey, holdWhileSpeaking])
+
   useEffect(() => {
     if (!judgePopupKey || reducedMotion) return
-    if (judgeStage === 'speaking') {
-      const timer = window.setTimeout(
-        () => setBeatState({ key: judgePopupKey, stage: 'popup' }),
-        JUDGE_SPEAK_MS,
-      )
-      return () => window.clearTimeout(timer)
-    }
+    if (judgeStage === 'speaking') return
     if (judgeStage === 'popup') {
       const timer = window.setTimeout(
         () => setBeatState({ key: judgePopupKey, stage: 'docked' }),
