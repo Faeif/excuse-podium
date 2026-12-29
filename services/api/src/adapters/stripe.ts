@@ -1,10 +1,5 @@
 import { z } from 'zod'
-import {
-  type BillingCurrency,
-  type CoinPackSpec,
-  type PackId,
-  resolveCheckoutPaymentMethods,
-} from '../domain/billing.ts'
+import type { BillingCurrency, CoinPackSpec, PackId } from '../domain/billing.ts'
 
 const TIMEOUT_MS = 10_000
 const CENTS = 100
@@ -71,9 +66,8 @@ export async function createCheckout(access: StripeAccess, order: Order) {
     cancel_url: order.cancelUrl,
     client_reference_id: userId,
   }
-  resolveCheckoutPaymentMethods(pack, currency).forEach((method, i) => {
-    params[`payment_method_types[${i}]`] = method
-  })
+  // Stripe 2026-12+ removed `payment_method_types` from Checkout Sessions in favor of Dashboard
+  // Dynamic Payment Methods (automatically presents PromptPay/Card for THB and Card for USD).
   for (const [key, value] of Object.entries(about)) {
     params[`metadata[${key}]`] = value
     if (isMonthly) params[`subscription_data[metadata][${key}]`] = value
