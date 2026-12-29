@@ -374,54 +374,65 @@
 // ==================== SLIDE 8: SECURITY & LOAD VERIFICATION (6:50 - 7:40) ====================
 #slide(
   kicker: "06 · PUBLIC-ROOM SECURITY & SCALE VERIFICATION",
-  assertion: "ป้องกันอินพุตสาธารณะ 5 ชั้น ควบคู่การทดสอบโหลด 200 ผู้ใช้และแผนกู้คืนข้อมูล",
+  assertion: "ป้องกันอินพุตสาธารณะ 5 ชั้น ยืนยันจริง 534 VU (0% 5xx), Trivy 0/0 และ Web Push Live",
   slot: "6:50–7:40 · Security",
   num: "8 / 10",
 )[
-  #v(0.2cm)
+  #v(0.15cm)
   #align(center)[
-    #image("../diagrams/arch-security-flow.svg", width: 100%, height: 6.1cm, fit: "contain")
+    #image("../diagrams/arch-security-flow.svg", width: 100%, height: 5.9cm, fit: "contain")
   ]
-  #v(0.4cm)
+  #v(0.32cm)
   #grid(
-    columns: (1.45fr, 1fr),
-    gutter: 0.65cm,
+    columns: (1.52fr, 0.95fr),
+    gutter: 0.55cm,
     align: horizon,
     [
-      #box(
+      #block(
         width: 100%,
-        height: 5.2cm,
         fill: c_surface,
-        stroke: (paint: c_blue, thickness: 1.4pt, dash: "dashed"),
-        radius: 12pt,
+        stroke: 1.2pt + c_border,
+        radius: 10pt,
+        inset: 10pt,
       )[
-        #align(center + horizon)[
-          #hfont(size: 16pt, fill: c_blue)[ช่องใส่กราฟทดสอบจริง (Production Verification · 30–31 ธ.ค.)] \
-          #v(5pt)
-          #text(size: 13pt, fill: c_muted)[k6 200 VU (โหมด mock) · K3s HPA / Cloud Run Scaling · Discord Alert]
-        ]
+        #text(size: 10.5pt, weight: "bold", fill: c_blue)[EMPIRICAL CLOUD VERIFICATION · 22–29 ธ.ค. 2569 (GCP asia-southeast1)]
+        #v(5pt)
+        #table(
+          columns: (1.05fr, 2.05fr),
+          align: left + horizon,
+          stroke: (x, y) => (bottom: if y < 4 { 0.4pt + c_border } else { none }),
+          inset: (x: 4pt, y: 4.5pt),
+          [#text(size: 11pt, weight: "bold", fill: c_ink)[k6 Load Test]],
+          [#text(size: 11pt, fill: c_muted)[30 VU p95 *186.9 ms* (-40.4%) · 534 VU *35,345 reqs* (0.00% 5xx · ฿0 AI)]],
+          [#text(size: 11pt, weight: "bold", fill: c_ink)[LiveKit & Scale]],
+          [#text(size: 11pt, fill: c_muted)[60 VU p95 *614 ms* · Redis *-85–95%* (EVALSHA) · `index.js` *19 KB* gz]],
+          [#text(size: 11pt, weight: "bold", fill: c_ink)[Trivy & RLS]],
+          [#text(size: 11pt, fill: c_muted)[Alpine Non-Root *198 → 0* HIGH/CRIT · FORCE RLS CI Gate (*26* migrations)]],
+          [#text(size: 11pt, weight: "bold", fill: c_ink)[Live CD & Ops]],
+          [#text(size: 11pt, fill: c_muted)[Auto-Migrate Job · Web Push *VAPID ON* · `traceparent` · `ops-fn` *1.85 s* (0 OOM)]],
+        )
       ]
     ],
     [
       #grid(
         columns: (1fr,),
-        row-gutter: 11pt,
-        block(fill: c_ink, radius: 10pt, inset: 12pt, width: 100%)[
-          #grid(columns: (auto, 1fr), gutter: 12pt, align: horizon,
-            [#hfont(size: 22pt, fill: c_gold)[< 500 ms]],
-            [#text(size: 13.5pt, fill: rgb("#F8FAFC"))[เป้าหมาย p95 Latency ที่ 200 VU]]
+        row-gutter: 9pt,
+        block(fill: c_ink, radius: 10pt, inset: 11pt, width: 100%)[
+          #grid(columns: (auto, 1fr), gutter: 11pt, align: horizon,
+            [#hfont(size: 21pt, fill: c_gold)[186.9 ms]],
+            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[ผลวัดจริง p95 (เป้า $<500$ ms) · 534 VU 0% 5xx]]
           )
         ],
-        block(fill: c_ink, radius: 10pt, inset: 12pt, width: 100%)[
-          #grid(columns: (auto, 1fr), gutter: 12pt, align: horizon,
-            [#hfont(size: 22pt, fill: c_gold)[0% Race]],
-            [#text(size: 13.5pt, fill: rgb("#F8FAFC"))[Atomic Lua Lock & Idempotency]]
+        block(fill: c_ink, radius: 10pt, inset: 11pt, width: 100%)[
+          #grid(columns: (auto, 1fr), gutter: 11pt, align: horizon,
+            [#hfont(size: 21pt, fill: c_gold)[0 / 0]],
+            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[Trivy HIGH/CRIT + 0% Race (EVALSHA Lua)]]
           )
         ],
-        block(fill: c_ink, radius: 10pt, inset: 12pt, width: 100%)[
-          #grid(columns: (auto, 1fr), gutter: 12pt, align: horizon,
-            [#hfont(size: 22pt, fill: c_gold)[11 / 12]],
-            [#text(size: 13.5pt, fill: rgb("#F8FAFC"))[Automated Local CI Gates (\~9s)]]
+        block(fill: c_ink, radius: 10pt, inset: 11pt, width: 100%)[
+          #grid(columns: (auto, 1fr), gutter: 11pt, align: horizon,
+            [#hfont(size: 21pt, fill: c_gold)[11 / 11]],
+            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[Local CI + 4-Viewport Playwright E2E + RLS Gate]]
           )
         ],
       )
@@ -677,18 +688,18 @@
   #appendix_table(
     columns: (1.05fr, 2.25fr, 1.35fr),
     align: (left, left, center),
-    [*หมวดเกณฑ์ SDA*], [*องค์ประกอบที่ส่งมอบจริงในคลังโค้ดและ GCP*], [*สถานะหลักฐาน (28 ธ.ค.)*],
-    [Cat I · Cloud & Serverless], [Cloud Run (api/web/worker), Cloud Build 2nd-Gen CD, GCS 24h TTL, `ops-fn` Gen 2], [Live บน GCP (`ops-fn` 0.73–1.55s, 0 OOM)],
-    [Cat II · IaC & Hybrid], [Terraform (95+ resources + Triggers), Alpine Docker, K3s YAML, Tailscale Spike], [Applied จริง + ผลทดลอง Tailscale 20/20],
-    [Cat III · Event-Driven], [1-Sub Redis SSE (250ms batch), Cloud Pub/Sub + Eventarc, Cloud Run Autoscale], [Live + ผ่านโหลด 534 VU (0% 5xx)],
-    [Cat IV · Security & Ops], [PG FORCE RLS (8 ตาราง), 4 SAs, Trivy 198→0, CSP, Monitoring + Discord Alert], [ผ่านครบ (Trivy 0/0, Discord 200, PG DR)],
-    [Cat V · Parallel & Cost], [Redis Lua 1-RTT, ZSET FSM, ThreadPool/ProcessPool, ฿1,000 Kill-Switch + AR Delete], [ผ่าน CI + ยืนยัน FinOps + Lazy Import Fix],
-    [Cat VI · Others & Scale], [Upstash Redis (3ms), Tailscale Sidecar, k6 30 VU p95 186.9ms / 534 VU + LiveKit 60 VU], [ผ่านครบ 3/3 บนระบบจริง (\$0 AI cost)],
+    [*หมวดเกณฑ์ SDA*], [*องค์ประกอบที่ส่งมอบจริงในคลังโค้ดและ GCP*], [*สถานะหลักฐาน (29 ธ.ค.)*],
+    [Cat I · Cloud & Serverless], [Cloud Run (api/web/worker + migrate Job), Cloud Build CD, GCS TTS Offload, `ops-fn` Gen 2 v3], [Live Stg+Prod (`ops-fn` 1.85s, 0 OOM)],
+    [Cat II · IaC & Hybrid], [Terraform (95+ resources + Gated CDN), Alpine Docker, KEDA 1..12 YAML, Tailscale Spike], [Applied จริง + Tailscale 20/20],
+    [Cat III · Event-Driven], [1-Sub SSE, Outbox (026), Cloud Pub/Sub + Eventarc, Live Web Push VAPID (`enabled: true`)], [Live + ผ่านโหลด 534 VU (0% 5xx)],
+    [Cat IV · Security & Ops], [FORCE RLS CI Gate (26 migrations), 4 SAs, Trivy 198→0, W3C `traceparent`, 3-Channel Discord], [ผ่านครบ (Trivy 0/0, Discord 200)],
+    [Cat V · Parallel & Cost], [EVALSHA Lua (-85–95% Redis), AI Circuit Breaker, ThreadPool/ProcessPool, ฿1,000 FinOps], [ผ่าน CI 11/11 + E2E + FinOps จริง],
+    [Cat VI · Others & Scale], [Upstash (2ms), Lazy i18n (`index.js` 19KB gz), Mega-Room HLL, LL-HLS Stage, k6 534 VU + LiveKit 60 VU], [ผ่านครบทุกข้อบนระบบจริง (\$0 AI)],
   )
   #v(0.32cm)
   #block(fill: c_surface, stroke: (left: 4pt + c_blue), radius: (right: 10pt), inset: 11pt, width: 100%)[
     #text(size: 13pt, fill: c_ink)[
-      *กำหนดการโค้งสุดท้าย:* Production Dry-Run & เทสต์มือถือจริง (`29 ธ.ค.–2 ม.ค.`) $->$ Code Freeze (`3 ม.ค. 23:59`) $->$ ซ้อมห้อง R301 + อัดวิดีโอสำรอง (`4 ม.ค.`) $->$ นำเสนอจริง (`5 ม.ค.`)
+      *สถานะล่าสุด (29 ธ.ค.):* Staging & Production พร้อมใช้งานจริง (Web Push VAPID ON + Auto-Migrate Job + `ops-fn` v3) $->$ Code Freeze (`3 ม.ค.`) $->$ ซ้อมห้อง R301 (`4 ม.ค.`) $->$ นำเสนอจริง (`5 ม.ค.`)
     ]
   ]
 ]

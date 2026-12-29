@@ -1,11 +1,17 @@
 """Cloud Functions Gen 2 entrypoints for Pub/Sub triggers (billing, ops, moderation, digest)."""
 
 import os
+import sys
+from pathlib import Path
 
-import functions_framework
-from cloudevents.http import CloudEvent
+_SRC_DIR = str(Path(__file__).resolve().parent / "src")
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 
-from ops_fn.handler import (
+import functions_framework  # noqa: E402
+from cloudevents.http import CloudEvent  # noqa: E402
+
+from ops_fn.handler import (  # noqa: E402
     AlertDedupeCache,
     handle_billing_alert,
     handle_daily_digest,

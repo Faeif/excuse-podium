@@ -302,3 +302,10 @@ def test_moderation_and_daily_digest_embeds() -> None:
     digest_embeds = sent[1][1]["embeds"]
     assert isinstance(digest_embeds, list)
     assert "80.4%" in json.dumps(digest_embeds)
+
+
+def test_requirements_excludes_local_dot_for_buildpacks_cache_safety() -> None:
+    from pathlib import Path
+
+    req_lines = (Path(__file__).resolve().parents[1] / "requirements.txt").read_text().splitlines()
+    assert "." not in [line.strip() for line in req_lines]
