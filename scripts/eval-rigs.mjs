@@ -17,6 +17,7 @@ import { loadSkills } from '../packages/scenarios/src/skills.ts'
 import { codeError, rigCodeError, widgetCodeError } from '../services/api/src/domain/effectCode.ts'
 
 const ROOT = resolve(import.meta.dirname, '..')
+/** @type {string[]} */
 const failures = []
 const report = {
   sandboxChecks: 0,
@@ -26,6 +27,7 @@ const report = {
   unchainedGamesPassed: 0,
 }
 
+/** @param {boolean} cond @param {string} msg */
 function assert(cond, msg) {
   if (!cond) failures.push(msg)
 }
@@ -59,6 +61,13 @@ report.skillsLoaded = Object.keys(skills).length
 assert(report.skillsLoaded >= 22, `expected >= 22 skills, got ${report.skillsLoaded}`)
 
 // 3. Analytical 2-bone IK frame budget benchmark (< 4ms budget for 1,000 solves)
+/**
+ * @param {{ x: number, y: number }} root
+ * @param {{ x: number, y: number }} target
+ * @param {number} l1
+ * @param {number} l2
+ * @param {number} [bend]
+ */
 const ik2 = (root, target, l1, l2, bend = 1) => {
   const dx = target.x - root.x
   const dy = target.y - root.y

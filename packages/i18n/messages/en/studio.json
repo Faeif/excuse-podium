@@ -392,6 +392,8 @@
       "scene": "scene",
       "ending": "ending",
       "effect": "effect",
+      "rig": "actor rig",
+      "widget": "widget",
       "thing": "Thing",
       "item": "Item"
     },
@@ -445,11 +447,18 @@
       "scene": "{{count}} scenes",
       "ending": "{{count}} endings",
       "effect": "{{count}} effects",
+      "rig": "{{count}} actor rigs",
+      "widget": "{{count}} widgets",
       "thing": "{{count}} things",
       "item": "{{count}} items"
     },
     "doing": {
       "set_story": "Naming the story",
+      "set_theme": "Styling the story theme",
+      "put_actor_rig": "Building a custom actor rig",
+      "remove_actor_rig": "Removing an actor rig",
+      "put_widget": "Building an interactive widget",
+      "remove_widget": "Removing an interactive widget",
       "put_character": "Shaping a character",
       "remove_character": "Taking a character out",
       "put_meter": "Setting up a meter",
@@ -547,6 +556,42 @@
       "own-effects": {
         "name": "New effects",
         "about": "Writes effects the library does not have"
+      },
+      "human-dialogue": {
+        "name": "Human dialogue",
+        "about": "Natural spoken cadence, age-fit slang, and subtext"
+      },
+      "game-mechanics": {
+        "name": "Game mechanics",
+        "about": "Mixes all 6 interaction modes, devices, and open genres"
+      },
+      "game-feel": {
+        "name": "Game feel & juice",
+        "about": "Impact tiers, dramatic silence, and tactile rhythm"
+      },
+      "viral-hooks": {
+        "name": "Viral 3s hooks",
+        "about": "Instant stakes, clutch-or-fail loops, and shareable lines"
+      },
+      "visual-styles": {
+        "name": "Visual styles",
+        "about": "Pairs 8 box themes, actor renderers, and 2.5D/3D stages"
+      },
+      "anime-and-trope-craft": {
+        "name": "Anime & trope craft",
+        "about": "Original DMCA-safe anime, isekai, and stickman comedy"
+      },
+      "party-chaos": {
+        "name": "Party & secret roles",
+        "about": "Designs 2P co-op, 3–16 player parties, and social deduction"
+      },
+      "actor-rigs": {
+        "name": "Custom actor rigs",
+        "about": "Builds drawActor rigs with the built-in EP.* IK kit"
+      },
+      "minigames-and-devices": {
+        "name": "Minigames & devices",
+        "about": "Builds 5–15s canvas minigames and custom interactive gadgets"
       },
       "items": {
         "name": "Items and tools",

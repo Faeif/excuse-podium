@@ -1,22 +1,7 @@
 import { BOX_STYLES, DEVICE_KINDS, SKILL_IDS, STAGE_3D_PRESETS, TALK_MODES } from '@ep/contracts'
 import { STORY_TOOLS } from '@ep/contracts/story-tools'
 
-export interface TourStep {
-  id: string
-  stepNumber: number
-  titleKey: string
-  bodyKey: string
-  chips: readonly string[]
-}
-
-export interface PromptTemplate {
-  id: string
-  titleKey: string
-  bodyKey: string
-  badge: string
-}
-
-export const CREATOR_TOUR_STEPS: readonly TourStep[] = [
+export const CREATOR_TOUR_STEPS = [
   {
     id: 'modes',
     stepNumber: 1,
@@ -59,7 +44,7 @@ export const CREATOR_TOUR_STEPS: readonly TourStep[] = [
     bodyKey: 'guide.tour.step6Body',
     chips: ['read_skill (22)', 'set_theme', 'put_actor_rig', 'put_widget', 'play_test'],
   },
-]
+] as const
 
 export const MCP_TOOL_CATALOG = Object.entries(STORY_TOOLS).map(([name, def]) => ({
   name,
@@ -70,7 +55,7 @@ export const ALL_SKILLS = SKILL_IDS
 export const ALL_3D_PRESETS = STAGE_3D_PRESETS
 export const ALL_TALK_MODES = TALK_MODES
 
-export const STARTER_PROMPTS: readonly PromptTemplate[] = [
+export const STARTER_PROMPTS = [
   {
     id: 'courtroom',
     titleKey: 'guide.prompts.courtroom',
@@ -107,4 +92,4 @@ export const STARTER_PROMPTS: readonly PromptTemplate[] = [
     bodyKey: 'guide.prompts.body.spyfall',
     badge: 'Social Deduction · 3–8P',
   },
-]
+] as const

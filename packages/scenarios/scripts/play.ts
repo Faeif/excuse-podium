@@ -62,7 +62,7 @@ function readAll(story: CreatedStory) {
         `  <deal ${id}> ${who} takes ${wants ?? '-'} gives ${gives ?? '-'}: ${reply?.say ?? ''}`,
       )
     if (after.kind === 'go') print(`  -> ${after.next}`)
-    else {
+    else if (after.kind === 'ask') {
       print(`  ? ${after.prompt}`)
       for (const { label, reply, next, change, needs } of after.options)
         print(
@@ -74,6 +74,8 @@ function readAll(story: CreatedStory) {
           doubted: after.say.doubted,
         }))
           print(`   ~ ${after.say.to} ${how} -> ${next}: ${reply ? line(reply).trim() : ''}`)
+    } else {
+      print(`  [${after.kind}] ${after.prompt}`)
     }
   }
   for (const { id, tone, title, text, lines } of story.endings) {

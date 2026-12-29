@@ -257,7 +257,7 @@ describe('Wave 1 Open Game Engine Contracts', () => {
         hudStyle: 'hearts',
         accent: '#38bdf8',
       },
-      {},
+      { hasPicture: () => true },
     )
     expect(out.ok).toBe(true)
     if (out.ok) {
