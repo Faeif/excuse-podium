@@ -65,32 +65,59 @@ export function useRoomShow({
     mixer.setClarityOptions({ autoDuckOnVoice: prefs.autoDuckOnVoice })
   }, [mixer, prefs.autoDuckOnVoice, prefs.musicVolume, prefs.sfxVolume, prefs.voiceVolume])
   const [shownTurnId, setShownTurnId] = useState<string | null>(null)
+  const [activeJudgeIdx, setActiveJudgeIdx] = useState(0)
   const [liveCastSpeaking, setLiveCastSpeaking] = useState(false)
   const [replayNonce, setReplayNonce] = useState(0)
-  const playedTurnIdRef = useRef<string | null>(null)
+  const playedCueRef = useRef<string | null>(null)
+  const prefetchedUrlsRef = useRef<Map<string, Promise<string | null>>>(new Map())
   const getVoiceRmsLevel = useCallback(() => mixer.getVoiceRmsLevel(), [mixer])
 
   const judgedTurnId =
     isOn && activePhase === 'SHOWTIME' && !recording ? turnResult?.turnId : undefined
   const verdictShown = judgedTurnId !== undefined && shownTurnId === judgedTurnId
   useEffect(() => {
+    setActiveJudgeIdx(0)
+    playedCueRef.current = null
+    prefetchedUrlsRef.current.clear()
     if (!judgedTurnId) return
     const timer = setTimeout(() => setShownTurnId(judgedTurnId), EXCUSE_READING_MS)
     return () => clearTimeout(timer)
   }, [judgedTurnId])
 
+  // Prefetch signed TTS URLs for all judges as soon as the turn result arrives so Judge 2 & 3 start with 0ms gap.
   useEffect(() => {
-    if (fakeMode || !audioEnabled || audioMuted || !verdictShown || !turnResult?.leadTtsAudioKey) {
+    if (fakeMode || !turnResult) return
+    const keys = [
+      ...turnResult.replies.map((r) => r.ttsAudioKey ?? null),
+      turnResult.leadTtsAudioKey ?? null,
+    ].filter((k): k is string => Boolean(k))
+    for (const key of keys) {
+      const filename = key.split('/').at(-1)
+      if (!filename || prefetchedUrlsRef.current.has(filename)) continue
+      prefetchedUrlsRef.current.set(
+        filename,
+        voiceUrl(filename).catch(() => null),
+      )
+    }
+  }, [fakeMode, turnResult, voiceUrl])
+
+  useEffect(() => {
+    if (fakeMode || !audioEnabled || audioMuted || !verdictShown || !turnResult) {
       return
     }
-    const playKey = `${turnResult.turnId}:${replayNonce}`
-    if (playedTurnIdRef.current === playKey) return
-    playedTurnIdRef.current = playKey
-    const filename = turnResult.leadTtsAudioKey.split('/').at(-1)
+    const activeReply = turnResult.replies[activeJudgeIdx]
+    const audioKey =
+      activeReply?.ttsAudioKey ?? (activeJudgeIdx === 0 ? turnResult.leadTtsAudioKey : null)
+    if (!audioKey) return
+    const playKey = `${turnResult.turnId}:${activeJudgeIdx}:${replayNonce}`
+    if (playedCueRef.current === playKey) return
+    playedCueRef.current = playKey
+    const filename = audioKey.split('/').at(-1)
     if (!filename) return
     let cancelled = false
     setLiveCastSpeaking(true)
-    void voiceUrl(filename)
+    const pendingUrl = prefetchedUrlsRef.current.get(filename) ?? voiceUrl(filename)
+    void pendingUrl
       .then((url) => (url && !cancelled ? mixer.playVoiceUrl(url) : false))
       .catch(() => false)
       .finally(() => {
@@ -98,9 +125,20 @@ export function useRoomShow({
       })
     return () => {
       cancelled = true
+      mixer.stopVoice()
       setLiveCastSpeaking(false)
     }
-  }, [audioEnabled, audioMuted, fakeMode, mixer, verdictShown, turnResult, replayNonce, voiceUrl])
+  }, [
+    audioEnabled,
+    audioMuted,
+    fakeMode,
+    mixer,
+    verdictShown,
+    turnResult,
+    activeJudgeIdx,
+    replayNonce,
+    voiceUrl,
+  ])
 
   const scoreHeld = cues.serial?.kind === 'score' && judgedTurnId !== undefined && !verdictShown
   const heardSerial = useRef<number | null>(null)
@@ -150,7 +188,7 @@ export function useRoomShow({
   }
 
   const replay = () => {
-    playedTurnIdRef.current = null
+    playedCueRef.current = null
     setReplayNonce((n) => n + 1)
   }
   const unlock = () => {
@@ -164,6 +202,7 @@ export function useRoomShow({
     verdictShown,
     scoreHeld,
     liveCastSpeaking,
+    setActiveJudgeIdx,
     getVoiceRmsLevel,
     replay,
     sound: {

@@ -73,6 +73,8 @@ export const CastReplyContract = z
     pose: CastPose,
     provider: z.string().min(1).max(64),
     fallback: z.boolean(),
+    /** Optional per-judge synthesized voice clip key so every cast member speaks in Showtime. */
+    ttsAudioKey: StorageObjectKey.nullish(),
   })
   .strict()
 export type CastReplyContract = z.infer<typeof CastReplyContract>

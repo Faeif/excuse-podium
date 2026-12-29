@@ -2,7 +2,7 @@
 
 import logging
 import threading
-from concurrent.futures import Future, ProcessPoolExecutor
+from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from typing import Self
 
@@ -280,25 +280,52 @@ class TurnPipeline:
         )
 
         prompt_fallbacks = {p.cast_id: p.fallback_line for p in prompts}
-        tts_object_key = f"rooms/{req.roomCode}/s{req.seat}-{req.turnId}-tts.mp3"
-        tts_result = self._tts.synthesize(
-            text=lead_reply.line,
-            cast_id=lead_reply.cast_id,
-            object_key=tts_object_key,
-            language=req.locale.split("-")[0].lower(),
-            voice_override_id=lead_member.voice_override_id,
-            custom_spec=lead_member.voice_profile,
-        )
+        cast_by_id = {c.id: c for c in stage.cast}
+        tts_lang = req.locale.split("-")[0].lower()
 
-        persisted_tts_key: str | None = None
-        if tts_result.audio_bytes and tts_result.audio_key and self._audio_uploader is not None:
-            try:
-                if self._audio_uploader.upload(
-                    tts_result.audio_key, tts_result.audio_bytes, tts_result.content_type
-                ):
-                    persisted_tts_key = tts_result.audio_key
-            except Exception:
-                logger.warning("tts audio upload failed", extra={"audio_key": tts_result.audio_key})
+        def _synth_and_upload(reply: CastReply) -> tuple[str, str | None]:
+            member = cast_by_id.get(reply.cast_id)
+            if reply.cast_id == lead_member.id:
+                object_key = f"rooms/{req.roomCode}/s{req.seat}-{req.turnId}-tts.mp3"
+            else:
+                safe_cast = (
+                    "".join(ch if (ch.isalnum() or ch in "._-") else "-" for ch in reply.cast_id)[
+                        :32
+                    ].strip("-")
+                    or "cast"
+                )
+                object_key = f"rooms/{req.roomCode}/s{req.seat}-{req.turnId}-{safe_cast}-tts.mp3"
+            tts_result = self._tts.synthesize(
+                text=reply.line,
+                cast_id=reply.cast_id,
+                object_key=object_key,
+                language=tts_lang,
+                voice_override_id=member.voice_override_id if member else None,
+                custom_spec=member.voice_profile if member else None,
+            )
+            if tts_result.audio_bytes and tts_result.audio_key and self._audio_uploader is not None:
+                try:
+                    if self._audio_uploader.upload(
+                        tts_result.audio_key, tts_result.audio_bytes, tts_result.content_type
+                    ):
+                        return reply.cast_id, tts_result.audio_key
+                except Exception:
+                    logger.warning(
+                        "tts audio upload failed", extra={"audio_key": tts_result.audio_key}
+                    )
+            return reply.cast_id, None
+
+        # Synthesize all cast voices in parallel so every judge speaks without tripling latency.
+        persisted_tts_by_cast: dict[str, str | None] = {}
+        with ThreadPoolExecutor(max_workers=max(1, len(cast_replies))) as tts_pool:
+            tts_futures = [tts_pool.submit(_synth_and_upload, r) for r in cast_replies]
+            for fut in tts_futures:
+                try:
+                    cid, key = fut.result()
+                    persisted_tts_by_cast[cid] = key
+                except Exception:
+                    logger.warning("parallel cast tts task failed", exc_info=True)
+        persisted_tts_key = persisted_tts_by_cast.get(lead_reply.cast_id)
 
         wire_replies: list[CastReplyWireContract] = []
         for r in cast_replies:
@@ -320,6 +347,7 @@ class TurnPipeline:
                     pose=r.pose,
                     provider=r.provider[:64],
                     fallback=used_fallback,
+                    ttsAudioKey=persisted_tts_by_cast.get(r.cast_id),
                 )
             )
         sniped_hits = [
