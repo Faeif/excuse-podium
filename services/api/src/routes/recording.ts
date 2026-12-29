@@ -14,6 +14,7 @@ import {
 } from '../adapters/distributedLimits.ts'
 import type { FileStore } from '../adapters/fileStore.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
+import type { PublishResult } from '../adapters/pubsubPublish.ts'
 import {
   isValidMediaKey,
   type MediaKind,
@@ -98,6 +99,7 @@ type RecordingRouteDeps = {
   getHostSession?: (req: Request) => Promise<HostSession | null>
   localUploadsEnabled?: boolean
   ttsFileStore?: FileStore | undefined
+  publishTurn?: ((request: TurnRequest) => Promise<PublishResult>) | undefined
   gcsUpload?: {
     bucket: string
     signerEmail: string
@@ -414,7 +416,12 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
           objectKey,
           audioClipUrl,
         })
-        if (typeof deps.store.enqueueTurnRequest === 'function') {
+        let dispatchedViaPubSub = false
+        if (typeof deps.publishTurn === 'function') {
+          const pubResult = await deps.publishTurn(turnRequest)
+          dispatchedViaPubSub = pubResult.published
+        }
+        if (!dispatchedViaPubSub && typeof deps.store.enqueueTurnRequest === 'function') {
           await deps.store.enqueueTurnRequest(turnRequest)
         }
         return c.json({ status: request.data.status, turnId: turnRequest.turnId })
