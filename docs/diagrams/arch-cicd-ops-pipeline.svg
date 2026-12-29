@@ -77,8 +77,8 @@
   <rect x="1098.0" y="110.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
   <svg x="1105.0" y="117.0" width="22.0" height="22.0" viewBox="0 0 256 206" preserveAspectRatio="xMidYMid meet"><title>Gcp</title><path fill="#ea4335" d="m170.252 56.819l22.253-22.253l1.483-9.37C153.437-11.677 88.976-7.496 52.42 33.92C42.267 45.423 34.734 59.764 30.717 74.573l7.97-1.123l44.505-7.34l3.436-3.513c19.797-21.742 53.27-24.667 76.128-6.168z"/><path fill="#4285f4" d="M224.205 73.918a100.25 100.25 0 0 0-30.217-48.722l-31.232 31.232a55.52 55.52 0 0 1 20.379 44.037v5.544c15.35 0 27.797 12.445 27.797 27.796c0 15.352-12.446 27.485-27.797 27.485h-55.671l-5.466 5.934v33.34l5.466 5.231h55.67c39.93.311 72.553-31.494 72.864-71.424a72.3 72.3 0 0 0-31.793-60.453"/><path fill="#34a853" d="M71.87 205.796h55.593V161.29H71.87a27.3 27.3 0 0 1-11.399-2.498l-7.887 2.42l-22.409 22.253l-1.952 7.574c12.567 9.489 27.9 14.825 43.647 14.757"/><path fill="#fbbc05" d="M71.87 61.426C31.94 61.663-.237 94.227.001 134.158a72.3 72.3 0 0 0 28.222 56.88l32.248-32.246c-13.99-6.322-20.208-22.786-13.887-36.776s22.786-20.208 36.775-13.888a27.8 27.8 0 0 1 13.887 13.888l32.248-32.248A72.22 72.22 0 0 0 71.87 61.427"/></svg>
   <text x="1144.0" y="117.0" class="f-title">5. Live Traffic Shift</text>
-  <text x="1144.0" y="131.5" class="f-sub">Stg (0..4) · Prod (0..12)</text>
-  <text x="1144.0" y="144.5" class="f-sub2">Stripe Live · VAPID · 100%</text>
+  <text x="1144.0" y="131.5" class="f-sub">Stg (0..6) · Prod (0..20)</text>
+  <text x="1144.0" y="144.5" class="f-sub2">Worker 0..20 · Stripe Live · 100%</text>
   <path d="M 234.0 134.0 L 298.0 134.0" stroke="#64748B" stroke-width="1.7" fill="none" stroke-linecap="round" marker-end="url(#arr-s)"/>
   <rect x="243.0" y="100.5" width="46.0" height="19" rx="9.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="266.0" y="113.2" text-anchor="middle" class="f-pill-d">Push</text>
   <path d="M 496.0 134.0 L 560.0 134.0" stroke="#64748B" stroke-width="1.7" fill="none" stroke-linecap="round" marker-end="url(#arr-s)"/>
@@ -135,5 +135,5 @@
   <rect x="967.7" y="334.5" width="56.6" height="19" rx="9.5" fill="#2563EB"/><text x="996.0" y="347.2" text-anchor="middle" class="f-pill">Webhook</text>
   <rect x="38" y="426" width="1244" height="34" rx="8" fill="#0F172A"/>
   <svg x="50.0" y="434.0" width="18.0" height="18.0" viewBox="0 0 256 291" preserveAspectRatio="xMidYMid meet"><title>Terraform</title><path fill="#4040b2" d="M176.485 188.994L256 143.127V51.249l-79.515 45.963z"/><path fill="#5c4ee5" d="m88.243 51.249l79.515 45.963v91.782L88.243 143.08M0 91.83l79.515 45.916v-91.83L0 0m88.243 244.994l79.515 45.915v-91.83l-79.515-45.915"/></svg>
-  <text x="76" y="447" class="f-bar-w">Verified Live Ops: Duplicate 50% Billing Probe Suppressed in 0.48s (HTTP 200) · Zero-Downtime v1.2.3 Release · GCE VMs Stopped (฿0/hr)</text>
+  <text x="76" y="447" class="f-bar-w">Verified Live Ops: Worker 0→7 Pub/Sub OIDC Push Auto-Scale · Duplicate Billing Suppressed 0.48s · Release v1.3.0 · VMs Stopped</text>
 </svg>

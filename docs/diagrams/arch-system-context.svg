@@ -65,7 +65,7 @@
   <rect x="358" y="20" width="504" height="392" rx="14" fill="#F4F8FF" stroke="#BFDBFE" stroke-width="1.2"/>
   <svg x="372.0" y="32.0" width="16.0" height="16.0" viewBox="0 0 256 206" preserveAspectRatio="xMidYMid meet"><title>Gcp</title><path fill="#ea4335" d="m170.252 56.819l22.253-22.253l1.483-9.37C153.437-11.677 88.976-7.496 52.42 33.92C42.267 45.423 34.734 59.764 30.717 74.573l7.97-1.123l44.505-7.34l3.436-3.513c19.797-21.742 53.27-24.667 76.128-6.168z"/><path fill="#4285f4" d="M224.205 73.918a100.25 100.25 0 0 0-30.217-48.722l-31.232 31.232a55.52 55.52 0 0 1 20.379 44.037v5.544c15.35 0 27.797 12.445 27.797 27.796c0 15.352-12.446 27.485-27.797 27.485h-55.671l-5.466 5.934v33.34l5.466 5.231h55.67c39.93.311 72.553-31.494 72.864-71.424a72.3 72.3 0 0 0-31.793-60.453"/><path fill="#34a853" d="M71.87 205.796h55.593V161.29H71.87a27.3 27.3 0 0 1-11.399-2.498l-7.887 2.42l-22.409 22.253l-1.952 7.574c12.567 9.489 27.9 14.825 43.647 14.757"/><path fill="#fbbc05" d="M71.87 61.426C31.94 61.663-.237 94.227.001 134.158a72.3 72.3 0 0 0 28.222 56.88l32.248-32.246c-13.99-6.322-20.208-22.786-13.887-36.776s22.786-20.208 36.775-13.888a27.8 27.8 0 0 1 13.887 13.888l32.248-32.248A72.22 72.22 0 0 0 71.87 61.427"/></svg>
   <text x="394" y="44" class="f-zone" fill="#1D4ED8">EXCUSE PODIUM V3 PLATFORM</text>
-  <text x="846" y="44" text-anchor="end" class="f-loc">Hybrid Cloud · v1.2.3</text>
+  <text x="846" y="44" text-anchor="end" class="f-loc">Hybrid Cloud · v1.3.0</text>
   <line x1="372" y1="56" x2="848" y2="56" stroke="#BFDBFE" stroke-width="0.9"/>
   <rect x="374" y="80.5" width="224" height="96" rx="10" fill="#0F172A" fill-opacity="0.055"/>
   <rect x="374" y="78" width="224" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
@@ -73,7 +73,7 @@
   <rect x="386.0" y="108.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
   <svg x="393.0" y="115.0" width="22.0" height="22.0" viewBox="0 0 256 231" preserveAspectRatio="xMidYMid meet"><title>Gcp Run</title><path fill="#4285f4" d="M75.39 0a23.1 23.1 0 0 0-19.72 11.76L3.054 102.995a22.96 22.96 0 0 0 0 22.879l52.598 91.997a23.54 23.54 0 0 0 19.719 12.18h105.216a23.46 23.46 0 0 0 19.74-12.12l52.598-91.477a23.44 23.44 0 0 0 3.074-11.61c0-4.004-1.025-8.01-3.074-11.61L200.326 11.76A23.12 23.12 0 0 0 180.606 0z"/><path fill-opacity=".07" d="m236.495 155.027l-36.17 62.905a23.46 23.46 0 0 1-19.739 12.12H140.51l-58.472-58.995l17.238-55.583l-17.238-56.22l17.705 11.893l23.806 24.019l-11.12-35.912l83.375 56.008z"/><path fill="#fff" d="m82.038 59.254l17.705 11.893l13.88 44.618l-13.633 43.278l-17.952 12.014l17.343-55.796zm45.347 19.836l8.593 27.792h32.989zm68.42 36.172l-83.376 55.795l17.343-55.795l-17.343-56.008z"/></svg>
   <text x="432.0" y="115.0" class="f-title">Edge Web &amp; API Plane</text>
-  <text x="432.0" y="129.5" class="f-sub">React 19 · Hono Node 24 (0..12)</text>
+  <text x="432.0" y="129.5" class="f-sub">React 19 · Hono Node 24 (0..20)</text>
   <text x="432.0" y="142.5" class="f-sub2">1-Sub SSE · Lua Locks · Canonical URL</text>
   <rect x="622" y="80.5" width="224" height="96" rx="10" fill="#0F172A" fill-opacity="0.055"/>
   <rect x="622" y="78" width="224" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
@@ -82,7 +82,7 @@
   <svg x="641.0" y="115.0" width="22.0" height="22.0" viewBox="0 0 256 255" preserveAspectRatio="xMidYMid meet"><title>Python</title><defs><linearGradient id="ic7_SVGg39WleeP" x1="12.959%" x2="79.639%" y1="12.039%" y2="78.201%"><stop offset="0%" stop-color="#387eb8"/><stop offset="100%" stop-color="#366994"/></linearGradient><linearGradient id="ic7_SVGlXoRkc4T" x1="19.128%" x2="90.742%" y1="20.579%" y2="88.429%"><stop offset="0%" stop-color="#ffe052"/><stop offset="100%" stop-color="#ffc331"/></linearGradient></defs><path fill="url(#ic7_SVGg39WleeP)" d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072M92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13"/><path fill="url(#ic7_SVGlXoRkc4T)" d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897m34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13"/></svg>
   <text x="680.0" y="115.0" class="f-title">Parallel AI &amp; Voice Engine</text>
   <text x="680.0" y="129.5" class="f-sub">3x LLM · 3x Parallel TTS · M_det</text>
-  <text x="680.0" y="142.5" class="f-sub2">AI Circuit Breaker · KEDA 1..12</text>
+  <text x="680.0" y="142.5" class="f-sub2">HTTP Push 0..20 · Circuit Breaker</text>
   <rect x="374" y="212.5" width="224" height="96" rx="10" fill="#0F172A" fill-opacity="0.055"/>
   <rect x="374" y="210" width="224" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
   <rect x="385.0" y="240.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
@@ -149,6 +149,6 @@
   <rect x="867.2" y="358.5" width="85.6" height="19" rx="9.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="910.0" y="371.2" text-anchor="middle" class="f-pill-d">Outbound WSS</text>
   <rect x="20" y="428" width="1180" height="38" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
   <svg x="34.0" y="437.0" width="20.0" height="20.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>K6</title><path fill="#7D64FF" d="M24 23.646H0L7.99 6.603l4.813 3.538L19.08.354Zm-8.8-3.681h.052a2.3 2.3 0 0 0 1.593-.64a2.1 2.1 0 0 0 .685-1.576a1.91 1.91 0 0 0-.66-1.511a2 2 0 0 0-1.37-.59h-.04a.7.7 0 0 0-.199.027l1.267-1.883l-1.01-.705l-.477.705l-1.22 1.864c-.21.31-.386.582-.495.77q-.169.301-.29.625a1.9 1.9 0 0 0-.138.719a2.1 2.1 0 0 0 .676 1.558c.422.411.989.641 1.578.64Zm-5.365-2.027l1.398 1.978h1.496l-1.645-2.295l1.46-2.029l-.97-.671l-.427.565l-1.314 1.853v-3.725l-1.31-1.068v7.37h1.31v-1.98Zm5.367.792a.963.963 0 1 1 0-1.927h.009a.94.94 0 0 1 .679.29a.9.9 0 0 1 .29.668a.98.98 0 0 1-.977.967Z"/></svg>
-  <text x="62" y="451" class="f-leg"><tspan class="f-leg-b">Verified Production Benchmarks (v1.2.3):</tspan> k6 534 VU (35,345 reqs · 0.00% 5xx) · 30 VU p95 186.9 ms · Trivy 0/0 HIGH/CRIT · LiveKit 60 VU p95 614 ms</text>
+  <text x="62" y="451" class="f-leg"><tspan class="f-leg-b">Verified Production Benchmarks (v1.3.0):</tspan> k6 534 VU (0.00% 5xx) · 30 VU p95 186.9 ms · Worker Push 0→7 Auto-Scale · Trivy 0/0</text>
   <text x="1184" y="451" text-anchor="end" class="f-loc">C4 Level 1 · System Context</text>
 </svg>

@@ -14,10 +14,10 @@ Three defendants talk their way out of an absurd scenario on a shared stage, thr
 
 ## Live Deployments (`asia-southeast1`)
 
-| Environment                        | URL                                        | Billing Mode    | Scale / Flags                                                              |
-| ---------------------------------- | ------------------------------------------ | --------------- | -------------------------------------------------------------------------- |
-| **Production (`main` · `v1.2.3`)** | https://ep-web-766whykjgq-as.a.run.app     | **Stripe Live** | Cloud Run `0..12`, Web Push VAPID ON, `LLM_MODE=auto`, `VOICE_MODE=soniox` |
-| **Staging (`dev`)**                | https://ep-web-stg-766whykjgq-as.a.run.app | Stripe Test     | Cloud Run `0..4`, Web Push VAPID ON, isolated `ep-worker-stg`              |
+| Environment                        | URL                                        | Billing Mode    | Scale / Flags                                                                      |
+| ---------------------------------- | ------------------------------------------ | --------------- | ---------------------------------------------------------------------------------- |
+| **Production (`main` · `v1.3.0`)** | https://ep-web-766whykjgq-as.a.run.app     | **Stripe Live** | Cloud Run `0..20` Edge + `ep-worker-http` `0..20` (Pub/Sub OIDC Push), Web Push ON |
+| **Staging (`dev`)**                | https://ep-web-stg-766whykjgq-as.a.run.app | Stripe Test     | Cloud Run `0..6` Edge + `ep-worker-http-stg` `0..6` (isolated `excuse-turns-stg`)  |
 
 ---
 
