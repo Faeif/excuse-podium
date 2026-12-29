@@ -325,7 +325,7 @@
     [Edge API (services/api)], [Hono, Node.js 24, Better Auth, Zod, Stripe SDK, ioredis], [Room Lua API, 1-Sub SSE Fan-out, HMAC Player Session, Signed PUT, Billing/Clone API],
     [AI Worker (services/worker)], [Python 3.12, Pydantic v2, ThreadPool, ProcessPool, LiveKit Agents], [ZSET FSM Ticker, Director/Memory/Meters, 3x LLM Failover, Thai M_det, 1x Lead TTS, LiveKit],
     [Data & Storage], [Upstash Redis (TLS), Neon PostgreSQL 16, GCS (24h TTL)], [ล็อกและคิวเกมความหน่วงต่ำ, บัญชี/ประวัติ/เหรียญ, จัดเก็บคลิปเสียงชั่วคราวตาม PDPA],
-    [Cloud, IaC & Ops], [GCP Cloud Run, Pub/Sub, Cloud Function Gen 2, Proxmox VE K3s, Terraform], [วางระบบแบบผสมผสาน, 3 Least-Privilege SAs, Auto-Stop 22:00 และตัดงบที่ 1,000 บาท],
+    [Cloud, IaC & Ops], [GCP Cloud Run, Cloud Build CD, Pub/Sub, Cloud Fn Gen 2 v3, K3s KEDA, Terraform], [วางระบบแบบผสมผสาน, 4 Least-Privilege SAs, Auto-Migrate Job, ตัดงบ ฿1,000 + Dedupe],
     [Shared & QA (packages/\*)], [Zod/Pydantic Golden Fixtures, JSON Scenarios, Biome, Vitest, Pytest, k6], [สัญญาข้อมูลสองภาษา, 5 ฉาก 33 สถานการณ์, i18n ไทย/อังกฤษ, CI 11 ด่าน และโหลด 200 VU],
   ),
   caption: [สรุปชุดเทคโนโลยี (Full-Repo Tech Stack) แยกตามชั้นสถาปัตยกรรมของระบบ Excuse Podium V3],
@@ -336,7 +336,7 @@
 ในมุมมองการติดตั้งระบบจริงบนโครงสร้างพื้นฐาน (@fig-deployment) ทีมจัดวางองค์ประกอบตามลักษณะภาระงาน (Workload-Driven Placement) เพื่อให้สมดุลระหว่างความยืดหยุ่นของคลาวด์สาธารณะ ความปลอดภัยของขอบเขตเครือข่าย และต้นทุนระยะยาว ดังนี้
 - *Google Cloud Platform (ภูมิภาค asia-southeast1):* รัน Cloud Run API แบบไร้สถานะ (ขยายตัว 0 ถึง N อินสแตนซ์ พร้อม Google Front End HTTPS ในตัวและ timeout 3,600 วินาทีสำหรับสตรีม SSE), Cloud Storage สำหรับไฟล์เสียงที่อัปโหลดตรงจากมือถือด้วย Signed PUT (ขนาดไม่เกิน 1 เมกะไบต์ ลบอัตโนมัติใน 24 ชั่วโมง) และ Cloud Pub/Sub ร่วมกับ Cloud Function Gen 2 สำหรับงานแจ้งเตือน Discord และตัดงบประมาณ
 - *ชั้นจัดเก็บสถานะแบบจัดการ (ภูมิภาค Singapore):* ใช้ Upstash Redis (ปิด Eviction เพื่อความปลอดภัยของล็อกและคิว) และ Neon PostgreSQL 16 (แยกการเชื่อมต่อ Pooled สำหรับรันไทม์และ Unpooled สำหรับ Migration) เชื่อมต่อผ่าน TLS
-- *คลาวด์ส่วนตัว Proxmox VE (Outbound-Only):* รันคลัสเตอร์ K3s สำหรับเวิร์กเกอร์ Python 3.12 (พร้อม HPA 1 ถึง 6 พอด และ Docker Compose สำรอง) โดยเชื่อมต่อแบบขาออกทางเดียวไปยัง Redis และบริการ AI ภายนอก จึงไม่เปิดพอร์ตขาเข้าบนไฟร์วอลล์ พร้อมคง PostgreSQL ภายในไว้สำหรับการซ้อมสำรองและกู้คืนด้วย #term("vzdump") รวมถึงรองรับการย้ายโหลดกลับเมื่อถึงจุดคุ้มทุนบนฮาร์ดแวร์องค์กร
+- *คลาวด์ส่วนตัว Proxmox VE (Outbound-Only):* รันคลัสเตอร์ K3s สำหรับเวิร์กเกอร์ Python 3.12 (รองรับ KEDA 1 ถึง 12 พอด และโหมด Cloud Run 24/7 HTTP Push) โดยเชื่อมต่อแบบขาออกทางเดียวไปยัง Redis และบริการ AI ภายนอก จึงไม่เปิดพอร์ตขาเข้าบนไฟร์วอลล์ พร้อมคง PostgreSQL ภายในไว้สำหรับการซ้อมสำรองและกู้คืนด้วย #term("vzdump") รวมถึงรองรับการย้ายโหลดกลับเมื่อถึงจุดคุ้มทุนบนฮาร์ดแวร์องค์กร
 
 #figure(
   figbox("../diagrams/arch-cloud-deployment.svg"),
@@ -414,7 +414,7 @@
 2. *การแยกข้อมูลออกจากคำสั่งด้วย Nonce:* ข้อความถอดเสียง (จำกัด 600 ตัวอักษร ปรับรูปแบบ NFKC) และชื่อผู้เล่นถูกห่อหุ้มด้วยแท็กสุ่มต่อคำขอภายในฟิลด์ข้อมูล JSON แยกขาดจาก System Prompt ที่ควบคุมโดยโค้ด
 3. *การจำกัดผลลัพธ์และอำนาจตัดสินฝั่งโค้ด:* บังคับรูปแบบ JSON Schema เข้มงวด ปิดความสามารถเรียกใช้เครื่องมือของ LLM ตัดขอบค่าคะแนนให้อยู่ในช่วง $[-30, +30]$ และตรวจรูปแบบ Prompt Injection ฝั่งโค้ดโดยหักคะแนน $-3.0$ เมื่อตรวจพบ
 4. *การคัดกรองก่อนแสดงผลและปุ่มควบคุมโฮสต์:* ข้อความทั้งหมดผ่านตัวกรองเนื้อหาก่อนขึ้นจอโปรเจกเตอร์หรือส่งสังเคราะห์เสียง (พร้อมล้างสัญลักษณ์ที่ไม่ใช่คำพูด) และมีปุ่มลัดฝั่งโฮสต์สำหรับปิดเสียงหรือตัดภาพทันที
-5. *การแยกข้อมูลระดับแถว ความเป็นส่วนตัว และสิทธิ์คลาวด์:* บังคับใช้ PostgreSQL Row-Level Security แบบป้องกันเชิงลึก (#term("ENABLE + FORCE ROW LEVEL SECURITY") บนตารางข้อมูลผู้ใช้ 8 ตารางผ่านค่าท้องถิ่นต่อธุรกรรม #term("set_config(..., true)") ที่ปลอดภัยกับ PgBouncer โดยแยกตาราง Better Auth ออก พร้อมชุดทดสอบยืนยันบน PostgreSQL 16 จริง), ตั้งกฎลบคลิปเสียงอัตโนมัติใน 24 ชั่วโมง (ปิด Soft Delete), แยก Service Account บน GCP 3 ตัวตามหลักสิทธิ์น้อยที่สุด, เก็บความลับใน Secret Manager และบังคับส่วนหัว CSP/HSTS
+5. *การแยกข้อมูลระดับแถว ความเป็นส่วนตัว และสิทธิ์คลาวด์:* บังคับใช้ PostgreSQL Row-Level Security แบบป้องกันเชิงลึก (#term("ENABLE + FORCE ROW LEVEL SECURITY") บนตารางข้อมูลผู้ใช้ทุกตาราง 10+ ตารางครอบคลุม 26 ไฟล์ migration ผ่านค่าท้องถิ่นต่อธุรกรรม #term("set_config(..., true)") ที่ปลอดภัยกับ PgBouncer พร้อมด่าน CI อัตโนมัติ #term("rlsCoverage.test.ts")), ตั้งกฎลบคลิปเสียงอัตโนมัติใน 24 ชั่วโมง (ปิด Soft Delete), แยก Service Account บน GCP 4 ตัวตามหลักสิทธิ์น้อยที่สุด (API, Worker, Ops-Fn, CloudBuild), เก็บความลับและกุญแจ Web Push VAPID ใน Secret Manager และบังคับส่วนหัว CSP/HSTS
 
 // ==================== บทที่ 4 ====================
 = การประเมินผลเชิงประจักษ์ การวิเคราะห์ต้นทุน และข้อจำกัด

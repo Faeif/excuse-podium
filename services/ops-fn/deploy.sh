@@ -56,7 +56,7 @@ run_cmd gcloud functions deploy ep-ops-billing-alert \
   --memory=512Mi \
   --timeout=120s \
   --set-build-env-vars="BUILD_REV=${BUILD_REV}" \
-  --set-env-vars="GCP_PROJECT_ID=${GCP_PROJECT},GCP_ZONE=${GCP_ZONE},PROXMOX_VM=${PROXMOX_VM}" \
+  --set-env-vars="GCP_PROJECT_ID=${GCP_PROJECT},GCP_ZONE=${GCP_ZONE},PROXMOX_VM=${PROXMOX_VM},BILLING_STATE_BUCKET=${GCP_PROJECT}-story-voices" \
   --set-secrets="DISCORD_WEBHOOK_URL=DISCORD_WEBHOOK_URL:latest"
 
 run_cmd gcloud functions deploy ep-ops-game-ended \
