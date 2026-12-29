@@ -14,6 +14,7 @@ import { StoryMood } from './mood.ts'
 import { OLD_LIE_LIMITS, OldLieShape } from './oldLie.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
+import { ActorRig, SANDBOX_LIMITS, SandboxWidget } from './sandboxWidget.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { AnswerTone, Staging } from './staging.ts'
 import { EndingKeepsake, PromptWeek } from './storyExtras.ts'
@@ -348,6 +349,10 @@ export const CreatedStory = z
     endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
     /** Effects made for this story; its lines name them. */
     effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
+    /** Custom Canvas 2D / Math character rigs referenced by `visual.kind === 'custom-2d'`. */
+    rigs: z.array(ActorRig).max(SANDBOX_LIMITS.rigs).optional(),
+    /** Custom interactive Canvas 2D minigames & devices executed in `sandbox-box.html`. */
+    widgets: z.array(SandboxWidget).max(SANDBOX_LIMITS.widgets).optional(),
     words: StoryWords.prefault({}),
     rules: StoryRules.prefault({}),
     /** Others may start their own story from this one, and then see all of it, secrets included. */

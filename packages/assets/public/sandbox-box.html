@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Unified hardened sandbox for custom Actor Rigs, Persistent Stage Effects, Minigames, and Custom Devices. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'">
+<title>Sandbox</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; touch-action: none }
+canvas { display: block; width: 100%; height: 100% }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<script>
+const MAX_DIM = 720
+const HANG_MS = 400
+const FRAME_INTERVAL_MS = 16.6
+
+const PREAMBLE = `
+// 1) Worker API Lockdown — prevent memory/WASM/storage/channel abuse before any user code runs.
+for (const api of [
+  'OffscreenCanvas',
+  'WebAssembly',
+  'SharedArrayBuffer',
+  'Atomics',
+  'importScripts',
+  'indexedDB',
+  'caches',
+  'BroadcastChannel',
+  'fetch',
+  'XMLHttpRequest',
+  'WebSocket',
+  'EventSource',
+]) {
+  try {
+    Object.defineProperty(self, api, { value: undefined, configurable: false, writable: false })
+  } catch {}
+}
+
+// 2) Built-in EP.* Rig & Game Math Kit (0 chars from user budget)
+const EP = Object.freeze({
+  clamp: (v, lo, hi) => Math.max(lo, Math.min(hi, v)),
+  lerp: (a, b, t) => a + (b - a) * t,
+  ease: (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
+  noise: (x, y = 0) => {
+    const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453
+    return s - Math.floor(s)
+  },
+  spring: (curr, target, vel, k = 180, d = 16, dt = 0.016) => {
+    const acc = (target - curr) * k - vel * d
+    const nextVel = vel + acc * dt
+    return [curr + nextVel * dt, nextVel]
+  },
+  ik2: (root, target, l1, l2, bend = 1) => {
+    const dx = target.x - root.x
+    const dy = target.y - root.y
+    const minD = Math.max(0.001, Math.abs(l1 - l2) + 0.001)
+    const maxD = Math.max(minD, l1 + l2 - 0.001)
+    const dist = Math.max(minD, Math.min(maxD, Math.hypot(dx, dy)))
+    const base = Math.atan2(dy, dx)
+    const cosA = Math.max(-1, Math.min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)))
+    const ang = base + bend * Math.acos(cosA)
+    return { x: root.x + Math.cos(ang) * l1, y: root.y + Math.sin(ang) * l1 }
+  },
+  limb: (ctx, a, b, width = 5) => {
+    ctx.lineWidth = width
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    ctx.beginPath()
+    ctx.moveTo(a.x, a.y)
+    ctx.lineTo(b.x, b.y)
+    ctx.stroke()
+  },
+  mouth: (ctx, x, y, open = 0, mood = 'neutral', fill = '#e11d48') => {
+    ctx.save()
+    ctx.fillStyle = fill
+    ctx.beginPath()
+    if (open > 0.12) {
+      ctx.ellipse(x, y, 10, 2 + open * 11, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+    } else {
+      const curve = mood === 'roast-laugh' ? 7 : mood === 'shocked-rage' ? -5 : 2
+      ctx.moveTo(x - 9, y)
+      ctx.quadraticCurveTo(x, y + curve, x + 9, y)
+      ctx.stroke()
+    }
+    ctx.restore()
+  },
+})
+
+const __epStart = (() => {
+  const tell = self.postMessage.bind(self)
+  const taps = []
+  let pointer = { x: 0, y: 0, down: false }
+  let live = { mouth: 0, pose: 'neutral', speaking: false, prop: 'none', meters: {}, clues: [] }
+  let paused = false
+  let done = false
+  let paint = null
+  let ctx = null
+  let cfg = null
+  let begin = 0
+  let lastFrame = 0
+
+  const step = () => {
+    if (done || !paint || !ctx || !cfg) return
+    if (paused) return void setTimeout(step, 80)
+    const now = performance.now()
+    if (now - lastFrame < ${FRAME_INTERVAL_MS}) return void setTimeout(step, 4)
+    lastFrame = now
+    const ms = now - begin
+    const length = cfg.length || 0
+    if (length > 0 && ms >= length) {
+      done = true
+      if (cfg.mode === 'minigame') tell({ kind: 'finish', outcome: 'lose', score: 0 })
+      else tell({ kind: 'end' })
+      return
+    }
+    ctx.setTransform(cfg.ratio, 0, 0, cfg.ratio, 0, 0)
+    ctx.globalAlpha = 1
+    ctx.globalCompositeOperation = 'source-over'
+    ctx.clearRect(0, 0, cfg.width, cfg.height)
+    ctx.save()
+    const payload = {
+      width: cfg.width,
+      height: cfg.height,
+      ms,
+      t: length > 0 ? Math.min(1, ms / length) : (ms % 10000) / 10000,
+      leftMs: length > 0 ? Math.max(0, length - ms) : 0,
+      knobs: cfg.knobs || {},
+      taps,
+      pointer,
+      ...live,
+      finish: (outcome, score = 0) => {
+        if (done) return
+        done = true
+        const safe = outcome === 'great' || outcome === 'win' ? outcome : 'lose'
+        tell({ kind: 'finish', outcome: safe, score: Number(score) || 0 })
+      },
+      emit: (result) => tell({ kind: 'emit', result }),
+    }
+    paint(ctx, payload)
+    ctx.restore()
+    tell({ kind: 'frame' })
+    setTimeout(step, 16)
+  }
+
+  self.onmessage = ({ data }) => {
+    if (data.kind === 'init') {
+      cfg = data
+      ctx = data.canvas.getContext('2d')
+      begin = performance.now()
+      step()
+      return
+    }
+    if (data.kind === 'state') {
+      live = { ...live, ...data.state }
+      return
+    }
+    if (data.kind === 'pause') {
+      paused = Boolean(data.paused)
+      return
+    }
+    if (data.kind === 'tap') {
+      taps.push({ x: data.x, y: data.y, ms: performance.now() - begin })
+      if (taps.length > 64) taps.shift()
+      return
+    }
+    if (data.kind === 'pointer') {
+      pointer = { x: data.x, y: data.y, down: Boolean(data.down) }
+    }
+  }
+
+  return (fn) => { paint = fn; tell({ kind: 'frame' }) }
+})();
+`
+
+let worker = null
+let watch = null
+const say = (msg) => parent.postMessage(msg, '*')
+
+function stop(why) {
+  if (watch) { clearInterval(watch); watch = null }
+  if (worker) { worker.terminate(); worker = null }
+  say({ kind: 'end', ...(why && { why: String(why).slice(0, 200) }) })
+}
+
+function boot(msg) {
+  const canvas = document.querySelector('canvas')
+  if (worker || !canvas) return
+  const width = Math.max(64, Math.min(MAX_DIM, Math.round(msg.width || 360)))
+  const height = Math.max(64, Math.min(MAX_DIM, Math.round(msg.height || 420)))
+  const ratio = Math.min(window.devicePixelRatio || 1, 2, MAX_DIM / Math.max(width, height))
+  canvas.width = Math.round(width * ratio)
+  canvas.height = Math.round(height * ratio)
+
+  const entry =
+    msg.mode === 'actor'
+      ? 'drawActor'
+      : msg.mode === 'minigame'
+        ? 'drawGame'
+        : msg.mode === 'device'
+          ? 'drawDevice'
+          : 'draw'
+
+  const blob = new Blob([PREAMBLE, '\n', String(msg.code || ''), `\n;__epStart(${entry});`], {
+    type: 'text/javascript',
+  })
+  const url = URL.createObjectURL(blob)
+  worker = new Worker(url)
+  URL.revokeObjectURL(url)
+
+  let seen = performance.now()
+  let paused = false
+  worker.onmessage = ({ data }) => {
+    seen = performance.now()
+    if (!data || typeof data !== 'object') return
+    if (data.kind === 'end') stop()
+    else if (data.kind === 'finish') {
+      say({ kind: 'finish', outcome: data.outcome, score: data.score })
+      stop()
+    } else if (data.kind === 'emit') {
+      say({ kind: 'emit', result: data.result })
+    }
+  }
+  worker.onerror = (event) => {
+    event.preventDefault()
+    stop(event.message || 'sandbox runtime error')
+  }
+
+  const offscreen = canvas.transferControlToOffscreen()
+  worker.postMessage(
+    {
+      kind: 'init',
+      mode: msg.mode,
+      width,
+      height,
+      ratio,
+      length: msg.length || 0,
+      knobs: msg.knobs || {},
+      canvas: offscreen,
+    },
+    [offscreen],
+  )
+
+  watch = setInterval(() => {
+    const now = performance.now()
+    if (document.hidden || paused) seen = now
+    else if (now - seen > HANG_MS) stop('frame watchdog timeout (>400ms)')
+  }, 100)
+
+  const sendPointer = (event, down) => {
+    const rect = canvas.getBoundingClientRect()
+    const x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * width
+    const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * height
+    worker?.postMessage({ kind: 'pointer', x, y, down })
+    if (down) worker?.postMessage({ kind: 'tap', x, y })
+  }
+  canvas.addEventListener('pointerdown', (e) => sendPointer(e, true))
+  canvas.addEventListener('pointermove', (e) => sendPointer(e, e.buttons > 0))
+  canvas.addEventListener('pointerup', (e) => sendPointer(e, false))
+
+  addEventListener('message', ({ data, source }) => {
+    if (source !== parent || source === self) return
+    if (data?.kind === 'pause') {
+      paused = Boolean(data.paused)
+      worker?.postMessage({ kind: 'pause', paused })
+    } else if (data?.kind === 'state') {
+      worker?.postMessage({ kind: 'state', state: data.state })
+    }
+  })
+}
+
+addEventListener('message', ({ data, source }) => {
+  if (source !== parent || source === self) return
+  if (data?.kind === 'boot') {
+    try {
+      boot(data)
+    } catch (error) {
+      stop(error?.message || 'failed to boot sandbox')
+    }
+  }
+})
+say({ kind: 'ready' })
+</script>
+</body>
+</html>

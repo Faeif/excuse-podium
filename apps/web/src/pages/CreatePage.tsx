@@ -51,6 +51,14 @@ export function CreatePage() {
         >
           <Sticker id="sticker.clapper" size="lg" />
         </Door>
+        <Door
+          href="/create/guide"
+          title={t('guide.doorTitle')}
+          hint={t('guide.doorHint')}
+          tone={QUIET}
+        >
+          <Sticker id="sticker.masks" size="lg" />
+        </Door>
         <WeeklyPromptBanner />
         {session?.user && (
           <>

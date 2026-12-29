@@ -16,7 +16,7 @@ import {
 import type { Skill } from '@ep/scenarios'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
-import { codeError } from './effectCode.ts'
+import { codeError, rigCodeError, widgetCodeError } from './effectCode.ts'
 import { MAKING_TOOLS, type MakingToolName, type Workshop } from './making.ts'
 import { type PictureShelf, thingJob } from './pictureLibrary.ts'
 
@@ -225,7 +225,13 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
         spendingAnEdit(async () => {
           const { has: hasPicture } = await desk.shelf()
           const result = await desk.change(story_id, (story) =>
-            runStoryTool(story, name, change, { hasPicture, codeError, jobOf: thingJob }),
+            runStoryTool(story, name, change, {
+              hasPicture,
+              codeError,
+              rigCodeError,
+              widgetCodeError,
+              jobOf: thingJob,
+            }),
           )
           if (!result) return refuse(NOT_FOUND)
           if (!result.ok) return refuse(`not done: ${result.why}`)
@@ -274,7 +280,13 @@ function addManyChanges(server: McpServer, { desk }: ConnectorOptions) {
         let refused: ReturnType<typeof runSteps>['refused'] = []
         let done: StoryChange[] = []
         const result = await desk.change(story_id, (story) => {
-          const ran = runSteps(story, steps, { hasPicture, codeError, jobOf: thingJob })
+          const ran = runSteps(story, steps, {
+            hasPicture,
+            codeError,
+            rigCodeError,
+            widgetCodeError,
+            jobOf: thingJob,
+          })
           done = ran.done
           refused = ran.refused
           const [change] = done.slice(-1)

@@ -1545,5 +1545,72 @@
     "otherwise": "คนอื่นๆ",
     "write": "เขียนตอนต่อไป",
     "try": "ลองเล่นบทเปิดนี้"
+  },
+  "guide": {
+    "doorTitle": "คู่มือสร้างเกม & รวม Prompt สำหรับ AI / MCP",
+    "doorHint": "ทัวร์ 6 ขั้นตอน, พรีวิวตัวละครสด, ตารางความสามารถทั้งหมด และปุ่ม Copy Prompt ไปสั่ง AI สร้างเกมได้ทันที",
+    "backToCreate": "กลับหน้าสร้างเรื่อง",
+    "heading": "คู่มือสร้างโลกเกมอิสระ & AI MCP",
+    "subheading": "สร้างเกมได้ทุกแนว ไม่จำกัดแค่การแถ — ทั้ง Solo, คู่หู 2P Co-op, Party 3–16 คน, Social Deduction และซีรีส์หลายตอน",
+    "tabs": {
+      "tour": "ทัวร์ 6 ขั้นตอน",
+      "playground": "พรีวิวตัวละครสด",
+      "prompts": "Copy Prompt ให้ AI",
+      "reference": "ตาราง MCP & Skills"
+    },
+    "tour": {
+      "prev": "ก่อนหน้า",
+      "next": "ถัดไป",
+      "stepOf": "ขั้นที่ {{now}} / {{total}}",
+      "step1Title": "1. เลือกโหมดการเล่นได้ 6 แบบ",
+      "step1Body": "สร้างได้ตั้งแต่เกมสั้น 2 นาที, เนื้อเรื่องสืบสวน 10 นาที, ซีรีส์ 3 ตอนต่อเนื่อง (ฉากเริ่มเปลี่ยนตามตอนจบเก่า), คู่หู 2P Co-op จอแยก, ปาร์ตี้จอใหญ่ 3–16 คน ไปจนถึง Social Deduction แจกบทลับ",
+      "step2Title": "2. เปลี่ยนหน้าตากล่องข้อความ & ธีมได้ 8 สไตล์",
+      "step2Body": "ใช้เครื่องมือ set_theme เปลี่ยนฟีลเกมทั้งเรื่องได้ทันที ทั้งศาล, Visual Novel, บับเบิลมังงะ, กรอบพิกเซล 8-bit, แชตมือถือ, จอแฮกเกอร์ Terminal, ซับหนัง หรือเวทีวาไรตี้ พร้อมคุม contrast อ่านชัดอัตโนมัติ",
+      "step3Title": "3. ตัวละครหลากหลาย & ฉาก 3D / 2.5D Hybrid",
+      "step3Body": "เลือกได้ทั้งภาพพอร์ตเทรต (PNGTuber เด้งตามเสียง / Cutout), Stickman 2D ขยับแขนขา IK + ถือของ, Pixel 2D, Blocky 3D สไตล์ Roblox R6, หรือเขียนโค้ดคณิตศาสตร์ custom-2d เองด้วยชุด EP.* kit",
+      "step4Title": "4. ปลดล็อก 6 วิธีตอบ ไม่จำกัดแค่การแถ",
+      "step4Body": "สลับใช้ได้ทุกฉาก: ปุ่มเลือกแบบจับเวลาและมีตัวละครแอบมอง, คุยกับ AI แบบตั้งกติกาและทางแยก 2–4 ทาง (จีบ/สอบปากคำ/เจรจา/ดวล), ชูหลักฐานจับผิด, กรอกรหัส/ทายคำ, เลื่อนสไลเดอร์เดิมพัน และมินิเกมบนแคนวาส",
+      "step5Title": "5. อุปกรณ์โต้ตอบ & ของใช้ในกระเป๋า",
+      "step5Body": "นอกจากมือถือ ยังสร้างคอมแฮก Terminal, แฟ้มคดี Dossier, เครื่องอัดเสียง/วิทยุจูนคลื่น Recorder, เครื่องจับโกหก/เรดาร์ Scanner, อุปกรณ์โค้ดเอง และของกดใช้เพิ่ม/ลดมิเตอร์ได้ทันที",
+      "step6Title": "6. สั่ง AI ผ่าน MCP หรือ Studio Chat ได้ทั้งหมด 100%",
+      "step6Body": "ทุกฟีเจอร์ผูกเข้าชุด MCP Tools และ 22 Progressive Skills เดียวกัน แค่กด Copy Prompt ด้านล่างไปวางให้ Claude / Gemini / Cursor / Studio Chat ก็เสกเกมครบจบพร้อม play_test ตรวจทางตันให้อัตโนมัติ"
+    },
+    "playground": {
+      "heading": "ลองสลับสไตล์และท่าทางตัวละครสดๆ",
+      "styleStickman": "Stickman 2D (IK + พร็อพ)",
+      "stylePixel": "Pixel 2D (8-bit)",
+      "speakingOn": "กำลังพูด (Lip-Sync ON)",
+      "speakingOff": "ทดสอบขยับปากตามเสียง",
+      "poseLabel": "เลือกสีหน้า / ท่าทาง"
+    },
+    "prompts": {
+      "masterTitle": "Master Prompt สำหรับต่อ AI ผ่าน MCP (Copy ครั้งเดียวใช้ได้ทุกแนว)",
+      "masterHint": "วางใน Claude Desktop, Cursor, Codex, หรือแชตที่ต่อ Excuse Podium MCP เพื่อให้ AI รู้จัก Tools, Skills และขั้นตอน play_test ทั้งหมด",
+      "startersHeading": "สูตร Prompt สำเร็จรูปตามแนวเกม (กด Copy แล้วสั่ง AI ได้เลย)",
+      "copy": "คัดลอก Prompt",
+      "copied": "คัดลอกแล้ว ✓",
+      "courtroom": "ศาลจับโป๊ะแนว Ace Attorney (2.5D Hybrid)",
+      "coopBomb": "คู่หู 2 คน กู้ระเบิด 60 วิ (Asymmetric Co-op)",
+      "stickmanBoss": "อนิเมะก้างปลาชิงเจ้ายุทธภพ (Stickman Action)",
+      "cyberBarista": "บาริสต้านครนีออนชงเครื่องดื่มล้วงความลับ",
+      "robloxDoors": "ปาร์ตี้โรงแรม 100 ประตู (Blocky 3D · 3–8 คน)",
+      "spyfall": "สายลับในร้านหมูกระทะ (Social Deduction 3–8 คน)",
+      "masterBody": "คุณคือ Game Director ที่เชื่อมต่อกับ Excuse Podium MCP Server\n1. เรียก read_skill ก่อนเสมอ (game-mechanics, visual-styles, human-dialogue, thai-talk, viral-hooks, game-feel และ actor-rigs / minigames-and-devices เมื่อเขียนโค้ด sandbox)\n2. เรียก new_story -> set_story -> set_theme (เลือก 1 ใน 8 boxStyle)\n3. สร้างตัวละครด้วย put_character พร้อม visual (portrait/stickman-2d/pixel-2d/blocky-3d/custom-2d), speechExamples และ tensions\n4. สร้างฉากด้วย put_scene ผสมวิธีตอบอย่างน้อย 2 แบบ (ask+timerSec/talk หลายทาง, evidence, input, slider, minigame) + อุปกรณ์ put_item (terminal/dossier/recorder/scanner/custom + action)\n5. ปิดท้ายด้วย play_test เพื่อยืนยันว่า left_to_do ว่างและถึงครบทุกฉากจบ!\n\nไอเดียเกมของฉัน: [พิมพ์ไอเดียตรงนี้]",
+      "body": {
+        "courtroom": "สร้างเกมขึ้นศาลจับโป๊ะแนว Ace Attorney ใช้ boxStyle: courtroom, ฉาก stage-3d: courtroom, ตัวละคร stickman-2d ใส่มงกุฎถือค้อนศาล มีแฟ้มคดี dossier, ด่านชูหลักฐาน evidence และด่านสอบปากคำ talk mode: interrogate ที่มี 3 ทางแยก + 4 ฉากจบ",
+        "coopBomb": "สร้างเกม 2-Player Co-op กู้ระเบิดปลอม 60 วิ ใช้ boxStyle: terminal, ฉาก stage-3d: cyber-alley, ตั้ง roleBriefs สำหรับ 2 ที่นั่ง (คนที่ 1 เห็นแผงตัดสายไฟ คนที่ 2 ถือคู่มือสายไฟ) พร้อมมินิเกมตัดสายไฟใน put_widget และจับเวลา timerSec",
+        "stickmanBoss": "สร้างเกมแอ็กชันอนิเมะก้างปลาชิงเจ้ายุทธภพ ใช้ boxStyle: comic-bubble, ตัวละคร stickman-2d ถือดาบ + ผ้าพันคอ, ฉาก stage-3d: stage-arena, มีมินิเกมกดปัดป้อง QTE, ด่านข่มขวัญ talk mode: battle และฉากจบทั้งสายสู้และสายเจรจา",
+        "cyberBarista": "สร้างเกมชงกาแฟแนว Cyberpunk Mixology ใช้ boxStyle: vn-classic, ตัวละคร pixel-2d, ฉาก stage-3d: cyber-alley, ให้ลูกค้าบอกใบ้อารมณ์แล้วใช้ slider ตั้งระดับความเข้ม/หวาน + terminal แกะไฟล์ความทรงจำลูกค้า",
+        "robloxDoors": "สร้างเกมปาร์ตี้โรงแรม 100 ประตูแนวสยองขำ เล่นได้ 3-8 คน ใช้ boxStyle: cinema-sub, ตัวละคร blocky-3d ถือไฟฉาย, ฉาก stage-3d: dungeon (horror), มี choice จับเวลา 6 วิตอนไฟกะพริบ + recorder ฟังเสียงฝีเท้า + บทลับหักหลังเพื่อน",
+        "spyfall": "สร้างเกมสายลับในร้านหมูกระทะ (Social Deduction 3-8 คน) ใช้ boxStyle: chat-phone, ตัวละคร stickman-2d, ใส่ roleBriefs แจกสถานที่ลับให้ทุกคนยกเว้นสายลับ 1 คน แล้วให้ผลัดกันถามจับพิรุธด้วย talk mode: interrogate ก่อนโหวตชี้ตัว"
+      }
+    },
+    "reference": {
+      "toolsHeading": "ตาราง MCP Tools ทั้งหมด ({{count}} เครื่องมือ)",
+      "colTool": "ชื่อ Tool",
+      "colPurpose": "ความสามารถ",
+      "skillsHeading": "Progressive Skills ทั้งหมด ({{count}} สกิล — เรียกผ่าน read_skill)",
+      "presetsHeading": "ฉาก 3D สำเร็จรูป ({{count}} ฉาก) & โหมดการคุย ({{talkCount}} โหมด)"
+    }
   }
 }

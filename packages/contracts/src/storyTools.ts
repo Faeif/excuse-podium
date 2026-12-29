@@ -20,6 +20,7 @@ import { readVoiceName } from './library.ts'
 import { OLD_LIE_LIMITS } from './oldLie.ts'
 import { OwnEffect } from './ownEffect.ts'
 import { picturesOnPhone } from './phone.ts'
+import { ActorRig, SANDBOX_LIMITS, SandboxWidget, totalStoryCodeBytes } from './sandboxWidget.ts'
 import { ClipName, STAGE_SOUNDS, STAGE_SPOTS, STAGING_LIMITS, Staging } from './staging.ts'
 import {
   putItem,
@@ -48,6 +49,8 @@ export const STORY_PARTS = [
   'item',
   'ending',
   'effect',
+  'rig',
+  'widget',
 ] as const
 export type StoryPart = (typeof STORY_PARTS)[number]
 /** One item of a story: what a change touched, or the only thing it may touch. */
@@ -352,6 +355,54 @@ export const STORY_TOOLS = {
     target: ({ id }) => ({ part: 'effect', id }),
     run: (story, { id }) => removeEffect(id)(story),
   }),
+  put_actor_rig: tool({
+    description:
+      'Add or replace a custom Canvas 2D / Math actor rig (function drawActor(ctx, actor), up to 16,000 chars + built-in EP.* IK/spring/limb/mouth kit). Read the skill "actor-rigs" first. Link it on a character via visual: { kind: "custom-2d", rigId }.',
+    input: ActorRig,
+    target: ({ id }) => ({ part: 'rig', id }),
+    refuse: (story, rig) => {
+      const nextRigs = put(story.rigs ?? [], rig)
+      if (nextRigs.length > SANDBOX_LIMITS.rigs)
+        return `a story has room for at most ${SANDBOX_LIMITS.rigs} custom actor rigs`
+      if (totalStoryCodeBytes({ ...story, rigs: nextRigs }) > SANDBOX_LIMITS.totalStoryCode)
+        return `total custom code in this story cannot exceed ${SANDBOX_LIMITS.totalStoryCode} chars`
+      return undefined
+    },
+    run: (story, rig) => ({ ...story, rigs: put(story.rigs ?? [], rig) }),
+  }),
+  remove_actor_rig: tool({
+    description: 'Remove a custom actor rig from the story.',
+    input: byId,
+    target: ({ id }) => ({ part: 'rig', id }),
+    run: (story, { id }) => {
+      const rigs = (story.rigs ?? []).filter((rig) => rig.id !== id)
+      return { ...story, ...(rigs.length > 0 ? { rigs } : { rigs: undefined }) }
+    },
+  }),
+  put_widget: tool({
+    description:
+      'Add or replace an interactive sandboxed Canvas 2D minigame (`kind: "minigame"`, function drawGame(ctx, game)) or custom device (`kind: "device"`, function drawDevice(ctx, dev)), up to 16,000 chars + EP.* kit. Read the skill "minigames-and-devices" first.',
+    input: SandboxWidget,
+    target: ({ id }) => ({ part: 'widget', id }),
+    refuse: (story, widget) => {
+      const nextWidgets = put(story.widgets ?? [], widget)
+      if (nextWidgets.length > SANDBOX_LIMITS.widgets)
+        return `a story has room for at most ${SANDBOX_LIMITS.widgets} custom widgets`
+      if (totalStoryCodeBytes({ ...story, widgets: nextWidgets }) > SANDBOX_LIMITS.totalStoryCode)
+        return `total custom code in this story cannot exceed ${SANDBOX_LIMITS.totalStoryCode} chars`
+      return undefined
+    },
+    run: (story, widget) => ({ ...story, widgets: put(story.widgets ?? [], widget) }),
+  }),
+  remove_widget: tool({
+    description: 'Remove a custom minigame or device widget from the story.',
+    input: byId,
+    target: ({ id }) => ({ part: 'widget', id }),
+    run: (story, { id }) => {
+      const widgets = (story.widgets ?? []).filter((widget) => widget.id !== id)
+      return { ...story, ...(widgets.length > 0 ? { widgets } : { widgets: undefined }) }
+    },
+  }),
   direct_line: tool({
     description: [
       'Decide what the stage does during one line of a scene or an ending. `line` counts from 0. This replaces how the line was staged before; whatever you leave out, the stage chooses from the words. Leave out `stage` to give all of it back.',
@@ -415,6 +466,8 @@ const itemsOf = (story: CreatedStory, part: StoryPart): { id: string; name: stri
   if (part === 'meter') return story.meters.map(({ id, label }) => ({ id, name: label }))
   if (part === 'scene') return story.scenes
   if (part === 'effect') return story.effects ?? []
+  if (part === 'rig') return story.rigs ?? []
+  if (part === 'widget') return story.widgets ?? []
   if (part === 'thing') return thingsIn(story)
   if (part === 'item') return story.items ?? []
   if (part === 'ending') return story.endings.map(({ id, title }) => ({ id, name: title }))
@@ -426,6 +479,8 @@ export interface StoryToolLimits {
   hasPicture: (id: string) => boolean
   /** What keeps the code of an effect from running at all. Only the server can tell. */
   codeError?: ((code: string) => string | undefined) | undefined
+  rigCodeError?: ((code: string) => string | undefined) | undefined
+  widgetCodeError?: ((code: string, kind: 'minigame' | 'device') => string | undefined) | undefined
   /** Nothing but this item may change. */
   only?: StoryTarget | undefined
   /** What a thing with this picture does by itself. */
@@ -481,8 +536,15 @@ export function runStoryTool(
   if (only && (only.part !== target.part || only.id !== target.id))
     return no(`only the ${only.part} "${only.id}" may change this time`)
 
-  const code = name === 'put_effect' ? (data as OwnEffect).code : undefined
-  const refusal = refuse?.(story, data) ?? (code && limits.codeError?.(code))
+  const codeCheck =
+    name === 'put_effect'
+      ? limits.codeError?.((data as OwnEffect).code)
+      : name === 'put_actor_rig'
+        ? limits.rigCodeError?.((data as ActorRig).code)
+        : name === 'put_widget'
+          ? limits.widgetCodeError?.((data as SandboxWidget).code, (data as SandboxWidget).kind)
+          : undefined
+  const refusal = refuse?.(story, data) ?? codeCheck
   if (refusal) return no(refusal)
 
   const next = CreatedStory.safeParse(run(story, data))

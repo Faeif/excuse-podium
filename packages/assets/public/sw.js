@@ -23,6 +23,7 @@ function shouldBypass(request, url) {
     p === '/healthz' ||
     p === '/readyz' ||
     p === '/effect-box.html' ||
+    p === '/sandbox-box.html' ||
     p === '/sw.js'
   ) {
     return true

@@ -38,6 +38,8 @@ import {
   warmPrimaryRoutes,
 } from './prefetch.ts'
 
+const CreatorGuidePage = lazyPage('CreatorGuidePage', () => import('../pages/CreatorGuidePage.tsx'))
+
 const StagePreview = import.meta.env.DEV
   ? lazyPage('StagePreview', () => import('../stage/StagePreview.tsx'))
   : null
@@ -94,6 +96,7 @@ export function AppRouter() {
           <Route path="/review" component={ReviewPage} />
           <Route path="/library" component={LibraryPage} />
           <Route path="/create" component={CreatePage} />
+          <Route path="/create/guide" component={CreatorGuidePage} />
           {/* Group episodes had a creator of their own once. */}
           <Route path="/create/party">
             <Redirect to="/create" replace />

@@ -22,7 +22,7 @@ import {
 } from '../adapters/openRouterChat.ts'
 import { historyFor } from './chatHistory.ts'
 import { isTalkTool, runTalkTool, talkTools } from './chatTools.ts'
-import { codeError } from './effectCode.ts'
+import { codeError, rigCodeError, widgetCodeError } from './effectCode.ts'
 import { isMakingTool, MAKING_TOOLS, type MakingToolName, makerFor, whyNotMade } from './making.ts'
 import { GAME_SHELF, type PictureShelf, shelfWith, thingJob } from './pictureLibrary.ts'
 
@@ -241,7 +241,14 @@ export async function chatAboutStory(
     }
     if (isPlanning)
       return void answers.set(call.id, 'not done: the creator wants to talk it through first')
-    const limits = { hasPicture: shelf.has, codeError, only: request.only, jobOf: thingJob }
+    const limits = {
+      hasPicture: shelf.has,
+      codeError,
+      rigCodeError,
+      widgetCodeError,
+      only: request.only,
+      jobOf: thingJob,
+    }
     const result = runStoryTool(story, call.name, input, limits)
     if (!result.ok) return void answers.set(call.id, `not done: ${result.why}`)
     story = result.story

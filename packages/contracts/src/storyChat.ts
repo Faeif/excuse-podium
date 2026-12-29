@@ -48,6 +48,8 @@ export const SKILL_IDS = [
   'party-chaos',
   'directing',
   'own-effects',
+  'actor-rigs',
+  'minigames-and-devices',
   'mystery',
   'items',
   'spooky',
