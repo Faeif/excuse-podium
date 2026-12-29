@@ -1,33 +1,15 @@
-## ทำไม
+## Summary
 
-<!-- ปัญหาอะไร / งานไหนใน PLAN -->
+<!-- Describe what changed and why. -->
 
-## ทำอะไร
+## Cloud & Security Impact
 
-<!-- สรุปการเปลี่ยนแปลง 2-5 บรรทัด -->
+- [ ] No new secrets committed (`gitleaks` clean)
+- [ ] Any new user-owned Postgres table enforces `FORCE ROW LEVEL SECURITY`
+- [ ] Terraform changes verified with `terraform plan` (0 unintended drift)
+- [ ] Staging / Production compatibility verified
 
-## พิสูจน์ว่าใช้ได้
+## Verification
 
-<!-- test ที่เพิ่ม, ผล curl/Playwright, ภาพหน้าจอ -->
-
-## ภาพหน้าจอ
-
-<!-- บังคับถ้าแก้สิ่งที่เห็นบนจอ (apps/web/src/**): `make shots` แล้วลากไฟล์จาก apps/web/screenshots/ มาวาง
-     มี animation/เสียง: แนบคลิปสั้น. ไม่มีอะไรบนจอเปลี่ยน: ลบหัวข้อนี้ -->
-
-## Checklist (คนเปิด PR)
-
-- [ ] ชื่อ PR เป็นแบบ `type(scope): ...`
-- [ ] `make ci` ผ่าน และมี test สำหรับ logic ใหม่
-- [ ] แก้หน้าเว็บ: `make e2e` ผ่าน และแนบภาพแล้ว
-- [ ] ไม่มีสี/ข้อความ UI/ตัวเลขเกม/path รูป hardcode (ใช้ tokens, i18n, scenarios, assets)
-- [ ] input จากภายนอก parse ด้วย Zod/Pydantic ที่ขอบระบบ
-- [ ] อธิบายได้ทุกบรรทัด (รวมที่ AI เขียน)
-- [ ] Tier C: บอกวิธีรันของจริงให้คนรีวิว
-
-## Checklist (คนรีวิว)
-
-- [ ] เข้าใจว่าแก้อะไรและทำไม
-- [ ] test ทดสอบพฤติกรรมจริง ไม่ใช่แค่ให้ผ่าน
-- [ ] ไม่แก้ไฟล์นอกเรื่อง
-- [ ] Tier C: รันบนเครื่องตัวเองแล้ว
+- [ ] `pnpm check` (Biome + TypeScript + Vitest) passes locally
+- [ ] Verified against real runtime / live endpoint where applicable
