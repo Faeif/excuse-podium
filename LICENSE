@@ -1,0 +1,71 @@
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+(Limited Academic Evaluation Only · Not Open Source)
+
+Copyright (c) 2026 Muhammadfaeif Yama (มูฮัมหมัดฟาอีฟ ยามา)
+All Rights Reserved.
+
+1. OWNERSHIP & RESERVATION OF RIGHTS
+This repository ("Software"), including without limitation all source code,
+architecture specifications, Terraform and Infrastructure-as-Code templates,
+container definitions, CI/CD pipelines, prompts, story catalogs, scenario
+scripts, audio/visual assets, diagrams, documentation, and the "Excuse Podium"
+name and trade dress, is the sole and exclusive intellectual property of
+Muhammadfaeif Yama ("Licensor").
+
+THIS IS NOT AN OPEN-SOURCE LICENSE. Public visibility of this repository on
+GitHub is temporary and provided strictly for academic review. All rights not
+expressly granted herein are strictly reserved by the Licensor.
+
+2. STRICTLY LIMITED GRANT (ACADEMIC EVALUATION ONLY)
+Subject to full compliance with this License, the Licensor grants to the
+instructors, teaching assistants, and official academic evaluators of Course
+240-229 Software Defined Architecture, Department of Computer Engineering,
+Prince of Songkla University ("Evaluators") a temporary, revocable,
+non-exclusive, non-transferable, non-sublicensable, royalty-free right solely
+to view, inspect, and locally execute the Software for the sole purpose of
+academic grading and evaluation.
+
+3. EXPLICIT PROHIBITIONS
+Except as expressly permitted in Section 2 or with prior written consent signed
+by the Licensor, NO person or entity may:
+  (a) use, host, deploy, operate, or offer the Software (in whole or in part)
+      for any commercial, revenue-generating, SaaS, or competitive purpose;
+  (b) copy, reproduce, modify, adapt, translate, merge, or create derivative
+      works from any part of the Software;
+  (c) distribute, publish, sell, rent, lease, lend, sublicense, or transfer
+      the Software or any copy thereof to any third party;
+  (d) scrape, mine, extract datasets from, or use any source code, prompts,
+      story scripts, or assets in this repository to train, fine-tune, or
+      evaluate machine learning or generative AI models;
+  (e) remove, obscure, or alter any copyright, trademark, or proprietary
+      notices in the Software; or
+  (f) use the "Excuse Podium" name, logos, or character likenesses without
+      prior written authorization from the Licensor.
+
+4. REVOCATION, PRIVATE TRANSITION & TERMINATION
+The Licensor reserves the sole right to revoke public access and transition
+this repository to private visibility at any time without prior notice. The
+limited grant in Section 2 terminates automatically upon (i) completion of the
+240-229 academic evaluation period, (ii) revocation by the Licensor, or
+(iii) any breach of this License. Upon termination, all rights granted cease
+immediately and any local clones or copies held by Evaluators or third parties
+must be permanently deleted.
+
+5. THIRD-PARTY COMPONENTS
+This Software depends on third-party open-source packages installed via package
+managers (e.g., npm, PyPI, Terraform Registry, Alpine Linux). Each third-party
+component remains governed solely by its own respective license.
+
+6. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL THE LICENSOR
+BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM OR IN
+CONNECTION WITH THE SOFTWARE.
+
+7. GOVERNING LAW
+This License is governed by and construed in accordance with the laws of the
+Kingdom of Thailand, including the Copyright Act B.E. 2537 (1994) and its
+amendments.
+
+For licensing or commercial inquiries, contact the Licensor via GitHub (@Faeif).
