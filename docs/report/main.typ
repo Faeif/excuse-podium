@@ -464,6 +464,8 @@
     [ซ้อมสำรองและกู้คืน PostgreSQL + RLS CI Gate], [กู้คืนครบ + 100% FORCE RLS], [ผ่าน: กู้คืน PG16 ครบ 14 ตาราง + เพิ่ม CI Gate ตรวจ FORCE RLS ทุก migration (26 ไฟล์, 10+ ตารางผู้ใช้)],
     [Cloud Functions Gen 2 + Discord Ops v3], [รับ Pub/Sub + ส่ง Discord 200], [ผ่านบน GCP: แก้ OOM ด้วย Lazy Import และแก้ Buildpacks Stale Wheel จนส่ง 3 ช่อง Discord 200 ใน 1.85 s (0 OOM)],
     [Cloud Build CD + Auto-Migrate + Web Push], [Canary Gate + VAPID Live], [ผ่านบน GCP: รัน Cloud Run Job ep-api-migrate ก่อน deploy, เปิด Web Push VAPID จริง (enabled: true) พร้อม header traceparent],
+    [Serverless OIDC Worker + Prod Burst (v1.3)], [Auto-Scale $<$ 10s, 0% err], [ผ่านบน GCP: ยิง 16 Pub/Sub turns → ep-worker-http สเกลจริง 0→7 ใน $<$9s (16/16 204, GCS 3× TTS 200 OK); Burst p95 368.6 ms],
+    [3-Layer DR Snapshots + Scheduler (v1.3.1)], [Write-Only IAM + SHA256], [ผ่านบน GCP: Cloud Scheduler ยิง ep-db-snapshot (sa-ep-backup) ดัมพ์ Neon PG18 ครบ 51 ตาราง (251 KB, SHA256) + story-voices Versioned + Pub/Sub Rollout Snapshot],
     [Scale Hardening (PR \#250--\#252) + LiveKit], [ลด Redis 85%+, LiveKit 0% fail], [ผ่าน: ลด Redis heartbeat 85--95% (EVALSHA), Lazy i18n เหลือ index.js 19 KB gzip, Worker GCS Offload + HTTP 24/7 + KEDA + AI Circuit Breaker, LiveKit 60 VU p95 614 ms],
   ),
   caption: [สรุปผลการทดสอบและยืนยันความพร้อมบนสภาพแวดล้อมจริง (Staging & Production Verification ณ 29 ธ.ค. 2569)],
@@ -491,6 +493,27 @@
   figbox("../diagrams/arch-cost-breakeven.svg"),
   caption: [เส้นกราฟจุดคุ้มทุนระหว่างคลาวด์แบบจัดการกับไฮบริด และโครงสร้างควบคุมต้นทุน 4 ระดับ],
 ) <fig-cost>
+
+== เทคนิคการขยายระบบ สถาปัตยกรรม Snapshot 3 ชั้น และแผนขยายสู่ 100K+ (v1.3.1)
+
+เพื่อรองรับทั้ง 6 โหมดการเล่น (Party Classroom, Online/Duo, Solo 100+ ตอน, Creator Studio, Live Talk และ Mega-Room) บนสถาปัตยกรรมเดียว ระบบใช้เทคนิคการขยายระบบระดับ Production 4 เสาหลักร่วมกับอัลกอริทึมลดต้นทุนแบบ #term("Discord-Stage") (สลับผู้ฟังที่เกิน 50 คนจาก WebRTC SFU ไปยัง LL-HLS ผ่าน CDN ช่วยลดค่าแบนด์วิดท์ลงประมาณ 20 เท่า) และแคชเสียงพากย์ Solo บน GCS (#term("story-voices")) ทำให้การเล่นซ้ำมีต้นทุน AI เป็นศูนย์ ดังแสดงใน @fig-scale-tech และ @fig-discord-cost
+
+#figure(
+  figbox("../diagrams/arch-scale-techniques.svg"),
+  caption: [4 เสาการขยายระบบระดับ Production (Compute/PubSub · Redis Lua/SSE/HLL · PostgreSQL Outbox/Buffer · GCS Cache/Lazy i18n) เปรียบเทียบแบบเดิมกับ v1.3.1],
+) <fig-scale-tech>
+
+#figure(
+  figbox("../diagrams/arch-discord-stage-cost.svg"),
+  caption: [อัลกอริทึม Discord-Stage Hybrid Audio Router (WebRTC $<=$ 50 vs LL-HLS $>$ 50) และกรวยลดต้นทุน 4 ระดับ (T0--T3)],
+) <fig-discord-cost>
+
+*สถาปัตยกรรม Snapshot และกู้คืนระบบ 3 ชั้นตามระดับความสำคัญของข้อมูล (Data Classification):* ระบบหลีกเลี่ยงการถ่าย Snapshot เครื่อง Stateless Container โดยเน้นปกป้องเฉพาะข้อมูลที่มีสถานะสำคัญจริง ได้แก่ (1) *Cross-Provider DB Snapshot* ผ่าน Cloud Run Job #term("ep-db-snapshot") (#term("postgres:18-alpine") Non-Root) ภายใต้บัญชีสิทธิ์ขั้นต่ำ #term("sa-ep-backup") ที่มีสิทธิ์เพียง #term("roles/storage.objectCreator") (Write-Only ห้ามลบของเก่า) ถ่ายดัมพ์ Neon PostgreSQL 18 ครบ 51 ตารางพร้อมไฟล์ SHA256 Manifest ลงถัง #term("db-snapshots") ทั้งตามตารางเวลา Cloud Scheduler 03:00 น. และก่อนรัน #term("ep-api-migrate") ทุก Production Release (2) *Durable Media Versioning* เปิด Object Versioning และ Soft Delete 7 วันบนถัง #term("story-voices") ขณะที่จงใจปิด Soft Delete และตั้ง TTL 24 ชม. บนถัง #term("audio-clips") เพื่อคุ้มครองข้อมูลเสียงส่วนบุคคล (PDPA) และ (3) *Event Replay Safety* ถ่าย Cloud Pub/Sub Snapshot อัตโนมัติก่อนปล่อย Worker เวอร์ชันใหม่เพื่อย้อนจุดประมวลผลคิวได้ทันที พร้อมวางแผนต่อยอดสู่ระดับ 10K--100K+ ผู้ใช้โดยไม่ต้องรื้อโค้ดดัง @fig-roadmap
+
+#figure(
+  figbox("../diagrams/arch-future-scale-roadmap.svg"),
+  caption: [แผนวิวัฒนาการสถาปัตยกรรมคลาวด์จาก Production ปัจจุบัน (v1.3.1) สู่ระดับ 10K Growth และ 100K+ Global],
+) <fig-roadmap>
 
 นอกจากนี้ ระบบยังพัฒนาส่วนต่อยอดเพื่อรองรับเศรษฐศาสตร์ต่อหน่วยในเชิงพาณิชย์ ได้แก่ บัญชีเหรียญและระดับสมาชิกบน Neon PostgreSQL เชื่อมต่อ Stripe Checkout (รองรับ PromptPay และดอลลาร์สหรัฐฯ พร้อม Idempotency ของ Webhook) และระบบโคลนเสียงผ่าน Soniox พร้อมการยืนยันความยินยอมและการคืนเหรียญอัตโนมัติหากการสร้างเสียงล้มเหลว
 
@@ -531,7 +554,7 @@
     [AI Worker & Voice], [services/worker/src/worker/pipeline.py,\ storage.py, http\_server.py,\ llm/circuit\_breaker.py], [ThreadPool 3x LLM + Circuit Breaker + ProcessPool;\ GCS TTS Offload + 24/7 HTTP Push + Heartbeat],
     [Scale, Trace & Outbox], [services/api/src/lib/trace.ts,\ adapters/roomShardRouter.ts, outbox.ts,\ domain/discordStage.ts, pppPricing.ts], [W3C traceparent, API\_ROLE Bulkhead, Mega-Room HLL,\ LL-HLS Stage Sync, Outbox (026), PPP & 4-Stage Feed],
     [Voice Cloning, Billing & RLS], [services/api/src/routes/voiceClone.ts,\ routes/billing.ts, routes/push.ts,\ tests/rlsCoverage.test.ts], [CRUD /api/voices/cloned, /api/billing/\*, Live Web Push;\ PostgreSQL FORCE RLS CI Gate (26 migrations)],
-    [IaC & Budget Ops], [infra/terraform/iam.tf, cdn.tf,\ infra/k3s/worker-keda.yaml;\ services/ops-fn/src/ops\_fn/handler.py], [GCS 24h TTL, KEDA 1..12, Cloud Run Migrate Job,\ Ops-Fn v3 (3-Channel Discord + Alert Dedupe + VM Stop)],
+    [IaC, DR & Budget Ops], [infra/terraform/iam.tf, cdn.tf, dr\_snapshots.tf,\ infra/backup/db-snapshot.sh, k3s/worker-keda.yaml;\ services/ops-fn/src/ops\_fn/handler.py], [GCS 24h TTL & Versioned story-voices, Write-Only DB Snapshot Job,\ Cloud Scheduler 03:00, Pub/Sub Rollout Snapshots, Ops-Fn v3],
     [Contracts & CI], [packages/contracts, packages/scenarios,\ scripts/ci-local.sh, loadtest/arena-200vu.js], [Zod/Pydantic Golden Fixtures, 11--12 Local CI Gates, สคริปต์โหลด 200 VU],
   ),
   caption: [ตารางเชื่อมโยงองค์ประกอบสถาปัตยกรรมกับซอร์สโค้ดและจุดเชื่อมต่อ API],
@@ -545,12 +568,12 @@
     columns: (0.95fr, 1.95fr, 0.9fr, 1.15fr),
     align: (left, left, center, center),
     [*หมวดเกณฑ์ SDA*], [*องค์ประกอบที่ส่งมอบในระบบ*], [*บทอ้างอิง*], [*สถานะหลักฐาน (29 ธ.ค.)*],
-    [Cat I: Cloud & Serverless], [Cloud Run (api/web/worker + migrate Job), Cloud Build CD, GCS TTS Offload, Cloud Function Gen 2 v3], [2.2, 4.2], [Live บน GCP ครบ (Stg + Prod)],
-    [Cat II: IaC & Hybrid], [Terraform (95+ resources + Gated CDN), Alpine Docker, K3s KEDA YAML, Tailscale Benchmark], [2.2, 4.1], [Applied จริง + Tailscale 20/20],
-    [Cat III: Event-Driven], [1-Sub SSE, Transactional Outbox (026), Cloud Pub/Sub + Eventarc, Live Web Push VAPID], [2.1, 3.1], [Live บน GCP + ผ่านโหลด 534 VU],
-    [Cat IV: Security & Ops], [FORCE RLS CI Gate (26 migrations), 4 SAs, Trivy 0/0, CSP, W3C traceparent, 3-Channel Discord], [3.4, 4.2], [ผ่านครบ (Trivy 0/0, Discord 200)],
-    [Cat V: Parallel & Cost], [EVALSHA Lua Lock, ZSET FSM, AI Circuit Breaker, ThreadPool/ProcessPool, 4-Tier FinOps], [3.1, 3.2, 4.3], [ผ่าน CI + ลด Redis 85--95%],
-    [Cat VI: Others & Scale], [Upstash Redis (2 ms), Mega-Room HLL, LL-HLS Stage, k6 (534 VU 0% 5xx) + LiveKit 60 VU], [4.1, 4.2], [ผ่านครบทุกข้อบนระบบจริง],
+    [Cat I: Cloud & Serverless], [Cloud Run (web/api/worker-http 0..20 + migrate/snapshot Jobs), Cloud Build CD, GCS 3× TTS, Cloud Function Gen 2 v3], [2.2, 4.2], [Live บน GCP (0→7 $<$9s)],
+    [Cat II: IaC & Hybrid], [Terraform (100+ resources, 0 Drift + Gated CDN), Alpine Docker, K3s KEDA YAML, Tailscale Benchmark, Makefile], [2.2, 4.1], [Applied จริง + 0 Drift],
+    [Cat III: Event-Driven], [1-Sub SSE, Outbox (026), Cloud Pub/Sub OIDC Push + DLQ + Rollout Snapshots, Live Web Push VAPID], [2.1, 3.1], [Live บน GCP + 534 VU 0% 5xx],
+    [Cat IV: Security & Ops], [3-Layer DR Snapshots (Write-Only sa-ep-backup + Scheduler) + Backup DR, 4 Alert Policies, 5 SAs, FORCE RLS (26), Trivy 0/0], [3.4, 4.2, 4.4], [ครบ 6/6 (SHA256 Verified)],
+    [Cat V: Parallel & Cost], [EVALSHA Lua (-95%), ZSET FSM, ThreadPool + ProcessPool (GIL), Discord-Stage (≈20×), 4-Tier FinOps (\$300 Credit)], [3.1, 3.2, 4.3], [ผ่าน CI + 1,268 Tests],
+    [Cat VI: Others & Scale], [Upstash Redis, Mega-Room HLL, LL-HLS Stage, Solo GCS \$0 Cache, Lazy i18n (19 KB), Stripe Live, k6 534 VU], [4.1, 4.2, 4.4], [ครบ 26/27 รายการจริง],
   ),
   caption: [ตารางเชื่อมโยงองค์ประกอบของระบบกับเกณฑ์การประเมินรายวิชา 240-229 SDA],
 ) <tbl-rubric>

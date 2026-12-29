@@ -128,7 +128,7 @@
     [#image("assets/qr-prod.svg", width: 1.1cm, height: 1.1cm)],
     [
       #text(font: ("Kanit", "IBM Plex Sans Thai"), size: 9.2pt, weight: "bold", fill: c_ink)[สแกนเล่นจริง]\
-      #text(size: 8.2pt, fill: c_muted)[Prod · v1.3.0]
+      #text(size: 8.2pt, fill: c_muted)[Prod · v1.3.1]
     ],
   )
 ]
@@ -215,7 +215,7 @@
         #h(8pt)
         #box(pill(bg: c_bg2, fg: c_gold, size: 10pt)[240-229 SDA · SEC 02])
         #v(0.42cm)
-        #hfont(size: 46pt, weight: "bold", fill: c_gold)[EXCUSE PODIUM] #h(6pt) #box(baseline: -12pt, pill(bg: c_red, fg: rgb("#FFFFFF"), size: 12pt)[v1.3.0])
+        #hfont(size: 46pt, weight: "bold", fill: c_gold)[EXCUSE PODIUM] #h(6pt) #box(baseline: -12pt, pill(bg: c_red, fg: rgb("#FFFFFF"), size: 12pt)[v1.3.1])
         #v(0.28cm)
         #comic_card(accent: c_blue, inset: 13pt)[
           #hfont(size: 16.8pt, weight: "bold", fill: c_ink)[
@@ -361,7 +361,7 @@
 )[
   #v(0.05cm)
   #stage_monitor(
-    title: "EXCUSE PODIUM V3 · COMPLETE PRODUCTION CLOUD ARCHITECTURE (GCP ASIA-SOUTHEAST1 · v1.3.0)",
+    title: "EXCUSE PODIUM V3 · COMPLETE PRODUCTION CLOUD ARCHITECTURE (GCP ASIA-SOUTHEAST1 · v1.3.1)",
     badge: "0..20 AUTO-SCALE · $300 CREDIT",
     accent: c_blue,
     height: 9.75cm,
@@ -528,7 +528,7 @@
       [
         #box(pill(bg: c_red, fg: rgb("#FFFFFF"), size: 10pt)[● LIVE PRODUCTION DEMO · 6:55–8:30])
         #h(8pt)
-        #box(pill(bg: c_gold, fg: c_ink, size: 10pt)[GCP v1.3.0])
+        #box(pill(bg: c_gold, fg: c_ink, size: 10pt)[GCP v1.3.1])
         #v(0.14cm)
         #hfont(size: 27pt, weight: "bold", fill: rgb("#FFFFFF"))[ทดสอบระบบจริงบน Google Cloud]
         #v(0.14cm)
@@ -793,7 +793,7 @@
     gutter: 0.42cm,
     align: horizon,
     comic_card(accent: c_red, inset: 9pt)[
-      #text(size: 9.8pt, weight: "bold", fill: c_ink)[SECURITY & COMPLIANCE HARDENING (v1.3.0)]
+      #text(size: 9.8pt, weight: "bold", fill: c_ink)[SECURITY & COMPLIANCE HARDENING (v1.3.1)]
       #v(4pt)
       #text(size: 10.3pt, fill: c_ink)[
         • *Identity & Auth:* Host OAuth + ผู้เล่น HMAC + `ep-worker-http` ล็อก Private OIDC (`403`)\
@@ -883,7 +883,7 @@
     accent: c_green,
     text_size: 11pt,
     inset_y: 6.8pt,
-    [หมวดเกณฑ์ SDA], [องค์ประกอบที่ส่งมอบจริงในคลังโค้ดและ GCP], [สถานะหลักฐาน (`v1.3.0`)],
+    [หมวดเกณฑ์ SDA], [องค์ประกอบที่ส่งมอบจริงในคลังโค้ดและ GCP], [สถานะหลักฐาน (`v1.3.1`)],
     [*Cat I · Cloud & Compute*], [Proxmox, Alpine Containers, Cloud Fn Gen 2 (`ops-fn`), Cloud Build/Run (`0..20` + Migrate Job), GCE VM], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Live · 0→7 Scale ($<$9s)]],
     [*Cat II · IaC & Tooling*], [Terraform (100+ resources), Multi-Stage Dockerfiles, YAML (Cloud Build + K3s/KEDA), Git PR/Hooks, Makefile], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Applied · Drift-Free]],
     [*Cat III · Scale & Routing*], [Cloud Pub/Sub (OIDC Push + DLQ + Rollout Snapshots), K3s + KEDA (`1..12`), Autoscaling (`0..20`), GFE + Gated LB], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Live · 534 VU (0% 5xx)]],
@@ -895,7 +895,7 @@
   #block(width: 100%, fill: c_gold, radius: 10pt, stroke: (bottom: 3.5pt + c_red), inset: 8.5pt)[
     #align(center)[
       #text(size: 11.8pt, weight: "bold", fill: c_ink)[
-        Production `v1.3.0` (`https://ep-web-766whykjgq-as.a.run.app`) · Public Repo (`github.com/Faeif/excuse-podium`) พร้อมนำเสนอจริง!
+        Production `v1.3.1` (`https://ep-web-766whykjgq-as.a.run.app`) · Public Repo (`github.com/Faeif/excuse-podium`) พร้อมนำเสนอจริง!
       ]
     ]
   ]

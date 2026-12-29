@@ -14,10 +14,10 @@ Six play modes running on **one unified Cloud-Native architecture**: **Party Cla
 
 ## Live Deployments (`asia-southeast1`)
 
-| Environment                        | URL                                        | Billing Mode    | Scale / Flags                                                                      |
-| ---------------------------------- | ------------------------------------------ | --------------- | ---------------------------------------------------------------------------------- |
-| **Production (`main` · `v1.3.0`)** | https://ep-web-766whykjgq-as.a.run.app     | **Stripe Live** | Cloud Run `0..20` Edge + `ep-worker-http` `0..20` (Pub/Sub OIDC Push), Web Push ON |
-| **Staging (`dev`)**                | https://ep-web-stg-766whykjgq-as.a.run.app | Stripe Test     | Cloud Run `0..6` Edge + `ep-worker-http-stg` `0..6` (isolated `excuse-turns-stg`)  |
+| Environment                        | URL                                        | Billing Mode    | Scale / Flags                                                                                            |
+| ---------------------------------- | ------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------------- |
+| **Production (`main` · `v1.3.1`)** | https://ep-web-766whykjgq-as.a.run.app     | **Stripe Live** | Cloud Run `0..20` Edge + `ep-worker-http` `0..20` (Pub/Sub OIDC Push), 3-Layer DR Snapshots, Web Push ON |
+| **Staging (`dev`)**                | https://ep-web-stg-766whykjgq-as.a.run.app | Stripe Test     | Cloud Run `0..6` Edge + `ep-worker-http-stg` `0..6` (isolated `excuse-turns-stg`)                        |
 
 ---
 
