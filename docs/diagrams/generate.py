@@ -444,7 +444,7 @@ def build_software_engines() -> str:
     parts.append(embed_color_icon("gcp-run", 334, 452, 20))
     parts.append(embed_color_icon("nodejs", 362, 452, 20))
     parts.append(embed_color_icon("zod", 390, 452, 20))
-    parts.append('<text x="420" y="466" class="f-sub">Cloud Run (0..12)</text>')
+    parts.append('<text x="420" y="466" class="f-sub">Cloud Run (0..20)</text>')
     parts.append(
         '<text x="334" y="492" class="f-sub2">Stateless Node 24 · GFE HTTPS · VAPID</text>'
     )
@@ -779,7 +779,7 @@ def build_software_engines() -> str:
     parts.append('<text x="798" y="641" class="f-leg">Async / Extension Path</text>')
 
     parts.append(
-        '<text x="1264" y="641" text-anchor="end" class="f-loc">C4 Level 2 · Container Architecture (v1.2.3)</text>'
+        '<text x="1264" y="641" text-anchor="end" class="f-loc">C4 Level 2 · Container Architecture (v1.3.0)</text>'
     )
 
     return wrap_svg(
@@ -844,7 +844,7 @@ def build_cloud_deployment() -> str:
             82,
             "gcp-run",
             "Cloud Run API & Web",
-            "Hono Node 24 · Prod 0..12",
+            "Hono Node 24 · Prod 0..20",
             "Auto-Migrate · Secret Mgr · AR",
             accent=EDGE_CRIT,
         )
@@ -972,7 +972,7 @@ def build_cloud_deployment() -> str:
             82,
             "kubernetes",
             "K3s / Cloud Run Worker",
-            "Python 3.12 · KEDA 1..12 Pods",
+            "ep-worker-http 0..20 (OIDC Push)",
             "3x Parallel TTS · Circuit Breaker",
             accent=EDGE_CRIT,
         )
@@ -1813,7 +1813,7 @@ def build_cost_breakeven() -> str:
         (
             "gcp-run",
             "T2 · Stateless Edge Compute",
-            "Cloud Run 0..12 · Built-in GFE (No GLB)",
+            "Cloud Run 0..20 · Built-in GFE (No GLB)",
             "-฿630/mo",
             EDGE_CRIT,
         ),
@@ -1924,7 +1924,7 @@ def build_system_context() -> str:
             504,
             392,
             "EXCUSE PODIUM V3 PLATFORM",
-            "Hybrid Cloud · v1.2.3",
+            "Hybrid Cloud · v1.3.0",
             Z_GCP,
             icon="gcp",
         )
@@ -1938,7 +1938,7 @@ def build_system_context() -> str:
             96,
             "gcp-run",
             "Edge Web & API Plane",
-            "React 19 · Hono Node 24 (0..12)",
+            "React 19 · Hono Node 24 (0..20)",
             "1-Sub SSE · Lua Locks · Canonical URL",
             accent=EDGE_CRIT,
         )
@@ -1952,7 +1952,7 @@ def build_system_context() -> str:
             "python",
             "Parallel AI & Voice Engine",
             "3x LLM · 3x Parallel TTS · M_det",
-            "AI Circuit Breaker · KEDA 1..12",
+            "HTTP Push 0..20 · Circuit Breaker",
             accent="#EA580C",
         )
     )
@@ -2186,8 +2186,8 @@ def build_system_context() -> str:
     parts.append(embed_color_icon("k6", 34, 437, 20))
     parts.append(
         '<text x="62" y="451" class="f-leg">'
-        '<tspan class="f-leg-b">Verified Production Benchmarks (v1.2.3):</tspan> '
-        "k6 534 VU (35,345 reqs · 0.00% 5xx) · 30 VU p95 186.9 ms · Trivy 0/0 HIGH/CRIT · LiveKit 60 VU p95 614 ms"
+        '<tspan class="f-leg-b">Verified Production Benchmarks (v1.3.0):</tspan> '
+        "k6 534 VU (0.00% 5xx) · 30 VU p95 186.9 ms · Worker Push 0→7 Auto-Scale · Trivy 0/0"
         "</text>"
     )
     parts.append(
@@ -2254,8 +2254,8 @@ def build_cicd_ops_pipeline() -> str:
         (
             "gcp",
             "5. Live Traffic Shift",
-            "Stg (0..4) · Prod (0..12)",
-            "Stripe Live · VAPID · 100%",
+            "Stg (0..6) · Prod (0..20)",
+            "Worker 0..20 · Stripe Live · 100%",
             EDGE_CRIT,
         ),
     ]
@@ -2408,7 +2408,7 @@ def build_cicd_ops_pipeline() -> str:
     parts.append(embed_color_icon("terraform", 50, 434, 18))
     parts.append(
         '<text x="76" y="447" class="f-bar-w">'
-        "Verified Live Ops: Duplicate 50% Billing Probe Suppressed in 0.48s (HTTP 200) · Zero-Downtime v1.2.3 Release · GCE VMs Stopped (฿0/hr)"
+        "Verified Live Ops: Worker 0→7 Pub/Sub OIDC Push Auto-Scale · Duplicate Billing Suppressed 0.48s · Release v1.3.0 · VMs Stopped"
         "</text>"
     )
 

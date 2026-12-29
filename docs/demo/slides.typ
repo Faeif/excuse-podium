@@ -699,7 +699,7 @@
   #v(0.32cm)
   #block(fill: c_surface, stroke: (left: 4pt + c_blue), radius: (right: 10pt), inset: 11pt, width: 100%)[
     #text(size: 13pt, fill: c_ink)[
-      *สถานะล่าสุด (`v1.2.3` · 29 ธ.ค.):* Prod (`0..12`, Stripe Live, 3x Parallel TTS, Web Push VAPID ON) & Stg (`0..4`) ออนไลน์พร้อมใช้ $->$ ซ้อมห้อง R301 (`4 ม.ค.`) $->$ นำเสนอจริง (`5 ม.ค.`)
+      *สถานะล่าสุด (`v1.3.0` · 29 ธ.ค.):* Prod (`0..20` Edge + `ep-worker-http` `0..20` OIDC Push, Stripe Live, 3x TTS, VAPID ON) พร้อมใช้ $->$ ซ้อม R301 (`4 ม.ค.`) $->$ นำเสนอจริง (`5 ม.ค.`)
     ]
   ]
 ]
