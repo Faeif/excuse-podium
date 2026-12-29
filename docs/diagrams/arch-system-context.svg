@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 482" width="1220" height="482">
+  <title>Excuse Podium V3 C4 Level 1 System Context and High-Level Architecture Overview</title>
+  <defs>
+    <style>
+  .f-zone   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
+  .f-loc    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 500; fill: #64748B; }
+  .f-title  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+  .f-sub    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 500; fill: #475569; }
+  .f-sub2   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 400; fill: #64748B; }
+  .f-pill   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #FFFFFF; }
+  .f-pill-d { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #334155; }
+  .f-ext    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 8.2px; font-weight: 700; fill: #64748B; letter-spacing: 0.05em; }
+  .f-leg    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 500; fill: #334155; }
+  .f-leg-b  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 700; fill: #0F172A; }
+  .f-hdr    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f-bar-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #FFFFFF; }
+  .f-bar-d  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #0F172A; }
+  .f-sub-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 400; fill: #CBD5E1; }
+  .f-sec    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #64748B; letter-spacing: 0.07em; }
+</style>
+    
+  <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#64748B"/>
+  </marker>
+  <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#94A3B8"/>
+  </marker>
+
+  </defs>
+  <rect width="1220" height="482" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="254" height="392" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <svg x="34.0" y="32.0" width="16.0" height="16.0" viewBox="0 0 256 228" preserveAspectRatio="xMidYMid meet"><title>React</title><path fill="#00d8ff" d="M210.483 73.824a172 172 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171 171 0 0 0-6.375 5.848a156 156 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a171 171 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a146 146 0 0 0 6.921 2.165a168 168 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a146 146 0 0 0 5.342-4.923a168 168 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145 145 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844m-6.365 70.984q-2.102.694-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14m-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a157 157 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345q.785 3.162 1.386 6.193M87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a157 157 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a135 135 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94M50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a135 135 0 0 1-6.318-1.979m12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144 144 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160 160 0 0 1-1.76-7.887m110.427 27.268a348 348 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381 381 0 0 0-7.365-13.322m-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322 322 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18M82.802 87.83a323 323 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a322 322 0 0 0-7.848 12.897m8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321 321 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147m37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486m52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382 382 0 0 0 7.859-13.026a347 347 0 0 0 7.425-13.565m-16.898 8.101a359 359 0 0 1-12.281 19.815a329 329 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310 310 0 0 1-12.513-19.846h.001a307 307 0 0 1-10.923-20.627a310 310 0 0 1 10.89-20.637l-.001.001a307 307 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329 329 0 0 1 12.335 19.695a359 359 0 0 1 11.036 20.54a330 330 0 0 1-11 20.722m22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026q-.518 2.504-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a161 161 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3M128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86"/></svg>
+  <text x="56" y="44" class="f-zone" fill="#334155">ACTORS</text>
+  <text x="258" y="44" text-anchor="end" class="f-loc">Zero-Install Web</text>
+  <line x1="34" y1="56" x2="260" y2="56" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="34" y="80.5" width="226" height="88" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="34" y="78" width="226" height="88" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="34" y="86" width="3.5" height="72" rx="1.75" fill="#2563EB"/>
+  <rect x="46.0" y="104.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="53.0" y="111.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Monitor</title><g fill="none" stroke="#2563EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/></g></svg>
+  <text x="92.0" y="111.0" class="f-title">Host / Lecturer</text>
+  <text x="92.0" y="125.5" class="f-sub">1440×900 Stage · Google OAuth</text>
+  <text x="92.0" y="138.5" class="f-sub2">Room Control · Single Audio Mixer</text>
+  <rect x="34" y="192.5" width="226" height="88" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="34" y="190" width="226" height="88" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="45.0" y="216.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="52.0" y="223.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Smartphone</title><g fill="none" stroke="#0F766E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="12" height="20" x="6" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></g></svg>
+  <text x="91.0" y="223.0" class="f-title">Defendants &amp; Audience</text>
+  <text x="91.0" y="237.5" class="f-sub">3 Speakers + 30–5,000+ Jury</text>
+  <text x="91.0" y="250.5" class="f-sub2">4-Char Code · 15s Mic · Vote &amp; Cards</text>
+  <rect x="34" y="304.5" width="226" height="88" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="34" y="302" width="226" height="88" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="34" y="310" width="3.5" height="72" rx="1.75" fill="#DC2626"/>
+  <rect x="46.0" y="328.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="53.0" y="335.0" width="22.0" height="22.0" viewBox="0 0 256 199" preserveAspectRatio="xMidYMid meet"><title>Discord</title><path fill="#5865f2" d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18"/></svg>
+  <text x="92.0" y="335.0" class="f-title">Operators &amp; On-Call</text>
+  <text x="92.0" y="349.5" class="f-sub">3-Channel Discord · Web Push</text>
+  <text x="92.0" y="362.5" class="f-sub2">Alerts · Deploys · Trust &amp; Safety</text>
+  <rect x="358" y="20" width="504" height="392" rx="14" fill="#F4F8FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <svg x="372.0" y="32.0" width="16.0" height="16.0" viewBox="0 0 256 206" preserveAspectRatio="xMidYMid meet"><title>Gcp</title><path fill="#ea4335" d="m170.252 56.819l22.253-22.253l1.483-9.37C153.437-11.677 88.976-7.496 52.42 33.92C42.267 45.423 34.734 59.764 30.717 74.573l7.97-1.123l44.505-7.34l3.436-3.513c19.797-21.742 53.27-24.667 76.128-6.168z"/><path fill="#4285f4" d="M224.205 73.918a100.25 100.25 0 0 0-30.217-48.722l-31.232 31.232a55.52 55.52 0 0 1 20.379 44.037v5.544c15.35 0 27.797 12.445 27.797 27.796c0 15.352-12.446 27.485-27.797 27.485h-55.671l-5.466 5.934v33.34l5.466 5.231h55.67c39.93.311 72.553-31.494 72.864-71.424a72.3 72.3 0 0 0-31.793-60.453"/><path fill="#34a853" d="M71.87 205.796h55.593V161.29H71.87a27.3 27.3 0 0 1-11.399-2.498l-7.887 2.42l-22.409 22.253l-1.952 7.574c12.567 9.489 27.9 14.825 43.647 14.757"/><path fill="#fbbc05" d="M71.87 61.426C31.94 61.663-.237 94.227.001 134.158a72.3 72.3 0 0 0 28.222 56.88l32.248-32.246c-13.99-6.322-20.208-22.786-13.887-36.776s22.786-20.208 36.775-13.888a27.8 27.8 0 0 1 13.887 13.888l32.248-32.248A72.22 72.22 0 0 0 71.87 61.427"/></svg>
+  <text x="394" y="44" class="f-zone" fill="#1D4ED8">EXCUSE PODIUM V3 PLATFORM</text>
+  <text x="846" y="44" text-anchor="end" class="f-loc">Hybrid Cloud · v1.2.3</text>
+  <line x1="372" y1="56" x2="848" y2="56" stroke="#BFDBFE" stroke-width="0.9"/>
+  <rect x="374" y="80.5" width="224" height="96" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="374" y="78" width="224" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="374" y="86" width="3.5" height="80" rx="1.75" fill="#2563EB"/>
+  <rect x="386.0" y="108.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="393.0" y="115.0" width="22.0" height="22.0" viewBox="0 0 256 231" preserveAspectRatio="xMidYMid meet"><title>Gcp Run</title><path fill="#4285f4" d="M75.39 0a23.1 23.1 0 0 0-19.72 11.76L3.054 102.995a22.96 22.96 0 0 0 0 22.879l52.598 91.997a23.54 23.54 0 0 0 19.719 12.18h105.216a23.46 23.46 0 0 0 19.74-12.12l52.598-91.477a23.44 23.44 0 0 0 3.074-11.61c0-4.004-1.025-8.01-3.074-11.61L200.326 11.76A23.12 23.12 0 0 0 180.606 0z"/><path fill-opacity=".07" d="m236.495 155.027l-36.17 62.905a23.46 23.46 0 0 1-19.739 12.12H140.51l-58.472-58.995l17.238-55.583l-17.238-56.22l17.705 11.893l23.806 24.019l-11.12-35.912l83.375 56.008z"/><path fill="#fff" d="m82.038 59.254l17.705 11.893l13.88 44.618l-13.633 43.278l-17.952 12.014l17.343-55.796zm45.347 19.836l8.593 27.792h32.989zm68.42 36.172l-83.376 55.795l17.343-55.795l-17.343-56.008z"/></svg>
+  <text x="432.0" y="115.0" class="f-title">Edge Web &amp; API Plane</text>
+  <text x="432.0" y="129.5" class="f-sub">React 19 · Hono Node 24 (0..12)</text>
+  <text x="432.0" y="142.5" class="f-sub2">1-Sub SSE · Lua Locks · Canonical URL</text>
+  <rect x="622" y="80.5" width="224" height="96" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="622" y="78" width="224" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="622" y="86" width="3.5" height="80" rx="1.75" fill="#EA580C"/>
+  <rect x="634.0" y="108.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="641.0" y="115.0" width="22.0" height="22.0" viewBox="0 0 256 255" preserveAspectRatio="xMidYMid meet"><title>Python</title><defs><linearGradient id="ic7_SVGg39WleeP" x1="12.959%" x2="79.639%" y1="12.039%" y2="78.201%"><stop offset="0%" stop-color="#387eb8"/><stop offset="100%" stop-color="#366994"/></linearGradient><linearGradient id="ic7_SVGlXoRkc4T" x1="19.128%" x2="90.742%" y1="20.579%" y2="88.429%"><stop offset="0%" stop-color="#ffe052"/><stop offset="100%" stop-color="#ffc331"/></linearGradient></defs><path fill="url(#ic7_SVGg39WleeP)" d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072M92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13"/><path fill="url(#ic7_SVGlXoRkc4T)" d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897m34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13"/></svg>
+  <text x="680.0" y="115.0" class="f-title">Parallel AI &amp; Voice Engine</text>
+  <text x="680.0" y="129.5" class="f-sub">3x LLM · 3x Parallel TTS · M_det</text>
+  <text x="680.0" y="142.5" class="f-sub2">AI Circuit Breaker · KEDA 1..12</text>
+  <rect x="374" y="212.5" width="224" height="96" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="374" y="210" width="224" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="385.0" y="240.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="392.0" y="247.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Database</title><g fill="none" stroke="#0369A1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></g></svg>
+  <text x="431.0" y="247.0" class="f-title">State, Data &amp; Media</text>
+  <text x="431.0" y="261.5" class="f-sub">Upstash Redis · Neon PG 16</text>
+  <text x="431.0" y="274.5" class="f-sub2">FORCE RLS · GCS 24h Offload</text>
+  <rect x="622" y="212.5" width="224" height="96" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="622" y="210" width="224" height="96" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="622" y="218" width="3.5" height="80" rx="1.75" fill="#DC2626"/>
+  <rect x="634.0" y="240.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="641.0" y="247.0" width="22.0" height="22.0" viewBox="0 0 256 231" preserveAspectRatio="xMidYMid meet"><title>Gcp Fn</title><defs><path id="ic9_SVGfPJppcvW" d="M252.926 103.237L200.327 11.76A23.12 23.12 0 0 0 180.607 0H75.392a23.1 23.1 0 0 0-19.72 11.76L3.053 102.997a22.96 22.96 0 0 0 0 22.88l52.598 91.997a23.54 23.54 0 0 0 19.72 12.18h105.217a23.46 23.46 0 0 0 19.74-12.12l52.598-91.478a23.46 23.46 0 0 0 0-23.219"/></defs><mask id="ic9_SVG8fZmmc4S" fill="#fff"><use href="#ic9_SVGfPJppcvW"/></mask><path fill="#4285f4" d="M252.926 103.237L200.327 11.76A23.12 23.12 0 0 0 180.607 0H75.392a23.1 23.1 0 0 0-19.72 11.76L3.053 102.997a22.96 22.96 0 0 0 0 22.88l52.598 91.997a23.54 23.54 0 0 0 19.72 12.18h105.217a23.46 23.46 0 0 0 19.74-12.12l52.598-91.478a23.46 23.46 0 0 0 0-23.219" mask="url(#ic9_SVG8fZmmc4S)"/><path d="m187.168 84.732l-7.252 7.909l1.633 46.998l-6.873 9.961l-3.985-3.984h3.666v-16.297l-17.592-17.592l-13.296 6.646l-44.101-44.2L78.13 85.548l-2.63 22.035l7.452 40.324l10.798 10.579l-4.921 6.993l64.247 65.758h26.84c8.223-.282 17.128-5.671 21.1-12.877l43.78-76.003z" mask="url(#ic9_SVG8fZmmc4S)" opacity=".07"/><path fill="#fff" d="m88.829 165.479l10.539-10.54l-15.799-15.798v-49.17l15.799-15.798l-10.539-10.54l-21.098 21.099v59.648z" mask="url(#ic9_SVG8fZmmc4S)"/><circle cx="105.145" cy="114.556" r="7.471" fill="#fff" mask="url(#ic9_SVG8fZmmc4S)"/><circle cx="127.499" cy="114.556" r="7.471" fill="#fff" mask="url(#ic9_SVG8fZmmc4S)"/><circle cx="149.852" cy="114.556" r="7.471" fill="#fff" mask="url(#ic9_SVG8fZmmc4S)"/><path fill="#fff" d="m166.069 63.633l-10.539 10.54l15.799 15.798v49.17l-15.799 15.798l10.539 10.54l21.099-21.099V84.732z" mask="url(#ic9_SVG8fZmmc4S)"/></svg>
+  <text x="680.0" y="247.0" class="f-title">CI/CD &amp; Ops Automation</text>
+  <text x="680.0" y="261.5" class="f-sub">Cloud Build · Migrate · Canary</text>
+  <text x="680.0" y="274.5" class="f-sub2">Pub/Sub + Ops Fn v3 · ฿1K Stop</text>
+  <path d="M 598.0 126.0 L 620.0 126.0" stroke="#2563EB" stroke-width="1.7" fill="none" stroke-linecap="round" marker-start="url(#arr-c)" marker-end="url(#arr-c)"/>
+  <path d="M 486.0 174.0 L 486.0 208.0" stroke="#64748B" stroke-width="1.6" fill="none" stroke-linecap="round" marker-start="url(#arr-s)" marker-end="url(#arr-s)"/>
+  <path d="M 734.0 174.0 L 734.0 186.0 Q 734.0 192.0 728.0 192.0 L 572.0 192.0 Q 566.0 192.0 566.0 198.0 L 566.0 208.0" stroke="#64748B" stroke-width="1.5" fill="none" stroke-linecap="round" marker-end="url(#arr-s)"/>
+  <path d="M 598.0 258.0 L 620.0 258.0" stroke="#94A3B8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arr-a)"/>
+  <rect x="374" y="328" width="472" height="62" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.1"/>
+  <svg x="388.0" y="349.0" width="20.0" height="20.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Shield</title><g fill="none" stroke="#DC2626" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></svg>
+  <text x="416" y="354" class="f-title">Server-Authoritative Design · Zero-Trust Boundaries</text>
+  <text x="416" y="372" class="f-sub2">4 Least-Privilege SAs · Nonce AI Guard · 26-Migration RLS Gate · W3C traceparent</text>
+  <rect x="946" y="20" width="254" height="392" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <svg x="960.0" y="32.0" width="16.0" height="16.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Openrouter</title><path fill="#6366F1" d="M16.778 1.844v1.919q-.569-.026-1.138-.032q-.708-.008-1.415.037c-1.93.126-4.023.728-6.149 2.237c-2.911 2.066-2.731 1.95-4.14 2.75c-.396.223-1.342.574-2.185.798c-.841.225-1.753.333-1.751.333v4.229s.768.108 1.61.333c.842.224 1.789.575 2.185.799c1.41.798 1.228.683 4.14 2.75c2.126 1.509 4.22 2.11 6.148 2.236c.88.058 1.716.041 2.555.005v1.918l7.222-4.168l-7.222-4.17v2.176c-.86.038-1.611.065-2.278.021c-1.364-.09-2.417-.357-3.979-1.465c-2.244-1.593-2.866-2.027-3.68-2.508c.889-.518 1.449-.906 3.822-2.59c1.56-1.109 2.614-1.377 3.978-1.466c.667-.044 1.418-.017 2.278.02v2.176L24 6.014Z"/></svg>
+  <text x="982" y="44" class="f-zone" fill="#334155">EXTERNAL APIS</text>
+  <text x="1184" y="44" text-anchor="end" class="f-loc">Managed SaaS</text>
+  <line x1="960" y1="56" x2="1186" y2="56" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="960" y="80.5" width="226" height="88" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="960" y="78" width="226" height="88" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="960" y="86" width="3.5" height="72" rx="1.75" fill="#2563EB"/>
+  <rect x="972.0" y="104.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="979.0" y="111.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Openrouter</title><path fill="#6366F1" d="M16.778 1.844v1.919q-.569-.026-1.138-.032q-.708-.008-1.415.037c-1.93.126-4.023.728-6.149 2.237c-2.911 2.066-2.731 1.95-4.14 2.75c-.396.223-1.342.574-2.185.798c-.841.225-1.753.333-1.751.333v4.229s.768.108 1.61.333c.842.224 1.789.575 2.185.799c1.41.798 1.228.683 4.14 2.75c2.126 1.509 4.22 2.11 6.148 2.236c.88.058 1.716.041 2.555.005v1.918l7.222-4.168l-7.222-4.17v2.176c-.86.038-1.611.065-2.278.021c-1.364-.09-2.417-.357-3.979-1.465c-2.244-1.593-2.866-2.027-3.68-2.508c.889-.518 1.449-.906 3.822-2.59c1.56-1.109 2.614-1.377 3.978-1.466c.667-.044 1.418-.017 2.278.02v2.176L24 6.014Z"/></svg>
+  <text x="1018.0" y="111.0" class="f-title">AI &amp; Voice Providers</text>
+  <text x="1018.0" y="125.5" class="f-sub">OpenRouter · Google · Soniox</text>
+  <text x="1018.0" y="138.5" class="f-sub2">4-Tier LLM Failover · STT &amp; TTS</text>
+  <rect x="960" y="192.5" width="226" height="88" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="960" y="190" width="226" height="88" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="971.0" y="216.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="978.0" y="223.0" width="22.0" height="22.0" viewBox="0 0 512 214" preserveAspectRatio="xMidYMid meet"><title>Stripe</title><path fill="#635bff" d="M512 110.08c0-36.409-17.636-65.138-51.342-65.138c-33.85 0-54.33 28.73-54.33 64.854c0 42.808 24.179 64.426 58.88 64.426c16.925 0 29.725-3.84 39.396-9.244v-28.445c-9.67 4.836-20.764 7.823-34.844 7.823c-13.796 0-26.027-4.836-27.591-21.618h69.547c0-1.85.284-9.245.284-12.658m-70.258-13.511c0-16.071 9.814-22.756 18.774-22.756c8.675 0 17.92 6.685 17.92 22.756zm-90.31-51.627c-13.939 0-22.899 6.542-27.876 11.094l-1.85-8.818h-31.288v165.83l35.555-7.537l.143-40.249c5.12 3.698 12.657 8.96 25.173 8.96c25.458 0 48.64-20.48 48.64-65.564c-.142-41.245-23.609-63.716-48.498-63.716m-8.534 97.991c-8.391 0-13.37-2.986-16.782-6.684l-.143-52.765c3.698-4.124 8.818-6.968 16.925-6.968c12.942 0 21.902 14.506 21.902 33.137c0 19.058-8.818 33.28-21.902 33.28M241.493 36.551l35.698-7.68V0l-35.698 7.538zm0 10.809h35.698v124.444h-35.698zm-38.257 10.524L200.96 47.36h-30.72v124.444h35.556V87.467c8.39-10.951 22.613-8.96 27.022-7.396V47.36c-4.551-1.707-21.191-4.836-29.582 10.524m-71.112-41.386l-34.702 7.395l-.142 113.92c0 21.05 15.787 36.551 36.836 36.551c11.662 0 20.195-2.133 24.888-4.693V140.8c-4.55 1.849-27.022 8.391-27.022-12.658V77.653h27.022V47.36h-27.022zM35.982 83.484c0-5.546 4.551-7.68 12.09-7.68c10.808 0 24.461 3.272 35.27 9.103V51.484c-11.804-4.693-23.466-6.542-35.27-6.542C19.2 44.942 0 60.018 0 85.192c0 39.252 54.044 32.995 54.044 49.92c0 6.541-5.688 8.675-13.653 8.675c-11.804 0-26.88-4.836-38.827-11.378v33.849c13.227 5.689 26.596 8.106 38.827 8.106c29.582 0 49.92-14.648 49.92-40.106c-.142-42.382-54.329-34.845-54.329-50.774"/></svg>
+  <text x="1017.0" y="223.0" class="f-title">Payments &amp; Identity</text>
+  <text x="1017.0" y="237.5" class="f-sub">Stripe Live (PromptPay · USD)</text>
+  <text x="1017.0" y="250.5" class="f-sub2">Google OAuth 2.0 · Web Push VAPID</text>
+  <rect x="960" y="302" width="226" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" stroke-dasharray="4,3"/>
+  <rect x="971.0" y="328.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="978.0" y="335.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Radio</title><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16.247 7.761a6 6 0 0 1 0 8.478m2.828-11.306a10 10 0 0 1 0 14.134m-14.15 0a10 10 0 0 1 0-14.134m2.828 11.306a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></g></svg>
+  <text x="1017.0" y="335.0" class="f-title">Live Audio &amp; Delivery</text>
+  <text x="1017.0" y="349.5" class="f-sub">LiveKit Cloud SFU · LL-HLS Stage</text>
+  <text x="1017.0" y="362.5" class="f-sub2">Outbound WSS · Feature-Flagged</text>
+  <rect x="1142.0" y="309.0" width="36.0" height="15" rx="7.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="1160.0" y="319.3" text-anchor="middle" class="f-ext" fill="#475569">EXT</text>
+  <path d="M 260.0 122.0 L 372.0 122.0" stroke="#2563EB" stroke-width="1.8" fill="none" stroke-linecap="round" marker-start="url(#arr-c)" marker-end="url(#arr-c)"/>
+  <rect x="276.1" y="92.5" width="79.8" height="19" rx="9.5" fill="#2563EB"/><text x="316.0" y="105.2" text-anchor="middle" class="f-pill">HTTPS · SSE</text>
+  <path d="M 260.0 234.0 L 308.0 234.0 Q 316.0 234.0 316.0 226.0 L 316.0 158.0 Q 316.0 150.0 324.0 150.0 L 372.0 150.0" stroke="#64748B" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#arr-s)"/>
+  <path d="M 260.0 254.0 L 372.0 254.0" stroke="#DC2626" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arr-r)"/>
+  <rect x="279.0" y="262.5" width="74.0" height="19" rx="9.5" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/><text x="316.0" y="275.2" text-anchor="middle" class="f-pill-d">Signed PUT</text>
+  <path d="M 358.0 346.0 L 262.0 346.0" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arr-a)"/>
+  <rect x="278.8" y="358.5" width="62.4" height="19" rx="9.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="310.0" y="371.2" text-anchor="middle" class="f-pill-d">Webhooks</text>
+  <path d="M 846.0 122.0 L 958.0 122.0" stroke="#2563EB" stroke-width="1.8" fill="none" stroke-linecap="round" marker-start="url(#arr-c)" marker-end="url(#arr-c)"/>
+  <rect x="869.9" y="92.5" width="68.2" height="19" rx="9.5" fill="#2563EB"/><text x="904.0" y="105.2" text-anchor="middle" class="f-pill">4-Tier AI</text>
+  <path d="M 862.0 234.0 L 958.0 234.0" stroke="#64748B" stroke-width="1.6" fill="none" stroke-linecap="round" marker-start="url(#arr-s)" marker-end="url(#arr-s)"/>
+  <rect x="864.3" y="202.5" width="91.4" height="19" rx="9.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="910.0" y="215.2" text-anchor="middle" class="f-pill-d">Stripe · Auth</text>
+  <path d="M 862.0 346.0 L 958.0 346.0" stroke="#94A3B8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arr-a)"/>
+  <rect x="867.2" y="358.5" width="85.6" height="19" rx="9.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="910.0" y="371.2" text-anchor="middle" class="f-pill-d">Outbound WSS</text>
+  <rect x="20" y="428" width="1180" height="38" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <svg x="34.0" y="437.0" width="20.0" height="20.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>K6</title><path fill="#7D64FF" d="M24 23.646H0L7.99 6.603l4.813 3.538L19.08.354Zm-8.8-3.681h.052a2.3 2.3 0 0 0 1.593-.64a2.1 2.1 0 0 0 .685-1.576a1.91 1.91 0 0 0-.66-1.511a2 2 0 0 0-1.37-.59h-.04a.7.7 0 0 0-.199.027l1.267-1.883l-1.01-.705l-.477.705l-1.22 1.864c-.21.31-.386.582-.495.77q-.169.301-.29.625a1.9 1.9 0 0 0-.138.719a2.1 2.1 0 0 0 .676 1.558c.422.411.989.641 1.578.64Zm-5.365-2.027l1.398 1.978h1.496l-1.645-2.295l1.46-2.029l-.97-.671l-.427.565l-1.314 1.853v-3.725l-1.31-1.068v7.37h1.31v-1.98Zm5.367.792a.963.963 0 1 1 0-1.927h.009a.94.94 0 0 1 .679.29a.9.9 0 0 1 .29.668a.98.98 0 0 1-.977.967Z"/></svg>
+  <text x="62" y="451" class="f-leg"><tspan class="f-leg-b">Verified Production Benchmarks (v1.2.3):</tspan> k6 534 VU (35,345 reqs · 0.00% 5xx) · 30 VU p95 186.9 ms · Trivy 0/0 HIGH/CRIT · LiveKit 60 VU p95 614 ms</text>
+  <text x="1184" y="451" text-anchor="end" class="f-loc">C4 Level 1 · System Context</text>
+</svg>

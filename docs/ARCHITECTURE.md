@@ -83,8 +83,8 @@ Proxmox VE Private Cloud (VM + Docker Compose / K3s + Tailscale Mesh + Snapshot 
 | :--- | :--- | :---: | :---: | :--- |
 | **L0** | Deterministic FSM, `M_det`, `catchphrase_bank`, stock fallbacks | `< 10 ms` | **`$0`** | เช็คการ์ด, โหวต, นับเวลา, แซว CAP! ท่วม |
 | **L1** | Proxmox Redis + PostgreSQL + K3s Worker | `< 50 ms` | **`$0`** (VM เดิม) | เก็บ state, lock, worker HPA แทน Cloud SQL / GKE |
-| **L2** | Cloud Run API/Web (`0..N`, `min-instances=1` เฉพาะตอนเดโม/k6) | `< 100 ms` | Free tier / ต่ำมาก | Scale to zero นอกเวลาซ้อม |
-| **L3** | Gemini 2.5 Flash (3× parallel) + Soniox (`stt-rt-v6` + 1× lead `tts-rt-v2`) | `~1.5–2.5 s` | ต่ำ (`LLM_MODE=mock` ตอน k6) | ลดค่า TTS 67% ด้วย 1× lead voice + 2× text bubbles |
+| **L2** | Cloud Run API/Web (`0..12` Prod / `0..4` Stg, `min-instances=1` เฉพาะตอนเดโม/k6) | `< 100 ms` | Free tier / ต่ำมาก | Scale to zero นอกเวลาซ้อม |
+| **L3** | Gemini 2.5 Flash (3× parallel) + Soniox (`stt-rt-v6` + 3× parallel `tts-rt-v2` + Solo GCS Voice Cache) | `~1.5–2.5 s` | ต่ำ (`LLM_MODE=mock` ตอน k6) | พากย์ครบทั้ง 3 กรรมการขนานกันผ่าน `ThreadPoolExecutor` + แคชเสียง Solo บน GCS (`$0` ซ้ำ) |
 
 ---
 

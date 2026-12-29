@@ -194,7 +194,7 @@
 
   รายงานฉบับนี้นำเสนอการออกแบบและประเมินผลสถาปัตยกรรมของ *Excuse Podium V3* ระบบเกมปาร์ตี้บทบาทสมมติด้วยปัญญาประดิษฐ์แบบเรียลไทม์สำหรับผู้เล่น 20 ถึง 30 คนในห้องเรียน (จอโปรเจกเตอร์ส่วนกลางประสานงานกับมือถือผู้เล่นผ่าน Server-Sent Events) ระบบถูกออกแบบเพื่อแก้ปัญหาเชิงวิศวกรรมหลัก 4 ประการ ได้แก่ ความหน่วงรอผลประมวลผลแบบจำลองภาษาและเสียงสังเคราะห์ ภาวะการแข่งขันของข้อมูลเมื่อผู้ชมส่งคำสั่งพร้อมกัน ความเสี่ยงจากการโจมตีแบบ Prompt Injection บนอินพุตสาธารณะ และต้นทุนโครงสร้างพื้นฐานคลาวด์
 
-  สถาปัตยกรรมแบ่งภาระงานตามลักษณะการใช้งาน (Workload-Driven Placement) ได้แก่ ชั้นเอพีไอไร้สถานะบน Google Cloud Run ที่กระจายเหตุการณ์ SSE ผ่านตัวรับ Redis Pub/Sub ร่วม 1 ช่องต่ออินสแตนซ์ ชั้นสถานะและตัวจับเวลาแบบกระจายด้วย Redis Sorted Set ร่วมกับสคริปต์ Lua แบบอะตอมมิก และชั้นเวิร์กเกอร์ประมวลผลบน Proxmox VE ที่แยกงานรอเครือข่าย (ThreadPoolExecutor เรียกตัวละคร AI 3 ตัวขนานกัน) ออกจากงานคำนวณซีพียู (ProcessPoolExecutor ตรวจเงื่อนไขภาษาไทยและคำนวณคะแนน) เพื่อซ่อนเวลาประมวลผลประมาณ 3.7 วินาทีไว้ภายในช่วงเล่นเสียงย้อนหลัง 15 วินาทีจนไม่เกิดช่วงหยุดรอหลังจบคลิป และลดค่าสังเคราะห์เสียงลงร้อยละ 67 จากการพากย์เฉพาะตัวละครหลัก
+  สถาปัตยกรรมแบ่งภาระงานตามลักษณะการใช้งาน (Workload-Driven Placement) ได้แก่ ชั้นเอพีไอไร้สถานะบน Google Cloud Run ที่กระจายเหตุการณ์ SSE ผ่านตัวรับ Redis Pub/Sub ร่วม 1 ช่องต่ออินสแตนซ์ ชั้นสถานะและตัวจับเวลาแบบกระจายด้วย Redis Sorted Set ร่วมกับสคริปต์ Lua แบบอะตอมมิก และชั้นเวิร์กเกอร์ประมวลผลบน Proxmox VE / Cloud Run ที่แยกงานรอเครือข่าย (ThreadPoolExecutor เรียกตัวละคร AI 3 ตัวและสังเคราะห์เสียงพากย์ครบทั้ง 3 กรรมการขนานกัน) ออกจากงานคำนวณซีพียู (ProcessPoolExecutor ตรวจเงื่อนไขภาษาไทยและคำนวณคะแนน) เพื่อซ่อนเวลาประมวลผลประมาณ 3.9 วินาทีไว้ภายในช่วงเล่นเสียงย้อนหลัง 15 วินาทีจนไม่เกิดช่วงหยุดรอหลังจบคลิป พร้อมจัดเก็บแคชเสียงบน Cloud Storage เพื่อประหยัดค่าเสียงในโหมดเดี่ยว
 
   จากการทดลองเชื่อมต่อ Cloud Run กับฐานข้อมูลภายในผ่าน Tailscale Userspace Sidecar (ทดสอบ 20 ครั้งต่อเนื่องบนภูมิภาค asia-southeast1) พบข้อจำกัดของ gVisor Userspace Networking ที่ MTU 1360 ซึ่งทำให้คำสั่ง PostgreSQL ขนาดต่ำกว่า 200 ไบต์ผ่านครบ 20 ครั้ง (p95 เท่ากับ 83 ถึง 103 มิลลิวินาที) แต่คำสั่ง Redis INFO ขนาด 5,726 ไบต์ล้มเหลวทั้งหมด 0 จาก 20 ครั้ง ทีมจึงสลับชั้นข้อมูลของเอพีไอไปใช้บริการจัดการแบบไร้เซิร์ฟเวอร์ (Neon PostgreSQL 16 และ Upstash Redis Singapore) ผ่านตัวแปรสภาพแวดล้อมโดยไม่แก้ไขซอร์สโค้ด พร้อมคง Proxmox ไว้สำหรับเวิร์กเกอร์ที่เชื่อมต่อขาออกทางเดียว และติดตั้งระบบหยุดเครื่องเสมือนอัตโนมัติที่วงเงิน 1,000 บาท
 
@@ -207,7 +207,7 @@
 
   This report presents the architecture design and empirical evaluation of *Excuse Podium V3*, a real-time multiplayer AI roleplay party system built for classroom-scale sessions (20--30 mobile controllers synchronized to a central host projector via Server-Sent Events). The design addresses four engineering constraints: multi-second LLM and TTS response latency, concurrent write race conditions under crowd interaction, prompt injection over untrusted public inputs, and cloud operating cost control.
 
-  Following workload-driven placement, the architecture separates a stateless edge API on Google Cloud Run (one shared Redis Pub/Sub subscriber per instance for SSE fan-out), atomic distributed state and deadline scheduling in Redis (Lua scripts and a Sorted Set ticker), and an outbound-only Python 3.12 worker on Proxmox VE. Within the worker, I/O-bound 3-way parallel LLM requests (ThreadPoolExecutor) are isolated from CPU-bound deterministic Thai scoring (ProcessPoolExecutor). Overlapping the 3.7-second scoring and single-lead TTS pipeline inside the 15-second replay window eliminates perceptible post-replay waiting while cutting TTS cost by 67 percent. An empirical Cloud Run sidecar test (20 readiness probes) revealed gVisor MTU 1360 retransmission loss on 5,726-byte Redis bursts (0/20 passed vs. 20/20 on sub-200-byte Postgres probes), leading to an environment-configured failover to managed Neon and Upstash datastores with no code changes, alongside a 1,000-THB automated budget shutdown mechanism.
+  Following workload-driven placement, the architecture separates a stateless edge API on Google Cloud Run (one shared Redis Pub/Sub subscriber per instance for SSE fan-out), atomic distributed state and deadline scheduling in Redis (Lua scripts and a Sorted Set ticker), and an outbound-only Python 3.12 worker on Proxmox VE / Cloud Run. Within the worker, I/O-bound 3-way parallel LLM and 3-way parallel TTS synthesis (ThreadPoolExecutor with GCS audio offload) are isolated from CPU-bound deterministic Thai scoring (ProcessPoolExecutor). Overlapping the 3.9-second scoring and all-cast voice pipeline inside the 15-second replay window eliminates perceptible post-replay waiting while giving every judge an expressive voice on stage. An empirical Cloud Run sidecar test (20 readiness probes) revealed gVisor MTU 1360 retransmission loss on 5,726-byte Redis bursts (0/20 passed vs. 20/20 on sub-200-byte Postgres probes), leading to an environment-configured failover to managed Neon and Upstash datastores with no code changes, alongside a 1,000-THB automated budget shutdown mechanism.
 ]
 
 // ==================== สารบัญ ====================
@@ -224,7 +224,7 @@
   ]
 ]
 
-#v(0.4cm)
+#pagebreak()
 #align(center)[
   #set par(first-line-indent: 0pt, justify: false)
   #text(size: 16pt, weight: "bold")[สารบัญรูป]
@@ -262,7 +262,7 @@
 แอปพลิเคชันบทบาทสมมติด้วยแบบจำลองภาษาขนาดใหญ่ (Large Language Models: LLMs) ส่วนใหญ่มักออกแบบให้ผู้ใช้สื่อสารแบบหนึ่งต่อหนึ่งผ่านหน้าต่างข้อความ เมื่อนำรูปแบบดังกล่าวมาปรับใช้กับกิจกรรมกลุ่มขนาด 20 ถึง 30 คนในห้องเรียนจะพบข้อจำกัดเชิงระบบ 4 ประการ ได้แก่ (1) ความหน่วงสะสมจากการถอดเสียง เรียกแบบจำลองภาษาหลายตัวละครแบบเรียงลำดับ และสังเคราะห์เสียงพูดซึ่งใช้เวลา 8 ถึง 15 วินาทีต่อรอบ (2) ภาวะการแข่งขันของข้อมูล (Race Condition) เมื่อผู้ชมจำนวนมากส่งคำสั่งแย่งสิทธิ์การ์ดหรือลงคะแนนพร้อมกัน (3) ความเสี่ยงด้านความปลอดภัยจากอินพุตเสียงและข้อความสาธารณะที่อาจมีคำสั่งแฝง (Prompt Injection) หรือข้อความไม่เหมาะสม และ (4) ต้นทุนบริการฐานข้อมูลคลาวด์และเอพีไอเสียงที่ควบคุมได้ยาก
 
 *Excuse Podium V3* แก้ปัญหาดังกล่าวด้วยสถาปัตยกรรมสองหน้าจอ (Dual-Screen Architecture) ที่ใช้เครื่องยนต์เกมชุดเดียวขับเคลื่อนทุกฉาก ประกอบด้วย 3 บทบาท ได้แก่
-- *จอโฮสต์ส่วนกลาง (Host Projector ขนาด 1440 x 900 พิกเซล):* เป็นจุดแสดงผลหลักและแหล่งกำเนิดเสียงเพียงจุดเดียวในห้องเพื่อป้องกันเสียงสะท้อนจากมือถือหลายเครื่อง แสดงคิวอาร์โค้ดเข้าห้อง เล่นเสียงย้อนหลังของจำเลย พร้อมเสียงพากย์ตัวละครหลักและกล่องคำพูดของตัวละครรองอีก 2 ตัว
+- *จอโฮสต์ส่วนกลาง (Host Projector ขนาด 1440 x 900 พิกเซล):* เป็นจุดแสดงผลหลักและแหล่งกำเนิดเสียงเพียงจุดเดียวในห้องเพื่อป้องกันเสียงสะท้อนจากมือถือหลายเครื่อง แสดงคิวอาร์โค้ดเข้าห้อง เล่นเสียงย้อนหลังของจำเลย พร้อมเสียงพากย์และกล่องคำพูดของคณะกรรมการ AI ครบทั้ง 3 ตัวละครแบบประสานจังหวะกับป้ายคะแนน
 - *มือถือจำเลย (จำนวน 3 คนต่อรอบ):* เข้าร่วมด้วยรหัสห้อง 4 ตัวอักษรโดยไม่ต้องลงทะเบียนบัญชี รับโจทย์และเงื่อนไขการ์ดป่วน แล้วบันทึกเสียงแก้ตัว 15 วินาที (รองรับการพิมพ์ข้อความสำรองเมื่อไมโครโฟนไม่สามารถใช้งานได้)
 - *มือถือลูกขุน (จำนวน 20 ถึง 30+ คน):* มีส่วนร่วมตลอดรอบการเล่นผ่านการส่งการ์ดป่วน (จำกัดโควตา 2 ใบต่อลูกขุน และไม่เกิน 2 ใบต่อจำเลย) การทายผล การส่งปฏิกิริยาสด และการลงคะแนนรอบตัดสิน
 
@@ -290,7 +290,7 @@
     [ระยะเวลารอคำตัดสินหลังจบคลิป], [ไม่เกิดช่วงรอหน้าเวที], [ไปป์ไลน์ประมวลผลซ้อนทับภายในหน้าต่างเล่นเสียงย้อนหลัง 15 วินาที],
     [ความหน่วงตอบสนอง API ที่ 200 ผู้ใช้], [p95 $<$ 500 มิลลิวินาที], [Stateless Cloud Run ร่วมกับสคริปต์ Lua แบบ 1 รอบเครือข่าย],
     [ความถูกต้องของโควตาการ์ดและโหวต], [เกินโควตาร้อยละ 0], [Redis Atomic Lua Lock และ Idempotency Key ทุกคำขอเขียน],
-    [ระยะเวลาเล่น 1 รอบ (3 จำเลย)], [$<=$ 3 นาที (เป้า 2:51)], [สังเคราะห์เสียงเฉพาะตัวละครหลัก 1 ตัว ($<=$ 115 ตัวอักษร)],
+    [ระยะเวลาเล่น 1 รอบ (3 จำเลย)], [$<=$ 3 นาที (เป้า 2:51)], [สังเคราะห์เสียงกรรมการทั้ง 3 ตัวขนานกันผ่าน ThreadPool ($<=$ 115 ตัวอักษร/ตัว)],
     [กรอบงบประมาณคลาวด์สูงสุด], [$<=$ 1,000 บาท], [การแบ่งระดับต้นทุน 4 ชั้น ร่วมกับระบบหยุด VM อัตโนมัติ],
     [อายุการจัดเก็บไฟล์เสียงผู้เล่น], [ลบอัตโนมัติใน 24 ชั่วโมง], [GCS Lifecycle Policy 1 วัน และปิดช่วง Soft Delete],
   ),
@@ -300,20 +300,25 @@
 // ==================== บทที่ 2 ====================
 = สถาปัตยกรรมระบบและการตัดสินใจออกแบบ
 
-เพื่อให้เห็นภาพรวมทั้งระดับเอนจินซอฟต์แวร์ภายในคลังโค้ดและการจัดวางโครงสร้างพื้นฐานคลาวด์โดยไม่ปะปนกัน รายงานฉบับนี้แบ่งมุมมองสถาปัตยกรรมตามแนวทาง *C4 Model* ออกเป็น 2 มุมมอง ได้แก่ มุมมองเอนจินซอฟต์แวร์ทั้งระบบ (Container View) และมุมมองการติดตั้งบนคลาวด์แบบผสมผสาน (Deployment View)
+เพื่อให้เห็นภาพรวมทั้งระดับบริบทระบบ ระดับเอนจินซอฟต์แวร์ภายในคลังโค้ด และระดับโครงสร้างพื้นฐานคลาวด์โดยไม่ปะปนกัน รายงานฉบับนี้แบ่งมุมมองสถาปัตยกรรมตามมาตรฐาน *C4 Model* ออกเป็น 3 มุมมองไล่จากภาพใหญ่ลงรายละเอียด ได้แก่ ภาพรวมบริบทระบบ (C4 Level 1 System Context ดังแสดงใน @fig-context) มุมมองเอนจินซอฟต์แวร์ทั้งระบบ (C4 Level 2 Container View) และมุมมองการติดตั้งบนคลาวด์แบบผสมผสาน (C4 Deployment View)
+
+#figure(
+  figbox("../diagrams/arch-system-context.svg"),
+  caption: [ภาพรวมบริบทระบบและขอบเขตการเชื่อมต่อของ Excuse Podium V3 (C4 Level 1 System Context)],
+) <fig-context>
 
 == โครงสร้างซอฟต์แวร์และเอนจินทั้งระบบ (Software & Engine Architecture)
 
 ระบบใช้สถาปัตยกรรมแบบ *Thick Presentation Client ร่วมกับ Authoritative Server* โดยจัดกลุ่มเอนจินทั้งหมดในคลังโค้ดออกเป็น 4 ชั้นหลักจากซ้ายไปขวา พร้อมแยกส่วนต่อขยายเชิงพาณิชย์ด้วยกรอบประ (#term("EXT")) ออกจากเส้นทางหลักของรอบเดโมดังแสดงใน @fig-engines และสรุปชุดเทคโนโลยีทั้งคลังโค้ดใน @tbl-stack
 
 1. *ชั้นไคลเอนต์ (#term("apps/web")):* แอปพลิเคชัน React 19 และ Vite ชุดเดียวที่สลับโหมดแสดงผลระหว่างจอโฮสต์ส่วนกลาง (เวที Showtime, ตัวละคร #term("CastRig") และเครื่องผสมเสียง #term("WebAudio BGM/SFX")) กับมือถือผู้เล่น (หน้าเข้าห้อง, เครื่องบันทึกเสียง 15 วินาทีพร้อมสตรีม Soniox STT, การ์ดป่วนและโหวต) รวมถึงส่วนต่อขยายสตูดิโอโคลนเสียง ร้านเหรียญ และห้องคุยสด
-2. *ชั้นเอพีไอควบคุม (#term("services/api")):* เซิร์ฟเวอร์ Hono บน Node.js 24 ที่รับผิดชอบเครื่องยนต์ห้องเกมและสคริปต์ Lua แบบอะตอมมิก ตัวกระจายเหตุการณ์ SSE ผ่าน Redis Pub/Sub ระบบยืนยันตัวตน (Better Auth สำหรับโฮสต์ และโทเคน HMAC สำหรับผู้เล่น) การออกลิงก์ Signed PUT ไปยัง Cloud Storage รวมถึงจุดเชื่อมต่อส่วนต่อขยาย (LiveKit Token, Voice Clone CRUD และ Stripe Checkout/Webhook)
-3. *ชั้นเอนจินปัญญาประดิษฐ์และเสียง (#term("services/worker")):* เวิร์กเกอร์ Python 3.12 ที่รวมกลไกแกนหลักของรอบเกม ได้แก่ ตัวจับเวลาแบบกระจาย #term("FSM ZSET Ticker"), ตัวกำกับฉากและความจำตัวละคร (#term("Director / Memory / Meters")), การเรียกแบบจำลองภาษา 3 ตัวละครขนานกันพร้อมสลับผู้ให้บริการ 4 ชั้น, ด่านป้องกันคำสั่งแฝงและการคำนวณคะแนนภาษาไทยฝั่งโค้ด (#term("ProcessPool")), การสังเคราะห์เสียงตัวละครหลัก (#term("1x Lead TTS")), ตัวแปลภาษาและกรองคำ รวมถึงเอเจนต์เสียงสดสองทาง #term("LiveKit Agent") ที่เชื่อมต่อแบบขาออกทางเดียว
-4. *ชั้นข้อมูล บริการภายนอก และปฏิบัติการ (#term("services/ops-fn") และ #term("infra/terraform")):* ประกอบด้วย Upstash Redis, Neon PostgreSQL 16, Cloud Storage (ลบอัตโนมัติใน 24 ชั่วโมง), บริการภายนอก (OpenRouter, Soniox, LiveKit, Stripe) และ Cloud Function Gen 2 ที่รับเหตุการณ์จาก Cloud Pub/Sub เพื่อส่งสรุปผลเข้า Discord และสั่งหยุดเครื่องเสมือนอัตโนมัติเมื่อยอดค่าใช้จ่ายถึงวงเงิน 1,000 บาท
+2. *ชั้นเอพีไอควบคุม (#term("services/api")):* เซิร์ฟเวอร์ Hono บน Node.js 24 ที่รับผิดชอบเครื่องยนต์ห้องเกมและสคริปต์ Lua แบบอะตอมมิก ตัวกระจายเหตุการณ์ SSE ผ่าน Redis Pub/Sub ระบบยืนยันตัวตน (Better Auth สำหรับโฮสต์ และโทเคน HMAC สำหรับผู้เล่น) การออกลิงก์ Signed PUT ไปยัง Cloud Storage รวมถึงจุดเชื่อมต่อส่วนต่อขยาย (LiveKit / Discord-Stage Router, Voice Clone CRUD และ Stripe Live Checkout/Webhook)
+3. *ชั้นเอนจินปัญญาประดิษฐ์และเสียง (#term("services/worker")):* เวิร์กเกอร์ Python 3.12 ที่รวมกลไกแกนหลักของรอบเกม ได้แก่ ตัวจับเวลาแบบกระจาย #term("FSM ZSET Ticker"), ตัวกำกับฉากและความจำตัวละคร (#term("Director / Memory / Meters")), การเรียกแบบจำลองภาษา 3 ตัวละครขนานกันพร้อมสลับผู้ให้บริการ 4 ชั้น, ด่านป้องกันคำสั่งแฝงและการคำนวณคะแนนภาษาไทยฝั่งโค้ด (#term("ProcessPool")), การสังเคราะห์เสียงพากย์ครบทั้ง 3 กรรมการขนานกันผ่าน #term("ThreadPool") พร้อมจัดเก็บบน GCS (#term("3x Parallel TTS")), ตัวแปลภาษาและกรองคำ รวมถึงเอเจนต์เสียงสดสองทาง #term("LiveKit Agent") ที่เชื่อมต่อแบบขาออกทางเดียว
+4. *ชั้นข้อมูล บริการภายนอก และปฏิบัติการ (#term("services/ops-fn") และ #term("infra/terraform")):* ประกอบด้วย Upstash Redis, Neon PostgreSQL 16, Cloud Storage (ลบอัตโนมัติใน 24 ชั่วโมง), บริการภายนอก (OpenRouter, Soniox, LiveKit, Stripe) และ Cloud Function Gen 2 ที่รับเหตุการณ์จาก Cloud Pub/Sub เพื่อส่งสรุปผลเข้า Discord 3 ช่องพร้อมตัวกรองการแจ้งเตือนงบซ้ำบน GCS และสั่งหยุดเครื่องเสมือนอัตโนมัติเมื่อยอดค่าใช้จ่ายถึงวงเงิน 1,000 บาท
 
 #figure(
   figbox("../diagrams/arch-software-engines.svg"),
-  caption: [สถาปัตยกรรมซอฟต์แวร์และเอนจินทั้งระบบของ Excuse Podium V3 (C4 Container View)],
+  caption: [สถาปัตยกรรมซอฟต์แวร์และเอนจินทั้งระบบของ Excuse Podium V3 (C4 Level 2 Container View)],
 ) <fig-engines>
 
 #figure(
@@ -322,8 +327,8 @@
     align: (left, left, left),
     [*ชั้นระบบ (Layer)*], [*เทคโนโลยีหลักที่ใช้จริงในคลังโค้ด*], [*บทบาทและขอบเขตการทำงาน*],
     [Frontend (apps/web)], [React 19, Vite, TypeScript, Tailwind v4, Web Audio API], [จอโฮสต์ 1440x900, มือถือผู้เล่น, BGM/SFX Mixer, Soniox STT, Voice Studio, Coin Shop],
-    [Edge API (services/api)], [Hono, Node.js 24, Better Auth, Zod, Stripe SDK, ioredis], [Room Lua API, 1-Sub SSE Fan-out, HMAC Player Session, Signed PUT, Billing/Clone API],
-    [AI Worker (services/worker)], [Python 3.12, Pydantic v2, ThreadPool, ProcessPool, LiveKit Agents], [ZSET FSM Ticker, Director/Memory/Meters, 3x LLM Failover, Thai M_det, 1x Lead TTS, LiveKit],
+    [Edge API (services/api)], [Hono, Node.js 24, Better Auth, Zod, Stripe SDK, ioredis], [Room Lua API, 1-Sub SSE Fan-out, HMAC Player Session, Signed PUT, Billing/Stage API],
+    [AI Worker (services/worker)], [Python 3.12, Pydantic v2, ThreadPool, ProcessPool, LiveKit Agents], [ZSET FSM Ticker, Director/Memory/Meters, 3x LLM Failover, Thai M_det, 3x Parallel TTS, LiveKit],
     [Data & Storage], [Upstash Redis (TLS), Neon PostgreSQL 16, GCS (24h TTL)], [ล็อกและคิวเกมความหน่วงต่ำ, บัญชี/ประวัติ/เหรียญ, จัดเก็บคลิปเสียงชั่วคราวตาม PDPA],
     [Cloud, IaC & Ops], [GCP Cloud Run, Cloud Build CD, Pub/Sub, Cloud Fn Gen 2 v3, K3s KEDA, Terraform], [วางระบบแบบผสมผสาน, 4 Least-Privilege SAs, Auto-Migrate Job, ตัดงบ ฿1,000 + Dedupe],
     [Shared & QA (packages/\*)], [Zod/Pydantic Golden Fixtures, JSON Scenarios, Biome, Vitest, Pytest, k6], [สัญญาข้อมูลสองภาษา, 5 ฉาก 33 สถานการณ์, i18n ไทย/อังกฤษ, CI 11 ด่าน และโหลด 200 VU],
@@ -383,7 +388,7 @@
 
 เพื่อลดช่วงเวลารอบนเวทีโดยไม่สูญเสียความหลากหลายของตัวละคร AI ทั้ง 3 ตัว ระบบผสานหลักการซ่อนความหน่วงแบบไปป์ไลน์ (Pipelining & Latency Hiding) เข้ากับการแยกงาน I/O และ CPU ใน Python 3.12 Worker ดังแสดงใน @fig-pipeline
 
-*1. การซ้อนทับเวลาประมวลผลใต้ช่วงเล่นเสียงย้อนหลัง (Overlapped Pipeline):* ทันทีที่จำเลยทั้ง 3 คนบันทึกเสียง 15 วินาทีเสร็จ จอโฮสต์จะเริ่มเล่นเสียงย้อนหลังของจำเลยคนที่ 1 ทันที ระหว่างช่วงเวลา 15 วินาทีดังกล่าว เวิร์กเกอร์เบื้องหลังจะดำเนินการถอดเสียงขั้นสุดท้าย (ประมาณ 0.5 วินาที) เรียกตัวละคร AI 3 ตัวขนานกัน (ประมาณ 2.0 วินาที) คำนวณคะแนนเงื่อนไขภาษาไทย (ต่ำกว่า 5 มิลลิวินาที) และสังเคราะห์เสียงพากย์เฉพาะตัวละครหลัก 1 ตัว (ประมาณ 1.2 วินาที) รวมใช้เวลาประมวลผลประมาณ 3.7 วินาที ซึ่งเสร็จสิ้นก่อนคลิปจบมากกว่า 10 วินาที ทำให้เมื่อคลิปจบ คำตัดสินและเสียงพากย์สามารถเล่นต่อได้ทันทีโดยไม่เกิดช่วงเงียบรอ และช่วยลดค่าใช้จ่ายการสังเคราะห์เสียงลงร้อยละ 67 เมื่อเทียบกับการพากย์ครบทั้ง 3 ตัวละคร นอกจากนี้เวิร์กเกอร์ยังคำนวณผลของจำเลยคนที่ 2 และ 3 ล่วงหน้าเก็บไว้ในแคช Redis ก่อนถึงคิวแสดงผล
+*1. การซ้อนทับเวลาประมวลผลใต้ช่วงเล่นเสียงย้อนหลัง (Overlapped Pipeline):* ทันทีที่จำเลยทั้ง 3 คนบันทึกเสียง 15 วินาทีเสร็จ จอโฮสต์จะเริ่มเล่นเสียงย้อนหลังของจำเลยคนที่ 1 ทันที ระหว่างช่วงเวลา 15 วินาทีดังกล่าว เวิร์กเกอร์เบื้องหลังจะดำเนินการถอดเสียงขั้นสุดท้าย (ประมาณ 0.5 วินาที) เรียกตัวละคร AI 3 ตัวขนานกัน (ประมาณ 2.0 วินาที) คำนวณคะแนนเงื่อนไขภาษาไทย (ต่ำกว่า 5 มิลลิวินาที) และสังเคราะห์เสียงพากย์ครบทั้ง 3 กรรมการขนานกันผ่าน #term("ThreadPoolExecutor") พร้อมอัปโหลดขึ้น Cloud Storage (ประมาณ 1.4 วินาที) รวมใช้เวลาประมวลผลประมาณ 3.9 วินาที ซึ่งเสร็จสิ้นก่อนคลิปจบราว 10 วินาที ทำให้เมื่อคลิปจบ คำตัดสินและเสียงพากย์ของกรรมการทุกตัวสามารถเล่นประสานกับสปอตไลต์และป้ายคะแนนได้ทันทีโดยไม่เกิดช่วงเงียบรอ ขณะที่โหมดเดี่ยวใช้ระบบแคชเสียงถาวรบน GCS เพื่อให้การเล่นซ้ำมีค่าสังเคราะห์เสียงเป็นศูนย์ นอกจากนี้เวิร์กเกอร์ยังคำนวณผลของจำเลยคนที่ 2 และ 3 ล่วงหน้าเก็บไว้ในแคช Redis ก่อนถึงคิวแสดงผล
 
 *2. การแยก ThreadPool (I/O) ออกจาก ProcessPool (CPU) และข้อแลกเปลี่ยนเรื่อง Python GIL:* ใน Python กลไก Global Interpreter Lock (GIL) อนุญาตให้ประมวลผล bytecode ได้ทีละหนึ่งเธรดต่อโพรเซส ระบบจึงใช้ #term("ThreadPoolExecutor") สำหรับยิงคำขอ HTTP ไปยังตัวละคร AI ทั้ง 3 ตัวพร้อมกัน (ลดเวลาจากประมาณ 6.0 วินาทีเมื่อเรียกเรียงลำดับ เหลือประมาณ 2.0 วินาที คิดเป็นอัตราเร่ง 2.5 ถึง 3.0 เท่า พร้อมเส้นตายร่วม 4.5 วินาที) ควบคู่กับ #term("ProcessPoolExecutor") (2 โพรเซส พร้อมระบบรีเซ็ตอัตโนมัติเมื่อพูลขัดข้อง) สำหรับงานปรับรูปแบบข้อความ Unicode NFKC ตัดคำภาษาไทยเทียบรายการคำพ้องเสียง ตรวจรูปแบบคำสั่งแฝง และคำนวณคะแนนถ่วงน้ำหนัก AI ร้อยละ 85 ร่วมกับคะแนนผู้ชมแบบ Bayesian Smoothing ร้อยละ 15
 
@@ -463,6 +468,13 @@
   ),
   caption: [สรุปผลการทดสอบและยืนยันความพร้อมบนสภาพแวดล้อมจริง (Staging & Production Verification ณ 29 ธ.ค. 2569)],
 ) <tbl-prod-tests>
+
+ไปป์ไลน์ส่งมอบซอฟต์แวร์แบบไร้ช่วงหยุดระบบ (Zero-Downtime CI/CD) ตั้งแต่ด่านตรวจสอบอัตโนมัติ 11 ด่านในเครื่อง การสร้างอิมเมจ Alpine Non-Root บน Cloud Build การรัน #term("ep-api-migrate") Job อัตโนมัติ การตรวจ Canary Revision ก่อนสลับทราฟฟิก ไปจนถึงระบบแจ้งเตือน Discord 3 ช่องพร้อมกลไกกันแจ้งเตือนงบซ้ำด้วย GCS แสดงใน @fig-cicd-ops
+
+#figure(
+  figbox("../diagrams/arch-cicd-ops-pipeline.svg"),
+  caption: [ไปป์ไลน์ CI/CD แบบไร้ช่วงหยุดระบบร่วมกับ Auto-Migrate Job, Canary Gate และระบบปฏิบัติการ Discord Ops 3 ช่อง],
+) <fig-cicd-ops>
 
 == การวิเคราะห์ต้นทุนและจุดคุ้มทุน (Cost & Break-Even Analysis)
 
