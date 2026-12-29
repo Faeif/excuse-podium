@@ -196,36 +196,36 @@
   ]
 ]
 
-// ==================== SLIDE 2: CONSTRAINTS & CONCEPT (0:00 - 0:50) ====================
+// ==================== SLIDE 2: CONSTRAINTS, CONCEPT & ALL PLAY MODES (0:00 - 0:50) ====================
 #slide(
-  kicker: "01 · PROBLEM & SYSTEM CONSTRAINTS",
-  assertion: "AI Roleplay ในห้องเรียนต้องแก้ 3 ข้อจำกัด: ความหน่วง ภาวะพร้อมกัน และงบ",
-  slot: "0:00–0:50 · Problem",
+  kicker: "01 · PROBLEM, CONSTRAINTS & ALL PLAY MODES",
+  assertion: "แพลตฟอร์ม AI Roleplay ครบทุกโหมดบนเครื่องยนต์เดียว — แก้ความหน่วง, โหลดพร้อมกัน และงบ",
+  slot: "0:00–0:50 · Problem & Modes",
   num: "2 / 10",
   show_qr: true,
 )[
-  #v(0.5cm)
+  #v(0.22cm)
   #grid(
     columns: (1.05fr, 1.15fr),
-    gutter: 0.85cm,
+    gutter: 0.75cm,
     align: horizon,
     [
-      #block(fill: c_surface, stroke: (left: 4pt + c_blue), radius: (right: 10pt), inset: 13pt, width: 100%)[
-        #hfont(size: 16.5pt, fill: c_ink)[1. ความหน่วงสะสม (8–15 วินาที)] \
-        #v(3pt)
-        #text(size: 14pt, fill: c_muted)[รอถอดเสียง + เรียก AI 3 ตัวเรียงกัน + พากย์ทุกตัว]
+      #block(fill: c_surface, stroke: (left: 4pt + c_blue), radius: (right: 10pt), inset: 11pt, width: 100%)[
+        #hfont(size: 15.5pt, fill: c_ink)[1. ความหน่วงสะสม (8–15 วินาที)] \
+        #v(2pt)
+        #text(size: 13pt, fill: c_muted)[แก้ด้วย Overlapped Pipeline + 3x LLM & 3x TTS ขนานกัน]
       ]
-      #v(0.35cm)
-      #block(fill: c_surface, stroke: (left: 4pt + c_red), radius: (right: 10pt), inset: 13pt, width: 100%)[
-        #hfont(size: 16.5pt, fill: c_ink)[2. Race Condition & Public Input] \
-        #v(3pt)
-        #text(size: 14pt, fill: c_muted)[ผู้ชม 30–200 คนกดพร้อมกัน + เสี่ยง Prompt Injection]
+      #v(0.25cm)
+      #block(fill: c_surface, stroke: (left: 4pt + c_red), radius: (right: 10pt), inset: 11pt, width: 100%)[
+        #hfont(size: 15.5pt, fill: c_ink)[2. Race Condition & Public Input] \
+        #v(2pt)
+        #text(size: 13pt, fill: c_muted)[ผู้ชมกดพร้อมกันหลายร้อยคน + ป้องกัน Prompt Injection 5 ชั้น]
       ]
-      #v(0.35cm)
-      #block(fill: c_surface, stroke: (left: 4pt + c_slate), radius: (right: 10pt), inset: 13pt, width: 100%)[
-        #hfont(size: 16.5pt, fill: c_ink)[3. ข้อจำกัดงบประมาณคลาวด์ ($<=$ ฿1,000)] \
-        #v(3pt)
-        #text(size: 14pt, fill: c_muted)[คุมค่า DB / Load Balancer / API เสียงให้อยู่ในกรอบ]
+      #v(0.25cm)
+      #block(fill: c_surface, stroke: (left: 4pt + c_slate), radius: (right: 10pt), inset: 11pt, width: 100%)[
+        #hfont(size: 15.5pt, fill: c_ink)[3. Auto-Scale + คุมงบ ($<=$ ฿1,000)] \
+        #v(2pt)
+        #text(size: 13pt, fill: c_muted)[Edge 0..20 + Worker OIDC Push 0..20 (฿0 Idle · ตัดงบอัตโนมัติ)]
       ]
     ],
     [
@@ -233,44 +233,51 @@
         columns: (1.55fr, 0.78fr),
         gutter: 10pt,
         box(stroke: 1pt + c_border, radius: 10pt, inset: 6pt, fill: rgb("#FFFFFF"))[
-          #image("../report/assets/screen-showtime.jpg", width: 100%, height: 7.4cm, fit: "contain")
-          #v(4pt)
-          #align(center)[#text(size: 11.5pt, weight: "bold", fill: c_ink)[Host Projector · เวทีและลำโพงเดียว]]
+          #image("../report/assets/screen-showtime.jpg", width: 100%, height: 6.5cm, fit: "contain")
+          #v(3pt)
+          #align(center)[#text(size: 11pt, weight: "bold", fill: c_ink)[Host Projector · เวทีและลำโพงเดียว]]
         ],
         box(stroke: 1pt + c_border, radius: 10pt, inset: 6pt, fill: rgb("#FFFFFF"))[
-          #image("../report/assets/screen-join.jpg", width: 100%, height: 7.4cm, fit: "contain")
-          #v(4pt)
-          #align(center)[#text(size: 11.5pt, weight: "bold", fill: c_ink)[Mobile Controller]]
+          #image("../report/assets/screen-join.jpg", width: 100%, height: 6.5cm, fit: "contain")
+          #v(3pt)
+          #align(center)[#text(size: 11pt, weight: "bold", fill: c_ink)[Mobile Controller]]
         ],
       )
-      #v(0.4cm)
-      #align(center)[
-        #text(size: 12.5pt, weight: "bold", fill: c_ink)[Dual-Screen Party: ]
-        #text(size: 12.5pt, fill: c_muted)[1 จอโฮสต์ · 3 จำเลย · 30 ลูกขุน · จบใน \~2:51 นาที]
-      ]
     ]
   )
+  #v(0.28cm)
+  #block(fill: c_ink, radius: 10pt, inset: 10pt, width: 100%)[
+    #grid(
+      columns: (1fr, 1fr, 1fr, 1fr, 1fr),
+      gutter: 8pt,
+      [#text(size: 11pt, weight: "bold", fill: c_gold)[1. Party Classroom]\ #text(size: 10pt, fill: rgb("#CBD5E1"))[1 จอ + 3 จำเลย + 64 ลูกขุน]],
+      [#text(size: 11pt, weight: "bold", fill: c_gold)[2. Online / Duo-Duel]\ #text(size: 10pt, fill: rgb("#CBD5E1"))[เล่นข้ามจอ + กรรมการสายปั่น]],
+      [#text(size: 11pt, weight: "bold", fill: c_gold)[3. Solo Interactive]\ #text(size: 10pt, fill: rgb("#CBD5E1"))[100+ ตอน · GCS Cache \$0]],
+      [#text(size: 11pt, weight: "bold", fill: c_gold)[4. Creator Studio]\ #text(size: 10pt, fill: rgb("#CBD5E1"))[แต่งเรื่อง + วาด + โคลนเสียง]],
+      [#text(size: 11pt, weight: "bold", fill: c_gold)[5. Live Talk (EXT)]\ #text(size: 10pt, fill: rgb("#CBD5E1"))[WebRTC $<=$50 / LL-HLS $>$50]],
+    )
+  ]
 ]
 
-// ==================== SLIDE 3: VIEW 1 — FULL-REPO SOFTWARE & ENGINES (0:50 - 1:40) ====================
+// ==================== SLIDE 3: COMPLETE PRODUCTION SYSTEM ARCHITECTURE (0:50 - 1:40) ====================
 #slide(
-  kicker: "02 · SOFTWARE & ENGINE ARCHITECTURE (C4 CONTAINER VIEW)",
-  assertion: "สถาปัตยกรรม 4 ชั้นทั้ง Repo แยก Core Demo ออกจาก Extension",
-  slot: "0:50–1:40 · Engines",
+  kicker: "02 · COMPLETE PRODUCTION SYSTEM ARCHITECTURE (v1.3.0)",
+  assertion: "สถาปัตยกรรม 6 ชั้น Serverless Auto-Scale: Edge 0..20 + AI Worker 0..20",
+  slot: "0:50–1:40 · Master Arch",
   num: "3 / 10",
   show_qr: true,
 )[
   #v(0.15cm)
   #align(center)[
-    #image("../diagrams/arch-software-engines.svg", width: 100%, height: 12.4cm, fit: "contain")
+    #image("../diagrams/arch-master-architecture.svg", width: 100%, height: 12.8cm, fit: "contain")
   ]
 ]
 
-// ==================== SLIDE 4: VIEW 2 — HYBRID CLOUD DEPLOYMENT (1:40 - 2:20) ====================
+// ==================== SLIDE 4: VIEW 2 — HYBRID CLOUD DEPLOYMENT & SCALING (1:40 - 2:20) ====================
 #slide(
-  kicker: "03 · HYBRID CLOUD DEPLOYMENT & NETWORK BOUNDARIES (C4 DEPLOYMENT VIEW)",
-  assertion: "วางโหลดตามลักษณะงาน: Cloud Run + Managed State + Proxmox ขาออก",
-  slot: "1:40–2:20 · Cloud",
+  kicker: "03 · HYBRID CLOUD DEPLOYMENT & SERVERLESS AUTO-SCALING",
+  assertion: "Edge 0..20 (5,000 conn) + Worker OIDC Push 0..20 (80 เทิร์นพร้อมกัน)",
+  slot: "1:40–2:20 · Cloud & Scale",
   num: "4 / 10",
   show_qr: true,
 )[
@@ -395,21 +402,21 @@
         radius: 10pt,
         inset: 10pt,
       )[
-        #text(size: 10.5pt, weight: "bold", fill: c_blue)[EMPIRICAL CLOUD VERIFICATION · 22–29 ธ.ค. 2569 (GCP asia-southeast1)]
+        #text(size: 10.5pt, weight: "bold", fill: c_blue)[EMPIRICAL CLOUD VERIFICATION · v1.3.0 (GCP asia-southeast1)]
         #v(5pt)
         #table(
           columns: (1.05fr, 2.05fr),
           align: left + horizon,
           stroke: (x, y) => (bottom: if y < 4 { 0.4pt + c_border } else { none }),
           inset: (x: 4pt, y: 4.5pt),
-          [#text(size: 11pt, weight: "bold", fill: c_ink)[k6 Load Test]],
-          [#text(size: 11pt, fill: c_muted)[30 VU p95 *186.9 ms* (-40.4%) · 534 VU *35,345 reqs* (0.00% 5xx · ฿0 AI)]],
-          [#text(size: 11pt, weight: "bold", fill: c_ink)[LiveKit & Scale]],
-          [#text(size: 11pt, fill: c_muted)[60 VU p95 *614 ms* · Redis *-85–95%* (EVALSHA) · `index.js` *19 KB* gz]],
-          [#text(size: 11pt, weight: "bold", fill: c_ink)[Trivy & RLS]],
-          [#text(size: 11pt, fill: c_muted)[Alpine Non-Root *198 → 0* HIGH/CRIT · FORCE RLS CI Gate (*26* migrations)]],
+          [#text(size: 11pt, weight: "bold", fill: c_ink)[Auto-Scale 0→20]],
+          [#text(size: 11pt, fill: c_muted)[`ep-worker-http` สเกล *0→7 เครื่องใน $<$9s* (16/16 204 · GCS 200 OK · ฿0 Idle)]],
+          [#text(size: 11pt, weight: "bold", fill: c_ink)[Load & Burst]],
+          [#text(size: 11pt, fill: c_muted)[k6 534 VU (*0.00% 5xx*) · 30 VU p95 *186.9 ms* · Prod Burst p95 *368.6 ms*]],
+          [#text(size: 11pt, weight: "bold", fill: c_ink)[Security & RLS]],
+          [#text(size: 11pt, fill: c_muted)[Private OIDC (*403* Unauth) · Trivy *0/0* · FORCE RLS CI Gate (*26* migrations)]],
           [#text(size: 11pt, weight: "bold", fill: c_ink)[Live CD & Ops]],
-          [#text(size: 11pt, fill: c_muted)[Auto-Migrate Job · Web Push *VAPID ON* · `traceparent` · `ops-fn` *1.85 s* (0 OOM)]],
+          [#text(size: 11pt, fill: c_muted)[Auto-Migrate · Stripe Live · Web Push *VAPID ON* · `ops-fn` Dedupe *0.48 s*]],
         )
       ]
     ],
@@ -419,20 +426,20 @@
         row-gutter: 9pt,
         block(fill: c_ink, radius: 10pt, inset: 11pt, width: 100%)[
           #grid(columns: (auto, 1fr), gutter: 11pt, align: horizon,
-            [#hfont(size: 21pt, fill: c_gold)[186.9 ms]],
-            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[ผลวัดจริง p95 (เป้า $<500$ ms) · 534 VU 0% 5xx]]
+            [#hfont(size: 21pt, fill: c_gold)[0 → 7]],
+            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[Auto-Scale Worker ใน $<$9s (เพดาน 20 = 80 เทิร์นพร้อมกัน)]]
           )
         ],
         block(fill: c_ink, radius: 10pt, inset: 11pt, width: 100%)[
           #grid(columns: (auto, 1fr), gutter: 11pt, align: horizon,
-            [#hfont(size: 21pt, fill: c_gold)[0 / 0]],
-            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[Trivy HIGH/CRIT + 0% Race (EVALSHA Lua)]]
+            [#hfont(size: 21pt, fill: c_gold)[0.00%]],
+            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[Error Rate @ 534 VU · p95 186.9 ms · Trivy 0/0]]
           )
         ],
         block(fill: c_ink, radius: 10pt, inset: 11pt, width: 100%)[
           #grid(columns: (auto, 1fr), gutter: 11pt, align: horizon,
-            [#hfont(size: 21pt, fill: c_gold)[11 / 11]],
-            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[Local CI + 4-Viewport Playwright E2E + RLS Gate]]
+            [#hfont(size: 21pt, fill: c_gold)[1,268]],
+            [#text(size: 12.5pt, fill: rgb("#F8FAFC"))[Automated Tests (Vitest + 125 Pytest + RLS Gate)]]
           )
         ],
       )
@@ -472,15 +479,15 @@
     gutter: 0.6cm,
     block(fill: c_surface, stroke: (top: 4pt + c_blue, rest: 1pt + c_border), radius: 12pt, inset: 16pt, height: 8.6cm)[
       #hfont(size: 20pt, fill: c_ink)[Cloud Technology]
-      #v(0.3cm)
-      #text(size: 14.5pt, fill: c_muted)[
-        • Hybrid Cloud Run + Proxmox K3s\
-        #v(8pt)
-        • Terraform IaC & Least-Privilege IAM\
-        #v(8pt)
-        • Managed Failover จากผลวัดจริง\
-        #v(8pt)
-        • 4-Tier Cost Control & งบ ฿1,000
+      #v(0.25cm)
+      #text(size: 14pt, fill: c_muted)[
+        • Serverless Auto-Scale `0..20` (Edge + Worker)\
+        #v(6pt)
+        • Terraform IaC & Least-Privilege IAM (4 SAs)\
+        #v(6pt)
+        • Pub/Sub OIDC Push + Managed Failover\
+        #v(6pt)
+        • 4-Tier FinOps & ฿1,000 (\$0 Idle)
       ]
     ],
     block(fill: c_surface, stroke: (top: 4pt + c_slate, rest: 1pt + c_border), radius: 12pt, inset: 16pt, height: 8.6cm)[
@@ -513,10 +520,11 @@
   #v(0.55cm)
   #block(fill: c_ink, radius: 10pt, inset: 13pt, width: 100%)[
     #grid(
-      columns: (1fr, auto),
+      columns: (auto, 1fr),
+      gutter: 14pt,
       align: horizon,
-      [#hfont(size: 18pt, fill: c_gold)[ขอบคุณครับ · พร้อมรับคำถาม (Q&A 5 นาที)]],
-      [#text(size: 12.5pt, fill: rgb("#CBD5E1"))[Appendix A1–A5: Decisions · Concurrency · Eval · Extensions · SDA Map]],
+      [#hfont(size: 17.5pt, fill: c_gold)[ขอบคุณครับ · พร้อมรับคำถาม (Q&A 5 นาที)]],
+      [#align(right)[#text(size: 11.5pt, fill: rgb("#CBD5E1"))[Appendix A1–A8: ADRs · GIL · Eval · Ext · SDA · Modes/Scale · CI/CD · C4 L2]]],
     )
   ]
 ]
@@ -701,5 +709,52 @@
     #text(size: 13pt, fill: c_ink)[
       *สถานะล่าสุด (`v1.3.0` · 29 ธ.ค.):* Prod (`0..20` Edge + `ep-worker-http` `0..20` OIDC Push, Stripe Live, 3x TTS, VAPID ON) พร้อมใช้ $->$ ซ้อม R301 (`4 ม.ค.`) $->$ นำเสนอจริง (`5 ม.ค.`)
     ]
+  ]
+]
+
+// ==================== APPENDIX A6: ALL PLAY MODES & AUTO-SCALING CAPACITY MATRIX ====================
+#slide(
+  kicker: "APPENDIX A6 · Q&A REFERENCE",
+  assertion: "รองรับครบทุกโหมดการเล่น พร้อมความสามารถในการ Auto-Scale จริงบน Production v1.3.0",
+  slot: "Q&A · Play Modes & Scale",
+  num: "A6",
+)[
+  #v(0.15cm)
+  #appendix_table(
+    columns: (1.15fr, 1.7fr, 1.25fr, 1.35fr),
+    align: (left, left, center, left),
+    [*โหมดการเล่น*], [*รูปแบบเกมและฟีเจอร์หลัก*], [*Auto-Scale Path*], [*กำลังรองรับจริง (v1.3.0)*],
+    [1. Party Classroom], [จอโปรเจกเตอร์กลาง + มือถือ 3 จำเลย + ลูกขุนป่วน/โหวต + 3x Parallel TTS], [Edge `0..20` + Worker OIDC Push `0..20`], [100–300 ห้องพร้อมกัน (80 เทิร์น/รอบ · สูงสุด 64 คน/ห้อง · 300 จอ/IP)],
+    [2. Online / Duo-Duel], [เล่นข้ามจอแบบ 1v1 / 2v2 / 3 คน + โหมดกรรมการสายปั่น + โปสเตอร์มีม 9:16], [Edge `0..20` + Worker OIDC Push `0..20`], [ใช้ไปป์ไลน์เดียวกับ Party · Redis Lua 1-RTT + SSE 1-Sub Fan-out],
+    [3. Solo Interactive], [นิยายบทบาทสมมติ 100+ ตอน (มีตัวเลือก/สายเรื่อง/เสียงพากย์)], [`ep-api` `0..20` + GCS Voice Cache], [500–2,000+ คนพร้อมกัน · เสียงพากย์แคชบน GCS (`$0` เมื่อเล่นซ้ำ)],
+    [4. Creator Studio], [แต่งเรื่อง AI + วาดภาพประกอบ + โคลนเสียง Soniox + เติมเหรียญ Stripe Live], [`API_ROLE=studio` Bulkhead + Outbox], [แยกโหลดหนักออกจากห้องปาร์ตี้ได้ทันที · คืนเหรียญอัตโนมัติถ้าล้มเหลว],
+    [5. Mega-Room (Ready)], [ผู้ชมจำนวนมาก (งานอีเวนต์ / สตรีมเมอร์) แยก Stage ออกจาก Audience], [`roomShardRouter` + `audiencePlane` HLL], [ออกแบบและเทสต์ผ่านแล้วรองรับ 5,000+ ผู้ชม/ห้อง (สลับเปิดเมื่อเกิน 64 คน)],
+    [6. Live Talk (EXT)], [โทรคุยโต้ตอบสด 2 ทางกับ AI ผ่าน LiveKit Cloud SFU + Outbound Agent], [Discord-Stage Router (`LIVE_MODE`)], [อัตโนมัติ $<=$50 คนใช้ WebRTC ($<$300ms) / $>$50 คนใช้ LL-HLS],
+  )
+]
+
+// ==================== APPENDIX A7: ZERO-DOWNTIME CI/CD & 3-CHANNEL DISCORD OPS ====================
+#slide(
+  kicker: "APPENDIX A7 · Q&A REFERENCE",
+  assertion: "ไปป์ไลน์ CI/CD ไร้ช่วงหยุดระบบ (Auto-Migrate + Canary Gate) และ Discord Ops 3 ช่อง",
+  slot: "Q&A · DevOps & FinOps",
+  num: "A7",
+)[
+  #v(0.25cm)
+  #align(center)[
+    #image("../diagrams/arch-cicd-ops-pipeline.svg", width: 100%, height: 11.8cm, fit: "contain")
+  ]
+]
+
+// ==================== APPENDIX A8: C4 LEVEL 2 SOFTWARE & ENGINE ARCHITECTURE ====================
+#slide(
+  kicker: "APPENDIX A8 · Q&A REFERENCE",
+  assertion: "เจาะลึกโครงสร้าง 4 ชั้นภายใน Monorepo (C4 Level 2 Container View)",
+  slot: "Q&A · Software Engines",
+  num: "A8",
+)[
+  #v(0.15cm)
+  #align(center)[
+    #image("../diagrams/arch-software-engines.svg", width: 100%, height: 12.2cm, fit: "contain")
   ]
 ]
