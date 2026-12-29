@@ -88,8 +88,8 @@
   <rect x="355.0" y="207.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
   <svg x="362.0" y="214.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Gcs</title><path fill="#4285F4" d="M24 2.4v8.4h-2.4V2.4zM0 10.8h2.4V2.4H0zm3-8.4h18v8.4H3zm12.6 4.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 0 0-3.6 0m-10.8.6H12V6H4.8zm16.8 14.4H24v-8.4h-2.4zM0 21.6h2.4v-8.4H0zm3-8.4h18v8.4H3zm12.6 4.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 0 0-3.6 0M4.8 18H12v-1.2H4.8z"/></svg>
   <text x="401.0" y="214.0" class="f-title">Cloud Storage (GCS)</text>
-  <text x="401.0" y="228.5" class="f-sub">Direct Signed PUT (1 MB)</text>
-  <text x="401.0" y="241.5" class="f-sub2">Solo Voice/Art $0 Cache · 24h TTL</text>
+  <text x="401.0" y="228.5" class="f-sub">Signed PUT (1 MB) · DB Snapshots</text>
+  <text x="401.0" y="241.5" class="f-sub2">story-voices Versioned · audio 24h</text>
   <rect x="618" y="186.5" width="248" height="82" rx="10" fill="#0F172A" fill-opacity="0.055"/>
   <rect x="618" y="184" width="248" height="82" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
   <rect x="618" y="192" width="3.5" height="66" rx="1.75" fill="#2563EB"/>
@@ -113,9 +113,9 @@
   <rect x="344" y="412" width="3.5" height="58" rx="1.75" fill="#DC2626"/>
   <rect x="356.0" y="423.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
   <svg x="363.0" y="430.0" width="22.0" height="22.0" viewBox="0 0 256 231" preserveAspectRatio="xMidYMid meet"><title>Gcp Fn</title><defs><path id="ic139_SVGfPJppcvW" d="M252.926 103.237L200.327 11.76A23.12 23.12 0 0 0 180.607 0H75.392a23.1 23.1 0 0 0-19.72 11.76L3.053 102.997a22.96 22.96 0 0 0 0 22.88l52.598 91.997a23.54 23.54 0 0 0 19.72 12.18h105.217a23.46 23.46 0 0 0 19.74-12.12l52.598-91.478a23.46 23.46 0 0 0 0-23.219"/></defs><mask id="ic139_SVG8fZmmc4S" fill="#fff"><use href="#ic139_SVGfPJppcvW"/></mask><path fill="#4285f4" d="M252.926 103.237L200.327 11.76A23.12 23.12 0 0 0 180.607 0H75.392a23.1 23.1 0 0 0-19.72 11.76L3.053 102.997a22.96 22.96 0 0 0 0 22.88l52.598 91.997a23.54 23.54 0 0 0 19.72 12.18h105.217a23.46 23.46 0 0 0 19.74-12.12l52.598-91.478a23.46 23.46 0 0 0 0-23.219" mask="url(#ic139_SVG8fZmmc4S)"/><path d="m187.168 84.732l-7.252 7.909l1.633 46.998l-6.873 9.961l-3.985-3.984h3.666v-16.297l-17.592-17.592l-13.296 6.646l-44.101-44.2L78.13 85.548l-2.63 22.035l7.452 40.324l10.798 10.579l-4.921 6.993l64.247 65.758h26.84c8.223-.282 17.128-5.671 21.1-12.877l43.78-76.003z" mask="url(#ic139_SVG8fZmmc4S)" opacity=".07"/><path fill="#fff" d="m88.829 165.479l10.539-10.54l-15.799-15.798v-49.17l15.799-15.798l-10.539-10.54l-21.098 21.099v59.648z" mask="url(#ic139_SVG8fZmmc4S)"/><circle cx="105.145" cy="114.556" r="7.471" fill="#fff" mask="url(#ic139_SVG8fZmmc4S)"/><circle cx="127.499" cy="114.556" r="7.471" fill="#fff" mask="url(#ic139_SVG8fZmmc4S)"/><circle cx="149.852" cy="114.556" r="7.471" fill="#fff" mask="url(#ic139_SVG8fZmmc4S)"/><path fill="#fff" d="m166.069 63.633l-10.539 10.54l15.799 15.798v49.17l-15.799 15.798l10.539 10.54l21.099-21.099V84.732z" mask="url(#ic139_SVG8fZmmc4S)"/></svg>
-  <text x="402.0" y="430.0" class="f-title">Cloud Build · Migrate Job · Secret Mgr · Cloud Fn Gen 2</text>
-  <text x="402.0" y="444.5" class="f-sub">26 SQL Auto-Migrate · Canary Gate · Artifact Registry · Trivy 0/0 · Terraform 95+</text>
-  <text x="402.0" y="457.5" class="f-sub2">ops-fn v3: GCS Monthly Dedupe (0.48s) · Budget Guardrail · GCE VM Auto-Stop</text>
+  <text x="402.0" y="430.0" class="f-title">Cloud Build · Migrate · Snapshot · Cloud Fn Gen 2</text>
+  <text x="402.0" y="444.5" class="f-sub">Pre-Migrate &amp; Nightly DB Snapshot (Write-Only GCS) · Canary Gate · Trivy 0/0</text>
+  <text x="402.0" y="457.5" class="f-sub2">ops-fn v3: Dedupe 0.48s · Budget Guardrail · 5 Least-Privilege SAs · Terraform 100+</text>
   <rect x="812.4" y="411.0" width="45.6" height="15" rx="7.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
   <text x="835.2" y="421.3" text-anchor="middle" class="f-ext" fill="#475569">FINOPS</text>
   <rect x="962" y="18" width="278" height="244" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
@@ -159,7 +159,7 @@
   <text x="1200.0" y="429.3" text-anchor="middle" class="f-ext" fill="#475569">EXT</text>
   <rect x="20" y="512" width="1220" height="48" rx="10" fill="#0F172A"/>
   <svg x="34.0" y="526.0" width="20.0" height="20.0" viewBox="0 0 256 291" preserveAspectRatio="xMidYMid meet"><title>Terraform</title><path fill="#4040b2" d="M176.485 188.994L256 143.127V51.249l-79.515 45.963z"/><path fill="#5c4ee5" d="m88.243 51.249l79.515 45.963v91.782L88.243 143.08M0 91.83l79.515 45.916v-91.83L0 0m88.243 244.994l79.515 45.915v-91.83l-79.515-45.915"/></svg>
-  <text x="64" y="540" class="f-bar-w">Terraform IaC (95+ Resources · Gated Cloud CDN/Armor) · 4 IAM SAs · k6 534 VU (0% 5xx) · Prod Burst p95 368.6 ms · Verified 0→7 Auto-Scale (&lt;9s)</text>
+  <text x="64" y="540" class="f-bar-w">Terraform IaC (100+ Resources · Gated Cloud CDN/Armor) · 5 IAM SAs (Write-Only DR) · k6 534 VU (0% 5xx) · Prod Burst p95 368.6 ms · 0→7 Scale (&lt;9s)</text>
   <path d="M 234.0 114.0 L 342.0 114.0" stroke="#2563EB" stroke-width="1.8" fill="none" stroke-linecap="round" marker-start="url(#arr-c)" marker-end="url(#arr-c)"/>
   <rect x="248.1" y="85.5" width="79.8" height="19" rx="9.5" fill="#2563EB"/><text x="288.0" y="98.2" text-anchor="middle" class="f-pill">HTTPS · SSE</text>
   <path d="M 234.0 204.0 L 282.0 204.0 Q 288.0 204.0 288.0 198.0 L 288.0 141.0 Q 288.0 135.0 294.0 135.0 L 342.0 135.0" stroke="#64748B" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#arr-s)"/>
