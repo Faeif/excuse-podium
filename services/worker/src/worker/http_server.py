@@ -23,7 +23,7 @@ from worker.fsm_ticker import FsmDeadlineTicker
 from worker.llm.adapters import create_llm_client
 from worker.pipeline import TurnPipeline
 from worker.spend import cap_daily_spend, load_spend_limits
-from worker.storage import GcsAudioUploader
+from worker.storage import GcsAudioUploader, WorkerHeartbeat
 from worker.tts import create_tts_client
 
 logger = logging.getLogger("worker.http_server")
@@ -56,6 +56,7 @@ def make_worker_http_handler(
     consumer: TurnProcessor,
     ticker: DeadlineTicker,
     push_secret: str | None = None,
+    heartbeat: WorkerHeartbeat | None = None,
 ) -> type[BaseHTTPRequestHandler]:
     expected_secret = push_secret.strip() if push_secret else None
 
@@ -121,6 +122,11 @@ def make_worker_http_handler(
                 return
 
             consumer.process_raw_payload(turn_json)
+            if heartbeat is not None:
+                try:
+                    heartbeat.beat_once()
+                except Exception:
+                    logger.debug("ignored http worker heartbeat error")
             self.send_response(204)
             self.end_headers()
 
@@ -150,11 +156,18 @@ def run_http_worker() -> None:  # pragma: no cover
     ) as pipeline:
         consumer = RedisTurnConsumer(redis_client=redis_client, pipeline=pipeline)
         ticker = FsmDeadlineTicker(redis_client)
+        heartbeat = WorkerHeartbeat(redis_client, worker_id=settings.worker_id)
+        try:
+            heartbeat.beat_once()
+        except Exception:
+            logger.debug("ignored initial http worker heartbeat error")
         port = int(os.environ.get("PORT", "8080"))
         secret = (
             settings.worker_push_secret.get_secret_value() if settings.worker_push_secret else None
         )
-        handler = make_worker_http_handler(consumer=consumer, ticker=ticker, push_secret=secret)
+        handler = make_worker_http_handler(
+            consumer=consumer, ticker=ticker, push_secret=secret, heartbeat=heartbeat
+        )
         server = ThreadingHTTPServer(("0.0.0.0", port), handler)  # noqa: S104
         logger.info("ep-worker-http listening", extra={"port": port})
         try:

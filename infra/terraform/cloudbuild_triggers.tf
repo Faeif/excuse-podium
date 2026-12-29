@@ -17,6 +17,7 @@ locals {
     "roles/run.admin",
     "roles/iam.serviceAccountUser",
     "roles/secretmanager.viewer",
+    "roles/pubsub.editor",
   ])
 }
 
@@ -44,21 +45,27 @@ resource "google_cloudbuild_trigger" "staging_dev" {
   }
 
   substitutions = {
-    _TAG                   = "stg"
-    _API_SERVICE           = "ep-api-stg"
-    _WEB_SERVICE           = "ep-web-stg"
-    _WORKER_POOL           = "ep-worker-stg"
-    _WORKER_INSTANCES      = "1"
-    _MIN_INSTANCES         = "0"
-    _MAX_INSTANCES         = "4"
-    _LLM_MODE              = "auto"
-    _VOICE_MODE            = "soniox"
-    _LIVE_MODE             = "off"
-    _CREATE_MODE           = "on"
-    _PLAY_MODES            = "party+solo+online"
-    _STORY_REVIEWERS       = var.story_reviewers
-    _STRIPE_SECRET         = "STRIPE_SECRET_KEY"
-    _STRIPE_WEBHOOK_SECRET = "STRIPE_WEBHOOK_SECRET"
+    _TAG                       = "stg"
+    _API_SERVICE               = "ep-api-stg"
+    _WEB_SERVICE               = "ep-web-stg"
+    _WORKER_POOL               = "ep-worker-stg"
+    _WORKER_SA                 = "sa-ep-worker"
+    _WORKER_INSTANCES          = "1"
+    _WORKER_HTTP_SERVICE       = "ep-worker-http-stg"
+    _WORKER_HTTP_MAX_INSTANCES = "6"
+    _PUBSUB_TURNS_TOPIC        = "excuse-turns-stg"
+    _PUBSUB_TURNS_PUSH_SUB     = "excuse-turns-stg-http-push"
+    _MIN_INSTANCES             = "0"
+    _MAX_INSTANCES             = "6"
+    _MAX_SSE_PER_IP            = "200"
+    _LLM_MODE                  = "auto"
+    _VOICE_MODE                = "soniox"
+    _LIVE_MODE                 = "off"
+    _CREATE_MODE               = "on"
+    _PLAY_MODES                = "party+solo+online"
+    _STORY_REVIEWERS           = var.story_reviewers
+    _STRIPE_SECRET             = "STRIPE_SECRET_KEY"
+    _STRIPE_WEBHOOK_SECRET     = "STRIPE_WEBHOOK_SECRET"
   }
 
   depends_on = [google_project_service.apis, google_project_iam_member.cloudbuild_cd_roles]
@@ -80,21 +87,27 @@ resource "google_cloudbuild_trigger" "production_tag" {
   }
 
   substitutions = {
-    _TAG                   = "prod"
-    _API_SERVICE           = "ep-api"
-    _WEB_SERVICE           = "ep-web"
-    _WORKER_POOL           = ""
-    _WORKER_INSTANCES      = "0"
-    _MIN_INSTANCES         = "0"
-    _MAX_INSTANCES         = "12"
-    _LLM_MODE              = "auto"
-    _VOICE_MODE            = "soniox"
-    _LIVE_MODE             = "off"
-    _CREATE_MODE           = "on"
-    _PLAY_MODES            = "party+solo+online"
-    _STORY_REVIEWERS       = var.story_reviewers
-    _STRIPE_SECRET         = "STRIPE_LIVE_SECRET_KEY"
-    _STRIPE_WEBHOOK_SECRET = "STRIPE_LIVE_WEBHOOK_SECRET"
+    _TAG                       = "prod"
+    _API_SERVICE               = "ep-api"
+    _WEB_SERVICE               = "ep-web"
+    _WORKER_POOL               = ""
+    _WORKER_SA                 = "sa-ep-worker"
+    _WORKER_INSTANCES          = "0"
+    _WORKER_HTTP_SERVICE       = "ep-worker-http"
+    _WORKER_HTTP_MAX_INSTANCES = "20"
+    _PUBSUB_TURNS_TOPIC        = "excuse-turns"
+    _PUBSUB_TURNS_PUSH_SUB     = "excuse-turns-http-push"
+    _MIN_INSTANCES             = "0"
+    _MAX_INSTANCES             = "30"
+    _MAX_SSE_PER_IP            = "300"
+    _LLM_MODE                  = "auto"
+    _VOICE_MODE                = "soniox"
+    _LIVE_MODE                 = "off"
+    _CREATE_MODE               = "on"
+    _PLAY_MODES                = "party+solo+online"
+    _STORY_REVIEWERS           = var.story_reviewers
+    _STRIPE_SECRET             = "STRIPE_LIVE_SECRET_KEY"
+    _STRIPE_WEBHOOK_SECRET     = "STRIPE_LIVE_WEBHOOK_SECRET"
   }
 
   depends_on = [google_project_service.apis, google_project_iam_member.cloudbuild_cd_roles]

@@ -15,6 +15,7 @@ import {
   rateLimitHeaders,
 } from './adapters/distributedLimits.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
+import { publishTurnRequest } from './adapters/pubsubPublish.ts'
 import {
   InMemoryPushSubscriptionStore,
   type PushSubscriptionStore,
@@ -635,12 +636,23 @@ export function createApp(deps: AppDeps) {
         : undefined
     const ttsBucket = env.GCS_TTS_BUCKET ?? env.GCS_AUDIO_BUCKET
     const ttsFileStore = ttsBucket ? createFileStore(ttsBucket, deps.fetchFn ?? fetch) : undefined
+    const publishTurn =
+      env.GCP_PROJECT_ID && env.PUBSUB_TURNS_TOPIC
+        ? (turnRequest: Parameters<typeof publishTurnRequest>[0]) =>
+            publishTurnRequest(turnRequest, {
+              gcpProjectId: env.GCP_PROJECT_ID,
+              topic: env.PUBSUB_TURNS_TOPIC,
+              logger: deps.logger,
+              fetchFn: deps.fetchFn,
+            })
+        : undefined
     registerRecordingRoutes(app, {
       ...deps.roomRealtime,
       rateLimiter,
       localUploadsEnabled: !gcsUpload,
       ttsFileStore,
       gcsUpload,
+      publishTurn,
     })
     registerRecordingLevelRoute(app, { ...deps.roomRealtime, rateLimiter })
     registerCommentRoutes(app, deps.roomRealtime)

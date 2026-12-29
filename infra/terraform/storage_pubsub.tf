@@ -96,6 +96,20 @@ resource "google_pubsub_topic" "turns_dlq" {
   depends_on                 = [google_project_service.apis]
 }
 
+resource "google_pubsub_topic" "turns_stg" {
+  project                    = var.project_id
+  name                       = "excuse-turns-stg"
+  message_retention_duration = "86400s"
+  depends_on                 = [google_project_service.apis]
+}
+
+resource "google_pubsub_topic" "turns_stg_dlq" {
+  project                    = var.project_id
+  name                       = "excuse-turns-stg-dlq"
+  message_retention_duration = "86400s"
+  depends_on                 = [google_project_service.apis]
+}
+
 resource "google_pubsub_subscription" "turns_worker_pull" {
   project                    = var.project_id
   name                       = "excuse-turns-worker-pull"
@@ -134,6 +148,27 @@ resource "google_pubsub_topic_iam_member" "api_publish_turns" {
   topic   = google_pubsub_topic.turns.name
   role    = "roles/pubsub.publisher"
   member  = "serviceAccount:${google_service_account.api.email}"
+}
+
+resource "google_pubsub_topic_iam_member" "api_publish_turns_stg" {
+  project = var.project_id
+  topic   = google_pubsub_topic.turns_stg.name
+  role    = "roles/pubsub.publisher"
+  member  = "serviceAccount:${google_service_account.api.email}"
+}
+
+resource "google_pubsub_topic_iam_member" "pubsub_agent_publish_turns_dlq" {
+  project = var.project_id
+  topic   = google_pubsub_topic.turns_dlq.name
+  role    = "roles/pubsub.publisher"
+  member  = "serviceAccount:service-${data.google_project.current.number}@gcp-sa-pubsub.iam.gserviceaccount.com"
+}
+
+resource "google_pubsub_topic_iam_member" "pubsub_agent_publish_turns_stg_dlq" {
+  project = var.project_id
+  topic   = google_pubsub_topic.turns_stg_dlq.name
+  role    = "roles/pubsub.publisher"
+  member  = "serviceAccount:service-${data.google_project.current.number}@gcp-sa-pubsub.iam.gserviceaccount.com"
 }
 
 resource "google_pubsub_topic_iam_member" "api_publish_game_ended" {
