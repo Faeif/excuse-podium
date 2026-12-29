@@ -98,7 +98,25 @@ variable "cloudbuild_github_repo" {
 variable "story_reviewers" {
   type        = string
   default     = ""
-  description = "Comma-separated Better Auth user IDs allowed to review community stories (injected into Cloud Build CD triggers)"
+  description = "Plus-separated (+) Better Auth user IDs allowed to review community stories (injected into Cloud Build CD triggers)"
+}
+
+variable "enable_hybrid_k3s" {
+  type        = bool
+  default     = false
+  description = "Provision Stage 2 Hybrid K3s + KEDA Worker VM (my-proxmox-host) with nightly auto-stop & OS self-destruct TTL ($0/hr when false)"
+}
+
+variable "hybrid_k3s_machine_type" {
+  type        = string
+  default     = "e2-standard-2"
+  description = "GCE machine type for the optional Hybrid K3s + KEDA worker node"
+}
+
+variable "hybrid_k3s_ttl_minutes" {
+  type        = number
+  default     = 120
+  description = "OS-level auto-shutdown TTL (minutes) on temporary Hybrid K3s VMs as FinOps Layer 0 safety net"
 }
 
 variable "enable_cloud_cdn" {
