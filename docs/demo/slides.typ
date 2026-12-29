@@ -283,7 +283,7 @@
 // ==================== SLIDE 5: OVERLAPPED PIPELINE & CONCURRENCY (2:20 - 3:00) ====================
 #slide(
   kicker: "04 · CONCURRENCY & LATENCY HIDING",
-  assertion: "ซ่อนเวลา AI (~3.7s) ใต้คลิป 15s และแยก ThreadPool ออกจาก ProcessPool",
+  assertion: "ซ่อนเวลา AI (~3.9s) ใต้คลิป 15s และแยก ThreadPool ออกจาก ProcessPool",
   slot: "2:20–3:00 · Concurrency",
   num: "5 / 10",
   show_qr: true,
@@ -504,7 +504,7 @@
         #v(8pt)
         • 3x Parallel LLM Speedup (2.5–3x)\
         #v(8pt)
-        • 1x Lead TTS ลดค่าเสียง 67%\
+        • 3x Parallel TTS ครบทุกกรรมการ\
         #v(8pt)
         • Shared 4.5s Circuit Breaker
       ]
@@ -608,9 +608,9 @@
         #text(size: 12.5pt, fill: rgb("#F8FAFC"))[
           • Sequential: $3 times 2.0"s" + 3 times 1.2"s" = 9.6"s"$\
           #v(3pt)
-          • Overlapped: $approx 3.7"s"$ ใต้คลิป 15s (เหลือ margin $> 10"s"$)\
+          • Overlapped: $approx 3.9"s"$ ใต้คลิป 15s (เหลือ margin $> 10"s"$)\
           #v(3pt)
-          • LLM Speedup: $approx 2.5$--$3.0times$ · ลดค่า TTS 67%
+          • LLM & TTS Parallel Speedup: $approx 2.5$--$3.0times$ (ครบ 3 กรรมการ)
         ]
       ]
     ],
@@ -643,7 +643,7 @@
       #hfont(size: 17pt, fill: c_ink)[1. LiveKit Full-Duplex]
       #v(0.2cm)
       #text(size: 13.5pt, fill: c_muted)[
-        • LiveKit Cloud SFU + Python Agent บน Worker\
+        • LiveKit Cloud SFU + Discord-Stage Router ($<=$50 WebRTC / $>$50 LL-HLS)\
         #v(5pt)
         • กำหนด `model="stt-rt-v6"` ชัดเจน\
         #v(5pt)
@@ -667,9 +667,9 @@
       #hfont(size: 17pt, fill: c_ink)[3. Stripe Coin & VIP]
       #v(0.2cm)
       #text(size: 13.5pt, fill: c_muted)[
-        • 7 แพ็ก THB+USD (PromptPay $<=$ ฿79) + VIP 6 ระดับบน Neon PG\
+        • Production รัน *Stripe Live Mode* (`v1.2.3`) + Staging รัน Test Mode\
         #v(5pt)
-        • บังคับ Webhook Idempotency กันเติมซ้ำ\
+        • 7 แพ็ก THB+USD + VIP 6 ระดับบน Neon PG พร้อม Webhook Idempotency\
         #v(5pt)
         • แพ็กรายเดือนจ่ายแบบทยอยรายวันเพื่อรักษาเศรษฐศาสตร์ต่อหน่วย
       ]
@@ -699,7 +699,7 @@
   #v(0.32cm)
   #block(fill: c_surface, stroke: (left: 4pt + c_blue), radius: (right: 10pt), inset: 11pt, width: 100%)[
     #text(size: 13pt, fill: c_ink)[
-      *สถานะล่าสุด (29 ธ.ค.):* Staging & Production พร้อมใช้งานจริง (Web Push VAPID ON + Auto-Migrate Job + `ops-fn` v3) $->$ Code Freeze (`3 ม.ค.`) $->$ ซ้อมห้อง R301 (`4 ม.ค.`) $->$ นำเสนอจริง (`5 ม.ค.`)
+      *สถานะล่าสุด (`v1.2.3` · 29 ธ.ค.):* Prod (`0..12`, Stripe Live, 3x Parallel TTS, Web Push VAPID ON) & Stg (`0..4`) ออนไลน์พร้อมใช้ $->$ ซ้อมห้อง R301 (`4 ม.ค.`) $->$ นำเสนอจริง (`5 ม.ค.`)
     ]
   ]
 ]

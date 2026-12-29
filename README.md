@@ -16,20 +16,28 @@ Three defendants talk their way out of an absurd scenario on a shared stage, thr
 
 | Environment                        | URL                                        | Billing Mode    | Scale / Flags                                                              |
 | ---------------------------------- | ------------------------------------------ | --------------- | -------------------------------------------------------------------------- |
-| **Production (`main` · `v1.2.0`)** | https://ep-web-766whykjgq-as.a.run.app     | **Stripe Live** | Cloud Run `0..12`, Web Push VAPID ON, `LLM_MODE=auto`, `VOICE_MODE=soniox` |
+| **Production (`main` · `v1.2.3`)** | https://ep-web-766whykjgq-as.a.run.app     | **Stripe Live** | Cloud Run `0..12`, Web Push VAPID ON, `LLM_MODE=auto`, `VOICE_MODE=soniox` |
 | **Staging (`dev`)**                | https://ep-web-stg-766whykjgq-as.a.run.app | Stripe Test     | Cloud Run `0..4`, Web Push VAPID ON, isolated `ep-worker-stg`              |
 
 ---
 
 ## System Architecture
 
-### Software & Engine Architecture (C4 Container View)
+### System Context Overview (C4 Level 1)
+
+![Excuse Podium V3 System Context Overview](docs/diagrams/arch-system-context.svg)
+
+### Software & Engine Architecture (C4 Level 2 Container View)
 
 ![Excuse Podium V3 Software & Engine Architecture](docs/diagrams/arch-software-engines.svg)
 
 ### Hybrid Cloud Deployment & Network Boundaries (C4 Deployment View)
 
 ![Excuse Podium V3 Hybrid Cloud Deployment](docs/diagrams/arch-cloud-deployment.svg)
+
+### Zero-Downtime CI/CD & 3-Channel Discord Ops Pipeline
+
+![Excuse Podium V3 CI/CD and Ops Pipeline](docs/diagrams/arch-cicd-ops-pipeline.svg)
 
 ### Core Engineering Highlights
 
