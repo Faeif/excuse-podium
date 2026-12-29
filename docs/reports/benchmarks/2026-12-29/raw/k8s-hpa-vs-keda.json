@@ -1,0 +1,282 @@
+{
+  "timestamp": "2026-12-29T16:49:48.988509+00:00",
+  "clusterContext": "default",
+  "queueBurst": 48,
+  "simulatedTurnIoSec": 2.0,
+  "hpaSummary": {
+    "peakPods": 1,
+    "endQueueLen": 5,
+    "drainedAtSec": null,
+    "timeToScaleAbove1Sec": null
+  },
+  "kedaSummary": {
+    "peakPods": 11,
+    "endQueueLen": 0,
+    "drainedAtSec": 31,
+    "timeToScaleAbove1Sec": 14
+  },
+  "hpa": [
+    {
+      "elapsedSec": 0,
+      "queueLen": 47,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 3,
+      "queueLen": 46,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 6,
+      "queueLen": 44,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 10,
+      "queueLen": 42,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 13,
+      "queueLen": 40,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 16,
+      "queueLen": 39,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 20,
+      "queueLen": 37,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 23,
+      "queueLen": 35,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 27,
+      "queueLen": 34,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 30,
+      "queueLen": 32,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 33,
+      "queueLen": 30,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 37,
+      "queueLen": 29,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 40,
+      "queueLen": 27,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 43,
+      "queueLen": 25,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 47,
+      "queueLen": 24,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 50,
+      "queueLen": 22,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 54,
+      "queueLen": 20,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 57,
+      "queueLen": 18,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 60,
+      "queueLen": 17,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 64,
+      "queueLen": 15,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 67,
+      "queueLen": 13,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 71,
+      "queueLen": 12,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 74,
+      "queueLen": 10,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 77,
+      "queueLen": 8,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 81,
+      "queueLen": 7,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 84,
+      "queueLen": 5,
+      "pods": 1
+    }
+  ],
+  "keda": [
+    {
+      "elapsedSec": 0,
+      "queueLen": 48,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 3,
+      "queueLen": 46,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 7,
+      "queueLen": 45,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 10,
+      "queueLen": 43,
+      "pods": 1
+    },
+    {
+      "elapsedSec": 14,
+      "queueLen": 36,
+      "pods": 4
+    },
+    {
+      "elapsedSec": 17,
+      "queueLen": 30,
+      "pods": 4
+    },
+    {
+      "elapsedSec": 21,
+      "queueLen": 23,
+      "pods": 4
+    },
+    {
+      "elapsedSec": 24,
+      "queueLen": 15,
+      "pods": 4
+    },
+    {
+      "elapsedSec": 28,
+      "queueLen": 6,
+      "pods": 8
+    },
+    {
+      "elapsedSec": 31,
+      "queueLen": 0,
+      "pods": 8
+    },
+    {
+      "elapsedSec": 34,
+      "queueLen": 0,
+      "pods": 8
+    },
+    {
+      "elapsedSec": 38,
+      "queueLen": 0,
+      "pods": 8
+    },
+    {
+      "elapsedSec": 41,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 45,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 49,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 52,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 55,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 59,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 62,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 66,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 69,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 72,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 76,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 79,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 83,
+      "queueLen": 0,
+      "pods": 11
+    },
+    {
+      "elapsedSec": 86,
+      "queueLen": 0,
+      "pods": 11
+    }
+  ]
+}

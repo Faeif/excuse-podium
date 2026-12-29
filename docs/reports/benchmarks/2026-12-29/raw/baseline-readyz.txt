@@ -1,0 +1,9 @@
+Target: https://ep-web-stg-766whykjgq-as.a.run.app/readyz
+Success: 15/15 (HTTP 200 + postgres.ok + redis.ok)
+Run 1 (cold-start incl.): total=956ms, pg=48ms, redis=3ms
+
+| Metric | Min (ms) | Avg (ms) | p95 (ms) | Max (ms) |
+| :--- | :---: | :---: | :---: | :---: |
+| Total HTTP `/readyz` | 504 | 3315 | 9246 | 9246 |
+| Postgres `rttMs` | 4 | 10 | 48 | 48 |
+| Redis `rttMs` | 2 | 3 | 4 | 4 |

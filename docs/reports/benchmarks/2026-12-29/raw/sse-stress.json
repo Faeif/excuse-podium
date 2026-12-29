@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-29T17:51:01.186Z",
+  "target": "https://ep-web-stg-766whykjgq-as.a.run.app",
+  "preJoinedActors": 60,
+  "tiers": [
+    {
+      "targetConns": 30,
+      "connectedOk": 30,
+      "statuses": {
+        "200": 30
+      },
+      "connectP50Ms": 535.7,
+      "connectP95Ms": 732.7,
+      "snapshotP50Ms": 588.5,
+      "snapshotP95Ms": 854.2,
+      "commentPostStatus": 201,
+      "broadcastDeliveredClients": 30,
+      "broadcastDeliveryPct": 100,
+      "broadcastE2eP50Ms": 245.1,
+      "broadcastE2eP95Ms": 250.2,
+      "broadcastE2eMaxMs": 250.3,
+      "reactionBurstSent": 10,
+      "reactionStatuses": {
+        "403": 10
+      },
+      "reactionFramesDelivered": 0,
+      "reconnectStormAttempted": 30,
+      "reconnectStormRecovered": 30,
+      "reconnectStormP95Ms": 3932.7,
+      "reconnectStormTotalMs": 3955
+    },
+    {
+      "targetConns": 100,
+      "connectedOk": 100,
+      "statuses": {
+        "200": 100
+      },
+      "connectP50Ms": 415.3,
+      "connectP95Ms": 823.8,
+      "snapshotP50Ms": 416.1,
+      "snapshotP95Ms": 828.3,
+      "commentPostStatus": 201,
+      "broadcastDeliveredClients": 100,
+      "broadcastDeliveryPct": 100,
+      "broadcastE2eP50Ms": 163.9,
+      "broadcastE2eP95Ms": 169.8,
+      "broadcastE2eMaxMs": 170.3,
+      "reactionBurstSent": 10,
+      "reactionStatuses": {
+        "403": 10
+      },
+      "reactionFramesDelivered": 0,
+      "reconnectStormAttempted": 60,
+      "reconnectStormRecovered": 20,
+      "reconnectStormP95Ms": null,
+      "reconnectStormTotalMs": 1206
+    },
+    {
+      "targetConns": 180,
+      "connectedOk": 0,
+      "statuses": {
+        "429": 141,
+        "503": 39
+      },
+      "connectP50Ms": null,
+      "connectP95Ms": null,
+      "snapshotP50Ms": null,
+      "snapshotP95Ms": null,
+      "commentPostStatus": 201,
+      "broadcastDeliveredClients": 0,
+      "broadcastDeliveryPct": 0,
+      "broadcastE2eP50Ms": null,
+      "broadcastE2eP95Ms": null,
+      "broadcastE2eMaxMs": null,
+      "reactionBurstSent": 10,
+      "reactionStatuses": {
+        "403": 10
+      },
+      "reactionFramesDelivered": 0,
+      "reconnectStormAttempted": 0,
+      "reconnectStormRecovered": 0,
+      "reconnectStormP95Ms": null,
+      "reconnectStormTotalMs": 0
+    }
+  ]
+}

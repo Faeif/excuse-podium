@@ -1,0 +1,2023 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/swe-6modes.js
+        output: -
+
+     scenarios: (100.00%) 5 scenarios, 380 max VUs, 4m40s max duration (incl. graceful stop):
+              * baseline: Up to 30 looping VUs for 40s over 3 stages (gracefulRampDown: 30s, exec: mode3PartyBaseline, gracefulStop: 30s)
+              * solo_catalog: Up to 100 looping VUs for 40s over 3 stages (gracefulRampDown: 30s, exec: mode1SoloCatalog, startTime: 45s, gracefulStop: 30s)
+              * duo_multiroom: Up to 150 looping VUs for 40s over 3 stages (gracefulRampDown: 30s, exec: mode2DuoMultiRoom, startTime: 1m30s, gracefulStop: 30s)
+              * stepload_stress: Up to 300 looping VUs for 1m15s over 5 stages (gracefulRampDown: 30s, exec: mode4MegaRoomStepLoad, startTime: 2m15s, gracefulStop: 30s)
+              * studio_noisy: Up to 80 looping VUs for 35s over 3 stages (gracefulRampDown: 30s, exec: mode5StudioAndMode6Live, startTime: 3m35s, gracefulStop: 30s)
+
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+Run               [ 100% ] setup()
+baseline          [   0% ]
+solo_catalog      [   0% ]
+duo_multiroom     [   0% ]
+stepload_stress   [   0% ]
+studio_noisy      [   0% ]
+
+running (0m23.9s), 002/380 VUs, 0 complete and 0 interrupted iterations
+baseline          [   2% ] 02/30 VUs  00.9s/40.0s
+solo_catalog    • [   0% ] waiting    44.1s
+duo_multiroom   • [   0% ] waiting    1m29.1s
+stepload_stress • [   0% ] waiting    2m14.1s
+studio_noisy    • [   0% ] waiting    3m34.1s
+
+running (0m24.9s), 005/380 VUs, 2 complete and 0 interrupted iterations
+baseline          [   5% ] 05/30 VUs  01.9s/40.0s
+solo_catalog    • [   0% ] waiting    43.1s
+duo_multiroom   • [   0% ] waiting    1m28.1s
+stepload_stress • [   0% ] waiting    2m13.1s
+studio_noisy    • [   0% ] waiting    3m33.1s
+
+running (0m25.9s), 008/380 VUs, 5 complete and 0 interrupted iterations
+baseline          [   7% ] 08/30 VUs  02.9s/40.0s
+solo_catalog    • [   0% ] waiting    42.1s
+duo_multiroom   • [   0% ] waiting    1m27.1s
+stepload_stress • [   0% ] waiting    2m12.1s
+studio_noisy    • [   0% ] waiting    3m32.1s
+
+running (0m26.9s), 011/380 VUs, 12 complete and 0 interrupted iterations
+baseline          [  10% ] 11/30 VUs  03.9s/40.0s
+solo_catalog    • [   0% ] waiting    41.1s
+duo_multiroom   • [   0% ] waiting    1m26.1s
+stepload_stress • [   0% ] waiting    2m11.1s
+studio_noisy    • [   0% ] waiting    3m31.1s
+
+running (0m27.9s), 014/380 VUs, 18 complete and 0 interrupted iterations
+baseline          [  12% ] 14/30 VUs  04.9s/40.0s
+solo_catalog    • [   0% ] waiting    40.1s
+duo_multiroom   • [   0% ] waiting    1m25.1s
+stepload_stress • [   0% ] waiting    2m10.1s
+studio_noisy    • [   0% ] waiting    3m30.1s
+
+running (0m28.9s), 017/380 VUs, 26 complete and 0 interrupted iterations
+baseline          [  15% ] 17/30 VUs  05.9s/40.0s
+solo_catalog    • [   0% ] waiting    39.1s
+duo_multiroom   • [   0% ] waiting    1m24.1s
+stepload_stress • [   0% ] waiting    2m09.1s
+studio_noisy    • [   0% ] waiting    3m29.1s
+
+running (0m29.9s), 020/380 VUs, 41 complete and 0 interrupted iterations
+baseline          [  17% ] 20/30 VUs  06.9s/40.0s
+solo_catalog    • [   0% ] waiting    38.1s
+duo_multiroom   • [   0% ] waiting    1m23.1s
+stepload_stress • [   0% ] waiting    2m08.1s
+studio_noisy    • [   0% ] waiting    3m28.1s
+
+running (0m30.9s), 023/380 VUs, 48 complete and 0 interrupted iterations
+baseline          [  20% ] 23/30 VUs  07.9s/40.0s
+solo_catalog    • [   0% ] waiting    37.1s
+duo_multiroom   • [   0% ] waiting    1m22.1s
+stepload_stress • [   0% ] waiting    2m07.1s
+studio_noisy    • [   0% ] waiting    3m27.1s
+
+running (0m31.9s), 026/380 VUs, 60 complete and 0 interrupted iterations
+baseline          [  22% ] 26/30 VUs  08.9s/40.0s
+solo_catalog    • [   0% ] waiting    36.1s
+duo_multiroom   • [   0% ] waiting    1m21.1s
+stepload_stress • [   0% ] waiting    2m06.1s
+studio_noisy    • [   0% ] waiting    3m26.1s
+
+running (0m32.9s), 029/380 VUs, 84 complete and 0 interrupted iterations
+baseline          [  25% ] 29/30 VUs  09.9s/40.0s
+solo_catalog    • [   0% ] waiting    35.1s
+duo_multiroom   • [   0% ] waiting    1m20.1s
+stepload_stress • [   0% ] waiting    2m05.1s
+studio_noisy    • [   0% ] waiting    3m25.1s
+
+running (0m33.9s), 030/380 VUs, 112 complete and 0 interrupted iterations
+baseline          [  27% ] 30/30 VUs  10.9s/40.0s
+solo_catalog    • [   0% ] waiting    34.1s
+duo_multiroom   • [   0% ] waiting    1m19.1s
+stepload_stress • [   0% ] waiting    2m04.1s
+studio_noisy    • [   0% ] waiting    3m24.1s
+
+running (0m34.9s), 030/380 VUs, 142 complete and 0 interrupted iterations
+baseline          [  30% ] 30/30 VUs  11.9s/40.0s
+solo_catalog    • [   0% ] waiting    33.1s
+duo_multiroom   • [   0% ] waiting    1m18.1s
+stepload_stress • [   0% ] waiting    2m03.1s
+studio_noisy    • [   0% ] waiting    3m23.1s
+
+running (0m35.9s), 030/380 VUs, 169 complete and 0 interrupted iterations
+baseline          [  32% ] 30/30 VUs  12.9s/40.0s
+solo_catalog    • [   0% ] waiting    32.1s
+duo_multiroom   • [   0% ] waiting    1m17.1s
+stepload_stress • [   0% ] waiting    2m02.1s
+studio_noisy    • [   0% ] waiting    3m22.1s
+
+running (0m36.9s), 030/380 VUs, 194 complete and 0 interrupted iterations
+baseline          [  35% ] 30/30 VUs  13.9s/40.0s
+solo_catalog    • [   0% ] waiting    31.1s
+duo_multiroom   • [   0% ] waiting    1m16.1s
+stepload_stress • [   0% ] waiting    2m01.1s
+studio_noisy    • [   0% ] waiting    3m21.1s
+
+running (0m37.9s), 030/380 VUs, 221 complete and 0 interrupted iterations
+baseline          [  37% ] 30/30 VUs  14.9s/40.0s
+solo_catalog    • [   0% ] waiting    30.1s
+duo_multiroom   • [   0% ] waiting    1m15.1s
+stepload_stress • [   0% ] waiting    2m00.1s
+studio_noisy    • [   0% ] waiting    3m20.1s
+
+running (0m38.9s), 030/380 VUs, 252 complete and 0 interrupted iterations
+baseline          [  40% ] 30/30 VUs  15.9s/40.0s
+solo_catalog    • [   0% ] waiting    29.1s
+duo_multiroom   • [   0% ] waiting    1m14.1s
+stepload_stress • [   0% ] waiting    1m59.1s
+studio_noisy    • [   0% ] waiting    3m19.1s
+
+running (0m39.9s), 030/380 VUs, 281 complete and 0 interrupted iterations
+baseline          [  42% ] 30/30 VUs  16.9s/40.0s
+solo_catalog    • [   0% ] waiting    28.1s
+duo_multiroom   • [   0% ] waiting    1m13.1s
+stepload_stress • [   0% ] waiting    1m58.1s
+studio_noisy    • [   0% ] waiting    3m18.1s
+
+running (0m40.9s), 030/380 VUs, 309 complete and 0 interrupted iterations
+baseline          [  45% ] 30/30 VUs  17.9s/40.0s
+solo_catalog    • [   0% ] waiting    27.1s
+duo_multiroom   • [   0% ] waiting    1m12.1s
+stepload_stress • [   0% ] waiting    1m57.1s
+studio_noisy    • [   0% ] waiting    3m17.1s
+
+running (0m41.9s), 030/380 VUs, 338 complete and 0 interrupted iterations
+baseline          [  47% ] 30/30 VUs  18.9s/40.0s
+solo_catalog    • [   0% ] waiting    26.1s
+duo_multiroom   • [   0% ] waiting    1m11.1s
+stepload_stress • [   0% ] waiting    1m56.1s
+studio_noisy    • [   0% ] waiting    3m16.1s
+
+running (0m42.9s), 030/380 VUs, 357 complete and 0 interrupted iterations
+baseline          [  50% ] 30/30 VUs  19.9s/40.0s
+solo_catalog    • [   0% ] waiting    25.1s
+duo_multiroom   • [   0% ] waiting    1m10.1s
+stepload_stress • [   0% ] waiting    1m55.1s
+studio_noisy    • [   0% ] waiting    3m15.1s
+
+running (0m43.9s), 030/380 VUs, 387 complete and 0 interrupted iterations
+baseline          [  52% ] 30/30 VUs  20.9s/40.0s
+solo_catalog    • [   0% ] waiting    24.1s
+duo_multiroom   • [   0% ] waiting    1m09.1s
+stepload_stress • [   0% ] waiting    1m54.1s
+studio_noisy    • [   0% ] waiting    3m14.1s
+
+running (0m44.9s), 030/380 VUs, 400 complete and 0 interrupted iterations
+baseline          [  55% ] 30/30 VUs  21.9s/40.0s
+solo_catalog    • [   0% ] waiting    23.1s
+duo_multiroom   • [   0% ] waiting    1m08.1s
+stepload_stress • [   0% ] waiting    1m53.1s
+studio_noisy    • [   0% ] waiting    3m13.1s
+
+running (0m45.9s), 030/380 VUs, 433 complete and 0 interrupted iterations
+baseline          [  57% ] 30/30 VUs  22.9s/40.0s
+solo_catalog    • [   0% ] waiting    22.1s
+duo_multiroom   • [   0% ] waiting    1m07.1s
+stepload_stress • [   0% ] waiting    1m52.1s
+studio_noisy    • [   0% ] waiting    3m12.1s
+
+running (0m46.9s), 030/380 VUs, 473 complete and 0 interrupted iterations
+baseline          [  60% ] 30/30 VUs  23.9s/40.0s
+solo_catalog    • [   0% ] waiting    21.1s
+duo_multiroom   • [   0% ] waiting    1m06.1s
+stepload_stress • [   0% ] waiting    1m51.1s
+studio_noisy    • [   0% ] waiting    3m11.1s
+
+running (0m47.9s), 030/380 VUs, 504 complete and 0 interrupted iterations
+baseline          [  62% ] 30/30 VUs  24.9s/40.0s
+solo_catalog    • [   0% ] waiting    20.1s
+duo_multiroom   • [   0% ] waiting    1m05.1s
+stepload_stress • [   0% ] waiting    1m50.1s
+studio_noisy    • [   0% ] waiting    3m10.1s
+
+running (0m48.9s), 030/380 VUs, 529 complete and 0 interrupted iterations
+baseline          [  65% ] 30/30 VUs  25.9s/40.0s
+solo_catalog    • [   0% ] waiting    19.1s
+duo_multiroom   • [   0% ] waiting    1m04.1s
+stepload_stress • [   0% ] waiting    1m49.1s
+studio_noisy    • [   0% ] waiting    3m09.1s
+
+running (0m49.9s), 030/380 VUs, 557 complete and 0 interrupted iterations
+baseline          [  67% ] 30/30 VUs  26.9s/40.0s
+solo_catalog    • [   0% ] waiting    18.1s
+duo_multiroom   • [   0% ] waiting    1m03.1s
+stepload_stress • [   0% ] waiting    1m48.1s
+studio_noisy    • [   0% ] waiting    3m08.1s
+
+running (0m50.9s), 030/380 VUs, 590 complete and 0 interrupted iterations
+baseline          [  70% ] 30/30 VUs  27.9s/40.0s
+solo_catalog    • [   0% ] waiting    17.1s
+duo_multiroom   • [   0% ] waiting    1m02.1s
+stepload_stress • [   0% ] waiting    1m47.1s
+studio_noisy    • [   0% ] waiting    3m07.1s
+
+running (0m51.9s), 030/380 VUs, 614 complete and 0 interrupted iterations
+baseline          [  72% ] 30/30 VUs  28.9s/40.0s
+solo_catalog    • [   0% ] waiting    16.1s
+duo_multiroom   • [   0% ] waiting    1m01.1s
+stepload_stress • [   0% ] waiting    1m46.1s
+studio_noisy    • [   0% ] waiting    3m06.1s
+
+running (0m52.9s), 030/380 VUs, 618 complete and 0 interrupted iterations
+baseline          [  75% ] 30/30 VUs  29.9s/40.0s
+solo_catalog    • [   0% ] waiting    15.1s
+duo_multiroom   • [   0% ] waiting    1m00.1s
+stepload_stress • [   0% ] waiting    1m45.1s
+studio_noisy    • [   0% ] waiting    3m05.1s
+
+running (0m53.9s), 030/380 VUs, 624 complete and 0 interrupted iterations
+baseline          [  77% ] 30/30 VUs  30.9s/40.0s
+solo_catalog    • [   0% ] waiting    14.1s
+duo_multiroom   • [   0% ] waiting    0m59.1s
+stepload_stress • [   0% ] waiting    1m44.1s
+studio_noisy    • [   0% ] waiting    3m04.1s
+
+running (0m54.9s), 030/380 VUs, 654 complete and 0 interrupted iterations
+baseline          [  80% ] 30/30 VUs  31.9s/40.0s
+solo_catalog    • [   0% ] waiting    13.1s
+duo_multiroom   • [   0% ] waiting    0m58.1s
+stepload_stress • [   0% ] waiting    1m43.1s
+studio_noisy    • [   0% ] waiting    3m03.1s
+
+running (0m55.9s), 030/380 VUs, 684 complete and 0 interrupted iterations
+baseline          [  82% ] 30/30 VUs  32.9s/40.0s
+solo_catalog    • [   0% ] waiting    12.1s
+duo_multiroom   • [   0% ] waiting    0m57.1s
+stepload_stress • [   0% ] waiting    1m42.1s
+studio_noisy    • [   0% ] waiting    3m02.1s
+
+running (0m56.9s), 030/380 VUs, 711 complete and 0 interrupted iterations
+baseline          [  85% ] 30/30 VUs  33.9s/40.0s
+solo_catalog    • [   0% ] waiting    11.1s
+duo_multiroom   • [   0% ] waiting    0m56.1s
+stepload_stress • [   0% ] waiting    1m41.1s
+studio_noisy    • [   0% ] waiting    3m01.1s
+
+running (0m57.9s), 030/380 VUs, 741 complete and 0 interrupted iterations
+baseline          [  87% ] 30/30 VUs  34.9s/40.0s
+solo_catalog    • [   0% ] waiting    10.1s
+duo_multiroom   • [   0% ] waiting    0m55.1s
+stepload_stress • [   0% ] waiting    1m40.1s
+studio_noisy    • [   0% ] waiting    3m00.1s
+
+running (0m58.9s), 027/380 VUs, 764 complete and 0 interrupted iterations
+baseline          [  90% ] 27/30 VUs  35.9s/40.0s
+solo_catalog    • [   0% ] waiting    09.1s
+duo_multiroom   • [   0% ] waiting    0m54.1s
+stepload_stress • [   0% ] waiting    1m39.1s
+studio_noisy    • [   0% ] waiting    2m59.1s
+
+running (0m59.9s), 022/380 VUs, 790 complete and 0 interrupted iterations
+baseline          [  92% ] 22/30 VUs  36.9s/40.0s
+solo_catalog    • [   0% ] waiting    08.1s
+duo_multiroom   • [   0% ] waiting    0m53.1s
+stepload_stress • [   0% ] waiting    1m38.1s
+studio_noisy    • [   0% ] waiting    2m58.1s
+
+running (1m00.9s), 018/380 VUs, 810 complete and 0 interrupted iterations
+baseline          [  95% ] 18/30 VUs  37.9s/40.0s
+solo_catalog    • [   0% ] waiting    07.1s
+duo_multiroom   • [   0% ] waiting    0m52.1s
+stepload_stress • [   0% ] waiting    1m37.1s
+studio_noisy    • [   0% ] waiting    2m57.1s
+
+running (1m01.9s), 011/380 VUs, 823 complete and 0 interrupted iterations
+baseline          [  97% ] 11/30 VUs  38.9s/40.0s
+solo_catalog    • [   0% ] waiting    06.1s
+duo_multiroom   • [   0% ] waiting    0m51.1s
+stepload_stress • [   0% ] waiting    1m36.1s
+studio_noisy    • [   0% ] waiting    2m56.1s
+
+running (1m02.9s), 006/380 VUs, 832 complete and 0 interrupted iterations
+baseline          [ 100% ] 06/30 VUs  39.9s/40.0s
+solo_catalog    • [   0% ] waiting    05.1s
+duo_multiroom   • [   0% ] waiting    0m50.1s
+stepload_stress • [   0% ] waiting    1m35.1s
+studio_noisy    • [   0% ] waiting    2m55.1s
+
+running (1m03.9s), 006/380 VUs, 832 complete and 0 interrupted iterations
+baseline        ↓ [ 100% ] 06/30 VUs  40s
+solo_catalog    • [   0% ] waiting    04.1s
+duo_multiroom   • [   0% ] waiting    0m49.1s
+stepload_stress • [   0% ] waiting    1m34.1s
+studio_noisy    • [   0% ] waiting    2m54.1s
+
+running (1m04.9s), 004/380 VUs, 834 complete and 0 interrupted iterations
+baseline        ↓ [ 100% ] 06/30 VUs  40s
+solo_catalog    • [   0% ] waiting    03.1s
+duo_multiroom   • [   0% ] waiting    0m48.1s
+stepload_stress • [   0% ] waiting    1m33.1s
+studio_noisy    • [   0% ] waiting    2m53.1s
+
+running (1m05.9s), 004/380 VUs, 834 complete and 0 interrupted iterations
+baseline        ↓ [ 100% ] 06/30 VUs  40s
+solo_catalog    • [   0% ] waiting    02.1s
+duo_multiroom   • [   0% ] waiting    0m47.1s
+stepload_stress • [   0% ] waiting    1m32.1s
+studio_noisy    • [   0% ] waiting    2m52.1s
+
+running (1m06.9s), 000/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs  40s
+solo_catalog    • [   0% ] waiting    01.1s
+duo_multiroom   • [   0% ] waiting    0m46.1s
+stepload_stress • [   0% ] waiting    1m31.1s
+studio_noisy    • [   0% ] waiting    2m51.1s
+
+running (1m07.9s), 000/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs  40s
+solo_catalog    • [   0% ] waiting    00.1s
+duo_multiroom   • [   0% ] waiting    0m45.1s
+stepload_stress • [   0% ] waiting    1m30.1s
+studio_noisy    • [   0% ] waiting    2m50.1s
+
+running (1m08.9s), 008/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [   2% ] 008/100 VUs  00.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m44.1s
+stepload_stress • [   0% ] waiting      1m29.1s
+studio_noisy    • [   0% ] waiting      2m49.1s
+
+running (1m09.9s), 018/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [   5% ] 018/100 VUs  01.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m43.1s
+stepload_stress • [   0% ] waiting      1m28.1s
+studio_noisy    • [   0% ] waiting      2m48.1s
+
+running (1m10.9s), 028/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [   7% ] 028/100 VUs  02.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m42.1s
+stepload_stress • [   0% ] waiting      1m27.1s
+studio_noisy    • [   0% ] waiting      2m47.1s
+
+running (1m11.9s), 038/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  10% ] 038/100 VUs  03.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m41.1s
+stepload_stress • [   0% ] waiting      1m26.1s
+studio_noisy    • [   0% ] waiting      2m46.1s
+
+running (1m12.9s), 048/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  12% ] 048/100 VUs  04.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m40.1s
+stepload_stress • [   0% ] waiting      1m25.1s
+studio_noisy    • [   0% ] waiting      2m45.1s
+
+running (1m13.9s), 058/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  15% ] 058/100 VUs  05.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m39.1s
+stepload_stress • [   0% ] waiting      1m24.1s
+studio_noisy    • [   0% ] waiting      2m44.1s
+
+running (1m14.9s), 068/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  17% ] 068/100 VUs  06.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m38.1s
+stepload_stress • [   0% ] waiting      1m23.1s
+studio_noisy    • [   0% ] waiting      2m43.1s
+
+running (1m15.9s), 078/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  20% ] 078/100 VUs  07.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m37.1s
+stepload_stress • [   0% ] waiting      1m22.1s
+studio_noisy    • [   0% ] waiting      2m42.1s
+
+running (1m16.9s), 088/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  22% ] 088/100 VUs  08.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m36.1s
+stepload_stress • [   0% ] waiting      1m21.1s
+studio_noisy    • [   0% ] waiting      2m41.1s
+
+running (1m17.9s), 098/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  25% ] 098/100 VUs  09.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m35.1s
+stepload_stress • [   0% ] waiting      1m20.1s
+studio_noisy    • [   0% ] waiting      2m40.1s
+
+running (1m18.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  27% ] 100/100 VUs  10.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m34.1s
+stepload_stress • [   0% ] waiting      1m19.1s
+studio_noisy    • [   0% ] waiting      2m39.1s
+
+running (1m19.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  30% ] 100/100 VUs  11.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m33.1s
+stepload_stress • [   0% ] waiting      1m18.1s
+studio_noisy    • [   0% ] waiting      2m38.1s
+
+running (1m20.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  32% ] 100/100 VUs  12.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m32.1s
+stepload_stress • [   0% ] waiting      1m17.1s
+studio_noisy    • [   0% ] waiting      2m37.1s
+
+running (1m21.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  35% ] 100/100 VUs  13.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m31.1s
+stepload_stress • [   0% ] waiting      1m16.1s
+studio_noisy    • [   0% ] waiting      2m36.1s
+
+running (1m22.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  37% ] 100/100 VUs  14.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m30.1s
+stepload_stress • [   0% ] waiting      1m15.1s
+studio_noisy    • [   0% ] waiting      2m35.1s
+
+running (1m23.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  40% ] 100/100 VUs  15.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m29.1s
+stepload_stress • [   0% ] waiting      1m14.1s
+studio_noisy    • [   0% ] waiting      2m34.1s
+
+running (1m24.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  42% ] 100/100 VUs  16.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m28.1s
+stepload_stress • [   0% ] waiting      1m13.1s
+studio_noisy    • [   0% ] waiting      2m33.1s
+
+running (1m25.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  45% ] 100/100 VUs  17.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m27.1s
+stepload_stress • [   0% ] waiting      1m12.1s
+studio_noisy    • [   0% ] waiting      2m32.1s
+
+running (1m26.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  47% ] 100/100 VUs  18.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m26.1s
+stepload_stress • [   0% ] waiting      1m11.1s
+studio_noisy    • [   0% ] waiting      2m31.1s
+
+running (1m27.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  50% ] 100/100 VUs  19.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m25.1s
+stepload_stress • [   0% ] waiting      1m10.1s
+studio_noisy    • [   0% ] waiting      2m30.1s
+
+running (1m28.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  52% ] 100/100 VUs  20.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m24.1s
+stepload_stress • [   0% ] waiting      1m09.1s
+studio_noisy    • [   0% ] waiting      2m29.1s
+
+running (1m29.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  55% ] 100/100 VUs  21.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m23.1s
+stepload_stress • [   0% ] waiting      1m08.1s
+studio_noisy    • [   0% ] waiting      2m28.1s
+
+running (1m30.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  57% ] 100/100 VUs  22.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m22.1s
+stepload_stress • [   0% ] waiting      1m07.1s
+studio_noisy    • [   0% ] waiting      2m27.1s
+
+running (1m31.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  60% ] 100/100 VUs  23.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m21.1s
+stepload_stress • [   0% ] waiting      1m06.1s
+studio_noisy    • [   0% ] waiting      2m26.1s
+
+running (1m32.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  62% ] 100/100 VUs  24.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m20.1s
+stepload_stress • [   0% ] waiting      1m05.1s
+studio_noisy    • [   0% ] waiting      2m25.1s
+
+running (1m33.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  65% ] 100/100 VUs  25.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m19.1s
+stepload_stress • [   0% ] waiting      1m04.1s
+studio_noisy    • [   0% ] waiting      2m24.1s
+
+running (1m34.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  67% ] 100/100 VUs  26.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m18.1s
+stepload_stress • [   0% ] waiting      1m03.1s
+studio_noisy    • [   0% ] waiting      2m23.1s
+
+running (1m35.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  70% ] 100/100 VUs  27.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m17.1s
+stepload_stress • [   0% ] waiting      1m02.1s
+studio_noisy    • [   0% ] waiting      2m22.1s
+
+running (1m36.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  72% ] 100/100 VUs  28.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m16.1s
+stepload_stress • [   0% ] waiting      1m01.1s
+studio_noisy    • [   0% ] waiting      2m21.1s
+
+running (1m37.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  75% ] 100/100 VUs  29.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m15.1s
+stepload_stress • [   0% ] waiting      1m00.1s
+studio_noisy    • [   0% ] waiting      2m20.1s
+
+running (1m38.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  77% ] 100/100 VUs  30.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m14.1s
+stepload_stress • [   0% ] waiting      0m59.1s
+studio_noisy    • [   0% ] waiting      2m19.1s
+
+running (1m39.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  80% ] 100/100 VUs  31.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m13.1s
+stepload_stress • [   0% ] waiting      0m58.1s
+studio_noisy    • [   0% ] waiting      2m18.1s
+
+running (1m40.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  82% ] 100/100 VUs  32.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m12.1s
+stepload_stress • [   0% ] waiting      0m57.1s
+studio_noisy    • [   0% ] waiting      2m17.1s
+
+running (1m41.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  85% ] 100/100 VUs  33.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m11.1s
+stepload_stress • [   0% ] waiting      0m56.1s
+studio_noisy    • [   0% ] waiting      2m16.1s
+
+running (1m42.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  87% ] 100/100 VUs  34.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m10.1s
+stepload_stress • [   0% ] waiting      0m55.1s
+studio_noisy    • [   0% ] waiting      2m15.1s
+
+running (1m43.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  90% ] 100/100 VUs  35.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m09.1s
+stepload_stress • [   0% ] waiting      0m54.1s
+studio_noisy    • [   0% ] waiting      2m14.1s
+
+running (1m44.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  92% ] 100/100 VUs  36.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m08.1s
+stepload_stress • [   0% ] waiting      0m53.1s
+studio_noisy    • [   0% ] waiting      2m13.1s
+
+running (1m45.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  95% ] 100/100 VUs  37.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m07.1s
+stepload_stress • [   0% ] waiting      0m52.1s
+studio_noisy    • [   0% ] waiting      2m12.1s
+
+running (1m46.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [  97% ] 100/100 VUs  38.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m06.1s
+stepload_stress • [   0% ] waiting      0m51.1s
+studio_noisy    • [   0% ] waiting      2m11.1s
+
+running (1m47.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog      [ 100% ] 100/100 VUs  39.9s/40.0s
+duo_multiroom   • [   0% ] waiting      0m05.1s
+stepload_stress • [   0% ] waiting      0m50.1s
+studio_noisy    • [   0% ] waiting      2m10.1s
+
+running (1m48.9s), 100/380 VUs, 838 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom   • [   0% ] waiting      0m04.1s
+stepload_stress • [   0% ] waiting      0m49.1s
+studio_noisy    • [   0% ] waiting      2m09.1s
+
+running (1m49.9s), 098/380 VUs, 840 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom   • [   0% ] waiting      0m03.1s
+stepload_stress • [   0% ] waiting      0m48.1s
+studio_noisy    • [   0% ] waiting      2m08.1s
+
+running (1m50.9s), 097/380 VUs, 841 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom   • [   0% ] waiting      0m02.1s
+stepload_stress • [   0% ] waiting      0m47.1s
+studio_noisy    • [   0% ] waiting      2m07.1s
+
+running (1m51.9s), 095/380 VUs, 843 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom   • [   0% ] waiting      0m01.1s
+stepload_stress • [   0% ] waiting      0m46.1s
+studio_noisy    • [   0% ] waiting      2m06.1s
+
+running (1m52.9s), 092/380 VUs, 846 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom   • [   0% ] waiting      0m00.1s
+stepload_stress • [   0% ] waiting      0m45.1s
+studio_noisy    • [   0% ] waiting      2m05.1s
+
+running (1m53.9s), 102/380 VUs, 849 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [   2% ] 013/150 VUs  00.9s/40.0s
+stepload_stress • [   0% ] waiting      0m44.1s
+studio_noisy    • [   0% ] waiting      2m04.1s
+
+running (1m54.9s), 115/380 VUs, 851 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [   5% ] 028/150 VUs  01.9s/40.0s
+stepload_stress • [   0% ] waiting      0m43.1s
+studio_noisy    • [   0% ] waiting      2m03.1s
+
+running (1m55.9s), 130/380 VUs, 851 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [   7% ] 043/150 VUs  02.9s/40.0s
+stepload_stress • [   0% ] waiting      0m42.1s
+studio_noisy    • [   0% ] waiting      2m02.1s
+
+running (1m56.9s), 144/380 VUs, 852 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  10% ] 058/150 VUs  03.9s/40.0s
+stepload_stress • [   0% ] waiting      0m41.1s
+studio_noisy    • [   0% ] waiting      2m01.1s
+
+running (1m57.9s), 158/380 VUs, 853 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  12% ] 073/150 VUs  04.9s/40.0s
+stepload_stress • [   0% ] waiting      0m40.1s
+studio_noisy    • [   0% ] waiting      2m00.1s
+
+running (1m58.9s), 169/380 VUs, 857 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  15% ] 088/150 VUs  05.9s/40.0s
+stepload_stress • [   0% ] waiting      0m39.1s
+studio_noisy    • [   0% ] waiting      1m59.1s
+
+running (1m59.9s), 183/380 VUs, 858 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  17% ] 103/150 VUs  06.9s/40.0s
+stepload_stress • [   0% ] waiting      0m38.1s
+studio_noisy    • [   0% ] waiting      1m58.1s
+
+running (2m00.9s), 197/380 VUs, 859 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  20% ] 118/150 VUs  07.9s/40.0s
+stepload_stress • [   0% ] waiting      0m37.1s
+studio_noisy    • [   0% ] waiting      1m57.1s
+
+running (2m01.9s), 212/380 VUs, 859 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  22% ] 133/150 VUs  08.9s/40.0s
+stepload_stress • [   0% ] waiting      0m36.1s
+studio_noisy    • [   0% ] waiting      1m56.1s
+
+running (2m02.9s), 227/380 VUs, 859 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  25% ] 148/150 VUs  09.9s/40.0s
+stepload_stress • [   0% ] waiting      0m35.1s
+studio_noisy    • [   0% ] waiting      1m55.1s
+
+running (2m03.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  27% ] 150/150 VUs  10.9s/40.0s
+stepload_stress • [   0% ] waiting      0m34.1s
+studio_noisy    • [   0% ] waiting      1m54.1s
+
+running (2m04.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  30% ] 150/150 VUs  11.9s/40.0s
+stepload_stress • [   0% ] waiting      0m33.1s
+studio_noisy    • [   0% ] waiting      1m53.1s
+
+running (2m05.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  32% ] 150/150 VUs  12.9s/40.0s
+stepload_stress • [   0% ] waiting      0m32.1s
+studio_noisy    • [   0% ] waiting      1m52.1s
+
+running (2m06.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  35% ] 150/150 VUs  13.9s/40.0s
+stepload_stress • [   0% ] waiting      0m31.1s
+studio_noisy    • [   0% ] waiting      1m51.1s
+
+running (2m07.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  37% ] 150/150 VUs  14.9s/40.0s
+stepload_stress • [   0% ] waiting      0m30.1s
+studio_noisy    • [   0% ] waiting      1m50.1s
+
+running (2m08.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  40% ] 150/150 VUs  15.9s/40.0s
+stepload_stress • [   0% ] waiting      0m29.1s
+studio_noisy    • [   0% ] waiting      1m49.1s
+
+running (2m09.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  42% ] 150/150 VUs  16.9s/40.0s
+stepload_stress • [   0% ] waiting      0m28.1s
+studio_noisy    • [   0% ] waiting      1m48.1s
+
+running (2m10.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  45% ] 150/150 VUs  17.9s/40.0s
+stepload_stress • [   0% ] waiting      0m27.1s
+studio_noisy    • [   0% ] waiting      1m47.1s
+
+running (2m11.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  47% ] 150/150 VUs  18.9s/40.0s
+stepload_stress • [   0% ] waiting      0m26.1s
+studio_noisy    • [   0% ] waiting      1m46.1s
+
+running (2m12.9s), 227/380 VUs, 861 complete and 0 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  50% ] 150/150 VUs  19.9s/40.0s
+stepload_stress • [   0% ] waiting      0m25.1s
+studio_noisy    • [   0% ] waiting      1m45.1s
+
+running (2m13.9s), 210/380 VUs, 861 complete and 17 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  52% ] 150/150 VUs  20.9s/40.0s
+stepload_stress • [   0% ] waiting      0m24.1s
+studio_noisy    • [   0% ] waiting      1m44.1s
+
+running (2m14.9s), 190/380 VUs, 861 complete and 37 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  55% ] 150/150 VUs  21.9s/40.0s
+stepload_stress • [   0% ] waiting      0m23.1s
+studio_noisy    • [   0% ] waiting      1m43.1s
+
+running (2m15.9s), 170/380 VUs, 861 complete and 57 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ↓ [ 100% ] 100/100 VUs  40s
+duo_multiroom     [  57% ] 150/150 VUs  22.9s/40.0s
+stepload_stress • [   0% ] waiting      0m22.1s
+studio_noisy    • [   0% ] waiting      1m42.1s
+
+running (2m16.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  60% ] 150/150 VUs  23.9s/40.0s
+stepload_stress • [   0% ] waiting      0m21.1s
+studio_noisy    • [   0% ] waiting      1m41.1s
+
+running (2m17.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  62% ] 150/150 VUs  24.9s/40.0s
+stepload_stress • [   0% ] waiting      0m20.1s
+studio_noisy    • [   0% ] waiting      1m40.1s
+
+running (2m18.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  65% ] 150/150 VUs  25.9s/40.0s
+stepload_stress • [   0% ] waiting      0m19.1s
+studio_noisy    • [   0% ] waiting      1m39.1s
+
+running (2m19.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  67% ] 150/150 VUs  26.9s/40.0s
+stepload_stress • [   0% ] waiting      0m18.1s
+studio_noisy    • [   0% ] waiting      1m38.1s
+
+running (2m20.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  70% ] 150/150 VUs  27.9s/40.0s
+stepload_stress • [   0% ] waiting      0m17.1s
+studio_noisy    • [   0% ] waiting      1m37.1s
+
+running (2m21.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  72% ] 150/150 VUs  28.9s/40.0s
+stepload_stress • [   0% ] waiting      0m16.1s
+studio_noisy    • [   0% ] waiting      1m36.1s
+
+running (2m22.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  75% ] 150/150 VUs  29.9s/40.0s
+stepload_stress • [   0% ] waiting      0m15.1s
+studio_noisy    • [   0% ] waiting      1m35.1s
+
+running (2m23.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  77% ] 150/150 VUs  30.9s/40.0s
+stepload_stress • [   0% ] waiting      0m14.1s
+studio_noisy    • [   0% ] waiting      1m34.1s
+
+running (2m24.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  80% ] 150/150 VUs  31.9s/40.0s
+stepload_stress • [   0% ] waiting      0m13.1s
+studio_noisy    • [   0% ] waiting      1m33.1s
+
+running (2m25.9s), 150/380 VUs, 861 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  82% ] 150/150 VUs  32.9s/40.0s
+stepload_stress • [   0% ] waiting      0m12.1s
+studio_noisy    • [   0% ] waiting      1m32.1s
+
+running (2m26.9s), 150/380 VUs, 864 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  85% ] 150/150 VUs  33.9s/40.0s
+stepload_stress • [   0% ] waiting      0m11.1s
+studio_noisy    • [   0% ] waiting      1m31.1s
+
+running (2m27.9s), 150/380 VUs, 873 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  87% ] 150/150 VUs  34.9s/40.0s
+stepload_stress • [   0% ] waiting      0m10.1s
+studio_noisy    • [   0% ] waiting      1m30.1s
+
+running (2m28.9s), 150/380 VUs, 877 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  90% ] 150/150 VUs  35.9s/40.0s
+stepload_stress • [   0% ] waiting      0m09.1s
+studio_noisy    • [   0% ] waiting      1m29.1s
+
+running (2m29.9s), 150/380 VUs, 879 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  92% ] 150/150 VUs  36.9s/40.0s
+stepload_stress • [   0% ] waiting      0m08.1s
+studio_noisy    • [   0% ] waiting      1m28.1s
+
+running (2m30.9s), 150/380 VUs, 898 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  95% ] 150/150 VUs  37.9s/40.0s
+stepload_stress • [   0% ] waiting      0m07.1s
+studio_noisy    • [   0% ] waiting      1m27.1s
+
+running (2m31.9s), 139/380 VUs, 922 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [  97% ] 139/150 VUs  38.9s/40.0s
+stepload_stress • [   0% ] waiting      0m06.1s
+studio_noisy    • [   0% ] waiting      1m26.1s
+
+running (2m32.9s), 132/380 VUs, 929 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom     [ 100% ] 132/150 VUs  39.9s/40.0s
+stepload_stress • [   0% ] waiting      0m05.1s
+studio_noisy    • [   0% ] waiting      1m25.1s
+
+running (2m33.9s), 119/380 VUs, 942 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ↓ [ 100% ] 128/150 VUs  40s
+stepload_stress • [   0% ] waiting      0m04.1s
+studio_noisy    • [   0% ] waiting      1m24.1s
+
+running (2m34.9s), 107/380 VUs, 954 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ↓ [ 100% ] 128/150 VUs  40s
+stepload_stress • [   0% ] waiting      0m03.1s
+studio_noisy    • [   0% ] waiting      1m23.1s
+
+running (2m35.9s), 085/380 VUs, 976 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ↓ [ 100% ] 128/150 VUs  40s
+stepload_stress • [   0% ] waiting      0m02.1s
+studio_noisy    • [   0% ] waiting      1m22.1s
+
+running (2m36.9s), 085/380 VUs, 976 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ↓ [ 100% ] 128/150 VUs  40s
+stepload_stress • [   0% ] waiting      0m01.1s
+studio_noisy    • [   0% ] waiting      1m21.1s
+
+running (2m37.9s), 019/380 VUs, 1042 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ↓ [ 100% ] 128/150 VUs  40s
+stepload_stress • [   0% ] waiting      0m00.1s
+studio_noisy    • [   0% ] waiting      1m20.1s
+
+running (2m38.9s), 002/380 VUs, 1061 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [   1% ] 002/300 VUs  0m00.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m19.1s
+
+running (2m39.9s), 006/380 VUs, 1063 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [   3% ] 006/300 VUs  0m01.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m18.1s
+
+running (2m40.9s), 009/380 VUs, 1072 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [   4% ] 009/300 VUs  0m02.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m17.1s
+
+running (2m41.9s), 012/380 VUs, 1083 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [   5% ] 012/300 VUs  0m03.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m16.1s
+
+running (2m42.9s), 016/380 VUs, 1094 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [   7% ] 016/300 VUs  0m04.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m15.1s
+
+running (2m43.9s), 019/380 VUs, 1106 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [   8% ] 019/300 VUs  0m05.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m14.1s
+
+running (2m44.9s), 022/380 VUs, 1124 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [   9% ] 022/300 VUs  0m06.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m13.1s
+
+running (2m45.9s), 026/380 VUs, 1154 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  11% ] 026/300 VUs  0m07.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m12.1s
+
+running (2m46.9s), 029/380 VUs, 1185 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  12% ] 029/300 VUs  0m08.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m11.1s
+
+running (2m47.9s), 032/380 VUs, 1231 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  13% ] 032/300 VUs  0m09.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m10.1s
+
+running (2m48.9s), 036/380 VUs, 1276 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  15% ] 036/300 VUs  0m10.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m09.1s
+
+running (2m49.9s), 039/380 VUs, 1332 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  16% ] 039/300 VUs  0m11.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m08.1s
+
+running (2m50.9s), 042/380 VUs, 1385 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  17% ] 042/300 VUs  0m12.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m07.1s
+
+running (2m51.9s), 046/380 VUs, 1449 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  19% ] 046/300 VUs  0m13.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m06.1s
+
+running (2m52.9s), 049/380 VUs, 1505 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  20% ] 049/300 VUs  0m14.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m05.1s
+
+running (2m53.9s), 055/380 VUs, 1561 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  21% ] 055/300 VUs  0m15.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m04.1s
+
+running (2m54.9s), 062/380 VUs, 1621 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  23% ] 062/300 VUs  0m16.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m03.1s
+
+running (2m55.9s), 069/380 VUs, 1693 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  24% ] 069/300 VUs  0m17.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m02.1s
+
+running (2m56.9s), 075/380 VUs, 1751 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  25% ] 075/300 VUs  0m18.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m01.1s
+
+running (2m57.9s), 082/380 VUs, 1865 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  27% ] 082/300 VUs  0m19.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      1m00.1s
+
+running (2m58.9s), 089/380 VUs, 1939 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  28% ] 089/300 VUs  0m20.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m59.1s
+
+running (2m59.9s), 095/380 VUs, 2023 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  29% ] 095/300 VUs  0m21.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m58.1s
+
+running (3m00.9s), 102/380 VUs, 2126 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  31% ] 102/300 VUs  0m22.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m57.1s
+
+running (3m01.9s), 109/380 VUs, 2181 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  32% ] 109/300 VUs  0m23.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m56.1s
+
+running (3m02.9s), 115/380 VUs, 2289 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  33% ] 115/300 VUs  0m24.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m55.1s
+
+running (3m03.9s), 122/380 VUs, 2400 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  35% ] 122/300 VUs  0m25.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m54.1s
+
+running (3m04.9s), 129/380 VUs, 2539 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  36% ] 129/300 VUs  0m26.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m53.1s
+
+running (3m05.9s), 135/380 VUs, 2655 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  37% ] 135/300 VUs  0m27.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m52.1s
+
+running (3m06.9s), 142/380 VUs, 2762 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  39% ] 142/300 VUs  0m28.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m51.1s
+
+running (3m07.9s), 149/380 VUs, 2945 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  40% ] 149/300 VUs  0m29.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m50.1s
+
+running (3m08.9s), 156/380 VUs, 3133 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  41% ] 156/300 VUs  0m30.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m49.1s
+
+running (3m09.9s), 164/380 VUs, 3307 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  43% ] 164/300 VUs  0m31.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m48.1s
+
+running (3m10.9s), 171/380 VUs, 3475 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  44% ] 171/300 VUs  0m32.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m47.1s
+
+running (3m11.9s), 179/380 VUs, 3698 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  45% ] 179/300 VUs  0m33.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m46.1s
+
+running (3m12.9s), 186/380 VUs, 3874 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  47% ] 186/300 VUs  0m34.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m45.1s
+
+running (3m13.9s), 194/380 VUs, 4117 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  48% ] 194/300 VUs  0m35.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m44.1s
+
+running (3m14.9s), 201/380 VUs, 4378 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  49% ] 201/300 VUs  0m36.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m43.1s
+
+running (3m15.9s), 209/380 VUs, 4560 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  51% ] 209/300 VUs  0m37.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m42.1s
+
+running (3m16.9s), 216/380 VUs, 4755 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  52% ] 216/300 VUs  0m38.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m41.1s
+
+running (3m17.9s), 224/380 VUs, 4868 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  53% ] 224/300 VUs  0m39.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m40.1s
+
+running (3m18.9s), 231/380 VUs, 5066 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  55% ] 231/300 VUs  0m40.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m39.1s
+
+running (3m19.9s), 239/380 VUs, 5245 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  56% ] 239/300 VUs  0m41.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m38.1s
+
+running (3m20.9s), 246/380 VUs, 5440 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  57% ] 246/300 VUs  0m42.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m37.1s
+
+running (3m21.9s), 254/380 VUs, 5569 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  59% ] 254/300 VUs  0m43.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m36.1s
+
+running (3m22.9s), 261/380 VUs, 5624 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  60% ] 261/300 VUs  0m44.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m35.1s
+
+running (3m23.9s), 269/380 VUs, 5855 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  61% ] 269/300 VUs  0m45.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m34.1s
+
+running (3m24.9s), 276/380 VUs, 6103 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  63% ] 276/300 VUs  0m46.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m33.1s
+
+running (3m25.9s), 284/380 VUs, 6372 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  64% ] 284/300 VUs  0m47.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m32.1s
+
+running (3m26.9s), 291/380 VUs, 6576 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  65% ] 291/300 VUs  0m48.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m31.1s
+
+running (3m27.9s), 299/380 VUs, 6857 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  67% ] 299/300 VUs  0m49.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m30.1s
+
+running (3m28.9s), 300/380 VUs, 7132 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  68% ] 300/300 VUs  0m50.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m29.1s
+
+running (3m29.9s), 300/380 VUs, 7310 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  69% ] 300/300 VUs  0m51.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m28.1s
+
+running (3m30.9s), 300/380 VUs, 7466 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  71% ] 300/300 VUs  0m52.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m27.1s
+
+running (3m31.9s), 300/380 VUs, 7747 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  72% ] 300/300 VUs  0m53.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m26.1s
+
+running (3m32.9s), 300/380 VUs, 7896 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  73% ] 300/300 VUs  0m54.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m25.1s
+
+running (3m33.9s), 300/380 VUs, 8014 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  75% ] 300/300 VUs  0m55.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m24.1s
+
+running (3m34.9s), 300/380 VUs, 8176 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  76% ] 300/300 VUs  0m56.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m23.1s
+
+running (3m35.9s), 300/380 VUs, 8245 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  77% ] 300/300 VUs  0m57.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m22.1s
+
+running (3m36.9s), 300/380 VUs, 8325 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  79% ] 300/300 VUs  0m58.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m21.1s
+
+running (3m37.9s), 300/380 VUs, 8384 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  80% ] 300/300 VUs  0m59.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m20.1s
+
+running (3m38.9s), 300/380 VUs, 8474 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  81% ] 300/300 VUs  1m00.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m19.1s
+
+running (3m39.9s), 300/380 VUs, 8496 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  83% ] 300/300 VUs  1m01.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m18.1s
+
+running (3m40.9s), 300/380 VUs, 8512 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  84% ] 300/300 VUs  1m02.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m17.1s
+
+running (3m41.9s), 300/380 VUs, 8637 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  85% ] 300/300 VUs  1m03.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m16.1s
+
+running (3m42.9s), 300/380 VUs, 8645 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  87% ] 300/300 VUs  1m04.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m15.1s
+
+running (3m43.9s), 298/380 VUs, 8687 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  88% ] 298/300 VUs  1m05.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m14.1s
+
+running (3m44.9s), 290/380 VUs, 8737 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  89% ] 290/300 VUs  1m06.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m13.1s
+
+running (3m45.9s), 272/380 VUs, 8773 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  91% ] 272/300 VUs  1m07.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m12.1s
+
+running (3m46.9s), 268/380 VUs, 8787 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  92% ] 268/300 VUs  1m08.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m11.1s
+
+running (3m47.9s), 260/380 VUs, 8809 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  93% ] 260/300 VUs  1m09.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m10.1s
+
+running (3m48.9s), 191/380 VUs, 8958 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  95% ] 191/300 VUs  1m10.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m09.1s
+
+running (3m49.9s), 105/380 VUs, 9161 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  96% ] 105/300 VUs  1m11.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m08.1s
+
+running (3m50.9s), 075/380 VUs, 9282 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  97% ] 075/300 VUs  1m12.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m07.1s
+
+running (3m51.9s), 064/380 VUs, 9309 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [  99% ] 064/300 VUs  1m13.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m06.1s
+
+running (3m52.9s), 016/380 VUs, 9373 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress   [ 100% ] 016/300 VUs  1m14.9s/1m15.0s
+studio_noisy    • [   0% ] waiting      0m05.1s
+
+running (3m53.9s), 001/380 VUs, 9388 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ↓ [ 100% ] 015/300 VUs  1m15s
+studio_noisy    • [   0% ] waiting      0m04.1s
+
+running (3m54.9s), 001/380 VUs, 9388 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ↓ [ 100% ] 015/300 VUs  1m15s
+studio_noisy    • [   0% ] waiting      0m03.1s
+
+running (3m55.9s), 001/380 VUs, 9388 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ↓ [ 100% ] 015/300 VUs  1m15s
+studio_noisy    • [   0% ] waiting      0m02.1s
+
+running (3m56.9s), 000/380 VUs, 9389 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy    • [   0% ] waiting      0m01.1s
+
+running (3m57.9s), 000/380 VUs, 9389 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy    • [   0% ] waiting      0m00.1s
+
+running (3m58.9s), 006/380 VUs, 9389 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [   2% ] 06/80 VUs    00.9s/35.0s
+
+running (3m59.9s), 014/380 VUs, 9389 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [   5% ] 14/80 VUs    01.9s/35.0s
+
+running (4m00.9s), 023/380 VUs, 9389 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [   8% ] 23/80 VUs    02.9s/35.0s
+
+running (4m01.9s), 030/380 VUs, 9392 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  11% ] 30/80 VUs    03.9s/35.0s
+
+running (4m02.9s), 038/380 VUs, 9393 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  14% ] 38/80 VUs    04.9s/35.0s
+
+running (4m03.9s), 047/380 VUs, 9399 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  17% ] 47/80 VUs    05.9s/35.0s
+
+running (4m04.9s), 054/380 VUs, 9407 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  20% ] 54/80 VUs    06.9s/35.0s
+
+running (4m05.9s), 062/380 VUs, 9424 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  23% ] 62/80 VUs    07.9s/35.0s
+
+running (4m06.9s), 070/380 VUs, 9444 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  25% ] 70/80 VUs    08.9s/35.0s
+
+running (4m07.9s), 078/380 VUs, 9458 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  28% ] 78/80 VUs    09.9s/35.0s
+
+running (4m08.9s), 080/380 VUs, 9484 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  31% ] 80/80 VUs    10.9s/35.0s
+
+running (4m09.9s), 080/380 VUs, 9515 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  34% ] 80/80 VUs    11.9s/35.0s
+
+running (4m10.9s), 080/380 VUs, 9540 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  37% ] 80/80 VUs    12.9s/35.0s
+
+running (4m11.9s), 080/380 VUs, 9599 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  40% ] 80/80 VUs    13.9s/35.0s
+
+running (4m12.9s), 080/380 VUs, 9643 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  42% ] 80/80 VUs    14.9s/35.0s
+
+running (4m13.9s), 080/380 VUs, 9693 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  45% ] 80/80 VUs    15.9s/35.0s
+
+running (4m14.9s), 080/380 VUs, 9723 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  48% ] 80/80 VUs    16.9s/35.0s
+
+running (4m15.9s), 080/380 VUs, 9773 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  51% ] 80/80 VUs    17.9s/35.0s
+
+running (4m16.9s), 080/380 VUs, 9811 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  54% ] 80/80 VUs    18.9s/35.0s
+
+running (4m17.9s), 080/380 VUs, 9946 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  57% ] 80/80 VUs    19.9s/35.0s
+
+running (4m18.9s), 080/380 VUs, 10011 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  60% ] 80/80 VUs    20.9s/35.0s
+
+running (4m19.9s), 080/380 VUs, 10116 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  62% ] 80/80 VUs    21.9s/35.0s
+
+running (4m20.9s), 080/380 VUs, 10196 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  65% ] 80/80 VUs    22.9s/35.0s
+
+running (4m21.9s), 080/380 VUs, 10290 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  68% ] 80/80 VUs    23.9s/35.0s
+
+running (4m22.9s), 080/380 VUs, 10371 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  71% ] 80/80 VUs    24.9s/35.0s
+
+running (4m23.9s), 080/380 VUs, 10451 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  74% ] 80/80 VUs    25.9s/35.0s
+
+running (4m24.9s), 080/380 VUs, 10536 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  77% ] 80/80 VUs    26.9s/35.0s
+
+running (4m25.9s), 080/380 VUs, 10621 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  80% ] 80/80 VUs    27.9s/35.0s
+
+running (4m26.9s), 080/380 VUs, 10701 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  82% ] 80/80 VUs    28.9s/35.0s
+
+running (4m27.9s), 080/380 VUs, 10785 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  85% ] 80/80 VUs    29.9s/35.0s
+
+running (4m28.9s), 076/380 VUs, 10865 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  88% ] 76/80 VUs    30.9s/35.0s
+
+running (4m29.9s), 060/380 VUs, 10941 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  91% ] 60/80 VUs    31.9s/35.0s
+
+running (4m30.9s), 043/380 VUs, 11013 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  94% ] 43/80 VUs    32.9s/35.0s
+
+running (4m31.9s), 023/380 VUs, 11074 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [  97% ] 23/80 VUs    33.9s/35.0s
+
+running (4m32.9s), 015/380 VUs, 11083 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy      [ 100% ] 15/80 VUs    34.9s/35.0s
+
+running (4m33.9s), 000/380 VUs, 11100 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy    ✓ [ 100% ] 00/80 VUs    35s
+
+running (4m34.9s), 000/380 VUs, 11100 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy    ✓ [ 100% ] 00/80 VUs    35s
+
+running (4m35.9s), 000/380 VUs, 11100 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy    ✓ [ 100% ] 00/80 VUs    35s
+
+
+  █ THRESHOLDS 
+
+    ep_2xx_duration_ms
+    ✗ 'p(95)<500' p(95)=1.63s
+
+    ep_true_5xx_rate
+    ✓ 'rate<0.01' rate=0.31%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7965   28.855787/s
+    checks_succeeded...: 39.61% 3155 out of 7965
+    checks_failed......: 60.38% 4810 out of 7965
+
+    ✓ readyz 200
+    ✗ room state 200
+      ↳  0% — ✓ 0 / ✗ 838
+    ✗ votes 200
+      ↳  35% — ✓ 297 / ✗ 541
+    ✗ catalog 200
+      ↳  68% — ✓ 46 / ✗ 21
+    ✗ episodes 200
+      ↳  0% — ✓ 0 / ✗ 28
+    ✓ voices 200
+    ✗ multiroom state 200
+      ↳  0% — ✓ 0 / ✗ 200
+    ✗ billing packs 200
+      ↳  0% — ✓ 0 / ✗ 1711
+    ✗ vapid key 200
+      ↳  14% — ✓ 240 / ✗ 1471
+    ✓ livekit gate handled (200/403/429)
+
+    CUSTOM
+    ep_2xx_duration_ms.............: avg=945.24ms min=87.58ms  med=203.64ms max=52.58s p(90)=877.7ms  p(95)=1.63s   
+    ep_2xx_total...................: 3073   11.132936/s
+    ep_429_rate....................: 84.98% 27431 out of 32276
+    ep_mode1_solo_catalog_ms.......: avg=27.24s   min=2.47s    med=31.04s   max=52.58s p(90)=46.79s   p(95)=47.63s  
+    ep_mode2_duo_multiroom_ms......: avg=1.19s    min=183.24ms med=1.31s    max=1.94s  p(90)=1.9s     p(95)=1.92s   
+    ep_mode3_party_write_ms........: avg=211.12ms min=87.58ms  med=167.94ms max=1.21s  p(90)=321.76ms p(95)=414.87ms
+    ep_mode4_megaroom_ms...........: avg=354.68ms min=94.92ms  med=224.72ms max=3.39s  p(90)=581.15ms p(95)=1.13s   
+    ep_mode5_studio_billing_ms.....: avg=803.49ms min=152.8ms  med=830.91ms max=2.51s  p(90)=1s       p(95)=1.12s   
+    ep_mode6_livetalk_ms...........: avg=293.43ms min=91.71ms  med=199.44ms max=2.5s   p(90)=703.36ms p(95)=859.71ms
+    ep_true_5xx_rate...............: 0.31%  108 out of 33987
+
+    HTTP
+    http_req_duration..............: avg=481.49ms min=0s       med=241.71ms max=56.41s p(90)=791.32ms p(95)=1.39s   
+      { expected_response:true }...: avg=932.96ms min=87.58ms  med=202.41ms max=52.58s p(90)=876.61ms p(95)=1.62s   
+    http_req_failed................: 90.79% 30926 out of 34061
+    http_reqs......................: 34061  123.396983/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.05s    min=521.76ms med=1.06s    max=53.21s p(90)=2.81s    p(95)=5.4s    
+    iterations.....................: 11100  40.213338/s
+    vus............................: 0      min=0              max=300
+    vus_max........................: 380    min=380            max=380
+
+    NETWORK
+    data_received..................: 33 MB  120 kB/s
+    data_sent......................: 4.7 MB 17 kB/s
+
+
+
+
+running (4m36.0s), 000/380 VUs, 11100 complete and 77 interrupted iterations
+baseline        ✓ [ 100% ] 00/30 VUs    40s
+solo_catalog    ✓ [ 100% ] 000/100 VUs  40s
+duo_multiroom   ✓ [ 100% ] 000/150 VUs  40s
+stepload_stress ✓ [ 100% ] 000/300 VUs  1m15s
+studio_noisy    ✓ [ 100% ] 00/80 VUs    35s
