@@ -23,7 +23,11 @@ Three defendants talk their way out of an absurd scenario on a shared stage, thr
 
 ## System Architecture
 
-### Complete Production System Architecture (Master Blueprint · `v1.3.0`)
+### All-in-One Cloud Overview (`v1.3.0` · Recommended Starting Point)
+
+![Excuse Podium V3 All-in-One Cloud Architecture Overview](docs/diagrams/arch-cloud-overview.svg)
+
+### Complete 6-Layer System Architecture (Master Blueprint · `v1.3.0`)
 
 ![Excuse Podium V3 Complete Production System Architecture](docs/diagrams/arch-master-architecture.svg)
 
