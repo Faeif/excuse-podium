@@ -75,6 +75,22 @@ Proxmox VE Private Cloud (VM + Docker Compose / K3s + Tailscale Mesh + Snapshot 
    - `LOCALE_REGISTRY`, PPP COGS-floor pricing (`pppPricing.ts`), 4-stage feed ranker (`story_metrics` + `user_taste_profiles`), LLM prefix caching, และ gated `infra/terraform/cdn.tf`
    - `services/ops-fn` v3 รองรับ 3 ช่อง (`#ops-critical`, `#ops-deploys-health`, `#trust-and-safety`), `AlertDedupeCache` 300s cooldown, รายงาน Daily Digest พร้อม Gross Margin %, และแก้ GCP Buildpacks stale-wheel cache ด้วยการโหลด `src/ops_fn` ตรงจาก source
 
+## 2.6 Serverless OIDC Auto-Scaling & 3-Layer DR Snapshot Architecture (`v1.3.1`)
+
+1. **Serverless Auto-Scaling Edge & AI Worker (`0..20`):**
+   - `ep-web` / `ep-api` ขยาย `0..20` (`5,000` concurrent HTTP/SSE connections, `MAX_SSE_PER_IP=300`) และ `ep-worker-http` ขยาย `0..20` (`1 vCPU / 1Gi`, `concurrency=4` = 80 concurrent AI turns, `$0` idle) ผ่าน **Cloud Pub/Sub Private OIDC Push** (`excuse-turns-http-push`, ปฏิเสธ unauthenticated request ด้วย `HTTP 403`)
+   - พิสูจน์จริงบน GCP Production: ยิง 16 concurrent Pub/Sub turns → สเกลอัตโนมัติ **`0→7` เครื่องใน `<9s`** (`16/16 HTTP 204`, `3/3 GCS TTS 200 OK`) และ burst test 60 reqs ผ่าน `100%` (`p95 = 368.6 ms`)
+2. **3-Layer Disaster Recovery & Snapshot Architecture (Data Classification Driven):**
+   - **Layer 1 — Cross-Provider DB Snapshots (Neon PostgreSQL 18 → GCS Write-Only Bucket):**
+     - Dedicated 5th least-privilege SA **`sa-ep-backup`** (`roles/storage.objectCreator` append-only บน `excuse-podium-sda-240229-db-snapshots` ห้ามลบหรือแก้ทับของเก่า + อ่านเฉพาะ `DATABASE_URL`)
+     - Cloud Run Job **`ep-db-snapshot`** (`postgres:18-alpine` non-root, `infra/backup/db-snapshot.sh`) ถ่าย `pg_dump -Fc` + `sha256sum` + manifest JSON (ยืนยันจริง 51 ตาราง, `251 KB`)
+     - สั่งรันอัตโนมัติ 2 ทาง: **Cloud Scheduler** (`ep-nightly-db-snapshot` `0 3 * * * Asia/Bangkok` — ทดสอบยิงจริงผ่าน `ep-db-snapshot-brj6s`) และ **Pre-Migration Snapshot Gate** ใน `infra/cloudbuild.yaml` ก่อนรัน `ep-api-migrate` ทุก Production release
+   - **Layer 2 — Durable Media Versioning vs PDPA Ephemeral Clips:**
+     - `story-voices` (แคชเสียงพากย์ Solo 100+ ตอน) เปิด **GCS Object Versioning + 7-day Soft Delete** + lifecycle เก็บสูงสุด 3 เวอร์ชัน
+     - `audio-clips` (คลิปเสียงผู้เล่น 15 วิ) **จงใจปิด `soft_delete=0` + TTL 24 ชม.** เพื่อคุ้มครองข้อมูลส่วนบุคคล (PDPA)
+   - **Layer 3 — Queue Replay Safety (Pub/Sub Rollout Snapshots):**
+     - `infra/cloudbuild.yaml` ถ่าย **Cloud Pub/Sub Snapshot** บน `excuse-turns-http-push` อัตโนมัติก่อนอัปเดต `ep-worker-http` เพื่อ `seek` ย้อนเวลาคิวได้ทันทีหาก Worker เวอร์ชันใหม่ผิดพลาด (พร้อม GCE weekly disk snapshot policy `proxmox-weekly-disk-snapshot` รอผูกเมื่อเปิด VM Stage 2)
+
 ---
 
 ## 3. Waterfall FinOps Cost Design

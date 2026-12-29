@@ -57,7 +57,7 @@ run_cmd gcloud functions deploy ep-ops-billing-alert \
   --timeout=120s \
   --set-build-env-vars="BUILD_REV=${BUILD_REV}" \
   --set-env-vars="GCP_PROJECT_ID=${GCP_PROJECT},GCP_ZONE=${GCP_ZONE},PROXMOX_VM=${PROXMOX_VM},BILLING_STATE_BUCKET=${GCP_PROJECT}-story-voices" \
-  --set-secrets="DISCORD_WEBHOOK_URL=DISCORD_WEBHOOK_URL:latest"
+  --set-secrets="DISCORD_WEBHOOK_URL=DISCORD_WEBHOOK_URL:latest,DISCORD_WEBHOOK_CRITICAL=DISCORD_WEBHOOK_CRITICAL:latest,DISCORD_WEBHOOK_OPS=DISCORD_WEBHOOK_OPS:latest,DISCORD_WEBHOOK_MOD=DISCORD_WEBHOOK_MOD:latest"
 
 run_cmd gcloud functions deploy ep-ops-game-ended \
   --gen2 \
@@ -76,4 +76,4 @@ run_cmd gcloud functions deploy ep-ops-game-ended \
   --memory=256Mi \
   --timeout=60s \
   --set-build-env-vars="BUILD_REV=${BUILD_REV}" \
-  --set-secrets="DISCORD_WEBHOOK_URL=DISCORD_WEBHOOK_URL:latest"
+  --set-secrets="DISCORD_WEBHOOK_URL=DISCORD_WEBHOOK_URL:latest,DISCORD_WEBHOOK_CRITICAL=DISCORD_WEBHOOK_CRITICAL:latest,DISCORD_WEBHOOK_OPS=DISCORD_WEBHOOK_OPS:latest,DISCORD_WEBHOOK_MOD=DISCORD_WEBHOOK_MOD:latest"

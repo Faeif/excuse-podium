@@ -1,7 +1,7 @@
 # Excuse Podium V3 — 10-Minute Cloud-First Presentation Guide & Q&A Cheat Sheet
 
 **Deck:** `docs/demo/Excuse-Podium-V3-SDA-Slides.pdf` (16 pages: 10 Main Slides + 6 Q&A Appendices `A1–A6`)  
-**Live Production:** `https://ep-web-766whykjgq-as.a.run.app` (GCP `asia-southeast1`, `v1.3.0`)  
+**Live Production:** `https://ep-web-766whykjgq-as.a.run.app` (GCP `asia-southeast1`, `v1.3.1`)  
 **Public Repo:** `https://github.com/Faeif/excuse-podium`  
 **Audience:** ผศ.ดร.พิชญา ตัณฑัยย์ · รศ.ดร.แสงสุรีย์ วสุพงศ์อัยยะ · ผศ.ดร.ปัญญยศ ฉายกาญจน์
 

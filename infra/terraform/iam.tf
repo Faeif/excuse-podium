@@ -186,6 +186,14 @@ resource "google_secret_manager_secret_iam_member" "ops_fn_discord_secret" {
   member    = "serviceAccount:${google_service_account.ops_fn.email}"
 }
 
+resource "google_secret_manager_secret_iam_member" "ops_fn_discord_channel_secrets" {
+  for_each  = toset(["DISCORD_WEBHOOK_CRITICAL", "DISCORD_WEBHOOK_OPS", "DISCORD_WEBHOOK_MOD"])
+  project   = var.project_id
+  secret_id = google_secret_manager_secret.app_secrets[each.value].secret_id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.ops_fn.email}"
+}
+
 # Cloud Functions Gen 2 Eventarc trigger identity permissions for sa-ep-ops-fn
 resource "google_project_iam_member" "ops_fn_eventarc_receiver" {
   project    = var.project_id
