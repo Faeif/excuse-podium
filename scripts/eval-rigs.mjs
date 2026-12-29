@@ -3,7 +3,7 @@
  * Excuse Podium Automated Rig, Sandbox Security & Catalog Eval Harness (Wave 5).
  * Run: `node scripts/eval-rigs.mjs`
  */
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import {
@@ -76,9 +76,12 @@ report.ikBenchmarkMsPer1000 = Number((performance.now() - t0).toFixed(3))
 assert(report.ikBenchmarkMsPer1000 < 20, `IK benchmark too slow: ${report.ikBenchmarkMsPer1000}ms`)
 
 // 4. Audit Wave 6 Unchained Worlds 50-game showcase catalog if present
-const catalogPath = resolve(ROOT, 'packages/scenarios/catalog/unchained-worlds.json')
-if (existsSync(catalogPath)) {
-  const entries = JSON.parse(readFileSync(catalogPath, 'utf8'))
+const catalogDir = resolve(ROOT, 'packages/scenarios/catalog/unchained')
+if (existsSync(catalogDir)) {
+  const entries = readdirSync(catalogDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .flatMap((file) => JSON.parse(readFileSync(resolve(catalogDir, file), 'utf8')))
   const ids = new Set()
   for (const entry of entries) {
     report.unchainedGamesAudited += 1
