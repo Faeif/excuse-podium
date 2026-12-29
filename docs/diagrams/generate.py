@@ -2964,6 +2964,391 @@ def build_master_architecture() -> str:
     )
 
 
+# ==============================================================================
+# 10. SIMPLE ALL-IN-ONE CLOUD OVERVIEW (10 BIG CARDS · GOOGLE CLOUD HERO · v1.3.0)
+# ==============================================================================
+def build_cloud_overview() -> str:
+    parts: list[str] = []
+    connectors: list[str] = []
+
+    # --- COL 1: USERS & OPERATORS (x=20..248, w=228, y=18..496) ---
+    parts.append(
+        zone(20, 18, 228, 478, "1. USERS", "2-Screen Web", Z_SLATE, icon="react")
+    )
+    parts.append(
+        card(
+            34,
+            74,
+            200,
+            78,
+            "monitor",
+            "Host Projector",
+            "จอเวที 1440×900",
+            "ลำโพงเดียว · 3 เสียง AI",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            34,
+            186,
+            200,
+            84,
+            "smartphone",
+            "Mobile Players",
+            "Party · Online · Solo",
+            "ไมค์ 15s · การ์ด · โหวต",
+        )
+    )
+    parts.append(
+        card(
+            34,
+            404,
+            200,
+            74,
+            "discord",
+            "Discord Ops",
+            "แจ้งเตือน 3 ช่อง",
+            "สรุปงบ · ตัดงบ ฿1,000",
+            accent=EDGE_SAFETY,
+        )
+    )
+    # Helpful compact badge note in empty mid-left space (y=292..382)
+    parts.append(
+        '<rect x="34" y="294" width="200" height="86" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    parts.append('<text x="46" y="314" class="f-sec">5 PLAY MODES · 1 ENGINE</text>')
+    parts.append('<text x="46" y="334" class="f-sub">• Party (3 + 64) · Online</text>')
+    parts.append('<text x="46" y="352" class="f-sub">• Solo 100+ ตอน · Studio</text>')
+    parts.append('<text x="46" y="370" class="f-sub">• Live Talk (WebRTC EXT)</text>')
+
+    # --- COL 2: GOOGLE CLOUD PLATFORM HERO ZONE (x=328..882, w=554, y=18..496) ---
+    parts.append(
+        zone(
+            328,
+            18,
+            554,
+            478,
+            "2. GOOGLE CLOUD PLATFORM (CORE)",
+            "asia-southeast1 · $0 Idle",
+            Z_GCP,
+            icon="gcp",
+        )
+    )
+    # Box 1: Cloud Run Web & API
+    parts.append(
+        card(
+            344,
+            74,
+            522,
+            78,
+            "gcp-run",
+            "Cloud Run · Web & API (ep-web / ep-api)",
+            "React 19 + Hono Node 24 · Built-in GFE HTTPS · 5,000 conn",
+            "1-Sub SSE · EVALSHA Lua · Stripe Live · Web Push VAPID · 300/IP",
+            accent=EDGE_CRIT,
+            badge="0..20",
+        )
+    )
+    # Box 2 & 3: GCS + Pub/Sub side by side
+    parts.append(
+        card(
+            344,
+            186,
+            248,
+            84,
+            "gcs",
+            "Cloud Storage (GCS)",
+            "Direct Signed PUT (1 MB)",
+            "คลิป 24h · 3× TTS · แคช Solo $0",
+        )
+    )
+    parts.append(
+        card(
+            618,
+            186,
+            248,
+            84,
+            "pubsub",
+            "Cloud Pub/Sub (OIDC)",
+            "คิวส่งงาน AI แบบ Async",
+            "Push 0→20 + DLQ 5× + Eventarc",
+            accent=EDGE_CRIT,
+        )
+    )
+    # Box 4: Cloud Run AI Worker
+    parts.append(
+        card(
+            344,
+            304,
+            522,
+            80,
+            "python",
+            "Cloud Run · Serverless AI Worker (ep-worker-http)",
+            "3× LLM + 3× Parallel TTS (ThreadPool) + Thai M_det (ProcessPool)",
+            "80 เทิร์นพร้อมกัน (20×4) · พิสูจน์สเกล 0→7 ใน <9s · Private OIDC",
+            accent="#EA580C",
+            badge="0..20 · $0 IDLE",
+        )
+    )
+    # Box 5: CI/CD + Secret Manager + Ops Function
+    parts.append(
+        card(
+            344,
+            404,
+            522,
+            74,
+            "gcp-fn",
+            "Cloud Build · Secret Manager · Cloud Fn Gen 2 (ops-fn)",
+            "Auto-Migrate Job · Canary Smoke Gate · Artifact Registry · Trivy 0/0",
+            "ตัดงบหยุด VM ที่ ฿1,000 อัตโนมัติ + GCS Monthly Billing Dedupe (0.48s)",
+            accent=EDGE_SAFETY,
+            badge="CAP ฿1K",
+        )
+    )
+
+    # --- COL 3: MANAGED STATE + EXTERNAL AI & SAAS (x=962..1240, w=278) ---
+    parts.append(
+        zone(
+            962,
+            18,
+            278,
+            242,
+            "3. STATE & DB",
+            "Singapore TLS",
+            Z_SLATE,
+            icon="database",
+        )
+    )
+    parts.append(
+        card(
+            976,
+            74,
+            250,
+            76,
+            "upstash",
+            "Upstash Redis",
+            "FSM · Lua (-85–95%) · SSE",
+            "TLS <10ms · No Eviction",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            976,
+            168,
+            250,
+            76,
+            "neon",
+            "Neon PostgreSQL 16",
+            "26 Migrations · FORCE RLS",
+            "Auth · Matches · Coins · VIP",
+        )
+    )
+
+    parts.append(
+        zone(
+            962,
+            278,
+            278,
+            218,
+            "4. EXTERNAL AI & SAAS",
+            "Outbound HTTPS",
+            Z_SLATE,
+            icon="openrouter",
+        )
+    )
+    parts.append(
+        card(
+            976,
+            330,
+            250,
+            70,
+            "openrouter",
+            "OpenRouter · Soniox",
+            "4-Tier LLM · STT & 3× TTS",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            976,
+            412,
+            250,
+            68,
+            "stripe",
+            "Stripe Live · LiveKit",
+            "PromptPay/USD · WebRTC EXT",
+            dashed=True,
+            badge="EXT",
+        )
+    )
+
+    # --- BOTTOM VERIFIED SLO & FINOPS BAR (y=512..562) ---
+    parts.append(
+        '<rect x="20" y="512" width="1220" height="48" rx="10" fill="#0F172A"/>'
+    )
+    parts.append(embed_color_icon("terraform", 34, 526, 20))
+    parts.append(
+        '<text x="64" y="540" class="f-bar-w">'
+        "Terraform IaC (95+ Resources) · 4 Least-Privilege IAM SAs · Trivy 0/0 · k6 534 VU (0.00% 5xx) · Prod Burst p95 368.6 ms · Verified 0→7 Auto-Scale"
+        "</text>"
+    )
+
+    # ==========================================================================
+    # CLEAN CONNECTORS (DRAWN LAST -> ZERO CROSSINGS, CRISP ARROWHEADS!)
+    # ==========================================================================
+    # 1. Host <-> Cloud Run Web & API (straight y=113)
+    connectors.append(
+        edge(
+            [(234, 113), (342, 113)],
+            color=EDGE_CRIT,
+            width=1.8,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    connectors.append(
+        edge_pill(288, 94, "HTTPS · SSE", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+
+    # 2. Mobile -> Cloud Run Web & API (clean elbow in 80px gutter x=288 -> y=134)
+    connectors.append(
+        edge(
+            [(234, 206), (288, 206), (288, 134), (342, 134)],
+            color=EDGE_SYNC,
+            width=1.6,
+            end_marker="arr-s",
+            radius=6,
+        )
+    )
+
+    # 3. Mobile -> GCS (straight y=234, red dashed Signed PUT)
+    connectors.append(
+        edge(
+            [(234, 234), (342, 234)],
+            color=EDGE_SAFETY,
+            width=1.6,
+            dashed=True,
+            end_marker="arr-r",
+        )
+    )
+    connectors.append(
+        edge_pill(288, 253, "Signed PUT", bg="#FEF2F2", fg="#DC2626", border="#FECACA")
+    )
+
+    # 4. Ops Fn -> Discord Ops (straight y=441, dashed)
+    connectors.append(
+        edge(
+            [(344, 441), (236, 441)],
+            color=EDGE_ASYNC,
+            width=1.6,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+    connectors.append(
+        edge_pill(288, 421, "3-Ch Alerts", bg="#FFFFFF", fg="#475569", border="#CBD5E1")
+    )
+
+    # 5. Internal GCP: Cloud Run API -> Pub/Sub (straight down x=742)
+    connectors.append(
+        edge(
+            [(742, 152), (742, 184)],
+            color=EDGE_CRIT,
+            width=1.7,
+            end_marker="arr-c",
+        )
+    )
+    # 6. Internal GCP: Pub/Sub -> AI Worker (straight down x=742, OIDC Push)
+    connectors.append(
+        edge(
+            [(742, 270), (742, 302)],
+            color=EDGE_CRIT,
+            width=1.8,
+            end_marker="arr-c",
+        )
+    )
+    connectors.append(
+        edge_pill(742, 286, "OIDC Push 0→20", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+    # 7. Internal GCP: AI Worker -> GCS (straight UP x=468, 3x TTS 200 OK!)
+    connectors.append(
+        edge(
+            [(468, 304), (468, 272)],
+            color=EDGE_SAFETY,
+            width=1.6,
+            dashed=True,
+            end_marker="arr-r",
+        )
+    )
+    connectors.append(
+        edge_pill(
+            468, 288, "3× TTS (200 OK)", bg="#FEF2F2", fg="#DC2626", border="#FECACA"
+        )
+    )
+
+    # 8. Cloud Run Web/API <-> Upstash Redis (straight y=111)
+    connectors.append(
+        edge(
+            [(866, 111), (974, 111)],
+            color=EDGE_CRIT,
+            width=1.8,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    connectors.append(
+        edge_pill(922, 92, "TLS <10ms", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+
+    # 9. Cloud Run Web/API -> Neon PG (clean elbow in 80px gutter x=922 -> y=206)
+    connectors.append(
+        edge(
+            [(866, 134), (922, 134), (922, 206), (974, 206)],
+            color=EDGE_SYNC,
+            width=1.6,
+            end_marker="arr-s",
+            radius=6,
+        )
+    )
+
+    # 10. Cloud Run AI Worker <-> OpenRouter · Soniox (clean straight-ish y=354)
+    connectors.append(
+        edge(
+            [(866, 354), (974, 354)],
+            color=EDGE_CRIT,
+            width=1.8,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    connectors.append(
+        edge_pill(922, 334, "4-Tier AI", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+
+    # 11. AI Worker / API <-> Stripe & LiveKit (dashed y=444 from Ops/GCP boundary to Stripe/LiveKit)
+    connectors.append(
+        edge(
+            [(882, 444), (974, 444)],
+            color=EDGE_ASYNC,
+            width=1.5,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+    connectors.append(
+        edge_pill(922, 424, "Pay · WSS", bg="#FFFFFF", fg="#475569", border="#CBD5E1")
+    )
+
+    return wrap_svg(
+        1260,
+        578,
+        "Excuse Podium V3 Simple All-in-One Cloud Architecture Overview (v1.3.0)",
+        "\n  ".join(parts + connectors),
+    )
+
+
 def main() -> None:
     # Remove old merged v2 diagram if present
     old = ROOT / "arch-system-topology.svg"
@@ -2980,6 +3365,7 @@ def main() -> None:
         "arch-security-flow.svg": build_security_flow(),
         "arch-cost-breakeven.svg": build_cost_breakeven(),
         "arch-cicd-ops-pipeline.svg": build_cicd_ops_pipeline(),
+        "arch-cloud-overview.svg": build_cloud_overview(),
     }
     for name, content in outputs.items():
         p = ROOT / name
