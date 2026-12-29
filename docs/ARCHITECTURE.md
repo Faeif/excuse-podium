@@ -54,6 +54,29 @@ Proxmox VE Private Cloud (VM + Docker Compose / K3s + Tailscale Mesh + Snapshot 
 
 ---
 
+## 2.5 Production Scale & Resilience Architecture (v1.1 · PR #250–#252)
+
+หลังผ่านการทดสอบโหลดและเตรียมขึ้น Production จริง ระบบขยายขีดความสามารถในแนว Pragmatic Best-of-Breed (No-Domain `*.run.app` + GCS ค่าเริ่มต้น, `enable_cloud_cdn = false` จนกว่าจะมี Custom Domain) ดังนี้:
+
+1. **Redis Quota & Frontend Bundle Diet (`PR #250`):**
+   - ลดคำสั่ง Redis heartbeat ลง **85–95%** ด้วย smart visibility-aware polling และ standardized `EVALSHA` Lua caching (`services/api/src/adapters/redisLua.ts`)
+   - แยกชุดข้อความ i18n เป็น per-locale lazy chunks (`apps/web/src/app/locales/{th,en}.ts`, pre-bundle เฉพาะ `th/common`) ทำให้ entry bundle `index.js` เหลือ **51.45 KB raw / 18.99 KB gzip**
+2. **24/7 Scale-to-Zero Worker, GCS Audio Offload & KEDA (`PR #251`):**
+   - `GcsAudioUploader` (`services/worker/src/worker/storage.py`) อัปโหลดเสียง TTS ตรงขึ้น GCS bucket (`excuse-podium-sda-240229-audio-clips`, 24h TTL) ผ่าน Workload Identity และสตรีมฝั่ง API ผ่าน `GCS_TTS_BUCKET` (ลด RAM Redis, มี Redis fallback อัตโนมัติ)
+   - `ep-worker-http` (`services/worker/src/worker/http_server.py`) เปิดโหมด Cloud Run Scale-to-Zero 24/7 (`/healthz`, `/pubsub/turn`, `/tasks/tick`, ยืนยันสิทธิ์ด้วย `X-Worker-Push-Secret`) ควบคู่ `infra/k3s/worker-keda.yaml` (`ScaledObject` 1..12 pods ตาม Redis stream/list lag) และ `WorkerHeartbeat` (`ep:worker:hb:latest` รายงาน `workerHeartbeatAgeSec` ใน `/readyz`)
+3. **AI Resilience, Bulkhead, OTel Trace & Web Push (`PR #251`):**
+   - `ProviderCircuitBreaker` (`CLOSED / OPEN / HALF_OPEN`) + `DegradationController` (`L0 → L1 → L2`) ป้องกัน provider ล่มลามทั้งคิว
+   - Service bulkhead `API_ROLE=all|realtime|studio`, W3C `traceparent` propagation (`services/api/src/lib/trace.ts`) แสดงใน Pino logs และ response header ทุกคำขอ, Redis-backed cross-instance `OrderResultStore`, และ React `ErrorBoundary`
+   - **Live Web Push (RFC 8292 VAPID):** Mount `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `PUSH_DISPATCH_SECRET` จาก Secret Manager ใน `infra/cloudbuild.yaml`, ใช้ distributed Redis rate limiter และ `enqueueBatch(100)` fan-out
+   - **Automated Migration Job in CD:** ขั้นตอน `run-migrations` ใน `infra/cloudbuild.yaml` รัน Cloud Run Job (`ep-api-stg-migrate` / `ep-api-migrate`) ภายใต้ `sa-ep-api` ก่อนสลับทราฟฟิก API ทุกครั้ง
+4. **Mega-Room, Discord-Stage Hybrid Audio & Transactional Outbox (`PR #251`):**
+   - `roomShardRouter.ts` (FNV-1a cell sharding) + `audiencePlane.ts` (HyperLogLog + Hash tally สำหรับผู้ชม 5,000+ คน), `discordStage.ts` (WebRTC เมื่อผู้ฟัง ≤ 50 คน / LL-HLS เมื่อ > 50 คน พร้อม A/V SSE delay sync), และ `migrations/026_outbox_events.sql` + `outbox.ts` (`FOR UPDATE SKIP LOCKED`)
+5. **Global Scale & Actionable 3-Channel Discord Ops (`PR #252` + `ops-fn` v3):**
+   - `LOCALE_REGISTRY`, PPP COGS-floor pricing (`pppPricing.ts`), 4-stage feed ranker (`story_metrics` + `user_taste_profiles`), LLM prefix caching, และ gated `infra/terraform/cdn.tf`
+   - `services/ops-fn` v3 รองรับ 3 ช่อง (`#ops-critical`, `#ops-deploys-health`, `#trust-and-safety`), `AlertDedupeCache` 300s cooldown, รายงาน Daily Digest พร้อม Gross Margin %, และแก้ GCP Buildpacks stale-wheel cache ด้วยการโหลด `src/ops_fn` ตรงจาก source
+
+---
+
 ## 3. Waterfall FinOps Cost Design
 
 | Layer | ตัวจัดการ | Latency | ต้นทุน | บทบาท |

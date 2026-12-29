@@ -127,3 +127,7 @@ Effects of a story (`effects[].code`) are untrusted code, whether a person or th
 | Room brute force limited       | API test: the 11th join attempt per minute from one IP → 429                                                                        |
 | Secrets never in bundle        | CI: grep the built `apps/web/dist` for key prefixes                                                                                 |
 | CSP present                    | Playwright: response headers on `/` include the CSP                                                                                 |
+| Every tenant table enforces RLS| CI (`rlsCoverage.test.ts`): parses all 26 SQL migrations and fails build if any non-exempt table lacks `ENABLE + FORCE ROW LEVEL SECURITY` |
+| Web Push abuse & secrets       | RFC 8292 VAPID keys + `PUSH_DISPATCH_SECRET` in GCP Secret Manager; `/api/push/*` guarded by distributed Redis rate limiter & batch fan-out |
+| Worker HTTP push boundary      | `ep-worker-http` rejects missing/invalid `X-Worker-Push-Secret` (`401`) using constant-time `hmac.compare_digest`                   |
+| Client crash containment       | Top-level localized React `ErrorBoundary` preserves room recovery token instead of blank-screening during live sessions             |
