@@ -7,6 +7,7 @@ import {
 } from '../adapters/distributedLimits.ts'
 import { type DmHistoryStore, InMemoryDmHistoryStore } from '../adapters/dmHistory.ts'
 import { COIN_COSTS, type WalletStore } from '../domain/billing.ts'
+import { resolveLiveAudioTransport } from '../domain/discordStage.ts'
 import {
   buildDmTurnInput,
   computeMeteredLiveKitTtl,
@@ -46,6 +47,7 @@ export type LiveTalkRouteDeps = {
     roomCode: string,
     fallback: { sceneId?: string; leadCharacterId?: string },
   ) => Promise<RoomSceneContext | null> | RoomSceneContext | null
+  getParticipantCount?: (roomCode: string) => Promise<number> | number
   dispatchDmTurn?: DmTurnDispatcher
 }
 
@@ -170,7 +172,18 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
       livekitApiSecret: deps.env.LIVEKIT_API_SECRET,
       ...(ttlSec !== undefined && { ttlSec }),
     })
-    return c.json(session)
+    const participantCount = deps.getParticipantCount
+      ? await deps.getParticipantCount(claims.roomCode)
+      : 1
+    const stageTransport = resolveLiveAudioTransport({
+      roomCode: claims.roomCode,
+      participantCount,
+      isSpeaker: session.canPublish,
+      livekitUrl: session.url,
+      livekitToken: session.token,
+      hlsBaseUrl: deps.env.LIVE_HLS_ORIGIN,
+    })
+    return c.json({ ...session, stageTransport })
   })
 
   app.get('/api/rooms/:code/livekit-lease', async (c) => {

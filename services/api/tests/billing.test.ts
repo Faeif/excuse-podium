@@ -260,8 +260,8 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     const coJson = (await coRes.json()) as { checkoutUrl: string; paymentMethods: string[] }
     expect(coJson.checkoutUrl).toContain('checkout.stripe.com')
     expect(coJson.paymentMethods).toEqual(['promptpay'])
-    expect(capturedBody).toContain('payment_method_types%5B0%5D=promptpay')
-    expect(capturedBody).not.toContain('card')
+    // Stripe 2026-12+ rejects payment_method_types on Checkout Sessions (uses Dynamic Payment Methods).
+    expect(capturedBody).not.toContain('payment_method_types')
     const order = new URLSearchParams(capturedBody)
     expect(order.get('line_items[0][price_data][unit_amount]')).toBe('2900')
     expect(order.get('line_items[0][price_data][product_data][name]')).toContain('300 เหรียญ')

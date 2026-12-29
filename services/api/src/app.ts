@@ -586,6 +586,10 @@ export function createApp(deps: AppDeps) {
       liveMeterLeases,
       fetchFn: deps.fetchFn,
       rateLimiter,
+      getParticipantCount: deps.roomRealtime
+        ? async (roomCode) =>
+            (await deps.roomRealtime?.store.getSnapshot(roomCode))?.players.length ?? 1
+        : undefined,
       ...deps.liveTalk,
       isPlayerRevoked: sharedIsPlayerRevoked,
     })

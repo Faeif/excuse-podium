@@ -14,22 +14,25 @@ Three defendants talk their way out of an absurd scenario on a shared stage, thr
 
 ## Live Deployments (`asia-southeast1`)
 
-| Environment | URL | Billing Mode | Scale / Flags |
-|---|---|---|---|
-| **Production (`main` · `v1.2.0`)** | https://ep-web-766whykjgq-as.a.run.app | **Stripe Live** | Cloud Run `0..12`, Web Push VAPID ON, `LLM_MODE=auto`, `VOICE_MODE=soniox` |
-| **Staging (`dev`)** | https://ep-web-stg-766whykjgq-as.a.run.app | Stripe Test | Cloud Run `0..4`, Web Push VAPID ON, isolated `ep-worker-stg` |
+| Environment                        | URL                                        | Billing Mode    | Scale / Flags                                                              |
+| ---------------------------------- | ------------------------------------------ | --------------- | -------------------------------------------------------------------------- |
+| **Production (`main` · `v1.2.0`)** | https://ep-web-766whykjgq-as.a.run.app     | **Stripe Live** | Cloud Run `0..12`, Web Push VAPID ON, `LLM_MODE=auto`, `VOICE_MODE=soniox` |
+| **Staging (`dev`)**                | https://ep-web-stg-766whykjgq-as.a.run.app | Stripe Test     | Cloud Run `0..4`, Web Push VAPID ON, isolated `ep-worker-stg`              |
 
 ---
 
 ## System Architecture
 
 ### Software & Engine Architecture (C4 Container View)
+
 ![Excuse Podium V3 Software & Engine Architecture](docs/diagrams/arch-software-engines.svg)
 
 ### Hybrid Cloud Deployment & Network Boundaries (C4 Deployment View)
+
 ![Excuse Podium V3 Hybrid Cloud Deployment](docs/diagrams/arch-cloud-deployment.svg)
 
 ### Core Engineering Highlights
+
 - **Overlapped Replay-Scoring Pipeline & All-3-Cast Parallel TTS:** Runs 3× parallel LLM judge calls (`ThreadPoolExecutor`), CPU-isolated Thai word-segmented scoring (`ProcessPoolExecutor`), and 3× parallel Soniox expressive TTS (`tts-rt-v2`) with GCS offload (`Workload Identity`) inside the 15-second replay window — every judge speaks on stage in sync with their spotlight & score paddle.
 - **Distributed Concurrency & Quota Hardening:** Server-authoritative FSM via Redis ZSET deadline ticker, 1-RTT `EVALSHA` atomic Lua locks (cut Redis heartbeat commands by **85–95%**), 1 shared Redis Pub/Sub subscriber per Cloud Run instance (`O(1)` connections), and 250 ms vote/reaction coalescing.
 - **Resilience & Observability:** 4-level LLM failover (`OpenRouter → Cross-Vendor → Google Direct → Local Fallback`), `ProviderCircuitBreaker` (`CLOSED/OPEN/HALF_OPEN`) + `L0→L1→L2` degradation ladder, `API_ROLE` service bulkhead, W3C `traceparent` propagation, Transactional Outbox (`026_outbox_events.sql` + `FOR UPDATE SKIP LOCKED`), and 3-channel actionable Discord Ops (`ops-fn` v3 with GCS monthly billing milestone deduplication).
@@ -39,14 +42,14 @@ Three defendants talk their way out of an absurd scenario on a shared stage, thr
 
 ## Verified 240-229 SDA Evidence (Cat I–VI)
 
-| SDA Category | Delivered Components | Live Verification |
-|---|---|---|
-| **Cat I · Cloud & Serverless** | Cloud Run (`api`, `web`, `worker`, `ep-api-migrate` Job), Cloud Build 2nd-Gen CD, GCS 24h TTL + TTS offload, Cloud Functions Gen 2 (`ops-fn` v3) | Live on GCP Stg + Prod (`ops-fn` HTTP 200, 0 OOM) |
-| **Cat II · IaC & Hybrid** | Terraform (95+ resources + gated CDN/LB flags), Multi-stage Alpine Docker, K3s KEDA `1..12` YAML, Tailscale gVisor MTU 1360 empirical spike | Terraform applied + [Tailscale 20/20 empirical report](docs/report/Excuse-Podium-V3-SDA-Report.pdf) |
-| **Cat III · Event-Driven** | 1-Sub Redis SSE, Cloud Pub/Sub + Eventarc, Transactional Outbox (`026`), Live RFC 8292 Web Push (`VAPID ON`) | Live + **534 VU / 35,345 reqs · 0.00% 5xx** |
-| **Cat IV · Security & Ops** | FORCE RLS CI Gate (26 migrations), 4 Least-Privilege SAs, Trivy `0/0`, strict CSP, W3C `traceparent`, 3-channel Discord Ops + monthly billing dedupe | Verified ([Security & DR Report](docs/reports/security-and-dr.md)) |
-| **Cat V · Parallel & Cost** | `EVALSHA` Lua (-85–95% Redis), ZSET FSM, ThreadPool/ProcessPool, AI Circuit Breaker, 4-Tier FinOps (฿1,000 cap + AR cleanup) | **11/11 Local CI** + 4-viewport Playwright E2E |
-| **Cat VI · Others & Scale** | Upstash Redis (`2–3 ms`), Lazy i18n (`index.js` **19 KB gzip**), Mega-Room HLL, Discord-Stage LL-HLS, Global PPP & 4-stage feed | k6 **30 VU p95 186.9 ms** · LiveKit **60 VU p95 614 ms** |
+| SDA Category                   | Delivered Components                                                                                                                                 | Live Verification                                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Cat I · Cloud & Serverless** | Cloud Run (`api`, `web`, `worker`, `ep-api-migrate` Job), Cloud Build 2nd-Gen CD, GCS 24h TTL + TTS offload, Cloud Functions Gen 2 (`ops-fn` v3)     | Live on GCP Stg + Prod (`ops-fn` HTTP 200, 0 OOM)                                                   |
+| **Cat II · IaC & Hybrid**      | Terraform (95+ resources + gated CDN/LB flags), Multi-stage Alpine Docker, K3s KEDA `1..12` YAML, Tailscale gVisor MTU 1360 empirical spike          | Terraform applied + [Tailscale 20/20 empirical report](docs/report/Excuse-Podium-V3-SDA-Report.pdf) |
+| **Cat III · Event-Driven**     | 1-Sub Redis SSE, Cloud Pub/Sub + Eventarc, Transactional Outbox (`026`), Live RFC 8292 Web Push (`VAPID ON`)                                         | Live + **534 VU / 35,345 reqs · 0.00% 5xx**                                                         |
+| **Cat IV · Security & Ops**    | FORCE RLS CI Gate (26 migrations), 4 Least-Privilege SAs, Trivy `0/0`, strict CSP, W3C `traceparent`, 3-channel Discord Ops + monthly billing dedupe | Verified ([Security & DR Report](docs/reports/security-and-dr.md))                                  |
+| **Cat V · Parallel & Cost**    | `EVALSHA` Lua (-85–95% Redis), ZSET FSM, ThreadPool/ProcessPool, AI Circuit Breaker, 4-Tier FinOps (฿1,000 cap + AR cleanup)                         | **11/11 Local CI** + 4-viewport Playwright E2E                                                      |
+| **Cat VI · Others & Scale**    | Upstash Redis (`2–3 ms`), Lazy i18n (`index.js` **19 KB gzip**), Mega-Room HLL, Discord-Stage LL-HLS, Global PPP & 4-stage feed                      | k6 **30 VU p95 186.9 ms** · LiveKit **60 VU p95 614 ms**                                            |
 
 ---
 

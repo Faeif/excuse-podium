@@ -75,6 +75,7 @@ const RawEnv = z
     STRIPE_SECRET_KEY: z.string().trim().optional(),
     STRIPE_PUBLISHABLE_KEY: z.string().trim().optional(),
     STRIPE_WEBHOOK_SECRET: z.string().trim().optional(),
+    LIVE_HLS_ORIGIN: HttpOrigin.optional(),
     MAX_SSE_PER_IP: z.coerce.number().int().min(1).max(2000).default(120),
     MAX_SSE_PER_ACTOR: z.coerce.number().int().min(1).max(64).default(4),
     MAX_SSE_PER_INSTANCE: z.coerce.number().int().min(1).max(2000).default(180),
