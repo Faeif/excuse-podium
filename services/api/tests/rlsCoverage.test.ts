@@ -29,6 +29,7 @@ const EXEMPT_NON_TENANT_TABLES = new Set([
   'story_challenges', // Public daily/story challenges
   'story_challenge_replies', // Public community challenge replies
   'claimed_free_grants', // Global anti-resignup fingerprint ledger (never user-readable)
+  'story_metrics', // Public pre-computed story engagement counters & feed scores (no user_id)
   'outbox_events', // Internal transactional outbox relay table (service-only)
 ])
 
