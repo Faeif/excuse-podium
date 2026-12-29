@@ -35,8 +35,9 @@ ENV PORT=8080
 ENV API_UPSTREAM=http://127.0.0.1:3001
 ENV INTERNAL_PROXY_SECRET=""
 ENV CANONICAL_HOST=""
-# Restrict envsubst to parsed upstream vars, proxy secret, canonical host, and PORT so Nginx runtime variables ($uri, $host, etc.) stay intact
-ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM_SCHEME|API_UPSTREAM_HOST|API_UPSTREAM_SNI|INTERNAL_PROXY_SECRET|CANONICAL_HOST|CANONICAL_REDIRECT_DEFAULT|PORT)$"
+ENV MAX_SSE_PER_IP=300
+# Restrict envsubst to parsed upstream vars, proxy secret, canonical host, SSE limit, and PORT so Nginx runtime variables ($uri, $host, etc.) stay intact
+ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM_SCHEME|API_UPSTREAM_HOST|API_UPSTREAM_SNI|INTERNAL_PROXY_SECRET|CANONICAL_HOST|CANONICAL_REDIRECT_DEFAULT|MAX_SSE_PER_IP|PORT)$"
 
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 
@@ -122,7 +123,7 @@ EOF
 COPY <<'EOF' /etc/nginx/templates/default.conf.template
 upstream ep_api {
   server ${API_UPSTREAM_HOST};
-  keepalive 32;
+  keepalive 64;
   keepalive_requests 1000;
   keepalive_timeout 60s;
 }
@@ -142,14 +143,20 @@ map $http_host $ep_needs_canonical_redirect {
   ~^127\.0\.0\.1(:[0-9]+)?$ 0;
 }
 
-# Cloud Run appends the visitor's address last; without it every visitor shares one rate limit.
-map $http_x_forwarded_for $ep_visitor_ip {
+# Cloud Run appends the visitor's address last; behind Cloud LB/CDN X-Client-IP carries the true client IP.
+map $http_x_forwarded_for $ep_xff_last_hop {
   default                          $remote_addr;
   "~(?<ep_last_hop>[^,\s]+)\s*$"  $ep_last_hop;
 }
 
-# Edge burst protection at Nginx before requests hit Node.js (classroom NAT-safe: 40 req/s + 120 burst per IP).
-limit_req_zone $ep_visitor_ip zone=ep_api_burst:10m rate=40r/s;
+map $http_x_client_ip $ep_visitor_ip {
+  default $http_x_client_ip;
+  ""      $ep_xff_last_hop;
+}
+
+# Edge burst protection at Nginx before requests hit Node.js (classroom/event NAT-safe: 150 req/s + 300 burst per IP;
+# per-actor abuse protection is enforced downstream in Redis by ep-api).
+limit_req_zone $ep_visitor_ip zone=ep_api_burst:10m rate=150r/s;
 limit_conn_zone $ep_visitor_ip zone=ep_sse_conn:10m;
 limit_req_status 429;
 limit_conn_status 429;
@@ -167,6 +174,7 @@ server {
   gzip_min_length 512;
   gzip_types text/plain text/css application/javascript application/json application/manifest+json image/svg+xml;
 
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
   add_header X-Content-Type-Options "nosniff" always;
   add_header Referrer-Policy "strict-origin-when-cross-origin" always;
   add_header X-Frame-Options "DENY" always;
@@ -183,7 +191,7 @@ server {
 
   location ~ ^/api/(rooms|watch)/[^/]+/stream$ {
     limit_req zone=ep_api_burst burst=40 nodelay;
-    limit_conn ep_sse_conn 120;
+    limit_conn ep_sse_conn ${MAX_SSE_PER_IP};
     client_max_body_size 64k;
     proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
     proxy_http_version 1.1;
@@ -226,7 +234,7 @@ server {
   }
 
   location /api/ {
-    limit_req zone=ep_api_burst burst=120 nodelay;
+    limit_req zone=ep_api_burst burst=300 nodelay;
     client_max_body_size 1m;
     proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
     proxy_http_version 1.1;
@@ -337,6 +345,13 @@ server {
     if ($ep_needs_canonical_redirect = 1) {
       return 301 https://${CANONICAL_HOST}$request_uri;
     }
+    add_header Cache-Control "no-cache, must-revalidate" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Permissions-Policy "microphone=(self)" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
     try_files $uri $uri/ /index.html;
   }
 }

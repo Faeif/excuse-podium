@@ -186,6 +186,9 @@ export class PostgresWalletStore implements WalletStore {
   }
 
   ensureSchema(): Promise<void> {
+    if (process.env.NODE_ENV === 'production') {
+      return Promise.resolve()
+    }
     if (!this.schemaReady) {
       this.schemaReady = (async () => {
         // Skip owner-only DDL when migration 002 has already hardened the schema (supports least-privilege roles)

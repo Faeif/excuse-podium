@@ -3,7 +3,7 @@ import type { Redis } from 'ioredis'
 import { z } from 'zod'
 import {
   ALLOWED_AUDIO_MIMES,
-  buildGcsV4SignedUrl,
+  buildGcsV4SignedUrlAsync,
   MAX_AUDIO_CLIP_BYTES,
   UPLOAD_PUT_TTL_SECONDS,
 } from '../domain/voice.ts'
@@ -136,18 +136,24 @@ export class RecordingUploadStorage {
   async signGcsRead(
     roomCode: string,
     id: string,
-    config: { bucket: string; signerEmail: string; privateKeyPem: string },
+    config: {
+      bucket: string
+      signerEmail: string
+      privateKeyPem?: string | undefined
+      fetchFn?: typeof fetch
+    },
   ): Promise<string | undefined> {
     const intent = await this.getIntent(roomCode, id)
     const objectKey = intent?.provider === 'gcs' ? gcsClipKey(intent) : null
     if (!objectKey) return undefined
-    return buildGcsV4SignedUrl({
+    return buildGcsV4SignedUrlAsync({
       method: 'GET',
       bucket: config.bucket,
       objectKey,
       signerEmail: config.signerEmail,
-      privateKeyPem: config.privateKeyPem.replace(/\\n/g, '\n'),
+      privateKeyPem: config.privateKeyPem,
       expiresSeconds: CLIP_READ_TTL_SECONDS,
+      fetchFn: config.fetchFn,
     })
   }
 
@@ -159,7 +165,12 @@ export class RecordingUploadStorage {
       seat: number
       objectKey: string
     },
-    config: { bucket: string; signerEmail: string; privateKeyPem: string; fetchFn: typeof fetch },
+    config: {
+      bucket: string
+      signerEmail: string
+      privateKeyPem?: string | undefined
+      fetchFn: typeof fetch
+    },
   ): Promise<boolean> {
     const intent = await this.getIntent(input.roomCode, input.objectKey)
     if (
@@ -173,13 +184,14 @@ export class RecordingUploadStorage {
     if (!storageObjectKey) return false
     let response: Response
     try {
-      const url = buildGcsV4SignedUrl({
+      const url = await buildGcsV4SignedUrlAsync({
         method: 'HEAD',
         bucket: config.bucket,
         objectKey: storageObjectKey,
         signerEmail: config.signerEmail,
-        privateKeyPem: config.privateKeyPem.replace(/\\n/g, '\n'),
+        privateKeyPem: config.privateKeyPem,
         expiresSeconds: UPLOAD_PUT_TTL_SECONDS,
+        fetchFn: config.fetchFn,
       })
       response = await config.fetchFn(url, { method: 'HEAD', signal: AbortSignal.timeout(5000) })
     } catch {

@@ -30,7 +30,7 @@ import {
   rateLimitHeaders,
 } from '../adapters/distributedLimits.ts'
 import { withUserScope } from '../adapters/postgres.ts'
-import type { OrderBook } from '../domain/appOrders.ts'
+import type { OrderBook, OrderResultStore } from '../domain/appOrders.ts'
 import {
   type AppWorkshop,
   connectorServer,
@@ -58,6 +58,7 @@ export interface ConnectorRouteDeps {
   limitsOf: Limits
   /** Nothing when nothing can be drawn or filmed here. */
   making?: { workshop: Workshop; orders: OrderBook } | undefined
+  orderResultStore?: OrderResultStore | undefined
   getAuthUserId: (req: Request) => Promise<string | null>
   rateLimiter?: RateLimiterStore | undefined
   logger?: Pick<Logger, 'error'>
@@ -201,6 +202,7 @@ export function registerConnectorRoutes(
     pool,
     limitsOf,
     making,
+    orderResultStore,
     getAuthUserId,
     rateLimiter: providedLimiter,
     logger,
@@ -219,6 +221,8 @@ export function registerConnectorRoutes(
       return connectorServer({
         desk: storyDesk(pool, user, env.APP_ORIGIN, limitsOf),
         workshop: making && appWorkshop(making, pool, user, env.APP_ORIGIN),
+        idempotencyStore: orderResultStore,
+        idempotencyUser: user,
         canEdit: authInfo?.scopes.includes('stories:write') ?? false,
         instructions,
         skills,

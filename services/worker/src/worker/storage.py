@@ -20,8 +20,8 @@ METADATA_AUTH_ENDPOINT = (
 )
 GCS_UPLOAD_BASE = "https://storage.googleapis.com/upload/storage/v1/b"
 WORKER_HEARTBEAT_LATEST_KEY = "ep:worker:hb:latest"
-HEARTBEAT_TTL_SECONDS = 45
-HEARTBEAT_INTERVAL_SECONDS = 15.0
+HEARTBEAT_TTL_SECONDS = 180
+HEARTBEAT_INTERVAL_SECONDS = 60.0
 
 
 class AudioUploader(Protocol):

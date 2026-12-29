@@ -104,6 +104,9 @@ export class PostgresPushSubscriptionStore implements PushSubscriptionStore {
   }
 
   ensureSchema(): Promise<void> {
+    if (process.env.NODE_ENV === 'production') {
+      return Promise.resolve()
+    }
     if (!this.schemaReady) {
       this.schemaReady = this.pool
         .query(`

@@ -31,12 +31,12 @@ const TIER_LIMITS: Record<
   { readonly limit: number; readonly windowMs: number } | null
 > = {
   health: null,
-  public_read: { limit: 240, windowMs: MINUTE_MS },
+  public_read: { limit: 1200, windowMs: MINUTE_MS },
   auth_read: { limit: 180, windowMs: MINUTE_MS },
   write: { limit: 120, windowMs: MINUTE_MS },
   expensive: { limit: 60, windowMs: MINUTE_MS },
   realtime: { limit: 1500, windowMs: MINUTE_MS },
-  stream: { limit: 240, windowMs: MINUTE_MS },
+  stream: { limit: 600, windowMs: MINUTE_MS },
   auth: { limit: 120, windowMs: MINUTE_MS },
   webhook: { limit: 300, windowMs: MINUTE_MS },
   mcp: { limit: 180, windowMs: MINUTE_MS },
@@ -69,7 +69,7 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/healthz', 'health'),
   policy('GET', '/api/healthz', 'health'),
   policy('GET', '/readyz', 'health'),
-  policy('GET', '/api/config', 'public_read', { limit: 600 }),
+  policy('GET', '/api/config', 'public_read'),
 
   // Auth & OAuth/MCP discovery
   policy('GET', '/api/auth/*', 'auth'),
