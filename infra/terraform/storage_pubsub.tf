@@ -53,6 +53,7 @@ resource "google_storage_bucket_iam_member" "worker_audio_read" {
 }
 
 # Spoken story lines, made once and played to everyone after. Script only, no player data, so no TTL.
+# Durable paid TTS assets: protected with Object Versioning + 7-day Soft Delete (contrast with PDPA audio_clips).
 resource "google_storage_bucket" "story_voices" {
   name                        = "${var.project_id}-story-voices"
   project                     = var.project_id
@@ -61,8 +62,22 @@ resource "google_storage_bucket" "story_voices" {
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
 
+  versioning {
+    enabled = true
+  }
+
   soft_delete_policy {
-    retention_duration_seconds = 0
+    retention_duration_seconds = 604800
+  }
+
+  lifecycle_rule {
+    condition {
+      num_newer_versions         = 3
+      days_since_noncurrent_time = 14
+    }
+    action {
+      type = "Delete"
+    }
   }
 
   depends_on = [google_project_service.apis]

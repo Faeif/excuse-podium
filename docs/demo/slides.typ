@@ -411,9 +411,9 @@
         [#hfont(size: 14.2pt, fill: c_ink)[3. Cloud Storage (GCS)]],
       )
       #v(5pt)
-      #text(size: 11.6pt, fill: c_ink)[*หน้าที่:* รับไฟล์เสียงตรงด้วย Signed PUT (1 MB) + แคชเสียง/รูป Solo 100+ ตอน + ลบคลิปใน 24 ชม.]
+      #text(size: 11.6pt, fill: c_ink)[*หน้าที่:* รับไฟล์เสียงตรง Signed PUT (1 MB) + แคช `story-voices` (Versioned) + `db-snapshots` Write-Only]
       #v(4pt)
-      #text(size: 11pt, fill: c_muted)[*ทำไมเลือก:* ไม่กิน RAM API และทำ Content-Addressed Cache ให้ Solo เล่นซ้ำฟรี `$0`]
+      #text(size: 11pt, fill: c_muted)[*ทำไมเลือก:* แยก Data Classification ชัดเจน: คลิปผู้เล่นลบ 24 ชม. (PDPA) ส่วนเสียง Solo/DB Snapshot เก็บปลอดภัย]
     ],
     comic_card(accent: c_pink, inset: 11pt, height: 5.45cm)[
       #grid(columns: (auto, 1fr), gutter: 8pt, align: horizon,
@@ -421,9 +421,9 @@
         [#hfont(size: 14.2pt, fill: c_ink)[4. Cloud Build + Migrate Job]],
       )
       #v(5pt)
-      #text(size: 11.6pt, fill: c_ink)[*หน้าที่:* Build Alpine Non-Root, สแกน Trivy `0/0`, รัน Migrate Job (26 SQL), แยก Secret Stg/Prod]
+      #text(size: 11.6pt, fill: c_ink)[*หน้าที่:* Build Alpine, ถ่าย Pre-Migrate DB + Pub/Sub Snapshot, รัน Migrate Job (26 SQL), Canary Gate]
       #v(4pt)
-      #text(size: 11pt, fill: c_muted)[*ทำไมเลือก:* มี Canary Gate ตรวจ `/readyz` ก่อนสลับทราฟฟิก 100% ไร้ Downtime]
+      #text(size: 11pt, fill: c_muted)[*ทำไมเลือก:* ถ่าย Snapshot ก่อนย้าย DB เสมอ + ตรวจ `/readyz` ก่อนสลับทราฟฟิก 100% ไร้ Downtime]
     ],
     comic_card(accent: c_green, inset: 11pt, height: 5.45cm)[
       #grid(columns: (auto, 1fr), gutter: 8pt, align: horizon,
@@ -431,9 +431,9 @@
         [#hfont(size: 14.2pt, fill: c_ink)[5. Cloud Fn Gen 2 + Terraform]],
       )
       #v(5pt)
-      #text(size: 11.6pt, fill: c_ink)[*หน้าที่:* คุม Infra 95+ รายการด้วย Terraform + `ops-fn v3` แจ้ง Discord 3 ช่อง & หยุด VM อัตโนมัติ]
+      #text(size: 11.6pt, fill: c_ink)[*หน้าที่:* คุม Infra 100+ รายการด้วย Terraform + Cloud Scheduler Snapshot 03:00 น. + `ops-fn v3` แจ้ง Discord]
       #v(4pt)
-      #text(size: 11pt, fill: c_muted)[*ทำไมเลือก:* แยกสิทธิ์ IAM Least-Privilege 4 SAs + มี `enable_cloud_lb` เปิด Cloud CDN/WAF ได้ทันที]
+      #text(size: 11pt, fill: c_muted)[*ทำไมเลือก:* แยกสิทธิ์ 5 Least-Privilege SAs (รวม `sa-ep-backup` เขียนอย่างเดียวห้ามลบของเก่า)]
     ],
     comic_card(accent: c_gold, inset: 11pt, height: 5.45cm)[
       #grid(columns: (auto, 1fr), gutter: 8pt, align: horizon,
@@ -649,7 +649,7 @@
       #text(size: 9.8pt, fill: c_sub)[Discord-Stage + Solo GCS Cache]
     ],
     dark_card(accent: c_pink, inset: 8.5pt)[
-      #hfont(size: 18pt, fill: rgb("#FFFFFF"))[24/26 · 1,268] \
+      #hfont(size: 18pt, fill: rgb("#FFFFFF"))[26/27 · 1,268] \
       #text(size: 9.8pt, fill: c_sub)[SDA Matrix · Trivy 0/0 · Tests]
     ],
   )
@@ -666,7 +666,7 @@
       #text(size: 11.8pt, fill: c_ink)[
         • Cloud Run `0..20` (`API_ROLE`) + Pub/Sub OIDC Worker\
         #v(4.5pt)
-        • Terraform IaC 95+ + Gated Cloud CDN/Armor + 4 SAs\
+        • Terraform IaC 100+ + 5 SAs (Write-Only DR Snapshot)\
         #v(4.5pt)
         • Discord-Stage (≈20×) + Solo GCS Cache (`$0`)
       ]
@@ -802,7 +802,7 @@
         #v(2.5pt)
         • *Container & Secrets:* Alpine Non-Root, Trivy *0/0*, Gitleaks *0/258 Commits*, Secret Manager\
         #v(2.5pt)
-        • *Abuse Control:* `distributedLimits`, `dailyCaps`, `liveMeterLease` + GCS 24h TTL
+        • *Immutable DR & Snapshots:* `ep-db-snapshot` (Neon → Write-Only GCS `sa-ep-backup` + SHA256), `story-voices` Versioned, `audio-clips` 24h PDPA
       ]
     ],
     [
@@ -870,7 +870,7 @@
 
 // ==================== APPENDIX A6: 240-229 SDA RUBRIC MAPPING ====================
 #slide(
-  kicker: "APPENDIX A6 · Q&A REFERENCE (240-229 SDA RUBRIC MAP · 24/26 ITEMS)",
+  kicker: "APPENDIX A6 · Q&A REFERENCE (240-229 SDA RUBRIC MAP · 26/27 ITEMS)",
   kicker_bg: c_gold,
   assertion: "การเชื่อมโยงองค์ประกอบระบบจริงกับเกณฑ์รายวิชา 240-229 SDA (Cat I–VI) ครบทุกหมวด",
   slot: "Q&A · Course Alignment",
@@ -885,9 +885,9 @@
     inset_y: 6.8pt,
     [หมวดเกณฑ์ SDA], [องค์ประกอบที่ส่งมอบจริงในคลังโค้ดและ GCP], [สถานะหลักฐาน (`v1.3.0`)],
     [*Cat I · Cloud & Compute*], [Proxmox, Alpine Containers, Cloud Fn Gen 2 (`ops-fn`), Cloud Build/Run (`0..20` + Migrate Job), GCE VM], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Live · 0→7 Scale ($<$9s)]],
-    [*Cat II · IaC & Tooling*], [Terraform (95+ resources), Multi-Stage Dockerfiles, YAML (Cloud Build + K3s/KEDA), Git PR/Hooks, Makefile], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Applied · Drift-Free]],
-    [*Cat III · Scale & Routing*], [Cloud Pub/Sub (OIDC Push + DLQ), K3s + KEDA (`1..12`), Autoscaling (`0..20`), Built-in GFE + Gated Cloud LB], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Live · 534 VU (0% 5xx)]],
-    [*Cat IV · Ops & Security*], [PG Backup/Restore DR + Neon PITR, Cloud Monitoring + Discord 3-Ch Alerts, 4 IAM SAs, FORCE RLS + Trivy `0/0`], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Trivy 0/0 · Dedupe 0.48s]],
+    [*Cat II · IaC & Tooling*], [Terraform (100+ resources), Multi-Stage Dockerfiles, YAML (Cloud Build + K3s/KEDA), Git PR/Hooks, Makefile], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Applied · Drift-Free]],
+    [*Cat III · Scale & Routing*], [Cloud Pub/Sub (OIDC Push + DLQ + Rollout Snapshots), K3s + KEDA (`1..12`), Autoscaling (`0..20`), GFE + Gated LB], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Live · 534 VU (0% 5xx)]],
+    [*Cat IV · Ops & Security*], [DB/GCS/PubSub Snapshots (Write-Only IAM) + Backup DR, Monitoring + Discord Alerts, 5 IAM SAs, FORCE RLS + Trivy `0/0`], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[6/6 Full · SHA256 Verified]],
     [*Cat V · Scale & FinOps*], [Hybrid Cloud, Multi-Users (6 Modes), ThreadPool + ProcessPool (GIL), FinOps (`$300` + Discord-Stage), Lua/Outbox], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[≈20× Saved · 1,268 Tests]],
     [*Cat VI · Others (I–III)*], [Redis Lua/SSE/HLL Sharding · 4-Tier LLM + Parallel TTS + GCS `$0` Cache · Discord-Stage + Stripe Live + Web Push], [#pill(bg: c_green, fg: c_ink, size: 8.5pt)[Live Prod · Public Repo]],
   )

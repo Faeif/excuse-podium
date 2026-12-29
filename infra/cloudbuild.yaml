@@ -164,6 +164,10 @@ steps:
         test "$${READY_STATE}" = "True" || { echo "ABORT: ${_WORKER_HTTP_SERVICE} revision is not Ready ($${READY_STATE})" >&2; exit 1; }
         if [ -n "${_PUBSUB_TURNS_TOPIC}" ] && [ -n "${_PUBSUB_TURNS_PUSH_SUB}" ]; then
           if gcloud pubsub subscriptions describe "${_PUBSUB_TURNS_PUSH_SUB}" --project="${PROJECT_ID}" >/dev/null 2>&1; then
+            SNAP_NAME="ep-rollout-${_TAG}-$$(date -u +%Y%m%d%H%M%S)"
+            gcloud pubsub snapshots create "$${SNAP_NAME}" \
+              --project="${PROJECT_ID}" \
+              --subscription="${_PUBSUB_TURNS_PUSH_SUB}" || echo "WARN: skipped pre-rollout Pub/Sub snapshot"
             gcloud pubsub subscriptions modify-push-config "${_PUBSUB_TURNS_PUSH_SUB}" \
               --project="${PROJECT_ID}" \
               --push-endpoint="$${WORKER_HTTP_URL}/pubsub/turn" \
@@ -184,7 +188,7 @@ steps:
         echo "Deployed & verified auto-scaling HTTP worker: $${WORKER_HTTP_URL} (0..${_WORKER_HTTP_MAX_INSTANCES})"
     waitFor: [push-worker]
 
-  # Run idempotent Postgres migrations as sa-ep-api via Cloud Run Job before deploying API.
+  # Pre-Migration Cross-Provider DB Snapshot Gate (Production) + idempotent Postgres migrations
   - id: run-migrations
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
     entrypoint: bash
@@ -193,6 +197,13 @@ steps:
       - pipefail
       - -c
       - |
+        if [ "${_TAG}" = "prod" ] && gcloud run jobs describe "ep-db-snapshot" --region="${_REGION}" >/dev/null 2>&1; then
+          echo "[DR] Taking pre-migration PostgreSQL snapshot (ep-db-snapshot -> GCS db-snapshots)..."
+          gcloud run jobs execute "ep-db-snapshot" \
+            --region="${_REGION}" \
+            --update-env-vars="SNAPSHOT_LABEL=pre-migrate-${_TAG}-${SHORT_SHA:-manual}" \
+            --wait
+        fi
         has_secret() {
           gcloud secrets versions describe latest --secret="$$1" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'
         }
