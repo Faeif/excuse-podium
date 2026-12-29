@@ -98,7 +98,7 @@ resource "google_cloudbuild_trigger" "production_tag" {
     _PUBSUB_TURNS_TOPIC        = "excuse-turns"
     _PUBSUB_TURNS_PUSH_SUB     = "excuse-turns-http-push"
     _MIN_INSTANCES             = "0"
-    _MAX_INSTANCES             = "30"
+    _MAX_INSTANCES             = "20"
     _MAX_SSE_PER_IP            = "300"
     _LLM_MODE                  = "auto"
     _VOICE_MODE                = "soniox"
