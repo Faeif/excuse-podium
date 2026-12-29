@@ -2420,6 +2420,550 @@ def build_cicd_ops_pipeline() -> str:
     )
 
 
+# ==============================================================================
+# 9. COMPLETE MASTER SYSTEM ARCHITECTURE (TOP-TO-BOTTOM FULL BLUEPRINT · v1.3.0)
+# ==============================================================================
+def build_master_architecture() -> str:
+    parts: list[str] = []
+    connectors: list[str] = []
+
+    # --- HEADER STRIP (y=12..50) ---
+    parts.append('<rect x="24" y="12" width="1312" height="38" rx="9" fill="#0F172A"/>')
+    parts.append(embed_color_icon("gcp", 36, 21, 20))
+    parts.append(
+        '<text x="64" y="35" class="f-bar-w">'
+        "EXCUSE PODIUM V3 — COMPLETE PRODUCTION SYSTEM ARCHITECTURE (v1.3.0 · HYBRID SERVERLESS)"
+        "</text>"
+    )
+    parts.append(
+        '<text x="1320" y="35" text-anchor="end" class="f-sub-w">'
+        "asia-southeast1 · Edge 0..20 · Worker 0..20 (OIDC Push) · $0 Idle"
+        "</text>"
+    )
+
+    # --- LAYER 1: USERS & ACTORS (y=62..172, h=110) ---
+    parts.append(
+        zone(
+            24,
+            62,
+            1312,
+            110,
+            "1. USERS, CLIENTS & OPERATORS",
+            "Zero-Install Dual-Screen Web · PWA",
+            Z_SLATE,
+            icon="react",
+        )
+    )
+    parts.append(
+        card(
+            40,
+            106,
+            302,
+            56,
+            "monitor",
+            "Host Projector (1440×900)",
+            "Showtime Stage · 3x Voice Audio Mixer · OAuth",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            366,
+            106,
+            302,
+            56,
+            "smartphone",
+            "Party Players (3 + 64 / Mega)",
+            "15s Mic · Soniox STT · Cards · Signed PUT",
+        )
+    )
+    parts.append(
+        card(
+            692,
+            106,
+            302,
+            56,
+            "audio-lines",
+            "Solo, Online & Creator Studio",
+            "Stories · Voice Clone · Coin Shop · Web Push",
+        )
+    )
+    parts.append(
+        card(
+            1018,
+            106,
+            302,
+            56,
+            "discord",
+            "Operators & On-Call",
+            "3-Ch Discord Ops · Margin Digest · ฿1K Stop",
+            accent=EDGE_SAFETY,
+        )
+    )
+
+    # --- LAYER 2: EDGE & INGRESS LAYER (y=208..314, h=106) ---
+    parts.append(
+        zone(
+            24,
+            208,
+            1312,
+            106,
+            "2. EDGE & INGRESS LAYER",
+            "Built-in GFE HTTPS · Gated Cloud CDN / LB / WAF (Terraform Flags)",
+            Z_GCP,
+            icon="gcp-run",
+        )
+    )
+    parts.append(
+        card(
+            40,
+            250,
+            1280,
+            54,
+            "gcp-run",
+            "Cloud Run Web & Edge Proxy (ep-web · 0..20 · Nginx)",
+            "React 19 SPA (19 KB gzip Lazy i18n) · Canonical Host 301 Redirect · Strict CSP / HSTS · Proxy Secret Header · Optional Cloud CDN / Cloudflare",
+            accent=EDGE_CRIT,
+            badge="0..20",
+        )
+    )
+
+    # --- LAYER 3: APPLICATION & REALTIME CONTROL PLANE (y=356..492, h=136) ---
+    parts.append(
+        zone(
+            24,
+            356,
+            1312,
+            136,
+            "3. APPLICATION & REALTIME CONTROL PLANE",
+            "Stateless Cloud Run (5,000 Concurrent Connections · API_ROLE Bulkhead)",
+            Z_GCP,
+            icon="hono",
+        )
+    )
+    parts.append(
+        card(
+            40,
+            398,
+            308,
+            82,
+            "gcs",
+            "Cloud Storage (GCS)",
+            "24h PDPA Clips · 3x TTS MP3 Offload",
+            "Solo Voice Cache ($0) · Billing Dedupe State",
+        )
+    )
+    parts.append(
+        card(
+            378,
+            398,
+            508,
+            82,
+            "hono",
+            "Cloud Run API · Realtime (ep-api · 0..20)",
+            "Hono Node 24 · 1-Sub Redis SSE · MAX_SSE_PER_IP=300 · 250ms Coalesce",
+            "1-RTT EVALSHA Lua (-85–95%) · Distributed Rate Limit · Stage vs Audience",
+            accent=EDGE_CRIT,
+            badge="0..20",
+        )
+    )
+    parts.append(
+        card(
+            916,
+            398,
+            404,
+            82,
+            "stripe",
+            "Studio, Auth, Billing & Push (API_ROLE)",
+            "Better Auth (Google OAuth) · Stripe Live (PromptPay · USD)",
+            "RFC 8292 Web Push VAPID · Outbox (026) · StoryChat · Clone",
+        )
+    )
+
+    # --- LAYER 4: STATE, EVENT BUS & PERSISTENCE (y=534..664, h=130) ---
+    parts.append(
+        zone(
+            24,
+            534,
+            1312,
+            130,
+            "4. STATE, EVENT BUS & PERSISTENT DATA",
+            "Managed Singapore TLS · 1-Day Pub/Sub TTL · 26 Auto-Migrated SQL Schemas",
+            Z_SLATE,
+            icon="database",
+        )
+    )
+    parts.append(
+        card(
+            40,
+            576,
+            408,
+            76,
+            "upstash",
+            "Upstash Redis (Singapore · No Eviction)",
+            "Room FSM · EVALSHA Locks · ZSET Deadlines · SSE Pub/Sub",
+            "Redis Queue Fallback · Mega-Room HLL & Shard Router Ready",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            478,
+            576,
+            408,
+            76,
+            "pubsub",
+            "Cloud Pub/Sub + Eventarc (1-Day TTL)",
+            "excuse-turns → OIDC Push (DLQ 5x) · excuse-turns-stg",
+            "game-ended · billing-alerts · push-notifications",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            916,
+            576,
+            404,
+            76,
+            "neon",
+            "Neon PostgreSQL 16 (Pooled + Unpooled)",
+            "26 SQL Migrations · ENABLE + FORCE RLS CI Gate",
+            "Auth · Matches · Coins · VIP · story_metrics · outbox_events",
+        )
+    )
+
+    # --- LAYER 5: SERVERLESS AI WORKER FLEET & EXTERNAL SAAS (y=706..850, h=144) ---
+    parts.append(
+        zone(
+            24,
+            706,
+            1312,
+            144,
+            "5. SERVERLESS AI WORKER FLEET & EXTERNAL PROVIDERS",
+            "Private OIDC Push (0..20 · 80 Concurrent Turns) · Zero Inbound Ports",
+            Z_PROX,
+            icon="python",
+        )
+    )
+    parts.append(
+        card(
+            40,
+            750,
+            618,
+            88,
+            "python",
+            "Serverless AI Worker Fleet (ep-worker-http · 0..20 · sa-ep-worker)",
+            "80 Concurrent Turns (20×4 · $0 Idle) · Verified 0→7 Live Auto-Scale · TTS GCS 200 OK",
+            "ThreadPool (3x LLM + 3x Parallel TTS) + ProcessPool (Thai M_det) · Circuit Breaker (L0→L2) · KEDA Ready",
+            accent=EDGE_CRIT,
+            badge="0..20",
+        )
+    )
+    parts.append(
+        card(
+            688,
+            750,
+            312,
+            88,
+            "openrouter",
+            "AI & Voice SaaS Providers",
+            "OpenRouter (Gemini / Claude) · Google",
+            "Soniox stt-rt-v6 + tts-rt-v2 · 4-Tier",
+        )
+    )
+    parts.append(
+        card(
+            1030,
+            750,
+            290,
+            88,
+            "radio",
+            "LiveKit & Discord-Stage",
+            "≤50 WebRTC SFU · >50 LL-HLS",
+            "Outbound WSS · LIVE_MODE Flag",
+            dashed=True,
+            badge="EXT",
+        )
+    )
+
+    # --- LAYER 6: CI/CD, OBSERVABILITY, SECURITY & FINOPS FOUNDATION (y=868..958, h=90) ---
+    parts.append(
+        '<rect x="24" y="868" width="1312" height="90" rx="12" fill="#0F172A"/>'
+    )
+    parts.append(embed_color_icon("docker", 40, 882, 18))
+    parts.append(
+        '<text x="66" y="895" class="f-bar-w">CI/CD &amp; SECURITY HYGIENE</text>'
+    )
+    parts.append(
+        '<text x="40" y="916" class="f-sub-w">• Cloud Build 2nd-Gen · Auto-Migrate Job · Canary Gate</text>'
+    )
+    parts.append(
+        '<text x="40" y="936" class="f-sub-w">• Trivy 0/0 Alpine · 4 Least-Privilege SAs · Secret Manager</text>'
+    )
+
+    parts.append(
+        '<line x1="464" y1="882" x2="464" y2="944" stroke="#334155" stroke-width="1"/>'
+    )
+    parts.append(embed_color_icon("gcp-fn", 482, 882, 18))
+    parts.append(
+        '<text x="508" y="895" class="f-bar-w">OBSERVABILITY &amp; 3-CHANNEL OPS</text>'
+    )
+    parts.append(
+        '<text x="482" y="916" class="f-sub-w">• W3C traceparent (Browser → Edge → API → Redis → Worker)</text>'
+    )
+    parts.append(
+        '<text x="482" y="936" class="f-sub-w">• Cloud Fn Gen 2 ops-fn v3 · GCS Monthly Billing Dedupe</text>'
+    )
+
+    parts.append(
+        '<line x1="924" y1="882" x2="924" y2="944" stroke="#334155" stroke-width="1"/>'
+    )
+    parts.append(embed_color_icon("k6", 942, 882, 18))
+    parts.append(
+        '<text x="968" y="895" class="f-bar-w">FINOPS &amp; VERIFIED PRODUCTION SLOs</text>'
+    )
+    parts.append(
+        '<text x="942" y="916" class="f-sub-w">• ฿1,000 Auto-Stop Guard · GCE VMs Stopped (฿0/hr)</text>'
+    )
+    parts.append(
+        '<text x="942" y="936" class="f-sub-w">• k6 534 VU (0% 5xx) · Live Burst p95 368.6 ms · 0→7 Scale</text>'
+    )
+
+    # ==========================================================================
+    # ALL CONNECTORS & PILLS DRAWN LAST (TOP Z-ORDER -> 100% CRISP ARROWHEADS!)
+    # ==========================================================================
+    # Left Outer TTS Upload Rail (Worker Row 5 -> GCS Row 3 · ZERO CROSSINGS!)
+    connectors.append(
+        edge(
+            [(40, 794), (12, 794), (12, 439), (38, 439)],
+            color=EDGE_SAFETY,
+            width=1.7,
+            dashed=True,
+            end_marker="arr-r",
+            radius=6,
+        )
+    )
+    connectors.append(
+        edge_pill(88, 513, "3x TTS → GCS", bg="#FEF2F2", fg="#DC2626", border="#FECACA")
+    )
+
+    # Layer 1 <-> Layer 2 (cleanly into Zone 2 top border y=206)
+    connectors.append(
+        edge(
+            [(191, 164), (191, 206)],
+            color=EDGE_CRIT,
+            width=1.7,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    connectors.append(
+        edge_pill(191, 188, "HTTPS · SSE", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+    connectors.append(
+        edge([(517, 162), (517, 206)], color=EDGE_SYNC, width=1.6, end_marker="arr-s")
+    )
+    connectors.append(
+        edge_pill(
+            517, 188, "Mic · Vote · PUT", bg="#FFFFFF", fg="#334155", border="#CBD5E1"
+        )
+    )
+    connectors.append(
+        edge([(843, 162), (843, 206)], color=EDGE_SYNC, width=1.6, end_marker="arr-s")
+    )
+    connectors.append(
+        edge_pill(
+            843, 188, "Solo · Stripe", bg="#FFFFFF", fg="#334155", border="#CBD5E1"
+        )
+    )
+    connectors.append(
+        edge(
+            [(1169, 208), (1169, 164)],
+            color=EDGE_ASYNC,
+            width=1.5,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+    connectors.append(
+        edge_pill(
+            1169, 188, "Push · Alerts", bg="#FFFFFF", fg="#475569", border="#CBD5E1"
+        )
+    )
+
+    # Layer 2 -> Layer 3 (3-Way Route Split cleanly into Zone 3 top border y=354)
+    connectors.append(
+        edge(
+            [(194, 304), (194, 354)],
+            color=EDGE_SAFETY,
+            width=1.6,
+            dashed=True,
+            end_marker="arr-r",
+        )
+    )
+    connectors.append(
+        edge_pill(
+            194,
+            333,
+            "/assets/* · /tts/* · Signed PUT",
+            bg="#FEF2F2",
+            fg="#DC2626",
+            border="#FECACA",
+        )
+    )
+    connectors.append(
+        edge([(632, 304), (632, 354)], color=EDGE_CRIT, width=1.8, end_marker="arr-c")
+    )
+    connectors.append(
+        edge_pill(
+            632,
+            333,
+            "/api/rooms/* · /sse · /votes · /livekit",
+            bg=EDGE_CRIT,
+            fg="#FFFFFF",
+            border="",
+        )
+    )
+    connectors.append(
+        edge([(1118, 304), (1118, 354)], color=EDGE_SYNC, width=1.6, end_marker="arr-s")
+    )
+    connectors.append(
+        edge_pill(
+            1118,
+            333,
+            "/api/solo/* · /create · /clone · /billing",
+            bg="#FFFFFF",
+            fg="#334155",
+            border="#CBD5E1",
+        )
+    )
+
+    # Layer 3 -> Layer 4 (cleanly into Zone 4 top border y=532)
+    connectors.append(
+        edge(
+            [(416, 482), (416, 513), (244, 513), (244, 532)],
+            color=EDGE_CRIT,
+            width=1.7,
+            start_marker="arr-c",
+            end_marker="arr-c",
+            radius=6,
+        )
+    )
+    connectors.append(
+        edge_pill(318, 513, "TLS <10ms · Lua", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+    connectors.append(
+        edge(
+            [(682, 480), (682, 532)],
+            color=EDGE_CRIT,
+            width=1.7,
+            end_marker="arr-c",
+        )
+    )
+    connectors.append(
+        edge_pill(
+            682,
+            513,
+            "Publish Turns · Ops",
+            bg="#FFFFFF",
+            fg="#334155",
+            border="#CBD5E1",
+        )
+    )
+    connectors.append(
+        edge(
+            [(1118, 482), (1118, 532)],
+            color=EDGE_SYNC,
+            width=1.6,
+            start_marker="arr-s",
+            end_marker="arr-s",
+        )
+    )
+    connectors.append(
+        edge_pill(
+            1118,
+            513,
+            "PgBouncer · FORCE RLS",
+            bg="#FFFFFF",
+            fg="#334155",
+            border="#CBD5E1",
+        )
+    )
+
+    # Layer 4 -> Layer 5 (cleanly into Zone 5 top border y=704)
+    connectors.append(
+        edge(
+            [(244, 654), (244, 704)],
+            color=EDGE_SYNC,
+            width=1.6,
+            start_marker="arr-s",
+            end_marker="arr-s",
+        )
+    )
+    connectors.append(
+        edge_pill(
+            244,
+            683,
+            "State · Locks · Fallback",
+            bg="#FFFFFF",
+            fg="#334155",
+            border="#CBD5E1",
+        )
+    )
+    connectors.append(
+        edge(
+            [(560, 652), (560, 704)],
+            color=EDGE_CRIT,
+            width=1.8,
+            end_marker="arr-c",
+        )
+    )
+    connectors.append(
+        edge_pill(
+            560,
+            683,
+            "OIDC Push · 0→20 Auto-Scale",
+            bg=EDGE_CRIT,
+            fg="#FFFFFF",
+            border="",
+        )
+    )
+    # Pub/Sub -> Ops Foundation (routed cleanly down the 30px gutter x=1015 between AI SaaS & LiveKit!)
+    connectors.append(
+        edge(
+            [(840, 652), (840, 683), (1015, 683), (1015, 866)],
+            color=EDGE_ASYNC,
+            width=1.5,
+            dashed=True,
+            end_marker="arr-a",
+            radius=6,
+        )
+    )
+    connectors.append(
+        edge_pill(
+            926, 683, "Eventarc → Ops Fn", bg="#FFFFFF", fg="#475569", border="#CBD5E1"
+        )
+    )
+
+    # Worker <-> External AI horizontal arrow
+    connectors.append(
+        edge(
+            [(658, 794), (686, 794)],
+            color=EDGE_CRIT,
+            width=1.7,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+
+    return wrap_svg(
+        1360,
+        974,
+        "Excuse Podium V3 Complete Production System Architecture Blueprint (v1.3.0)",
+        "\n  ".join(parts + connectors),
+    )
+
+
 def main() -> None:
     # Remove old merged v2 diagram if present
     old = ROOT / "arch-system-topology.svg"
@@ -2427,6 +2971,7 @@ def main() -> None:
         old.unlink()
 
     outputs = {
+        "arch-master-architecture.svg": build_master_architecture(),
         "arch-system-context.svg": build_system_context(),
         "arch-software-engines.svg": build_software_engines(),
         "arch-cloud-deployment.svg": build_cloud_deployment(),

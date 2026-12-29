@@ -23,6 +23,10 @@ Three defendants talk their way out of an absurd scenario on a shared stage, thr
 
 ## System Architecture
 
+### Complete Production System Architecture (Master Blueprint · `v1.3.0`)
+
+![Excuse Podium V3 Complete Production System Architecture](docs/diagrams/arch-master-architecture.svg)
+
 ### System Context Overview (C4 Level 1)
 
 ![Excuse Podium V3 System Context Overview](docs/diagrams/arch-system-context.svg)
