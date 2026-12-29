@@ -157,6 +157,26 @@ export function initPwaRuntime(): void {
     const data = event.data as { type?: string; payload?: IncomingPushMessage } | null
     if (data?.type === 'EP_PUSH_RECEIVED' && data.payload) {
       emitPushMessage(data.payload)
+    } else if (data?.type === 'EP_PUSH_SUBSCRIPTION_CHANGED') {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        void navigator.serviceWorker.ready
+          .then((reg) => reg.pushManager.getSubscription())
+          .then(async (sub) => {
+            if (!sub) return
+            const json = sub.toJSON()
+            if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return
+            await fetch('/api/push/subscribe', {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                endpoint: json.endpoint,
+                keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
+              }),
+            }).catch(() => {})
+          })
+          .catch(() => {})
+      }
     }
   })
 

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excuse Podium V3 — Scalability, Security & Cloud Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================================
+       VIEWPORT FITTING: MANDATORY BASE STYLES
+       =========================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2842;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #fbbf24;
+      --crimson: #f43f5e;
+      --emerald: #22c55e;
+      --sky: #38bdf8;
+
+      --title-size: clamp(1.8rem, 4.2vw, 3.4rem);
+      --h2-size: clamp(1.25rem, 2.7vw, 2.15rem);
+      --h3-size: clamp(0.95rem, 1.6vw, 1.25rem);
+      --body-size: clamp(0.82rem, 1.25vw, 1.05rem);
+      --small-size: clamp(0.7rem, 0.95vw, 0.85rem);
+
+      --slide-padding: clamp(1.2rem, 3.4vw, 3rem);
+      --content-gap: clamp(0.6rem, 1.6vw, 1.4rem);
+      --element-gap: clamp(0.35rem, 0.9vw, 0.85rem);
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.09), transparent 45%),
+        var(--bg);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(148,163,184,0.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148,163,184,0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--content-gap);
+      max-height: 100%;
+      max-width: min(94vw, 1320px);
+      width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+      padding: var(--slide-padding);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: "Space Grotesk", "IBM Plex Sans Thai", sans-serif;
+      font-size: var(--small-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+    }
+
+    h1 {
+      font-family: "Space Grotesk", "IBM Plex Sans Thai", sans-serif;
+      font-size: var(--title-size);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", "IBM Plex Sans Thai", sans-serif;
+      font-size: var(--h2-size);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: var(--h3-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    p, li {
+      font-size: var(--body-size);
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .muted { color: var(--muted); }
+    .gold { color: var(--gold); }
+    .emerald { color: var(--emerald); }
+    .sky { color: var(--sky); }
+    .crimson { color: var(--crimson); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--content-gap); align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--element-gap); align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--element-gap); align-items: stretch; }
+    .split-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--content-gap); align-items: center; }
+
+    .card {
+      background: rgba(19, 28, 49, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(0.75rem, 1.4vw, 1.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .card-accent-gold { border-top: 3px solid var(--gold); }
+    .card-accent-emerald { border-top: 3px solid var(--emerald); }
+    .card-accent-sky { border-top: 3px solid var(--sky); }
+    .card-accent-crimson { border-top: 3px solid var(--crimson); }
+
+    .kpi-val {
+      font-family: "Space Grotesk", "IBM Plex Sans Thai", sans-serif;
+      font-size: clamp(1.4rem, 2.8vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    .kpi-label {
+      font-size: var(--small-size);
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .kpi-sub {
+      font-size: clamp(0.68rem, 0.85vw, 0.8rem);
+      color: var(--muted);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.4rem, 0.9vh, 0.75rem);
+    }
+
+    .bullet-list li {
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .bullet-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.74rem, 1.05vw, 0.94rem);
+      background: rgba(19, 28, 49, 0.85);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: clamp(0.45rem, 0.85vh, 0.72rem) clamp(0.55rem, 1vw, 0.9rem);
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    tr.highlight {
+      background: rgba(34, 197, 94, 0.12);
+      font-weight: 600;
+    }
+
+    .img-frame {
+      background: #070c17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .img-frame img {
+      width: 100%;
+      max-height: min(56vh, 490px);
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .img-frame.tall img { max-height: min(64vh, 560px); }
+    .img-frame.half img { max-height: min(44vh, 370px); }
+
+    .caption {
+      font-size: clamp(0.66rem, 0.85vw, 0.78rem);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .flow-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7rem;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: clamp(0.65rem, 0.82vw, 0.76rem);
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .pill-muted { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+    .pill-sky { background: rgba(56,189,248,0.18); color: var(--sky); }
+    .pill-emerald { background: rgba(34,197,94,0.18); color: var(--emerald); }
+    .pill-gold { background: rgba(251,191,36,0.18); color: var(--gold); }
+
+    .arch-strip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(0.7rem, 0.95vw, 0.86rem);
+      background: #070c17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+      white-space: pre;
+      overflow: hidden;
+    }
+
+    /* Navigation Chrome */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      z-index: 100;
+      transition: width 0.25s ease;
+    }
+
+    .slide-counter {
+      position: fixed;
+      bottom: 14px;
+      right: 20px;
+      font-family: "Space Grotesk", monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 100;
+    }
+
+    .nav-dots {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 100;
+    }
+
+    .nav-dots button {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .nav-dots button.active {
+      background: var(--gold);
+      transform: scale(1.4);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .slide.visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-height: 700px) {
+      :root { --slide-padding: clamp(0.8rem, 2.4vw, 1.8rem); --content-gap: clamp(0.45rem, 1.1vw, 0.9rem); }
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4, .split-60-40, .flow-bar { grid-template-columns: 1fr; }
+      .nav-dots { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms; transition-duration: 0.01ms; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* Clean 16:9 Landscape PDF Export */
+    @page { size: 16in 9in; margin: 0; }
+    @media print {
+      html, body { height: auto; overflow: visible; scroll-snap-type: none; }
+      .progress-bar, .nav-dots, .slide-counter { display: none; }
+      .slide { width: 16in; height: 9in; page-break-after: always; break-after: page; overflow: hidden; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+  <div class="slide-counter" id="slideCounter">1 / 12</div>
+
+  <main id="deck">
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide visible">
+      <div class="slide-content">
+        <div class="split-60-40">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <span class="eyebrow"><span class="dot-live"></span> LIVE TELEMETRY • GCP ASIA-SOUTHEAST1</span>
+            <h1>Excuse Podium V3<br /><span class="gold">Cloud Scalability &amp; Security</span></h1>
+            <p class="muted" style="font-size: clamp(0.95rem, 1.45vw, 1.2rem);">
+              รายงานผลทดสอบการรองรับผู้ใช้จริงครบทั้ง 6 โหมดเกม • สถาปัตยกรรม Auto-Scale 0 → 20 vCPU → ระดับมหาชน • หลักฐานภาพจริงจาก Google Cloud Console
+            </p>
+            <div class="grid-3" style="margin-top:0.4rem;">
+              <div class="card card-accent-emerald">
+                <div class="kpi-val emerald">1,000–1,500</div>
+                <div class="kpi-label">Concurrent Users</div>
+                <div class="kpi-sub">~200K–500K MAU/เดือน</div>
+              </div>
+              <div class="card card-accent-sky">
+                <div class="kpi-val sky">0.00%</div>
+                <div class="kpi-label">True 5xx Errors</div>
+                <div class="kpi-sub">172,796 reqs จริง</div>
+              </div>
+              <div class="card card-accent-gold">
+                <div class="kpi-val gold">$0 / ชม.</div>
+                <div class="kpi-label">Scale-to-Zero</div>
+                <div class="kpi-sub">หดกลับ 0 เครื่องเมื่อ idle</div>
+              </div>
+            </div>
+          </div>
+          <div class="img-frame">
+            <img src="benchmarks/2026-12-29/captures/staging-live-desktop.png" alt="Excuse Podium Live Web App" />
+            <div class="caption">ภาพแคปสดหน้าเว็บจริง (Desktop 1440×900 • 0 Console Errors • 345 KB JS)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: CONCURRENT VS DAU / MAU -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">01 • CAPACITY IN REAL-WORLD TERMS</span>
+        <h2>1,000–1,500 คนพร้อมกัน เยอะแค่ไหน? <span class="gold">(Concurrent vs DAU vs MAU)</span></h2>
+        <div class="grid-3 reveal">
+          <div class="card card-accent-sky">
+            <div class="kpi-label">Concurrent Users (วินาทีเดียวกัน)</div>
+            <div class="kpi-val sky">1,000 – 1,500 คน</div>
+            <p class="kpi-sub">คนที่เปิดจอและเล่นเกมพร้อมกันจริงๆ ในเวลาเดียวกัน</p>
+          </div>
+          <div class="card card-accent-emerald">
+            <div class="kpi-label">DAU (คนเล่นต่อวัน ≈ 30–100×)</div>
+            <div class="kpi-val emerald">30,000 – 100,000</div>
+            <p class="kpi-sub">มาตรฐานวงการ: Concurrent ≈ 1–3% ของ DAU</p>
+          </div>
+          <div class="card card-accent-gold">
+            <div class="kpi-label">MAU (คนเล่นต่อเดือน)</div>
+            <div class="kpi-val gold">200,000 – 500,000</div>
+            <p class="kpi-sub">มาตรฐานวงการ: Concurrent ≈ 0.2–0.5% ของ MAU</p>
+          </div>
+        </div>
+        <table class="reveal">
+          <thead>
+            <tr>
+              <th>ระดับระบบในโลกจริง</th>
+              <th>รับพร้อมกัน (Concurrent)</th>
+              <th>เทียบเท่าคนเข้าต่อเดือน (MAU)</th>
+              <th>ตัวอย่างการใช้งาน</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>โปรเจกต์เรียน / MVP 1 Server</td>
+              <td>20 – 100 คน</td>
+              <td>~1K – 10K</td>
+              <td>ไม่มี Cache / Queue คนเข้า ~50 คนเริ่มค้าง</td>
+            </tr>
+            <tr>
+              <td>Startup ระยะเริ่มต้น (Seed)</td>
+              <td>200 – 1,000 คน</td>
+              <td>~50K – 200K</td>
+              <td>SaaS / เว็บ AI ที่มีผู้ใช้จริงทุกวัน</td>
+            </tr>
+            <tr class="highlight">
+              <td>★ Excuse Podium ตอนนี้ (20 vCPU)</td>
+              <td>1,000 – 1,500 คน</td>
+              <td>~200K – 500K</td>
+              <td>ระดับ Startup จริง / สตรีมเมอร์เปิดห้องเล่นพร้อมคนดูหลักพัน</td>
+            </tr>
+            <tr>
+              <td>แอปมหาชน / Global Scale</td>
+              <td>50,000 – 1,000,000+ คน</td>
+              <td>10M – 100M+</td>
+              <td>Shopee 11.11, Kahoot Global (แกนทรงเดียวกัน + Shard Data)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: HOW IT SCALES (4 STAGES) -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">02 • AUTO-SCALING ARCHITECTURE</span>
+        <h2>ระบบ Scale ขึ้นและหดกลับ <span class="emerald">0 เครื่อง</span> อัตโนมัติอย่างไร?</h2>
+        <div class="arch-strip reveal">[ผู้ใช้] ──▶ ep-web (Nginx 0..4) ──▶ ep-api (Node 0..8, 250 conc/เครื่อง) ──▶ Redis (State + SSE Pub/Sub)
+                                              │
+                                              ├─▶ Pub/Sub (คิวงาน AI) ────▶ ep-worker-http (0..8 = สูงสุด 32 AI พร้อมกัน)
+                                              └─▶ Cloud Tasks (นาฬิกาเกม) ─▶ /tasks/tick (เปลี่ยนเฟสเป๊ะใน 5.27 ms)</div>
+        <div class="flow-bar reveal">
+          <div class="card">
+            <span class="stage-pill pill-muted">จังหวะ 1 • 0 คน</span>
+            <h3>Idle = $0 / ชม.</h3>
+            <p class="kpi-sub">ทุก service หดเหลือ 0 เครื่อง ไม่เสียค่า VM ค้าง + Redis 0 cmd</p>
+          </div>
+          <div class="card card-accent-sky">
+            <span class="stage-pill pill-sky">จังหวะ 2 • 1–100 คน</span>
+            <h3>ปลุกใน ~1 วิ</h3>
+            <p class="kpi-sub">Catalog ออกจาก RAM 38 ms • ส่งสด SSE 100 จอใน 170 ms</p>
+          </div>
+          <div class="card card-accent-emerald">
+            <span class="stage-pill pill-emerald">จังหวะ 3 • 100–1,500 คน</span>
+            <h3>แตกเครื่อง + คิว AI</h3>
+            <p class="kpi-sub">แตก Web 4 / API 8 / Worker 8 • โยน AI ลง Pub/Sub เว็บหลักไม่ค้าง</p>
+          </div>
+          <div class="card card-accent-gold">
+            <span class="stage-pill pill-gold">จังหวะ 4 • คนลดลง</span>
+            <h3>Scale-In กลับ 0</h3>
+            <p class="kpi-sub">หยุดเล่น 1–5 นาที ยุบเครื่องลงตามโหลดจริงจนเหลือ 0 อัตโนมัติ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: REAL GCP MONITORING PROOF -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">03 • LIVE PROOF FROM GOOGLE CLOUD CONSOLE</span>
+        <h2>หลักฐานจริง: กราฟ Scale-Out <span class="sky">(0→4)</span> และ Scale-In <span class="emerald">(กลับ 0)</span></h2>
+        <div class="grid-2 reveal">
+          <div class="img-frame">
+            <img src="benchmarks/2026-12-29/captures/gcp-monitoring-dashboard-top.png" alt="GCP Monitoring Top 4 Widgets" />
+            <div class="caption">GCP Dashboard (บน): พีค ~431 req/s • Pub/Sub DLQ = 0 • Rate-Limit/Shed ทำงานจริง</div>
+          </div>
+          <div class="img-frame">
+            <img src="benchmarks/2026-12-29/captures/gcp-monitoring-dashboard-bottom.png" alt="GCP Monitoring Bottom 4 Widgets" />
+            <div class="caption">GCP Dashboard (ล่าง): Active Instances แตก 0→4 แล้วลดกลับ 0 • RAM นิ่งไม่รั่ว</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: BEFORE VS AFTER OPTIMIZATION -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">04 • ROOT-CAUSE ENGINEERING</span>
+        <h2>จับบั๊กจริง &amp; เร่งความเร็ว Catalog <span class="gold">1,234 เท่า</span> (47.6s → 38.6ms)</h2>
+        <div class="img-frame tall reveal">
+          <img src="benchmarks/2026-12-29/charts/06-optimization-before-after.png" alt="Before vs After Optimization" />
+          <div class="caption">ผลรันจริง Before vs After: ลด p95 ทุกโหมด 5×–1,234× • ลด 5xx จาก 108 เหลือ 0 • ลด Idle Redis จาก 12K/วัน เหลือ 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ALL 6 PLAY MODES -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">05 • ALL 6 PLAY MODES BENCHMARK</span>
+        <h2>ทดสอบครบทุกโหมดเกม (k6 300 VU, <span class="emerald">172,870 Reqs</span>, 0% 5xx)</h2>
+        <div class="img-frame tall reveal">
+          <img src="benchmarks/2026-12-29/charts/01-6modes-latency.png" alt="All 6 Play Modes Latency" />
+          <div class="caption">ทุกโหมด p95 อยู่ระหว่าง 28–239 ms — ผ่านเกณฑ์ SLO 500 ms ทุกโหมดอย่างขาดลอย</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SSE MEGA-ROOM + REAL-AI -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">06 • REAL-TIME SSE &amp; LIVE AI PIPELINE</span>
+        <h2>ห้องสด 100 จอ <span class="emerald">169.8 ms</span> + Real-AI 3 กรรมการ <span class="sky">9.70 วิ</span></h2>
+        <div class="grid-2 reveal">
+          <div class="img-frame half">
+            <img src="benchmarks/2026-12-29/charts/02-sse-fanout.png" alt="SSE Mega-Room Fan-Out" />
+            <div class="caption">SSE Fan-Out (ไทย→สิงคโปร์): 30 และ 100 จอส่งครบ 100% ต่ำกว่า 250 ms</div>
+          </div>
+          <div class="card" style="justify-content:space-between;">
+            <h3>ผลทดสอบ Live Real-AI &amp; Cloud Tasks</h3>
+            <ul class="bullet-list">
+              <li><strong>Soniox Ephemeral Key:</strong> <code>200 OK</code> ครบ 3/3 • warm latency <span class="emerald"><strong>412 ms</strong></span></li>
+              <li><strong>3× Parallel Judge LLM + TTS:</strong> <code>HTTP 204</code> ครบ 3/3 • <span class="sky"><strong>p50 = 9.70 วิ / p95 = 10.35 วิ</strong></span> (เป้า &lt;15 วิ)</li>
+              <li><strong>จับบั๊กจริงตอนเปิด AI:</strong> เจอ <code>pipeline.py:325</code> crash เฉพาะโหมด <code>auto</code> -> แก้และ re-deploy ผ่านแล้ว</li>
+              <li><strong>Cloud Tasks <code>ep-fsm-ticks</code>:</strong> ยิง OIDC จริงเข้า <code>/tasks/tick</code> -> <span class="gold"><strong>HTTP 200 ใน 5.27 ms</strong></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: REDIS AUDIT -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">07 • REDIS SCALABILITY AUDIT</span>
+        <h2>แก้ปัญหา Redis กิน 576K → เหลือ <span class="emerald">0.44 Cmds/Req</span> &amp; Idle <span class="gold">0</span></h2>
+        <div class="split-60-40 reveal">
+          <div class="img-frame">
+            <img src="benchmarks/2026-12-29/charts/07-redis-command-audit.png" alt="Redis Command Burn Audit" />
+            <div class="caption">ลด Idle Burn 421K/เดือน → 0 • ลด Read Limiter 200K → 0 • วัดสด 172.9K req ใช้ Redis แค่ 76.2K</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.7rem;">
+            <div class="img-frame half">
+              <img src="benchmarks/2026-12-29/captures/upstash-console-live.jpg" alt="Upstash Live Console" />
+              <div class="caption">ภาพจริง Upstash (576K ก่อนปรับจูน)</div>
+            </div>
+            <div class="card card-accent-emerald">
+              <p class="kpi-sub"><strong class="emerald">ต้นทุนหลังแก้:</strong> 10,000 แมตช์จ่าย Upstash PAYG <strong>&lt; $0.50</strong> พร้อมสเกลจริง</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: K8S HPA VS KEDA -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">08 • KUBERNETES AUTOSCALING SHOOTOUT (LIVE GCE K3S)</span>
+        <h2>ทำไม AI Worker ต้องใช้ <span class="emerald">KEDA</span> ไม่ใช่ CPU-HPA? (<span class="gold">&gt;3.1× เร็วกว่า</span>)</h2>
+        <div class="img-frame tall reveal">
+          <img src="benchmarks/2026-12-29/charts/03-k8s-hpa-vs-keda.png" alt="K8s CPU-HPA vs KEDA" />
+          <div class="caption">ทดสอบจริงบน GCE K3s v1.37.4 (48 I/O AI turns): CPU-HPA ติด 1 Pod &gt;85 วิ vs KEDA แตก 1→11 Pods ใน 14 วิ เคลียร์หมดใน 31 วิ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: SECURITY, DR & LIVE CLOUD RUN FLEET -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">09 • SECURITY, ATOMIC RACE, DR &amp; LIVE FLEET</span>
+        <h2>Active Security <span class="emerald">6/6</span> • OWASP ZAP <span class="emerald">0 FAIL</span> • DR <span class="sky">11.57 วิ</span></h2>
+        <div class="grid-2 reveal">
+          <div class="img-frame half">
+            <img src="benchmarks/2026-12-29/captures/gcp-cloudrun-services-live.png" alt="GCP Cloud Run Services" />
+            <div class="caption">ภาพแคปจริง: Cloud Run ครบ 8 Services ใน asia-southeast1 (Healthy ทั้งหมด)</div>
+          </div>
+          <div class="img-frame half">
+            <img src="benchmarks/2026-12-29/captures/gcp-cloudbuild-history-live.png" alt="GCP Cloud Build History" />
+            <div class="caption">ภาพแคปจริง: Cloud Build CI/CD History (Staging Auto-CD + Production Tag)</div>
+          </div>
+        </div>
+        <div class="grid-4 reveal">
+          <div class="card card-accent-emerald"><div class="kpi-label">Active Security</div><div class="kpi-val emerald">6 / 6</div><div class="kpi-sub">OIDC, Spoof, Cross-room, Fuzz</div></div>
+          <div class="card card-accent-emerald"><div class="kpi-label">OWASP ZAP</div><div class="kpi-val emerald">0 FAIL</div><div class="kpi-sub">61 PASS + HSTS/CSP ครบ</div></div>
+          <div class="card card-accent-sky"><div class="kpi-label">Lua CAS Race</div><div class="kpi-val sky">0 Dup</div><div class="kpi-sub">25 concurrent joins แย่งที่นั่ง</div></div>
+          <div class="card card-accent-gold"><div class="kpi-label">DR Snapshot RTO</div><div class="kpi-val gold">11.57 วิ</div><div class="kpi-sub">ep-db-snapshot PG 16 จริง</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: ROADMAP TO GLOBAL / NATIONAL SCALE -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">10 • SCALING EVOLUTION ROADMAP</span>
+        <h2>จาก <span class="gold">20 vCPU</span> สู่ระดับแอปมหาชน <span class="emerald">(50,000 – 1,000,000+ คน)</span></h2>
+        <p class="muted">แกนสถาปัตยกรรมเป็นทรงเดียวกัน 100% (Stateless API + Async Queue + Auto-Scale) ไม่ต้องรื้อโค้ด — ขยายตาม 3 ระยะ:</p>
+        <table class="reveal">
+          <thead>
+            <tr>
+              <th>ระยะ (Tier)</th>
+              <th>Concurrent / MAU</th>
+              <th>ต้องปรับอะไรเพิ่ม?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>★ Tier 1: วันนี้ (20 vCPU)</td>
+              <td>1,000 – 1,500<br /><span class="muted">~200K–500K MAU</span></td>
+              <td><strong>พร้อมแล้ว:</strong> Cloud Run (Web 4 + API 8 + Worker 8) + Upstash PAYG + Neon PG + Scale-to-Zero $0/ชม.</td>
+            </tr>
+            <tr>
+              <td>Tier 2: ระดับเติบโต (100 vCPU)</td>
+              <td>5,000 – 10,000<br /><span class="muted">~1.5M–3M MAU</span></td>
+              <td><strong>แทบไม่แก้โค้ด:</strong> ขยาย Quota GCP 100 vCPU + เปิด Cloud CDN + PgBouncer + เพิ่ม AI Enterprise RPM / K3s Burst</td>
+            </tr>
+            <tr>
+              <td>Tier 3: แอปมหาชน Global</td>
+              <td>50,000 – 1M+<br /><span class="muted">10M–100M+ MAU</span></td>
+              <td><strong>อัปเกรด 4 ชิ้นชั้น Data/Edge:</strong> (1) Redis Cluster Shard ตาม roomCode • (2) Postgres Read Replicas + Partition • (3) Multi-Region Active-Active • (4) Vertex AI Provisioned Throughput + Audio Cache</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: FINOPS & TAKEAWAY -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">11 • FINOPS &amp; FINAL VERDICT</span>
+        <h2>สรุป: แรงจริง • พิสูจน์ด้วยข้อมูลจริง • <span class="gold">คุมงบ $0/ชม. ตอน Idle</span></h2>
+        <div class="grid-2 reveal">
+          <div class="img-frame half">
+            <img src="benchmarks/2026-12-29/charts/05-arch-comparison.png" alt="Cloud Run vs GCE Hybrid K3s" />
+            <div class="caption">Cloud Run Serverless ($0 idle) + สวิตช์ Terraform Hybrid K3s+KEDA เมื่อมีอีเวนต์ใหญ่</div>
+          </div>
+          <div class="card card-accent-gold" style="justify-content:center; gap:0.8rem;">
+            <h3>3 ข้อสรุปพร้อมขึ้น Production</h3>
+            <ul class="bullet-list">
+              <li><strong>Ready to Scale:</strong> รับ 1,000–1,500 คนพร้อมกันได้จริง ผ่าน SLO ทุกโหมด (<span class="emerald">0% 5xx</span>)</li>
+              <li><strong>Zero Idle Waste:</strong> หดเครื่องกลับ <span class="gold">0</span> อัตโนมัติ, Redis Idle <span class="gold">0</span>, ค่าทดสอบจริงทั้งรอบนี้เพียง <span class="gold">~$0.50</span></li>
+              <li><strong>Future-Proof:</strong> สถาปัตยกรรม Stateless + Pub/Sub + Cloud Tasks + KEDA พร้อมขยายสู่หลักหมื่น–แสนคนต่อยอดได้ทันที</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    class SlideDeckController {
+      constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.progressBar = document.getElementById('progressBar');
+        this.counter = document.getElementById('slideCounter');
+        this.dotsRoot = document.getElementById('navDots');
+        this.current = 0;
+        this.wheelLock = false;
+        this.initDots();
+        this.initObserver();
+        this.initEvents();
+        this.updateChrome(0);
+      }
+
+      initDots() {
+        this.dots = this.slides.map((_, idx) => {
+          const btn = document.createElement('button');
+          btn.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+          btn.addEventListener('click', () => this.goTo(idx));
+          this.dotsRoot.appendChild(btn);
+          return btn;
+        });
+      }
+
+      initObserver() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                const idx = this.slides.indexOf(entry.target);
+                if (idx >= 0) this.updateChrome(idx);
+              }
+            }
+          },
+          { threshold: 0.55 },
+        );
+        for (const s of this.slides) observer.observe(s);
+      }
+
+      goTo(idx) {
+        const clamped = Math.max(0, Math.min(this.slides.length - 1, idx));
+        this.slides[clamped].scrollIntoView({ behavior: 'smooth' });
+        this.updateChrome(clamped);
+      }
+
+      updateChrome(idx) {
+        this.current = idx;
+        this.progressBar.style.width = `${((idx + 1) / this.slides.length) * 100}%`;
+        this.counter.textContent = `${idx + 1} / ${this.slides.length}`;
+        this.dots.forEach((d, i) => {
+          d.classList.toggle('active', i === idx)
+        });
+      }
+
+      initEvents() {
+        window.addEventListener('keydown', (e) => {
+          if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
+            e.preventDefault();
+            this.goTo(this.current + 1);
+          } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+            e.preventDefault();
+            this.goTo(this.current - 1);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            this.goTo(0);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            this.goTo(this.slides.length - 1);
+          }
+        });
+      }
+    }
+    new SlideDeckController();
+  </script>
+</body>
+</html>

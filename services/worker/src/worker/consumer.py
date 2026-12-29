@@ -33,6 +33,15 @@ from worker.tts import create_tts_client
 
 logger = logging.getLogger("worker.consumer")
 
+
+class TurnLockContentionError(RuntimeError):
+    """Raised in HTTP push mode when another worker currently holds the turn lock."""
+
+
+class TurnProcessingError(RuntimeError):
+    """Raised in HTTP push mode when turn execution fails transiently so Pub/Sub retries/DLQs."""
+
+
 DEFAULT_QUEUE_KEY = "ep:turns:queue"
 DEFAULT_STREAM_KEY = "ep:turns:stream"
 DEFAULT_STREAM_GROUP = "ep-workers"
@@ -279,7 +288,13 @@ class RedisTurnConsumer:
         self._redis.publish(f"ep:room:{result.roomCode}:events", event.model_dump_json())
         return event
 
-    def process_raw_payload(self, raw_payload: str | bytes) -> TurnResponseContract | None:
+    def process_push_payload(self, raw_payload: str | bytes) -> TurnResponseContract | None:
+        """Process a Pub/Sub Push turn, raising on retryable failures so Pub/Sub NACKs/DLQs."""
+        return self.process_raw_payload(raw_payload, raise_on_failure=True)
+
+    def process_raw_payload(
+        self, raw_payload: str | bytes, *, raise_on_failure: bool = False
+    ) -> TurnResponseContract | None:
         try:
             text = raw_payload.decode("utf-8") if isinstance(raw_payload, bytes) else raw_payload
         except UnicodeDecodeError:
@@ -311,6 +326,8 @@ class RedisTurnConsumer:
                 "turn already locked by another worker",
                 extra={"room_code": req.roomCode, "turn_id": req.turnId},
             )
+            if raise_on_failure:
+                raise TurnLockContentionError(f"turn {req.roomCode}:{req.turnId} currently locked")
             return None
 
         result: TurnResponseContract | None = None
@@ -326,7 +343,13 @@ class RedisTurnConsumer:
                 ex=RESULT_TTL_SECONDS,
             )
             self._memory.remember(req, result.transcript)
-        except Exception:
+        except Exception as err:
+            if raise_on_failure:
+                logger.exception(
+                    "turn processing failed in push mode; NACKing to Pub/Sub retry/DLQ",
+                    extra={"room_code": req.roomCode, "turn_id": req.turnId},
+                )
+                raise TurnProcessingError(f"turn {req.roomCode}:{req.turnId} failed") from err
             self._redis.rpush(self._dlq_key, text)
             logger.exception(
                 "turn processing failed; routed to DLQ",

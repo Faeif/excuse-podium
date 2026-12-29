@@ -29,6 +29,7 @@ import {
 } from '../domain/roomToken.ts'
 import { roomSituationIds, roomTwistIds } from '../domain/situations.ts'
 import { AppError } from '../lib/errors.ts'
+import type { Logger } from '../lib/logger.ts'
 import { createSseSlotTracker, type SseSlotTracker } from '../lib/sseSlots.ts'
 import { challengeOptions, loadGameDecks } from './cards.ts'
 
@@ -49,6 +50,7 @@ export type RoomRealtimeDeps = {
   ipOptions?: ClientIpOptions | undefined
   storyMaps?: StoryMaps
   openRooms?: OpenRoomIndex
+  logger?: Pick<Logger, 'warn'>
 }
 
 const PhaseActionBody = z.discriminatedUnion('kind', [
@@ -433,9 +435,13 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       !committed.deduplicated
     ) {
       const hostId = committed.snapshot.players.find(({ role }) => role === 'host')?.id ?? ''
-      Promise.resolve(deps.onResultsReached(committed.snapshot, hostId)).catch(() => {
-        // Non-blocking persistence: never stall gameplay on PG/PubSub transient failure
-      })
+      // Await persistence (bounded 3s) before responding so Cloud Run --cpu-throttling does not stall it.
+      await Promise.race([
+        Promise.resolve(deps.onResultsReached(committed.snapshot, hostId)).catch((err) => {
+          deps.logger?.warn({ err, roomCode: code }, 'match results persistence failed')
+        }),
+        new Promise<void>((resolve) => setTimeout(resolve, 3_000)),
+      ])
     }
     return c.json(committed)
   })

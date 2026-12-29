@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-29T17:55:20Z",
+  "platforms": [
+    {
+      "name": "Cloud Run\n(API + Web Edge)",
+      "p50Ms": 23.1,
+      "p95Ms": 65.3,
+      "coldStartMs": 1122,
+      "idleCostUsdPerMo": 0,
+      "notes": "Measured in-region Singapore (300 VU, 172,870 reqs, 0% 5xx, O(1) Catalog Cache + Edge Rate Limiter)"
+    },
+    {
+      "name": "Cloud Run\n(Worker HTTP Push)",
+      "p50Ms": 119,
+      "p95Ms": 5365,
+      "coldStartMs": 5601,
+      "idleCostUsdPerMo": 0,
+      "notes": "Measured 20-turn burst scale-out via Pub/Sub OIDC Push (0..6 instances, 20/20 HTTP 204)"
+    },
+    {
+      "name": "GCE Hybrid K3s VM\n(KEDA Queue-Depth)",
+      "p50Ms": 175.4,
+      "p95Ms": 260.7,
+      "coldStartMs": 14000,
+      "idleCostUsdPerMo": 54,
+      "notes": "Measured on live e2-standard-2 K3s v1.37.4+k3s1: KEDA scaled 1->11 pods in 14s, drained 48 turns in 31s (vs CPU-HPA >85s)"
+    }
+  ]
+}

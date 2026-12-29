@@ -1,14 +1,24 @@
 import { z } from 'zod'
+import {
+  ActorVisual,
+  CastTension,
+  RoleBrief,
+  STRESS_RESPONSES,
+  StageVisual,
+} from './actorVisual.ts'
 import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
 import { CatalogSeasonId } from './catalog.ts'
+import { INTERACTION_LIMITS, TALK_MODES } from './interaction.ts'
 import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { StoryMood } from './mood.ts'
 import { OLD_LIE_LIMITS, OldLieShape } from './oldLie.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
+import { ActorRig, SANDBOX_LIMITS, SandboxWidget } from './sandboxWidget.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { AnswerTone, Staging } from './staging.ts'
 import { EndingKeepsake, PromptWeek } from './storyExtras.ts'
+import { StoryTheme } from './storyTheme.ts'
 import { StoryThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -106,12 +116,33 @@ export type StoryDeal = z.infer<typeof StoryDeal>
 export const MapPlace = z.object({ scene: Id, needs: StoryCondition.optional() }).strict()
 export type MapPlace = z.infer<typeof MapPlace>
 
+const TalkOutcome = Outcome.extend({
+  id: Id,
+  label: cleanSingleLineText(1, INTERACTION_LIMITS.outcomeLabel),
+  when: cleanSingleLineText(1, INTERACTION_LIMITS.outcomeWhen),
+  isDefault: z.literal(true).optional(),
+}).strict()
+
+const TalkJudge = z
+  .object({
+    to: Id,
+    mode: z.enum(TALK_MODES).optional(),
+    goal: cleanSingleLineText(1, INTERACTION_LIMITS.goal).optional(),
+    rubric: cleanSingleLineText(1, INTERACTION_LIMITS.rubric).optional(),
+    outcomes: z.array(TalkOutcome).min(2).max(INTERACTION_LIMITS.outcomes).optional(),
+    believed: Outcome,
+    doubted: Outcome,
+  })
+  .strict()
+
 const After = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('go'), next: Id }).strict(),
   z
     .object({
       kind: z.literal('ask'),
       prompt: text(LIMITS.say),
+      timerSec: z.number().int().min(5).max(120).optional(),
+      timeoutNext: Id.optional(),
       options: z
         .array(
           Outcome.extend({
@@ -119,11 +150,69 @@ const After = z.discriminatedUnion('kind', [
             label: text(LIMITS.label),
             tone: AnswerTone.optional(),
             needs: StoryCondition.optional(),
+            watchers: z.array(Id).max(3).optional(),
           }).strict(),
         )
         .max(LIMITS.options),
-      /** The player talks to this character in their own words. */
-      say: z.object({ to: Id, believed: Outcome, doubted: Outcome }).strict().optional(),
+      /** The player talks to this character in their own words (excuse, interrogate, flirt, negotiate, etc.). */
+      say: TalkJudge.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('evidence'),
+      prompt: text(LIMITS.say),
+      targetWho: Id.optional(),
+      matches: z
+        .array(z.object({ itemId: Id, outcome: Outcome }).strict())
+        .min(1)
+        .max(INTERACTION_LIMITS.evidenceMatches),
+      wrong: Outcome,
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('input'),
+      prompt: text(LIMITS.say),
+      placeholder: text(60).optional(),
+      hint: text(120).optional(),
+      caseSensitive: z.boolean().default(false),
+      accepted: z
+        .array(cleanSingleLineText(1, INTERACTION_LIMITS.inputAnswer))
+        .min(1)
+        .max(INTERACTION_LIMITS.acceptedInputs),
+      maxTries: z.number().int().min(1).max(5).default(3),
+      correct: Outcome,
+      wrong: Outcome,
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('slider'),
+      prompt: text(LIMITS.say),
+      min: z.number().min(-10_000).max(10_000),
+      max: z.number().min(-10_000).max(10_000),
+      step: z.number().positive().default(1),
+      unit: text(INTERACTION_LIMITS.unit).optional(),
+      ranges: z
+        .array(z.object({ min: z.number(), max: z.number(), outcome: Outcome }).strict())
+        .min(2)
+        .max(INTERACTION_LIMITS.sliderRanges),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('minigame'),
+      prompt: text(LIMITS.say),
+      widgetId: Id,
+      timerSec: z.number().int().min(5).max(60).default(15),
+      outcomes: z
+        .object({
+          great: Outcome.optional(),
+          win: Outcome,
+          lose: Outcome,
+        })
+        .strict(),
     })
     .strict(),
 ])
@@ -133,6 +222,7 @@ export const CreatedScene = z
     id: Id,
     name: text(LIMITS.sceneName),
     backdrop: AssetId,
+    stageVisual: StageVisual.optional(),
     things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
     /** Nothing can be found here before there is some light. */
     dark: z.literal(true).optional(),
@@ -166,10 +256,16 @@ export const CreatedCastMember = z
     id: Id,
     name: text(LIMITS.name),
     portrait: AssetId,
+    /** Optional procedural / 3D / enhanced-motion visual style for this character. */
+    visual: ActorVisual.optional(),
     /** Whose voice they speak with: a game portrait, a catalog speaker (`speaker.<name>`), or a cloned voice. */
     voice: AssetId.optional(),
     about: text(LIMITS.about),
     secret: text(LIMITS.about).optional(),
+    /** Up to 3 short spoken examples so AI voice/dialogue matches this character's exact cadence. */
+    speechExamples: z.array(cleanSingleLineText(1, 100)).max(3).optional(),
+    stressResponse: z.enum(STRESS_RESPONSES).optional(),
+    tensions: z.array(CastTension).max(3).optional(),
   })
   .strict()
 
@@ -234,6 +330,10 @@ export const CreatedStory = z
     /** What it is about, for somebody who is deciding whether to play. */
     synopsis: text(LIMITS.synopsis).optional(),
     mood: StoryMood.optional(),
+    /** Optional UI skin (dialogue box style, typography, HUD style, palette). */
+    theme: StoryTheme.optional(),
+    /** Optional private role cards per seat for 2P Co-op / 1v1 Duel / Social Deduction rooms. */
+    roleBriefs: z.array(RoleBrief).max(16).optional(),
     cover: StoryCover.optional(),
     cast: z.array(CreatedCastMember).min(1).max(LIMITS.cast),
     meters: z.array(CreatedMeter).max(LIMITS.meters),
@@ -249,6 +349,10 @@ export const CreatedStory = z
     endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
     /** Effects made for this story; its lines name them. */
     effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
+    /** Custom Canvas 2D / Math character rigs referenced by `visual.kind === 'custom-2d'`. */
+    rigs: z.array(ActorRig).max(SANDBOX_LIMITS.rigs).optional(),
+    /** Custom interactive Canvas 2D minigames & devices executed in `sandbox-box.html`. */
+    widgets: z.array(SandboxWidget).max(SANDBOX_LIMITS.widgets).optional(),
     words: StoryWords.prefault({}),
     rules: StoryRules.prefault({}),
     /** Others may start their own story from this one, and then see all of it, secrets included. */
@@ -308,3 +412,37 @@ export const thingsHere = (
 
 export const optionsOf = ({ after }: Pick<CreatedScene, 'after'>) =>
   after.kind === 'ask' ? after.options : []
+
+/** Every StoryOutcome reachable from a scene's `after` clause, across all 6 interaction modes. */
+export function outcomesOfAfter(
+  after: CreatedScene['after'],
+): (StoryOutcome & { needs?: StoryCondition | undefined })[] {
+  switch (after.kind) {
+    case 'go':
+      return [after]
+    case 'ask':
+      return [
+        ...after.options,
+        ...(after.say
+          ? [after.say.believed, after.say.doubted, ...(after.say.outcomes ?? [])]
+          : []),
+        ...(after.timeoutNext ? [{ next: after.timeoutNext }] : []),
+      ]
+    case 'evidence':
+      return [...after.matches.map(({ outcome }) => outcome), after.wrong]
+    case 'input':
+      return [after.correct, after.wrong]
+    case 'slider':
+      return after.ranges.map(({ outcome }) => outcome)
+    case 'minigame':
+      return [
+        ...(after.outcomes.great ? [after.outcomes.great] : []),
+        after.outcomes.win,
+        after.outcomes.lose,
+      ]
+  }
+}
+
+export function firstNextOfAfter(after: CreatedScene['after']): string {
+  return outcomesOfAfter(after)[0]?.next ?? FINISH
+}

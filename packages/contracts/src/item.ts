@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { DEVICE_KINDS, ItemAction, StoryDevice } from './device.ts'
 import { StoryPhone } from './phone.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
@@ -48,6 +49,10 @@ export const ItemFields = {
   as: z.enum(NOTE_KINDS).optional(),
   /** It is a phone, and this is what is on it. */
   phone: StoryPhone.optional(),
+  /** Any interactive device (terminal, dossier, recorder, scanner, custom, or phone). */
+  device: StoryDevice.optional(),
+  /** Active use effect from the player's bag (consumable, meter delta, unlock, reply). */
+  action: ItemAction.optional(),
   tool: StoryTool.optional(),
 }
 
@@ -61,10 +66,8 @@ export const Hidden = z
     gives: Id,
     /** The tool or key it takes. */
     with: Id.optional(),
-    code: z
-      .string()
-      .regex(/^\d{4}$/)
-      .optional(),
+    /** Passcode: 4 digits (legacy) or any Thai/English alphanumeric keyword up to 32 chars. */
+    code: cleanSingleLineText(1, 32).optional(),
     /** Shown while it is still closed. */
     hint: cleanSingleLineText(0, ITEM_LIMITS.hint).optional(),
   })
@@ -72,13 +75,17 @@ export const Hidden = z
 export type Hidden = z.infer<typeof Hidden>
 
 /** What a player holds in their hands or sees in their bag. */
-export const HeldItem = StoryItem.omit({ phone: true })
-  .extend({ isPhone: z.literal(true).optional() })
+export const HeldItem = StoryItem.omit({ phone: true, device: true })
+  .extend({
+    isPhone: z.literal(true).optional(),
+    deviceKind: z.enum(DEVICE_KINDS).optional(),
+  })
   .strict()
 export type HeldItem = z.infer<typeof HeldItem>
-export const held = ({ phone, ...item }: StoryItem): HeldItem => ({
+export const held = ({ phone, device, ...item }: StoryItem): HeldItem => ({
   ...item,
   ...(phone && { isPhone: true as const }),
+  ...(device && { deviceKind: device.kind }),
 })
 
 /** Marks in the memory of a play. */

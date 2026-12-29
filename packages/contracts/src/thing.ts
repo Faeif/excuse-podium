@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { DEVICE_KINDS } from './device.ts'
 import { Hidden, ITEM_LIMITS, ItemFields } from './item.ts'
 import { cleanSingleLineText } from './player.ts'
 import { Slug } from './scenario.ts'
@@ -74,26 +75,45 @@ export const StoryThing = z
   .strict()
 export type StoryThing = z.infer<typeof StoryThing>
 
-/** A thing on stage. What is on a phone travels once per turn, not with every line. */
-export const PlacedThing = StoryThing.omit({ phone: true })
-  .extend({ isPhone: z.literal(true).optional() })
+/** A thing on stage. What is on a phone or device travels once per turn, not with every line. */
+export const PlacedThing = StoryThing.omit({ phone: true, device: true })
+  .extend({
+    isPhone: z.literal(true).optional(),
+    deviceKind: z.enum(DEVICE_KINDS).optional(),
+  })
   .strict()
 export type PlacedThing = z.infer<typeof PlacedThing>
 
-export function placed({ phone, ...thing }: StoryThing): PlacedThing {
-  return { ...thing, ...(phone && { isPhone: true as const }) }
+export function placed({ phone, device, ...thing }: StoryThing): PlacedThing {
+  return {
+    ...thing,
+    ...(phone && { isPhone: true as const }),
+    ...(device && { deviceKind: device.kind }),
+  }
 }
 
 interface Examined {
   note?: string | undefined
   phone?: unknown
   isPhone?: boolean | undefined
+  device?: unknown
+  deviceKind?: string | undefined
+  action?: unknown
   tool?: unknown
   turnsOn?: unknown
 }
 /** Without any of these it is only decoration. */
-export const canTake = ({ note, phone, isPhone, tool, turnsOn }: Examined) =>
-  Boolean(note || phone || isPhone || tool || turnsOn)
+export const canTake = ({
+  note,
+  phone,
+  isPhone,
+  device,
+  deviceKind,
+  action,
+  tool,
+  turnsOn,
+}: Examined) =>
+  Boolean(note || phone || isPhone || device || deviceKind || action || tool || turnsOn)
 export const canExamine = ({
   hidden,
   door,

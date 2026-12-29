@@ -1,0 +1,13 @@
+#!include:.gitignore
+.git
+.gcloudignore
+node_modules/
+**/node_modules/
+services/worker/.venv/
+**/__pycache__/
+infra/terraform/.terraform/
+docs/reports/benchmarks/
+docs/research/
+playwright-report/
+test-results/
+*.log

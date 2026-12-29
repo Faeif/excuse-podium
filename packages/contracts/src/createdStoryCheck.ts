@@ -5,6 +5,7 @@ import {
   isOpen,
   openingsOf,
   optionsOf,
+  outcomesOfAfter,
   type StoryCondition,
   type StoryDeal,
   type StoryOutcome,
@@ -38,9 +39,7 @@ export interface StoryProblem {
 type Way = StoryOutcome & { needs?: StoryCondition | undefined }
 
 function waysOut(scene: CreatedScene): Way[] {
-  const { after } = scene
-  if (after.kind === 'go') return [after]
-  return [...after.options, ...(after.say ? [after.say.believed, after.say.doubted] : [])]
+  return outcomesOfAfter(scene.after)
 }
 const dealsIn = ({ deals = [] }: CreatedScene): readonly StoryDeal[] => deals
 const doorsIn = ({ things = [] }: CreatedScene) => things.flatMap(({ door }) => door ?? [])
@@ -107,6 +106,8 @@ function sceneProblems(story: CreatedStory): StoryProblem[] {
         // Walking on is an answer too.
       } else if (options.length === 1 || (options.length === 0 && !say)) found.push('needs-answers')
       else if (!say && options.every(({ needs }) => needs)) found.push('all-locked')
+    } else if (after.kind !== 'go') {
+      if (!after.prompt) found.push('empty-text')
     }
     if (targets.some((target) => target !== FINISH && !byId.has(target))) {
       found.push('missing-target')
@@ -150,9 +151,13 @@ function unknownNames(story: CreatedStory): StoryProblem[] {
     waysOut(scene).every(
       ({ change = {}, needs }) => Object.keys(change).every((id) => meters.has(id)) && knows(needs),
     ) &&
-    (scene.after.kind === 'go' ||
+    (scene.after.kind !== 'ask' ||
       !scene.after.say ||
-      (scene.after.say.to !== 'you' && cast.has(scene.after.say.to)))
+      (scene.after.say.to !== 'you' && cast.has(scene.after.say.to))) &&
+    (scene.after.kind !== 'evidence' ||
+      ((!scene.after.targetWho ||
+        (scene.after.targetWho !== 'you' && cast.has(scene.after.targetWho))) &&
+        scene.after.matches.every(({ itemId }) => things.has(itemId))))
   return [
     ...(story.helper === 'you' || (story.helper && !cast.has(story.helper))
       ? [{ id: 'story' }]
@@ -202,7 +207,11 @@ function endingProblems({ endings }: CreatedStory): StoryProblem[] {
 function itemProblems(story: CreatedStory): StoryProblem[] {
   const given = new Set([
     ...story.scenes.flatMap(dealsIn).flatMap(({ gives }) => gives ?? []),
-    ...thingsIn(story).flatMap(({ hidden }) => hidden?.gives ?? []),
+    ...thingsIn(story).flatMap(({ hidden, action }) => [
+      ...(hidden?.gives ? [hidden.gives] : []),
+      ...(action?.gives ? [action.gives] : []),
+    ]),
+    ...(story.items ?? []).flatMap(({ action }) => (action?.gives ? [action.gives] : [])),
   ])
   return (story.items ?? []).flatMap(({ id, name }): StoryProblem[] => [
     ...(name ? [] : [{ code: 'empty-text' as const, at: id }]),

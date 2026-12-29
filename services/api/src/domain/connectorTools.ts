@@ -16,7 +16,7 @@ import {
 import type { Skill } from '@ep/scenarios'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
-import { codeError } from './effectCode.ts'
+import { codeError, rigCodeError, widgetCodeError } from './effectCode.ts'
 import { MAKING_TOOLS, type MakingToolName, type Workshop } from './making.ts'
 import { type PictureShelf, thingJob } from './pictureLibrary.ts'
 
@@ -56,10 +56,18 @@ export interface AppWorkshop extends Pick<Workshop, 'drawRules' | 'clipRules'> {
 export class NoEditsLeftError extends Error {}
 export class NoRoomLeftError extends Error {}
 
+export interface MakingIdempotencyStore {
+  getResult(user: string, key: string): Promise<{ text: string; isError: boolean } | null>
+  saveResult(user: string, key: string, answer: { text: string; isError: boolean }): Promise<void>
+}
+
 interface ConnectorOptions {
   desk: StoryDesk
   /** Nothing when nothing can be drawn or filmed here. */
   workshop?: AppWorkshop | undefined
+  /** Distributed idempotency cache (Redis-backed in prod) to prevent multi-instance double-charges. */
+  idempotencyStore?: MakingIdempotencyStore | undefined
+  idempotencyUser?: string | undefined
   canEdit: boolean
   instructions: string
   skills: Record<SkillId, Skill>
@@ -217,7 +225,13 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
         spendingAnEdit(async () => {
           const { has: hasPicture } = await desk.shelf()
           const result = await desk.change(story_id, (story) =>
-            runStoryTool(story, name, change, { hasPicture, codeError, jobOf: thingJob }),
+            runStoryTool(story, name, change, {
+              hasPicture,
+              codeError,
+              rigCodeError,
+              widgetCodeError,
+              jobOf: thingJob,
+            }),
           )
           if (!result) return refuse(NOT_FOUND)
           if (!result.ok) return refuse(`not done: ${result.why}`)
@@ -266,7 +280,13 @@ function addManyChanges(server: McpServer, { desk }: ConnectorOptions) {
         let refused: ReturnType<typeof runSteps>['refused'] = []
         let done: StoryChange[] = []
         const result = await desk.change(story_id, (story) => {
-          const ran = runSteps(story, steps, { hasPicture, codeError, jobOf: thingJob })
+          const ran = runSteps(story, steps, {
+            hasPicture,
+            codeError,
+            rigCodeError,
+            widgetCodeError,
+            jobOf: thingJob,
+          })
           done = ran.done
           refused = ran.refused
           const [change] = done.slice(-1)
@@ -337,7 +357,12 @@ function addTranslationTool(server: McpServer, { desk }: ConnectorOptions) {
   )
 }
 
-function addMakingTools(server: McpServer, workshop: AppWorkshop) {
+function addMakingTools(
+  server: McpServer,
+  workshop: AppWorkshop,
+  distributedStore?: MakingIdempotencyStore,
+  distributedUser?: string,
+) {
   const { drawRules, clipRules } = workshop
   const pictures = drawRules.models
     .map(
@@ -377,20 +402,29 @@ function addMakingTools(server: McpServer, workshop: AppWorkshop) {
       }) => {
         if (idempotency_key) {
           const cacheKey = `${name}:${idempotency_key}`
-          const hit = makingIdemCache.get(cacheKey)
-          if (hit && hit.expiresAt > Date.now()) {
-            return answered(hit.result)
+          if (distributedStore && distributedUser) {
+            const remoteHit = await distributedStore.getResult(distributedUser, `idem:${cacheKey}`)
+            if (remoteHit) return answered(remoteHit)
+          } else {
+            const hit = makingIdemCache.get(cacheKey)
+            if (hit && hit.expiresAt > Date.now()) {
+              return answered(hit.result)
+            }
           }
           const result = await workshop.place(name, wanted, model)
           if (!result.isError) {
-            if (makingIdemCache.size >= MAKING_IDEM_MAX_ENTRIES) {
-              const oldest = makingIdemCache.keys().next().value
-              if (oldest) makingIdemCache.delete(oldest)
+            if (distributedStore && distributedUser) {
+              await distributedStore.saveResult(distributedUser, `idem:${cacheKey}`, result)
+            } else {
+              if (makingIdemCache.size >= MAKING_IDEM_MAX_ENTRIES) {
+                const oldest = makingIdemCache.keys().next().value
+                if (oldest) makingIdemCache.delete(oldest)
+              }
+              makingIdemCache.set(cacheKey, {
+                expiresAt: Date.now() + MAKING_IDEM_TTL_MS,
+                result,
+              })
             }
-            makingIdemCache.set(cacheKey, {
-              expiresAt: Date.now() + MAKING_IDEM_TTL_MS,
-              result,
-            })
           }
           return answered(result)
         }
@@ -421,6 +455,8 @@ export function connectorServer(options: ConnectorOptions): McpServer {
     addManyChanges(server, options)
     addTranslationTool(server, options)
   }
-  if (options.canEdit && options.workshop) addMakingTools(server, options.workshop)
+  if (options.canEdit && options.workshop) {
+    addMakingTools(server, options.workshop, options.idempotencyStore, options.idempotencyUser)
+  }
   return server
 }

@@ -940,15 +940,26 @@ export class RoomPubSubHub {
   }
 
   async close(): Promise<void> {
-    this.closed = true
-    for (const bucket of this.bursts.values()) {
+    const flushPromises: Promise<void>[] = []
+    for (const [key, bucket] of [...this.bursts.entries()]) {
       clearTimeout(bucket.timer)
+      flushPromises.push(this.flushBurst(key))
     }
-    this.bursts.clear()
+    const voteEvents: Array<{ code: string; event: Extract<SSEEvent, { type: 'vote.updated' }> }> =
+      []
     for (const bucket of this.voteBuckets.values()) {
       clearTimeout(bucket.timer)
+      voteEvents.push({ code: bucket.roomCode, event: bucket.event })
     }
     this.voteBuckets.clear()
+    voteEvents.sort((a, b) => a.event.seq - b.event.seq)
+    for (const item of voteEvents) {
+      this.dispatchEvent(item.code, item.event)
+    }
+    if (flushPromises.length > 0) {
+      await Promise.allSettled(flushPromises)
+    }
+    this.closed = true
     for (const listeners of this.rooms.values()) {
       for (const sub of [...listeners]) {
         try {
@@ -979,12 +990,18 @@ export type CommitTransitionResult =
 export class RedisRoomStore {
   private readonly redis: Redis
   private readonly logger?: Logger
+  private readonly onDeadlineScheduled?: (roomCode: string, deadlineMs: number) => void
   private sabotageScriptSha: Promise<string> | null = null
   readonly recordingUploads: RecordingUploadStorage
 
-  constructor(redis: Redis, logger?: Logger) {
+  constructor(
+    redis: Redis,
+    logger?: Logger,
+    opts?: { onDeadlineScheduled?: (roomCode: string, deadlineMs: number) => void },
+  ) {
     this.redis = redis
     this.logger = logger
+    this.onDeadlineScheduled = opts?.onDeadlineScheduled
     this.recordingUploads = new RecordingUploadStorage(redis)
   }
 
@@ -1159,6 +1176,9 @@ export class RedisRoomStore {
     )
     const res = Number(rawRes)
     if (res > 0) {
+      if (deadlineMs !== null && this.onDeadlineScheduled) {
+        this.onDeadlineScheduled(validNext.code, deadlineMs)
+      }
       return {
         status: 'ok',
         snapshot: { ...validNext, seq: res },

@@ -537,18 +537,17 @@ function encodeRfc3986(value: string): string {
   )
 }
 
-export function buildGcsV4SignedUrl(params: {
+function buildGcsV4SigningComponents(params: {
   method: 'PUT' | 'GET' | 'HEAD'
   bucket: string
   objectKey: string
   signerEmail: string
-  privateKeyPem: string
   expiresSeconds: number
   contentType?: string
   contentLengthRange?: string
   createOnly?: boolean
   now?: Date
-}): string {
+}): { host: string; encodedPath: string; canonicalQuery: string; stringToSign: string } {
   const segments = params.objectKey.split('/')
   if (segments.some((seg) => !seg || seg === '.' || seg === '..')) {
     throw new AppError(400, 'BAD_REQUEST')
@@ -596,12 +595,152 @@ export function buildGcsV4SignedUrl(params: {
   const stringToSign = ['GOOG4-RSA-SHA256', iso, credentialScope, sha256Hex(canonicalRequest)].join(
     '\n',
   )
+  return { host, encodedPath, canonicalQuery, stringToSign }
+}
 
+export function buildGcsV4SignedUrl(params: {
+  method: 'PUT' | 'GET' | 'HEAD'
+  bucket: string
+  objectKey: string
+  signerEmail: string
+  privateKeyPem: string
+  expiresSeconds: number
+  contentType?: string
+  contentLengthRange?: string
+  createOnly?: boolean
+  now?: Date
+}): string {
+  const { host, encodedPath, canonicalQuery, stringToSign } = buildGcsV4SigningComponents(params)
   const signer = createSign('RSA-SHA256')
   signer.update(stringToSign)
   const signature = signer.sign(params.privateKeyPem, 'hex')
 
   return `https://${host}${encodedPath}?${canonicalQuery}&X-Goog-Signature=${signature}`
+}
+
+const METADATA_IAM_TOKEN_URL =
+  'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token?scopes=https://www.googleapis.com/auth/iam'
+
+let cachedIamToken: { value: string; expiresAtMs: number } | null = null
+
+async function signBlobViaIam(
+  signerEmail: string,
+  stringToSign: string,
+  fetchFn: typeof fetch,
+): Promise<string> {
+  const nowMs = Date.now()
+  let token = cachedIamToken && nowMs < cachedIamToken.expiresAtMs ? cachedIamToken.value : null
+  if (!token) {
+    const tokenRes = await fetchFn(METADATA_IAM_TOKEN_URL, {
+      headers: { 'Metadata-Flavor': 'Google' },
+      signal: AbortSignal.timeout(2_500),
+    })
+    if (!tokenRes.ok) {
+      throw new AppError(503, 'INTERNAL_ERROR')
+    }
+    const body = (await tokenRes.json()) as { access_token?: unknown; expires_in?: unknown }
+    if (typeof body.access_token !== 'string' || !body.access_token.trim()) {
+      throw new AppError(503, 'INTERNAL_ERROR')
+    }
+    token = body.access_token
+    const ttlSec =
+      typeof body.expires_in === 'number' && Number.isFinite(body.expires_in)
+        ? body.expires_in
+        : 300
+    const safeTtlMs = Math.max(0, (ttlSec - 60) * 1_000)
+    if (safeTtlMs > 0) cachedIamToken = { value: token, expiresAtMs: nowMs + safeTtlMs }
+  }
+
+  const endpoint = `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${encodeURIComponent(signerEmail)}:signBlob`
+  const signRes = await fetchFn(endpoint, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ payload: Buffer.from(stringToSign, 'utf8').toString('base64') }),
+    signal: AbortSignal.timeout(4_000),
+  })
+  if (!signRes.ok) {
+    throw new AppError(503, 'INTERNAL_ERROR')
+  }
+  const signed = (await signRes.json()) as { signedBlob?: unknown }
+  if (typeof signed.signedBlob !== 'string' || !signed.signedBlob) {
+    throw new AppError(503, 'INTERNAL_ERROR')
+  }
+  return Buffer.from(signed.signedBlob, 'base64').toString('hex')
+}
+
+export async function buildGcsV4SignedUrlAsync(params: {
+  method: 'PUT' | 'GET' | 'HEAD'
+  bucket: string
+  objectKey: string
+  signerEmail: string
+  privateKeyPem?: string | undefined
+  expiresSeconds: number
+  contentType?: string
+  contentLengthRange?: string
+  createOnly?: boolean
+  now?: Date
+  fetchFn?: typeof fetch
+}): Promise<string> {
+  if (params.privateKeyPem) {
+    return buildGcsV4SignedUrl({
+      ...params,
+      privateKeyPem: params.privateKeyPem.replace(/\\n/g, '\n'),
+    })
+  }
+  const { host, encodedPath, canonicalQuery, stringToSign } = buildGcsV4SigningComponents(params)
+  const signature = await signBlobViaIam(params.signerEmail, stringToSign, params.fetchFn ?? fetch)
+  return `https://${host}${encodedPath}?${canonicalQuery}&X-Goog-Signature=${signature}`
+}
+
+export async function createAudioUploadPlanAsync(params: {
+  roomCode: string
+  seat: number
+  turnId: string
+  contentType: AllowedAudioMime
+  sizeBytes: number
+  nodeEnv: 'development' | 'test' | 'production'
+  appOrigin: string
+  roomTokenSecret: string
+  gcsBucket?: string
+  gcsSignerEmail?: string
+  gcsPrivateKeyPem?: string
+  createOnly?: boolean
+  now?: Date
+  fetchFn?: typeof fetch
+}) {
+  if (params.gcsBucket && params.gcsSignerEmail && !params.gcsPrivateKeyPem) {
+    const code = RoomCode.parse(params.roomCode)
+    const ext = ALLOWED_AUDIO_MIMES[params.contentType]
+    const objectKey = StorageObjectKey.parse(
+      `rooms/${code}/s${params.seat}-${params.turnId}.${ext}`,
+    )
+    const putTtl = UPLOAD_PUT_TTL_SECONDS
+    const lengthRange = `0,${MAX_AUDIO_CLIP_BYTES}`
+    const putUrl = await buildGcsV4SignedUrlAsync({
+      method: 'PUT',
+      bucket: params.gcsBucket,
+      objectKey,
+      signerEmail: params.gcsSignerEmail,
+      expiresSeconds: putTtl,
+      contentType: params.contentType,
+      contentLengthRange: lengthRange,
+      createOnly: params.createOnly,
+      now: params.now,
+      fetchFn: params.fetchFn,
+    })
+    return {
+      storageMode: 'gcs-v4' as const,
+      objectKey,
+      putUrl,
+      headers: {
+        'Content-Type': params.contentType,
+        'x-goog-content-length-range': lengthRange,
+        ...(params.createOnly ? { 'x-goog-if-generation-match': '0' } : {}),
+      },
+      expiresInSeconds: putTtl,
+    }
+  }
+  return createAudioUploadPlan(params)
 }
 
 export function createAudioUploadPlan(params: {

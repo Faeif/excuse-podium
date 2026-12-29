@@ -18,18 +18,10 @@ spec:
     failureThreshold: 3
     replicas: 2
   triggers:
-    - type: redis-streams
-      metadata:
-        stream: ep:turns:stream
-        consumerGroup: ep-workers
-        pendingEntriesCount: "8"
-        activationPendingEntriesCount: "1"
-      authenticationRef:
-        name: ep-worker-redis-trigger-auth
     - type: redis
       metadata:
         listName: ep:turns:queue
-        listLength: "8"
+        listLength: "4"
         activationListLength: "1"
       authenticationRef:
         name: ep-worker-redis-trigger-auth

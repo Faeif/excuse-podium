@@ -16,6 +16,7 @@ from worker.contracts import (
     TurnScoreBreakdownContract,
 )
 from worker.llm.adapters import LLMClient, create_llm_client
+from worker.llm.circuit_breaker import DegradationController, ProviderCircuitBreaker
 from worker.llm.fanout import run_cast_fanout
 from worker.llm.schema import (
     JUDGE_TASTES,
@@ -113,6 +114,7 @@ class TurnPipeline:
         tts_client: TTSClient | None = None,
         audio_uploader: AudioStorageUploader | None = None,
         transcriber: ClipTranscriber | None = None,
+        degradation_controller: DegradationController | None = None,
         *,
         use_process_pool: bool = True,
         max_cpu_workers: int = 2,
@@ -123,6 +125,7 @@ class TurnPipeline:
         self._tts = tts_client or create_tts_client(settings)
         self._audio_uploader = audio_uploader
         self._transcriber = transcriber
+        self._degradation = degradation_controller or DegradationController()
         self._max_cpu_workers = max_cpu_workers
         self._pool: ProcessPoolExecutor | None = None
         self._pool_lock = threading.Lock()
@@ -222,8 +225,10 @@ class TurnPipeline:
         if pool is not None and cpu_future is not None:
             try:
                 cpu_eval = cpu_future.result(timeout=5.0)
-            except BrokenProcessPool:
-                logger.warning("process pool broken on result; recreating pool and running inline")
+            except (BrokenProcessPool, TimeoutError):
+                logger.warning(
+                    "process pool broken or timed out on result; recreating pool and running inline"
+                )
                 self._replace_pool(pool)
                 cpu_eval = evaluate_turn_cpu_job(*cpu_args)
         else:
@@ -315,16 +320,28 @@ class TurnPipeline:
                     )
             return reply.cast_id, None
 
+        # Evaluate AI Degradation Ladder (L0 normal -> L1 skip TTS -> L2 deterministic)
+        breaker = getattr(self._llm, "_primary_breaker", None)
+        state = getattr(breaker, "state", None)
+        state_str = state.value if hasattr(state, "value") else str(state)
+        is_open = isinstance(breaker, ProviderCircuitBreaker) and state_str == "open"
+        open_breakers = 1 if is_open else 0
+        degradation_policy = self._degradation.evaluate(
+            open_breakers=open_breakers,
+            total_breakers=2 if isinstance(breaker, ProviderCircuitBreaker) else 0,
+        )
+
         # Synthesize all cast voices in parallel so every judge speaks without tripling latency.
         persisted_tts_by_cast: dict[str, str | None] = {}
-        with ThreadPoolExecutor(max_workers=max(1, len(cast_replies))) as tts_pool:
-            tts_futures = [tts_pool.submit(_synth_and_upload, r) for r in cast_replies]
-            for fut in tts_futures:
-                try:
-                    cid, key = fut.result()
-                    persisted_tts_by_cast[cid] = key
-                except Exception:
-                    logger.warning("parallel cast tts task failed", exc_info=True)
+        if degradation_policy.use_tts:
+            with ThreadPoolExecutor(max_workers=max(1, len(cast_replies))) as tts_pool:
+                tts_futures = [tts_pool.submit(_synth_and_upload, r) for r in cast_replies]
+                for fut in tts_futures:
+                    try:
+                        cid, key = fut.result()
+                        persisted_tts_by_cast[cid] = key
+                    except Exception:
+                        logger.warning("parallel cast tts task failed", exc_info=True)
         persisted_tts_key = persisted_tts_by_cast.get(lead_reply.cast_id)
 
         wire_replies: list[CastReplyWireContract] = []

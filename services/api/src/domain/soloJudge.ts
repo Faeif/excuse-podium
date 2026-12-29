@@ -26,6 +26,8 @@ const SoloReaction = z.object({
   tone: VoiceTone.nullish().catch(null),
   /** The written answer these words come closest to. */
   leansTo: z.number().int().min(0).nullish(),
+  /** For multi-outcome generalized `talk` nodes: id of the chosen outcome branch. */
+  outcomeId: z.string().max(40).nullish().catch(null),
   /** What they will hold against the player later. A note too long to keep is not worth the line. */
   remember: cleanSingleLineText(0, SOLO_MEMORY_LIMITS.fact).nullish().catch(null),
   /** Which of the deals they could make they make now. */
@@ -118,18 +120,38 @@ export function buildSoloJudgeMessages(prompt: AiPrompt, heard: InStory): AiMess
   const question = questionAt(findNode(story, nodeId))
   if (!question?.say) throw new RangeError(`${nodeId}: nobody listens here`)
   const { options, say } = question
-  const { to, believed } = say
-  const tag = `PLAYER_EXCUSE_${randomBytes(8).toString('hex')}`
+  const { to, believed, mode, goal, rubric, outcomes } = say
+  const isCustomMode = Boolean((mode && mode !== 'excuse') || goal || outcomes?.length)
+  const tag = `${isCustomMode ? 'PLAYER_INPUT' : 'PLAYER_EXCUSE'}_${randomBytes(8).toString('hex')}`
   const mark = (said: string) => `<${tag}>${said}</${tag}>`
   const listener = story.cast.find(({ id }) => id === to)
+  const modeGuidance = isCustomMode
+    ? [
+        `Interaction mode: ${mode ?? 'custom'}. Do NOT assume the player is making an excuse—judge strictly by the scene's goal and rubric.`,
+        ...(outcomes?.length
+          ? [
+              'When ready to decide, set `outcomeId` to the exact `id` of the matching entry in `outcomes`.',
+            ]
+          : []),
+      ]
+    : []
   return {
-    system: [...prompt.system, ...(story.rules ? [MADE_BY_A_PLAYER] : []), STATIC_NONCE_RULE].join(
-      '\n',
-    ),
+    system: [
+      ...prompt.system,
+      ...(story.rules ? [MADE_BY_A_PLAYER] : []),
+      ...modeGuidance,
+      STATIC_NONCE_RULE,
+    ].join('\n'),
     user: JSON.stringify({
       delimiterTag: tag,
       locale,
       story: story.title,
+      ...(mode && { interactionMode: mode }),
+      ...(goal && { sceneGoal: goal }),
+      ...(rubric && { judgeRubric: rubric }),
+      ...(outcomes?.length && {
+        outcomes: outcomes.map(({ id, label, when }) => ({ id, label, when })),
+      }),
       you: listener && {
         name: listener.name,
         toThePlayer: listener.relation,
@@ -137,7 +159,7 @@ export function buildSoloJudgeMessages(prompt: AiPrompt, heard: InStory): AiMess
         hiding: listener.secret,
       },
       scene: sceneBefore(heard),
-      choices: options.map(({ label }) => label),
+      choices: options.filter(({ hidden }) => !hidden).map(({ label }) => label),
       hopingFor: story.rules
         ? undefined
         : options.find(({ next }) => next === believed.next)?.label,
@@ -150,7 +172,7 @@ export function buildSoloJudgeMessages(prompt: AiPrompt, heard: InStory): AiMess
       mustDoubt,
       shown,
       couldGive: couldGive.length > 0 ? couldGive : undefined,
-      excuse: mark(excuse),
+      [isCustomMode ? 'playerInput' : 'excuse']: mark(excuse),
     }),
   }
 }

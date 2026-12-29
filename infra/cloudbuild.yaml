@@ -14,7 +14,8 @@ substitutions:
   _PUBSUB_TURNS_TOPIC: ""
   _PUBSUB_TURNS_PUSH_SUB: ""
   _MIN_INSTANCES: "0"
-  _MAX_INSTANCES: "4"
+  _MAX_INSTANCES: "8"
+  _WEB_MAX_INSTANCES: "4"
   _LLM_MODE: mock
   _VOICE_MODE: mock
   _LIVE_MODE: "off"
@@ -42,8 +43,6 @@ steps:
       - services/api/Dockerfile
       - -t
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}
-      - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:latest
       - .
     waitFor: ["-"]
 
@@ -56,8 +55,6 @@ steps:
       - apps/web/Dockerfile
       - -t
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}
-      - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:latest
       - .
     waitFor: ["-"]
 
@@ -70,8 +67,6 @@ steps:
       - services/worker/Dockerfile
       - -t
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${_TAG}
-      - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:latest
       - .
     waitFor: ["-"]
 
@@ -79,24 +74,21 @@ steps:
     name: gcr.io/cloud-builders/docker
     args:
       - push
-      - --all-tags
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}
     waitFor: [build-api]
 
   - id: push-web
     name: gcr.io/cloud-builders/docker
     args:
       - push
-      - --all-tags
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}
     waitFor: [build-web]
 
   - id: push-worker
     name: gcr.io/cloud-builders/docker
     args:
       - push
-      - --all-tags
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${_TAG}
     waitFor: [build-worker]
 
   # Goes first: an older worker rejects the turns a newer API sends.
@@ -197,13 +189,17 @@ steps:
       - pipefail
       - -c
       - |
-        if [ "${_TAG}" = "prod" ] && gcloud run jobs describe "ep-db-snapshot" --region="${_REGION}" >/dev/null 2>&1; then
-          echo "[DR] Taking pre-migration PostgreSQL snapshot (ep-db-snapshot -> GCS db-snapshots)..."
-          gcloud run jobs execute "ep-db-snapshot" \
-            --region="${_REGION}" \
-            --update-env-vars="SNAPSHOT_LABEL=pre-migrate-${_TAG}-${SHORT_SHA:-manual}" \
-            --wait
-        fi
+        case "${_TAG}" in
+          prod*)
+            if gcloud run jobs describe "ep-db-snapshot" --region="${_REGION}" >/dev/null 2>&1; then
+              echo "[DR] Taking pre-migration PostgreSQL snapshot (ep-db-snapshot -> GCS db-snapshots)..."
+              gcloud run jobs execute "ep-db-snapshot" \
+                --region="${_REGION}" \
+                --update-env-vars="SNAPSHOT_LABEL=pre-migrate-${_TAG}-${SHORT_SHA:-manual}" \
+                --wait
+            fi
+            ;;
+        esac
         has_secret() {
           gcloud secrets versions describe latest --secret="$$1" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'
         }
@@ -242,9 +238,15 @@ steps:
           gcloud secrets versions describe latest --secret="$$1" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'
         }
         SECRETS="DATABASE_URL=${_DATABASE_SECRET}:latest,REDIS_URL=${_REDIS_SECRET}:latest,BETTER_AUTH_SECRET=BETTER_AUTH_SECRET:latest,ROOM_TOKEN_SECRET=ROOM_TOKEN_SECRET:latest"
-        ENV_VARS="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},STORY_VOICE_BUCKET=${PROJECT_ID}-story-voices,GCS_TTS_BUCKET=${PROJECT_ID}-audio-clips,APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},LIVE_MODE=${_LIVE_MODE},CREATE_MODE=${_CREATE_MODE},PLAY_MODES=${_PLAY_MODES},STORY_REVIEWERS=${_STORY_REVIEWERS},MAX_SSE_PER_IP=${_MAX_SSE_PER_IP},SSE_VOTE_COALESCE_MS=${_SSE_VOTE_COALESCE_MS},SSE_SHED_REACT_THRESHOLD=${_SSE_SHED_REACT_THRESHOLD}"
+        ENV_VARS="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},STORY_VOICE_BUCKET=${PROJECT_ID}-story-voices,GCS_TTS_BUCKET=${PROJECT_ID}-audio-clips,GCS_AUDIO_BUCKET=${PROJECT_ID}-audio-clips,GCS_SIGNER_EMAIL=${_API_SA}@${PROJECT_ID}.iam.gserviceaccount.com,MAX_INSTANCES=${_MAX_INSTANCES},APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},LIVE_MODE=${_LIVE_MODE},CREATE_MODE=${_CREATE_MODE},PLAY_MODES=${_PLAY_MODES},STORY_REVIEWERS=${_STORY_REVIEWERS},MAX_SSE_PER_IP=${_MAX_SSE_PER_IP},SSE_VOTE_COALESCE_MS=${_SSE_VOTE_COALESCE_MS},SSE_SHED_REACT_THRESHOLD=${_SSE_SHED_REACT_THRESHOLD}"
         if [ -n "${_PUBSUB_TURNS_TOPIC}" ]; then
           ENV_VARS="$${ENV_VARS},PUBSUB_TURNS_TOPIC=${_PUBSUB_TURNS_TOPIC}"
+        fi
+        if [ -n "${_WORKER_HTTP_SERVICE}" ]; then
+          WORKER_HTTP_URL=$$(gcloud run services describe "${_WORKER_HTTP_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
+          if [ -n "$${WORKER_HTTP_URL}" ]; then
+            ENV_VARS="$${ENV_VARS},CLOUD_TASKS_QUEUE=ep-fsm-ticks,CLOUD_TASKS_LOCATION=${_REGION},WORKER_TICK_URL=$${WORKER_HTTP_URL}/tasks/tick,WORKER_TICK_SA_EMAIL=${_WORKER_SA}@${PROJECT_ID}.iam.gserviceaccount.com"
+          fi
         fi
         if has_secret "GOOGLE_CLIENT_ID" && has_secret "GOOGLE_CLIENT_SECRET"; then
           SECRETS="$${SECRETS},GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID:latest,GOOGLE_CLIENT_SECRET=GOOGLE_CLIENT_SECRET:latest"
@@ -324,6 +326,25 @@ steps:
           fi
           gcloud run services update-traffic "${_API_SERVICE}" --region="${_REGION}" --to-latest
         fi
+        API_LIVE_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='value(status.url)')
+        PUSH_SUB="push-notifications-${_API_SERVICE}-push"
+        if [ -n "$${API_LIVE_URL}" ] && gcloud pubsub topics describe "push-notifications" --project="${PROJECT_ID}" >/dev/null 2>&1; then
+          if gcloud pubsub subscriptions describe "$${PUSH_SUB}" --project="${PROJECT_ID}" >/dev/null 2>&1; then
+            gcloud pubsub subscriptions modify-push-config "$${PUSH_SUB}" \
+              --project="${PROJECT_ID}" \
+              --push-endpoint="$${API_LIVE_URL}/api/internal/push/dispatch" \
+              --push-auth-service-account="${_API_SA}@${PROJECT_ID}.iam.gserviceaccount.com" || echo "WARN: push sub update skipped"
+          else
+            gcloud pubsub subscriptions create "$${PUSH_SUB}" \
+              --project="${PROJECT_ID}" \
+              --topic="push-notifications" \
+              --push-endpoint="$${API_LIVE_URL}/api/internal/push/dispatch" \
+              --push-auth-service-account="${_API_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
+              --ack-deadline=30 \
+              --min-retry-delay=5s \
+              --max-retry-delay=60s || echo "WARN: push sub create skipped"
+          fi
+        fi
     waitFor: [push-api, deploy-worker, deploy-worker-http, run-migrations]
 
   - id: deploy-web-and-wire-origin
@@ -359,9 +380,9 @@ steps:
           --concurrency=250 \
           --timeout=3600 \
           --min-instances="${_MIN_INSTANCES}" \
-          --max-instances="${_MAX_INSTANCES}" \
+          --max-instances="${_WEB_MAX_INSTANCES}" \
           $${TRAFFIC_FLAGS} \
-          --update-env-vars="API_UPSTREAM=$${API_URL},CANONICAL_HOST=$${CANONICAL_HOST}" \
+          --update-env-vars="API_UPSTREAM=$${API_URL},CANONICAL_HOST=$${CANONICAL_HOST},MAX_SSE_PER_IP=${_MAX_SSE_PER_IP}" \
           $${WEB_SECRETS_ARGS[@]+"$${WEB_SECRETS_ARGS[@]}"}
         if [ -n "$${EXISTING_WEB_URL}" ]; then
           CANARY_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='yaml(status.traffic)' | awk '/^-/{if(t=="canary"&&u!=""){print u;exit};t="";u=""} /tag:/{t=$$2} /url:/{u=$$2} END{if(t=="canary"&&u!="")print u}')

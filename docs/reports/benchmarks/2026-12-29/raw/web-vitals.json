@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-29T17:55:09.916Z",
+  "url": "https://ep-web-stg-766whykjgq-as.a.run.app",
+  "vitals": {
+    "title": "Excuse Podium",
+    "ttfbMs": 602,
+    "fcpMs": 2776,
+    "domContentLoadedMs": 1550,
+    "loadEventMs": 1550,
+    "resourceCount": 88,
+    "jsTransferKb": 345,
+    "totalTransferKb": 1868
+  },
+  "consoleErrorCount": 0,
+  "consoleErrors": []
+}

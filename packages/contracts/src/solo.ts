@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActorVisual, StageVisual } from './actorVisual.ts'
 import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
 import {
   CatalogCastMember,
@@ -8,6 +9,8 @@ import {
   CatalogEpisode,
   CatalogRelationshipSpec,
 } from './catalog.ts'
+import { StoryDevice } from './device.ts'
+import { AnswerChallenge, TALK_MODES } from './interaction.ts'
 import { HeldItem, ITEM_LIMITS } from './item.ts'
 import { OldLieShape, ToldBefore } from './oldLie.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
@@ -17,6 +20,7 @@ import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { AnswerTone, Staging, VoiceStaging } from './staging.ts'
 import { EndingKeepsake } from './storyExtras.ts'
+import { StoryTheme } from './storyTheme.ts'
 import { PlacedThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -288,7 +292,37 @@ export const SoloTurnRequest = z
         .object({
           kind: z.literal('choice'),
           state: SoloState,
-          option: z.number().int().min(0).max(3),
+          option: z.number().int().min(0).max(7),
+        })
+        .strict(),
+      /** Uses an active item action from the player's bag. */
+      z.object({ kind: z.literal('use-item'), state: SoloState, item: Slug }).strict(),
+      /** Submits a deterministic text/passcode answer for an `input` challenge. */
+      z
+        .object({
+          kind: z.literal('input'),
+          state: SoloState,
+          text: z.string().trim().min(1).max(80),
+          triesUsed: z.number().int().min(1).max(5).optional(),
+        })
+        .strict(),
+      /** Submits a numeric value for a `slider` challenge. */
+      z
+        .object({
+          kind: z.literal('slider'),
+          state: SoloState,
+          value: z.number().min(-10_000).max(10_000),
+        })
+        .strict(),
+      /** Presents a held item/evidence for an `evidence` challenge. */
+      z.object({ kind: z.literal('evidence'), state: SoloState, item: Slug }).strict(),
+      /** Reports the finished outcome of a sandboxed `minigame` challenge. */
+      z
+        .object({
+          kind: z.literal('minigame'),
+          state: SoloState,
+          outcome: z.enum(['great', 'win', 'lose']),
+          score: z.number().min(0).max(1000).optional(),
         })
         .strict(),
       /** Gives, takes, swaps or buys something. */
@@ -417,6 +451,7 @@ const SoloBeat = z
       .object({
         name: z.string(),
         backdrop: AssetId,
+        stageVisual: StageVisual.optional(),
         things: z.array(PlacedThing).max(THING_LIMITS.inScene).optional(),
         dark: z.literal(true).optional(),
       })
@@ -443,10 +478,20 @@ export const SOLO_DOUBT_REASONS = ['banned-word', 'too-short', 'no-word', 'not-c
 export const SoloTurnResponse = z
   .object({
     title: z.string(),
+    theme: StoryTheme.optional(),
     state: SoloState,
     act: z.object({ now: z.number().int().min(1), total: z.number().int().min(1) }).strict(),
     cast: z
-      .array(z.object({ id: Slug, name: z.string(), portrait: AssetId }).strict())
+      .array(
+        z
+          .object({
+            id: Slug,
+            name: z.string(),
+            portrait: AssetId,
+            visual: ActorVisual.optional(),
+          })
+          .strict(),
+      )
       .max(MAX_CAST),
     meters: z.array(
       z
@@ -476,6 +521,8 @@ export const SoloTurnResponse = z
     passed: z.object({ got: HeldItem.optional(), gave: HeldItem.optional() }).strict().optional(),
     /** What is on the phones among these things, by the id of the thing. */
     phones: z.record(Slug, StoryPhone).optional(),
+    /** Interactive devices (terminal, dossier, recorder, scanner, custom, phone) by item/thing id. */
+    devices: z.record(Slug, StoryDevice).optional(),
     /** What somebody just made a note of, to hold against the player later. */
     noted: SoloMemory.optional(),
     asked: AskedBefore.optional(),
@@ -508,6 +555,9 @@ export const SoloTurnResponse = z
         .object({
           kind: z.literal('answer'),
           prompt: z.string(),
+          timerSec: z.number().int().min(5).max(120).optional(),
+          timeoutIndex: z.number().int().min(0).optional(),
+          challenge: AnswerChallenge.optional(),
           options: z
             .array(
               z
@@ -515,6 +565,7 @@ export const SoloTurnResponse = z
                   index: z.number().int(),
                   label: z.string(),
                   tone: AnswerTone.optional(),
+                  watchers: z.array(Slug).max(3).optional(),
                   /** What has to be found in this place first. */
                   missing: z.array(Slug).optional(),
                   /** Which meters this answer moves, by their place in `meters`. Not which way. */
@@ -522,7 +573,7 @@ export const SoloTurnResponse = z
                 })
                 .strict(),
             )
-            .max(4),
+            .max(8),
           deals: z
             .array(
               z
@@ -568,6 +619,8 @@ export const SoloTurnResponse = z
               to: z.string(),
               /** Their id among the cast. */
               id: Slug.optional(),
+              mode: z.enum(TALK_MODES).optional(),
+              goal: z.string().optional(),
               must: z.array(z.object({ word: z.string(), used: z.boolean() }).strict()),
               banned: z.array(z.string()),
               maxChars: z.number().int().positive(),

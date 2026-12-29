@@ -209,3 +209,45 @@ def test_http_worker_pubsub_push_and_tasks_tick():
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_http_worker_nacks_on_retryable_failure_and_lock_contention():
+    from worker.consumer import TurnLockContentionError, TurnProcessingError
+
+    mode = {"error": "processing"}
+
+    class FailingConsumer:
+        def process_raw_payload(self, raw_payload: str | bytes) -> object:
+            return self.process_push_payload(raw_payload)
+
+        def process_push_payload(self, raw_payload: str | bytes) -> object:
+            if mode["error"] == "lock":
+                raise TurnLockContentionError("locked")
+            raise TurnProcessingError("transient llm outage")
+
+    class DummyTicker:
+        def tick_once(self) -> list[object]:
+            return []
+
+    handler_cls = make_worker_http_handler(consumer=FailingConsumer(), ticker=DummyTicker())
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler_cls)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        base = f"http://127.0.0.1:{port}"
+        encoded = base64.b64encode(_sample_turn().model_dump_json().encode("utf-8")).decode("ascii")
+
+        res_err = httpx.post(f"{base}/pubsub/turn", json={"message": {"data": encoded}})
+        assert res_err.status_code == 500
+
+        mode["error"] = "lock"
+        res_lock = httpx.post(f"{base}/pubsub/turn", json={"message": {"data": encoded}})
+        assert res_lock.status_code == 409
+
+        # Permanently malformed envelope still returns 204 to prevent infinite poison-envelope loop
+        res_bad = httpx.post(f"{base}/pubsub/turn", json={"bad": True})
+        assert res_bad.status_code == 204
+    finally:
+        server.shutdown()
+        server.server_close()

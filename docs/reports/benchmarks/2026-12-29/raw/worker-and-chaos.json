@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-29T17:46:46.223Z",
+  "project": "excuse-podium-sda-240229",
+  "topic": "excuse-turns-stg",
+  "workerUrl": "https://ep-worker-http-stg-766whykjgq-as.a.run.app",
+  "burstScaleOut": {
+    "burstSize": 20,
+    "publishedMessageIds": 20,
+    "publishBatchMs": 618,
+    "recentPushDeliveries": 21,
+    "pushStatusCounts": {
+      "204": 21
+    },
+    "workerLatencyP50Ms": 119,
+    "workerLatencyP95Ms": 5365,
+    "workerLatencyMaxMs": 5601
+  },
+  "fsmTickOidc": {
+    "taskName": "projects/excuse-podium-sda-240229/locations/asia-southeast1/queues/ep-fsm-ticks/tasks/6335479717889104915",
+    "tasksTickStatus": 200,
+    "tasksTickMs": 5.27,
+    "oidcServiceAccount": "sa-ep-worker@excuse-podium-sda-240229.iam.gserviceaccount.com",
+    "pass": true
+  },
+  "chaosPoisonNack": {
+    "malformedPubSubEntries": [
+      {
+        "httpRequest": {
+          "latency": "0.008359862s",
+          "status": 204
+        },
+        "timestamp": "2026-12-29T17:48:45.943787Z"
+      }
+    ],
+    "malformedEnvelopeStatus": 204,
+    "malformedEnvelopeAckedNoLoop": true,
+    "transientRetryDlqVerifiedByUnitTest": "services/worker/tests/test_pr8_storage_and_http.py::test_http_worker_nacks_on_retryable_failure_and_lock_contention (409 lock contention, 500 transient -> Pub/Sub 5x retry -> DLQ)",
+    "pass": true
+  }
+}

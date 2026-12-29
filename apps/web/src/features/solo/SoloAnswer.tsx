@@ -12,6 +12,7 @@ import {
   type ToneChoiceAccent,
   ToneChoiceCard,
 } from '../../ui/index.ts'
+import { ChallengePanel, CountdownBar } from './ChallengeControls.tsx'
 import { Deals } from './Deals.tsx'
 import { Earshot, type Whispering } from './Earshot.tsx'
 import { EvidenceRow } from './EvidenceRow.tsx'
@@ -45,6 +46,10 @@ interface SoloAnswerProps {
   onListening: (listening: boolean) => void
   onPick: (option: number) => void
   onSay: (text: string, spoken: boolean, show?: string) => void
+  onInput?: (text: string, triesUsed: number) => void
+  onSlider?: (value: number) => void
+  onEvidence?: (itemId: string) => void
+  onMinigame?: (outcome: 'great' | 'win' | 'lose', score?: number) => void
   /** What the player has found so far. */
   evidence: readonly HeldItem[]
   /** What they hold up while they talk. */
@@ -67,6 +72,10 @@ export function SoloAnswer({
   sending,
   onPick,
   onSay,
+  onInput,
+  onSlider,
+  onEvidence,
+  onMinigame,
   evidence,
   shown,
   onShow,
@@ -80,7 +89,7 @@ export function SoloAnswer({
   ...talking
 }: SoloAnswerProps) {
   const { t } = useTranslation('solo')
-  const { say, prompt, options, deals, map } = answer
+  const { say, prompt, options, deals, map, timerSec, timeoutIndex, challenge } = answer
   const perform = useMoment()
   const [picked, setPicked] = useState<number>()
   return (
@@ -123,11 +132,31 @@ export function SoloAnswer({
         )
       }
     >
+      {timerSec && timeoutIndex !== undefined && (
+        <CountdownBar
+          seconds={timerSec}
+          paused={sending}
+          onExpire={() => {
+            if (!sending) onPick(timeoutIndex)
+          }}
+        />
+      )}
+      {challenge && (
+        <ChallengePanel
+          challenge={challenge}
+          evidence={evidence}
+          disabled={sending}
+          onInput={(text, tries) => onInput?.(text, tries)}
+          onSlider={(value) => onSlider?.(value)}
+          onEvidence={(itemId) => onEvidence?.(itemId)}
+          onMinigame={(outcome, score) => onMinigame?.(outcome, score)}
+        />
+      )}
       <ul
         data-options
         className="grid auto-cols-fr gap-1 empty:hidden sm:gap-1.5 md:grid-flow-col md:gap-2"
       >
-        {options.map(({ index, label, tone, missing, stirs = [] }, listIdx) => {
+        {options.map(({ index, label, tone, watchers, missing, stirs = [] }, listIdx) => {
           const isLocked = missing?.some((id) => evidence.every((thing) => thing.id !== id))
           return (
             <motion.li
@@ -154,7 +183,16 @@ export function SoloAnswer({
                   onPick(index)
                 }}
                 footer={
-                  !isLocked ? <Stirs moved={stirs.flatMap((at) => meters[at] ?? [])} /> : undefined
+                  !isLocked ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      {watchers && watchers.length > 0 && (
+                        <span className="rounded-pill bg-ink/80 px-1.5 py-0.5 text-caption text-marquee">
+                          👀 {watchers.length}
+                        </span>
+                      )}
+                      <Stirs moved={stirs.flatMap((at) => meters[at] ?? [])} />
+                    </span>
+                  ) : undefined
                 }
               >
                 {isLocked ? (

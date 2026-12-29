@@ -5,8 +5,9 @@ GCP_REGION ?= asia-southeast1
 GCP_ZONE ?= asia-southeast1-b
 PROXMOX_VM ?= my-proxmox-host
 MIN_INSTANCES ?= 0
-MAX_INSTANCES ?= 4
-WORKER_INSTANCES ?= 1
+MAX_INSTANCES ?= 8
+WEB_MAX_INSTANCES ?= 4
+WORKER_INSTANCES ?= 0
 PROD_WORKER_POOL ?=
 PROD_WORKER_INSTANCES ?= 0
 LLM_MODE ?= mock
@@ -61,20 +62,22 @@ deploy: ## Build and deploy API, Web, and Worker images via Cloud Build
 	  --config=infra/cloudbuild.yaml \
 	  --substitutions=_TAG="$$TAG",_MIN_INSTANCES="$(MIN_INSTANCES)",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)",_LIVE_MODE="$(LIVE_MODE)",_CREATE_MODE="$(CREATE_MODE)",_PLAY_MODES="$(PLAY_MODES)",_STORY_REVIEWERS="$(STORY_REVIEWERS)",_STRIPE_SECRET="$(STRIPE_SECRET)",_STRIPE_WEBHOOK_SECRET="$(STRIPE_WEBHOOK_SECRET)" .
 
-deploy-staging: ## Deploy isolated Staging services (web, API and worker; mock AI unless LLM_MODE=auto VOICE_MODE=soniox; Stripe test)
+deploy-staging: ## Deploy isolated Staging services (web, API and HTTP auto-scale worker; mock AI unless LLM_MODE=auto VOICE_MODE=soniox)
 	@TAG="$$(git rev-parse --short HEAD)"; test -n "$$TAG" || { echo "ABORT: cannot resolve git short SHA"; exit 1; }; \
 	gcloud builds submit --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" \
+	  --service-account="projects/$(GCP_PROJECT)/serviceAccounts/sa-ep-cloudbuild@$(GCP_PROJECT).iam.gserviceaccount.com" \
 	  --config=infra/cloudbuild.yaml \
-	  --substitutions=_TAG="stg-$$TAG",_API_SERVICE="ep-api-stg",_WEB_SERVICE="ep-web-stg",_WORKER_POOL="ep-worker-stg",_WORKER_INSTANCES="$(WORKER_INSTANCES)",_MIN_INSTANCES="0",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)",_LIVE_MODE="off",_CREATE_MODE="on",_PLAY_MODES="$(PLAY_MODES)",_STORY_REVIEWERS="$(STORY_REVIEWERS)",_STRIPE_SECRET="STRIPE_SECRET_KEY",_STRIPE_WEBHOOK_SECRET="STRIPE_WEBHOOK_SECRET" .
+	  --substitutions=_TAG="stg-$$TAG",_API_SERVICE="ep-api-stg",_WEB_SERVICE="ep-web-stg",_WORKER_POOL="ep-worker-stg",_WORKER_INSTANCES="$(WORKER_INSTANCES)",_WORKER_HTTP_SERVICE="ep-worker-http-stg",_WORKER_HTTP_MAX_INSTANCES="6",_PUBSUB_TURNS_TOPIC="excuse-turns-stg",_PUBSUB_TURNS_PUSH_SUB="excuse-turns-stg-http-push",_MIN_INSTANCES="0",_MAX_INSTANCES="6",_WEB_MAX_INSTANCES="4",_MAX_SSE_PER_IP="200",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)",_LIVE_MODE="$(LIVE_MODE)",_CREATE_MODE="on",_PLAY_MODES="$(PLAY_MODES)",_STORY_REVIEWERS="$(STORY_REVIEWERS)",_STRIPE_SECRET="STRIPE_SECRET_KEY",_STRIPE_WEBHOOK_SECRET="STRIPE_WEBHOOK_SECRET" .
 
 staging-worker: ## Turn the staging game worker on or off (it costs money while on): make staging-worker WORKER_INSTANCES=0
 	gcloud run worker-pools update ep-worker-stg --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" --instances="$(WORKER_INSTANCES)"
 
-deploy-prod: ## Deploy Production services (ep-api + ep-web; set PROD_WORKER_POOL=ep-worker PROD_WORKER_INSTANCES=1 if Proxmox K3s is offline)
+deploy-prod: ## Deploy Production services (ep-web 0..4 + ep-api 0..8 + ep-worker-http 0..8 = 20 vCPU quota-aligned)
 	@TAG="$$(git rev-parse --short HEAD)"; test -n "$$TAG" || { echo "ABORT: cannot resolve git short SHA"; exit 1; }; \
 	gcloud builds submit --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" \
+	  --service-account="projects/$(GCP_PROJECT)/serviceAccounts/sa-ep-cloudbuild@$(GCP_PROJECT).iam.gserviceaccount.com" \
 	  --config=infra/cloudbuild.yaml \
-	  --substitutions=_TAG="prod-$$TAG",_API_SERVICE="ep-api",_WEB_SERVICE="ep-web",_WORKER_POOL="$(PROD_WORKER_POOL)",_WORKER_INSTANCES="$(PROD_WORKER_INSTANCES)",_MIN_INSTANCES="$(MIN_INSTANCES)",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="$(if $(filter mock,$(LLM_MODE)),auto,$(LLM_MODE))",_VOICE_MODE="$(if $(filter mock,$(VOICE_MODE)),soniox,$(VOICE_MODE))",_LIVE_MODE="$(LIVE_MODE)",_CREATE_MODE="$(CREATE_MODE)",_PLAY_MODES="$(PLAY_MODES)",_STORY_REVIEWERS="$(STORY_REVIEWERS)",_STRIPE_SECRET="$(STRIPE_SECRET)",_STRIPE_WEBHOOK_SECRET="$(STRIPE_WEBHOOK_SECRET)" .
+	  --substitutions=_TAG="prod-$$TAG",_API_SERVICE="ep-api",_WEB_SERVICE="ep-web",_WORKER_POOL="$(PROD_WORKER_POOL)",_WORKER_INSTANCES="$(PROD_WORKER_INSTANCES)",_WORKER_HTTP_SERVICE="ep-worker-http",_WORKER_HTTP_MAX_INSTANCES="8",_PUBSUB_TURNS_TOPIC="excuse-turns",_PUBSUB_TURNS_PUSH_SUB="excuse-turns-http-push",_MIN_INSTANCES="$(MIN_INSTANCES)",_MAX_INSTANCES="$(MAX_INSTANCES)",_WEB_MAX_INSTANCES="$(WEB_MAX_INSTANCES)",_MAX_SSE_PER_IP="300",_LLM_MODE="$(if $(filter mock,$(LLM_MODE)),auto,$(LLM_MODE))",_VOICE_MODE="$(if $(filter mock,$(VOICE_MODE)),soniox,$(VOICE_MODE))",_LIVE_MODE="$(LIVE_MODE)",_CREATE_MODE="$(CREATE_MODE)",_PLAY_MODES="$(PLAY_MODES)",_STORY_REVIEWERS="$(STORY_REVIEWERS)",_STRIPE_SECRET="STRIPE_LIVE_SECRET_KEY",_STRIPE_WEBHOOK_SECRET="STRIPE_LIVE_WEBHOOK_SECRET" .
 
 prod-worker: ## Turn the production Cloud Run worker pool on or off: make prod-worker PROD_WORKER_INSTANCES=0
 	gcloud run worker-pools update ep-worker --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" --instances="$(PROD_WORKER_INSTANCES)"

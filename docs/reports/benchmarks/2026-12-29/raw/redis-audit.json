@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-29T17:46:20Z",
+  "upstashConsoleScreenshot": {
+    "source": "docs/reports/benchmarks/2026-12-29/captures/upstash-console-live.jpg",
+    "plan": "Pay as You Go (upgraded after hitting 500K Free Tier wall)",
+    "totalCommands": 576000,
+    "writes": 218704,
+    "reads": 357393,
+    "bandwidthMb": 87,
+    "storageKb": 23,
+    "costUsd": 0.11
+  },
+  "rootCauses": [
+    {
+      "component": "services/worker/src/worker/storage.py (WorkerHeartbeat)",
+      "before": "2 x SET every 15s = 11,520 writes/day = 345,600 writes/month per idle ep-worker-stg instance",
+      "after": "Interval 15s -> 60s (4x reduction) AND ep-worker-stg scaled to 0 instances in favor of scale-to-zero ep-worker-http + Cloud Tasks ep-fsm-ticks (0 idle commands/day)"
+    },
+    {
+      "component": "services/api/src/app.ts + index.ts (perimeterGuard)",
+      "before": "2 x Redis EVALSHA on EVERY HTTP request including static public_read (/api/catalog, /api/cases, /api/voices, /api/config)",
+      "after": "Injected InMemoryRateLimiterStore as edgeRateLimiter for global:ip + public_read (0 Redis cmds per public read); distributed Redis limiter kept strictly for auth/write/realtime/billing"
+    },
+    {
+      "component": "Shared REDIS_URL across Production and Staging",
+      "before": "Staging load tests, worker heartbeats, and health probes consumed Production Upstash quota",
+      "after": "Isolated _REDIS_SECRET=REDIS_URL_STG parameter in infra/cloudbuild.yaml + separate benchmark Redis"
+    },
+    {
+      "component": "services/api/src/adapters/redis.ts (checkRedis)",
+      "before": "PING-only health probe returned false-green ok:true even when Upstash Free Tier rejected all GET/SET/EVALSHA with ERR max requests limit exceeded",
+      "after": "Added GET ep:healthz:probe alongside PING so /readyz fails fast on quota lockout"
+    }
+  ],
+  "afterIdleWorkerCmdsPerDayK": 0.0,
+  "afterRedisCmdsPerPublicRead": 0.0,
+  "measuredBenchDelta": {
+    "httpRequests": 172870,
+    "redisCommandsBefore": 152,
+    "redisCommandsAfter": 76305,
+    "redisCommandsDelta": 76153,
+    "cmdsPerHttpReq": 0.44,
+    "reductionVsUnoptimizedPct": 78.0
+  }
+}

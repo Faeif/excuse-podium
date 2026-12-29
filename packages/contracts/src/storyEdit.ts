@@ -4,6 +4,7 @@ import {
   type CreatedScene,
   type CreatedStory,
   FINISH,
+  firstNextOfAfter,
   optionsOf,
   type StoryCondition,
   type StoryDeal,
@@ -186,17 +187,62 @@ function mapOutcomes(
     const { next, ...changed } = change({ ...deal, next: deal.next ?? '' })
     return next ? { ...changed, next } : changed
   })
-  const { options, say } = after
-  return {
-    ...scene,
-    ...(deals && { deals }),
-    after: {
-      ...after,
-      options: options.map(change),
-      ...(say && {
-        say: { ...say, believed: change(say.believed), doubted: change(say.doubted) },
-      }),
-    },
+  const base = { ...scene, ...(deals && { deals }) }
+  switch (after.kind) {
+    case 'ask': {
+      const { options, say } = after
+      const timeoutNext = after.timeoutNext ? change({ next: after.timeoutNext }).next : undefined
+      return {
+        ...base,
+        after: {
+          ...after,
+          ...(timeoutNext && { timeoutNext }),
+          options: options.map(change),
+          ...(say && {
+            say: {
+              ...say,
+              ...(say.outcomes && { outcomes: say.outcomes.map(change) }),
+              believed: change(say.believed),
+              doubted: change(say.doubted),
+            },
+          }),
+        },
+      }
+    }
+    case 'evidence':
+      return {
+        ...base,
+        after: {
+          ...after,
+          matches: after.matches.map((match) => ({ ...match, outcome: change(match.outcome) })),
+          wrong: change(after.wrong),
+        },
+      }
+    case 'input':
+      return {
+        ...base,
+        after: { ...after, correct: change(after.correct), wrong: change(after.wrong) },
+      }
+    case 'slider':
+      return {
+        ...base,
+        after: {
+          ...after,
+          ranges: after.ranges.map((range) => ({ ...range, outcome: change(range.outcome) })),
+        },
+      }
+    case 'minigame':
+      return {
+        ...base,
+        after: {
+          ...after,
+          outcomes: {
+            ...(after.outcomes.great && { great: change(after.outcomes.great) }),
+            win: change(after.outcomes.win),
+            lose: change(after.outcomes.lose),
+          },
+        },
+      }
   }
 }
 
@@ -265,7 +311,7 @@ const mapConditions = (
     })),
   }),
   scenes: story.scenes.map((scene) =>
-    scene.after.kind === 'go'
+    scene.after.kind !== 'ask'
       ? scene
       : {
           ...scene,
@@ -393,8 +439,7 @@ export const removeScene =
     const scene = story.scenes.find((other) => other.id === id)
     if (!scene || story.scenes.length === 1) return story
     const { after } = scene
-    const onward =
-      after.kind === 'go' ? after.next : (after.options[0]?.next ?? after.say?.believed.next)
+    const onward = firstNextOfAfter(after)
     const next = onward && onward !== id ? onward : FINISH
     const scenes = story.scenes
       .filter((other) => other.id !== id)
@@ -444,8 +489,7 @@ export const removeThing =
       ),
     })
 
-const firstNext = ({ after }: CreatedScene) =>
-  after.kind === 'go' ? after.next : (after.options[0]?.next ?? after.say?.believed.next ?? FINISH)
+const firstNext = ({ after }: CreatedScene) => firstNextOfAfter(after)
 
 /** Switches between a scene that runs on and one where the player has to answer. */
 export const setAsks =

@@ -205,6 +205,9 @@ export class PostgresDmHistoryStore implements DmHistoryStore {
   }
 
   ensureSchema(): Promise<void> {
+    if (process.env.NODE_ENV === 'production') {
+      return Promise.resolve()
+    }
     if (!this.schemaReady) {
       this.schemaReady = (async () => {
         const alreadyHardened = await isTableRlsForced(this.pool, 'dm_messages').catch(() => false)

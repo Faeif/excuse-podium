@@ -104,6 +104,7 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
           openrouterFallbackModel: deps.env.OPENROUTER_FALLBACK_MODEL,
           voiceMode: deps.env.VOICE_MODE,
           sonioxApiKey: deps.env.SONIOX_API_KEY,
+          fetchFn: deps.fetchFn,
         }))
 
   app.post('/api/rooms/:code/livekit-token', async (c) => {

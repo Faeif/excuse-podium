@@ -34,7 +34,37 @@ export type PushRouteDeps = {
   dispatcher: WebPushDispatcher
   getAuthUserId?: (req: Request) => Promise<string | null>
   dispatchSecret?: string
+  expectedOidcEmail?: string
+  fetchFn?: typeof fetch
   rateLimiter?: RateLimiterStore | undefined
+}
+
+async function verifyGoogleOidcPushBearer(
+  authHeader: string | undefined,
+  expectedEmail: string,
+  fetchFn: typeof fetch,
+): Promise<boolean> {
+  if (!authHeader?.startsWith('Bearer ')) return false
+  const idToken = authHeader.slice('Bearer '.length).trim()
+  if (!idToken || idToken.length > 4096) return false
+  try {
+    const res = await fetchFn(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`,
+      { signal: AbortSignal.timeout(3_000) },
+    )
+    if (!res.ok) return false
+    const claims = (await res.json()) as {
+      email?: unknown
+      email_verified?: unknown
+    }
+    return (
+      typeof claims.email === 'string' &&
+      claims.email.toLowerCase() === expectedEmail.toLowerCase() &&
+      (claims.email_verified === true || claims.email_verified === 'true')
+    )
+  } catch {
+    return false
+  }
 }
 
 function secretsEqual(expected: string, provided: string): boolean {
@@ -188,11 +218,23 @@ export function registerPushRoutes<E extends { Variables: { requestId: string } 
     )
   })
 
-  // Internal Pub/Sub push receiver: validates shared secret via constant-time compare.
+  // Internal Pub/Sub push receiver: validates either Google OIDC Bearer JWT (native GCP Pub/Sub Push)
+  // or shared x-ep-push-secret via constant-time compare.
   app.post('/api/internal/push/dispatch', async (c) => {
-    if (!deps.dispatchSecret) throw new AppError(404, 'NOT_FOUND')
-    const provided = c.req.header('x-ep-push-secret') ?? ''
-    if (!provided || !secretsEqual(deps.dispatchSecret, provided)) {
+    if (!deps.dispatchSecret && !deps.expectedOidcEmail) throw new AppError(404, 'NOT_FOUND')
+    const providedSecret = c.req.header('x-ep-push-secret') ?? ''
+    const secretOk = Boolean(
+      deps.dispatchSecret && providedSecret && secretsEqual(deps.dispatchSecret, providedSecret),
+    )
+    const oidcOk =
+      !secretOk && deps.expectedOidcEmail
+        ? await verifyGoogleOidcPushBearer(
+            c.req.header('authorization'),
+            deps.expectedOidcEmail,
+            deps.fetchFn ?? fetch,
+          )
+        : false
+    if (!secretOk && !oidcOk) {
       throw new AppError(401, 'UNAUTHORIZED')
     }
 
