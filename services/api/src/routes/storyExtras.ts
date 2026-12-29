@@ -15,6 +15,8 @@ import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import type { Pool } from 'pg'
 import { z } from 'zod'
+import enSolo from '../../../../packages/i18n/messages/en/solo.json' with { type: 'json' }
+import thSolo from '../../../../packages/i18n/messages/th/solo.json' with { type: 'json' }
 import {
   InMemoryRateLimiterStore,
   type RateLimiterStore,
@@ -45,6 +47,15 @@ import type { Logger } from '../lib/logger.ts'
 const MAX_BODY_BYTES = 16 * 1024
 const MINUTE_MS = 60_000
 const HOUR_MS = 60 * MINUTE_MS
+
+const FALLBACK_COPY: Record<Locale, typeof thSolo.fallbacks> = {
+  th: thSolo.fallbacks,
+  en: enSolo.fallbacks,
+}
+
+function renderFallback(template: string, vars: Record<string, string>): string {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? '')
+}
 
 export interface StoryExtrasDeps {
   env: ApiEnv
@@ -159,11 +170,9 @@ export function registerStoryExtrasRoutes(
     const { view, nodeId } = loaded
 
     const resolved = await resolveStoryForExtras(pool, view.storyId, view.locale, view.version)
+    const fallbackCopy = FALLBACK_COPY[view.locale] ?? FALLBACK_COPY.th
     let believed = false
-    let replyText =
-      view.locale === 'en'
-        ? `Hmm... bold claim, ${responderName}, I'm still not convinced.`
-        : `หืม... กล้าพูดนะ ${responderName} แต่ยังไม่ค่อยเชื่อเท่าไหร่`
+    let replyText = renderFallback(fallbackCopy.challengeDoubt, { name: responderName })
 
     if (resolved) {
       const { story } = resolved
@@ -199,15 +208,9 @@ export function registerStoryExtrasRoutes(
       } else {
         believed = ruling.believed
         if (believed) {
-          replyText =
-            view.locale === 'en'
-              ? `Okay ${responderName}, that actually holds up. You're off the hook!`
-              : `เออ ฟังขึ้นแฮะ ${responderName} รอบนี้ยอมปล่อยผ่านก็ได้!`
+          replyText = renderFallback(fallbackCopy.challengeBelieved, { name: responderName })
         } else if (mustDoubt && ruling.word) {
-          replyText =
-            view.locale === 'en'
-              ? `Wait — did you just say “${ruling.word}”? Busted!`
-              : `เดี๋ยวนะ หลุดคำว่า “${ruling.word}” ออกมาเองเลย โป๊ะเต็มๆ!`
+          replyText = renderFallback(fallbackCopy.challengeBusted, { word: ruling.word })
         }
       }
     }
@@ -266,10 +269,8 @@ export function registerStoryExtrasRoutes(
     if (!thread) throw new AppError(404, 'NOT_FOUND')
 
     const resolved = await resolveStoryForExtras(pool, slug.data, locale)
-    let replyBody =
-      locale === 'en'
-        ? `Haha, classic you. Next time we meet in ${thread.storyTitle}, I'm watching closer.`
-        : `ฮั่นแน่ พูดเก่งเหมือนเดิมเลยนะ ไว้เจอกันรอบหน้าใน “${thread.storyTitle}” จะจับตาดูให้ดี!`
+    const inboxCopy = FALLBACK_COPY[locale] ?? FALLBACK_COPY.th
+    let replyBody = renderFallback(inboxCopy.inboxReply, { title: thread.storyTitle })
 
     if (resolved) {
       const { story } = resolved
