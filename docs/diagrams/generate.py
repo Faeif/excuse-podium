@@ -3075,8 +3075,8 @@ def build_cloud_overview() -> str:
             82,
             "gcs",
             "Cloud Storage (GCS)",
-            "Direct Signed PUT (1 MB)",
-            "Solo Voice/Art $0 Cache · 24h TTL",
+            "Signed PUT (1 MB) · DB Snapshots",
+            "story-voices Versioned · audio 24h",
         )
     )
     parts.append(
@@ -3115,9 +3115,9 @@ def build_cloud_overview() -> str:
             522,
             74,
             "gcp-fn",
-            "Cloud Build · Migrate Job · Secret Mgr · Cloud Fn Gen 2",
-            "26 SQL Auto-Migrate · Canary Gate · Artifact Registry · Trivy 0/0 · Terraform 95+",
-            "ops-fn v3: GCS Monthly Dedupe (0.48s) · Budget Guardrail · GCE VM Auto-Stop",
+            "Cloud Build · Migrate · Snapshot · Cloud Fn Gen 2",
+            "Pre-Migrate & Nightly DB Snapshot (Write-Only GCS) · Canary Gate · Trivy 0/0",
+            "ops-fn v3: Dedupe 0.48s · Budget Guardrail · 5 Least-Privilege SAs · Terraform 100+",
             accent=EDGE_SAFETY,
             badge="FINOPS",
         )
@@ -3207,7 +3207,7 @@ def build_cloud_overview() -> str:
     parts.append(embed_color_icon("terraform", 34, 526, 20))
     parts.append(
         '<text x="64" y="540" class="f-bar-w">'
-        "Terraform IaC (95+ Resources · Gated Cloud CDN/Armor) · 4 IAM SAs · k6 534 VU (0% 5xx) · Prod Burst p95 368.6 ms · Verified 0→7 Auto-Scale (&lt;9s)"
+        "Terraform IaC (100+ Resources · Gated Cloud CDN/Armor) · 5 IAM SAs (Write-Only DR) · k6 534 VU (0% 5xx) · Prod Burst p95 368.6 ms · 0→7 Scale (&lt;9s)"
         "</text>"
     )
 

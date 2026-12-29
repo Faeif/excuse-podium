@@ -1,4 +1,4 @@
-.PHONY: setup doctor dev check ci e2e audit shots merge deploy deploy-staging staging-worker deploy-prod prod-worker deploy-ops-fn vm-up vm-down cost-check loadtest
+.PHONY: setup doctor dev check ci e2e audit shots merge deploy deploy-staging staging-worker deploy-prod prod-worker deploy-ops-fn db-snapshot db-snapshot-list vm-up vm-down cost-check loadtest
 
 GCP_PROJECT ?= excuse-podium-sda-240229
 GCP_REGION ?= asia-southeast1
@@ -81,6 +81,12 @@ prod-worker: ## Turn the production Cloud Run worker pool on or off: make prod-w
 
 deploy-ops-fn: ## Deploy Cloud Functions Gen 2 (ep-ops-billing-alert & ep-ops-game-ended)
 	GCP_PROJECT="$(GCP_PROJECT)" GCP_REGION="$(GCP_REGION)" GCP_ZONE="$(GCP_ZONE)" PROXMOX_VM="$(PROXMOX_VM)" services/ops-fn/deploy.sh
+
+db-snapshot: ## Trigger an on-demand cross-provider PostgreSQL snapshot (Neon -> GCS write-only db-snapshots)
+	gcloud run jobs execute ep-db-snapshot --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" --update-env-vars="SNAPSHOT_LABEL=manual" --wait
+
+db-snapshot-list: ## List immutable PostgreSQL snapshots & SHA256 manifests in GCS
+	gcloud storage ls -l "gs://$(GCP_PROJECT)-db-snapshots/**"
 
 vm-up: ## Start Proxmox GCE VM when rehearsing (requires GCP_PROJECT; run make vm-down after!)
 	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }
