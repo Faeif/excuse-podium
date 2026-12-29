@@ -635,8 +635,8 @@ def build_software_engines() -> str:
             92,
             "gcs",
             "GCS & External APIs",
-            "GCS 24h Audio TTL",
-            "OpenRouter · Soniox · Stripe",
+            "24h Audio + TTS Offload",
+            "OpenRouter · Soniox · VAPID",
         )
     )
     parts.append(
@@ -647,8 +647,8 @@ def build_software_engines() -> str:
             92,
             "gcp-fn",
             "Ops & Budget Guard",
-            "Pub/Sub → Cloud Fn Gen 2",
-            "฿1,000 VM Stop · Discord",
+            "Cloud Fn Gen 2 v3 (3-Ch)",
+            "฿1,000 VM Stop · Dedupe",
             accent=EDGE_SAFETY,
             badge="CAP ฿1K",
         )
@@ -741,7 +741,7 @@ def build_software_engines() -> str:
     parts.append(
         '<text x="88" y="591" class="f-leg">'
         '<tspan class="f-leg-b">Shared Monorepo Foundation (packages/*):</tspan> '
-        "Zod ↔ Pydantic v2 Contracts · 5 Stages / 33 Scenarios JSON · TH/EN i18n · Design Tokens · Terraform IaC · 11-Gate CI + k6 200 VU"
+        "Zod ↔ Pydantic v2 · Lazy i18n · RLS CI Gate (26 migrations) · W3C traceparent · Terraform IaC · 11-Gate CI + k6 534 VU"
         "</text>"
     )
 
@@ -842,9 +842,9 @@ def build_cloud_deployment() -> str:
             234,
             82,
             "gcp-run",
-            "Cloud Run API",
+            "Cloud Run API & Web",
             "Hono Node 24 · Scale 0..N",
-            "Built-in GFE HTTPS + SSE",
+            "Auto-Migrate Job · Web Push",
             accent=EDGE_CRIT,
         )
     )
@@ -856,7 +856,7 @@ def build_cloud_deployment() -> str:
             82,
             "gcs",
             "Cloud Storage (GCS)",
-            "Private Audio Bucket",
+            "Audio & TTS Offload Bucket",
             "24h Auto-Delete (No Soft Del)",
         )
     )
@@ -867,9 +867,9 @@ def build_cloud_deployment() -> str:
             234,
             108,
             "gcp-fn",
-            "Pub/Sub + Ops Function",
-            "Cloud Function Gen 2 (Python)",
-            "฿1,000 VM Auto-Stop · Discord",
+            "Pub/Sub + Ops Function v3",
+            "Cloud Fn Gen 2 · Cloud Build CD",
+            "฿1K Stop · 3-Ch Discord Dedupe",
             accent=EDGE_SAFETY,
             badge="CAP ฿1K",
         )
@@ -970,9 +970,9 @@ def build_cloud_deployment() -> str:
             242,
             82,
             "kubernetes",
-            "K3s Worker Cluster",
-            "Python 3.12 · HPA 1..6 Pods",
-            "Docker Compose Fallback",
+            "K3s / Cloud Run Worker",
+            "Python 3.12 · KEDA 1..12 Pods",
+            "24/7 HTTP Push · AI Circuit Breaker",
             accent=EDGE_CRIT,
         )
     )
@@ -998,8 +998,8 @@ def build_cloud_deployment() -> str:
             108,
             "terraform",
             "Terraform & FinOps",
-            "3 Least-Privilege IAM SAs",
-            "22:00 Nightly Stop · GLB Flag",
+            "4 Least-Privilege IAM SAs",
+            "22:00 Nightly Stop · CDN/LB Flags",
             dashed=True,
             badge="IaC",
         )
@@ -1117,7 +1117,7 @@ def build_cloud_deployment() -> str:
     )
     parts.append(
         '<text x="62" y="485" class="f-sub2">'
-        "3 Least-Privilege IAM Service Accounts (API / Worker / Ops) · Env-Configured Datastore Failover (Zero Code Changes) · Optional External Cloud LB Flag"
+        "4 Least-Privilege IAM SAs (API / Worker / Ops / CloudBuild) · Auto-Migrate Job · Env-Configured Datastore Failover · Optional CDN/LB Flags"
         "</text>"
     )
     parts.append(
@@ -1676,7 +1676,7 @@ def build_security_flow() -> str:
     parts.append(
         '<text x="90" y="230" class="f-leg">'
         '<tspan class="f-leg-b">Infrastructure Hygiene:</tspan> '
-        "3 Least-Privilege IAM Service Accounts · GCP Secret Manager · gitleaks 200-Commit Scan · Strict CSP / HSTS · Trivy Image Scan"
+        "4 Least-Privilege IAM Service Accounts · FORCE RLS CI Gate (26 migrations) · Secret Manager (VAPID) · Strict CSP · Trivy 0/0"
         "</text>"
     )
 

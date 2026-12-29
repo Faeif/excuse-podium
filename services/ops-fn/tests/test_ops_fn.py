@@ -309,3 +309,77 @@ def test_requirements_excludes_local_dot_for_buildpacks_cache_safety() -> None:
 
     req_lines = (Path(__file__).resolve().parents[1] / "requirements.txt").read_text().splitlines()
     assert "." not in [line.strip() for line in req_lines]
+
+
+def test_billing_alert_dedupes_repeated_monthly_milestones_and_escalates() -> None:
+    from datetime import UTC, datetime
+
+    class MemStore:
+        def __init__(self) -> None:
+            self.data: dict[str, float] = {}
+
+        def get_last_threshold(self, key: str) -> float | None:
+            return self.data.get(key)
+
+        def set_last_threshold(self, key: str, threshold: float) -> None:
+            self.data[key] = threshold
+
+    sent: list[dict[str, object]] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(req.content.decode()))
+        return httpx.Response(204)
+
+    store = MemStore()
+    now = datetime(2026, 12, 29, 4, 0, tzinfo=UTC)
+    payload_50 = encode(
+        {
+            "budgetDisplayName": "sda-excuse-podium-1000thb-cap",
+            "costAmount": 581.34,
+            "budgetAmount": 1000.0,
+            "currencyCode": "THB",
+            "alertThresholdExceeded": 0.5,
+        }
+    )
+    payload_80 = encode(
+        {
+            "budgetDisplayName": "sda-excuse-podium-1000thb-cap",
+            "costAmount": 812.0,
+            "budgetAmount": 1000.0,
+            "currencyCode": "THB",
+            "alertThresholdExceeded": 0.8,
+        }
+    )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        r1 = handle_billing_alert(
+            payload_50,
+            discord_webhook_url=VALID_WEBHOOK,
+            stop_vm=lambda: None,
+            http_client=client,
+            milestone_store=store,
+            now_utc=now,
+        )
+        # Repeat 25-min GCP ping at same 50% tier -> suppressed!
+        r2 = handle_billing_alert(
+            payload_50,
+            discord_webhook_url=VALID_WEBHOOK,
+            stop_vm=lambda: None,
+            http_client=client,
+            milestone_store=store,
+            now_utc=now,
+        )
+        # Escalation to 80% tier -> sent once!
+        r3 = handle_billing_alert(
+            payload_80,
+            discord_webhook_url=VALID_WEBHOOK,
+            stop_vm=lambda: None,
+            http_client=client,
+            milestone_store=store,
+            now_utc=now,
+        )
+
+    assert r1.discord_sent is True and r1.skipped is False
+    assert r2.discord_sent is False and r2.skipped is True
+    assert r3.discord_sent is True and r3.skipped is False
+    assert len(sent) == 2

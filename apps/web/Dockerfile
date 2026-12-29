@@ -34,8 +34,9 @@ USER 101
 ENV PORT=8080
 ENV API_UPSTREAM=http://127.0.0.1:3001
 ENV INTERNAL_PROXY_SECRET=""
-# Restrict envsubst to parsed upstream vars, proxy secret, and PORT so Nginx runtime variables ($uri, $host, etc.) stay intact
-ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM_SCHEME|API_UPSTREAM_HOST|API_UPSTREAM_SNI|INTERNAL_PROXY_SECRET|PORT)$"
+ENV CANONICAL_HOST=""
+# Restrict envsubst to parsed upstream vars, proxy secret, canonical host, and PORT so Nginx runtime variables ($uri, $host, etc.) stay intact
+ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM_SCHEME|API_UPSTREAM_HOST|API_UPSTREAM_SNI|INTERNAL_PROXY_SECRET|CANONICAL_HOST|CANONICAL_REDIRECT_DEFAULT|PORT)$"
 
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 
@@ -102,7 +103,20 @@ case "${INTERNAL_PROXY_SECRET:-}" in
     ;;
 esac
 
-export API_UPSTREAM_SCHEME API_UPSTREAM_HOST API_UPSTREAM_SNI
+case "${CANONICAL_HOST:-}" in
+  "")
+    CANONICAL_REDIRECT_DEFAULT="0"
+    ;;
+  *[!A-Za-z0-9.-]*)
+    echo "ERROR: invalid CANONICAL_HOST: ${CANONICAL_HOST}" >&2
+    exit 1
+    ;;
+  *)
+    CANONICAL_REDIRECT_DEFAULT="1"
+    ;;
+esac
+
+export API_UPSTREAM_SCHEME API_UPSTREAM_HOST API_UPSTREAM_SNI CANONICAL_HOST CANONICAL_REDIRECT_DEFAULT
 EOF
 
 COPY <<'EOF' /etc/nginx/templates/default.conf.template
@@ -116,6 +130,16 @@ upstream ep_api {
 map $http_x_forwarded_proto $ep_forwarded_proto {
   default $http_x_forwarded_proto;
   ""      $scheme;
+}
+
+# Redirect secondary Cloud Run deterministic URLs (*-202924409610.asia-southeast1.run.app) to the
+# canonical OAuth/cookie origin on browser page routes (never on /api, /readyz, /healthz, or canary).
+map $http_host $ep_needs_canonical_redirect {
+  default ${CANONICAL_REDIRECT_DEFAULT};
+  "${CANONICAL_HOST}" 0;
+  ~^canary--- 0;
+  ~^localhost(:[0-9]+)?$ 0;
+  ~^127\.0\.0\.1(:[0-9]+)?$ 0;
 }
 
 # Cloud Run appends the visitor's address last; without it every visitor shares one rate limit.
@@ -310,6 +334,9 @@ server {
   }
 
   location / {
+    if ($ep_needs_canonical_redirect = 1) {
+      return 301 https://${CANONICAL_HOST}$request_uri;
+    }
     try_files $uri $uri/ /index.html;
   }
 }
