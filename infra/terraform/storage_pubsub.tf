@@ -48,7 +48,7 @@ resource "google_storage_bucket_iam_member" "api_audio_rw" {
 
 resource "google_storage_bucket_iam_member" "worker_audio_read" {
   bucket = google_storage_bucket.audio_clips.name
-  role   = "roles/storage.objectViewer"
+  role   = "roles/storage.objectUser"
   member = "serviceAccount:${google_service_account.worker.email}"
 }
 
