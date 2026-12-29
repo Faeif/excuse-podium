@@ -74,6 +74,13 @@ resource "google_storage_bucket_iam_member" "api_story_voices_rw" {
   member = "serviceAccount:${google_service_account.api.email}"
 }
 
+# Persistent monthly billing-milestone state for ops-fn (prevents 25-min GCP budget Discord spam)
+resource "google_storage_bucket_iam_member" "ops_fn_billing_state_rw" {
+  bucket = google_storage_bucket.story_voices.name
+  role   = "roles/storage.objectUser"
+  member = "serviceAccount:${google_service_account.ops_fn.email}"
+}
+
 # Pub/Sub topics with 1-day retention cap (FinOps Layer 3)
 resource "google_pubsub_topic" "turns" {
   project                    = var.project_id

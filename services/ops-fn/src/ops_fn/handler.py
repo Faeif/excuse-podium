@@ -2,11 +2,13 @@ import base64
 import binascii
 import json
 import logging
+import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Literal
-from urllib.parse import urlparse
+from datetime import UTC, datetime
+from typing import Literal, Protocol
+from urllib.parse import quote, urlparse
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
@@ -14,7 +16,11 @@ from pydantic import BaseModel, ConfigDict, Field
 logger = logging.getLogger("ops_fn")
 
 DISCORD_TIMEOUT_S = 5.0
+GCS_STATE_TIMEOUT_S = 3.0
 DEFAULT_DEDUPE_COOLDOWN_S = 300.0
+_METADATA_AUTH_ENDPOINT = (
+    "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
+)
 _ALLOWED_DISCORD_HOSTS = frozenset(
     {"discord.com", "discordapp.com", "ptb.discord.com", "canary.discord.com"}
 )
@@ -127,6 +133,92 @@ class AlertDedupeCache:
         return True
 
 
+class BillingMilestoneStore(Protocol):
+    def get_last_threshold(self, key: str) -> float | None: ...
+    def set_last_threshold(self, key: str, threshold: float) -> None: ...
+
+
+class GcsBillingMilestoneStore:
+    """Persists monthly notified budget thresholds in GCS so 25-min GCP budget pings never spam."""
+
+    def __init__(
+        self,
+        bucket: str,
+        *,
+        prefix: str = "ops-fn/billing-milestones",
+        http_client: httpx.Client | None = None,
+    ) -> None:
+        self._bucket = bucket.strip()
+        self._prefix = prefix.strip("/")
+        self._http_client = http_client
+
+    def _object_name(self, key: str) -> str:
+        safe = re.sub(r"[^a-zA-Z0-9._-]+", "-", key).strip("-") or "default"
+        return f"{self._prefix}/{safe}.json"
+
+    def _access_token(self, client: httpx.Client) -> str:
+        res = client.get(
+            _METADATA_AUTH_ENDPOINT,
+            headers={"Metadata-Flavor": "Google"},
+            timeout=GCS_STATE_TIMEOUT_S,
+        )
+        res.raise_for_status()
+        token = res.json().get("access_token")
+        if not isinstance(token, str) or not token:
+            raise RuntimeError("missing metadata access_token")
+        return token
+
+    def get_last_threshold(self, key: str) -> float | None:
+        if not self._bucket:
+            return None
+        owns = self._http_client is None
+        client = self._http_client or httpx.Client(timeout=GCS_STATE_TIMEOUT_S)
+        try:
+            token = self._access_token(client)
+            obj = quote(self._object_name(key), safe="")
+            url = f"https://storage.googleapis.com/storage/v1/b/{self._bucket}/o/{obj}?alt=media"
+            res = client.get(url, headers={"Authorization": f"Bearer {token}"})
+            if res.status_code == 404:
+                return None
+            res.raise_for_status()
+            val = res.json().get("last_threshold")
+            return float(val) if isinstance(val, int | float) else None
+        except Exception:
+            logger.warning("failed reading GCS billing milestone state", exc_info=True)
+            return None
+        finally:
+            if owns:
+                client.close()
+
+    def set_last_threshold(self, key: str, threshold: float) -> None:
+        if not self._bucket:
+            return
+        owns = self._http_client is None
+        client = self._http_client or httpx.Client(timeout=GCS_STATE_TIMEOUT_S)
+        try:
+            token = self._access_token(client)
+            obj = quote(self._object_name(key), safe="")
+            url = (
+                f"https://storage.googleapis.com/upload/storage/v1/b/{self._bucket}/o"
+                f"?uploadType=media&name={obj}"
+            )
+            body = json.dumps({"last_threshold": threshold}).encode("utf-8")
+            res = client.post(
+                url,
+                content=body,
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "Content-Type": "application/json",
+                },
+            )
+            res.raise_for_status()
+        except Exception:
+            logger.warning("failed writing GCS billing milestone state", exc_info=True)
+        finally:
+            if owns:
+                client.close()
+
+
 def validate_discord_webhook_url(url: str) -> str:
     """Block SSRF by permitting only official HTTPS Discord webhook URLs with no port/userinfo."""
     cleaned = url.strip()
@@ -200,8 +292,10 @@ def handle_billing_alert(
     stop_vm: Callable[[], None],
     vm_name: str = "my-proxmox-host",
     http_client: httpx.Client | None = None,
+    milestone_store: BillingMilestoneStore | None = None,
+    now_utc: datetime | None = None,
 ) -> BudgetActionResult:
-    """Process GCP Billing Budget Pub/Sub notification; skip $0 chatter, stop VM at >= 100% cap."""
+    """Process GCP Billing Budget Pub/Sub notification; alert once per monthly milestone."""
     payload = decode_pubsub_json(encoded_pubsub_data)
     note = BillingNotification.model_validate(payload)
     pct = round((note.cost_amount / note.budget_amount) * 100.0, 1)
@@ -214,6 +308,11 @@ def handle_billing_alert(
         return BudgetActionResult(
             percent_used=pct, vm_stopped=False, discord_sent=False, skipped=True
         )
+
+    month = (now_utc or datetime.now(UTC)).strftime("%Y-%m")
+    budget_key = f"{note.budget_display_name}-{month}"
+    current_tier = 1.0 if breached_cap else float(note.alert_threshold_exceeded or 0.0)
+    last_tier = milestone_store.get_last_threshold(budget_key) if milestone_store else None
 
     if breached_cap:
         logger.error(
@@ -235,20 +334,43 @@ def handle_billing_alert(
                 logger.exception("failed sending kill-switch failure alert to Discord")
             raise
 
+        if last_tier is not None and last_tier >= 1.0:
+            return BudgetActionResult(
+                percent_used=pct, vm_stopped=True, discord_sent=False, skipped=True
+            )
+
         msg = (
             f"🚨 **FINOPS KILL-SWITCH TRIGGERED** (`{note.budget_display_name}`)\n"
             f"Spend: **{note.cost_amount:.2f} / {note.budget_amount:.2f} {note.currency_code}** "
             f"({pct}%)\nAction: Stopped VM `{vm_name}` automatically."
         )
         sent = _post_discord(discord_webhook_url, msg, http_client=http_client)
+        if sent and milestone_store is not None:
+            milestone_store.set_last_threshold(budget_key, 1.0)
         return BudgetActionResult(percent_used=pct, vm_stopped=True, discord_sent=sent)
 
+    if last_tier is not None and current_tier <= last_tier:
+        logger.info(
+            "skipping duplicate monthly budget milestone alert",
+            extra={
+                "budget": note.budget_display_name,
+                "tier": current_tier,
+                "last_tier": last_tier,
+            },
+        )
+        return BudgetActionResult(
+            percent_used=pct, vm_stopped=False, discord_sent=False, skipped=True
+        )
+
+    tier_pct = int(round(current_tier * 100))
     msg = (
-        f"⚠️ **FinOps Budget Alert** (`{note.budget_display_name}`)\n"
+        f"⚠️ **FinOps Budget Alert ({tier_pct}% Milestone)** (`{note.budget_display_name}`)\n"
         f"Spend: **{note.cost_amount:.2f} / {note.budget_amount:.2f} {note.currency_code}** "
-        f"({pct}%)"
+        f"({pct}%) · Alerted once for this milestone in `{month}`."
     )
     sent = _post_discord(discord_webhook_url, msg, http_client=http_client)
+    if sent and milestone_store is not None:
+        milestone_store.set_last_threshold(budget_key, current_tier)
     return BudgetActionResult(percent_used=pct, vm_stopped=False, discord_sent=sent)
 
 

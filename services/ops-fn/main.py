@@ -13,6 +13,7 @@ from cloudevents.http import CloudEvent  # noqa: E402
 
 from ops_fn.handler import (  # noqa: E402
     AlertDedupeCache,
+    GcsBillingMilestoneStore,
     handle_billing_alert,
     handle_daily_digest,
     handle_game_ended,
@@ -21,6 +22,11 @@ from ops_fn.handler import (  # noqa: E402
 )
 
 _DEDUPE_CACHE = AlertDedupeCache()
+_BILLING_STORE = (
+    GcsBillingMilestoneStore(os.environ["BILLING_STATE_BUCKET"])
+    if os.environ.get("BILLING_STATE_BUCKET")
+    else None
+)
 
 
 def _stop_proxmox_vm() -> None:
@@ -45,6 +51,7 @@ def billing_alert(cloud_event: CloudEvent) -> None:
         discord_webhook_url=webhook,
         stop_vm=_stop_proxmox_vm,
         vm_name=os.environ.get("PROXMOX_VM", "my-proxmox-host"),
+        milestone_store=_BILLING_STORE,
     )
 
 
