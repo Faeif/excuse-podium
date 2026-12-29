@@ -518,5 +518,11 @@
       "sus": "SUS!",
       "cheer": "SAVE IT!"
     }
+  },
+  "fallbacks": {
+    "challengeDoubt": "Hmm... bold claim, {{name}}, I'm still not convinced.",
+    "challengeBelieved": "Okay {{name}}, that actually holds up. You're off the hook!",
+    "challengeBusted": "Wait — did you just say “{{word}}”? Busted!",
+    "inboxReply": "Haha, classic you. Next time we meet in {{title}}, I'm watching closer."
   }
 }

@@ -6,13 +6,20 @@ import pytest
 from pydantic import ValidationError
 
 from ops_fn.handler import (
+    AlertDedupeCache,
     decode_pubsub_json,
     handle_billing_alert,
+    handle_daily_digest,
     handle_game_ended,
+    handle_moderation_alert,
+    handle_ops_alert,
     validate_discord_webhook_url,
 )
 
 VALID_WEBHOOK = "https://discord.com/api/webhooks/123456789/abcdef_token"
+CRITICAL_WEBHOOK = "https://discord.com/api/webhooks/111/critical_token"
+OPS_WEBHOOK = "https://discord.com/api/webhooks/222/ops_token"
+MOD_WEBHOOK = "https://discord.com/api/webhooks/333/mod_token"
 
 
 def encode(obj: dict[str, object]) -> str:
@@ -177,3 +184,128 @@ def test_entrypoint_does_not_eagerly_import_compute_v1() -> None:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert "google.cloud.compute_v1" not in sys.modules
+
+
+def test_ops_alert_routes_by_severity_and_deduplicates_within_cooldown() -> None:
+    sent: list[tuple[str, dict[str, object]]] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        sent.append((str(req.url), json.loads(req.content.decode())))
+        return httpx.Response(204)
+
+    now = [100.0]
+    dedupe = AlertDedupeCache(cooldown_s=300.0, clock=lambda: now[0])
+    crit_payload = encode(
+        {
+            "severity": "critical",
+            "service": "ep-worker",
+            "env": "prod",
+            "title": "AI Degradation -> LEVEL 1",
+            "metric": "Gemini 429 = 34%",
+            "impact": "42 active rooms",
+            "auto_action": "Circuit breaker opened 60s",
+            "runbook_cmd": "kubectl get pods -l app=ep-worker",
+            "trace_url": "https://console.cloud.google.com/traces/list",
+            "dedupe_key": "ai-degrade:prod",
+        }
+    )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        assert (
+            handle_ops_alert(
+                crit_payload,
+                critical_webhook_url=CRITICAL_WEBHOOK,
+                ops_webhook_url=OPS_WEBHOOK,
+                dedupe=dedupe,
+                http_client=client,
+            )
+            is True
+        )
+        # Duplicate inside 300s cooldown is suppressed
+        assert (
+            handle_ops_alert(
+                crit_payload,
+                critical_webhook_url=CRITICAL_WEBHOOK,
+                ops_webhook_url=OPS_WEBHOOK,
+                dedupe=dedupe,
+                http_client=client,
+            )
+            is False
+        )
+        # Resolved notification is NEVER suppressed by dedupe and routes to #ops-deploys-health
+        resolved_payload = encode(
+            {
+                "severity": "resolved",
+                "service": "ep-worker",
+                "env": "prod",
+                "title": "AI Degradation back to LEVEL 0",
+                "metric": "Duration 3m 40s",
+                "dedupe_key": "ai-degrade:prod",
+            }
+        )
+        assert (
+            handle_ops_alert(
+                resolved_payload,
+                critical_webhook_url=CRITICAL_WEBHOOK,
+                ops_webhook_url=OPS_WEBHOOK,
+                dedupe=dedupe,
+                http_client=client,
+            )
+            is True
+        )
+
+    assert len(sent) == 2
+    assert sent[0][0] == CRITICAL_WEBHOOK
+    assert sent[1][0] == OPS_WEBHOOK
+    assert sent[0][1]["allowed_mentions"] == {"parse": []}
+
+
+def test_moderation_and_daily_digest_embeds() -> None:
+    sent: list[tuple[str, dict[str, object]]] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        sent.append((str(req.url), json.loads(req.content.decode())))
+        return httpx.Response(204)
+
+    mod_data = encode(
+        {
+            "kind": "auto_hidden_reports",
+            "title": "Story hidden after 3 reports",
+            "actor_or_slug": "dorm-friday-v2",
+            "details": "2 inappropriate, 1 spam",
+            "review_url": "https://ep-web.run.app/review/dorm-friday-v2",
+        }
+    )
+    digest_data = encode(
+        {
+            "date_str": "2026-12-29",
+            "dau": 1420,
+            "peak_concurrent": 218,
+            "rooms_count": 86,
+            "error_rate_pct": 0.02,
+            "api_p95_ms": 178.0,
+            "turn_p95_s": 3.9,
+            "redis_cmds_day": 142000,
+            "ai_cost_usd": 1.84,
+            "coin_revenue_usd": 9.40,
+            "gcp_spend_thb": 312.0,
+            "gcp_budget_thb": 1000.0,
+        }
+    )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        assert handle_moderation_alert(mod_data, mod_webhook_url=MOD_WEBHOOK, http_client=client)
+        assert handle_daily_digest(digest_data, ops_webhook_url=OPS_WEBHOOK, http_client=client)
+
+    assert sent[0][0] == MOD_WEBHOOK
+    assert sent[1][0] == OPS_WEBHOOK
+    digest_embeds = sent[1][1]["embeds"]
+    assert isinstance(digest_embeds, list)
+    assert "80.4%" in json.dumps(digest_embeds)
+
+
+def test_requirements_excludes_local_dot_for_buildpacks_cache_safety() -> None:
+    from pathlib import Path
+
+    req_lines = (Path(__file__).resolve().parents[1] / "requirements.txt").read_text().splitlines()
+    assert "." not in [line.strip() for line in req_lines]

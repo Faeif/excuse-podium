@@ -36,6 +36,7 @@ COPY packages/assets/public/files/avatar ./packages/assets/public/files/avatar
 COPY packages/assets/public/files/cast ./packages/assets/public/files/cast
 COPY packages/i18n/messages ./packages/i18n/messages
 COPY packages/scenarios ./packages/scenarios
+COPY migrations ./migrations
 COPY services/api/package.json services/api/tsconfig.json ./services/api/
 COPY services/api/src ./services/api/src
 

@@ -22,6 +22,7 @@ livekit = [
 
 [project.scripts]
 ep-worker = "worker.consumer:run_worker"
+ep-worker-http = "worker.http_server:run_http_worker"
 ep-livekit-agent = "worker.livekit_agent:run_agent"
 
 [dependency-groups]

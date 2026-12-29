@@ -12,6 +12,7 @@ import {
   InMemoryRateLimiterStore,
   type RateLimiterStore,
 } from '../adapters/distributedLimits.ts'
+import type { FileStore } from '../adapters/fileStore.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import {
   isValidMediaKey,
@@ -96,6 +97,7 @@ type RecordingRouteDeps = {
   rateLimiter?: RateLimiterStore | undefined
   getHostSession?: (req: Request) => Promise<HostSession | null>
   localUploadsEnabled?: boolean
+  ttsFileStore?: FileStore | undefined
   gcsUpload?: {
     bucket: string
     signerEmail: string
@@ -512,6 +514,17 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
       kind === 'clip'
         ? await deps.store.getLocalRecordingClip(parsedCode.data, key)
         : await deps.store.getLocalTtsAudio(parsedCode.data, key)
+
+    if (!media && kind === 'tts' && deps.ttsFileStore) {
+      const gcsObjectKey = `rooms/${parsedCode.data}/tts/${key}`
+      const stream = await deps.ttsFileStore.read(gcsObjectKey).catch(() => null)
+      if (stream) {
+        return c.body(stream, 200, {
+          'Content-Type': 'audio/mpeg',
+          'Cache-Control': 'private, max-age=300',
+        })
+      }
+    }
 
     if (!media && deps.gcsUpload) {
       const gcsObjectKey =

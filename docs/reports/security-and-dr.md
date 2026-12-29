@@ -138,3 +138,22 @@ CREATE DATABASE
 - **Root Cause of 14.7 GB Storage Bloat:** GCP Artifact Registry `KEEP` policies only exempt versions from a paired `DELETE` policy. Without an explicit `action = "DELETE"` rule in `infra/terraform/storage_pubsub.tf`, stale builds accumulated across 60+ revisions per service plus legacy `api-spike` and `tailscale-sidecar` packages.
 - **Remediation Applied:** Added `delete-stale-images` (`action = "DELETE"`, `older_than = "259200s"`) paired with `keep-recent-images` (`keep_count = 5`) via `terraform apply`, deleted `api-spike` and `tailscale-sidecar`, and pruned ~180 stale digests (leaving only the 3 newest versions per package: `api`, `web`, `worker`).
 - **Cloud Build 2nd-Gen Automated CD:** Linked `Faeif/excuse-podium` (`github-faeif`, `asia-southeast1`) and provisioned two Terraform-managed triggers (`ep-cd-staging-dev` with `ignored_files = ["docs/**", "**/*.md", "loadtest/**"]` and tag-gated `ep-cd-production-tag`) backed by a zero-downtime pre-traffic `--no-traffic --tag=canary` JSON smoke gate in `infra/cloudbuild.yaml`.
+
+---
+
+## 5. Scale Hardening, Live Web Push, Auto-Migrations & `ops-fn` v3 (`2026-12-29`)
+
+### 5.1 Live Web Push (RFC 8292 VAPID) & Zero-Downtime CD Migrations
+- Provisioned P-256 VAPID keypair (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`) and `PUSH_DISPATCH_SECRET` in GCP Secret Manager (`excuse-podium-sda-240229`), mounted them in `infra/cloudbuild.yaml`, and added a pre-deploy Cloud Run Job (`run-migrations` → `${_API_SERVICE}-migrate` running as least-privilege `sa-ep-api`).
+- **Live Staging Verification (`ep-web-stg-202924409610.asia-southeast1.run.app`, Build `295fae9d` SUCCESS):**
+  - `ep-api-stg-migrate-xvcq6` → **`Completed`** (applied `026_outbox_events.sql` and verified all 26 migrations cleanly).
+  - `GET /api/push/vapid-key` → **`HTTP/2 200`** `{"enabled":true,"publicKey":"BN8NHCW6j4Wi..."}` with W3C `traceparent` header.
+  - `GET /readyz` → **`HTTP/2 200`** `{"ok":true,"postgres":{"ok":true,"rttMs":3},"redis":{"ok":true,"rttMs":2},"workerHeartbeatAgeSec":9}` + `traceparent`.
+  - Headless Playwright verification on `/`, `/episodes`, `/sw.js`, `/manifest.webmanifest`: **0 `pageerror`**, `index.js` entry chunk **51.45 KB raw / 18.99 KB gzip** (`PR #250` per-locale lazy i18n).
+
+### 5.2 Automated RLS CI Gate (`rlsCoverage.test.ts`)
+- Added static migration verification (`services/api/tests/rlsCoverage.test.ts`) scanning all 26 SQL files in `migrations/`. Any newly added table without both `ENABLE ROW LEVEL SECURITY` and `FORCE ROW LEVEL SECURITY` (or explicit non-tenant public aggregate rationale) fails CI immediately — proven in real-time when merging `PR #252` (`story_translations` and `user_taste_profiles` passed FORCE RLS, while public aggregate `story_metrics` was flagged and explicitly documented).
+
+### 5.3 `ops-fn` v3 Deployment & GCP Buildpacks Stale-Wheel Root-Cause Fix
+- **Defect Caught on Live Deploy:** Initial `make deploy-ops-fn` failed startup with `ImportError: cannot import name 'AlertDedupeCache' from 'ops_fn.handler'` because `requirements.txt` ended with `.` (editable local install), causing GCP Buildpacks to cache an older wheel of `ops_fn` in `/layers/google.python.pip/.../site-packages` whenever `requirements.txt` hash did not change.
+- **Root-Cause Fix & Verification:** Removed `.` from `services/ops-fn/requirements.txt`, prepended `/workspace/src` to `sys.path` in `services/ops-fn/main.py`, added regression test `test_requirements_excludes_local_dot_for_buildpacks_cache_safety`, redeployed both Gen 2 functions (`ACTIVE`, 100% traffic), and verified live Pub/Sub → Discord delivery on `ep-ops-game-ended-00003-yey` (`msg 24191129596358789`, **HTTP 200 in 1.85 s, 0 OOM**).

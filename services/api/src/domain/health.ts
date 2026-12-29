@@ -10,6 +10,7 @@ export type ReadinessReport = {
   voiceMode: string
   flags: FeatureFlags
   googleAuthEnabled: boolean
+  workerHeartbeatAgeSec?: number | null
 }
 
 export function buildReadinessReport(input: {
@@ -19,6 +20,7 @@ export function buildReadinessReport(input: {
   voiceMode: string
   flags: FeatureFlags
   googleAuthEnabled: boolean
+  workerHeartbeatAgeSec?: number | null
 }): ReadinessReport {
   return {
     ok: input.postgres.ok && input.redis.ok,

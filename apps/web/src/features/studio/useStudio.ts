@@ -1,6 +1,7 @@
 import type { CreatedStory, SavedStory } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
+import { startSmartPoll } from '../../lib/smartPoll.ts'
 import { addMyStory, fetchNewerStory, saveMyStory } from '../create/madeStories.ts'
 import { SaveRejected } from '../create/savedEpisodes.ts'
 import { keepDraft } from './unsavedDraft.ts'
@@ -143,11 +144,16 @@ export function useStudio(opening: Opening, { signedIn, isShared, onAdded }: Stu
 
   useEffect(() => {
     if (!isShared || !signedIn) return
-    const look = setInterval(() => {
-      const isBusy = running.current || latest.current.story !== server.current.story
-      if (!isBusy && document.visibilityState === 'visible') void takeOver()
-    }, LOOK_AGAIN_MS)
-    return () => clearInterval(look)
+    return startSmartPoll({
+      baseMs: LOOK_AGAIN_MS,
+      maxMs: LOOK_AGAIN_MS * 4,
+      tick: async () => {
+        const isBusy = running.current || latest.current.story !== server.current.story
+        if (isBusy) return false
+        await takeOver()
+        return false
+      },
+    })
   }, [isShared, signedIn, takeOver])
 
   useEffect(() => {

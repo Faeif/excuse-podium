@@ -31,6 +31,10 @@ class WorkerSettings(BaseSettings):
     livekit_api_secret: SecretStr | None = None
 
     redis_url: SecretStr = SecretStr("redis://127.0.0.1:6379")
+    gcs_audio_bucket: str | None = None
+    worker_id: str | None = None
+    worker_max_concurrency: int = Field(default=8, ge=1, le=32)
+    worker_push_secret: SecretStr | None = None
     llm_timeout_seconds: float = Field(default=4.5, gt=0.1, le=30.0)
     llm_max_output_tokens: int = Field(default=180, ge=32, le=512)
 
