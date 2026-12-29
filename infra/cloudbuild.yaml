@@ -112,9 +112,42 @@ steps:
           --instances="${_WORKER_INSTANCES}" \
           --cpu=1 \
           --memory=512Mi \
-          --set-env-vars="LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE}" \
+          --set-env-vars="LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},GCS_AUDIO_BUCKET=${PROJECT_ID}-audio-clips" \
           --set-secrets="REDIS_URL=${_REDIS_SECRET}:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest,OPENROUTER_API_KEY=OPENROUTER_API_KEY:latest,SONIOX_API_KEY=SONIOX_API_KEY:latest"
     waitFor: [push-worker]
+
+  # Run idempotent Postgres migrations as sa-ep-api via Cloud Run Job before deploying API.
+  - id: run-migrations
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -euo
+      - pipefail
+      - -c
+      - |
+        has_secret() {
+          gcloud secrets versions describe latest --secret="$$1" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'
+        }
+        MIG_SECRETS="DATABASE_URL=${_DATABASE_SECRET}:latest"
+        if has_secret "DATABASE_URL_UNPOOLED"; then
+          MIG_SECRETS="$${MIG_SECRETS},DATABASE_URL_UNPOOLED=DATABASE_URL_UNPOOLED:latest"
+        fi
+        gcloud run jobs deploy "${_API_SERVICE}-migrate" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}" \
+          --region="${_REGION}" \
+          --service-account="${_API_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
+          --cpu=1 \
+          --memory=512Mi \
+          --task-timeout=180s \
+          --max-retries=0 \
+          --command="./services/api/node_modules/.bin/tsx" \
+          --args="services/api/src/db/migrate.ts" \
+          --set-env-vars="NODE_ENV=production" \
+          --set-secrets="$${MIG_SECRETS}"
+        gcloud run jobs execute "${_API_SERVICE}-migrate" \
+          --region="${_REGION}" \
+          --wait
+    waitFor: [push-api]
 
   - id: deploy-api
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
@@ -130,7 +163,7 @@ steps:
           gcloud secrets versions describe latest --secret="$$1" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'
         }
         SECRETS="DATABASE_URL=${_DATABASE_SECRET}:latest,REDIS_URL=${_REDIS_SECRET}:latest,BETTER_AUTH_SECRET=BETTER_AUTH_SECRET:latest,ROOM_TOKEN_SECRET=ROOM_TOKEN_SECRET:latest"
-        ENV_VARS="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},STORY_VOICE_BUCKET=${PROJECT_ID}-story-voices,APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},LIVE_MODE=${_LIVE_MODE},CREATE_MODE=${_CREATE_MODE},PLAY_MODES=${_PLAY_MODES},STORY_REVIEWERS=${_STORY_REVIEWERS},MAX_SSE_PER_IP=${_MAX_SSE_PER_IP},SSE_VOTE_COALESCE_MS=${_SSE_VOTE_COALESCE_MS},SSE_SHED_REACT_THRESHOLD=${_SSE_SHED_REACT_THRESHOLD}"
+        ENV_VARS="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},STORY_VOICE_BUCKET=${PROJECT_ID}-story-voices,GCS_TTS_BUCKET=${PROJECT_ID}-audio-clips,APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},LIVE_MODE=${_LIVE_MODE},CREATE_MODE=${_CREATE_MODE},PLAY_MODES=${_PLAY_MODES},STORY_REVIEWERS=${_STORY_REVIEWERS},MAX_SSE_PER_IP=${_MAX_SSE_PER_IP},SSE_VOTE_COALESCE_MS=${_SSE_VOTE_COALESCE_MS},SSE_SHED_REACT_THRESHOLD=${_SSE_SHED_REACT_THRESHOLD}"
         if has_secret "GOOGLE_CLIENT_ID" && has_secret "GOOGLE_CLIENT_SECRET"; then
           SECRETS="$${SECRETS},GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID:latest,GOOGLE_CLIENT_SECRET=GOOGLE_CLIENT_SECRET:latest"
         fi
@@ -159,6 +192,12 @@ steps:
         fi
         if has_secret "INTERNAL_PROXY_SECRET"; then
           SECRETS="$${SECRETS},INTERNAL_PROXY_SECRET=INTERNAL_PROXY_SECRET:latest"
+        fi
+        if has_secret "VAPID_PUBLIC_KEY" && has_secret "VAPID_PRIVATE_KEY" && has_secret "VAPID_SUBJECT"; then
+          SECRETS="$${SECRETS},VAPID_PUBLIC_KEY=VAPID_PUBLIC_KEY:latest,VAPID_PRIVATE_KEY=VAPID_PRIVATE_KEY:latest,VAPID_SUBJECT=VAPID_SUBJECT:latest"
+        fi
+        if has_secret "PUSH_DISPATCH_SECRET"; then
+          SECRETS="$${SECRETS},PUSH_DISPATCH_SECRET=PUSH_DISPATCH_SECRET:latest"
         fi
         EXISTING_API_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
         TRAFFIC_FLAGS=""
@@ -203,7 +242,7 @@ steps:
           fi
           gcloud run services update-traffic "${_API_SERVICE}" --region="${_REGION}" --to-latest
         fi
-    waitFor: [push-api, deploy-worker]
+    waitFor: [push-api, deploy-worker, run-migrations]
 
   - id: deploy-web-and-wire-origin
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim

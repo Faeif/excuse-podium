@@ -37,13 +37,14 @@ export function capDailySpend(
   fetchFn: typeof fetch = fetch,
   day: () => string = utcDay,
   logger?: Pick<Logger, 'warn'>,
+  maxInstances = 4,
 ): typeof fetch {
   const localSpendByDay = new Map<string, number>()
 
-  // Divide fallback cap across Cloud Run max-instances (4) so a Redis outage never multiplies spend.
-  const FALLBACK_INSTANCES = 4
+  // Divide fallback cap across configured Cloud Run max-instances so a Redis outage never multiplies spend.
+  const fallbackInstances = Math.max(1, Math.floor(maxInstances))
   const consumeLocal = (dayKey: string, price: number, cap: number): boolean => {
-    const localCap = Math.max(price, Math.floor(cap / FALLBACK_INSTANCES))
+    const localCap = Math.max(price, Math.floor(cap / fallbackInstances))
     const cur = localSpendByDay.get(dayKey) ?? 0
     if (cur + price > localCap) return false
     if (localSpendByDay.size > 8) localSpendByDay.clear()

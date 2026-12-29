@@ -9,6 +9,7 @@ from google import genai
 from google.genai import types
 
 from worker.config import WorkerSettings
+from worker.llm.circuit_breaker import ProviderCircuitBreaker
 from worker.llm.schema import (
     CREATOR_BRIEF_MAX_CHARS,
     MARKS_EXTRA_TOKENS,
@@ -268,6 +269,7 @@ class FallbackLLMClient:
         *,
         fallbacks: tuple[LLMClient, ...] = (),
         total_budget_s: float | None = None,
+        primary_breaker: ProviderCircuitBreaker | None = None,
     ) -> None:
         self._primary = primary
         chain = list(fallbacks)
@@ -276,6 +278,7 @@ class FallbackLLMClient:
         self._fallbacks = tuple(chain)
         self._secondary = self._fallbacks[0] if self._fallbacks else None
         self._total_budget_s = total_budget_s
+        self._primary_breaker = primary_breaker
         self._lock = threading.Lock()
         self.failover_count = 0
         self.stock_fallback_count = 0
@@ -300,44 +303,54 @@ class FallbackLLMClient:
 
     def generate_cast_reply(self, prompt: CastPromptInput) -> CastReply:
         started = time.monotonic()
-        try:
-            return self._primary.generate_cast_reply(prompt)
-        except Exception as primary_err:
-            logger.warning(
-                "primary llm failed; attempting failover",
-                extra={"cast_id": prompt.cast_id, **self._error_context(primary_err)},
-            )
-            for idx, candidate in enumerate(self._fallbacks):
-                elapsed = time.monotonic() - started
-                within_budget = self._total_budget_s is None or elapsed < (
-                    self._total_budget_s * 0.85
+        breaker = self._primary_breaker
+        if breaker is None or breaker.allow_request():
+            try:
+                reply = self._primary.generate_cast_reply(prompt)
+                if breaker is not None:
+                    breaker.record_success()
+                return reply
+            except Exception as primary_err:
+                if breaker is not None:
+                    breaker.record_failure()
+                logger.warning(
+                    "primary llm failed; attempting failover",
+                    extra={"cast_id": prompt.cast_id, **self._error_context(primary_err)},
                 )
-                if not within_budget:
-                    break
-                with self._lock:
-                    self.failover_count += 1
-                try:
-                    return candidate.generate_cast_reply(prompt)
-                except Exception as fb_err:
-                    logger.error(
-                        "fallback llm failed",
-                        extra={
-                            "cast_id": prompt.cast_id,
-                            "fallback_tier": idx + 1,
-                            **self._error_context(fb_err),
-                        },
-                    )
-            with self._lock:
-                self.stock_fallback_count += 1
-            return CastReply(
-                cast_id=prompt.cast_id,
-                line=prompt.fallback_line[:140],
-                score=5.0,
-                score_delta=0,
-                pose="neutral",
-                provider="stock-fallback",
-                fallback=True,
+        else:
+            logger.warning(
+                "primary llm circuit open; skipping straight to failover",
+                extra={"cast_id": prompt.cast_id, "provider": breaker.name},
             )
+        for idx, candidate in enumerate(self._fallbacks):
+            elapsed = time.monotonic() - started
+            within_budget = self._total_budget_s is None or elapsed < (self._total_budget_s * 0.85)
+            if not within_budget:
+                break
+            with self._lock:
+                self.failover_count += 1
+            try:
+                return candidate.generate_cast_reply(prompt)
+            except Exception as fb_err:
+                logger.error(
+                    "fallback llm failed",
+                    extra={
+                        "cast_id": prompt.cast_id,
+                        "fallback_tier": idx + 1,
+                        **self._error_context(fb_err),
+                    },
+                )
+        with self._lock:
+            self.stock_fallback_count += 1
+        return CastReply(
+            cast_id=prompt.cast_id,
+            line=prompt.fallback_line[:140],
+            score=5.0,
+            score_delta=0,
+            pose="neutral",
+            provider="stock-fallback",
+            fallback=True,
+        )
 
 
 def create_llm_client(
@@ -426,6 +439,7 @@ def create_llm_client(
             primary=openrouter,
             fallbacks=tuple(chain),
             total_budget_s=settings.llm_timeout_seconds if chain else None,
+            primary_breaker=ProviderCircuitBreaker("openrouter-primary") if chain else None,
         )
     if gemini is None:
         raise RuntimeError("No LLM provider key configured for LLM_MODE=auto")

@@ -14,6 +14,7 @@ import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
 import { redisDmQuotaStore } from './adapters/dmQuota.ts'
 import { redisLiveMeterLeases } from './adapters/liveMeterLease.ts'
 import { OpenRoomIndex } from './adapters/openRooms.ts'
+import { redisOrderResultStore } from './adapters/orderStore.ts'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
 import { PostgresPushSubscriptionStore } from './adapters/pushSubscriptions.ts'
@@ -82,6 +83,19 @@ const liveMeterLeases = redisLiveMeterLeases(redis, logger)
 const userQuotas = redisUserDailyQuotas(redis, { logger })
 const rateLimiter = redisRateLimiterStore(redis, { logger })
 const concurrencyLocks = redisConcurrencyLocks(redis, { logger })
+const orderResultStore = redisOrderResultStore(redis, logger)
+
+const checkWorkerHeartbeat = async (): Promise<number | null> => {
+  const raw = await redis.get('ep:worker:hb:latest')
+  if (!raw) return null
+  try {
+    const parsed = JSON.parse(raw) as { tsMs?: unknown }
+    if (typeof parsed.tsMs !== 'number' || !Number.isFinite(parsed.tsMs)) return null
+    return Math.max(0, Math.round((Date.now() - parsed.tsMs) / 1000))
+  } catch {
+    return null
+  }
+}
 
 const app = createApp({
   env,
@@ -89,8 +103,10 @@ const app = createApp({
   pool,
   checkPostgres: () => checkPostgres(pool, logger),
   checkRedis: () => checkRedis(redis, logger),
+  checkWorkerHeartbeat,
+  orderResultStore,
   authHandler: (req) => auth.handler(req),
-  fetchFn: capDailySpend(redis, loadSpendLimits(), fetch, undefined, logger),
+  fetchFn: capDailySpend(redis, loadSpendLimits(), fetch, undefined, logger, env.MAX_INSTANCES),
   chatPurse: chatPurse(redis, storyChatRules.dailyUsd, undefined, storyChatRules.paidDailyUsd),
   dailyCaps: redisDailyCaps(redis, DAILY_CAP_LIMITS, { logger }),
   userQuotas,

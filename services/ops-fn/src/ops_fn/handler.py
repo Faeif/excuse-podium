@@ -2,8 +2,10 @@ import base64
 import binascii
 import json
 import logging
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Literal
 from urllib.parse import urlparse
 
 import httpx
@@ -12,9 +14,19 @@ from pydantic import BaseModel, ConfigDict, Field
 logger = logging.getLogger("ops_fn")
 
 DISCORD_TIMEOUT_S = 5.0
+DEFAULT_DEDUPE_COOLDOWN_S = 300.0
 _ALLOWED_DISCORD_HOSTS = frozenset(
     {"discord.com", "discordapp.com", "ptb.discord.com", "canary.discord.com"}
 )
+
+_EMBED_COLORS: dict[str, int] = {
+    "critical": 0xDC2626,  # Red P0
+    "warning": 0xF59E0B,  # Amber P1
+    "resolved": 0x16A34A,  # Green Resolved
+    "deploy": 0x16A34A,  # Green Deploy OK
+    "digest": 0x2563EB,  # Blue Daily Digest
+    "moderation": 0xEAB308,  # Yellow Trust & Safety
+}
 
 
 class BillingNotification(BaseModel):
@@ -40,12 +52,79 @@ class GameEndedEvent(BaseModel):
     estimated_cost_usd: float = Field(default=0.0, ge=0.0, allow_inf_nan=False)
 
 
+class OpsAlertEvent(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    severity: Literal["critical", "warning", "resolved", "deploy"]
+    service: str = Field(min_length=1, max_length=64)
+    env: str = Field(default="prod", min_length=1, max_length=32)
+    title: str = Field(min_length=1, max_length=140)
+    metric: str = Field(min_length=1, max_length=200)
+    impact: str = Field(default="", max_length=240)
+    auto_action: str = Field(default="", max_length=240)
+    runbook_cmd: str = Field(default="", max_length=240)
+    trace_url: str | None = Field(default=None, max_length=512)
+    dedupe_key: str | None = Field(default=None, max_length=128)
+
+
+class ModerationAlertEvent(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    kind: Literal["pending_review", "auto_hidden_reports", "cost_anomaly", "injection_burst"]
+    title: str = Field(min_length=1, max_length=140)
+    actor_or_slug: str = Field(min_length=1, max_length=96)
+    details: str = Field(min_length=1, max_length=320)
+    review_url: str | None = Field(default=None, max_length=512)
+
+
+class DailyDigestEvent(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    date_str: str = Field(min_length=8, max_length=32)
+    dau: int = Field(ge=0)
+    peak_concurrent: int = Field(ge=0)
+    rooms_count: int = Field(ge=0)
+    error_rate_pct: float = Field(ge=0.0, le=100.0, allow_inf_nan=False)
+    api_p95_ms: float = Field(ge=0.0, allow_inf_nan=False)
+    turn_p95_s: float = Field(ge=0.0, allow_inf_nan=False)
+    redis_cmds_day: int = Field(ge=0)
+    ai_cost_usd: float = Field(ge=0.0, allow_inf_nan=False)
+    coin_revenue_usd: float = Field(ge=0.0, allow_inf_nan=False)
+    gcp_spend_thb: float = Field(default=0.0, ge=0.0, allow_inf_nan=False)
+    gcp_budget_thb: float = Field(default=1000.0, gt=0.0, allow_inf_nan=False)
+
+
 @dataclass(frozen=True)
 class BudgetActionResult:
     percent_used: float
     vm_stopped: bool
     discord_sent: bool
     skipped: bool = False
+
+
+class AlertDedupeCache:
+    """In-instance cooldown guard to prevent Discord webhook 429 storms on repeated alerts."""
+
+    def __init__(
+        self,
+        cooldown_s: float = DEFAULT_DEDUPE_COOLDOWN_S,
+        clock: Callable[[], float] | None = None,
+    ) -> None:
+        self._cooldown_s = cooldown_s
+        self._clock = clock or time.monotonic
+        self._seen: dict[str, float] = {}
+
+    def should_send(self, key: str | None) -> bool:
+        if not key:
+            return True
+        now = self._clock()
+        expires_at = self._seen.get(key)
+        if expires_at is not None and now < expires_at:
+            return False
+        if len(self._seen) > 256:
+            self._seen = {k: v for k, v in self._seen.items() if v > now}
+        self._seen[key] = now + self._cooldown_s
+        return True
 
 
 def validate_discord_webhook_url(url: str) -> str:
@@ -62,6 +141,15 @@ def validate_discord_webhook_url(url: str) -> str:
     ):
         raise ValueError("discord_webhook_url must be a valid https://discord.com/api/webhooks/...")
     return cleaned
+
+
+def _safe_https_link(url: str | None) -> str | None:
+    if not url or not url.strip():
+        return None
+    parsed = urlparse(url.strip())
+    if parsed.scheme != "https" or not parsed.hostname:
+        return None
+    return url.strip()
 
 
 def decode_pubsub_json(encoded_data: str) -> dict[str, object]:
@@ -83,17 +171,21 @@ def _post_discord(
     webhook_url: str | None,
     content: str,
     http_client: httpx.Client | None = None,
+    *,
+    embeds: list[dict[str, object]] | None = None,
 ) -> bool:
     if not webhook_url or not webhook_url.strip():
         return False
     safe_url = validate_discord_webhook_url(webhook_url)
     owns = http_client is None
     client = http_client or httpx.Client(timeout=DISCORD_TIMEOUT_S)
+    payload: dict[str, object] = {"allowed_mentions": {"parse": []}}
+    if content:
+        payload["content"] = content
+    if embeds:
+        payload["embeds"] = embeds
     try:
-        res = client.post(
-            safe_url,
-            json={"content": content, "allowed_mentions": {"parse": []}},
-        )
+        res = client.post(safe_url, json=payload)
         res.raise_for_status()
         return True
     finally:
@@ -177,3 +269,145 @@ def handle_game_ended(
         f"Players: {event.player_count} · Est. AI cost: `${event.estimated_cost_usd:.4f}`"
     )
     return _post_discord(discord_webhook_url, msg, http_client=http_client)
+
+
+def handle_ops_alert(
+    encoded_pubsub_data: str,
+    *,
+    critical_webhook_url: str | None,
+    ops_webhook_url: str | None,
+    dedupe: AlertDedupeCache | None = None,
+    http_client: httpx.Client | None = None,
+) -> bool:
+    """Route actionable P0/P1/Resolved/Deploy alerts to #ops-critical or #ops-deploys-health."""
+    event = OpsAlertEvent.model_validate(decode_pubsub_json(encoded_pubsub_data))
+    if event.severity != "resolved" and dedupe is not None:
+        if not dedupe.should_send(event.dedupe_key):
+            return False
+
+    target_url = (
+        critical_webhook_url or ops_webhook_url
+        if event.severity == "critical"
+        else ops_webhook_url or critical_webhook_url
+    )
+    badge = {
+        "critical": "🔴 [P0]",
+        "warning": "🟠 [P1]",
+        "resolved": "✅ [RESOLVED]",
+        "deploy": "🚀 [DEPLOY]",
+    }[event.severity]
+    fields: list[dict[str, object]] = [
+        {
+            "name": "Service",
+            "value": f"`{_escape_markdown(event.service)}` · `{_escape_markdown(event.env)}`",
+            "inline": True,
+        },
+        {"name": "Metric", "value": _escape_markdown(event.metric), "inline": True},
+    ]
+    if event.impact:
+        fields.append({"name": "Impact", "value": _escape_markdown(event.impact), "inline": False})
+    if event.auto_action:
+        fields.append(
+            {"name": "Auto-Action", "value": _escape_markdown(event.auto_action), "inline": False}
+        )
+    if event.runbook_cmd:
+        fields.append(
+            {
+                "name": "Runbook",
+                "value": f"`{_escape_markdown(event.runbook_cmd)}`",
+                "inline": False,
+            }
+        )
+    safe_trace = _safe_https_link(event.trace_url)
+    if safe_trace:
+        fields.append({"name": "Trace / Logs", "value": safe_trace, "inline": False})
+
+    embed: dict[str, object] = {
+        "title": f"{badge} {_escape_markdown(event.title)}",
+        "color": _EMBED_COLORS[event.severity],
+        "fields": fields,
+    }
+    return _post_discord(target_url, "", embeds=[embed], http_client=http_client)
+
+
+def handle_moderation_alert(
+    encoded_pubsub_data: str,
+    *,
+    mod_webhook_url: str | None,
+    http_client: httpx.Client | None = None,
+) -> bool:
+    """Route actionable moderation & abuse/cost anomaly alerts to #trust-and-safety."""
+    event = ModerationAlertEvent.model_validate(decode_pubsub_json(encoded_pubsub_data))
+    fields: list[dict[str, object]] = [
+        {"name": "Type", "value": f"`{event.kind}`", "inline": True},
+        {"name": "Target", "value": f"`{_escape_markdown(event.actor_or_slug)}`", "inline": True},
+        {"name": "Details", "value": _escape_markdown(event.details), "inline": False},
+    ]
+    safe_review = _safe_https_link(event.review_url)
+    if safe_review:
+        fields.append({"name": "Review Link", "value": safe_review, "inline": False})
+    embed: dict[str, object] = {
+        "title": f"🛡️ [TRUST & SAFETY] {_escape_markdown(event.title)}",
+        "color": _EMBED_COLORS["moderation"],
+        "fields": fields,
+    }
+    return _post_discord(mod_webhook_url, "", embeds=[embed], http_client=http_client)
+
+
+def handle_daily_digest(
+    encoded_pubsub_data: str,
+    *,
+    ops_webhook_url: str | None,
+    http_client: httpx.Client | None = None,
+) -> bool:
+    """Post a single concise daily Ops & FinOps executive digest to #ops-deploys-health."""
+    event = DailyDigestEvent.model_validate(decode_pubsub_json(encoded_pubsub_data))
+    margin_pct = (
+        round(((event.coin_revenue_usd - event.ai_cost_usd) / event.coin_revenue_usd) * 100.0, 1)
+        if event.coin_revenue_usd > 0
+        else 0.0
+    )
+    gcp_pct = round((event.gcp_spend_thb / event.gcp_budget_thb) * 100.0, 1)
+    embed: dict[str, object] = {
+        "title": f"📊 Daily Ops & FinOps Digest — {_escape_markdown(event.date_str)}",
+        "color": _EMBED_COLORS["digest"],
+        "fields": [
+            {
+                "name": "Traffic",
+                "value": (
+                    f"{event.dau:,} DAU · Peak {event.peak_concurrent:,} concurrent · "
+                    f"{event.rooms_count:,} rooms"
+                ),
+                "inline": False,
+            },
+            {
+                "name": "SLO & Latency",
+                "value": (
+                    f"5xx `{event.error_rate_pct:.2f}%` · API p95 `{event.api_p95_ms:.0f}ms` · "
+                    f"Turn p95 `{event.turn_p95_s:.1f}s`"
+                ),
+                "inline": False,
+            },
+            {
+                "name": "Datastores",
+                "value": f"Redis `{event.redis_cmds_day:,}` cmds/day · `0 MB` TTS audio in Redis",
+                "inline": True,
+            },
+            {
+                "name": "Unit Economics",
+                "value": (
+                    f"AI `${event.ai_cost_usd:.2f}` · Rev `${event.coin_revenue_usd:.2f}` · "
+                    f"Margin `{margin_pct:.1f}%`"
+                ),
+                "inline": True,
+            },
+            {
+                "name": "GCP Budget",
+                "value": (
+                    f"฿{event.gcp_spend_thb:.0f} / ฿{event.gcp_budget_thb:.0f} ({gcp_pct:.1f}%)"
+                ),
+                "inline": True,
+            },
+        ],
+    }
+    return _post_discord(ops_webhook_url, "", embeds=[embed], http_client=http_client)

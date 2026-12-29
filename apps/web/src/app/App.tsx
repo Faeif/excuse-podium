@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import { usePreferences } from '../features/settings/preferencesStore.ts'
 import { useSyncedEndings } from '../features/solo/useSyncedEndings.ts'
+import { ErrorBoundary } from '../ui/ErrorBoundary.tsx'
 import { AppRouter } from './router.tsx'
 
 export function App() {
@@ -15,8 +16,10 @@ export function App() {
   }, [prefs.reducedMotion])
 
   return (
-    <MotionConfig reducedMotion={prefs.reducedMotion ? 'always' : 'user'}>
-      <AppRouter />
-    </MotionConfig>
+    <ErrorBoundary>
+      <MotionConfig reducedMotion={prefs.reducedMotion ? 'always' : 'user'}>
+        <AppRouter />
+      </MotionConfig>
+    </ErrorBoundary>
   )
 }

@@ -591,5 +591,11 @@
     "heat": "Tense",
     "spooky": "Spooky",
     "wild": "Total chaos"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong on stage",
+    "body": "Don't worry — your room session is still saved. Reload to jump straight back in.",
+    "reload": "Reload page",
+    "home": "Back to home"
   }
 }

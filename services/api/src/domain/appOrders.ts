@@ -8,9 +8,17 @@ import { type MakingToolName, type makerFor, type Offer, whyNotMade } from './ma
 const WAIT_MS = 45_000
 const KEPT_MS = 10 * 60_000
 
-interface Answer {
+export interface OrderAnswer {
   text: string
   isError: boolean
+}
+type Answer = OrderAnswer
+
+export interface OrderResultStore {
+  claimBusy(user: string, orderId: string): Promise<string | null>
+  releaseBusy(user: string, orderId: string): Promise<void>
+  saveResult(user: string, orderId: string, answer: OrderAnswer): Promise<void>
+  getResult(user: string, orderId: string): Promise<OrderAnswer | null>
 }
 interface Order {
   user: string
@@ -31,7 +39,11 @@ interface Customer {
 const failed = (why: string): Answer => ({ text: `not made: ${why}`, isError: true })
 
 /** What connected apps have made. One thing at a time for each person, within what they allow. */
-export function createOrderBook(hold: ReturnType<typeof createTill>, waitMs = WAIT_MS) {
+export function createOrderBook(
+  hold: ReturnType<typeof createTill>,
+  waitMs = WAIT_MS,
+  resultStore?: OrderResultStore,
+) {
   const orders = new Map<string, Order>()
   const busy = new Map<string, string>()
 
@@ -80,19 +92,37 @@ export function createOrderBook(hold: ReturnType<typeof createTill>, waitMs = WA
       const under = busy.get(user)
       if (under) return failed(`one thing at a time; call check_order with "${under}" first`)
       const id = randomUUID()
+      if (resultStore) {
+        const remoteBusy = await resultStore.claimBusy(user, id)
+        if (remoteBusy) {
+          return failed(`one thing at a time; call check_order with "${remoteBusy}" first`)
+        }
+      }
       busy.set(user, id)
       const answer = maker
         .offer(name, input, model)
         .then((offer) => pay(customer, offer))
         .catch((error: unknown) => failed(whyNotMade(error)))
+        .then(async (resolved) => {
+          if (resultStore) await resultStore.saveResult(user, id, resolved)
+          return resolved
+        })
         .finally(() => {
           busy.delete(user)
+          if (resultStore) void resultStore.releaseBusy(user, id)
           setTimeout(() => orders.delete(id), KEPT_MS).unref()
         })
       orders.set(id, { user, answer })
       return wait(id)
     },
-    check: (user: string, id: string) => (orders.get(id)?.user === user ? wait(id) : wait('')),
+    check: async (user: string, id: string) => {
+      if (orders.get(id)?.user === user) return wait(id)
+      if (resultStore) {
+        const remote = await resultStore.getResult(user, id)
+        if (remote) return remote
+      }
+      return wait('')
+    },
   }
 }
 export type OrderBook = ReturnType<typeof createOrderBook>
