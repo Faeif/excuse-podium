@@ -3,15 +3,19 @@ import {
   BOND_LIMIT,
   beenFlag,
   type CastPose,
+  deviceInWords,
   type EndingKeepsake,
   findNode,
   type GraphDeal,
+  goneFlag,
   type HeldItem,
   held,
   isInBag,
   isLyingThere,
   LIE,
   matchesLiveWord,
+  matchSliderRange,
+  matchTextInput,
   meetsCondition,
   OLD_LIE_LIMITS,
   phoneInWords,
@@ -84,6 +88,7 @@ type Heard = {
   reply?: string
   tone?: VoiceTone | null | undefined
   leansTo?: number | null | undefined
+  outcomeId?: string | null | undefined
   noted?: SoloMemory | undefined
   /** What they were talked into handing over. */
   deal?: number | undefined
@@ -94,8 +99,8 @@ function itemOf({ places, items = [] }: SoloStory, id: string | undefined): Stor
   const all = [...items, ...places.flatMap(({ things = [] }) => things)]
   const found = id ? all.find((item) => item.id === id) : undefined
   if (!found) return undefined
-  const { name, asset, note, as, phone, tool } = found
-  return { id: found.id, name, asset, note, as, phone, tool }
+  const { name, asset, note, as, phone, device, action, tool } = found
+  return { id: found.id, name, asset, note, as, phone, device, action, tool }
 }
 const heldOf = (story: SoloStory, id: string | undefined): HeldItem | undefined => {
   const item = itemOf(story, id)
@@ -110,8 +115,12 @@ export function shownThing(
   if (!show || !isInBag(state, show)) return undefined
   const thing = itemOf(story, show)
   if (!thing) return undefined
-  const { name, note = '', phone } = thing
-  const read = phone ? phoneInWords(phone).slice(0, SHOWN_PHONE_CHARS) : ''
+  const { name, note = '', phone, device } = thing
+  const read = device
+    ? deviceInWords(device).slice(0, SHOWN_PHONE_CHARS)
+    : phone
+      ? phoneInWords(phone).slice(0, SHOWN_PHONE_CHARS)
+      : ''
   return { name, note: [note, read].filter(Boolean).join('\n') }
 }
 
@@ -203,6 +212,7 @@ async function hearExcuse(
       reply: reaction.line,
       tone: reaction.tone,
       leansTo: reaction.leansTo,
+      outcomeId: reaction.outcomeId,
       noted: newNote(story, move, reaction.remember),
     }),
   }
@@ -232,6 +242,15 @@ async function hearExcuse(
     backing
   const sway = clamp(talk.sway + moved, winAt)
   const said = [...talk.said, { you: move.text, them: reaction.line }]
+  const decisionNode = questionAt(story.nodes.find(({ id }) => id === move.state.nodeId))
+  const declaredOutcomes = decisionNode?.say?.outcomes
+  if (reaction.outcomeId && declaredOutcomes?.some(({ id }) => id === reaction.outcomeId)) {
+    const idx = declaredOutcomes.findIndex(({ id }) => id === reaction.outcomeId)
+    return {
+      ...heard,
+      verdict: { believed: idx === 0 || sway >= NEEDED_SWAY[strictness], ...(word && { word }) },
+    }
+  }
   if (Math.abs(sway) < winAt && said.length < rounds) return { ...heard, talk: { said, sway } }
   return {
     ...heard,
@@ -436,15 +455,21 @@ function describeNext(
     place?.things?.flatMap(({ id, hidden }) => [id, ...(hidden ? [hidden.gives] : [])]) ?? []
   const deals = dealsHere(story, question.deals, state, here)
   const map = mapFrom(story, question, state, here)
+  const choiceMeta = node.kind === 'choice' ? node : undefined
   return {
     kind: 'answer',
     prompt: question.prompt,
-    options: question.options.flatMap(({ label, tone, needs, effect }, index) => {
+    ...(choiceMeta?.timerSec && { timerSec: choiceMeta.timerSec }),
+    ...(choiceMeta?.timeoutOption !== undefined && { timeoutIndex: choiceMeta.timeoutOption }),
+    ...(choiceMeta?.challenge && { challenge: choiceMeta.challenge }),
+    options: question.options.flatMap(({ label, tone, watchers, hidden, needs, effect }, index) => {
+      if (hidden) return []
       const stirs = stirredBy(story, effect?.bond)
       const option = {
         index,
         label,
         ...(tone && { tone }),
+        ...(watchers?.length && { watchers }),
         ...(stirs.length > 0 && { stirs }),
       }
       if (meetsCondition(state, needs)) return [option]
@@ -457,6 +482,8 @@ function describeNext(
       say: {
         to: listener.name,
         id: listener.id,
+        ...(question.say?.mode && { mode: question.say.mode }),
+        ...(question.say?.goal && { goal: question.say.goal }),
         must: story.words.must.map((word) => ({ word, used: usedWords.includes(word) })),
         banned: [...story.words.banned],
         maxChars: rules.maxExcuseChars,
@@ -531,10 +558,15 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
   const phones = [...story.places.flatMap(({ things = [] }) => things), ...items].flatMap(
     ({ id, phone }) => (phone && (near.has(id) || inReach.has(id)) ? [[id, phone] as const] : []),
   )
+  const devices = [...story.places.flatMap(({ things = [] }) => things), ...items].flatMap(
+    ({ id, device }) =>
+      device && (near.has(id) || inReach.has(id)) ? [[id, device] as const] : [],
+  )
   const effects = story.effects?.filter(({ id }) => played.has(id)) ?? []
   const without = (['witness', 'bets'] as const).filter((part) => story.rules?.[part] === false)
   return {
     title: story.title,
+    ...(story.theme && { theme: story.theme }),
     state: {
       nodeId,
       bonds: { ...bonds },
@@ -561,6 +593,7 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
     ...(items.length > 0 && { items: items.map(held) }),
     ...(passed && { passed }),
     ...(phones.length > 0 && { phones: Object.fromEntries(phones) }),
+    ...(devices.length > 0 && { devices: Object.fromEntries(devices) }),
     ...(noted && { noted }),
     ...(effects.length > 0 && { effects }),
     ...(without.length > 0 && { without }),
@@ -788,6 +821,107 @@ async function takeTurn(
     const { usedWords, memory } = before
     return describeTurn(story, rules, { before, usedWords, memory, ...shown })
   }
+  if (move.kind === 'input') {
+    const challenge = node.kind === 'choice' ? node.challenge : undefined
+    if (challenge?.kind !== 'input') throw new InvalidSoloMoveError()
+    const matched = matchTextInput(move.text, challenge.accepted, challenge.caseSensitive)
+    const optionIndex = matched ? challenge.correctOption : challenge.wrongOption
+    const option = node.options[optionIndex]
+    if (!option) throw new InvalidSoloMoveError()
+    const after = advanceStory(story, before, { kind: 'choice', option: optionIndex })
+    const shown = goOn(story, after, node, move.text, option.reply)
+    const { usedWords, memory } = before
+    return describeTurn(story, rules, { before, usedWords, memory, ...shown })
+  }
+  if (move.kind === 'slider') {
+    const challenge = node.kind === 'choice' ? node.challenge : undefined
+    if (challenge?.kind !== 'slider') throw new InvalidSoloMoveError()
+    const clamped = Math.max(challenge.min, Math.min(challenge.max, move.value))
+    const pickedRange = matchSliderRange(clamped, challenge.ranges)
+    if (!pickedRange) throw new InvalidSoloMoveError()
+    const option = node.options[pickedRange.option]
+    if (!option) throw new InvalidSoloMoveError()
+    const label = challenge.unit ? `${clamped} ${challenge.unit}` : String(clamped)
+    const after = advanceStory(story, before, { kind: 'choice', option: pickedRange.option })
+    const shown = goOn(story, after, node, label, option.reply)
+    const { usedWords, memory } = before
+    return describeTurn(story, rules, { before, usedWords, memory, ...shown })
+  }
+  if (move.kind === 'evidence') {
+    const challenge = node.kind === 'choice' ? node.challenge : undefined
+    if (challenge?.kind !== 'evidence' || !isInBag(before, move.item))
+      throw new InvalidSoloMoveError()
+    const optionIndex = challenge.matchOptionByItem[move.item] ?? challenge.wrongOption
+    const option = node.options[optionIndex]
+    if (!option) throw new InvalidSoloMoveError()
+    const label = itemOf(story, move.item)?.name ?? move.item
+    const after = advanceStory(story, before, { kind: 'choice', option: optionIndex })
+    const shown = goOn(story, after, node, label, option.reply)
+    const { usedWords, memory } = before
+    return describeTurn(story, rules, { before, usedWords, memory, ...shown })
+  }
+  if (move.kind === 'minigame') {
+    const challenge = node.kind === 'choice' ? node.challenge : undefined
+    if (challenge?.kind !== 'minigame') throw new InvalidSoloMoveError()
+    const optionIndex =
+      move.outcome === 'great' && challenge.greatOption !== undefined
+        ? challenge.greatOption
+        : move.outcome === 'lose'
+          ? challenge.loseOption
+          : challenge.winOption
+    const option = node.options[optionIndex]
+    if (!option) throw new InvalidSoloMoveError()
+    const after = advanceStory(story, before, { kind: 'choice', option: optionIndex })
+    const shown = goOn(story, after, node, move.outcome, option.reply)
+    const { usedWords, memory } = before
+    return describeTurn(story, rules, { before, usedWords, memory, ...shown })
+  }
+  if (move.kind === 'use-item') {
+    if (!isInBag(before, move.item)) throw new InvalidSoloMoveError()
+    const item = itemOf(story, move.item)
+    if (!item?.action || !node.place) throw new InvalidSoloMoveError()
+    const { action } = item
+    const nextBonds = { ...before.bonds }
+    for (const [who, delta] of Object.entries(action.change ?? {})) {
+      if (nextBonds[who] !== undefined) {
+        nextBonds[who] = Math.max(-BOND_LIMIT, Math.min(BOND_LIMIT, nextBonds[who] + delta))
+      }
+    }
+    const nextClues =
+      action.gives && !before.clues.includes(action.gives)
+        ? [...before.clues, action.gives].sort()
+        : before.clues
+    const nextFlags =
+      action.consumable && !before.flags.includes(goneFlag(move.item))
+        ? [...before.flags, goneFlag(move.item)].sort()
+        : before.flags
+    const targetNodeId = action.next ? `s-${action.next}` : before.nodeId
+    const nextState: StoryState = {
+      nodeId: targetNodeId,
+      bonds: nextBonds,
+      clues: nextClues,
+      flags: nextFlags,
+    }
+    const place = placeOf(story, node.place)
+    const usedLine = action.reply
+      ? [{ who: action.reply.who, say: action.reply.say, pose: action.reply.pose, place }]
+      : [{ who: 'you', say: `${action.label}: ${item.name}`, place }]
+    const onward =
+      targetNodeId !== before.nodeId
+        ? playScenes(story, nextState)
+        : { state: nextState, node, beats: [] }
+    const got = heldOf(story, action.gives)
+    const gave = action.consumable ? heldOf(story, move.item) : undefined
+    return describeTurn(story, rules, {
+      before,
+      state: onward.state,
+      node: onward.node,
+      usedWords: before.usedWords,
+      memory: before.memory,
+      passed: { ...(got && { got }), ...(gave && { gave }) },
+      beats: [...usedLine, ...onward.beats],
+    })
+  }
 
   if (move.kind === 'walk' || move.kind === 'door') {
     const index =
@@ -809,7 +943,7 @@ async function takeTurn(
 
   if (!node.say || move.text.length > rules.maxExcuseChars) throw new InvalidSoloMoveError()
   const heard = await hearExcuse(story, move, rules, ask)
-  const { usedWords, verdict, talk, reply, tone, leansTo, noted, deal } = heard
+  const { usedWords, verdict, talk, reply, tone, leansTo, outcomeId, noted, deal } = heard
   const known = { before, usedWords, memory: before.memory, noted }
   if (talk && deal !== undefined) {
     const { beats: _, ...dealt } = makeDeal(story, before, node, deal)
@@ -831,12 +965,19 @@ async function takeTurn(
   const leaning = verdict.believed ? node.options[leansTo ?? -1] : undefined
   const flag = leaning && meetsCondition(before, leaning.needs) ? leaning.effect?.flag : undefined
   const from = flag ? { ...before, flags: [...new Set([...before.flags, flag])].sort() } : before
-  const after = advanceStory(story, from, { kind: 'verdict', believed: verdict.believed })
-  const { to, believed, doubted } = node.say
+  const after = advanceStory(story, from, {
+    kind: 'verdict',
+    believed: verdict.believed,
+    ...(outcomeId && { outcomeId }),
+  })
+  const { to, believed, doubted, outcomes } = node.say
+  const chosenOutcome =
+    (outcomeId && outcomes?.find(({ id }) => id === outcomeId)) ||
+    (verdict.believed ? believed : doubted)
   const pose = verdict.believed ? 'roast-laugh' : 'shocked-rage'
   const answer = reply
     ? { who: to, say: reply, pose: pose as CastPose, ...saidWith(tone) }
-    : (verdict.believed ? believed : doubted).reply
+    : chosenOutcome.reply
   const shown = goOn(story, after, node, move.text, answer)
   return describeTurn(story, rules, { ...known, verdict, ...shown })
 }

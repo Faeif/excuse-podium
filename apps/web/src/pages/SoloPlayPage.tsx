@@ -370,6 +370,22 @@ function Playing({
                   voice.hush()
                   act({ kind: 'choice', option })
                 }}
+                onInput={(text, triesUsed) => {
+                  voice.hush()
+                  act({ kind: 'input', text, triesUsed })
+                }}
+                onSlider={(value) => {
+                  voice.hush()
+                  act({ kind: 'slider', value })
+                }}
+                onEvidence={(item) => {
+                  voice.hush()
+                  act({ kind: 'evidence', item })
+                }}
+                onMinigame={(outcome, score) => {
+                  voice.hush()
+                  act({ kind: 'minigame', outcome, ...(score !== undefined && { score }) })
+                }}
                 onSay={(text, spoken, shown) => {
                   voice.hush()
                   setTalksOutLoud(spoken)

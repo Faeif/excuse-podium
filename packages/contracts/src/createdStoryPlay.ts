@@ -21,6 +21,7 @@ import {
   thingsHere,
   thingsIn,
 } from './createdStory.ts'
+import type { AnswerChallenge } from './interaction.ts'
 import { beenFlag, doneFlag, goneFlag } from './item.ts'
 import { canTake, type StoryThing } from './thing.ts'
 
@@ -142,7 +143,7 @@ interface Remembered {
 function sceneNodes(
   scene: CreatedScene,
   { picks: remembered, searches, ways, tries, goTo, things }: Remembered,
-) {
+): Record<string, unknown>[] {
   const { id, lines, after } = scene
   const place = `s-${id}`
   const onward = after.kind === 'go' ? goTo(after.next) : `q-${id}`
@@ -163,11 +164,6 @@ function sceneNodes(
     reply,
     next: goTo(next),
   })
-  const say = after.say && {
-    to: after.say.to,
-    believed: outcome(after.say.believed),
-    doubted: outcome(after.say.doubted),
-  }
   const here = `q-${id}`
   const finds = tries ? hiddenFinds(things, here) : []
   const question = {
@@ -178,20 +174,159 @@ function sceneNodes(
     ...(waysOn.length > 0 && { ways: waysOn }),
     ...(finds.length > 0 && { finds }),
   }
+  if (after.kind === 'evidence') {
+    const matchOptionByItem: Record<string, number> = {}
+    const options = after.matches.map((match, idx) => {
+      matchOptionByItem[match.itemId] = idx
+      return { ...outcome(match.outcome), label: match.itemId, hidden: true as const }
+    })
+    const wrongOption = options.length
+    options.push({ ...outcome(after.wrong), label: 'wrong', hidden: true as const })
+    return [
+      opening,
+      ...search.nodes,
+      {
+        ...question,
+        kind: 'choice',
+        options,
+        challenge: {
+          kind: 'evidence',
+          ...(after.targetWho && { targetWho: after.targetWho }),
+          matchOptionByItem,
+          wrongOption,
+        } satisfies AnswerChallenge,
+      },
+    ]
+  }
+  if (after.kind === 'input') {
+    return [
+      opening,
+      ...search.nodes,
+      {
+        ...question,
+        kind: 'choice',
+        options: [
+          { ...outcome(after.correct), label: 'correct', hidden: true as const },
+          { ...outcome(after.wrong), label: 'wrong', hidden: true as const },
+        ],
+        challenge: {
+          kind: 'input' as const,
+          ...(after.placeholder && { placeholder: after.placeholder }),
+          ...(after.hint && { hint: after.hint }),
+          caseSensitive: after.caseSensitive,
+          accepted: after.accepted,
+          maxTries: after.maxTries,
+          correctOption: 0,
+          wrongOption: 1,
+        },
+      },
+    ]
+  }
+  if (after.kind === 'slider') {
+    const options = after.ranges.map((range, idx) => ({
+      ...outcome(range.outcome),
+      label: `range-${idx + 1}`,
+      hidden: true as const,
+    }))
+    return [
+      opening,
+      ...search.nodes,
+      {
+        ...question,
+        kind: 'choice',
+        options,
+        challenge: {
+          kind: 'slider' as const,
+          min: after.min,
+          max: after.max,
+          step: after.step,
+          ...(after.unit && { unit: after.unit }),
+          ranges: after.ranges.map(({ min, max }, option) => ({ min, max, option })),
+        },
+      },
+    ]
+  }
+  if (after.kind === 'minigame') {
+    const options: ReturnType<typeof outcome>[] & Array<{ label: string; hidden: true }> = []
+    let greatOption: number | undefined
+    if (after.outcomes.great) {
+      greatOption = options.length
+      options.push({ ...outcome(after.outcomes.great), label: 'great', hidden: true as const })
+    }
+    const winOption = options.length
+    options.push({ ...outcome(after.outcomes.win), label: 'win', hidden: true as const })
+    const loseOption = options.length
+    options.push({ ...outcome(after.outcomes.lose), label: 'lose', hidden: true as const })
+    return [
+      opening,
+      ...search.nodes,
+      {
+        ...question,
+        kind: 'choice',
+        options,
+        challenge: {
+          kind: 'minigame' as const,
+          widgetId: after.widgetId,
+          timerSec: after.timerSec,
+          ...(greatOption !== undefined && { greatOption }),
+          winOption,
+          loseOption,
+        },
+      },
+    ]
+  }
+  const say = after.say && {
+    to: after.say.to,
+    ...(after.say.mode && { mode: after.say.mode }),
+    ...(after.say.goal && { goal: after.say.goal }),
+    ...(after.say.rubric && { rubric: after.say.rubric }),
+    ...(after.say.outcomes && {
+      outcomes: after.say.outcomes.map(({ id: oid, label, when, isDefault, ...rest }) => ({
+        ...outcome(rest),
+        id: oid,
+        label,
+        when,
+        ...(isDefault && { isDefault }),
+      })),
+    }),
+    believed: outcome(after.say.believed),
+    doubted: outcome(after.say.doubted),
+  }
+  const compiledOptions: Array<
+    ReturnType<typeof outcome> & {
+      label: string
+      tone?: (typeof after.options)[number]['tone']
+      needs?: ReturnType<typeof toCondition>
+      watchers?: string[]
+      hidden?: true
+    }
+  > = after.options.map(({ label, tone, needs, watchers, ...option }) => ({
+    ...outcome(option, option.id),
+    label,
+    tone,
+    needs: toCondition(needs),
+    ...(watchers?.length && { watchers }),
+  }))
+  let timeoutOption: number | undefined
+  if (after.timeoutNext) {
+    timeoutOption = compiledOptions.length
+    compiledOptions.push({
+      ...outcome({ next: after.timeoutNext }),
+      label: 'timeout',
+      hidden: true as const,
+    })
+  }
   return [
     opening,
     ...search.nodes,
-    after.options.length === 0 && say
+    compiledOptions.length === 0 && say
       ? { ...question, ...say, kind: 'speak' }
       : {
           ...question,
           kind: 'choice',
-          options: after.options.map(({ label, tone, needs, ...option }) => ({
-            ...outcome(option, option.id),
-            label,
-            tone,
-            needs: toCondition(needs),
-          })),
+          options: compiledOptions,
+          ...(after.timerSec && { timerSec: after.timerSec }),
+          ...(timeoutOption !== undefined && { timeoutOption }),
           say,
         },
   ]
@@ -265,6 +400,7 @@ export function compileCreatedStory(story: CreatedStory, tries = false): StoryGr
   return StoryGraph.parse({
     id: 'created',
     title,
+    ...(story.theme && { theme: story.theme }),
     cast: cast.map(({ about, ...member }) => ({ ...member, want: about, bond: 0 })),
     places: [
       ...scenes.map((scene) => ({

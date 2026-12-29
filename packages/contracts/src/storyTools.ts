@@ -36,6 +36,7 @@ import {
   setMap,
   stageLine,
 } from './storyEdit.ts'
+import { StoryTheme } from './storyTheme.ts'
 import { StoryThing, THING_ACTS, THING_LIMITS } from './thing.ts'
 
 export const STORY_PARTS = [
@@ -133,6 +134,13 @@ export const STORY_TOOLS = {
       return wrong && `there is no character "${wrong}"`
     },
     run: (story, change) => ({ ...story, ...change }),
+  }),
+  set_theme: tool({
+    description:
+      'Set the visual UI skin of the whole story: boxStyle (showtime, vn-classic, comic-bubble, retro-rpg, chat-phone, terminal, cinema-sub, courtroom), font (display, serif, mono, pixel, comic), hudStyle (podium, rpg-bars, hearts, gauge, minimal, hidden), and optional 6-digit hex accent/surface/ink palette.',
+    input: StoryTheme,
+    target: () => ({ part: 'story', id: 'story' }),
+    run: (story, theme) => ({ ...story, theme }),
   }),
   put_character: tool({
     description:

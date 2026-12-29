@@ -23,6 +23,7 @@ import { PlacePicture } from '../../stage/PlacePicture.tsx'
 import { posed } from '../../stage/posed.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import type { OnStage } from '../../stage/standing.ts'
+import { StoryThemeProvider } from '../../stage/theme/StoryThemeProvider.tsx'
 import { usePreferences } from '../settings/preferencesStore.ts'
 import { lineLength } from './lineReveal.ts'
 
@@ -108,82 +109,84 @@ export function SoloStage({
   const sound = sceneSoundOf(place.backdrop)
   const shadow = direction?.shots?.includes('shade') && nextSpeaker(turn, beat)
   return (
-    <main
-      ref={stage}
-      className="relative isolate flex min-h-dvh flex-col overflow-clip bg-ink text-cream"
-    >
-      {hasAsset(place.backdrop) && (
-        <motion.div
-          key={place.backdrop}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="@container-size absolute inset-0 -z-20"
-          data-stage="view"
-        >
-          <PlacePicture
-            backdrop={place.backdrop as AssetId}
-            things={place.things}
-            className={`animate-drift transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
-          />
-        </motion.div>
-      )}
-      {effects === 'full' && <Air place={sound} mood={mood} />}
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent" />
-      <MoodTint mood={mood} />
-      {/* Under the words and the buttons, over everything else. */}
-      <div
-        data-stage="front"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-1 overflow-clip"
-      />
-      {effects === 'full' && strength > 0 && !isHeld && (
-        <OwnEffects
-          stage={stage}
-          effects={turn.effects}
-          line={line}
-          run={line}
-          lineMs={lineLength(line, isVoiced)}
-        />
-      )}
-      {shadow && (
+    <StoryThemeProvider theme={turn.theme} className="min-h-dvh">
+      <main
+        ref={stage}
+        className="relative isolate flex min-h-dvh flex-col overflow-clip bg-ink text-cream"
+      >
+        {hasAsset(place.backdrop) && (
+          <motion.div
+            key={place.backdrop}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="@container-size absolute inset-0 -z-20"
+            data-stage="view"
+          >
+            <PlacePicture
+              backdrop={place.backdrop as AssetId}
+              things={place.things}
+              className={`animate-drift transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
+            />
+          </motion.div>
+        )}
+        {effects === 'full' && <Air place={sound} mood={mood} />}
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent" />
+        <MoodTint mood={mood} />
+        {/* Under the words and the buttons, over everything else. */}
         <div
-          data-front="true"
-          className="pointer-events-none absolute inset-0 -z-10 flex items-end justify-center"
-        >
-          <img
-            data-pose="neutral"
-            src={assetUrl(shadow, 1024)}
-            alt=""
-            className="h-3/4 object-contain object-bottom opacity-0 brightness-0"
+          data-stage="front"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-1 overflow-clip"
+        />
+        {effects === 'full' && strength > 0 && !isHeld && (
+          <OwnEffects
+            stage={stage}
+            effects={turn.effects}
+            line={line}
+            run={line}
+            lineMs={lineLength(line, isVoiced)}
           />
-        </div>
-      )}
-      {header}
-      {/* The cast fills the room left above the panel, so faces are never covered. */}
-      <div className="relative min-h-44 flex-1">
-        {line?.stage?.show && !isHeld && <HeldUp key={beat} asset={line.stage.show} />}
-        {!isOpening && (
-          <div data-stage="view" className="absolute inset-0 -z-10">
-            <SceneCast
-              actors={present.flatMap(({ id, spot }) => {
-                const member = turn.cast.find((one) => one.id === id)
-                if (!member) return []
-                const pose = poses[id] ?? poseIn(speaker, id, who)
-                const isPlaced = moves?.some((move) => move.who === id) ?? false
-                const asset = posed(member.portrait, pose)
-                return { id, name: member.name, pose, isPlaced, spot, asset }
-              })}
-              speakerId={speaker?.who ?? null}
-              isSpeaking={isSpeaking && speaker?.who === who}
-              getVoiceRmsLevel={getVoiceRmsLevel}
-              className="absolute inset-x-0 top-0 h-[calc(100%+3.5rem)] min-h-96 md:h-[calc(100dvh-5rem)]"
+        )}
+        {shadow && (
+          <div
+            data-front="true"
+            className="pointer-events-none absolute inset-0 -z-10 flex items-end justify-center"
+          >
+            <img
+              data-pose="neutral"
+              src={assetUrl(shadow, 1024)}
+              alt=""
+              className="h-3/4 object-contain object-bottom opacity-0 brightness-0"
             />
           </div>
         )}
-      </div>
-      <StageMoments value={perform}>{children}</StageMoments>
-    </main>
+        {header}
+        {/* The cast fills the room left above the panel, so faces are never covered. */}
+        <div className="relative min-h-44 flex-1">
+          {line?.stage?.show && !isHeld && <HeldUp key={beat} asset={line.stage.show} />}
+          {!isOpening && (
+            <div data-stage="view" className="absolute inset-0 -z-10">
+              <SceneCast
+                actors={present.flatMap(({ id, spot }) => {
+                  const member = turn.cast.find((one) => one.id === id)
+                  if (!member) return []
+                  const pose = poses[id] ?? poseIn(speaker, id, who)
+                  const isPlaced = moves?.some((move) => move.who === id) ?? false
+                  const asset = posed(member.portrait, pose)
+                  return { id, name: member.name, pose, isPlaced, spot, asset }
+                })}
+                speakerId={speaker?.who ?? null}
+                isSpeaking={isSpeaking && speaker?.who === who}
+                getVoiceRmsLevel={getVoiceRmsLevel}
+                className="absolute inset-x-0 top-0 h-[calc(100%+3.5rem)] min-h-96 md:h-[calc(100dvh-5rem)]"
+              />
+            </div>
+          )}
+        </div>
+        <StageMoments value={perform}>{children}</StageMoments>
+      </main>
+    </StoryThemeProvider>
   )
 }
 

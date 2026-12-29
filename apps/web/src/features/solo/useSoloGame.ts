@@ -56,6 +56,11 @@ type Decision =
   | { kind: 'deal'; deal: string }
   | { kind: 'walk'; to: string }
   | { kind: 'door'; thing: string }
+  | { kind: 'use-item'; item: string }
+  | { kind: 'input'; text: string; triesUsed?: number | undefined }
+  | { kind: 'slider'; value: number }
+  | { kind: 'evidence'; item: string }
+  | { kind: 'minigame'; outcome: 'great' | 'win' | 'lose'; score?: number | undefined }
 
 /** The player knows what they just said, so the story picks up at the reaction to it. */
 const firstBeat = ({ beats }: SoloTurnResponse) => (beats[0]?.who === 'you' ? 1 : 0)
