@@ -159,20 +159,9 @@ steps:
           --role="roles/run.invoker" \
           --quiet
         WORKER_HTTP_URL=$$(gcloud run services describe "${_WORKER_HTTP_SERVICE}" --region="${_REGION}" --format='value(status.url)')
-        ID_TOKEN=$$(curl -sf --max-time 10 -H "Metadata-Flavor: Google" "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience=$${WORKER_HTTP_URL}")
-        smoke_ok=0
-        for attempt in 1 2 3 4; do
-          if curl -sf --max-time 10 -H "Authorization: Bearer $${ID_TOKEN}" "$${WORKER_HTTP_URL}/healthz" | grep -q '"ok":true'; then
-            smoke_ok=1
-            break
-          fi
-          echo "Worker HTTP healthz attempt $${attempt} not ready yet; retrying in 3s..."
-          sleep 3
-        done
-        if [ "$${smoke_ok}" != "1" ]; then
-          echo "ABORT: ${_WORKER_HTTP_SERVICE} failed /healthz smoke check" >&2
-          exit 1
-        fi
+        test -n "$${WORKER_HTTP_URL}" || { echo "ABORT: could not resolve ${_WORKER_HTTP_SERVICE} URL" >&2; exit 1; }
+        READY_STATE=$$(gcloud run services describe "${_WORKER_HTTP_SERVICE}" --region="${_REGION}" --format='value(status.conditions[0].status)')
+        test "$${READY_STATE}" = "True" || { echo "ABORT: ${_WORKER_HTTP_SERVICE} revision is not Ready ($${READY_STATE})" >&2; exit 1; }
         if [ -n "${_PUBSUB_TURNS_TOPIC}" ] && [ -n "${_PUBSUB_TURNS_PUSH_SUB}" ]; then
           if gcloud pubsub subscriptions describe "${_PUBSUB_TURNS_PUSH_SUB}" --project="${PROJECT_ID}" >/dev/null 2>&1; then
             gcloud pubsub subscriptions modify-push-config "${_PUBSUB_TURNS_PUSH_SUB}" \

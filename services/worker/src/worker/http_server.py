@@ -91,7 +91,7 @@ def make_worker_http_handler(
             return self.rfile.read(length) if length > 0 else b""
 
         def do_GET(self) -> None:  # noqa: N802
-            if self.path == "/healthz":
+            if self.path in ("/healthz", "/readyz"):
                 self._send_json(200, {"ok": True})
                 return
             self._send_json(404, {"error": "not_found"})

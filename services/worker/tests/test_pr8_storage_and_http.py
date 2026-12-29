@@ -179,6 +179,10 @@ def test_http_worker_pubsub_push_and_tasks_tick():
         assert res_health.status_code == 200
         assert res_health.json() == {"ok": True}
 
+        res_ready = httpx.get(f"{base}/readyz")
+        assert res_ready.status_code == 200
+        assert res_ready.json() == {"ok": True}
+
         # Unauthorized without secret
         assert httpx.post(f"{base}/tasks/tick").status_code == 401
 
