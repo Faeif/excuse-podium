@@ -8,7 +8,7 @@
 [![Trivy](https://img.shields.io/badge/Trivy%20HIGH%2FCRIT-0%20%2F%200-16a34a)](docs/reports/security-and-dr.md)
 [![Load Test](https://img.shields.io/badge/k6%20534%20VU-0.00%25%205xx-16a34a)](docs/reports/k6-200vu.md)
 
-Three defendants talk their way out of an absurd scenario on a shared stage, three AI judges react in character with parallel expressive voices, and the whole room sabotages, heckles, and votes live from their phones — no app install or player sign-up required.
+Six play modes running on **one unified Cloud-Native architecture**: **Party Classroom (3–64+)**, **Online / Duo-Duel**, **Solo Interactive (100+ episodes with `$0` GCS audio cache)**, **Creator Studio (AI story/art/voice clone + Stripe Live)**, **Live Talk (LiveKit WebRTC / Discord-Stage LL-HLS)**, and **Mega-Room (5,000+ HyperLogLog audience plane)** — built as a zero-install multi-language PWA (`19 KB` gz lazy i18n).
 
 ---
 
@@ -26,6 +26,18 @@ Three defendants talk their way out of an absurd scenario on a shared stage, thr
 ### All-in-One Cloud Overview (`v1.3.0` · Recommended Starting Point)
 
 ![Excuse Podium V3 All-in-One Cloud Architecture Overview](docs/diagrams/arch-cloud-overview.svg)
+
+### Staff-SWE Scaling Techniques: Before vs After (4 Pillars)
+
+![Excuse Podium V3 Staff-SWE Scaling Techniques](docs/diagrams/arch-scale-techniques.svg)
+
+### Discord-Stage Hybrid Audio & 4-Tier Algorithmic Cost Funnel
+
+![Excuse Podium V3 Discord-Stage Audio and Cost Funnel](docs/diagrams/arch-discord-stage-cost.svg)
+
+### Next-Stage Scale Roadmap (`v1.3.0` → `10K` → `100K+` Users)
+
+![Excuse Podium V3 Next-Stage Scaling Roadmap](docs/diagrams/arch-future-scale-roadmap.svg)
 
 ### Complete 6-Layer System Architecture (Master Blueprint · `v1.3.0`)
 

@@ -1,78 +1,85 @@
-# โพยพูดนำเสนอ 10 นาที + คู่มือตอบ Q&A อาจารย์ (240-229 SDA · v1.3.0)
+# Excuse Podium V3 — 10-Minute Cloud-First Presentation Guide & Q&A Cheat Sheet
 
-> เป้าหมาย: เล่าให้ **อาจารย์ฟังแล้ว "อ๋อ" ทีละขั้น** โดยเน้นสถาปัตยกรรม Cloud (Google Cloud Services + เหตุผลที่เลือก + ปัญหาจริงที่เจอและแก้) คุมเวลา **10 นาทีเป๊ะ** เหลือ **5 นาทีสำหรับ Q&A**
-
----
-
-## ตารางคุมเวลา & สคริปต์พูด (9 สไลด์หลัก)
-
-### สไลด์ 1 · หน้าปก (`0:00 – 0:20` · 20 วิ)
-
-- **พูดสั้นๆ:** "สวัสดีอาจารย์ทั้ง 3 ท่านครับ พวกเรากลุ่ม 4 นำเสนอ **Excuse Podium V3** ระบบเกม AI บทบาทสมมติแบบเรียลไทม์ที่ออกแบบสถาปัตยกรรมบน **Google Cloud แบบ Serverless Auto-Scale** พร้อมใช้งานจริงวันนี้ที่ URL นี้ครับ"
-
-### สไลด์ 2 · เราสร้างอะไร? (`0:20 – 1:00` · 40 วิ)
-
-- **ชี้ภาพหน้าจอ 2 จอ:** "ไอเดียคือเกมปาร์ตี้ 2 หน้าจอครับ จอโปรเจกเตอร์ตรงกลางเป็นเวทีและลำโพงเดียว เพื่อนทั้งห้องสแกน QR เข้าเล่นผ่านเว็บมือถือได้เลยโดยไม่ต้องโหลดแอปหรือสมัครสมาชิก"
-- **ชี้แถบ 5 โหมดด้านล่าง:** "บนเอนจินชุดเดียวเรารองรับครบ 5 โหมด ทั้งปาร์ตี้ห้องเรียน, ออนไลน์ 1v1/2v2, นิยาย Solo 100+ ตอน, สตูดิโอสร้างเรื่อง/โคลนเสียง และโหมดคุยสด Live Talk ครับ"
-
-### สไลด์ 3 · แตกย่อย 3 โจทย์ยากบน Cloud (`1:00 – 1:45` · 45 วิ)
-
-- **ชี้ฝั่งซ้าย (ปัญหา) → ฝั่งขวา (วิธีแก้):**
-  1. **ความหน่วง 8–15 วิ:** ถ้ารอถอดเสียง + เรียก AI 3 ตัวเรียงกัน + พากย์ 3 ตัว หน้าเวทีจะเงียบ → เราเลยทำ **Overlapped Pipeline** ซ่อนเวลาคำนวณ `~3.9 วิ` ไว้ใต้ช่วงเล่นคลิปเสียง 15 วิ
-  2. **คนกดพร้อมกันเยอะ & สเกลไม่ทัน:** ถ้าใช้ Worker ตัวเดียวหรือเขียน DB ธรรมดาจะเกิด Race Condition และคิวค้าง → เราใช้ **1-RTT Redis Lua Lock** คู่กับ **Cloud Run Auto-Scale `0→20`**
-  3. **งบคลาวด์จำกัด ≤ ฿1,000:** เราออกแบบให้ **Idle Cost = ฿0** ตอนไม่มีคนเล่น และมี Cloud Function ตัดงบหยุด VM อัตโนมัติที่ 1,000 บาทครับ
-
-### สไลด์ 4 · ภาพรวมทั้งระบบในรูปเดียว (`1:45 – 2:35` · 50 วิ)
-
-- **ไล่สายตาซ้าย → กลาง (Google Cloud) → ขวา:**
-  - **ซ้าย (ผู้ใช้):** จอโฮสต์รับเหตุการณ์ผ่าน `HTTPS · SSE` ส่วนมือถือผู้เล่นอัปโหลดคลิปเสียงตรงเข้า **Cloud Storage** ด้วย `Signed PUT` เพื่อไม่ให้ไฟล์เสียงวิ่งผ่าน RAM ของ API
-  - **กลาง (Google Cloud — พระเอก):** `Cloud Run Web/API (0..20)` รับทราฟฟิกแล้วส่งงาน AI เข้า `Cloud Pub/Sub` ซึ่งจะยิง **OIDC Push** ไปปลุก `Cloud Run AI Worker (0..20)` ให้รัน 3× LLM + 3× TTS ขนานกันแล้วอัปไฟล์เสียงกลับขึ้น GCS (`200 OK`) ส่วนงาน CI/CD และตัดงบอยู่ที่ `Cloud Build + Secret Manager + Cloud Functions`
-  - **ขวา (State & AI):** สถานะเกมและล็อกเก็บใน **Upstash Redis (`<10ms`)**, ข้อมูลผู้ใช้/เหรียญเก็บใน **Neon PostgreSQL 16 (`FORCE RLS`)**, และยิงออกหา **OpenRouter / Soniox / Stripe Live** ครับ
-
-### สไลด์ 5 · ทำไมเลือก Google Cloud & บริการแต่ละตัว? (`2:35 – 3:35` · 60 วิ)
-
-- **ชี้ทีละการ์ดแบบเน้นคำว่า "ทำไมไม่เลือกอีกอย่าง":**
-  1. **Cloud Run แทน GKE/VM:** เพราะสเกลลง `0` ได้จริง (`฿0` ตอนว่าง) และได้ Google Front End HTTPS ฟรี ประหยัดค่า External Load Balancer เดือนละ ~630 บาท
-  2. **Pub/Sub OIDC Push + Worker HTTP แทน VM เปิด 24 ชม.:** เพราะจ่ายเฉพาะตอนมีคนเล่น ขยายได้ `0→20` เครื่อง (80 เทิร์นพร้อมกัน) และมี Dead-Letter Queue 5 รอบกันงานหาย
-  3. **GCS Signed PUT แทนส่งไฟล์ผ่าน API:** ไม่เปลือง RAM ของ API และตั้ง Lifecycle ลบคลิปอัตโนมัติใน 24 ชม. ตาม PDPA
-  4. **Cloud Build + Secret Manager:** ทำ Auto-Migrate Job + Canary Smoke Gate ก่อนสลับทราฟฟิกจริง ถ้าพัง Production ไม่ล่ม
-  5. **Cloud Functions Gen 2 (`ops-fn`):** แยกสิทธิ์ IAM เฉพาะ `vm_stopper` ออกจาก API หลัก ปลอดภัยกว่า
-  6. **Hybrid (Upstash Redis + Neon PG) แทน Cloud SQL/Memorystore:** ประหยัดค่าคงที่กว่า 2,100 บาท/เดือน โดยยังใช้โปรโตคอลมาตรฐานสลับกลับได้ทันทีผ่าน env ครับ
-
-### สไลด์ 6 · ซ่อนความหน่วง & Auto-Scale (`3:35 – 4:30` · 55 วิ)
-
-- **ชี้ Timeline ด้านบน:** "ตอนจำเลยคนที่ 1 เล่นเสียงย้อนหลัง 15 วิ เวิร์กเกอร์เบื้องหลังรัน STT + 3× LLM + คำนวณคะแนนไทย `M_det` ใน ProcessPool (แยกหนี Python GIL) + 3× Parallel TTS เสร็จใน **3.9 วิ** เหลือเวลาล่วงหน้ากว่า 10 วิ พอคลิปจบ กรรมการทั้ง 3 ตัวพากย์ต่อได้ทันทีโดย **ไม่มีช่วงรอ (0s wait)**"
-- **ชี้ 3 กล่องด้านล่าง:** "และเราทดสอบยิงจริงบน GCP แล้ว — `ep-worker-http` สเกลจาก **0 เป็น 7 เครื่องภายในไม่ถึง 9 วินาที** ครับ"
-
-### สไลด์ 7 · Live Demo ห้อง R301 (`4:30 – 7:30` · 3 นาที)
-
-- **ชี้ QR Code จริงด้านขวา:** "เชิญอาจารย์และเพื่อนๆ สแกน QR หน้าจอได้เลยครับ ลิงก์นี้วิ่งตรงเข้า Production จริงบน `asia-southeast1` เลย"
-- เล่นครบ 1 รอบ (`Lobby → Sabotage 15s → Record 15s → Showtime 3× AI Voice + Vote`)
-- _(ถ้าเน็ต/ไมค์ติดขัด ใช้โหมดพิมพ์ หรือปุ่มลัดโฮสต์ `S / F / M / K` ทันที)_
-
-### สไลด์ 8 · 3 ปัญหาจริงที่เจอบน GCP & วิธีแก้ (`7:30 – 8:45` · 75 วิ)
-
-- **เล่าแบบวิศวกรที่ลงมือทำจริง:**
-  1. **Tailscale บน Cloud Run ล่ม 0/20:** วัดจริงเจอว่า gVisor มีปัญหา IPv6 MTU 1360 ทำแพ็กเก็ต Redis 5.7 KB หลุดหมด → สลับไป Managed Redis/PG ผ่าน env โดยไม่แก้โค้ด RTT เหลือ `3 ms`
-  2. **Deploy Worker ติดโควตา 20 vCPU + GFE `/healthz` + GCS 403:** Free Trial จำกัด 20 vCPU/service, Cloud Run จอง `/healthz` ไว้เอง, และ `sa-ep-worker` เดิมได้แค่สิทธิ์อ่าน → จูนเป็น 1 vCPU×20 + เปิด `/readyz` + ให้สิทธิ์ `objectUser` จนสเกล `0→7` และอัป TTS ขึ้น GCS `200 OK`
-  3. **แจ้งเตือนงบสแปมทุก 25 นาที + `ops-fn` OOM:** GCP Billing ส่งซ้ำทุก 25 นาที → ทำ Lazy Import + เก็บ Milestone รายเดือนบน GCS จนบล็อกสแปมได้ใน `0.48 วิ` และ 0 OOM ครับ
-
-### สไลด์ 9 · สรุปผลวัดจริง + 3 แกนวิชา SDA (`8:45 – 10:00` · 75 วิ)
-
-- **ชี้ 4 ตัวเลขด้านบน:** Auto-Scale `0→7` ใน `<9s`, `0.00% 5xx` ที่ 534 VU (`p95 186.9 ms` / Prod burst `368.6 ms`), งบ ≤ ฿1,000 (`฿0` Idle), Trivy `0/0` + `1,268` Automated Tests
-- สรุปเชื่อม 3 แกน (Cloud Technology / Operating Systems / Computer Architecture) แล้วเปิดรับคำถาม Q&A (ชี้ว่ามี Appendix A1–A7 เตรียมไว้ครบ)
+**Deck:** `docs/demo/Excuse-Podium-V3-SDA-Slides.pdf` (16 pages: 10 Main Slides + 6 Q&A Appendices `A1–A6`)  
+**Live Production:** `https://ep-web-766whykjgq-as.a.run.app` (GCP `asia-southeast1`, `v1.3.0`)  
+**Public Repo:** `https://github.com/Faeif/excuse-podium`  
+**Audience:** ผศ.ดร.พิชญา ตัณฑัยย์ · รศ.ดร.แสงสุรีย์ วสุพงศ์อัยยะ · ผศ.ดร.ปัญญยศ ฉายกาญจน์
 
 ---
 
-## คู่มือตอบคำถามยอดฮิตจากอาจารย์ (Q&A 5 นาที)
+## 10-Minute Speaking Script (เน้น Cloud Architecture, Scaling & Cost Algorithms 100%)
 
-1. **"ทำไมไม่ใช้ Cloud SQL + Memorystore บน GCP ทั้งหมดเลย?"** _(เปิด Appendix A1 / A3 / A6)_
-   - ตอบ: Cloud SQL + Memorystore + VPC Connector มีค่าใช้จ่ายคงที่เริ่มต้นกว่า **~2,100+ บาท/เดือน** แม้ไม่มีคนเล่น ซึ่งเกินงบ 1,000 บาททันที เราเลยเลือก Neon PG + Upstash Redis ที่ใช้ **โปรโตคอล PostgreSQL / Redis มาตรฐาน** (แค่เปลี่ยน `DATABASE_URL` / `REDIS_URL` ก็ย้ายกลับ Cloud SQL หรือ On-Premises Proxmox ได้โดยไม่แก้โค้ด) และจากกราฟ Break-Even (Appendix A3) Serverless ถูกสุดช่วง 0–300 ห้อง/วันครับ
-2. **"ทำไมต้องมีทั้ง Upstash Redis และ Cloud Pub/Sub? ซ้ำซ้อนไหม?"** _(เปิด Slide 4 / Appendix A6)_
-   - ตอบ: ไม่ซ้ำซ้อนครับ แยกตามความหน่วงและหน้าที่ — **Redis** ทำงาน Hot Path `<10ms` (เก็บสถานะห้อง, 1-RTT Lua Lock กันกดการ์ด/โหวตเกินโควตา, และ SSE Fan-out) ส่วน **Cloud Pub/Sub** ทำ Async Durable Queue + **OIDC Push Auto-Scale** ปลุก Cloud Run Worker `0→20` พร้อม Retry + Dead-Letter Queue 5 รอบ และแยกสิทธิ์ IAM สำหรับงานตัดงบครับ
-3. **"ถ้าคนเข้าเล่นพร้อมกัน 500–1,000 คน ระบบล่มไหม?"** _(เปิด Appendix A2 / A5)_
-   - ตอบ: ไม่ล่มครับ เราทดสอบโหลดจริง k6 **534 VU (35,345 requests) ได้ 0.00% 5xx** และทดสอบยิง 16 เทิร์นพร้อมกันเข้า Pub/Sub พบว่า `ep-worker-http` สเกลจาก **0 → 7 เครื่องใน <9 วินาที** (เพดานตั้งไว้ `20` เครื่อง = 80 เทิร์นพร้อมกัน ≈ 100–300 ห้องปาร์ตี้, Edge รับได้ 5,000 connections และรองรับสูงสุด 300 จอต่อ 1 Wi-Fi NAT IP)
-4. **"ทำไมไม่ใช้ GKE (Kubernetes) บน GCP?"** _(เปิด Slide 5 / Appendix A3)_
-   - ตอบ: GKE Control Plane + Node Pool มีค่าคงที่รายชั่วโมง ไม่สามารถ scale-to-zero เหลือ ฿0 ได้เหมือน Cloud Run — เราจึงใช้ Cloud Run เป็น Production หลัก และเตรียม Manifest **K3s + KEDA (`1..12` pods)** ไว้สำหรับกรณีขยับไปรันบนฮาร์ดแวร์ Proxmox On-Premises เมื่อโหลดเกินจุดคุ้มทุน 300–500 ห้อง/วันครับ
-5. **"ป้องกันคนแกล้งส่ง Prompt Injection หรือไฟล์เสียเข้าห้องสาธารณะยังไง?"** _(เปิด Appendix A2)_
-   - ตอบ: ป้องกัน 5 ชั้นครับ (1) HMAC Token + Distributed Redis Rate Limit (2) ห่อคำพูดด้วย Random Nonce XML + จำกัด 600 ตัวอักษร NFKC แยก Data ออกจาก System Prompt (3) ปิด LLM Tools + Clamp คะแนนฝั่งโค้ด `[-30, +30]` (4) Filter คำหยาบก่อนพากย์ + ปุ่ม Mute โฮสต์ และ (5) GCS ลบไฟล์เสียงอัตโนมัติใน 24 ชม. + บังคับ PostgreSQL `ENABLE + FORCE ROW LEVEL SECURITY` ทุกตารางผู้ใช้ (26 migrations) ครับ
+### Slide 1 — Opening Cover (`0:00 – 0:20`, 20 วิ)
+- สวัสดีอาจารย์ครับ พวกเรากลุ่ม 4 แฮกกาตุ๋ยเทมเพลส วันนี้จะนำเสนอ **Excuse Podium V3** ในมุมมองของ **Cloud Architecture & Scaling Engineering** ครับ
+- ตัวระบบ Deploy อยู่บน Google Cloud `asia-southeast1` เวอร์ชัน `v1.3.0` พร้อมเล่นจริงวันนี้
+
+### Slide 2 — Platform Overview: 6 โหมดบนเอนจินเดียว (`0:20 – 1:15`, 55 วิ)
+- แอปเราไม่ได้มีแค่โหมดปาร์ตี้ห้องเรียน แต่เป็น **แพลตฟอร์มความบันเทิง AI 6 โหมดบนสถาปัตยกรรมเดียวกัน**:
+  1. **Party Classroom (3–64+ คน)** และ **Online/Duo (1v1/2v2):** เล่นสดพร้อมกันหลายจอ + AI 3 ตัวพากย์ → โจทย์คือ *Race Condition และ Real-Time Fan-out*
+  2. **Solo Interactive (100+ ตอน):** นิยาย AI มีเสียงพากย์และเลือกสายเรื่อง → โจทย์คือ *คนเล่นพร้อมกันหลักพันและห้ามจ่ายค่าพากย์ TTS ซ้ำทุกครั้ง*
+  3. **Creator Studio:** แต่งเรื่อง AI วาดรูป โคลนเสียง Soniox + เติมเหรียญ Stripe Live → โจทย์คือ *แยกโหลดหนักไม่ให้ดึงห้องสดช้า และเหรียญต้องไม่หาย*
+  4. **Live Talk:** โทรคุยสด 2 ทางกับ AI ผ่าน LiveKit → โจทย์คือ *WebRTC แพงและตันที่ 100 คน*
+  5. **Mega-Room (5,000+ ผู้ชม) + Multi-Language PWA (TH/EN):** โจทย์คือ *Redis Sharding/HLL และโหลดเว็บไวแม้เพิ่มหลายภาษา*
+
+### Slide 3 — Complete Cloud Architecture (`1:15 – 2:15`, 1 นาที)
+- ชี้จากซ้ายไปขวาในภาพเดียว (`arch-cloud-overview.svg`):
+  - **ซ้าย:** ผู้เล่นทั้ง 6 โหมดเข้าผ่าน Multi-Mode PWA (`Lazy i18n 19 KB`, Web Push VAPID)
+  - **กลาง (Google Cloud Core):**
+    - `Cloud Run Web & API (0..20)` รองรับ `5,000` connections พร้อม `API_ROLE=realtime|studio`
+    - `Cloud Storage (GCS)` รับอัปโหลดตรงด้วย Signed PUT 1 MB และเก็บ Solo Voice/Art Cache (`$0` replay)
+    - `Cloud Pub/Sub (Private OIDC)` คิว Async ปลุก `ep-worker-http (0..20)` ที่รัน `ThreadPool` (3× LLM + 3× TTS) + `ProcessPool` (Thai NLP หนี GIL) รองรับ 80 เทิร์นพร้อมกัน
+    - `Cloud Build + Migrate Job (26 SQL) + Secret Manager + Cloud Functions Gen 2 (ops-fn v3)` + `Terraform 95+`
+  - **ขวา:** `Upstash Redis` (Lua/SSE/HLL), `Neon PG 16` (PgBouncer/FORCE RLS/Outbox/MetricsBuffer), `OpenRouter + Soniox`, `LiveKit + Stripe Live`
+
+### Slide 4 — Why Each Cloud Service & บริหารเครดิต $300 (`2:15 – 3:15`, 1 นาที)
+- เราเลือกบริการ Cloud จาก Workload จริงเพื่อยืดเครดิต **$300 GCP** ให้รันจริงได้ยาวหลายเดือน:
+  - **Cloud Run `0..20`** แทน GKE/VM 24 ชม. → `$0` ตอนว่าง + ใช้ Built-in GFE HTTPS ฟรี (ประหยัดค่า LB คงที่ ~฿630/ด. แต่เตรียม `enable_cloud_lb` ใน Terraform ไว้เปิด Cloud CDN/Armor ได้ทันที)
+  - **Pub/Sub Private OIDC + Worker `0..20`:** แยกงาน AI burst ออกเป็น Async มี Retry/DLQ `5×`
+  - **Portable Hybrid Data Tier (Upstash + Neon):** ใช้โปรโตคอลมาตรฐานสลับกลับ Cloud SQL/Memorystore ได้ผ่าน env โดยไม่แก้โค้ด แต่ไม่เสียค่า Cloud SQL คงที่ ~฿2,100+/ด.
+
+### Slide 5 — Deep Dive #1: 4 เสาการ Scale (`3:15 – 4:35`, 1 นาที 20 วิ)
+- ชี้ 4 กล่องบน `arch-scale-techniques.svg` (เทียบแบบเดิม → แบบใหม่):
+  1. **Compute:** Stateless Edge `0..20` + `API_ROLE` split + Pub/Sub OIDC Worker `0..20` (สเกลจริง `0→7` ใน `<9s`)
+  2. **Redis:** 1-RTT `EVALSHA` Lua (-85–95% คำสั่ง), 1-Sub SSE Fan-out, `roomShardRouter` + HyperLogLog (`O(1)` RAM)
+  3. **PostgreSQL:** PgBouncer Pooling + Write-Behind `metricsBuffer` (รวม Batch ก่อนลง DB) + Transactional Outbox (026) + `FORCE RLS` (26)
+  4. **Storage & i18n:** GCS Direct Signed PUT (ไม่กิน RAM API) + Solo Content-Addressed Cache (`$0` replay) + Lazy i18n (`19 KB` gz/ภาษา)
+
+### Slide 6 — Deep Dive #2: เทียบแบบเดิม vs เทคนิค Staff SWE (`4:35 – 5:45`, 1 นาที 10 วิ)
+- ย้ำความต่างที่เป็นตัวเลขจริงให้เห็นชัด:
+  - **1-RTT Lua:** ยุบ 6–10 RTT เหลือ 1 → ลดคำสั่ง Redis 85–95%, Race Condition `0%`
+  - **1-Sub SSE:** จาก `O(users)` เหลือ `O(instances)` → k6 `534 VU` `0.00% 5xx`
+  - **HLL + Sharding:** นับผู้ชม 5,000+ ด้วย RAM คงที่ `O(1)` ไม่ดึงห้องเวทีหน่วง
+  - **Outbox + `metricsBuffer`:** ลด Write IOPS + การันตีเหรียญ/Stripe ไม่หาย 100%
+  - **GCS Cache + Lazy i18n:** Solo เล่นซ้ำจ่าย AI `$0`, เพิ่มภาษากี่ภาษาเว็บก็ยังโหลดไว `19 KB`
+
+### Slide 7 — Deep Dive #3: Discord-Stage & Cost Algorithms (`5:45 – 6:55`, 1 นาที 10 วิ)
+- ชี้ซ้าย (**Discord-Stage Algorithm** ใน `discordStage.ts`):
+  - คนพูด/AI หรือห้อง `≤50` คน → ใช้ **LiveKit WebRTC SFU (`<300ms`)**
+  - ผู้ฟังที่เกิน `50` คน (51→10,000+) → สลับอัตโนมัติเป็น **LL-HLS ผ่าน CDN** → ทะลุเพดาน WebRTC 100 คน และ **ลดค่า Bandwidth ลง ~20 เท่า (~95%)** พร้อม `liveMeterLease` กันค้างสาย
+- ชี้ขวา (**4-Tier Cost Funnel `T0→T3`**):
+  - `T0` กฎเกม/FSM/Thai NLP รันในโค้ด (`$0`) → `T1` GCS Cache Solo (`$0` เล่นซ้ำ) → `T2` Flash-Lite ขนาน + Circuit Breaker (`-70%`) → `T3` Serverless `$0` Idle + FinOps Fn
+
+### Slide 8 — Live Production Demo (`6:55 – 8:30`, 1 นาที 35 วิ)
+- เชิญอาจารย์/เพื่อนสแกน QR จริงบนจอ (`ep-web-766whykjgq-as.a.run.app`)
+- โชว์สั้นๆ ให้เห็นครบ: Solo 100+ ตอน (เสียงจาก GCS Cache), สลับภาษา TH/EN (`19 KB`), Party/Studio บน Prod จริง
+
+### Slide 9 — Next-Stage Scale Roadmap: 10K → 100K+ (`8:30 – 9:30`, 1 นาที)
+- ถ้าคนใช้โตขึ้น 10×–100× เราต่อยอดได้ทันทีโดย **ไม่ต้องรื้อโค้ด**:
+  - **Stage 2 (10K+):** เปิด Terraform `enable_cloud_lb` (Cloud CDN + Cloud Armor) หรือ Cloudflare+R2 (`$0` Egress), แยก Deploy `ep-api-realtime` vs `ep-api-studio`, เปิด Multi-Cell Sharded Redis + PG Read Replicas, ขยายโควตา vCPU หรือเปิด Hybrid K3s+KEDA เมื่อเกิน 300–500 ห้อง/วัน, ต่อ LiveKit Egress → LL-HLS CDN + OpenTelemetry Traces
+  - **Stage 3 (100K+ Global):** Multi-Region Cloud Run + Geo-Sharded Redis Cells + BigQuery Analytics จาก Outbox + SLO Burn-Rate Auto-Rollback
+
+### Slide 10 — Summary (`9:30 – 10:00`, 30 วิ)
+- สรุปครบ 3 แกนรายวิชา 240-229: **Cloud Technology · Operating Systems · Computer Architecture** แล้วเปิดรับคำถาม Q&A ครับ
+
+---
+
+## Q&A Cheat Sheet (เปิด Appendix หน้า A1–A6 ตามคำถามอาจารย์)
+
+| ถ้าอาจารย์ถามว่า... | เปิดหน้า | คำตอบสั้นและคม |
+| :--- | :---: | :--- |
+| "พิสูจน์ยังไงว่า Auto-Scale และรับโหลดได้จริง?" | **A1** | ยิง 16 Pub/Sub turns พร้อมกันบน Prod → `ep-worker-http` สเกลจริง **0→7 เครื่องใน `<9s`** (`16/16 HTTP 204`, GCS `200 OK`) + k6 **534 VU `0.00% 5xx`**, Burst p95 `368.6 ms` |
+| "Deploy ยังไงให้เว็บไม่ล่มและมี Alert ไหม?" | **A2** | Cloud Build 2nd-Gen: Build Alpine → Trivy `0/0` → Auto-Migrate Job (26 SQL) → Canary Gate ตรวจ `/readyz` ก่อนสลับทราฟฟิก 100% + Discord Ops 3 ช่อง (`#critical`, `#deploys`, `#trust`) |
+| "ความปลอดภัย / Prompt Injection / แยกข้อมูลผู้ใช้ทำยังไง?" | **A3** | ป้องกัน 5 ชั้น (HMAC → Nonce XML Tag → Clamp `[-30,+30]` → PG Filter → 24h TTL) + CI Gate บังคับ **`FORCE RLS` ครบ 26 migrations** + Worker ล็อก Private OIDC (`403`) |
+| "เมื่อไหร่ควรเลิกใช้ Serverless แล้วไปเปิด VM/Proxmox เอง?" | **A4** | คำนวณ Break-Even อยู่ที่ **~300–500 ห้อง/วัน** ต่ำกว่านั้น Serverless (`$0` Idle) ถูกกว่าชัดเจน; เกินกว่านั้นเปิด Hybrid K3s+KEDA (YAML พร้อมแล้วใน `infra/k3s/`) |
+| "ตอนทำจริงบน GCP เจอปัญหาเทคนิคอะไรที่ยากสุด?" | **A5** | เจอ gVisor Netstack บน Cloud Run ทำแพ็กเก็ต Redis 5.7 KB ผ่าน Tailscale หลุด `0/20` (IPv6 MTU 1360) แต่เพราะเราออกแบบ Data Layer เป็นมาตรฐาน จึงสลับไป Upstash+Neon ผ่าน env ได้โดยไม่แก้โค้ด |
+| "ครอบคลุมเกณฑ์รายวิชา 240-229 หมวดไหนบ้าง?" | **A6** | ครบทั้ง 6 หมวด (**24/26** รายการในตาราง Sec02 — ขาดเฉพาะ IoTs และ Disk Snapshot ตามความจริง) พร้อมโค้ดและลิงก์ Public Repo ยืนยันทุกข้อ |
