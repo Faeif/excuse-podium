@@ -139,7 +139,7 @@ steps:
           --no-allow-unauthenticated \
           --command="ep-worker-http" \
           --port=8080 \
-          --cpu=2 \
+          --cpu=1 \
           --memory=1Gi \
           --timeout=60 \
           --concurrency=4 \
@@ -159,7 +159,7 @@ steps:
           --role="roles/run.invoker" \
           --quiet
         WORKER_HTTP_URL=$$(gcloud run services describe "${_WORKER_HTTP_SERVICE}" --region="${_REGION}" --format='value(status.url)')
-        ID_TOKEN=$$(gcloud auth print-identity-token --audiences="$${WORKER_HTTP_URL}")
+        ID_TOKEN=$$(curl -sf --max-time 10 -H "Metadata-Flavor: Google" "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience=$${WORKER_HTTP_URL}")
         smoke_ok=0
         for attempt in 1 2 3 4; do
           if curl -sf --max-time 10 -H "Authorization: Bearer $${ID_TOKEN}" "$${WORKER_HTTP_URL}/healthz" | grep -q '"ok":true'; then
