@@ -295,7 +295,8 @@ def test_pipeline_gates_tts_key_on_upload_and_handles_tag_only_replies() -> None
     assert res_tag_only.replies[0].fallback is True
     assert all("[" not in r.line and "]" not in r.line for r in res_tag_only.replies)
 
-    # Normal lead with uploader persists audio and returns leadTtsAudioKey
+    # Normal turn with uploader persists distinct TTS audio for ALL 3 cast members in parallel
+    uploaded.clear()
     with TurnPipeline(
         settings=settings,
         tts_client=create_tts_client(settings),
@@ -304,7 +305,9 @@ def test_pipeline_gates_tts_key_on_upload_and_handles_tag_only_replies() -> None
     ) as pipeline:
         res_ok = pipeline.process_turn(req)
     assert res_ok.leadTtsAudioKey == "rooms/R327/s1-turn_tts_1-tts.mp3"
-    assert len(uploaded) == 1
+    assert len(uploaded) == len(res_ok.replies) == 3
+    assert all(r.ttsAudioKey is not None for r in res_ok.replies)
+    assert len({r.ttsAudioKey for r in res_ok.replies}) == 3
 
 
 def test_ugc_custom_stage_and_bcp47_locale_work_without_hardcoded_packs() -> None:

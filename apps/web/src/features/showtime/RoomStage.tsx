@@ -157,6 +157,8 @@ export function RoomStage({
               phase={show.verdictShown ? 'verdict' : 'excuse'}
               result={turnResult}
               isCastSpeaking={fakeMode ? true : show.liveCastSpeaking}
+              holdWhileSpeaking={fakeMode ? false : show.liveCastSpeaking}
+              onActiveJudgeChange={show.setActiveJudgeIdx}
               getVoiceRmsLevel={fakeMode ? undefined : show.getVoiceRmsLevel}
               scoreChips={(snapshot?.scores ?? []).map((s, idx) => {
                 const player = snapshot?.players.find((p) => p.id === s.playerId)

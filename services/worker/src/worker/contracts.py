@@ -554,6 +554,12 @@ class CastReplyWireContract(_StrictContractModel):
     pose: CastPose
     provider: str = Field(min_length=1, max_length=64)
     fallback: StrictBool
+    ttsAudioKey: str | None = None
+
+    @field_validator("ttsAudioKey")
+    @classmethod
+    def check_reply_tts_key(cls, value: str | None) -> str | None:
+        return _validate_storage_key(value)
 
 
 class TurnScoreBreakdownContract(_StrictContractModel):
