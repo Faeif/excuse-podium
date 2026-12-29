@@ -3,6 +3,7 @@ import {
   encodeGameEndedData,
   fetchMetadataAccessToken,
   publishGameEnded,
+  publishTurnRequest,
   resetMetadataTokenCache,
   scoreToTenScale,
 } from './pubsubPublish.ts'
@@ -133,5 +134,81 @@ describe('pubsubPublish (game.ended)', () => {
       error: 'network timeout',
     })
     expect(warn).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('pubsubPublish (turn.requested)', () => {
+  const sampleTurn = {
+    turnId: 'rec-1-s1',
+    roomCode: 'R327',
+    stageId: 'classroom-r301',
+    situationId: 's1',
+    locale: 'th' as const,
+    seat: 1,
+    playerId: 'p-1',
+    displayName: 'NongSom',
+    inputMethod: 'text' as const,
+    transcript: 'ไฟดับตอนส่งงานครับอาจารย์',
+    audioClipKey: null,
+    durationSeconds: 12,
+    mustWords: [],
+    bannedWords: [],
+    bannedCards: [],
+    previousTurnsSummary: [],
+    challengeId: null,
+  }
+
+  test('returns log mode without fetch when GCP_PROJECT_ID or topic is unset', async () => {
+    const fetchFn = vi.fn<typeof fetch>()
+    const res = await publishTurnRequest(sampleTurn, { fetchFn })
+    expect(res).toEqual({ mode: 'log', published: false, messageId: null })
+    expect(fetchFn).not.toHaveBeenCalled()
+  })
+
+  test('publishes base64 TurnRequest to Pub/Sub and returns structured error on failure', async () => {
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ messageIds: ['turn-msg-99'] }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }),
+      )
+      .mockResolvedValueOnce(new Response('unavailable', { status: 503 }))
+
+    const warn = vi.fn()
+    const ok = await publishTurnRequest(sampleTurn, {
+      gcpProjectId: 'demo-proj',
+      topic: 'excuse-turns',
+      fetchFn,
+      getAccessToken: async () => 'tok-test',
+      logger: { info: vi.fn(), warn },
+    })
+    expect(ok).toEqual({ mode: 'pubsub', published: true, messageId: 'turn-msg-99' })
+    const [url, init] = fetchFn.mock.calls[0] ?? []
+    expect(String(url)).toContain('/projects/demo-proj/topics/excuse-turns:publish')
+    const body = JSON.parse(String(init?.body))
+    expect(body.messages[0].attributes).toEqual({
+      event: 'turn.requested',
+      roomCode: 'R327',
+      turnId: 'rec-1-s1',
+    })
+    const decoded = JSON.parse(Buffer.from(body.messages[0].data, 'base64').toString('utf8'))
+    expect(decoded.turnId).toBe('rec-1-s1')
+
+    const failed = await publishTurnRequest(sampleTurn, {
+      gcpProjectId: 'demo-proj',
+      topic: 'excuse-turns',
+      fetchFn,
+      getAccessToken: async () => 'tok-test',
+      logger: { info: vi.fn(), warn },
+    })
+    expect(failed).toEqual({
+      mode: 'pubsub',
+      published: false,
+      messageId: null,
+      error: 'pubsub turn publish failed for topic excuse-turns with status 503',
+    })
+    expect(warn).toHaveBeenCalledOnce()
   })
 })

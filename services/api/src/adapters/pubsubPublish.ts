@@ -1,4 +1,4 @@
-import { RoomCode, Slug } from '@ep/contracts'
+import { RoomCode, Slug, TurnRequest } from '@ep/contracts'
 import { z } from 'zod'
 import type { Logger } from '../lib/logger.ts'
 
@@ -145,6 +145,76 @@ export async function publishGameEnded(
     opts.logger?.warn(
       { roomCode: parsed.room_code, stageId: parsed.stage_id, topic, err: error },
       'game.ended Pub/Sub publish failed; continuing gameplay',
+    )
+    return { mode: 'pubsub', published: false, messageId: null, error }
+  }
+}
+
+export type PublishTurnOptions = {
+  gcpProjectId?: string
+  topic?: string
+  logger?: Pick<Logger, 'info' | 'warn'>
+  fetchFn?: typeof fetch
+  getAccessToken?: () => Promise<string>
+}
+
+/** Publish a validated TurnRequest to Cloud Pub/Sub for serverless 0..20 ep-worker-http auto-scaling. */
+export async function publishTurnRequest(
+  request: TurnRequest,
+  opts: PublishTurnOptions = {},
+): Promise<PublishResult> {
+  const valid = TurnRequest.parse(request)
+  const topic = opts.topic?.trim()
+  const project = opts.gcpProjectId?.trim()
+
+  if (!project || !topic) {
+    return { mode: 'log', published: false, messageId: null }
+  }
+
+  const dataBase64 = Buffer.from(JSON.stringify(valid), 'utf8').toString('base64')
+  const fetchFn = opts.fetchFn ?? fetch
+  const attributes: Record<string, string> = {
+    event: 'turn.requested',
+    roomCode: valid.roomCode,
+    turnId: valid.turnId,
+  }
+
+  try {
+    const token = opts.getAccessToken
+      ? await opts.getAccessToken()
+      : await fetchMetadataAccessToken(fetchFn)
+
+    const endpoint = `https://pubsub.googleapis.com/v1/projects/${encodeURIComponent(project)}/topics/${encodeURIComponent(topic)}:publish`
+    const res = await fetchFn(endpoint, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: [{ data: dataBase64, attributes }],
+      }),
+      signal: AbortSignal.timeout(4_000),
+    })
+
+    if (!res.ok) {
+      await res.text().catch(() => '')
+      const error = `pubsub turn publish failed for topic ${topic} with status ${res.status}`
+      opts.logger?.warn(
+        { roomCode: valid.roomCode, turnId: valid.turnId, topic, status: res.status },
+        error,
+      )
+      return { mode: 'pubsub', published: false, messageId: null, error }
+    }
+
+    const body = (await res.json()) as { messageIds?: unknown }
+    const firstId =
+      Array.isArray(body.messageIds) && typeof body.messageIds[0] === 'string'
+        ? body.messageIds[0]
+        : null
+    return { mode: 'pubsub', published: true, messageId: firstId }
+  } catch (err) {
+    const error = err instanceof Error ? err.message : String(err)
+    opts.logger?.warn(
+      { roomCode: valid.roomCode, turnId: valid.turnId, topic, err: error },
+      'turn Pub/Sub publish failed; caller should fall back to Redis queue',
     )
     return { mode: 'pubsub', published: false, messageId: null, error }
   }

@@ -50,6 +50,7 @@ locals {
   ])
 
   worker_secret_ids = toset([
+    "REDIS_URL",
     "GEMINI_API_KEY",
     "OPENROUTER_API_KEY",
     "SONIOX_API_KEY",
@@ -197,6 +198,22 @@ resource "google_project_iam_member" "ops_fn_run_invoker" {
   project    = var.project_id
   role       = "roles/run.invoker"
   member     = "serviceAccount:${google_service_account.ops_fn.email}"
+  depends_on = [google_project_service.apis]
+}
+
+# Allow Google-managed Pub/Sub service agent to mint OIDC tokens as sa-ep-worker for private Cloud Run Push
+resource "google_service_account_iam_member" "pubsub_token_creator_worker" {
+  service_account_id = google_service_account.worker.name
+  role               = "roles/iam.serviceAccountTokenCreator"
+  member             = "serviceAccount:service-${data.google_project.current.number}@gcp-sa-pubsub.iam.gserviceaccount.com"
+  depends_on         = [google_project_service.apis]
+}
+
+# Allow Google-managed Pub/Sub service agent to ack/forward messages to Dead-Letter Topics
+resource "google_project_iam_member" "pubsub_agent_dlq_subscriber" {
+  project    = var.project_id
+  role       = "roles/pubsub.subscriber"
+  member     = "serviceAccount:service-${data.google_project.current.number}@gcp-sa-pubsub.iam.gserviceaccount.com"
   depends_on = [google_project_service.apis]
 }
 

@@ -60,6 +60,7 @@ const RawEnv = z
     GCP_PROJECT_ID: z.string().trim().optional(),
     PUBSUB_GAME_ENDED_TOPIC: z.string().trim().default('game-ended'),
     PUBSUB_PUSH_TOPIC: z.string().trim().default('push-notifications'),
+    PUBSUB_TURNS_TOPIC: z.string().trim().optional(),
     VAPID_PUBLIC_KEY: z.string().trim().optional(),
     VAPID_PRIVATE_KEY: z.string().trim().optional(),
     VAPID_SUBJECT: z.string().trim().optional(),

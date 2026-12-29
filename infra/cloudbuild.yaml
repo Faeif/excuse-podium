@@ -7,8 +7,12 @@ substitutions:
   _API_SA: sa-ep-api
   _WEB_SA: sa-ep-web
   _WORKER_POOL: ""
-  _WORKER_SA: sa-ep-api
+  _WORKER_SA: sa-ep-worker
   _WORKER_INSTANCES: "1"
+  _WORKER_HTTP_SERVICE: ""
+  _WORKER_HTTP_MAX_INSTANCES: "6"
+  _PUBSUB_TURNS_TOPIC: ""
+  _PUBSUB_TURNS_PUSH_SUB: ""
   _MIN_INSTANCES: "0"
   _MAX_INSTANCES: "4"
   _LLM_MODE: mock
@@ -116,6 +120,81 @@ steps:
           --set-secrets="REDIS_URL=${_REDIS_SECRET}:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest,OPENROUTER_API_KEY=OPENROUTER_API_KEY:latest,SONIOX_API_KEY=SONIOX_API_KEY:latest"
     waitFor: [push-worker]
 
+  # Serverless 0..20 Auto-Scaling HTTP Push Worker (Pub/Sub Push + OIDC auth, $0 idle).
+  - id: deploy-worker-http
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -euo
+      - pipefail
+      - -c
+      - |
+        if [ -z "${_WORKER_HTTP_SERVICE}" ]; then echo "HTTP auto-scale worker disabled"; exit 0; fi
+        WORKER_SA_EMAIL="${_WORKER_SA}@${PROJECT_ID}.iam.gserviceaccount.com"
+        gcloud run deploy "${_WORKER_HTTP_SERVICE}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${_TAG}" \
+          --region="${_REGION}" \
+          --platform=managed \
+          --service-account="$${WORKER_SA_EMAIL}" \
+          --no-allow-unauthenticated \
+          --command="ep-worker-http" \
+          --port=8080 \
+          --cpu=2 \
+          --memory=1Gi \
+          --timeout=60 \
+          --concurrency=4 \
+          --min-instances=0 \
+          --max-instances="${_WORKER_HTTP_MAX_INSTANCES}" \
+          --cpu-boost \
+          --set-env-vars="LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},GCS_AUDIO_BUCKET=${PROJECT_ID}-audio-clips" \
+          --set-secrets="REDIS_URL=${_REDIS_SECRET}:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest,OPENROUTER_API_KEY=OPENROUTER_API_KEY:latest,SONIOX_API_KEY=SONIOX_API_KEY:latest"
+        gcloud run services add-iam-policy-binding "${_WORKER_HTTP_SERVICE}" \
+          --region="${_REGION}" \
+          --member="serviceAccount:$${WORKER_SA_EMAIL}" \
+          --role="roles/run.invoker" \
+          --quiet
+        gcloud run services add-iam-policy-binding "${_WORKER_HTTP_SERVICE}" \
+          --region="${_REGION}" \
+          --member="serviceAccount:sa-ep-cloudbuild@${PROJECT_ID}.iam.gserviceaccount.com" \
+          --role="roles/run.invoker" \
+          --quiet
+        WORKER_HTTP_URL=$$(gcloud run services describe "${_WORKER_HTTP_SERVICE}" --region="${_REGION}" --format='value(status.url)')
+        ID_TOKEN=$$(gcloud auth print-identity-token --audiences="$${WORKER_HTTP_URL}")
+        smoke_ok=0
+        for attempt in 1 2 3 4; do
+          if curl -sf --max-time 10 -H "Authorization: Bearer $${ID_TOKEN}" "$${WORKER_HTTP_URL}/healthz" | grep -q '"ok":true'; then
+            smoke_ok=1
+            break
+          fi
+          echo "Worker HTTP healthz attempt $${attempt} not ready yet; retrying in 3s..."
+          sleep 3
+        done
+        if [ "$${smoke_ok}" != "1" ]; then
+          echo "ABORT: ${_WORKER_HTTP_SERVICE} failed /healthz smoke check" >&2
+          exit 1
+        fi
+        if [ -n "${_PUBSUB_TURNS_TOPIC}" ] && [ -n "${_PUBSUB_TURNS_PUSH_SUB}" ]; then
+          if gcloud pubsub subscriptions describe "${_PUBSUB_TURNS_PUSH_SUB}" --project="${PROJECT_ID}" >/dev/null 2>&1; then
+            gcloud pubsub subscriptions modify-push-config "${_PUBSUB_TURNS_PUSH_SUB}" \
+              --project="${PROJECT_ID}" \
+              --push-endpoint="$${WORKER_HTTP_URL}/pubsub/turn" \
+              --push-auth-service-account="$${WORKER_SA_EMAIL}"
+          else
+            gcloud pubsub subscriptions create "${_PUBSUB_TURNS_PUSH_SUB}" \
+              --project="${PROJECT_ID}" \
+              --topic="${_PUBSUB_TURNS_TOPIC}" \
+              --push-endpoint="$${WORKER_HTTP_URL}/pubsub/turn" \
+              --push-auth-service-account="$${WORKER_SA_EMAIL}" \
+              --ack-deadline=60 \
+              --dead-letter-topic="${_PUBSUB_TURNS_TOPIC}-dlq" \
+              --max-delivery-attempts=5 \
+              --min-retry-delay=5s \
+              --max-retry-delay=60s
+          fi
+        fi
+        echo "Deployed & verified auto-scaling HTTP worker: $${WORKER_HTTP_URL} (0..${_WORKER_HTTP_MAX_INSTANCES})"
+    waitFor: [push-worker]
+
   # Run idempotent Postgres migrations as sa-ep-api via Cloud Run Job before deploying API.
   - id: run-migrations
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
@@ -164,6 +243,9 @@ steps:
         }
         SECRETS="DATABASE_URL=${_DATABASE_SECRET}:latest,REDIS_URL=${_REDIS_SECRET}:latest,BETTER_AUTH_SECRET=BETTER_AUTH_SECRET:latest,ROOM_TOKEN_SECRET=ROOM_TOKEN_SECRET:latest"
         ENV_VARS="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},STORY_VOICE_BUCKET=${PROJECT_ID}-story-voices,GCS_TTS_BUCKET=${PROJECT_ID}-audio-clips,APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},LIVE_MODE=${_LIVE_MODE},CREATE_MODE=${_CREATE_MODE},PLAY_MODES=${_PLAY_MODES},STORY_REVIEWERS=${_STORY_REVIEWERS},MAX_SSE_PER_IP=${_MAX_SSE_PER_IP},SSE_VOTE_COALESCE_MS=${_SSE_VOTE_COALESCE_MS},SSE_SHED_REACT_THRESHOLD=${_SSE_SHED_REACT_THRESHOLD}"
+        if [ -n "${_PUBSUB_TURNS_TOPIC}" ]; then
+          ENV_VARS="$${ENV_VARS},PUBSUB_TURNS_TOPIC=${_PUBSUB_TURNS_TOPIC}"
+        fi
         if has_secret "GOOGLE_CLIENT_ID" && has_secret "GOOGLE_CLIENT_SECRET"; then
           SECRETS="$${SECRETS},GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID:latest,GOOGLE_CLIENT_SECRET=GOOGLE_CLIENT_SECRET:latest"
         fi
@@ -242,7 +324,7 @@ steps:
           fi
           gcloud run services update-traffic "${_API_SERVICE}" --region="${_REGION}" --to-latest
         fi
-    waitFor: [push-api, deploy-worker, run-migrations]
+    waitFor: [push-api, deploy-worker, deploy-worker-http, run-migrations]
 
   - id: deploy-web-and-wire-origin
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim

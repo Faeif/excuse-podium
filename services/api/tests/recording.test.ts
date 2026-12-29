@@ -4,6 +4,7 @@ import { GameRules, type RoomSnapshot, type SSEEvent, type TurnRequest } from '@
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
 import type { RedisRoomStore } from '../src/adapters/pubsub.ts'
+import type { PublishResult } from '../src/adapters/pubsubPublish.ts'
 import { signPlayerToken } from '../src/domain/roomToken.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { registerRecordingRoutes } from '../src/routes/recording.ts'
@@ -17,6 +18,7 @@ function testApp(
   stage: 'capturing' | 'finalizing' = 'capturing',
   revoked = false,
   verifyUpload = false,
+  publishTurn?: (request: TurnRequest) => Promise<PublishResult>,
 ) {
   let snapshot: RoomSnapshot = {
     code: 'R327',
@@ -74,6 +76,7 @@ function testApp(
     store: store as unknown as RedisRoomStore,
     roomTokenSecret: secret,
     verifyUpload: async () => verifyUpload,
+    publishTurn,
   })
   app.onError((error, c) =>
     error instanceof AppError
@@ -282,5 +285,46 @@ describe('Recording status route', () => {
     })
     expect(response.status).toBe(403)
     expect(getSnapshot().recordingSeats).toEqual([{ seat: 1, status: 'recording' }])
+  })
+
+  test('dispatches turn via Pub/Sub push when configured without duplicating Redis queue', async () => {
+    const published: TurnRequest[] = []
+    const { app, queued, token } = testApp('defendant', 'capturing', false, false, async (req) => {
+      published.push(req)
+      return { mode: 'pubsub', published: true, messageId: 'msg-1' }
+    })
+    const response = await app.request('/api/rooms/R327/recording-status', {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json',
+        'x-idempotency-key': 'pubsub-ok',
+      },
+      body: JSON.stringify({ recordingId: 1, status: 'typed', transcript: 'รถติดมากครับ' }),
+    })
+    expect(response.status).toBe(200)
+    expect(published).toHaveLength(1)
+    expect(queued).toHaveLength(0)
+  })
+
+  test('falls back to Redis queue automatically when Pub/Sub publish fails', async () => {
+    const { app, queued, token } = testApp('defendant', 'capturing', false, false, async () => ({
+      mode: 'pubsub',
+      published: false,
+      messageId: null,
+      error: '503 unavailable',
+    }))
+    const response = await app.request('/api/rooms/R327/recording-status', {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json',
+        'x-idempotency-key': 'pubsub-fallback',
+      },
+      body: JSON.stringify({ recordingId: 1, status: 'typed', transcript: 'เน็ตหลุดครับ' }),
+    })
+    expect(response.status).toBe(200)
+    expect(queued).toHaveLength(1)
+    expect(queued[0]?.transcript).toBe('เน็ตหลุดครับ')
   })
 })
