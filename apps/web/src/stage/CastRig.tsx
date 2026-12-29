@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pixel2DRenderer } from './renderers/Pixel2DRenderer.tsx'
 import { Stickman2DRenderer } from './renderers/Stickman2DRenderer.tsx'
+import { LazyThreeStage } from './three/LazyThreeStage.tsx'
 
 export type MouthFrame = 'closed' | 'half' | 'wide'
 
@@ -250,6 +251,22 @@ export function CastRig({
             castName={castName}
             pose={pose}
             isSpeaking={isSpeaking}
+            getVoiceRmsLevel={getVoiceRmsLevel}
+          />
+        ) : visual?.kind === 'blocky-3d' ? (
+          <LazyThreeStage
+            transparent
+            actors={[
+              {
+                id: castId,
+                name: castName,
+                pose,
+                config: visual,
+                isSpeaking,
+                slotIndex: 0,
+                slotCount: 1,
+              },
+            ]}
             getVoiceRmsLevel={getVoiceRmsLevel}
           />
         ) : resolved && !imgBroken ? (

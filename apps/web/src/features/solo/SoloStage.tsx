@@ -24,6 +24,7 @@ import { posed } from '../../stage/posed.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import type { OnStage } from '../../stage/standing.ts'
 import { StoryThemeProvider } from '../../stage/theme/StoryThemeProvider.tsx'
+import { LazyThreeStage } from '../../stage/three/LazyThreeStage.tsx'
 import { usePreferences } from '../settings/preferencesStore.ts'
 import { lineLength } from './lineReveal.ts'
 
@@ -108,26 +109,55 @@ export function SoloStage({
   })
   const sound = sceneSoundOf(place.backdrop)
   const shadow = direction?.shots?.includes('shade') && nextSpeaker(turn, beat)
+  const stage3d = place.stageVisual?.kind === 'stage-3d' ? place.stageVisual : undefined
+  const blockyActors = present.flatMap(({ id }, idx, arr) => {
+    const member = turn.cast.find((one) => one.id === id)
+    if (member?.visual?.kind !== 'blocky-3d') return []
+    const pose = poses[id] ?? poseIn(speaker, id, who)
+    return [
+      {
+        id,
+        name: member.name,
+        pose,
+        config: member.visual,
+        isSpeaking: isSpeaking && speaker?.who === id && speaker?.who === who,
+        slotIndex: idx,
+        slotCount: arr.length,
+      },
+    ]
+  })
+  const needsThree = Boolean(stage3d) || blockyActors.length > 0
   return (
     <StoryThemeProvider theme={turn.theme} className="min-h-dvh">
       <main
         ref={stage}
         className="relative isolate flex min-h-dvh flex-col overflow-clip bg-ink text-cream"
       >
-        {hasAsset(place.backdrop) && (
-          <motion.div
-            key={place.backdrop}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="@container-size absolute inset-0 -z-20"
-            data-stage="view"
-          >
-            <PlacePicture
-              backdrop={place.backdrop as AssetId}
-              things={place.things}
-              className={`animate-drift transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
+        {needsThree ? (
+          <div className="absolute inset-0 -z-20" data-stage="view">
+            <LazyThreeStage
+              stageVisual={stage3d}
+              actors={blockyActors}
+              getVoiceRmsLevel={getVoiceRmsLevel}
+              transparent={!stage3d}
             />
-          </motion.div>
+          </div>
+        ) : (
+          hasAsset(place.backdrop) && (
+            <motion.div
+              key={place.backdrop}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="@container-size absolute inset-0 -z-20"
+              data-stage="view"
+            >
+              <PlacePicture
+                backdrop={place.backdrop as AssetId}
+                things={place.things}
+                className={`animate-drift transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
+              />
+            </motion.div>
+          )
         )}
         {effects === 'full' && <Air place={sound} mood={mood} />}
         <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
@@ -170,7 +200,8 @@ export function SoloStage({
               <SceneCast
                 actors={present.flatMap(({ id, spot }) => {
                   const member = turn.cast.find((one) => one.id === id)
-                  if (!member) return []
+                  // Blocky 3D actors render inside the shared WebGL scene to avoid duplicate contexts
+                  if (!member || member.visual?.kind === 'blocky-3d') return []
                   const pose = poses[id] ?? poseIn(speaker, id, who)
                   const isPlaced = moves?.some((move) => move.who === id) ?? false
                   const asset = posed(member.portrait, pose)

@@ -13,6 +13,7 @@ import {
 } from '../features/studio/CreatorGuideData.ts'
 import { Pixel2DRenderer } from '../stage/renderers/Pixel2DRenderer.tsx'
 import { Stickman2DRenderer } from '../stage/renderers/Stickman2DRenderer.tsx'
+import { LazyThreeStage } from '../stage/three/LazyThreeStage.tsx'
 import { Button, StageFrame } from '../ui/index.ts'
 
 type GuideTab = 'tour' | 'playground' | 'prompts' | 'reference'
@@ -26,7 +27,7 @@ export function CreatorGuidePage() {
   const [tab, setTab] = useState<GuideTab>('tour')
   const [stepIdx, setStepIdx] = useState(0)
   const [copiedId, setCopiedId] = useState<string | null>(null)
-  const [previewKind, setPreviewKind] = useState<'stickman' | 'pixel'>('stickman')
+  const [previewKind, setPreviewKind] = useState<'stickman' | 'pixel' | 'blocky3d'>('stickman')
   const [previewPose, setPreviewPose] = useState<CastPose>('neutral')
   const [speaking, setSpeaking] = useState(true)
 
@@ -142,7 +143,7 @@ export function CreatorGuidePage() {
                     speaking ? 0.55 + Math.sin(performance.now() / 90) * 0.35 : 0
                   }
                 />
-              ) : (
+              ) : previewKind === 'pixel' ? (
                 <Pixel2DRenderer
                   config={{
                     kind: 'pixel-2d',
@@ -153,6 +154,39 @@ export function CreatorGuidePage() {
                   castName="Pixel Preview"
                   pose={previewPose}
                   isSpeaking={speaking}
+                  getVoiceRmsLevel={() => (speaking ? 0.6 : 0)}
+                />
+              ) : (
+                <LazyThreeStage
+                  stageVisual={{
+                    kind: 'stage-3d',
+                    preset: 'stage-arena',
+                    fog: 0.2,
+                    camera: 'wide',
+                    lighting: 'neon',
+                  }}
+                  actors={[
+                    {
+                      id: 'preview-r6',
+                      name: 'Blocky 3D Preview',
+                      pose: previewPose,
+                      config: {
+                        kind: 'blocky-3d',
+                        colors: {
+                          head: color.marquee,
+                          torso: color.logic,
+                          arms: color.marquee,
+                          legs: color.ink,
+                        },
+                        face: 'smug',
+                        hat: 'crown',
+                        prop: 'sword',
+                      },
+                      isSpeaking: speaking,
+                      slotIndex: 0,
+                      slotCount: 1,
+                    },
+                  ]}
                   getVoiceRmsLevel={() => (speaking ? 0.6 : 0)}
                 />
               )}
@@ -175,6 +209,13 @@ export function CreatorGuidePage() {
                   onClick={() => setPreviewKind('pixel')}
                 >
                   {t('guide.playground.stylePixel')}
+                </Button>
+                <Button
+                  size="sm"
+                  variant={previewKind === 'blocky3d' ? 'primary' : 'secondary'}
+                  onClick={() => setPreviewKind('blocky3d')}
+                >
+                  Blocky 3D (R6)
                 </Button>
               </div>
               <div className="flex flex-col gap-2">
