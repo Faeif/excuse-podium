@@ -97,6 +97,82 @@ resource "google_monitoring_dashboard" "excuse_podium" {
             }]
           }
         },
+        {
+          title = "Cloud Run Active Container Instances (0..N Scale-Out/In)"
+          xyChart = {
+            dataSets = [{
+              timeSeriesQuery = {
+                timeSeriesFilter = {
+                  filter = "metric.type=\"run.googleapis.com/container/instance_count\" AND resource.type=\"cloud_run_revision\" AND metric.label.state=\"active\""
+                  aggregation = {
+                    alignmentPeriod    = "60s"
+                    perSeriesAligner   = "ALIGN_MAX"
+                    crossSeriesReducer = "REDUCE_SUM"
+                    groupByFields      = ["resource.label.service_name"]
+                  }
+                }
+              }
+              plotType = "LINE"
+            }]
+          }
+        },
+        {
+          title = "Cloud Run CPU Utilization (p95)"
+          xyChart = {
+            dataSets = [{
+              timeSeriesQuery = {
+                timeSeriesFilter = {
+                  filter = "metric.type=\"run.googleapis.com/container/cpu/utilizations\" AND resource.type=\"cloud_run_revision\""
+                  aggregation = {
+                    alignmentPeriod    = "60s"
+                    perSeriesAligner   = "ALIGN_PERCENTILE_95"
+                    crossSeriesReducer = "REDUCE_MAX"
+                    groupByFields      = ["resource.label.service_name"]
+                  }
+                }
+              }
+              plotType = "LINE"
+            }]
+          }
+        },
+        {
+          title = "Cloud Run Memory Utilization (p95)"
+          xyChart = {
+            dataSets = [{
+              timeSeriesQuery = {
+                timeSeriesFilter = {
+                  filter = "metric.type=\"run.googleapis.com/container/memory/utilizations\" AND resource.type=\"cloud_run_revision\""
+                  aggregation = {
+                    alignmentPeriod    = "60s"
+                    perSeriesAligner   = "ALIGN_PERCENTILE_95"
+                    crossSeriesReducer = "REDUCE_MAX"
+                    groupByFields      = ["resource.label.service_name"]
+                  }
+                }
+              }
+              plotType = "LINE"
+            }]
+          }
+        },
+        {
+          title = "Pub/Sub Undelivered Messages (Worker Queue Depth)"
+          xyChart = {
+            dataSets = [{
+              timeSeriesQuery = {
+                timeSeriesFilter = {
+                  filter = "metric.type=\"pubsub.googleapis.com/subscription/num_undelivered_messages\" AND resource.type=\"pubsub_subscription\""
+                  aggregation = {
+                    alignmentPeriod    = "60s"
+                    perSeriesAligner   = "ALIGN_MAX"
+                    crossSeriesReducer = "REDUCE_SUM"
+                    groupByFields      = ["resource.label.subscription_id"]
+                  }
+                }
+              }
+              plotType = "LINE"
+            }]
+          }
+        },
       ]
     }
   })

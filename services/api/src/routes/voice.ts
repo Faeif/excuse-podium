@@ -7,7 +7,7 @@ import {
 } from '../adapters/distributedLimits.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import {
-  createAudioUploadPlan,
+  createAudioUploadPlanAsync,
   listAvailableVoices,
   mintSonioxTempKey,
   type SlidingWindowLimiter,
@@ -158,7 +158,7 @@ export function registerVoiceRoutes<T extends { Variables: { requestId: string }
       throw new AppError(400, 'BAD_REQUEST')
     }
 
-    const plan = createAudioUploadPlan({
+    const plan = await createAudioUploadPlanAsync({
       roomCode: claims.roomCode,
       seat: claims.seat,
       turnId: parsed.data.turnId,
@@ -170,6 +170,7 @@ export function registerVoiceRoutes<T extends { Variables: { requestId: string }
       gcsBucket: deps.env.GCS_AUDIO_BUCKET,
       gcsSignerEmail: deps.env.GCS_SIGNER_EMAIL,
       gcsPrivateKeyPem: deps.env.GCS_SIGNER_PRIVATE_KEY,
+      fetchFn: deps.fetchFn,
     })
     return c.json(plan)
   })

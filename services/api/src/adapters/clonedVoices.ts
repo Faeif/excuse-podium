@@ -159,6 +159,9 @@ export class PostgresClonedVoiceStore implements ClonedVoiceStore {
   }
 
   ensureSchema(): Promise<void> {
+    if (process.env.NODE_ENV === 'production') {
+      return Promise.resolve()
+    }
     if (!this.schemaReady) {
       this.schemaReady = (async () => {
         const alreadyHardened = await isTableRlsForced(this.pool, 'cloned_voices').catch(

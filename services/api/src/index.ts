@@ -6,10 +6,15 @@ import { serve } from '@hono/node-server'
 import { redisAuthStorage, revokeCachedUserSessions } from './adapters/authStorage.ts'
 import { chatPurse } from './adapters/chatPurse.ts'
 import { PostgresClonedVoiceStore } from './adapters/clonedVoices.ts'
+import { scheduleFsmDeadlineTick } from './adapters/cloudTasks.ts'
 import { DAILY_CAP_LIMITS, redisDailyCaps } from './adapters/dailyCaps.ts'
 import { redisUserDailyQuotas } from './adapters/dailyQuotas.ts'
 import { capDailySpend } from './adapters/dailySpend.ts'
-import { redisConcurrencyLocks, redisRateLimiterStore } from './adapters/distributedLimits.ts'
+import {
+  InMemoryRateLimiterStore,
+  redisConcurrencyLocks,
+  redisRateLimiterStore,
+} from './adapters/distributedLimits.ts'
 import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
 import { redisDmQuotaStore } from './adapters/dmQuota.ts'
 import { redisLiveMeterLeases } from './adapters/liveMeterLease.ts'
@@ -44,7 +49,22 @@ const logger = createLogger()
 const pool = createPgPool(env.DATABASE_URL, logger)
 const redis = createRedisClient(env.REDIS_URL, logger)
 const redisSub = createRedisSubscriberClient(env.REDIS_URL, logger)
-const roomStore = new RedisRoomStore(redis, logger)
+const onDeadlineScheduled =
+  env.GCP_PROJECT_ID && env.CLOUD_TASKS_QUEUE && env.WORKER_TICK_URL
+    ? (roomCode: string, deadlineMs: number) => {
+        void scheduleFsmDeadlineTick(roomCode, deadlineMs, {
+          gcpProjectId: env.GCP_PROJECT_ID as string,
+          location: env.CLOUD_TASKS_LOCATION,
+          queue: env.CLOUD_TASKS_QUEUE as string,
+          workerTickUrl: env.WORKER_TICK_URL as string,
+          serviceAccountEmail:
+            env.WORKER_TICK_SA_EMAIL ??
+            `sa-ep-worker@${env.GCP_PROJECT_ID as string}.iam.gserviceaccount.com`,
+          logger,
+        })
+      }
+    : undefined
+const roomStore = new RedisRoomStore(redis, logger, { onDeadlineScheduled })
 const openRooms = new OpenRoomIndex(redis)
 const pubsubHub = new RoomPubSubHub(redis, redisSub, logger, 250, env.SSE_VOTE_COALESCE_MS)
 const soloWatchHub = new SoloWatchHub({ publisher: redis, subscriber: redisSub, logger })
@@ -82,6 +102,7 @@ const storyChatRules = loadStoryChatRules()
 const liveMeterLeases = redisLiveMeterLeases(redis, logger)
 const userQuotas = redisUserDailyQuotas(redis, { logger })
 const rateLimiter = redisRateLimiterStore(redis, { logger })
+const edgeRateLimiter = new InMemoryRateLimiterStore()
 const concurrencyLocks = redisConcurrencyLocks(redis, { logger })
 const orderResultStore = redisOrderResultStore(redis, logger)
 
@@ -112,6 +133,7 @@ const app = createApp({
   userQuotas,
   liveMeterLeases,
   rateLimiter,
+  edgeRateLimiter,
   concurrencyLocks,
   billing: {
     walletStore,

@@ -21,10 +21,24 @@ jobs:
           --health-interval 5s
           --health-timeout 3s
           --health-retries 5
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ep
+          POSTGRES_PASSWORD: ep
+          POSTGRES_DB: excuse_podium
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ep -d excuse_podium"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
     env:
       CI: "true"
       REQUIRE_REDIS: "1"
       REDIS_URL: redis://127.0.0.1:6379
+      DATABASE_URL: postgres://ep:ep@127.0.0.1:5432/excuse_podium
       LLM_MODE: mock
       VOICE_MODE: mock
     steps:
@@ -40,6 +54,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @ep/api db:migrate
       - run: scripts/ci-local.sh
 
   secrets:

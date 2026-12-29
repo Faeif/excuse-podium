@@ -1,7 +1,8 @@
 /* Excuse Podium Service Worker — minimal app shell cache + silent-during-play Web Push. */
 
-const SHELL_CACHE = 'ep-shell-v1'
-const ASSET_CACHE = 'ep-assets-v1'
+const SHELL_CACHE = 'ep-shell-v2'
+const ASSET_CACHE = 'ep-assets-v2'
+const MAX_ASSET_CACHE_ENTRIES = 80
 const SHELL_URLS = [
   '/offline.html',
   '/manifest.webmanifest',
@@ -88,7 +89,13 @@ self.addEventListener('fetch', (event) => {
         if (hit) return hit
         const res = await fetch(request)
         if (res.ok && res.type === 'basic') {
-          void cache.put(request, res.clone())
+          void cache.put(request, res.clone()).then(async () => {
+            const keys = await cache.keys()
+            if (keys.length > MAX_ASSET_CACHE_ENTRIES) {
+              const excess = keys.slice(0, keys.length - MAX_ASSET_CACHE_ENTRIES)
+              await Promise.all(excess.map((k) => cache.delete(k)))
+            }
+          })
         }
         return res
       }),

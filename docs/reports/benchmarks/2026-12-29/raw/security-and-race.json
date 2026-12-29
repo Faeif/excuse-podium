@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-12-29T17:50:10.967Z",
+  "targets": {
+    "web": "https://ep-web-stg-766whykjgq-as.a.run.app",
+    "api": "https://ep-api-stg-766whykjgq-as.a.run.app",
+    "worker": "https://ep-worker-http-stg-766whykjgq-as.a.run.app"
+  },
+  "security": {
+    "oidcWorkerBypass": {
+      "pubsubTurnNoAuthStatus": 403,
+      "tasksTickForgedStatus": 401,
+      "pass": true
+    },
+    "proxySpoofCheck": {
+      "status": 200,
+      "returnedRegion": null,
+      "returnedCurrency": "thb",
+      "ignoredSpoofedRegion": true,
+      "pass": true
+    },
+    "webPushDispatchAuth": {
+      "noAuthStatus": 401,
+      "forgedBearerStatus": 401,
+      "pass": true
+    },
+    "crossRoomIsolation": {
+      "crossReactStatus": 401,
+      "crossStreamStatus": 401,
+      "pass": true
+    },
+    "boundaryFuzzing": {
+      "oversizedPayloadStatus": 413,
+      "pathTraversalStatus": 400,
+      "pass": true
+    },
+    "headersAndCaching": {
+      "status": 200,
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "cspPresent": true,
+      "rootCacheControl": "no-cache, must-revalidate",
+      "pass": true
+    }
+  },
+  "raceConditions": {
+    "concurrentSeatAllocationCas": {
+      "concurrentRequests": 25,
+      "statuses": {
+        "201": 25
+      },
+      "defendantsAssigned": 3,
+      "uniqueDefendantSeats": 3,
+      "duplicateSeatsDetected": 0,
+      "overflowedToJury": 22,
+      "pass": true
+    },
+    "concurrentPhaseStartIdempotency": {
+      "concurrentRequests": 20,
+      "statuses": {
+        "400": 20
+      },
+      "uniqueCommittedSeqs": [],
+      "pass": false
+    }
+  },
+  "tracing": {
+    "w3cTraceparent": {
+      "sent": "00-d6a2a878ffcdabbed954900f3f7853af-985d76a49d31ab66-01",
+      "received": "00-d6a2a878ffcdabbed954900f3f7853af-6cb0bb7d8c88a4dc-01",
+      "traceIdPreserved": true,
+      "readyzStatus": 200,
+      "pass": true
+    }
+  }
+}

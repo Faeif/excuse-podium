@@ -1,0 +1,320 @@
+{
+  "setup_data": {
+    "cookieHeader": "[REDACTED_EPHEMERAL_BENCH_SESSION]",
+    "hostEmail": "ep.bench.1798562236648-226@gmail.com",
+    "rooms": [
+      {
+        "code": "VGUH",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "G8WW",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "M7E3",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "5REK",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "RF22",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "RR2N",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "JHL6",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "HWA9",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "CZ6P",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "ALPV",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "code": "GWXL",
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"]
+      },
+      {
+        "playerTokens": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "[REDACTED]"],
+        "code": "LGWW"
+      }
+    ]
+  },
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {},
+    "checks": {
+      "readyz 200": {
+        "name": "readyz 200",
+        "path": "::readyz 200",
+        "id": "e6488e9c014e7621ee91f82b57f43b02",
+        "passes": 838,
+        "fails": 0
+      },
+      "room state 200": {
+        "name": "room state 200",
+        "path": "::room state 200",
+        "id": "e0ebcf345884eb414a1f0dab371f943a",
+        "passes": 0,
+        "fails": 838
+      },
+      "votes 200": {
+        "passes": 297,
+        "fails": 541,
+        "name": "votes 200",
+        "path": "::votes 200",
+        "id": "dc2d5aad8af28083eea53e83a329ef51"
+      },
+      "catalog 200": {
+        "name": "catalog 200",
+        "path": "::catalog 200",
+        "id": "eebf69297bd2d45f982329d2c19ee960",
+        "passes": 46,
+        "fails": 21
+      },
+      "episodes 200": {
+        "name": "episodes 200",
+        "path": "::episodes 200",
+        "id": "4ea5050298845de5b4ab2ec849678694",
+        "passes": 0,
+        "fails": 28
+      },
+      "voices 200": {
+        "name": "voices 200",
+        "path": "::voices 200",
+        "id": "922dd900e760dca35b1cd53852be39ca",
+        "passes": 23,
+        "fails": 0
+      },
+      "multiroom state 200": {
+        "name": "multiroom state 200",
+        "path": "::multiroom state 200",
+        "id": "ec7cfe53fb217d35f8a1212e35900919",
+        "passes": 0,
+        "fails": 200
+      },
+      "billing packs 200": {
+        "name": "billing packs 200",
+        "path": "::billing packs 200",
+        "id": "0d8ad9aeb28e9976d53f0ed5d6cd74b1",
+        "passes": 0,
+        "fails": 1711
+      },
+      "vapid key 200": {
+        "name": "vapid key 200",
+        "path": "::vapid key 200",
+        "id": "367295c7817557790421f2cb96b7f381",
+        "passes": 240,
+        "fails": 1471
+      },
+      "livekit gate handled (200/403/429)": {
+        "fails": 0,
+        "name": "livekit gate handled (200/403/429)",
+        "path": "::livekit gate handled (200/403/429)",
+        "id": "a2ecef95b8c67db0908fa1d316fec3c3",
+        "passes": 1711
+      }
+    }
+  },
+  "metrics": {
+    "http_req_failed": {
+      "passes": 30926,
+      "fails": 3135,
+      "value": 0.907959249581633
+    },
+    "data_sent": {
+      "rate": 16858.058162763016,
+      "count": 4653293
+    },
+    "ep_mode5_studio_billing_ms": {
+      "avg": 803.4932115374996,
+      "min": 152.803245,
+      "med": 830.918311,
+      "max": 2514.042735,
+      "p(90)": 1001.5200072,
+      "p(95)": 1128.5522856
+    },
+    "http_req_sending": {
+      "med": 0.037875,
+      "max": 19.729691,
+      "p(90)": 0.109374,
+      "p(95)": 0.15754,
+      "avg": 0.06454903828425443,
+      "min": 0
+    },
+    "http_req_receiving": {
+      "avg": 75.38516244980944,
+      "min": 0,
+      "med": 0.138665,
+      "max": 49622.966166,
+      "p(90)": 1.213114,
+      "p(95)": 1.980649
+    },
+    "checks": {
+      "passes": 3155,
+      "fails": 4810,
+      "value": 0.39610797237915885
+    },
+    "ep_true_5xx_rate": {
+      "fails": 33879,
+      "passes": 108,
+      "thresholds": {
+        "rate<0.01": false
+      },
+      "value": 0.003177685585665107
+    },
+    "http_req_tls_handshaking": {
+      "med": 0,
+      "max": 23103.838262,
+      "p(90)": 0,
+      "p(95)": 0,
+      "avg": 162.81176613719524,
+      "min": 0
+    },
+    "ep_429_rate": {
+      "passes": 27431,
+      "fails": 4845,
+      "value": 0.8498884620151196
+    },
+    "ep_mode2_duo_multiroom_ms": {
+      "min": 183.242737,
+      "med": 1312.118553,
+      "max": 1940.60369,
+      "p(90)": 1905.3903576,
+      "p(95)": 1923.2351178000001,
+      "avg": 1199.573812129032
+    },
+    "http_reqs": {
+      "count": 34061,
+      "rate": 123.39698340118944
+    },
+    "ep_mode3_party_write_ms": {
+      "max": 1214.73298,
+      "p(90)": 321.7624229,
+      "p(95)": 414.8725626499999,
+      "avg": 211.12969908217426,
+      "min": 87.588234,
+      "med": 167.94189649999998
+    },
+    "http_req_waiting": {
+      "min": 0,
+      "med": 240.977966,
+      "max": 18512.832044,
+      "p(90)": 790.441855,
+      "p(95)": 1390.693645,
+      "avg": 406.04848610901206
+    },
+    "ep_2xx_duration_ms": {
+      "p(95)": 1634.5735341999978,
+      "avg": 945.2469171841847,
+      "min": 87.588234,
+      "med": 203.647661,
+      "max": 52588.891814,
+      "p(90)": 877.7085426000001,
+      "thresholds": {
+        "p(95)<500": true
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "min": 87.588234,
+      "med": 202.412908,
+      "max": 52588.891814,
+      "p(90)": 876.6187778,
+      "p(95)": 1625.5437638999995,
+      "avg": 932.9614829336523
+    },
+    "http_req_duration": {
+      "avg": 481.49819759710346,
+      "min": 0,
+      "med": 241.713668,
+      "max": 56415.789661,
+      "p(90)": 791.324304,
+      "p(95)": 1392.017507
+    },
+    "http_req_blocked": {
+      "avg": 167.42177551113585,
+      "min": 0,
+      "med": 0.000292,
+      "max": 23616.529136,
+      "p(90)": 0.000792,
+      "p(95)": 0.001166
+    },
+    "data_received": {
+      "count": 33036018,
+      "rate": 119683.65476020657
+    },
+    "ep_mode1_solo_catalog_ms": {
+      "p(95)": 47637.3779594,
+      "avg": 27247.59742798551,
+      "min": 2475.238144,
+      "med": 31047.756067,
+      "max": 52588.891814,
+      "p(90)": 46790.7262492
+    },
+    "ep_2xx_total": {
+      "count": 3073,
+      "rate": 11.132935908865129
+    },
+    "iterations": {
+      "count": 11100,
+      "rate": 40.21333829756034
+    },
+    "ep_mode6_livetalk_ms": {
+      "avg": 293.43069197077756,
+      "min": 91.710813,
+      "med": 199.441436,
+      "max": 2509.006615,
+      "p(90)": 703.365914,
+      "p(95)": 859.7145425
+    },
+    "vus": {
+      "value": 0,
+      "min": 0,
+      "max": 300
+    },
+    "vus_max": {
+      "value": 380,
+      "min": 380,
+      "max": 380
+    },
+    "http_req_connecting": {
+      "avg": 4.652481185843051,
+      "min": 0,
+      "med": 0,
+      "max": 2218.156692,
+      "p(90)": 0,
+      "p(95)": 0
+    },
+    "iteration_duration": {
+      "p(90)": 2819.647521,
+      "p(95)": 5404.3105203,
+      "avg": 2052.6328115593674,
+      "min": 521.765937,
+      "med": 1065.5950645,
+      "max": 53216.351209
+    },
+    "ep_mode4_megaroom_ms": {
+      "min": 94.924284,
+      "med": 224.720576,
+      "max": 3399.705746,
+      "p(90)": 581.1566508000001,
+      "p(95)": 1135.183588399992,
+      "avg": 354.68653326997224
+    }
+  }
+}

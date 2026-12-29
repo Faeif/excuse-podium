@@ -1,4 +1,4 @@
-FROM postgres:18-alpine
+FROM postgres:16-alpine
 
 RUN apk add --no-cache curl jq ca-certificates \
   && addgroup -S backup && adduser -S backup -G backup

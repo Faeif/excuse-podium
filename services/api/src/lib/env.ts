@@ -61,6 +61,11 @@ const RawEnv = z
     PUBSUB_GAME_ENDED_TOPIC: z.string().trim().default('game-ended'),
     PUBSUB_PUSH_TOPIC: z.string().trim().default('push-notifications'),
     PUBSUB_TURNS_TOPIC: z.string().trim().optional(),
+    CLOUD_TASKS_QUEUE: z.string().trim().optional(),
+    CLOUD_TASKS_LOCATION: z.string().trim().default('asia-southeast1'),
+    WORKER_TICK_URL: z.string().trim().optional(),
+    WORKER_TICK_SA_EMAIL: z.string().trim().optional(),
+    PUSH_OIDC_SA_EMAIL: z.string().trim().optional(),
     VAPID_PUBLIC_KEY: z.string().trim().optional(),
     VAPID_PRIVATE_KEY: z.string().trim().optional(),
     VAPID_SUBJECT: z.string().trim().optional(),
@@ -102,18 +107,20 @@ const RawEnv = z
         message: 'EMAIL_FROM and RESEND_API_KEY must be set together',
       })
     }
-    const gcsParts = [
-      Boolean(data.GCS_AUDIO_BUCKET),
-      Boolean(data.GCS_SIGNER_EMAIL),
-      Boolean(data.GCS_SIGNER_PRIVATE_KEY),
-    ]
-    const gcsCount = gcsParts.filter(Boolean).length
-    if (gcsCount > 0 && gcsCount < 3) {
+    // GCS_AUDIO_BUCKET and GCS_SIGNER_EMAIL must be paired; GCS_SIGNER_PRIVATE_KEY is optional
+    // because Cloud Run signs URLs keylessly via IAM Credentials API signBlob (Workload Identity).
+    if (Boolean(data.GCS_AUDIO_BUCKET) !== Boolean(data.GCS_SIGNER_EMAIL)) {
       ctx.addIssue({
         code: 'custom',
         path: ['GCS_AUDIO_BUCKET'],
-        message:
-          'GCS_AUDIO_BUCKET, GCS_SIGNER_EMAIL, and GCS_SIGNER_PRIVATE_KEY must all be set together',
+        message: 'GCS_AUDIO_BUCKET and GCS_SIGNER_EMAIL must be set together',
+      })
+    }
+    if (data.GCS_SIGNER_PRIVATE_KEY && (!data.GCS_AUDIO_BUCKET || !data.GCS_SIGNER_EMAIL)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['GCS_SIGNER_PRIVATE_KEY'],
+        message: 'GCS_SIGNER_PRIVATE_KEY requires GCS_AUDIO_BUCKET and GCS_SIGNER_EMAIL',
       })
     }
     const lkParts = [

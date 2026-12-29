@@ -73,8 +73,9 @@ resource "google_compute_backend_service" "web_cdn" {
   enable_cdn            = true
   security_policy       = google_compute_security_policy.edge_armor[0].id
 
-  # Forward verified GCP edge country code to ep-web/ep-api for PPP pricing & guest geo-personalization.
+  # Forward verified GCP edge client IP & country code to ep-web/ep-api for rate-limiting & PPP pricing.
   custom_request_headers = [
+    "X-Client-IP: {client_ip}",
     "X-Client-Region: {client_region}",
   ]
 

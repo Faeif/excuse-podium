@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-29T17:48:44Z",
+  "job": "ep-db-snapshot",
+  "wallClockMs": 11570,
+  "execution": {
+    "metadata": {
+      "name": "ep-db-snapshot-fnsb2"
+    },
+    "status": {
+      "completionTime": "2026-12-29T17:48:43.400749Z",
+      "startTime": "2026-12-29T17:48:37.825205Z",
+      "succeededCount": 1
+    }
+  },
+  "latestBackupObjects": [],
+  "rpoSchedule": "Daily automated Cloud Scheduler + pre-production-migration Cloud Build snapshot"
+}

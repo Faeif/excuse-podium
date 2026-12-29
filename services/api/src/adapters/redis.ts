@@ -40,7 +40,12 @@ export async function checkRedis(
   const start = performance.now()
   try {
     const res = await redis.ping()
-    return { ok: res === 'PONG', rttMs: Math.round(performance.now() - start) }
+    if (res !== 'PONG') {
+      return { ok: false, rttMs: Math.round(performance.now() - start) }
+    }
+    // Verify real command execution (Upstash Free Tier returns PONG even after 500K request lockout).
+    await redis.get('ep:healthz:probe')
+    return { ok: true, rttMs: Math.round(performance.now() - start) }
   } catch (err) {
     logger?.warn({ err }, 'redis readiness probe failed')
     return { ok: false, rttMs: Math.round(performance.now() - start) }

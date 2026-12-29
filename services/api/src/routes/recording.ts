@@ -25,8 +25,8 @@ import {
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { roomSituationIds } from '../domain/situations.ts'
 import {
-  buildGcsV4SignedUrl,
-  createAudioUploadPlan,
+  buildGcsV4SignedUrlAsync,
+  createAudioUploadPlanAsync,
   MAX_AUDIO_CLIP_BYTES,
   UploadUrlRequest,
 } from '../domain/voice.ts'
@@ -103,7 +103,7 @@ type RecordingRouteDeps = {
   gcsUpload?: {
     bucket: string
     signerEmail: string
-    privateKeyPem: string
+    privateKeyPem?: string | undefined
     appOrigin: string
     nodeEnv: 'development' | 'test' | 'production'
     fetchFn: typeof fetch
@@ -170,7 +170,7 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
     if (id === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
     if (id === 'invalid' || id === 'conflict') throw new AppError(409, 'INVALID_PHASE')
     if (deps.gcsUpload) {
-      const plan = createAudioUploadPlan({
+      const plan = await createAudioUploadPlanAsync({
         roomCode: claims.roomCode,
         seat: claims.seat,
         turnId: id,
@@ -183,6 +183,7 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
         gcsSignerEmail: deps.gcsUpload.signerEmail,
         gcsPrivateKeyPem: deps.gcsUpload.privateKeyPem,
         createOnly: true,
+        fetchFn: deps.gcsUpload.fetchFn,
       })
       return c.json({
         uploadId: id,
@@ -536,13 +537,14 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
     if (!media && deps.gcsUpload) {
       const gcsObjectKey =
         kind === 'tts' ? `rooms/${parsedCode.data}/tts/${key}` : `rooms/${parsedCode.data}/${key}`
-      const signedGetUrl = buildGcsV4SignedUrl({
+      const signedGetUrl = await buildGcsV4SignedUrlAsync({
         method: 'GET',
         bucket: deps.gcsUpload.bucket,
         objectKey: gcsObjectKey,
         signerEmail: deps.gcsUpload.signerEmail,
-        privateKeyPem: deps.gcsUpload.privateKeyPem.replace(/\\n/g, '\n'),
+        privateKeyPem: deps.gcsUpload.privateKeyPem,
         expiresSeconds: 120,
+        fetchFn: deps.gcsUpload.fetchFn,
       })
       return c.redirect(signedGetUrl, 302)
     }

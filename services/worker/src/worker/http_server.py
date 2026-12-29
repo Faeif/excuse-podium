@@ -14,11 +14,20 @@ import hmac
 import json
 import logging
 import os
+import signal
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Protocol
 
 from worker.config import WorkerSettings
-from worker.consumer import RedisAudioUploader, RedisTurnConsumer, _connect, _create_transcriber
+from worker.consumer import (
+    RedisAudioUploader,
+    RedisTurnConsumer,
+    TurnLockContentionError,
+    TurnProcessingError,
+    _connect,
+    _create_transcriber,
+)
 from worker.fsm_ticker import FsmDeadlineTicker
 from worker.llm.adapters import create_llm_client
 from worker.pipeline import TurnPipeline
@@ -28,6 +37,13 @@ from worker.tts import create_tts_client
 
 logger = logging.getLogger("worker.http_server")
 MAX_BODY_BYTES = 2 * 1024 * 1024
+REQUEST_SOCKET_TIMEOUT_S = 50.0
+
+
+class HardenedWorkerHttpServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = 64
 
 
 class TurnProcessor(Protocol):
@@ -61,8 +77,19 @@ def make_worker_http_handler(
     expected_secret = push_secret.strip() if push_secret else None
 
     class WorkerHttpHandler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def setup(self) -> None:
+            super().setup()
+            self.request.settimeout(REQUEST_SOCKET_TIMEOUT_S)
+
         def log_message(self, format: str, *args: object) -> None:  # noqa: A002
             logger.info(format, *args)
+
+        def _send_no_content(self) -> None:
+            self.send_response(204)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
 
         def _send_json(self, status: int, body: dict[str, object]) -> None:
             encoded = json.dumps(body, separators=(",", ":")).encode("utf-8")
@@ -116,19 +143,30 @@ def make_worker_http_handler(
                 turn_json = decode_pubsub_push_body(body)
             except (UnicodeDecodeError, ValueError) as err:
                 logger.warning("rejected malformed pubsub push", extra={"err": str(err)})
-                # Return 204 so permanently malformed payloads do not infinite-retry in Pub/Sub.
-                self.send_response(204)
-                self.end_headers()
+                # Return 204 so permanently malformed envelopes do not infinite-retry in Pub/Sub.
+                self._send_no_content()
                 return
 
-            consumer.process_raw_payload(turn_json)
+            try:
+                push_fn = getattr(consumer, "process_push_payload", None)
+                if callable(push_fn):
+                    push_fn(turn_json)
+                else:
+                    consumer.process_raw_payload(turn_json)
+            except TurnLockContentionError:
+                self._send_json(409, {"error": "turn_locked_retry"})
+                return
+            except (TurnProcessingError, Exception):
+                logger.exception("pubsub push turn processing failed; returning 500 for retry/DLQ")
+                self._send_json(500, {"error": "turn_processing_failed"})
+                return
+
             if heartbeat is not None:
                 try:
                     heartbeat.beat_once()
                 except Exception:
                     logger.debug("ignored http worker heartbeat error")
-            self.send_response(204)
-            self.end_headers()
+            self._send_no_content()
 
     return WorkerHttpHandler
 
@@ -146,13 +184,14 @@ def run_http_worker() -> None:  # pragma: no cover
         else redis_uploader
     )
     count_cost = cap_daily_spend(redis_client, load_spend_limits())
+    use_process_pool = (os.cpu_count() or 1) > 1
     with TurnPipeline(
         settings=settings,
         llm_client=create_llm_client(settings, count_cost),
         tts_client=create_tts_client(settings, count_cost),
         audio_uploader=uploader,
         transcriber=_create_transcriber(settings, redis_binary, count_cost),
-        use_process_pool=True,
+        use_process_pool=use_process_pool,
     ) as pipeline:
         consumer = RedisTurnConsumer(redis_client=redis_client, pipeline=pipeline)
         ticker = FsmDeadlineTicker(redis_client)
@@ -168,12 +207,23 @@ def run_http_worker() -> None:  # pragma: no cover
         handler = make_worker_http_handler(
             consumer=consumer, ticker=ticker, push_secret=secret, heartbeat=heartbeat
         )
-        server = ThreadingHTTPServer(("0.0.0.0", port), handler)  # noqa: S104
-        logger.info("ep-worker-http listening", extra={"port": port})
+        server = HardenedWorkerHttpServer(("0.0.0.0", port), handler)  # noqa: S104
+
+        def _request_shutdown(signum: int, _frame: object) -> None:
+            logger.info("ep-worker-http draining on signal", extra={"signal": signum})
+            threading.Thread(target=server.shutdown, daemon=True).start()
+
+        signal.signal(signal.SIGTERM, _request_shutdown)
+        signal.signal(signal.SIGINT, _request_shutdown)
+        logger.info(
+            "ep-worker-http listening",
+            extra={"port": port, "use_process_pool": use_process_pool},
+        )
         try:
             server.serve_forever()
         finally:
             server.server_close()
+            heartbeat.stop()
             if isinstance(uploader, GcsAudioUploader):
                 uploader.close()
             redis_client.close()

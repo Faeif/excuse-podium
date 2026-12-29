@@ -18,6 +18,7 @@ locals {
     "roles/iam.serviceAccountUser",
     "roles/secretmanager.viewer",
     "roles/pubsub.editor",
+    "roles/storage.objectViewer",
   ])
 }
 
@@ -50,13 +51,14 @@ resource "google_cloudbuild_trigger" "staging_dev" {
     _WEB_SERVICE               = "ep-web-stg"
     _WORKER_POOL               = "ep-worker-stg"
     _WORKER_SA                 = "sa-ep-worker"
-    _WORKER_INSTANCES          = "1"
+    _WORKER_INSTANCES          = "0"
     _WORKER_HTTP_SERVICE       = "ep-worker-http-stg"
     _WORKER_HTTP_MAX_INSTANCES = "6"
     _PUBSUB_TURNS_TOPIC        = "excuse-turns-stg"
     _PUBSUB_TURNS_PUSH_SUB     = "excuse-turns-stg-http-push"
     _MIN_INSTANCES             = "0"
     _MAX_INSTANCES             = "6"
+    _WEB_MAX_INSTANCES         = "4"
     _MAX_SSE_PER_IP            = "200"
     _LLM_MODE                  = "auto"
     _VOICE_MODE                = "soniox"
@@ -94,11 +96,12 @@ resource "google_cloudbuild_trigger" "production_tag" {
     _WORKER_SA                 = "sa-ep-worker"
     _WORKER_INSTANCES          = "0"
     _WORKER_HTTP_SERVICE       = "ep-worker-http"
-    _WORKER_HTTP_MAX_INSTANCES = "20"
+    _WORKER_HTTP_MAX_INSTANCES = "8"
     _PUBSUB_TURNS_TOPIC        = "excuse-turns"
     _PUBSUB_TURNS_PUSH_SUB     = "excuse-turns-http-push"
     _MIN_INSTANCES             = "0"
-    _MAX_INSTANCES             = "20"
+    _MAX_INSTANCES             = "8"
+    _WEB_MAX_INSTANCES         = "4"
     _MAX_SSE_PER_IP            = "300"
     _LLM_MODE                  = "auto"
     _VOICE_MODE                = "soniox"

@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-29T17:57:14.252Z",
+  "modes": {
+    "llm": "auto",
+    "voice": "soniox"
+  },
+  "sonioxMint": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "latencyMs": 1182,
+      "hasTempKey": true
+    },
+    {
+      "attempt": 2,
+      "status": 200,
+      "latencyMs": 1023,
+      "hasTempKey": true
+    },
+    {
+      "attempt": 3,
+      "status": 200,
+      "latencyMs": 412,
+      "hasTempKey": true
+    }
+  ],
+  "soloTtsCache": {},
+  "workerRealAiTurns": {
+    "publishedCount": 3,
+    "completedCount": 3,
+    "statuses": {
+      "204": 3
+    },
+    "latenciesMs": [7522, 9701, 10353],
+    "p50Ms": 9701,
+    "p95Ms": 10353,
+    "sloTargetMs": 15000,
+    "passSlo": true
+  }
+}
