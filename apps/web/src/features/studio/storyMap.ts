@@ -1,4 +1,4 @@
-import { type CreatedScene, type CreatedStory, FINISH } from '@ep/contracts'
+import { type CreatedScene, type CreatedStory, FINISH, outcomesOfAfter } from '@ep/contracts'
 
 export interface MapEdge {
   from: string
@@ -11,8 +11,7 @@ export interface MapNode {
 }
 
 export function nextOf({ after, things = [] }: CreatedScene): string[] {
-  if (after.kind === 'go') return [after.next]
-  const ways = [...after.options, ...(after.say ? [after.say.believed, after.say.doubted] : [])]
+  const ways = outcomesOfAfter(after)
   const doors = things.flatMap(({ door }) => door?.to ?? [])
   return [...new Set([...ways.map(({ next }) => next), ...doors])]
 }

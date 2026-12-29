@@ -392,6 +392,8 @@
       "scene": "scene",
       "ending": "ending",
       "effect": "effect",
+      "rig": "actor rig",
+      "widget": "widget",
       "thing": "Thing",
       "item": "Item"
     },
@@ -445,11 +447,18 @@
       "scene": "{{count}} scenes",
       "ending": "{{count}} endings",
       "effect": "{{count}} effects",
+      "rig": "{{count}} actor rigs",
+      "widget": "{{count}} widgets",
       "thing": "{{count}} things",
       "item": "{{count}} items"
     },
     "doing": {
       "set_story": "Naming the story",
+      "set_theme": "Styling the story theme",
+      "put_actor_rig": "Building a custom actor rig",
+      "remove_actor_rig": "Removing an actor rig",
+      "put_widget": "Building an interactive widget",
+      "remove_widget": "Removing an interactive widget",
       "put_character": "Shaping a character",
       "remove_character": "Taking a character out",
       "put_meter": "Setting up a meter",
@@ -547,6 +556,42 @@
       "own-effects": {
         "name": "New effects",
         "about": "Writes effects the library does not have"
+      },
+      "human-dialogue": {
+        "name": "Human dialogue",
+        "about": "Natural spoken cadence, age-fit slang, and subtext"
+      },
+      "game-mechanics": {
+        "name": "Game mechanics",
+        "about": "Mixes all 6 interaction modes, devices, and open genres"
+      },
+      "game-feel": {
+        "name": "Game feel & juice",
+        "about": "Impact tiers, dramatic silence, and tactile rhythm"
+      },
+      "viral-hooks": {
+        "name": "Viral 3s hooks",
+        "about": "Instant stakes, clutch-or-fail loops, and shareable lines"
+      },
+      "visual-styles": {
+        "name": "Visual styles",
+        "about": "Pairs 8 box themes, actor renderers, and 2.5D/3D stages"
+      },
+      "anime-and-trope-craft": {
+        "name": "Anime & trope craft",
+        "about": "Original DMCA-safe anime, isekai, and stickman comedy"
+      },
+      "party-chaos": {
+        "name": "Party & secret roles",
+        "about": "Designs 2P co-op, 3–16 player parties, and social deduction"
+      },
+      "actor-rigs": {
+        "name": "Custom actor rigs",
+        "about": "Builds drawActor rigs with the built-in EP.* IK kit"
+      },
+      "minigames-and-devices": {
+        "name": "Minigames & devices",
+        "about": "Builds 5–15s canvas minigames and custom interactive gadgets"
       },
       "items": {
         "name": "Items and tools",
@@ -1545,5 +1590,72 @@
     "otherwise": "Everybody else",
     "write": "Write the next part",
     "try": "Try this opening"
+  },
+  "guide": {
+    "doorTitle": "Open Engine Guide & Copyable AI / MCP Prompts",
+    "doorHint": "6-step guided tour, live character rig preview, full MCP tools & 22 skills reference, plus one-click AI prompts",
+    "backToCreate": "Back to Studio",
+    "heading": "Open Game Engine & MCP Creator Guide",
+    "subheading": "Build any genre beyond excuses — Solo, 2P Asymmetric Co-op, Party 3–16, Social Deduction, and multi-part sagas",
+    "tabs": {
+      "tour": "6-Step Tour",
+      "playground": "Live Rig Preview",
+      "prompts": "Copy AI Prompts",
+      "reference": "MCP & Skills Table"
+    },
+    "tour": {
+      "prev": "Previous",
+      "next": "Next",
+      "stepOf": "Step {{now}} / {{total}}",
+      "step1Title": "1. Six Play Modes Out of the Box",
+      "step1Body": "Build 2-minute micro-arcades, deep 10-minute mysteries, 3-part serialized sagas whose openings adapt to prior endings, 2P asymmetric co-op, 3–16 player big-screen parties, or online social deduction.",
+      "step2Title": "2. Eight Story UI Themes & Dialogue Boxes",
+      "step2Body": "Use set_theme to transform the entire chrome: courtroom, vn-classic, comic-bubble, retro-rpg, chat-phone, terminal, cinema-sub, or showtime—with automatic WCAG contrast protection.",
+      "step3Title": "3. Multi-Style Actors & 3D / 2.5D Hybrid Stages",
+      "step3Body": "Choose enhanced portraits (PNGTuber voice bounce / cutout), 2-bone IK Stickman 2D with props, crisp Pixel 2D, Roblox-style Blocky 3D, or custom math rigs using the built-in EP.* kit.",
+      "step4Title": "4. Six Pluggable Interaction Modes",
+      "step4Body": "Mix timed choices with watchers, multi-outcome AI talk (interrogate, flirt, negotiate, battle, custom), courtroom evidence objections, $0 riddle/passcode inputs, sliders, and interactive canvas minigames.",
+      "step5Title": "5. Interactive Devices & Active Bag Items",
+      "step5Body": "Go beyond phones with hackable terminals, multi-page dossiers, frequency-tuned recorders, meter-linked scanners, custom sandbox devices, and consumable/active item actions.",
+      "step6Title": "6. 100% Controllable by Any AI via MCP or Studio Chat",
+      "step6Body": "Every primitive lives in the shared MCP toolset and 22 progressive skills. Copy a prompt below into Claude, Gemini, Cursor, or Studio Chat to design and play-test complete games automatically."
+    },
+    "playground": {
+      "heading": "Test Procedural Actors & Poses Live",
+      "styleStickman": "Stickman 2D (IK + Props)",
+      "stylePixel": "Pixel 2D (8-bit)",
+      "speakingOn": "Speaking (Lip-Sync ON)",
+      "speakingOff": "Simulate Voice Lip-Sync",
+      "poseLabel": "Switch Expression / Pose"
+    },
+    "prompts": {
+      "masterTitle": "Master MCP Bootstrap Prompt (One-Click Copy)",
+      "masterHint": "Paste into Claude Desktop, Cursor, Codex, or any MCP-connected AI so it uses all tools, 22 skills, and play_test verification automatically.",
+      "startersHeading": "Genre-Ready Starter Prompts",
+      "copy": "Copy Prompt",
+      "copied": "Copied ✓",
+      "courtroom": "Ace-Attorney Courtroom Trial (2.5D Hybrid)",
+      "coopBomb": "2-Player Asymmetric Bomb Defusal (60s Co-op)",
+      "stickmanBoss": "Shonen Stickman Martial-Arts Finals",
+      "cyberBarista": "Cyberpunk Late-Night Barista Mixology",
+      "robloxDoors": "Hotel 100 Doors Party Chaos (Blocky 3D · 3–8P)",
+      "spyfall": "BBQ Shop Spyfall (Social Deduction · 3–8P)",
+      "masterBody": "You are a veteran Game Director connected to the Excuse Podium MCP Server.\n1. Call read_skill first (game-mechanics, visual-styles, human-dialogue, viral-hooks, game-feel, plus actor-rigs / minigames-and-devices for sandbox code).\n2. Call new_story -> set_story -> set_theme (pick one of 8 boxStyles).\n3. Create cast with put_character including visual (portrait/stickman-2d/pixel-2d/blocky-3d/custom-2d), speechExamples, and tensions.\n4. Build scenes with put_scene mixing at least 2 interaction modes (ask+timerSec/multi-outcome talk, evidence, input, slider, minigame) plus put_item devices (terminal/dossier/recorder/scanner/custom + action).\n5. Always run play_test before finishing to verify left_to_do is empty and every ending is reachable.\n\nToday's game idea: [Describe your game concept here]",
+      "body": {
+        "courtroom": "Build an Ace-Attorney-style trial game using boxStyle courtroom, stage-3d courtroom, stickman-2d cast with crown/gavel props, a dossier case file, an evidence objection scene, and an interrogate talk scene with 3 outcomes + 4 endings.",
+        "coopBomb": "Build a 2-Player Asymmetric Co-op bomb defusal game using boxStyle terminal, stage-3d cyber-alley, roleBriefs for seat 1 (defuser) and seat 2 (manual holder), a custom wire-cutting widget via put_widget, and timed choices.",
+        "stickmanBoss": "Build a shonen stickman martial-arts tournament game using boxStyle comic-bubble, stickman-2d fighters with sword/scarf props, stage-3d stage-arena, a parry QTE minigame, a battle-banter talk scene, and both Fight & Mercy endings.",
+        "cyberBarista": "Build a cyberpunk late-night barista game using boxStyle vn-classic, pixel-2d characters, stage-3d cyber-alley, slider drink-mixing mechanics, and a locked terminal containing a customer memory file.",
+        "robloxDoors": "Build a 3-8 player comedy-horror 100-Doors party game using boxStyle cinema-sub, blocky-3d characters with flashlights, stage-3d dungeon (horror), 6-second timed hide-or-run choices, a recorder clue device, and secret goals.",
+        "spyfall": "Build a 3-8 player Spyfall-style social deduction game set in a late-night BBQ shop using boxStyle chat-phone, stickman-2d actors, roleBriefs hiding the location from 1 spy, and timed interrogation before the final vote."
+      }
+    },
+    "reference": {
+      "toolsHeading": "All MCP Tools ({{count}} tools)",
+      "colTool": "Tool Name",
+      "colPurpose": "Capabilities",
+      "skillsHeading": "All Progressive Skills ({{count}} skills via read_skill)",
+      "presetsHeading": "Built-in 3D Stages ({{count}}) & AI Talk Modes ({{talkCount}})"
+    }
   }
 }

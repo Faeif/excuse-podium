@@ -1,8 +1,11 @@
 import { type AssetId, assetSrcSet, assetUrl, hasAsset } from '@ep/assets'
-import type { CastPose } from '@ep/contracts'
+import type { ActorVisual, CastPose } from '@ep/contracts'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Pixel2DRenderer } from './renderers/Pixel2DRenderer.tsx'
+import { Stickman2DRenderer } from './renderers/Stickman2DRenderer.tsx'
+import { LazyThreeStage } from './three/LazyThreeStage.tsx'
 
 export type MouthFrame = 'closed' | 'half' | 'wide'
 
@@ -13,6 +16,8 @@ export interface CastRigProps {
   pose: CastPose
   /** Optional custom HTTPS URL for User-Created or AI-Generated UGC character art. */
   asset?: string
+  /** Optional multi-style procedural / 3D / enhanced-motion visual config. */
+  visual?: ActorVisual | undefined
   isSpeaking?: boolean
   /** Live RMS loudness callback (`0..1`) from `HostAudioMixer.getVoiceRmsLevel()`. */
   getVoiceRmsLevel?: () => number
@@ -112,6 +117,7 @@ export function CastRig({
   castName,
   pose,
   asset,
+  visual,
   isSpeaking = false,
   getVoiceRmsLevel,
   size = 'md',
@@ -138,6 +144,9 @@ export function CastRig({
   const resolvedSrc = resolved?.src ?? null
   const imgBroken = resolvedSrc !== null && brokenSrc === resolvedSrc
 
+  const bounceScale =
+    visual?.kind === 'portrait' ? visual.bounce * (visual.motion === 'pngtuber' ? 1.8 : 1) : 1
+
   // Sync live RMS mouth-flap ONLY while speaking (zero idle rAF drain, zero 60fps setState!)
   useEffect(() => {
     if (!isSpeaking || reducedMotion) {
@@ -159,9 +168,9 @@ export function CastRig({
         level = 0
       }
       const openness = computeMouthOpenness(level)
-      rawScaleY.set(1 + openness * 0.05)
-      rawScaleX.set(1 - openness * 0.028)
-      rawY.set(-openness * 7)
+      rawScaleY.set(1 + openness * 0.05 * bounceScale)
+      rawScaleX.set(1 - openness * 0.028 * bounceScale)
+      rawY.set(-openness * 7 * bounceScale)
 
       const nextFrame = selectMouthFrameFromOpenness(openness)
       if (nextFrame !== mouthFrameRef.current) {
@@ -172,7 +181,7 @@ export function CastRig({
     }
     rafId = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(rafId)
-  }, [isSpeaking, reducedMotion, rawScaleX, rawScaleY, rawY])
+  }, [isSpeaking, reducedMotion, rawScaleX, rawScaleY, rawY, bounceScale])
 
   // Organic jittered micro-blink dip (no robotic lockstep, no glitch horizontal line!)
   useEffect(() => {
@@ -215,14 +224,52 @@ export function CastRig({
       <motion.div
         key={pose}
         initial={reducedMotion ? false : { rotate: POSE_KICK_ROTATE[pose], scale: 0.96 }}
-        animate={{ rotate: 0, scale: 1 }}
+        animate={{
+          rotate:
+            visual?.kind === 'portrait' && visual.motion === 'cutout' && isSpeaking
+              ? POSE_KICK_ROTATE[pose] * 0.65
+              : 0,
+          scale: 1,
+        }}
         transition={
           reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 18 }
         }
         style={reducedMotion ? undefined : { scaleX, scaleY, y, transformOrigin: '50% 100%' }}
         className="relative flex h-full w-full items-end justify-center"
       >
-        {resolved && !imgBroken ? (
+        {visual?.kind === 'stickman-2d' ? (
+          <Stickman2DRenderer
+            config={visual}
+            castName={castName}
+            pose={pose}
+            isSpeaking={isSpeaking}
+            getVoiceRmsLevel={getVoiceRmsLevel}
+          />
+        ) : visual?.kind === 'pixel-2d' ? (
+          <Pixel2DRenderer
+            config={visual}
+            castName={castName}
+            pose={pose}
+            isSpeaking={isSpeaking}
+            getVoiceRmsLevel={getVoiceRmsLevel}
+          />
+        ) : visual?.kind === 'blocky-3d' ? (
+          <LazyThreeStage
+            transparent
+            actors={[
+              {
+                id: castId,
+                name: castName,
+                pose,
+                config: visual,
+                isSpeaking,
+                slotIndex: 0,
+                slotCount: 1,
+              },
+            ]}
+            getVoiceRmsLevel={getVoiceRmsLevel}
+          />
+        ) : resolved && !imgBroken ? (
           <img
             src={resolved.src}
             srcSet={resolved.srcSet}

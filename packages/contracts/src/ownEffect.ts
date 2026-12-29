@@ -29,6 +29,10 @@ export const OwnEffect = z
     name: cleanSingleLineText(1, 40),
     code: z.string().min(1).max(OWN_EFFECT_LIMITS.code),
     knobs: z.array(Knob).max(OWN_EFFECT_LIMITS.knobs).default([]),
+    /** `line` ends with the current spoken line (default); `scene` persists across the whole scene. */
+    scope: z.enum(['line', 'scene']).optional(),
+    /** `back` paints behind cast (default); `front` paints an overlay in front of cast. */
+    layer: z.enum(['back', 'front']).optional(),
   })
   .strict()
 export type OwnEffect = z.infer<typeof OwnEffect>

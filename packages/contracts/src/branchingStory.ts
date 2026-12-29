@@ -1,9 +1,12 @@
 import { z } from 'zod'
+import { ActorVisual, StageVisual } from './actorVisual.ts'
+import { AnswerChallenge, INTERACTION_LIMITS, TALK_MODES } from './interaction.ts'
 import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
 import { AnswerTone, Staging } from './staging.ts'
 import { EndingKeepsake } from './storyExtras.ts'
+import { StoryTheme } from './storyTheme.ts'
 import { StoryThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -56,7 +59,24 @@ const Outcome = z
   .object({ effect: Effect.optional(), reply: SpokenLine.optional(), next: Slug })
   .strict()
 
-const Excuse = z.object({ to: Slug, believed: Outcome, doubted: Outcome }).strict()
+const GraphTalkOutcome = Outcome.extend({
+  id: Slug,
+  label: cleanSingleLineText(1, INTERACTION_LIMITS.outcomeLabel),
+  when: cleanSingleLineText(1, INTERACTION_LIMITS.outcomeWhen),
+  isDefault: z.literal(true).optional(),
+}).strict()
+
+const Excuse = z
+  .object({
+    to: Slug,
+    mode: z.enum(TALK_MODES).optional(),
+    goal: cleanSingleLineText(1, INTERACTION_LIMITS.goal).optional(),
+    rubric: cleanSingleLineText(1, INTERACTION_LIMITS.rubric).optional(),
+    outcomes: z.array(GraphTalkOutcome).min(2).max(INTERACTION_LIMITS.outcomes).optional(),
+    believed: Outcome,
+    doubted: Outcome,
+  })
+  .strict()
 
 /** What somebody gives, takes, swaps or sells, and what it takes to get them to. */
 const Deal = Outcome.extend({
@@ -162,9 +182,14 @@ export const StoryNode = z.discriminatedUnion('kind', [
             label: Label,
             needs: Condition.optional(),
             tone: AnswerTone.optional(),
+            watchers: z.array(Slug).max(3).optional(),
+            hidden: z.literal(true).optional(),
           }),
         )
-        .max(4),
+        .max(8),
+      timerSec: z.number().int().min(5).max(120).optional(),
+      timeoutOption: z.number().int().min(0).optional(),
+      challenge: AnswerChallenge.optional(),
       ...Aside,
       /** Lets the player answer in their own words instead of picking an option. */
       say: Excuse.optional(),
@@ -218,6 +243,7 @@ export const StoryGraph = z
   .object({
     id: Slug,
     title: Label,
+    theme: StoryTheme.optional(),
     cast: z
       .array(
         z
@@ -229,6 +255,7 @@ export const StoryGraph = z
             secret: Line.optional(),
             bond: Bond,
             portrait: AssetId.optional(),
+            visual: ActorVisual.optional(),
             voice: AssetId.optional(),
             meter: z.object({ label: Label, goal: Bond }).strict().optional(),
           })
@@ -243,6 +270,7 @@ export const StoryGraph = z
             id: Slug,
             name: Label,
             backdrop: AssetId,
+            stageVisual: StageVisual.optional(),
             things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
             dark: z.literal(true).optional(),
           })
@@ -282,7 +310,7 @@ export interface StoryState {
 export type StoryInput =
   | { kind: 'next' }
   | { kind: 'choice'; option: number }
-  | { kind: 'verdict'; believed: boolean }
+  | { kind: 'verdict'; believed: boolean; outcomeId?: string | undefined }
   | { kind: 'deal' | 'way' | 'find'; index: number }
 
 export function findNode(story: StoryGraph, id: string): StoryNode {
@@ -363,9 +391,17 @@ function outcomeOf(node: StoryNode, state: StoryState, input: StoryInput) {
   }
   if ((node.kind === 'scene' || node.kind === 'chat') && input.kind === 'next') return node
   if (node.kind === 'speak' && input.kind === 'verdict') {
+    if (input.outcomeId && node.outcomes) {
+      const matched = node.outcomes.find(({ id }) => id === input.outcomeId)
+      if (matched) return matched
+    }
     return input.believed ? node.believed : node.doubted
   }
   if (node.kind === 'choice' && node.say && input.kind === 'verdict') {
+    if (input.outcomeId && node.say.outcomes) {
+      const matched = node.say.outcomes.find(({ id }) => id === input.outcomeId)
+      if (matched) return matched
+    }
     return input.believed ? node.say.believed : node.say.doubted
   }
   if (node.kind === 'choice' && input.kind === 'choice') {
@@ -395,8 +431,16 @@ export function possibleInputs(node: StoryNode, state: StoryState): StoryInput[]
       return [{ kind: 'next' }]
     case 'speak':
       return [
-        { kind: 'verdict', believed: true },
-        { kind: 'verdict', believed: false },
+        ...(node.outcomes
+          ? node.outcomes.map(({ id }, idx) => ({
+              kind: 'verdict' as const,
+              believed: idx === 0,
+              outcomeId: id,
+            }))
+          : [
+              { kind: 'verdict' as const, believed: true },
+              { kind: 'verdict' as const, believed: false },
+            ]),
         ...possibleAsides(node, state),
       ]
     case 'choice':
@@ -405,7 +449,13 @@ export function possibleInputs(node: StoryNode, state: StoryState): StoryInput[]
           meetsCondition(state, option.needs) ? [{ kind: 'choice' as const, option: index }] : [],
         ),
         ...(node.say
-          ? [true, false].map((believed) => ({ kind: 'verdict' as const, believed }))
+          ? node.say.outcomes
+            ? node.say.outcomes.map(({ id }, idx) => ({
+                kind: 'verdict' as const,
+                believed: idx === 0,
+                outcomeId: id,
+              }))
+            : [true, false].map((believed) => ({ kind: 'verdict' as const, believed }))
           : []),
         ...possibleAsides(node, state),
       ]
@@ -422,11 +472,11 @@ function outcomesIn(node: StoryNode) {
     case 'chat':
       return [node]
     case 'speak':
-      return [node.believed, node.doubted, ...asides]
+      return [node.believed, node.doubted, ...(node.outcomes ?? []), ...asides]
     case 'choice':
       return [
         ...node.options,
-        ...(node.say ? [node.say.believed, node.say.doubted] : []),
+        ...(node.say ? [node.say.believed, node.say.doubted, ...(node.say.outcomes ?? [])] : []),
         ...asides,
       ]
     case 'gate':

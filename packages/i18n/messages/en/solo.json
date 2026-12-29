@@ -213,6 +213,16 @@
     "show": "Show {{name}}",
     "back": "Put it in the bag"
   },
+  "interact": {
+    "inputPlaceholder": "Type your answer…",
+    "submit": "Send",
+    "confirmValue": "Confirm value",
+    "pickEvidence": "Pick evidence from your bag to present",
+    "emptyEvidence": "Your bag is empty — try searching the scene first",
+    "staticSignal": "··· [Static — tune the frequency dial] ···",
+    "unlock": "Unlock",
+    "enterPasscode": "Enter passcode"
+  },
   "tool": {
     "belt": "Your tools",
     "nothing": "Nothing happens. Try something else",

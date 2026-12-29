@@ -29,6 +29,7 @@ export * from './soloStory.ts'
 export * from './spend.ts'
 export * from './storyChat.ts'
 export * from './storyCopy.ts'
+export * from './unchainedWorlds.ts'
 export * from './voices.ts'
 export * from './weeklyPrompts.ts'
 export const SCENARIOS_DIR = fileURLToPath(new URL('..', import.meta.url))

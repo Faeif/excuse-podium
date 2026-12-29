@@ -65,7 +65,7 @@ export function ScenePanel() {
       </Switch>
       <Choice
         label={t('scene.after')}
-        value={after.kind}
+        value={after.kind === 'go' ? 'go' : 'ask'}
         options={[
           { value: 'go', label: t('scene.goesOn') },
           { value: 'ask', label: t('scene.asks') },
@@ -78,12 +78,17 @@ export function ScenePanel() {
           value={after.next}
           onPick={(next) => edit(patchScene(id, { after: { kind: 'go', next } }))}
         />
-      ) : (
+      ) : after.kind === 'ask' ? (
         <>
           <AskEditor scene={id} ask={after} />
           <DealsEditor scene={scene} />
           <WalkEditor scene={scene} />
         </>
+      ) : (
+        <div className="rounded-card border-2 border-marquee/40 bg-ink/60 p-3 text-small text-cream-dim">
+          <strong className="block font-display text-cream uppercase">{after.kind}</strong>
+          <span>{after.prompt}</span>
+        </div>
       )}
       <footer className="flex flex-wrap gap-2 border-t-2 border-cream/10 pt-4">
         <Button size="sm" disabled={story.scenes.length >= LIMITS.scenes} onClick={addScene}>

@@ -378,21 +378,25 @@ export function ShowtimeStage({
     createdEpisode &&
     Object.fromEntries(Object.entries(createdEpisode.text.cast).map(([id, c]) => [id, c.name]))
   const visibleReplies = phase === 'verdict' ? replies : replies.slice(0, 1)
-  const actors = visibleReplies.map(({ castId, pose }, idx) => ({
-    id: castId,
-    name: resolveCastName(castId, castNamesById),
-    // Only the speaking judge and judges who already spoke react; waiting judges stay neutral.
-    pose: phase === 'verdict' && idx <= safeJudgeIdx ? pose : ('neutral' as const),
-    asset: createdEpisode?.cast.find(({ id }) => id === castId)?.asset,
-    spot:
-      visibleReplies.length === 1
-        ? ('centre' as const)
-        : visibleReplies.length === 2
-          ? idx === 0
-            ? ('left' as const)
-            : ('right' as const)
-          : JUDGE_SPOTS[idx],
-  }))
+  const actors = visibleReplies.map(({ castId, pose }, idx) => {
+    const member = createdEpisode?.cast.find(({ id }) => id === castId)
+    return {
+      id: castId,
+      name: resolveCastName(castId, castNamesById),
+      // Only the speaking judge and judges who already spoke react; waiting judges stay neutral.
+      pose: phase === 'verdict' && idx <= safeJudgeIdx ? pose : ('neutral' as const),
+      asset: member?.asset,
+      ...(member?.visual && { visual: member.visual }),
+      spot:
+        visibleReplies.length === 1
+          ? ('centre' as const)
+          : visibleReplies.length === 2
+            ? idx === 0
+              ? ('left' as const)
+              : ('right' as const)
+            : JUDGE_SPOTS[idx],
+    }
+  })
   const stampMeta = STAMP_CONFIG[result.stamp]
   const stageBgUrl = resolveStageBackground(stageId, createdEpisode?.backdrop)
 
