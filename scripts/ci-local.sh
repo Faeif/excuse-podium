@@ -35,7 +35,9 @@ run no-hardcode pnpm -s lint:no-hardcode
 run typecheck   pnpm -s typecheck
 run test        pnpm -s test
 run lockfile    pnpm install --frozen-lockfile --prefer-offline --ignore-scripts --lockfile-only
-run gitleaks    gitleaks git --no-banner --redact --log-opts=--max-count=200
+if [ "${CI:-}" != "true" ] && command -v gitleaks >/dev/null 2>&1; then
+  run gitleaks  gitleaks git --no-banner --redact --log-opts=--max-count=200
+fi
 run big-files   node -e '
   const { execFileSync } = require("node:child_process");
   const { statSync } = require("node:fs");

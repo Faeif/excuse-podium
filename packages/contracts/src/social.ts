@@ -233,3 +233,78 @@ export const NotificationListResponse = z
   })
   .strict()
 export type NotificationListResponse = z.infer<typeof NotificationListResponse>
+
+export const CreatorLetterItem = z
+  .object({
+    id: z.uuid(),
+    creatorId: z.uuid(),
+    senderName: z.string(),
+    body: z.string(),
+    replyBody: z.string().nullable(),
+    repliedAt: z.string().nullable(),
+    isPublic: z.boolean(),
+    isMine: z.boolean(),
+    createdAt: z.string(),
+  })
+  .strict()
+export type CreatorLetterItem = z.infer<typeof CreatorLetterItem>
+
+export const CreateLetterRequest = z
+  .object({
+    body: z.string().trim().min(1).max(400),
+  })
+  .strict()
+export type CreateLetterRequest = z.infer<typeof CreateLetterRequest>
+
+export const ReplyLetterRequest = z
+  .object({
+    replyBody: z.string().trim().min(1).max(400),
+    isPublic: z.boolean().default(true),
+  })
+  .strict()
+export type ReplyLetterRequest = z.infer<typeof ReplyLetterRequest>
+
+export const PlaylistStoryRef = z
+  .object({
+    kind: z.enum(['catalog', 'story']),
+    id: z.string().trim().min(1).max(80),
+    title: z.string(),
+    backdrop: z.string().optional(),
+    href: z.string(),
+  })
+  .strict()
+export type PlaylistStoryRef = z.infer<typeof PlaylistStoryRef>
+
+export const CreatorPlaylistItem = z
+  .object({
+    id: z.uuid(),
+    creatorId: z.uuid(),
+    title: z.string(),
+    visibility: z.enum(['public', 'private']),
+    itemsCount: z.number().int().min(0),
+    previewBackdrops: z.array(z.string()).max(3),
+    items: z.array(PlaylistStoryRef).optional(),
+    isMine: z.boolean(),
+    createdAt: z.string(),
+  })
+  .strict()
+export type CreatorPlaylistItem = z.infer<typeof CreatorPlaylistItem>
+
+export const CreatePlaylistRequest = z
+  .object({
+    title: cleanSingleLineText(1, 60),
+    visibility: z.enum(['public', 'private']).default('public'),
+    items: z
+      .array(
+        z
+          .object({
+            kind: z.enum(['catalog', 'story']),
+            id: z.string().trim().min(1).max(80),
+          })
+          .strict(),
+      )
+      .max(30)
+      .optional(),
+  })
+  .strict()
+export type CreatePlaylistRequest = z.infer<typeof CreatePlaylistRequest>

@@ -84,6 +84,8 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
   const runPublic = <T>(fn: () => Promise<T>) =>
     publicReadBulkhead ? publicReadBulkhead.run(fn) : fn()
 
+  const listedCache = new Map<string, { exp: number; promise: Promise<unknown> }>()
+
   app.get('/api/listed-stories', async (c) => {
     const query = PageQuery.safeParse(c.req.query())
     if (!query.success) throw new AppError(400, 'BAD_REQUEST')
@@ -91,6 +93,25 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
     const user = await getUserId(c.req.raw)
     if (following && !user) throw new AppError(401, 'UNAUTHORIZED')
     const follower = following && user ? user : undefined
+    // Micro-cache anonymous first-page non-following reads (15s) to absorb cold-start bursts cleanly.
+    if (!user && !after && !follower) {
+      const key = `${rest.locale}:${rest.sort}:${rest.genre ?? 'all'}`
+      const now = Date.now()
+      const hit = listedCache.get(key)
+      if (hit && hit.exp > now) return c.json(await hit.promise)
+      const promise = runPublic(() =>
+        listedStories(
+          pool,
+          { ...rest, after: null, withAdult: false, follower: undefined },
+          ranking,
+        ),
+      ).catch((err) => {
+        listedCache.delete(key)
+        throw err
+      })
+      listedCache.set(key, { exp: now + 15_000, promise })
+      return c.json(await promise)
+    }
     return c.json(
       await runPublic(async () => {
         const withAdult = await isAdult(pool, user)

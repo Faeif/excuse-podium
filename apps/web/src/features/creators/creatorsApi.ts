@@ -16,7 +16,8 @@ const shared = (slug: string) => `/api/shared-stories/${encodeURIComponent(slug)
 const catalog = (story: string) => `/api/catalog/${encodeURIComponent(story)}`
 const onOff = (isOn: boolean) => (isOn ? 'PUT' : 'DELETE')
 
-export const fetchOwnCreator = async () => OwnCreator.parse(await call('/api/creator'))
+export const fetchOwnCreator = async (opts?: { ensure?: boolean }) =>
+  OwnCreator.parse(await call(opts?.ensure ? '/api/creator?ensure=1' : '/api/creator'))
 export const saveCreator = async (profile: CreatorProfile) =>
   OwnCreator.parse(await call('/api/creator', 'PUT', profile))
 

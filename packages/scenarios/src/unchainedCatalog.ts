@@ -92,7 +92,9 @@ function entryToSummary(entry: UnchainedWorldEntry): CatalogSummaryItem {
     hookEn: clipText(en.synopsis ?? en.tagline, 10, 200, en.title),
     tropeInspirationTh: clipText(th.tagline, 4, 100, th.title),
     tropeInspirationEn: clipText(en.tagline, 4, 100, en.title),
-    difficulty: entry.category === 'solo-micro' ? 2 : entry.category === 'solo-deep' ? 4 : 3,
+    difficulty:
+      entry.difficulty ??
+      (entry.category === 'solo-micro' ? 2 : entry.category === 'solo-deep' ? 4 : 3),
     mood: th.mood ?? 'wild',
     minutes: Math.max(1, Math.min(60, entry.minutes)),
     playModes: playModesOf(entry),
@@ -113,6 +115,8 @@ function entryToSummary(entry: UnchainedWorldEntry): CatalogSummaryItem {
     ...(leadTh?.visual && { actorPreview: leadTh.visual }),
     modeLabel: entry.category,
     ...(th.theme?.boxStyle && { boxStyle: th.theme.boxStyle }),
+    ...(th.format && { format: th.format }),
+    ...(th.tags && th.tags.length > 0 && { tags: th.tags }),
   }
 }
 
@@ -304,5 +308,7 @@ export function getUnchainedPublicEpisode(id: string): PublicCatalogEpisode | nu
     ...(leadTh?.visual && { actorPreview: leadTh.visual }),
     ...(summary.modeLabel && { modeLabel: summary.modeLabel }),
     ...(summary.boxStyle && { boxStyle: summary.boxStyle }),
+    ...(summary.format && { format: summary.format }),
+    ...(summary.tags && { tags: summary.tags }),
   })
 }

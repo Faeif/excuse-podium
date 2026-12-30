@@ -1,0 +1,4947 @@
+[
+  {
+    "id": "uw-22-voxel-skyblock",
+    "number": 22,
+    "category": "solo-deep",
+    "difficulty": 3,
+    "minutes": 6,
+    "boxStyle": "retro-rpg",
+    "actorKind": "blocky-3d",
+    "challengeKind": "minigame",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": true,
+      "hasMinigame": true,
+      "hasDevices": false,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["minigame", "ask"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "เอาชีวิตรอดบนเกาะลอยฟ้า 1 บล็อก",
+        "tagline": "แรงบันดาลใจ Minecraft Skyblock: มีแค่ต้นไม้ต้นเดียว น้ำหนึ่งถัง กับแม่ค้าบล็อกขี้งก!",
+        "synopsis": "ตื่นมาบนเกาะบล็อกลอยฟ้ากลางเมฆ! ขุดหินสร้างสะพานไม่ให้ตกเหว (`minigame`), แลกบล็อกกับพ่อค้าชาวบ้าน (`deals`) และพิชิตเกาะโกเล็มทองคำ!",
+        "mood": "wild",
+        "format": "rpg-battle",
+        "tags": ["voxel", "3d", "survival", "crafting"],
+        "theme": {
+          "boxStyle": "retro-rpg",
+          "font": "display",
+          "hudStyle": "rpg-bars",
+          "accent": "#22c55e"
+        },
+        "cast": [
+          {
+            "id": "trader",
+            "name": "พ่อค้าบล็อกจมูกโต",
+            "portrait": "cast.uw.dragon-miner.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#fde68a",
+                "torso": "#16a34a",
+                "arms": "#fde68a",
+                "legs": "#78350f"
+              },
+              "face": "smug",
+              "hat": "tophat",
+              "prop": "pickaxe"
+            },
+            "about": "พ่อค้าเกาะลอยฟ้าที่ขายเพชร 1 เม็ดแลกขนมปัง 64 ก้อน"
+          },
+          {
+            "id": "golem",
+            "name": "โกเล็มเฝ้าสะพาน",
+            "portrait": "cast.uw.cyber-guard.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#cbd5e1",
+                "torso": "#94a3b8",
+                "arms": "#cbd5e1",
+                "legs": "#475569"
+              },
+              "face": "visor",
+              "hat": "helmet",
+              "prop": "sword"
+            },
+            "about": "หุ่นหินยักษ์ที่ชอบดอกไม้ป่ามากกว่าการต่อสู้"
+          }
+        ],
+        "meters": [
+          {
+            "id": "blocks",
+            "label": "บล็อกหิน",
+            "start": 5,
+            "goal": 10,
+            "look": "skill"
+          },
+          {
+            "id": "hp",
+            "label": "พลังชีวิต",
+            "start": 6,
+            "goal": 8,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-island",
+            "name": "เกาะลอยฟ้า 1 บล็อก: ขุดหินสร้างสะพาน",
+            "backdrop": "backdrop.uw-voxel-meadow",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "voxel-meadow",
+              "fog": 0.15,
+              "camera": "wide",
+              "lighting": "day"
+            },
+            "lines": [
+              {
+                "who": "trader",
+                "say": "หืออ~ อย่าเผลอทำลาวาแข็งเป็นออบซิเดียนล่ะ! ขุดบล็อกหินตรงโซนฟ้าให้แม่นๆ!",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "แตะหรือกด Space ในโซนสีฟ้าเพื่อขุดบล็อกหิน!",
+              "widgetId": "sky-mine",
+              "timerSec": 20,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "blocks": 4
+                  },
+                  "reply": {
+                    "who": "trader",
+                    "say": "โอ้โห ขุดได้หินเพียบแถมได้แร่เหล็กติดมาด้วย!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-trade"
+                },
+                "win": {
+                  "change": {
+                    "blocks": 2
+                  },
+                  "reply": {
+                    "who": "trader",
+                    "say": "พอสร้างสะพานข้ามไปเกาะโน้นได้อยู่นะ",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-trade"
+                },
+                "lose": {
+                  "change": {
+                    "blocks": -2,
+                    "hp": -2
+                  },
+                  "reply": {
+                    "who": "trader",
+                    "say": "อ้าว! น้ำกับลาวาชนกันเป็นหินดำซะแล้ว ต้องทุบมือเปล่าเลย!",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s2-trade"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2-trade",
+            "name": "ตลาดกลางอากาศ: ดีลกับพ่อค้าบล็อก",
+            "backdrop": "backdrop.desert-island-camp",
+            "deals": [
+              {
+                "id": "buy-poppy",
+                "who": "trader",
+                "price": {
+                  "meter": "blocks",
+                  "amount": 2
+                },
+                "gives": "poppy",
+                "reply": {
+                  "who": "trader",
+                  "say": "ดอกป๊อปปี้ 1 ดอกแลกหิน 2 บล็อก ขอบใจมาก!",
+                  "pose": "roast-laugh"
+                }
+              }
+            ],
+            "lines": [
+              {
+                "who": "trader",
+                "say": "เกาะข้างหน้ามีโกเล็มยักษ์เฝ้าหีบสมบัติอยู่ จะซื้อดอกไม้ไปผูกมิตร หรือจะถืออีเต้อลุยเดี่ยว?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ข้ามสะพานไปเกาะโกเล็มยังไงดี?",
+              "options": [
+                {
+                  "change": {
+                    "blocks": 1,
+                    "hp": 1
+                  },
+                  "next": "s3-golem",
+                  "id": "vx-opt-sneak",
+                  "label": "กดย่อง (Shift) วางบล็อกทีละก้อนอย่างระมัดระวัง",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "blocks": 2,
+                    "hp": -2
+                  },
+                  "next": "s3-golem",
+                  "id": "vx-opt-sprint",
+                  "label": "วิ่งสปีดบริดจ์สุดเท่โชว์พ่อค้า!",
+                  "tone": "risky"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s3-golem",
+            "name": "เกาะสมบัติ: เผชิญหน้าโกเล็มยักษ์",
+            "backdrop": "backdrop.campsite",
+            "lines": [
+              {
+                "who": "golem",
+                "say": "ครืนนน... ผู้บุกรุกเกาะสมบัติ! แสดงเหตุผลว่าทำไมข้าไม่ควรโยนเจ้าลงเมฆ!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "รับมือโกเล็มยักษ์ยังไง?",
+              "options": [
+                {
+                  "change": {
+                    "hp": 3
+                  },
+                  "next": "finish",
+                  "id": "vx-opt-flower",
+                  "label": "ยื่นดอกป๊อปปี้สีแดงให้โกเล็มพร้อมรอยยิ้ม",
+                  "tone": "sweet",
+                  "needs": {
+                    "meters": [],
+                    "picked": [],
+                    "found": ["poppy"]
+                  }
+                },
+                {
+                  "change": {
+                    "blocks": 2
+                  },
+                  "next": "finish",
+                  "id": "vx-opt-pillar",
+                  "label": "ต่อเสาหินสูง 3 บล็อกแล้วตีจากข้างบนสไตล์โปร Skyblock!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "hp": 1,
+                    "blocks": 1
+                  },
+                  "next": "finish",
+                  "id": "vx-opt-share",
+                  "label": "ชวนโกเล็มมาสร้างหมู่บ้านลอยฟ้าด้วยกัน",
+                  "tone": "kind"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "poppy",
+            "name": "ดอกป๊อปปี้สีแดง",
+            "asset": "prop.bouquet",
+            "note": "ของโปรดของโกเล็มทุกเกาะ"
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-golem-friend",
+            "title": "พันธมิตรโกเล็มแห่งนภา",
+            "text": "โกเล็มรับดอกป๊อปปี้ไปปักบนหัวแล้วยกหีบเพชรให้คุณดูแลทั้งเกาะ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["vx-opt-flower"]
+            },
+            "keepsake": {
+              "asset": "prop.bouquet",
+              "name": "ป๊อปปี้แห่งเกาะฟ้า"
+            }
+          },
+          {
+            "id": "e-sky-architect",
+            "title": "สถาปนิกจักรวรรดิลอยฟ้า",
+            "text": "จากบล็อกเดียวสู่เมืองลอยฟ้า 10 เกาะที่พ่อค้าชาวบ้านยังขอย้ายมาอยู่ด้วย!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "blocks",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.crowbar",
+              "name": "อีเต้อเพชร 3D"
+            }
+          },
+          {
+            "id": "e-3block-cheese",
+            "title": "โปรเสา 3 บล็อกในตำนาน",
+            "text": "โกเล็มตีไม่ถึงจนยอมเปิดหีบให้เอง ท่าคลาสสิกไม่มีวันตาย!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["vx-opt-pillar"]
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "ถ้วยโปรเสา 3 บล็อก"
+            }
+          },
+          {
+            "id": "e-void-fall",
+            "title": "ร่วงลงเมฆแต่ของไม่หาย!",
+            "text": "เผลอปล่อยปุ่ม Shift ร่วงลงไปเกิดใหม่บนเกาะเดิมพร้อมเสียงหัวเราะของพ่อค้า",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.lantern",
+              "name": "ตะเกียงกันตกเหว"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "sky-mine",
+            "name": "Cobblestone Generator",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const pos = ((s.ms * 0.36) % (w - 180)) + 90;\n  ctx.fillStyle = '#0c4a6e'; ctx.fillRect(0, 0, w, h);\n  ctx.fillStyle = '#78350f'; ctx.fillRect(w * 0.42, h * 0.56, w * 0.16, 70);\n  ctx.fillStyle = '#22c55e'; ctx.fillRect(w * 0.42, h * 0.52, w * 0.16, 18);\n  ctx.fillStyle = '#1e293b'; ctx.fillRect(90, 96, w - 180, 32);\n  ctx.fillStyle = '#38bdf8'; ctx.fillRect(w * 0.44, 96, w * 0.12, 32);\n  ctx.fillStyle = '#facc15'; ctx.fillRect(pos - 6, 88, 12, 48);\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 19px sans-serif';\n  ctx.fillText('TAP / SPACE IN BLUE ZONE TO MINE COBBLESTONE SAFELY!', 24, 40);\n  if (s.taps.length > 0 || s.keys['Space']) {\n    const inside = pos >= w * 0.44 && pos <= w * 0.56;\n    const close = pos >= w * 0.36 && pos <= w * 0.64;\n    s.finish(inside ? 'great' : close ? 'win' : 'lose', inside ? 100 : close ? 70 : 15);\n  }\n}",
+            "knobs": []
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "One-Block Skyblock Survival 3D",
+        "tagline": "Minecraft Skyblock vibes: one tree, one bucket, and a very greedy voxel trader.",
+        "synopsis": "Wake up on a floating 1-block island! Mine cobblestone without losing lava, trade with a cheeky villager, and conquer the Iron Golem’s treasure isle!",
+        "mood": "wild",
+        "format": "rpg-battle",
+        "tags": ["voxel", "3d", "survival", "crafting"],
+        "theme": {
+          "boxStyle": "retro-rpg",
+          "font": "display",
+          "hudStyle": "rpg-bars",
+          "accent": "#22c55e"
+        },
+        "cast": [
+          {
+            "id": "trader",
+            "name": "Blocky Trader",
+            "portrait": "cast.uw.dragon-miner.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#fde68a",
+                "torso": "#16a34a",
+                "arms": "#fde68a",
+                "legs": "#78350f"
+              },
+              "face": "smug",
+              "hat": "tophat",
+              "prop": "pickaxe"
+            },
+            "about": "Floating-island merchant who charges 64 loaves for one emerald."
+          },
+          {
+            "id": "golem",
+            "name": "Bridge Golem",
+            "portrait": "cast.uw.cyber-guard.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#cbd5e1",
+                "torso": "#94a3b8",
+                "arms": "#cbd5e1",
+                "legs": "#475569"
+              },
+              "face": "visor",
+              "hat": "helmet",
+              "prop": "sword"
+            },
+            "about": "Stone guardian who secretly loves red poppies more than brawling."
+          }
+        ],
+        "meters": [
+          {
+            "id": "blocks",
+            "label": "Cobblestone",
+            "start": 5,
+            "goal": 10,
+            "look": "skill"
+          },
+          {
+            "id": "hp",
+            "label": "Hearts",
+            "start": 6,
+            "goal": 8,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-island",
+            "name": "1-Block Isle: Cobblestone Generator",
+            "backdrop": "backdrop.uw-voxel-meadow",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "voxel-meadow",
+              "fog": 0.15,
+              "camera": "wide",
+              "lighting": "day"
+            },
+            "lines": [
+              {
+                "who": "trader",
+                "say": "Hmm~ Don’t turn your only lava into obsidian! Tap in the blue zone to mine cleanly!",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "Tap or press Space inside the blue zone to mine blocks!",
+              "widgetId": "sky-mine",
+              "timerSec": 20,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "blocks": 4
+                  },
+                  "reply": {
+                    "who": "trader",
+                    "say": "Clean stack of stone—plus bonus iron ore!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-trade"
+                },
+                "win": {
+                  "change": {
+                    "blocks": 2
+                  },
+                  "reply": {
+                    "who": "trader",
+                    "say": "Enough blocks to bridge over there.",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-trade"
+                },
+                "lose": {
+                  "change": {
+                    "blocks": -2,
+                    "hp": -2
+                  },
+                  "reply": {
+                    "who": "trader",
+                    "say": "Oops! Accidental obsidian! Punching wood it is!",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s2-trade"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2-trade",
+            "name": "Cloud Market: Villager Trade",
+            "backdrop": "backdrop.desert-island-camp",
+            "deals": [
+              {
+                "id": "buy-poppy",
+                "who": "trader",
+                "price": {
+                  "meter": "blocks",
+                  "amount": 2
+                },
+                "gives": "poppy",
+                "reply": {
+                  "who": "trader",
+                  "say": "One fresh poppy for two cobblestone—pleasure doing business!",
+                  "pose": "roast-laugh"
+                }
+              }
+            ],
+            "lines": [
+              {
+                "who": "trader",
+                "say": "A giant Golem guards the chest ahead. Buy a flower or go in swinging?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "How do you bridge across the void?",
+              "options": [
+                {
+                  "change": {
+                    "blocks": 1,
+                    "hp": 1
+                  },
+                  "next": "s3-golem",
+                  "id": "vx-opt-sneak",
+                  "label": "Hold Shift and place every single block carefully",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "blocks": 2,
+                    "hp": -2
+                  },
+                  "next": "s3-golem",
+                  "id": "vx-opt-sprint",
+                  "label": "Show off a reckless speed-bridge across the clouds!",
+                  "tone": "risky"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s3-golem",
+            "name": "Treasure Isle: Facing the Golem",
+            "backdrop": "backdrop.campsite",
+            "lines": [
+              {
+                "who": "golem",
+                "say": "RUMBLE... State your business before I toss you into the clouds!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Deal with the Treasure Golem:",
+              "options": [
+                {
+                  "change": {
+                    "hp": 3
+                  },
+                  "next": "finish",
+                  "id": "vx-opt-flower",
+                  "label": "Offer the Red Poppy with a gentle bow",
+                  "tone": "sweet",
+                  "needs": {
+                    "meters": [],
+                    "picked": [],
+                    "found": ["poppy"]
+                  }
+                },
+                {
+                  "change": {
+                    "blocks": 2
+                  },
+                  "next": "finish",
+                  "id": "vx-opt-pillar",
+                  "label": "Build a 3-block pillar and cheese from above!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "hp": 1,
+                    "blocks": 1
+                  },
+                  "next": "finish",
+                  "id": "vx-opt-share",
+                  "label": "Invite the Golem to co-build a sky village",
+                  "tone": "kind"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "poppy",
+            "name": "Red Poppy",
+            "asset": "prop.bouquet",
+            "note": "Every Skyblock Golem’s favorite gift."
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-golem-friend",
+            "title": "Sky Golem Alliance",
+            "text": "The Golem tucked the poppy behind its ear and handed you the diamond chest!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["vx-opt-flower"]
+            },
+            "keepsake": {
+              "asset": "prop.bouquet",
+              "name": "Skyblock Poppy"
+            }
+          },
+          {
+            "id": "e-sky-architect",
+            "title": "Architect of the Cloud Empire",
+            "text": "One block grew into a ten-island floating metropolis!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "blocks",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.crowbar",
+              "name": "3D Diamond Pickaxe"
+            }
+          },
+          {
+            "id": "e-3block-cheese",
+            "title": "3-Block Pillar Pro",
+            "text": "The Golem couldn’t reach you and surrendered the chest out of pure respect.",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["vx-opt-pillar"]
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "3-Block Cheese Cup"
+            }
+          },
+          {
+            "id": "e-void-fall",
+            "title": "Slip into the Clouds",
+            "text": "Finger slipped off Shift—respawned on block one to the trader’s cackle.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.lantern",
+              "name": "Void-Safety Lantern"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "sky-mine",
+            "name": "Cobblestone Generator",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const pos = ((s.ms * 0.36) % (w - 180)) + 90;\n  ctx.fillStyle = '#0c4a6e'; ctx.fillRect(0, 0, w, h);\n  ctx.fillStyle = '#78350f'; ctx.fillRect(w * 0.42, h * 0.56, w * 0.16, 70);\n  ctx.fillStyle = '#22c55e'; ctx.fillRect(w * 0.42, h * 0.52, w * 0.16, 18);\n  ctx.fillStyle = '#1e293b'; ctx.fillRect(90, 96, w - 180, 32);\n  ctx.fillStyle = '#38bdf8'; ctx.fillRect(w * 0.44, 96, w * 0.12, 32);\n  ctx.fillStyle = '#facc15'; ctx.fillRect(pos - 6, 88, 12, 48);\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 19px sans-serif';\n  ctx.fillText('TAP / SPACE IN BLUE ZONE TO MINE COBBLESTONE SAFELY!', 24, 40);\n  if (s.taps.length > 0 || s.keys['Space']) {\n    const inside = pos >= w * 0.44 && pos <= w * 0.56;\n    const close = pos >= w * 0.36 && pos <= w * 0.64;\n    s.finish(inside ? 'great' : close ? 'win' : 'lose', inside ? 100 : close ? 70 : 15);\n  }\n}",
+            "knobs": []
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-23-spaceship-saboteur",
+    "number": 23,
+    "category": "social-deduction",
+    "difficulty": 4,
+    "minutes": 8,
+    "boxStyle": "terminal",
+    "actorKind": "blocky-3d",
+    "challengeKind": "minigame",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": true,
+      "hasMinigame": true,
+      "hasDevices": false,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": true,
+      "hasSeries": false,
+      "interactionModes": ["minigame", "ask"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "[Party 3–16] สายลับบนยานอวกาศ 3D: ใครตัดไฟเตาปฏิกรณ์?",
+        "tagline": "แรงบันดาลใจ Among Us × Blood on the Clocktower: การ์ดลับ 6 บท + ซ่อมเตาปฏิกรณ์ + ประชุมฉุกเฉิน!",
+        "synopsis": "ไฟบนยานอวกาศ 3D ดับพรึ่บ! ทุกคนได้รับบทลับไม่เหมือนกัน (รวมถึงคนสแกนที่โดนวางยาให้เห็นผลกลับด้าน และพยานผีที่ยังมีสิทธิ์โหวต!) รีบจูนแรงดันเตาปฏิกรณ์แล้วจับตัวสายลับในห้องประชุมฉุกเฉิน!",
+        "mood": "heat",
+        "format": "party-social",
+        "tags": ["3d", "social-deduction", "among-us", "party"],
+        "theme": {
+          "boxStyle": "terminal",
+          "font": "mono",
+          "hudStyle": "podium",
+          "accent": "#38bdf8"
+        },
+        "roleBriefs": [
+          {
+            "seat": 1,
+            "title": "วิศวกรซ่อมเตา",
+            "secret": "คุณรู้ว่าสายลับปลอมงานแถวห้องเครื่องตอนไฟดับ — รีบซ่อมแรงดัน 6.0V แล้วจับพิรุธ!",
+            "clues": ["เห็นเงาสีแดงแถวท่อระบายอากาศ"]
+          },
+          {
+            "seat": 2,
+            "title": "สายลับตัวจริง (Impostor)",
+            "secret": "คุณตัดไฟเอง! ป้ายสีคนอื่นในห้องประชุมให้สำเร็จโดยอย่าให้ใครจับได้ว่าคุณไม่ได้แตะแผงไฟ",
+            "clues": ["อ้างว่าอยู่ที่ห้องสวนอวกาศ"]
+          },
+          {
+            "seat": 3,
+            "title": "แพทย์สนาม",
+            "secret": "คุณตรวจชีพจรพบว่าคนที่อยู่ห้องกล้อง CCTV ไม่ใช่สายลับ",
+            "clues": ["ห้องกล้อง CCTV ปลอดภัย"]
+          },
+          {
+            "seat": 4,
+            "title": "เจ้าหน้าที่สแกน (โดนวางยา!)",
+            "secret": "ข้อมูลสแกนของคุณอาจสลับขาวเป็นดำโดยไม่รู้ตัว — อย่าเชื่อผลสแกนคนเดียว ต้องเทียบกับคนอื่น!",
+            "clues": ["ผลสแกนอาจคลาดเคลื่อน"]
+          },
+          {
+            "seat": 5,
+            "title": "กัปตันยาน",
+            "secret": "เสียงโหวตของคุณมีน้ำหนักชี้ขาด ฟังคำให้การเรื่องเวลาไฟดับให้ดี",
+            "clues": ["ไฟดับตอน 02:14 พอดี"]
+          },
+          {
+            "seat": 6,
+            "title": "พยานผี (Ghost Vote)",
+            "secret": "สไตล์ Blood on the Clocktower: แม้โดนปิดปากแต่คุณยังมีสิทธิ์โหวตครั้งสุดท้าย 1 ครั้ง!",
+            "clues": ["เก็บโหวตไว้รอบตัดสิน"]
+          }
+        ],
+        "cast": [
+          {
+            "id": "red",
+            "name": "ลูกเรือชุดแดง (เรด)",
+            "portrait": "cast.uw.bank-robber.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#ef4444",
+                "torso": "#dc2626",
+                "arms": "#ef4444",
+                "legs": "#991b1b"
+              },
+              "face": "visor",
+              "hat": "helmet",
+              "prop": "flashlight"
+            },
+            "about": "ดูลุกลี้ลุกลนตลอดเวลา แต่ปากแข็งบอกยืนซ่อมไฟอยู่ห้องเครื่อง"
+          },
+          {
+            "id": "cyan",
+            "name": "ต้นหนไซแอน",
+            "portrait": "cast.uw.cyber-anchor.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#06b6d4",
+                "torso": "#0891b2",
+                "arms": "#06b6d4",
+                "legs": "#164e63"
+              },
+              "face": "visor",
+              "hat": "headphones",
+              "prop": "folder"
+            },
+            "about": "จดเวลาทุกห้องละเอียดยิบแต่ดันไม่มีพยานยืนยันตอน 02:14"
+          }
+        ],
+        "meters": [
+          {
+            "id": "oxygen",
+            "label": "ออกซิเจนยาน",
+            "start": 5,
+            "goal": 9,
+            "look": "time"
+          },
+          {
+            "id": "truth",
+            "label": "ความแม่นยำจับสายลับ",
+            "start": 3,
+            "goal": 8,
+            "look": "clue"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-reactor",
+            "name": "ห้องเครื่อง 3D: กู้เตาปฏิกรณ์ก่อนออกซิเจนหมด!",
+            "backdrop": "backdrop.spaceship-bridge",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "spaceship",
+              "fog": 0.2,
+              "camera": "wide",
+              "lighting": "neon"
+            },
+            "lines": [
+              {
+                "who": "red",
+                "say": "เตาปฏิกรณ์กำลังโอเวอร์โหลด! ปรับสไลเดอร์แรงดันให้ตรง 6.0V แล้วกดล็อกเดี๋ยวนี้!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "ปรับสไลเดอร์แรงดันให้เท่ากับ 6.0V แล้วแตะล็อกวงจร!",
+              "widgetId": "reactor-fix",
+              "timerSec": 22,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "oxygen": 4,
+                    "truth": 2
+                  },
+                  "reply": {
+                    "who": "cyan",
+                    "say": "เตาเสถียรแล้ว! แต่ดูรอยไขควงที่แผงไฟสิ... มีคนจงใจตัดสาย!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-cctv"
+                },
+                "win": {
+                  "change": {
+                    "oxygen": 2,
+                    "truth": 1
+                  },
+                  "reply": {
+                    "who": "red",
+                    "say": "ไฟติดแล้ว เกือบขาดอากาศหายใจ!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-cctv"
+                },
+                "lose": {
+                  "change": {
+                    "oxygen": -3,
+                    "truth": 0
+                  },
+                  "reply": {
+                    "who": "cyan",
+                    "say": "ไฟสำรองติดแทน! เหลือเวลาจับสายลับอีกแค่รอบเดียว!",
+                    "pose": "shocked-rage"
+                  },
+                  "next": "s2-cctv"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2-cctv",
+            "name": "ห้องกล้อง CCTV: เปรียบเทียบคำให้การ",
+            "backdrop": "backdrop.cctv-room",
+            "lines": [
+              {
+                "who": "cyan",
+                "say": "ตอน 02:14 เรดบอกว่าอยู่ห้องเครื่อง แต่กล้องห้องสวนอวกาศจับภาพคนถือประแจวิ่งออกมา!",
+                "pose": "facepalm-done"
+              },
+              {
+                "who": "red",
+                "say": "มั่วแล้ว! ไซแอนต่างหากที่แอบปิดกล้องก่อนไฟดับ 30 วิ!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "กดปุ่ม Emergency Meeting — คุณจะไล่บี้จุดไหน?",
+              "options": [
+                {
+                  "change": {
+                    "truth": 3
+                  },
+                  "next": "s3-vote",
+                  "id": "sp3d-opt-logs",
+                  "label": "เปิด Log คีย์การ์ดห้องเครื่องเทียบเวลา 02:14 แบบจะๆ",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "truth": 2,
+                    "oxygen": 1
+                  },
+                  "next": "s3-vote",
+                  "id": "sp3d-opt-bluff",
+                  "label": "แกล้งปล่อยข่าวลวงว่าเห็นท่อระบายอากาศเปิด เพื่อดูใครสะดุ้ง!",
+                  "tone": "bluff"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s3-vote",
+            "name": "ห้องประชุมฉุกเฉิน: โหวตดีดสายลับออกนอกยาน!",
+            "backdrop": "backdrop.space-station-garden",
+            "lines": [
+              {
+                "who": "cyan",
+                "say": "หมดเวลาเถียงแล้ว! โหวตเลยว่าจะส่งใครออกทางแอร์ล็อก!",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ลงคะแนนโหวตชี้ชะตายาน:",
+              "options": [
+                {
+                  "change": {
+                    "truth": 3
+                  },
+                  "next": "finish",
+                  "id": "sp3d-vote-red",
+                  "label": "โหวตดีด \"เรด\" ออกจากยาน (หลักฐานท่อระบายอากาศ)",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "truth": -1
+                  },
+                  "next": "finish",
+                  "id": "sp3d-vote-cyan",
+                  "label": "โหวตดีด \"ไซแอน\" ออกจากยาน (คนปิดกล้อง CCTV)",
+                  "tone": "risky"
+                },
+                {
+                  "change": {
+                    "oxygen": 2
+                  },
+                  "next": "finish",
+                  "id": "sp3d-vote-skip",
+                  "label": "ข้ามโหวต (Skip) แล้วให้ทุกคนเดินจับคู่สองคนเฝ้ายาน",
+                  "tone": "honest"
+                }
+              ],
+              "say": {
+                "to": "cyan",
+                "mode": "interrogate",
+                "goal": "ซักค้านให้ลูกเรือทั้งห้องโหวตตรงกับหลักฐานของคุณ",
+                "believed": {
+                  "change": {
+                    "truth": 4
+                  },
+                  "next": "finish"
+                },
+                "doubted": {
+                  "change": {
+                    "truth": -2
+                  },
+                  "next": "finish"
+                }
+              }
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-impostor-ejected",
+            "title": "Red Was The Impostor! ยานปลอดภัย",
+            "text": "หลักฐานคีย์การ์ดมัดตัวดิ้นไม่หลุด ยานเดินทางถึงสถานีอย่างปลอดภัย 100%!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "ตรากัปตันจับสายลับ"
+            }
+          },
+          {
+            "id": "e-secret-buddy",
+            "title": "กลยุทธ์บัดดี้: สายลับยอมมอบตัว!",
+            "text": "พอทุกคนเดินเป็นคู่ สายลับลงมือไม่ได้จนต้องสารภาพเองกลางโรงอาหารยาน!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "oxygen",
+                  "min": 8
+                }
+              ],
+              "picked": ["sp3d-vote-skip"]
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "ถ้วยสภา Clocktower"
+            }
+          },
+          {
+            "id": "e-wrong-eject",
+            "title": "ดีดผิดคน! Cyan Was Not The Impostor",
+            "text": "ไซแอนลอยเคว้งพร้อมชูป้าย \"บอกแล้วไงว่าไม่ใช่ฉัน!!\" ส่วนสายลับหัวเราะอยู่ในห้องเครื่อง",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["sp3d-vote-cyan"]
+            },
+            "keepsake": {
+              "asset": "prop.cctv-monitor",
+              "name": "เทป CCTV ต้องสงสัย"
+            }
+          },
+          {
+            "id": "e-o2-fail",
+            "title": "ออกซิเจนหมดกลางอวกาศ",
+            "text": "มัวแต่เถียงกันจนลืมเตาปฏิกรณ์ ยานต้องจอดฉุกเฉินเรียกยานลากอวกาศมารับ!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.walkie-talkie",
+              "name": "วิทยุ SOS อวกาศ"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "reactor-fix",
+            "name": "Reactor Voltage Stabilizer",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const freq = s.knobs.voltage || 3;\n  const target = 6;\n  ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, w, h);\n  const cols = ['#ef4444', '#38bdf8', '#22c55e', '#facc15'];\n  for (let i = 0; i < 4; i++) {\n    ctx.strokeStyle = cols[i]; ctx.lineWidth = 8;\n    const y = 100 + i * 52;\n    ctx.beginPath(); ctx.moveTo(80, y);\n    ctx.bezierCurveTo(w * 0.35, y + (freq - target) * 14, w * 0.65, y - (freq - target) * 14, w - 80, y);\n    ctx.stroke();\n  }\n  ctx.fillStyle = Math.abs(freq - target) <= 0.5 ? '#22c55e' : '#f8fafc';\n  ctx.font = 'bold 20px monospace';\n  ctx.fillText('MATCH REACTOR VOLTAGE TO 6.0V (NOW ' + freq.toFixed(1) + 'V) & TAP LOCK', 24, 42);\n  if (s.taps.length > 0 || s.keys['Space']) {\n    const err = Math.abs(freq - target);\n    s.finish(err <= 0.5 ? 'great' : err <= 1.5 ? 'win' : 'lose', Math.max(0, Math.round(100 - err * 30)));\n  }\n}",
+            "knobs": [
+              {
+                "id": "voltage",
+                "label": "แรงดันเตา (V)",
+                "min": 1,
+                "max": 10,
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "[Party 3–16] 3D Spaceship Saboteur",
+        "tagline": "Among Us × Blood on the Clocktower: 6 asymmetric secret roles, reactor fix & emergency tribunal!",
+        "synopsis": "The 3D starship goes dark! Six players get asymmetric secret briefs—including a poisoned scanner and a Ghost Vote—stabilize the 6.0V reactor and eject the traitor!",
+        "mood": "heat",
+        "format": "party-social",
+        "tags": ["3d", "social-deduction", "among-us", "party"],
+        "theme": {
+          "boxStyle": "terminal",
+          "font": "mono",
+          "hudStyle": "podium",
+          "accent": "#38bdf8"
+        },
+        "roleBriefs": [
+          {
+            "seat": 1,
+            "title": "Chief Engineer",
+            "secret": "You saw a red silhouette by the vent during blackout—stabilize 6.0V and call them out!",
+            "clues": ["Vent rattled at 02:14"]
+          },
+          {
+            "seat": 2,
+            "title": "The Saboteur",
+            "secret": "You cut the reactor! Deflect blame onto the CCTV operator before they pull keycard logs.",
+            "clues": ["Claim you were in Hydroponics"]
+          },
+          {
+            "seat": 3,
+            "title": "Ship Medic",
+            "secret": "Biometrics confirm the CCTV room crewmate is innocent.",
+            "clues": ["CCTV operator is clean"]
+          },
+          {
+            "seat": 4,
+            "title": "Poisoned Scanner",
+            "secret": "Your scan output may be inverted—cross-check with another crewmate before accusing!",
+            "clues": ["Readings could be flipped"]
+          },
+          {
+            "seat": 5,
+            "title": "Captain",
+            "secret": "Your tie-breaker vote decides the airlock.",
+            "clues": ["Blackout hit at 02:14"]
+          },
+          {
+            "seat": 6,
+            "title": "Ghost Witness",
+            "secret": "Blood on the Clocktower rule: even silenced, you keep one decisive Ghost Vote!",
+            "clues": ["Save your vote for the finale"]
+          }
+        ],
+        "cast": [
+          {
+            "id": "red",
+            "name": "Crewmate Red",
+            "portrait": "cast.uw.bank-robber.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#ef4444",
+                "torso": "#dc2626",
+                "arms": "#ef4444",
+                "legs": "#991b1b"
+              },
+              "face": "visor",
+              "hat": "helmet",
+              "prop": "flashlight"
+            },
+            "about": "Suspiciously jumpy yet insists they were fixing reactor wiring."
+          },
+          {
+            "id": "cyan",
+            "name": "Navigator Cyan",
+            "portrait": "cast.uw.cyber-anchor.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#06b6d4",
+                "torso": "#0891b2",
+                "arms": "#06b6d4",
+                "legs": "#164e63"
+              },
+              "face": "visor",
+              "hat": "headphones",
+              "prop": "folder"
+            },
+            "about": "Tracks timestamps religiously but lacks an alibi at 02:14."
+          }
+        ],
+        "meters": [
+          {
+            "id": "oxygen",
+            "label": "Ship O2",
+            "start": 5,
+            "goal": 9,
+            "look": "time"
+          },
+          {
+            "id": "truth",
+            "label": "Deduction",
+            "start": 3,
+            "goal": 8,
+            "look": "clue"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-reactor",
+            "name": "3D Reactor Core: Stabilize 6.0V!",
+            "backdrop": "backdrop.spaceship-bridge",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "spaceship",
+              "fog": 0.2,
+              "camera": "wide",
+              "lighting": "neon"
+            },
+            "lines": [
+              {
+                "who": "red",
+                "say": "Reactor overloading! Tune the voltage slider to 6.0V and tap to lock it!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "Match Reactor Voltage to 6.0V and tap to lock!",
+              "widgetId": "reactor-fix",
+              "timerSec": 22,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "oxygen": 4,
+                    "truth": 2
+                  },
+                  "reply": {
+                    "who": "cyan",
+                    "say": "Core stabilized! Wait—those wires were cleanly snipped!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-cctv"
+                },
+                "win": {
+                  "change": {
+                    "oxygen": 2,
+                    "truth": 1
+                  },
+                  "reply": {
+                    "who": "red",
+                    "say": "Power restored—barely caught our breath.",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-cctv"
+                },
+                "lose": {
+                  "change": {
+                    "oxygen": -3,
+                    "truth": 0
+                  },
+                  "reply": {
+                    "who": "cyan",
+                    "say": "Backup O2 kicked in—we only get ONE tribunal!",
+                    "pose": "shocked-rage"
+                  },
+                  "next": "s2-cctv"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2-cctv",
+            "name": "CCTV Deck: Cross-Examining Alibis",
+            "backdrop": "backdrop.cctv-room",
+            "lines": [
+              {
+                "who": "cyan",
+                "say": "Red claims Reactor, yet Hydroponics camera caught a wrench silhouette at 02:14!",
+                "pose": "facepalm-done"
+              },
+              {
+                "who": "red",
+                "say": "Lies! Cyan disabled the hallway cam thirty seconds earlier!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Emergency Meeting called—how do you press them?",
+              "options": [
+                {
+                  "change": {
+                    "truth": 3
+                  },
+                  "next": "s3-vote",
+                  "id": "sp3d-opt-logs",
+                  "label": "Pull the 02:14 Reactor keycard entry timestamps",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "truth": 2,
+                    "oxygen": 1
+                  },
+                  "next": "s3-vote",
+                  "id": "sp3d-opt-bluff",
+                  "label": "Bluff about an open air-vent sensor to see who flinches",
+                  "tone": "bluff"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s3-vote",
+            "name": "Emergency Tribunal: Cast the Airlock Vote",
+            "backdrop": "backdrop.space-station-garden",
+            "lines": [
+              {
+                "who": "cyan",
+                "say": "Clock is ticking! Who goes out the airlock?",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Cast the decisive vote:",
+              "options": [
+                {
+                  "change": {
+                    "truth": 3
+                  },
+                  "next": "finish",
+                  "id": "sp3d-vote-red",
+                  "label": "Eject Red (Vent & Keycard mismatch)",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "truth": -1
+                  },
+                  "next": "finish",
+                  "id": "sp3d-vote-cyan",
+                  "label": "Eject Cyan (CCTV blackout suspect)",
+                  "tone": "risky"
+                },
+                {
+                  "change": {
+                    "oxygen": 2
+                  },
+                  "next": "finish",
+                  "id": "sp3d-vote-skip",
+                  "label": "Skip Vote and enforce a strict Buddy-System patrol",
+                  "tone": "honest"
+                }
+              ],
+              "say": {
+                "to": "cyan",
+                "mode": "interrogate",
+                "goal": "Rally the crew around the true saboteur with sharp logic",
+                "believed": {
+                  "change": {
+                    "truth": 4
+                  },
+                  "next": "finish"
+                },
+                "doubted": {
+                  "change": {
+                    "truth": -2
+                  },
+                  "next": "finish"
+                }
+              }
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-impostor-ejected",
+            "title": "Red Was The Saboteur!",
+            "text": "Keycard timestamps nailed it. The starship reached port with zero casualties!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "Starship Captain Badge"
+            }
+          },
+          {
+            "id": "e-secret-buddy",
+            "title": "Buddy-System Checkmate!",
+            "text": "With everyone paired up, the saboteur couldn’t strike and surrendered at lunch!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "oxygen",
+                  "min": 8
+                }
+              ],
+              "picked": ["sp3d-vote-skip"]
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "Clocktower Crew Trophy"
+            }
+          },
+          {
+            "id": "e-wrong-eject",
+            "title": "Cyan Was Not The Saboteur!",
+            "text": "Cyan drifted past the viewport holding a sign reading \"TOLD YOU SO!\"",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["sp3d-vote-cyan"]
+            },
+            "keepsake": {
+              "asset": "prop.cctv-monitor",
+              "name": "Suspect CCTV Tape"
+            }
+          },
+          {
+            "id": "e-o2-fail",
+            "title": "O2 Depleted: Tow-Ship Rescue",
+            "text": "Too much arguing, not enough fixing—called interstellar AAA for a tow.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.walkie-talkie",
+              "name": "Orbital SOS Radio"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "reactor-fix",
+            "name": "Reactor Voltage Stabilizer",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const freq = s.knobs.voltage || 3;\n  const target = 6;\n  ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, w, h);\n  const cols = ['#ef4444', '#38bdf8', '#22c55e', '#facc15'];\n  for (let i = 0; i < 4; i++) {\n    ctx.strokeStyle = cols[i]; ctx.lineWidth = 8;\n    const y = 100 + i * 52;\n    ctx.beginPath(); ctx.moveTo(80, y);\n    ctx.bezierCurveTo(w * 0.35, y + (freq - target) * 14, w * 0.65, y - (freq - target) * 14, w - 80, y);\n    ctx.stroke();\n  }\n  ctx.fillStyle = Math.abs(freq - target) <= 0.5 ? '#22c55e' : '#f8fafc';\n  ctx.font = 'bold 20px monospace';\n  ctx.fillText('MATCH REACTOR VOLTAGE TO 6.0V (NOW ' + freq.toFixed(1) + 'V) & TAP LOCK', 24, 42);\n  if (s.taps.length > 0 || s.keys['Space']) {\n    const err = Math.abs(freq - target);\n    s.finish(err <= 0.5 ? 'great' : err <= 1.5 ? 'win' : 'lose', Math.max(0, Math.round(100 - err * 30)));\n  }\n}",
+            "knobs": [
+              {
+                "id": "voltage",
+                "label": "Reactor (V)",
+                "min": 1,
+                "max": 10,
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-24-rooftop-parkour-3d",
+    "number": 24,
+    "category": "solo-micro",
+    "difficulty": 2,
+    "minutes": 4,
+    "boxStyle": "viral-shorts",
+    "actorKind": "blocky-3d",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": true,
+      "hasMinigame": true,
+      "hasDevices": false,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask", "minigame"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "ดาดฟ้า 3D: หนีครูฝ่ายปกครองข้ามตึก",
+        "tagline": "แอบตั้งเตาหมูกระทะบนดาดฟ้าตึก 5 แล้วครูฝ่ายปกครองโผล่จากบันไดหนีไฟ!",
+        "synopsis": "ควันหมูสามชั้นลอยขึ้นฟ้าจนครูฝ่ายปกครองได้กลิ่น! รีบเก็บหลักฐานบนดาดฟ้า 3D (`things`) แล้วกะจังหวะกระโดดปาร์กัวร์ข้ามตึก (`minigame`) ให้ทันก่อนโดนเรียกผู้ปกครอง!",
+        "mood": "laugh",
+        "format": "viral-shorts",
+        "tags": ["3d", "parkour", "school", "comedy"],
+        "theme": {
+          "boxStyle": "viral-shorts",
+          "font": "display",
+          "hudStyle": "gauge",
+          "accent": "#f43f5e"
+        },
+        "cast": [
+          {
+            "id": "teacher",
+            "name": "ครูฝ่ายปกครองสมศักดิ์",
+            "portrait": "cast.classroom-r301.ajarn-pae.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#fde68a",
+                "torso": "#334155",
+                "arms": "#fde68a",
+                "legs": "#0f172a"
+              },
+              "face": "smug",
+              "hat": "none",
+              "prop": "sign"
+            },
+            "about": "จมูกไวต่อกลิ่นหมูกระทะและมีไม้เรียวเลเซอร์ประจำกาย"
+          }
+        ],
+        "meters": [
+          {
+            "id": "escape",
+            "label": "ระยะหนีรอด",
+            "start": 4,
+            "goal": 9,
+            "look": "courage"
+          },
+          {
+            "id": "mookata",
+            "label": "ความอยู่รอดของหมูกระทะ",
+            "start": 5,
+            "goal": 8,
+            "look": "laugh"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-smoke",
+            "name": "ดาดฟ้าตึก 5: ควันสามชั้นลอยเข้าห้องพักครู!",
+            "backdrop": "backdrop.rooftop-building-5",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "rooftop",
+              "fog": 0.1,
+              "camera": "dramatic-low",
+              "lighting": "sunset"
+            },
+            "things": [
+              {
+                "id": "tongs",
+                "name": "คีบหมูกระทะทองคำ",
+                "asset": "prop.backpack",
+                "note": "ยัดเตาไฟฟ้าใส่กระเป๋านักเรียนได้พอดีเป๊ะ!",
+                "x": 68,
+                "y": 74,
+                "size": 16
+              }
+            ],
+            "lines": [
+              {
+                "who": "teacher",
+                "say": "หยุดอยู่ตรงนั้นนะ! ใครเอาเตาหมูกระทะมาปิ้งบนดาดฟ้าตึกเรียน?!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ครูเปิดประตูบันไดหนีไฟมาแล้ว!",
+              "options": [
+                {
+                  "change": {
+                    "mookata": 3,
+                    "escape": 1
+                  },
+                  "next": "s2-jump",
+                  "id": "rf-opt-pack",
+                  "label": "รีบโกยหมูสามชั้นใส่กล่องข้าวแล้ววิ่งไปขอบตึก!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "mookata": -1,
+                    "escape": 2
+                  },
+                  "next": "s3-landing",
+                  "id": "rf-opt-bribe",
+                  "label": "ชูตะเกียบชวนครู \"อาจารย์ครับ สันคอหมักงากำลังสุกเลยครับ!\"",
+                  "tone": "playful"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-jump",
+            "name": "ขอบดาดฟ้า: ปาร์กัวร์ข้ามไปตึก 6!",
+            "backdrop": "backdrop.dorm-rooftop-tanks",
+            "lines": [
+              {
+                "who": "teacher",
+                "say": "อย่าโดดนะโว้ย เดี๋ยวข้อเท้าพลิก! กลับมามอบตัวเดี๋ยวนี้!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "แตะหรือกด Space ตอนอยู่บนแท่นสีเขียวเพื่อกระโดดข้ามตึก!",
+              "widgetId": "roof-leap",
+              "timerSec": 18,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "escape": 5,
+                    "mookata": 2
+                  },
+                  "reply": {
+                    "who": "teacher",
+                    "say": "เฮ้ย! กระโดดข้ามตึกโดยหมูสามชั้นไม่ตกสักชิ้น?! โค้ชกรีฑาอยู่ไหน!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-landing"
+                },
+                "win": {
+                  "change": {
+                    "escape": 3
+                  },
+                  "reply": {
+                    "who": "teacher",
+                    "say": "ข้ามไปได้เฉยเลย... เดี๋ยวเจอกันหน้าเสาธง!",
+                    "pose": "facepalm-done"
+                  },
+                  "next": "s3-landing"
+                },
+                "lose": {
+                  "change": {
+                    "escape": -3,
+                    "mookata": -2
+                  },
+                  "reply": {
+                    "who": "teacher",
+                    "say": "โดดสั้นไปนิด คาอยู่บนถังเก็บน้ำแล้วจ้า ลงมาเซ็นใบเตือนเลย!",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s3-landing"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-landing",
+            "name": "หน้าห้องปกครอง: บทสรุปมื้อเที่ยง",
+            "backdrop": "backdrop.principal-office",
+            "lines": [
+              {
+                "who": "teacher",
+                "say": "สรุปวันนี้จะยอมรับผิดหรือจะขอเข้าร่วมชมรมกรีฑาโรงเรียน?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เลือกข้อเสนอปิดเกมกับครู:",
+              "options": [
+                {
+                  "change": {
+                    "escape": 2
+                  },
+                  "next": "finish",
+                  "id": "rf-opt-club",
+                  "label": "สมัครเข้าชมรมกรีฑาแลกกับการไม่หักคะแนนความประพฤติ",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "mookata": 2
+                  },
+                  "next": "finish",
+                  "id": "rf-opt-sauce",
+                  "label": "ยื่นน้ำจิ้มสุกี้สูตรเด็ดให้ครูชิมเป็นการไถ่โทษ",
+                  "tone": "sweet"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-parkour-king",
+            "title": "ตำนานปาร์กัวร์หมูกระทะแห่งตึก 5",
+            "text": "ข้ามตึกแบบไร้รอยขีดข่วน แถมได้โควตานักกีฬากรีฑาจังหวัดเฉย!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "escape",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "ถ้วยปาร์กัวร์ดาดฟ้า"
+            }
+          },
+          {
+            "id": "e-secret-bbq-club",
+            "title": "อาจารย์ขอตั้งชมรมปิ้งย่างหลังเลิกเรียน!",
+            "text": "น้ำจิ้มสุกี้คุณอร่อยเกินต้าน ครูเลยอนุมัติจัดงานเลี้ยงหมูกระทะประจำภาคเรียน!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["rf-opt-bribe"]
+            },
+            "keepsake": {
+              "asset": "prop.bamboo-ladle",
+              "name": "ตะเกียบทองคำห้องปกครอง"
+            }
+          },
+          {
+            "id": "e-athletic-deal",
+            "title": "รอดหักคะแนนแต่ต้องวิ่งรอบสนาม",
+            "text": "ไม่ต้องเรียกผู้ปกครอง แค่ต้องวิ่งซ้อมตอนเย็นทุกวันแทนการปิ้งหมู!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "escape",
+                  "min": 5
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.backpack",
+              "name": "กระเป๋าเก็บเตาความเร็วสูง"
+            }
+          },
+          {
+            "id": "e-detention-grill",
+            "title": "ยึดเตาพร้อมคัดลายมือ 500 จบ",
+            "text": "ติดบนถังน้ำจนต้องลงมามอบตัว นั่งคัดคำว่า \"จะไม่ปิ้งหมูบนดาดฟ้า\" จนมือชา",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.chalk",
+              "name": "ชอล์กคัดลายมือ"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "roof-leap",
+            "name": "Rooftop Parkour Leap",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const runX = ((s.ms * 0.38) % (w - 80)) + 40;\n  const gapStart = w * 0.52, gapEnd = w * 0.68;\n  ctx.fillStyle = '#312e81'; ctx.fillRect(0, 0, w, h);\n  ctx.fillStyle = '#475569'; ctx.fillRect(0, h * 0.65, gapStart, h * 0.35);\n  ctx.fillRect(gapEnd, h * 0.65, w - gapEnd, h * 0.35);\n  ctx.fillStyle = '#22c55e'; ctx.fillRect(gapStart - 75, h * 0.63, 75, 10);\n  ctx.fillStyle = '#facc15'; ctx.fillRect(runX - 14, h * 0.65 - 38, 28, 38);\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 19px sans-serif';\n  ctx.fillText('TAP / SPACE ON THE GREEN LEDGE TO LEAP THE ROOFTOP GAP!', 24, 38);\n  if (s.taps.length > 0 || s.keys['Space']) {\n    if (runX >= gapStart - 75 && runX <= gapStart) s.finish('great', 100);\n    else if (runX >= gapStart - 130 && runX <= gapStart + 15) s.finish('win', 70);\n    else s.finish('lose', 10);\n  }\n}",
+            "knobs": []
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "3D Rooftop Parkour: Dodge the Discipline Teacher",
+        "tagline": "You smuggled a tabletop BBQ onto Building 5—and the hall monitor smelled pork belly.",
+        "synopsis": "Smoke gave away your rooftop lunch! Pack the evidence, leap the 3D rooftop gap with split-second timing, and talk your way out of detention!",
+        "mood": "laugh",
+        "format": "viral-shorts",
+        "tags": ["3d", "parkour", "school", "comedy"],
+        "theme": {
+          "boxStyle": "viral-shorts",
+          "font": "display",
+          "hudStyle": "gauge",
+          "accent": "#f43f5e"
+        },
+        "cast": [
+          {
+            "id": "teacher",
+            "name": "Mr. Somsak (Dean)",
+            "portrait": "cast.classroom-r301.ajarn-pae.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#fde68a",
+                "torso": "#334155",
+                "arms": "#fde68a",
+                "legs": "#0f172a"
+              },
+              "face": "smug",
+              "hat": "none",
+              "prop": "sign"
+            },
+            "about": "Can detect contraband grilled pork from four floors down."
+          }
+        ],
+        "meters": [
+          {
+            "id": "escape",
+            "label": "Escape Lead",
+            "start": 4,
+            "goal": 9,
+            "look": "courage"
+          },
+          {
+            "id": "mookata",
+            "label": "BBQ Saved",
+            "start": 5,
+            "goal": 8,
+            "look": "laugh"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-smoke",
+            "name": "Building 5 Roof: Smoke Alert!",
+            "backdrop": "backdrop.rooftop-building-5",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "rooftop",
+              "fog": 0.1,
+              "camera": "dramatic-low",
+              "lighting": "sunset"
+            },
+            "things": [
+              {
+                "id": "tongs",
+                "name": "Golden BBQ Backpack",
+                "asset": "prop.backpack",
+                "note": "Fits a whole mini grill with zero trace.",
+                "x": 68,
+                "y": 74,
+                "size": 16
+              }
+            ],
+            "lines": [
+              {
+                "who": "teacher",
+                "say": "FREEZE! Who is grilling pork belly on the school roof?!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "The fire-exit door just burst open!",
+              "options": [
+                {
+                  "change": {
+                    "mookata": 3,
+                    "escape": 1
+                  },
+                  "next": "s2-jump",
+                  "id": "rf-opt-pack",
+                  "label": "Scoop the pork into a lunchbox and bolt for the ledge!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "mookata": -1,
+                    "escape": 2
+                  },
+                  "next": "s3-landing",
+                  "id": "rf-opt-bribe",
+                  "label": "Hold out chopsticks: \"Sir, sesame neck pork is freshly grilled!\"",
+                  "tone": "playful"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-jump",
+            "name": "Roof Edge: Leap to Building 6!",
+            "backdrop": "backdrop.dorm-rooftop-tanks",
+            "lines": [
+              {
+                "who": "teacher",
+                "say": "Don’t jump—come sign your detention slip right now!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "Tap or press Space on the green ledge to clear the gap!",
+              "widgetId": "roof-leap",
+              "timerSec": 18,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "escape": 5,
+                    "mookata": 2
+                  },
+                  "reply": {
+                    "who": "teacher",
+                    "say": "Cleared the whole gap without dropping one slice?! Call the track coach!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-landing"
+                },
+                "win": {
+                  "change": {
+                    "escape": 3
+                  },
+                  "reply": {
+                    "who": "teacher",
+                    "say": "Made it across... see you at morning assembly!",
+                    "pose": "facepalm-done"
+                  },
+                  "next": "s3-landing"
+                },
+                "lose": {
+                  "change": {
+                    "escape": -3,
+                    "mookata": -2
+                  },
+                  "reply": {
+                    "who": "teacher",
+                    "say": "Stranded on the water tank! Climb down and grab a pen!",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s3-landing"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-landing",
+            "name": "Discipline Office: Lunch Verdict",
+            "backdrop": "backdrop.principal-office",
+            "lines": [
+              {
+                "who": "teacher",
+                "say": "Detention or join the track team—what’s your plea?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Pick your closing deal:",
+              "options": [
+                {
+                  "change": {
+                    "escape": 2
+                  },
+                  "next": "finish",
+                  "id": "rf-opt-club",
+                  "label": "Join the varsity track team to wipe the demerit clean",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "mookata": 2
+                  },
+                  "next": "finish",
+                  "id": "rf-opt-sauce",
+                  "label": "Offer your secret sukiyaki dipping sauce as a peace offering",
+                  "tone": "sweet"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-parkour-king",
+            "title": "Rooftop BBQ Parkour Legend",
+            "text": "Zero demerits, full lunchbox, and a surprise varsity track scholarship!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "escape",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "Rooftop Leap Cup"
+            }
+          },
+          {
+            "id": "e-secret-bbq-club",
+            "title": "Official After-School Grill Club!",
+            "text": "Your dipping sauce won him over—he now supervises Friday rooftop BBQs!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["rf-opt-bribe"]
+            },
+            "keepsake": {
+              "asset": "prop.bamboo-ladle",
+              "name": "Dean’s Golden Chopsticks"
+            }
+          },
+          {
+            "id": "e-athletic-deal",
+            "title": "Track Laps Instead of Detention",
+            "text": "Parents never called—just 20 laps around the field every afternoon.",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "escape",
+                  "min": 5
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.backpack",
+              "name": "Stealth Grill Pack"
+            }
+          },
+          {
+            "id": "e-detention-grill",
+            "title": "500 Lines on the Chalkboard",
+            "text": "Stuck on the tank, grill confiscated, hand cramping from writing lines.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.chalk",
+              "name": "Detention Chalk"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "roof-leap",
+            "name": "Rooftop Parkour Leap",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const runX = ((s.ms * 0.38) % (w - 80)) + 40;\n  const gapStart = w * 0.52, gapEnd = w * 0.68;\n  ctx.fillStyle = '#312e81'; ctx.fillRect(0, 0, w, h);\n  ctx.fillStyle = '#475569'; ctx.fillRect(0, h * 0.65, gapStart, h * 0.35);\n  ctx.fillRect(gapEnd, h * 0.65, w - gapEnd, h * 0.35);\n  ctx.fillStyle = '#22c55e'; ctx.fillRect(gapStart - 75, h * 0.63, 75, 10);\n  ctx.fillStyle = '#facc15'; ctx.fillRect(runX - 14, h * 0.65 - 38, 28, 38);\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 19px sans-serif';\n  ctx.fillText('TAP / SPACE ON THE GREEN LEDGE TO LEAP THE ROOFTOP GAP!', 24, 38);\n  if (s.taps.length > 0 || s.keys['Space']) {\n    if (runX >= gapStart - 75 && runX <= gapStart) s.finish('great', 100);\n    else if (runX >= gapStart - 130 && runX <= gapStart + 15) s.finish('win', 70);\n    else s.finish('lose', 10);\n  }\n}",
+            "knobs": []
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-25-haunted-lab-3d",
+    "number": 25,
+    "category": "solo-deep",
+    "difficulty": 4,
+    "minutes": 7,
+    "boxStyle": "terminal",
+    "actorKind": "blocky-3d",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": true,
+      "hasMinigame": false,
+      "hasDevices": true,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask", "input"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "ห้องแล็บ 3D ไฟดับตอนเที่ยงคืน",
+        "tagline": "แรงบันดาลใจ Zero Escape 999: หมุนคลื่นวิทยุ 94.7 MHz หาเบาะแสแล้วถอดรหัส Digital Root เปิดประตู!",
+        "synopsis": "ประตูนิรภัยห้องแล็บ 3D ล็อกตายตอนเที่ยงคืน! คว้าไฟฉายส่องห้องมืด (`dark: true`), หมุนวิทยุหาคลื่นลับ `94.7 MHz` (`recorder`), และถอดรหัสประตู 3 หลัก (`input`) หนีก่อนอากาศหมด!",
+        "mood": "spooky",
+        "format": "mystery-escape",
+        "tags": ["3d", "escape", "999", "cipher"],
+        "theme": {
+          "boxStyle": "terminal",
+          "font": "mono",
+          "hudStyle": "minimal",
+          "accent": "#a855f7"
+        },
+        "cast": [
+          {
+            "id": "ghost-prof",
+            "name": "ดร.นพดล (เสียงจากวิทยุ)",
+            "portrait": "cast.case.medium.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#e2e8f0",
+                "torso": "#312e81",
+                "arms": "#c7d2fe",
+                "legs": "#1e1b4b"
+              },
+              "face": "blank",
+              "hat": "none",
+              "prop": "flashlight"
+            },
+            "about": "อาจารย์ผู้สร้างห้องแล็บนิรภัยที่ทิ้งปริศนาเลข Digital Root ไว้ในเทปวิทยุ"
+          }
+        ],
+        "meters": [
+          {
+            "id": "focus",
+            "label": "สมาธิไขปริศนา",
+            "start": 5,
+            "goal": 9,
+            "look": "clue"
+          },
+          {
+            "id": "nerve",
+            "label": "ขวัญกำลังใจ",
+            "start": 5,
+            "goal": 8,
+            "look": "fear"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-dark-lab",
+            "name": "ห้องแล็บ 3D: ไฟดับมืดสนิท",
+            "backdrop": "backdrop.science-lab",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "classroom",
+              "fog": 0.45,
+              "camera": "dramatic-low",
+              "lighting": "horror"
+            },
+            "things": [
+              {
+                "id": "uv-torch",
+                "name": "ไฟฉาย UV ห้องแล็บ",
+                "asset": "prop.flashlight",
+                "note": "ส่องเห็นตัวเลขเรืองแสงบนกระดาน: \"FM 94.7\"",
+                "tool": {
+                  "kind": "light",
+                  "how": "เปิดไฟฉายส่องหาตัวเลขบนกระดาน"
+                },
+                "x": 34,
+                "y": 72,
+                "size": 16
+              },
+              {
+                "id": "lab-radio",
+                "name": "วิทยุห้องแล็บเก่า",
+                "asset": "prop.old-radio",
+                "device": {
+                  "kind": "recorder",
+                  "title": "เครื่องรับคลื่นแล็บนิรภัย",
+                  "targetFreq": 94.7,
+                  "clips": [
+                    {
+                      "label": "คลื่นรบกวน 88.1 MHz",
+                      "transcript": "ซ่า... อย่ามองกระจกหลังโต๊ะทดลอง..."
+                    },
+                    {
+                      "label": "คลิปลับ 94.7 MHz (ดร.นพดล)",
+                      "transcript": "จำไว้! รหัสเปิดประตูคือเลข 3 ตัวที่บวกกันแล้วได้ Digital Root = 9: เลขแรก 4, เลขกลาง 2, เลขท้าย 3 — รหัสคือ 423!",
+                      "secret": true
+                    }
+                  ]
+                },
+                "x": 44,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "dark": true,
+            "lines": [
+              {
+                "who": "ghost-prof",
+                "say": "ซ่า... ประตูล็อกอัตโนมัติตอน 00:00 น. เปิดไฟฉายบนโต๊ะแล้วเช็กวิทยุในกระเป๋าเพื่อหาคลื่นลับ...",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ไฟดับทั้งตึก! จะสำรวจจุดไหนก่อน?",
+              "options": [
+                {
+                  "change": {
+                    "focus": 2,
+                    "nerve": 1
+                  },
+                  "next": "s2-hall",
+                  "id": "lab-opt-board",
+                  "label": "ส่องไฟฉายไปที่กระดานไวท์บอร์ด (เห็นเลข 94.7 MHz!)",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "nerve": -1
+                  },
+                  "next": "s2-hall",
+                  "id": "lab-opt-door",
+                  "label": "ลองเขย่าประตูเหล็กแรงๆ เผื่อระบบค้าง",
+                  "tone": "bold"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-hall",
+            "name": "แผงรหัสประตู 999: ถอดรหัส Digital Root",
+            "backdrop": "backdrop.haunted-school",
+            "lines": [
+              {
+                "who": "ghost-prof",
+                "say": "เปิดวิทยุในกระเป๋าแล้วหมุนไปที่ 94.7 MHz! เลข 3 หลักที่บวกกันได้ 9 (4 + 2 + 3) คืออะไร?",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "กรอกรหัส 3 หลักจากคลิปลับ 94.7 MHz เพื่อปลดล็อกประตู:",
+              "placeholder": "ตัวเลข 3 หลัก (ใบ้: 4+2+3)",
+              "hint": "เปิดวิทยุในกระเป๋าหมุนไปที่ 94.7 MHz หรือสังเกตเลข 4, 2, 3",
+              "caseSensitive": false,
+              "accepted": ["423"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "focus": 4,
+                  "nerve": 3
+                },
+                "reply": {
+                  "who": "ghost-prof",
+                  "say": "คลิก!! ประตูนิรภัยปลดล็อกแล้ว! สมองไวระดับนักไขปริศนาตัวจริง!",
+                  "pose": "neutral"
+                },
+                "next": "s3-exit"
+              },
+              "wrong": {
+                "change": {
+                  "focus": -2,
+                  "nerve": -2
+                },
+                "reply": {
+                  "who": "ghost-prof",
+                  "say": "บี๊บ! รหัสผิด 3 ครั้ง ระบบสำรองเปิดไฟฉุกเฉินสีแดงทั้งห้อง!",
+                  "pose": "shocked-rage"
+                },
+                "next": "s3-exit"
+              }
+            }
+          },
+          {
+            "id": "s3-exit",
+            "name": "บันไดหนีไฟเที่ยงคืน: ทางออกสุดท้าย",
+            "backdrop": "backdrop.stairwell-night",
+            "lines": [
+              {
+                "who": "ghost-prof",
+                "say": "ก่อนจะวิ่งลงบันได... คุณจะปิดสวิตช์วิทยุหรือจะหยิบสมุดบันทึกงานวิจัยไปด้วย?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ตัดสินใจก่อนออกจากตึกวิทย์:",
+              "options": [
+                {
+                  "change": {
+                    "focus": 2
+                  },
+                  "next": "finish",
+                  "id": "lab-opt-journal",
+                  "label": "คว้าสมุดวิจัยดร.นพดลติดมือออกไปส่งต่อให้คณะ",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "nerve": 1
+                  },
+                  "next": "finish",
+                  "id": "lab-opt-run",
+                  "label": "วิ่งลงบันไดไม่หันหลังกลับ! เรื่องผีค่อยว่ากันพรุ่งนี้!",
+                  "tone": "dodge"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-999-escape",
+            "title": "ถอดรหัส 999 หนีรอดในคืนเดียว!",
+            "text": "คุณปลดล็อกประตู 423 และกู้สมุดวิจัยที่หายไป 10 ปีจนคณะมอบเกียรติบัตรให้!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "focus",
+                  "min": 9
+                }
+              ],
+              "picked": ["lab-opt-journal"]
+            },
+            "keepsake": {
+              "asset": "prop.old-radio",
+              "name": "วิทยุคลื่นลับ 94.7"
+            }
+          },
+          {
+            "id": "e-clean-escape",
+            "title": "หลุดพ้นห้องแล็บเที่ยงคืน",
+            "text": "ประตูเปิดปุ๊บคุณสปีดลงตึกไวกว่านักวิ่งโอลิมปิก ปลอดภัย 100%!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "focus",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.old-key",
+              "name": "คีย์การ์ดแล็บ 423"
+            }
+          },
+          {
+            "id": "e-janitor-save",
+            "title": "ลุงภารโรงมาไขประตูตอนตี 5",
+            "text": "ระบบล็อกค้างจนลุงภารโรงมาเปิดให้ตอนเช้า พร้อมแซวว่านอนหลับในแล็บทำไม!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "nerve",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.flashlight",
+              "name": "ไฟฉายลุงภารโรง"
+            }
+          },
+          {
+            "id": "e-alarm-chaos",
+            "title": "สัญญาณกันขโมยลั่นทั้งมหาลัย",
+            "text": "กดรหัสผิดจนไซเรนดังลั่น ยามวิ่งขึ้นมา 8 คนนึกว่าโจรขโมยกล้องจุลทรรศน์!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.buzzer",
+              "name": "ไซเรนแล็บเที่ยงคืน"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Midnight 3D Haunted Science Lab",
+        "tagline": "Zero Escape 999-inspired: Tune the 94.7 MHz radio and crack the Digital Root lock!",
+        "synopsis": "Trapped in a 3D science lab at midnight! Shine your UV flashlight in the dark, tune your pocket radio to 94.7 MHz, and enter the 3-digit Digital Root cipher to escape!",
+        "mood": "spooky",
+        "format": "mystery-escape",
+        "tags": ["3d", "escape", "999", "cipher"],
+        "theme": {
+          "boxStyle": "terminal",
+          "font": "mono",
+          "hudStyle": "minimal",
+          "accent": "#a855f7"
+        },
+        "cast": [
+          {
+            "id": "ghost-prof",
+            "name": "Dr. Noppadol (Radio Voice)",
+            "portrait": "cast.case.medium.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#e2e8f0",
+                "torso": "#312e81",
+                "arms": "#c7d2fe",
+                "legs": "#1e1b4b"
+              },
+              "face": "blank",
+              "hat": "none",
+              "prop": "flashlight"
+            },
+            "about": "Creator of the vault lock who left his Digital Root puzzle on 94.7 MHz."
+          }
+        ],
+        "meters": [
+          {
+            "id": "focus",
+            "label": "Puzzle Focus",
+            "start": 5,
+            "goal": 9,
+            "look": "clue"
+          },
+          {
+            "id": "nerve",
+            "label": "Nerve",
+            "start": 5,
+            "goal": 8,
+            "look": "fear"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-dark-lab",
+            "name": "3D Science Lab: Pitch Black 00:00",
+            "backdrop": "backdrop.science-lab",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "classroom",
+              "fog": 0.45,
+              "camera": "dramatic-low",
+              "lighting": "horror"
+            },
+            "things": [
+              {
+                "id": "uv-torch",
+                "name": "Lab UV Torch",
+                "asset": "prop.flashlight",
+                "note": "UV glow on the whiteboard reads: \"FM 94.7\"",
+                "tool": {
+                  "kind": "light",
+                  "how": "Reveal glowing clues in the dark"
+                },
+                "x": 34,
+                "y": 72,
+                "size": 16
+              },
+              {
+                "id": "lab-radio",
+                "name": "Vintage Lab Radio",
+                "asset": "prop.old-radio",
+                "device": {
+                  "kind": "recorder",
+                  "title": "Lab Frequency Tuner",
+                  "targetFreq": 94.7,
+                  "clips": [
+                    {
+                      "label": "Static 88.1 MHz",
+                      "transcript": "Kshhh... don’t look at the mirror behind the fume hood..."
+                    },
+                    {
+                      "label": "Secret 94.7 MHz Tape",
+                      "transcript": "Remember! The door code sums to Digital Root 9: digits 4, 2, 3 — code is 423!",
+                      "secret": true
+                    }
+                  ]
+                },
+                "x": 44,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "dark": true,
+            "lines": [
+              {
+                "who": "ghost-prof",
+                "say": "Kshhh... Lockdown engaged at midnight. Use your light and tune the pocket radio...",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Power is dead! Where do you inspect first?",
+              "options": [
+                {
+                  "change": {
+                    "focus": 2,
+                    "nerve": 1
+                  },
+                  "next": "s2-hall",
+                  "id": "lab-opt-board",
+                  "label": "Sweep UV light across the whiteboard (reads 94.7 MHz!)",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "nerve": -1
+                  },
+                  "next": "s2-hall",
+                  "id": "lab-opt-door",
+                  "label": "Ram the steel door hoping the latch slips",
+                  "tone": "bold"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-hall",
+            "name": "999 Keypad: Digital Root Lock",
+            "backdrop": "backdrop.haunted-school",
+            "lines": [
+              {
+                "who": "ghost-prof",
+                "say": "Tune your bag radio to 94.7 MHz! Enter the 3-digit code summing to 9 (4, 2, 3).",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "Enter the 3-digit override code from 94.7 MHz:",
+              "placeholder": "3 digits (hint: 4+2+3)",
+              "hint": "Open the radio in your bag and tune to 94.7 MHz (423)",
+              "caseSensitive": false,
+              "accepted": ["423"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "focus": 4,
+                  "nerve": 3
+                },
+                "reply": {
+                  "who": "ghost-prof",
+                  "say": "CLICK!! Vault bolts retracted! Brilliant deduction!",
+                  "pose": "neutral"
+                },
+                "next": "s3-exit"
+              },
+              "wrong": {
+                "change": {
+                  "focus": -2,
+                  "nerve": -2
+                },
+                "reply": {
+                  "who": "ghost-prof",
+                  "say": "BEEP! Three wrong tries—red emergency lights activated!",
+                  "pose": "shocked-rage"
+                },
+                "next": "s3-exit"
+              }
+            }
+          },
+          {
+            "id": "s3-exit",
+            "name": "Midnight Stairwell: Final Choice",
+            "backdrop": "backdrop.stairwell-night",
+            "lines": [
+              {
+                "who": "ghost-prof",
+                "say": "Before you bolt downstairs—grab my lost research journal or run?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final call before exiting the science wing:",
+              "options": [
+                {
+                  "change": {
+                    "focus": 2
+                  },
+                  "next": "finish",
+                  "id": "lab-opt-journal",
+                  "label": "Grab Dr. Noppadol’s lost journal to return to the faculty",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "nerve": 1
+                  },
+                  "next": "finish",
+                  "id": "lab-opt-run",
+                  "label": "Sprint down the stairs without looking back!",
+                  "tone": "dodge"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-999-escape",
+            "title": "True 999 Escape & Lost Journal",
+            "text": "Cracked 423 and recovered a decade-old research breakthrough!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "focus",
+                  "min": 9
+                }
+              ],
+              "picked": ["lab-opt-journal"]
+            },
+            "keepsake": {
+              "asset": "prop.old-radio",
+              "name": "94.7 MHz Secret Radio"
+            }
+          },
+          {
+            "id": "e-clean-escape",
+            "title": "Clean Midnight Breakout",
+            "text": "Unlocked the door and sprinted out at Olympic speed—safe and sound!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "focus",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.old-key",
+              "name": "Lab Keycard 423"
+            }
+          },
+          {
+            "id": "e-janitor-save",
+            "title": "5 AM Janitor Rescue",
+            "text": "The janitor unlocked the room at dawn and teased you for camping in the lab.",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "nerve",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.flashlight",
+              "name": "Janitor’s Spare Torch"
+            }
+          },
+          {
+            "id": "e-alarm-chaos",
+            "title": "Campus-Wide Siren Panic",
+            "text": "Three bad codes woke eight guards who thought you were stealing microscopes.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.buzzer",
+              "name": "Midnight Lab Siren"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-26-time-loop-station",
+    "number": 26,
+    "category": "solo-deep",
+    "difficulty": 5,
+    "minutes": 10,
+    "boxStyle": "vn-classic",
+    "actorKind": "living-portrait",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": false,
+      "hasMinigame": false,
+      "hasDevices": true,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask", "evidence", "input"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "ชานชาลาเที่ยงคืน 00:00: ลูปเวลา 7 นาทีก่อนรถไฟตกราง",
+        "tagline": "แรงบันดาลใจ Steins;Gate × Zero Escape: มือถือ D-Mail จากอนาคต + เดินอิสระ 3 จุด + 5 ฉากจบ!",
+        "synopsis": "ฝนตกหนักเวลา 23:53 น. นาฬิกาพกในมือหญิงสาวชุดเทรนช์โค้ตหยุดเดิน และมือถือคุณได้รับข้อความจาก \"ตัวคุณเองในลูปที่ 14\" ว่ารถไฟขบวน 00:00 กำลังจะตกราง! เช็กมือถือ D-Mail (`phone`), เดินสืบ 3 จุด (`map`), ยื่นตั๋วอนาคตให้นายสถานีเชื่อ (`evidence`) และป้อนรหัสหยุดราง (`input`) เพื่อเข้าสู่เส้นโลกแท้จริง!",
+        "mood": "spooky",
+        "format": "anime-vn",
+        "tags": ["anime", "time-loop", "steins-gate", "living"],
+        "theme": {
+          "boxStyle": "vn-classic",
+          "font": "serif",
+          "hudStyle": "hearts",
+          "accent": "#f59e0b"
+        },
+        "cast": [
+          {
+            "id": "lin",
+            "name": "ลิน (ผู้ถือนาฬิกาพก)",
+            "portrait": "cast.uw.timeloop-girl.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.36,
+              "mouthY": 0.54,
+              "mouthWidth": 0.12,
+              "blinkRate": 14,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "หญิงสาวลึกลับที่ติดอยู่ในลูปเวลา 7 นาทีมาแล้ว 14 รอบและจำหน้าคุณได้ทุกครั้ง",
+            "speechExamples": [
+              "อย่าเพิ่งขึ้นขบวน 00:00 นะ... ดูเวลาบนตั๋วใบนั้นก่อน",
+              "รอบที่แล้วนายก็พูดแบบนี้เป๊ะเลย"
+            ]
+          },
+          {
+            "id": "master",
+            "name": "นายสถานีวิทยา",
+            "portrait": "cast.case.guard-uncle.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.34,
+              "mouthY": 0.56,
+              "mouthWidth": 0.13,
+              "blinkRate": 15,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "นายสถานีผู้ยึดมั่นตารางเวลา ไม่เชื่อเรื่องย้อนเวลาจนกว่าจะเห็นหลักฐานคาตา"
+          }
+        ],
+        "meters": [
+          {
+            "id": "divergence",
+            "label": "ค่าเบี่ยงเบนเส้นโลก",
+            "start": 2,
+            "goal": 9,
+            "look": "time"
+          },
+          {
+            "id": "bond",
+            "label": "ความเชื่อใจลิน",
+            "start": 4,
+            "goal": 9,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-platform",
+            "name": "ชานชาลาเที่ยงคืน: 23:53 น. (เหลือ 7 นาที)",
+            "backdrop": "backdrop.uw-midnight-platform",
+            "things": [
+              {
+                "id": "future-ticket",
+                "name": "ตั๋วรถไฟวันที่พรุ่งนี้",
+                "asset": "prop.train-ticket",
+                "note": "หลักฐานชิ้นเดียวที่จะทำให้นายสถานีเชื่อว่าเวลาวนลูปจริง!",
+                "x": 32,
+                "y": 78,
+                "size": 15
+              },
+              {
+                "id": "dmail-phone",
+                "name": "มือถือรับ D-Mail",
+                "asset": "prop.phone-ringing",
+                "phone": {
+                  "owner": "คุณ (ลูปที่ 14)",
+                  "chats": [
+                    {
+                      "with": "ตัวคุณเอง (00:01 น.)",
+                      "messages": [
+                        {
+                          "text": "อ่านด่วน! ประแจสับรางเลข 3 ค้างเพราะน็อตหลุด รหัสหยุดฉุกเฉินห้องควบคุมคือ 1048!",
+                          "at": "00:01"
+                        },
+                        {
+                          "text": "อย่าลืมหยิบตั๋วลงวันที่พรุ่งนี้บนม้านั่งไปให้นายสถานีดู ไม่งั้นเขาไม่เชื่อเด็ดขาด!",
+                          "at": "00:01"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [],
+                  "notes": [
+                    {
+                      "title": "บันทึกสายเวลา",
+                      "text": "ลูปที่ 1–13 พังเพราะขึ้นรถไฟตรงเวลา ต้องสับสวิตช์ 1048 ก่อน 23:59!"
+                    }
+                  ]
+                },
+                "x": 44,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "lin",
+                "say": "23:53 น. อีกแล้ว... ลองเปิดมือถือในกระเป๋าคุณดูสิ ข้อความจากอีก 8 นาทีข้างหน้าส่งมาถึงแล้วใช่ไหม?",
+                "pose": "facepalm-done",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ไฟหน้าขบวน 00:00 กำลังโผล่ปลายราง! คุณจะทำอะไรก่อน?",
+              "options": [
+                {
+                  "change": {
+                    "bond": 3,
+                    "divergence": 2
+                  },
+                  "next": "s2-booth",
+                  "id": "tl-opt-trust",
+                  "label": "เปิดมือถืออ่าน D-Mail แล้วจับมือลินวิ่งไปห้องนายสถานี",
+                  "tone": "kind"
+                },
+                {
+                  "change": {
+                    "divergence": 3,
+                    "bond": 1
+                  },
+                  "next": "s2-booth",
+                  "id": "tl-opt-solo",
+                  "label": "ขอตรวจม้านั่งหาหลักฐานก่อนแล้วค่อยตามไปห้องควบคุม",
+                  "tone": "honest"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-booth",
+            "name": "ห้องนายสถานี: หยุดขบวน 00:00 ให้ได้!",
+            "backdrop": "backdrop.night-train",
+            "lines": [
+              {
+                "who": "master",
+                "say": "เหลวไหล! รถไฟขบวนเที่ยงคืนไม่เคยเลื่อนเวลา ถ้าไม่มีหลักฐานชัดเจนผมไม่ให้เข้าห้องควบคุมเด็ดขาด!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "evidence",
+              "prompt": "ยื่นหลักฐานจากกระเป๋าที่ทำให้นายสถานียอมเปิดประตูห้องควบคุม!",
+              "targetWho": "master",
+              "matches": [
+                {
+                  "itemId": "future-ticket",
+                  "outcome": {
+                    "change": {
+                      "divergence": 3,
+                      "bond": 2
+                    },
+                    "reply": {
+                      "who": "master",
+                      "say": "เป็นไปไม่ได้!! นี่มันลายเซ็นผมพร้อมวันที่พรุ่งนี้!! เอากุญแจห้องควบคุมไปเดี๋ยวนี้!",
+                      "pose": "shocked-rage"
+                    },
+                    "next": "s3-control"
+                  }
+                },
+                {
+                  "itemId": "dmail-phone",
+                  "outcome": {
+                    "change": {
+                      "divergence": 2,
+                      "bond": 1
+                    },
+                    "reply": {
+                      "who": "master",
+                      "say": "เวลาในข้อความมัน 00:01 น. ทั้งที่นาฬิกาสถานีเพิ่ง 23:56... โอเค ผมยอมเสี่ยงเชื่อคุณ!",
+                      "pose": "facepalm-done"
+                    },
+                    "next": "s3-control"
+                  }
+                }
+              ],
+              "wrong": {
+                "change": {
+                  "divergence": -2
+                },
+                "reply": {
+                  "who": "master",
+                  "say": "ไม่มีอะไรพิสูจน์ได้เลย! กลับไปนั่งรอรถไฟซะ!",
+                  "pose": "facepalm-done"
+                },
+                "next": "s4-climax"
+              }
+            }
+          },
+          {
+            "id": "s3-control",
+            "name": "ห้องควบคุมราง: ป้อนรหัสเบรกฉุกเฉิน 23:58 น.",
+            "backdrop": "backdrop.cctv-room",
+            "lines": [
+              {
+                "who": "lin",
+                "say": "เหลือเวลา 60 วิ! ดูรหัส 4 หลักในข้อความ D-Mail ในกระเป๋าแล้วกดสับรางฉุกเฉินเลย!",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["whip"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "กรอกรหัสหยุดฉุกเฉิน 4 หลักจากข้อความ D-Mail:",
+              "placeholder": "รหัส 4 หลัก (ดูในมือถือ D-Mail)",
+              "hint": "เปิดมือถือในกระเป๋า อ่านแชตจาก \"ตัวคุณเอง (00:01 น.)\" — รหัสคือ 1048",
+              "caseSensitive": false,
+              "accepted": ["1048"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "divergence": 4,
+                  "bond": 2
+                },
+                "reply": {
+                  "who": "lin",
+                  "say": "ไฟสัญญาณเปลี่ยนเป็นสีแดงแล้ว!! ขบวน 00:00 เบรกหยุดหน้าจุดรางเสียพอดีเป๊ะ!",
+                  "pose": "neutral"
+                },
+                "next": "s4-climax"
+              },
+              "wrong": {
+                "change": {
+                  "divergence": -3
+                },
+                "reply": {
+                  "who": "lin",
+                  "say": "รหัสผิด!! ลูปกำลังจะรีเซ็ตกลับไป 23:53 น.!",
+                  "pose": "shocked-rage"
+                },
+                "next": "s4-climax"
+              }
+            }
+          },
+          {
+            "id": "s4-climax",
+            "name": "00:01 น.: เข็มนาฬิกาพกเริ่มเดินอีกครั้ง",
+            "backdrop": "backdrop.sleeper-train",
+            "lines": [
+              {
+                "who": "lin",
+                "say": "นาฬิกาพกกลับมาเดินแล้ว... เส้นโลกนี้เปลี่ยนไปแล้วจริงๆ ขอบคุณนะที่ไม่ทิ้งฉันไว้ในลูปเดิม",
+                "pose": "neutral",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "พูดอะไรกับลินในนาทีแรกของวันใหม่?",
+              "options": [
+                {
+                  "change": {
+                    "bond": 2
+                  },
+                  "next": "finish",
+                  "id": "tl-opt-stay",
+                  "label": "ชวนลินขึ้นรถไฟขบวนเช้าไปด้วยกันสู่เส้นโลกใหม่ 1.048596",
+                  "tone": "sweet"
+                },
+                {
+                  "change": {
+                    "divergence": 1
+                  },
+                  "next": "finish",
+                  "id": "tl-opt-watch",
+                  "label": "ขอเก็บนาฬิกาพกไว้เป็นคำสัญญาว่าจะเจอกันอีก",
+                  "tone": "honest"
+                }
+              ],
+              "say": {
+                "to": "lin",
+                "mode": "flirt",
+                "goal": "กล่าวคำพูดปิดลูปเวลาที่ทำให้ลินยิ้มได้เป็นครั้งแรกใน 14 รอบ",
+                "believed": {
+                  "change": {
+                    "bond": 3,
+                    "divergence": 2
+                  },
+                  "next": "finish"
+                },
+                "doubted": {
+                  "change": {
+                    "bond": 1
+                  },
+                  "next": "finish"
+                }
+              }
+            }
+          }
+        ],
+        "map": [
+          {
+            "scene": "s1-platform"
+          },
+          {
+            "scene": "s2-booth"
+          },
+          {
+            "scene": "s3-control"
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-steins-gate",
+            "title": "True Worldline 1.048596: วันพรุ่งนี้ที่ไร้ลูป",
+            "text": "รถไฟปลอดภัยทุกชีวิต เข็มนาฬิกาเดินข้าม 00:01 น. และลินยิ้มให้คุณใต้ฟ้าหลังฝนอย่างแท้จริง!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "divergence",
+                  "min": 9
+                },
+                {
+                  "id": "bond",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.clock-stopped",
+              "name": "นาฬิกาพกเส้นโลก 1.048596"
+            }
+          },
+          {
+            "id": "e-hero-station",
+            "title": "ผู้กอบกู้ขบวนเที่ยงคืน",
+            "text": "นายสถานีบันทึกชื่อคุณไว้ในประวัติศาสตร์การรถไฟ แม้ไม่มีใครรู้ความลับเรื่องย้อนเวลาก็ตาม",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "divergence",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.train-ticket",
+              "name": "ตั๋ววันพรุ่งนี้"
+            }
+          },
+          {
+            "id": "e-promise-dawn",
+            "title": "คำสัญญารุ่งสางกับลิน",
+            "text": "คุณสองคนนั่งจิบโกโก้ร้อนรอขบวนตีห้า คุยกันเหมือนรู้จักกันมาทั้งชีวิต",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "bond",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.coffee-spill",
+              "name": "โกโก้รุ่งสาง 00:01"
+            }
+          },
+          {
+            "id": "e-loop-15",
+            "title": "ลูปที่ 15: นาฬิกาย้อนกลับ 23:53 น.",
+            "text": "แสงไฟกะพริบวาบ... คุณลืมตาตื่นบนชานชาลาฝนตกอีกครั้ง พร้อมข้อความใหม่บนมือถือ!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "divergence",
+                  "min": 3
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.phone-ringing",
+              "name": "มือถือ D-Mail ลูป 15"
+            }
+          },
+          {
+            "id": "e-missed-train",
+            "title": "ตกรถไฟเที่ยงคืนแต่รอดทั้งคู่",
+            "text": "นายสถานีไม่เชื่อแต่คุณดึงลินไว้ทัน ขบวนรถผ่านไปอย่างหวุดหวิดและลูปยังคงรอให้ไขต่อ",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.umbrella",
+              "name": "ร่มชานชาลาเที่ยงคืน"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Midnight Platform 00:00: 7-Minute Time Loop",
+        "tagline": "Steins;Gate × Zero Escape: Future D-Mail phone, 3-zone map, evidence & 5 endings!",
+        "synopsis": "At 23:53 in pouring rain, a woman’s pocket watch freezes and your phone buzzes with a text from your Loop-14 self: the midnight train will derail! Inspect your D-Mail phone, convince the station master with tomorrow’s ticket, and key in the emergency override!",
+        "mood": "spooky",
+        "format": "anime-vn",
+        "tags": ["anime", "time-loop", "steins-gate", "living"],
+        "theme": {
+          "boxStyle": "vn-classic",
+          "font": "serif",
+          "hudStyle": "hearts",
+          "accent": "#f59e0b"
+        },
+        "cast": [
+          {
+            "id": "lin",
+            "name": "Lin (Watchkeeper)",
+            "portrait": "cast.uw.timeloop-girl.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.36,
+              "mouthY": 0.54,
+              "mouthWidth": 0.12,
+              "blinkRate": 14,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "Trapped in the same 7-minute rainy loop for 14 runs—and she remembers you."
+          },
+          {
+            "id": "master",
+            "name": "Station Master Wittaya",
+            "portrait": "cast.case.guard-uncle.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.34,
+              "mouthY": 0.56,
+              "mouthWidth": 0.13,
+              "blinkRate": 15,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "By-the-book official who refuses to halt a train without impossible proof."
+          }
+        ],
+        "meters": [
+          {
+            "id": "divergence",
+            "label": "Worldline Shift",
+            "start": 2,
+            "goal": 9,
+            "look": "time"
+          },
+          {
+            "id": "bond",
+            "label": "Lin’s Trust",
+            "start": 4,
+            "goal": 9,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-platform",
+            "name": "Midnight Platform: 23:53 (7 Min Left)",
+            "backdrop": "backdrop.uw-midnight-platform",
+            "things": [
+              {
+                "id": "future-ticket",
+                "name": "Tomorrow’s Ticket",
+                "asset": "prop.train-ticket",
+                "note": "The sole paradox proof that convinces the Station Master!",
+                "x": 32,
+                "y": 78,
+                "size": 15
+              },
+              {
+                "id": "dmail-phone",
+                "name": "D-Mail Smartphone",
+                "asset": "prop.phone-ringing",
+                "phone": {
+                  "owner": "You (Loop 14)",
+                  "chats": [
+                    {
+                      "with": "Future Self (00:01)",
+                      "messages": [
+                        {
+                          "text": "URGENT! Track switch #3 is jammed. Control room emergency brake code is 1048!",
+                          "at": "00:01"
+                        },
+                        {
+                          "text": "Grab tomorrow’s ticket off the platform bench—the Station Master only believes his own signature!",
+                          "at": "00:01"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [],
+                  "notes": [
+                    {
+                      "title": "Worldline Log",
+                      "text": "Loops 1–13 failed on schedule. Trigger 1048 before 23:59!"
+                    }
+                  ]
+                },
+                "x": 44,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "lin",
+                "say": "23:53 again... Check your pocket phone. The text from eight minutes in the future just arrived, didn’t it?",
+                "pose": "facepalm-done",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Headlights pierce the rain! Your first move?",
+              "options": [
+                {
+                  "change": {
+                    "bond": 3,
+                    "divergence": 2
+                  },
+                  "next": "s2-booth",
+                  "id": "tl-opt-trust",
+                  "label": "Read the D-Mail and race with Lin to the station booth",
+                  "tone": "kind"
+                },
+                {
+                  "change": {
+                    "divergence": 3,
+                    "bond": 1
+                  },
+                  "next": "s2-booth",
+                  "id": "tl-opt-solo",
+                  "label": "Sweep the platform bench for paradox proof first",
+                  "tone": "honest"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-booth",
+            "name": "Station Master’s Booth: Halt Train 00:00!",
+            "backdrop": "backdrop.night-train",
+            "lines": [
+              {
+                "who": "master",
+                "say": "Nonsense! The midnight express never stops early without undeniable proof!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "evidence",
+              "prompt": "Present an item from your bag to unlock the control room!",
+              "targetWho": "master",
+              "matches": [
+                {
+                  "itemId": "future-ticket",
+                  "outcome": {
+                    "change": {
+                      "divergence": 3,
+                      "bond": 2
+                    },
+                    "reply": {
+                      "who": "master",
+                      "say": "Impossible!! My own signature dated tomorrow!! Take the control key right now!",
+                      "pose": "shocked-rage"
+                    },
+                    "next": "s3-control"
+                  }
+                },
+                {
+                  "itemId": "dmail-phone",
+                  "outcome": {
+                    "change": {
+                      "divergence": 2,
+                      "bond": 1
+                    },
+                    "reply": {
+                      "who": "master",
+                      "say": "A 00:01 timestamp at 23:56... Alright, I’ll gamble on you!",
+                      "pose": "facepalm-done"
+                    },
+                    "next": "s3-control"
+                  }
+                }
+              ],
+              "wrong": {
+                "change": {
+                  "divergence": -2
+                },
+                "reply": {
+                  "who": "master",
+                  "say": "That proves nothing. Step back from the booth!",
+                  "pose": "facepalm-done"
+                },
+                "next": "s4-climax"
+              }
+            }
+          },
+          {
+            "id": "s3-control",
+            "name": "Track Control Room: 23:58 Override",
+            "backdrop": "backdrop.cctv-room",
+            "lines": [
+              {
+                "who": "lin",
+                "say": "Sixty seconds! Pull the 4-digit emergency brake code from your D-Mail phone!",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["whip"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "Enter the 4-digit emergency brake code from your D-Mail:",
+              "placeholder": "4 digits (check D-Mail phone)",
+              "hint": "Open the D-Mail phone in your bag — code is 1048",
+              "caseSensitive": false,
+              "accepted": ["1048"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "divergence": 4,
+                  "bond": 2
+                },
+                "reply": {
+                  "who": "lin",
+                  "say": "Signals flipped red!! Train 00:00 screeched to a halt meters from the broken switch!",
+                  "pose": "neutral"
+                },
+                "next": "s4-climax"
+              },
+              "wrong": {
+                "change": {
+                  "divergence": -3
+                },
+                "reply": {
+                  "who": "lin",
+                  "say": "Wrong code!! Reality is snapping back to 23:53!",
+                  "pose": "shocked-rage"
+                },
+                "next": "s4-climax"
+              }
+            }
+          },
+          {
+            "id": "s4-climax",
+            "name": "00:01 AM: The Pocket Watch Ticks Again",
+            "backdrop": "backdrop.sleeper-train",
+            "lines": [
+              {
+                "who": "lin",
+                "say": "My watch is ticking past midnight... We actually crossed into tomorrow. Thank you for staying.",
+                "pose": "neutral",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "What do you say to Lin in the first minute of tomorrow?",
+              "options": [
+                {
+                  "change": {
+                    "bond": 2
+                  },
+                  "next": "finish",
+                  "id": "tl-opt-stay",
+                  "label": "Invite Lin onto the dawn train toward Worldline 1.048596",
+                  "tone": "sweet"
+                },
+                {
+                  "change": {
+                    "divergence": 1
+                  },
+                  "next": "finish",
+                  "id": "tl-opt-watch",
+                  "label": "Ask to keep the pocket watch as a promise to meet again",
+                  "tone": "honest"
+                }
+              ],
+              "say": {
+                "to": "lin",
+                "mode": "flirt",
+                "goal": "Deliver a heartfelt closing line that breaks Lin’s 14-loop loneliness",
+                "believed": {
+                  "change": {
+                    "bond": 3,
+                    "divergence": 2
+                  },
+                  "next": "finish"
+                },
+                "doubted": {
+                  "change": {
+                    "bond": 1
+                  },
+                  "next": "finish"
+                }
+              }
+            }
+          }
+        ],
+        "map": [
+          {
+            "scene": "s1-platform"
+          },
+          {
+            "scene": "s2-booth"
+          },
+          {
+            "scene": "s3-control"
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-steins-gate",
+            "title": "True Worldline 1.048596: Rainless Tomorrow",
+            "text": "Every passenger saved, the watch ticked past 00:01, and Lin smiled under clear dawn skies!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "divergence",
+                  "min": 9
+                },
+                {
+                  "id": "bond",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.clock-stopped",
+              "name": "Worldline 1.048596 Watch"
+            }
+          },
+          {
+            "id": "e-hero-station",
+            "title": "Savior of the Midnight Express",
+            "text": "The railway honored your split-second brake call, never knowing the time-loop secret.",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "divergence",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.train-ticket",
+              "name": "Tomorrow’s Signed Ticket"
+            }
+          },
+          {
+            "id": "e-promise-dawn",
+            "title": "Dawn Cocoa Promise",
+            "text": "Sharing hot cocoa on the 5 AM platform, talking like old friends across timelines.",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "bond",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.coffee-spill",
+              "name": "00:01 Dawn Cocoa"
+            }
+          },
+          {
+            "id": "e-loop-15",
+            "title": "Loop 15: Snap Back to 23:53",
+            "text": "White flash—you wake on the rainy platform once more with a fresh D-Mail buzzing!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "divergence",
+                  "min": 3
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.phone-ringing",
+              "name": "Loop-15 D-Mail Phone"
+            }
+          },
+          {
+            "id": "e-missed-train",
+            "title": "Spared by Inches",
+            "text": "You pulled Lin back as the express roared past, leaving the paradox unsolved.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.umbrella",
+              "name": "Midnight Platform Umbrella"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-27-border-stamp-noir",
+    "number": 27,
+    "category": "solo-deep",
+    "difficulty": 4,
+    "minutes": 9,
+    "boxStyle": "courtroom",
+    "actorKind": "portrait",
+    "challengeKind": "evidence",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": false,
+      "has3DStage": false,
+      "hasMinigame": false,
+      "hasDevices": true,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["evidence", "ask"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "ด่านตรวจคนเข้าเมืองเที่ยงคืน: พาสปอร์ตปลอมกับผู้โดยสารคนที่ 9",
+        "tagline": "แรงบันดาลใจ Papers, Please × Return of the Obra Dinn: จับพิรุธเอกสารใต้แสงโคมไฟ!",
+        "synopsis": "ฝนกระหน่ำหน้าตู้ตรวจด่านชายแดน เปิดแฟ้มกฎด่าน (`dossier`), ปลดล็อกคอมพิวเตอร์รายชื่อ (`terminal`), ชี้จุดปลอมบนพาสปอร์ต (`evidence`) แล้วเลือกระหว่าง \"หน้าที่เป๊ะ 100%\" หรือ \"ช่วยครอบครัวผู้ลี้ภัย\"!",
+        "mood": "spooky",
+        "format": "mystery-escape",
+        "tags": ["noir", "papers-please", "deduction", "moral"],
+        "theme": {
+          "boxStyle": "courtroom",
+          "font": "serif",
+          "hudStyle": "minimal",
+          "accent": "#dc2626"
+        },
+        "cast": [
+          {
+            "id": "traveler",
+            "name": "ผู้โดยสารคนที่ 9 (วิคเตอร์)",
+            "portrait": "cast.case.heir.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.6
+            },
+            "about": "ชายชุดโค้ตเปียกฝนที่ยื่นพาสปอร์ตเมือง \"อาร์สตอตสกา\" แต่น้ำหมึกตรายางยังไม่แห้ง"
+          },
+          {
+            "id": "chief",
+            "name": "ผู้บังคับด่านสุวิทย์",
+            "portrait": "cast.case.inspector.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.5
+            },
+            "about": "หัวหน้าด่านสุดเข้มงวด จ้องจับผิดทุกตราประทับสีเขียวและสีแดง"
+          }
+        ],
+        "meters": [
+          {
+            "id": "duty",
+            "label": "คะแนนหน้าที่",
+            "start": 5,
+            "goal": 9,
+            "look": "clue"
+          },
+          {
+            "id": "conscience",
+            "label": "มโนธรรม",
+            "start": 4,
+            "goal": 8,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-booth",
+            "name": "ตู้ตรวจด่านเที่ยงคืน: เอกสารของผู้โดยสารคนที่ 9",
+            "backdrop": "backdrop.noir-detective-office",
+            "things": [
+              {
+                "id": "rule-dossier",
+                "name": "แฟ้มกฎด่านประจำคืนนี้",
+                "asset": "prop.case-file",
+                "device": {
+                  "kind": "dossier",
+                  "title": "ระเบียบด่านตรวจ 30 ธ.ค.",
+                  "pages": [
+                    {
+                      "heading": "ข้อ 1: เมืองออกพาสปอร์ตที่ถูกต้อง",
+                      "body": "เมืองท่า \"นอร์ทพอร์ต\" เท่านั้นที่ออกตราสีน้ำเงินได้ หากเป็นเมือง \"อีสต์เกต\" ต้องใช้ตราสีแดง",
+                      "highlight": "นอร์ทพอร์ต = น้ำเงิน / อีสต์เกต = แดง"
+                    },
+                    {
+                      "heading": "ข้อ 2: รหัสเครื่องตรวจสอบ",
+                      "body": "รหัสผ่านคอมพิวเตอร์ตรวจรายชื่อคืนนี้คือ 7709",
+                      "highlight": "Terminal PIN: 7709"
+                    }
+                  ]
+                },
+                "x": 22,
+                "y": 74,
+                "size": 15
+              },
+              {
+                "id": "customs-pc",
+                "name": "คอมพิวเตอร์รายชื่อต้องห้าม",
+                "asset": "prop.laptop-open",
+                "device": {
+                  "kind": "terminal",
+                  "title": "BORDER-OS v4.2",
+                  "lockCode": "7709",
+                  "lockHint": "ดูรหัสในแฟ้มกฎด่านหน้า 2",
+                  "files": [
+                    {
+                      "name": "WATCHLIST.TXT",
+                      "body": "ผู้โดยสาร #9 (วิคเตอร์): ไม่มีคดีอาชญากรรม! แค่เป็นนักข่าวที่หนีคำสั่งปิดปากพร้อมลูกสาว!",
+                      "locked": true
+                    },
+                    {
+                      "name": "SHIFT_MEMO.TXT",
+                      "body": "จับผิดพาสปอร์ตปลอมรับโบนัส +2,000 บาท ปล่อยผ่านโดยผิดกฎโดนหักเงินเดือน!"
+                    }
+                  ]
+                },
+                "x": 66,
+                "y": 74,
+                "size": 15
+              },
+              {
+                "id": "forged-seal",
+                "name": "พาสปอร์ตอีสต์เกตตราสีน้ำเงิน",
+                "asset": "prop.keycard",
+                "note": "ขัดแย้งกฎข้อ 1 ชัดเจน! เมืองอีสต์เกตแต่ประทับตราสีน้ำเงิน!",
+                "x": 82,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "traveler",
+                "say": "ขอความกรุณาเถอะครับเจ้าหน้าที่... พาสปอร์ตผมออกจากเมือง \"อีสต์เกต\" ตราสีน้ำเงินสดๆ ร้อนๆ รีบประทับให้ผ่านทีเถอะ ลูกสาวผมรออยู่ในรถ!",
+                "pose": "facepalm-done"
+              },
+              {
+                "who": "chief",
+                "say": "เปิดแฟ้มกฎด่านกับคอมพิวเตอร์ในกระเป๋าเช็กให้ดีนะ อย่าพลาดล่ะ!",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "evidence",
+              "prompt": "ชี้หลักฐานที่ยืนยันความผิดปกติของพาสปอร์ตผู้โดยสารคนที่ 9!",
+              "targetWho": "traveler",
+              "matches": [
+                {
+                  "itemId": "forged-seal",
+                  "outcome": {
+                    "change": {
+                      "duty": 3,
+                      "conscience": 1
+                    },
+                    "reply": {
+                      "who": "traveler",
+                      "say": "คุณตาไวมาก... ผมยอมรับว่าปลอมตราสีน้ำเงิน แต่ได้โปรดอ่านไฟล์ WATCHLIST ในคอมก่อนตัดสินใจ!",
+                      "pose": "shocked-rage"
+                    },
+                    "next": "s2-interrogate"
+                  }
+                },
+                {
+                  "itemId": "rule-dossier",
+                  "outcome": {
+                    "change": {
+                      "duty": 2
+                    },
+                    "reply": {
+                      "who": "traveler",
+                      "say": "กฎข้อ 1 จับได้คาหนังคาเขา... แต่ช่วยเช็กชื่อผมในคอมก่อนเถอะครับ ผมไม่ใช่อาชญากร!",
+                      "pose": "facepalm-done"
+                    },
+                    "next": "s2-interrogate"
+                  }
+                }
+              ],
+              "wrong": {
+                "change": {
+                  "duty": -2
+                },
+                "reply": {
+                  "who": "chief",
+                  "say": "ดูผิดจุดแล้ว! ลองเช็กตรายางเมืองอีสต์เกตกับไฟล์คอมดูใหม่!",
+                  "pose": "shocked-rage"
+                },
+                "next": "s2-interrogate"
+              }
+            }
+          },
+          {
+            "id": "s2-interrogate",
+            "name": "หลังกระจกกันกระสุน: ความจริงในไฟล์ลับ",
+            "backdrop": "backdrop.interrogation-room",
+            "lines": [
+              {
+                "who": "traveler",
+                "say": "ผมเป็นแค่นักข่าวที่ถือหลักฐานทุจริตมา... ถ้าคุณประทับตรา \"ปฏิเสธ\" ผมกับลูกคงไม่รอดคืนนี้",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ซักถามวิคเตอร์หรือเจรจากับหัวหน้าด่าน:",
+              "options": [
+                {
+                  "change": {
+                    "conscience": 3,
+                    "duty": 1
+                  },
+                  "next": "s3-stamp",
+                  "id": "bp-opt-verify",
+                  "label": "ถามรายละเอียดหลักฐานทุจริตเพื่อเช็กว่าเขาพูดความจริงไหม",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "duty": 3,
+                    "conscience": -2
+                  },
+                  "next": "s3-stamp",
+                  "id": "bp-opt-strict",
+                  "label": "ยืนยันว่ากฎคือกฎ ไม่รับฟังข้ออ้างส่วนตัวใดๆ",
+                  "tone": "bold"
+                }
+              ],
+              "say": {
+                "to": "traveler",
+                "mode": "interrogate",
+                "goal": "ซักถามหาความจริงจากผู้โดยสารคนที่ 9 ก่อนยกตรายาง",
+                "believed": {
+                  "change": {
+                    "conscience": 3,
+                    "duty": 1
+                  },
+                  "next": "s3-stamp"
+                },
+                "doubted": {
+                  "change": {
+                    "duty": 2,
+                    "conscience": -1
+                  },
+                  "next": "s3-stamp"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-stamp",
+            "name": "ยกตรายางขึ้นเหนือกระดาษ: เขียว หรือ แดง?",
+            "backdrop": "backdrop.airport-gate",
+            "lines": [
+              {
+                "who": "chief",
+                "say": "ไฟด่านกำลังจะปิดรอบเที่ยงคืนแล้ว... จะประทับตราผ่าน (APPROVED) หรือจับกุม (DENIED)?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เลือกตราประทับชี้ชะตาผู้โดยสารคนที่ 9:",
+              "options": [
+                {
+                  "change": {
+                    "conscience": 4,
+                    "duty": -2
+                  },
+                  "next": "finish",
+                  "id": "bp-stamp-green",
+                  "label": "[ตราเขียว APPROVED] แกล้งมองข้ามตรายางผิดสี ปล่อยพ่อลูกข้ามแดนปลอดภัย",
+                  "tone": "kind"
+                },
+                {
+                  "change": {
+                    "duty": 4,
+                    "conscience": -3
+                  },
+                  "next": "finish",
+                  "id": "bp-stamp-red",
+                  "label": "[ตราแดง DENIED] กดปุ่มเรียกยามจับกุมตามระเบียบด่าน 100%",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "duty": 2,
+                    "conscience": 3
+                  },
+                  "next": "finish",
+                  "id": "bp-stamp-asylum",
+                  "label": "[ทางลับ] ใช้อำนาจมาตรา 9 ออกใบลี้ภัยฉุกเฉินอย่างถูกกฎหมาย!",
+                  "tone": "honest"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-asylum-hero",
+            "title": "มาตรา 9: ทั้งกฎหมายและมนุษยธรรมชนะคู่!",
+            "text": "คุณใช้ช่องกฎหมายลี้ภัยฉุกเฉินได้เป๊ะจนหัวหน้าเถียงไม่ออก พ่อลูกปลอดภัยและข่าวทุจริตถูกตีแผ่!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "duty",
+                  "min": 7
+                },
+                {
+                  "id": "conscience",
+                  "min": 7
+                }
+              ],
+              "picked": ["bp-stamp-asylum"]
+            },
+            "keepsake": {
+              "asset": "prop.keycard",
+              "name": "ตราประทับมาตรา 9"
+            }
+          },
+          {
+            "id": "e-freedom-stamp",
+            "title": "ตราเขียวแห่งอิสรภาพ",
+            "text": "คุณโดนหักเงินเดือนหนึ่งอาทิตย์ แต่ได้รับโปสการ์ดขอบคุณจากพ่อลูกที่ชายแดนอีกฝั่งในเดือนถัดมา",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "conscience",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.envelope-sealed",
+              "name": "โปสการ์ดจากเมืองใหม่"
+            }
+          },
+          {
+            "id": "e-iron-inspector",
+            "title": "เจ้าพนักงานเหล็กไร้ที่ติ",
+            "text": "คุณรับโล่เกียรติยศและโบนัสเต็มจำนวน... แต่เสียงร้องไห้หน้าด่านคืนนั้นยังดังก้องในห้องเงียบๆ",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "duty",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "โล่ระเบียบด่านเหล็ก"
+            }
+          },
+          {
+            "id": "e-night-audit",
+            "title": "โดนสอบสวนเวรดึก",
+            "text": "เอกสารผิดพลาดซ้ำซ้อนจนหัวหน้าสั่งพักงานตรวจบัญชีใหม่หมดทั้งกะ",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.case-file",
+              "name": "แฟ้มสอบสวนเวรดึก"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Midnight Border Stamp: Passenger #9",
+        "tagline": "Papers, Please × Obra Dinn: Spot the forged seal under the desk lamp—then weigh duty vs. mercy.",
+        "synopsis": "Rain hammers your midnight customs booth. Cross-check your rulebook dossier, unlock the border terminal, catch Passenger #9’s discrepancy, and decide which stamp falls!",
+        "mood": "spooky",
+        "format": "mystery-escape",
+        "tags": ["noir", "papers-please", "deduction", "moral"],
+        "theme": {
+          "boxStyle": "courtroom",
+          "font": "serif",
+          "hudStyle": "minimal",
+          "accent": "#dc2626"
+        },
+        "cast": [
+          {
+            "id": "traveler",
+            "name": "Passenger #9 (Viktor)",
+            "portrait": "cast.case.heir.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.6
+            },
+            "about": "Rain-soaked traveler sliding an Eastgate passport with suspiciously wet blue ink."
+          },
+          {
+            "id": "chief",
+            "name": "Chief Inspector Suwit",
+            "portrait": "cast.case.inspector.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.5
+            },
+            "about": "Strict border commander watching every green and red stamp."
+          }
+        ],
+        "meters": [
+          {
+            "id": "duty",
+            "label": "Duty Score",
+            "start": 5,
+            "goal": 9,
+            "look": "clue"
+          },
+          {
+            "id": "conscience",
+            "label": "Conscience",
+            "start": 4,
+            "goal": 8,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-booth",
+            "name": "Midnight Booth: Passenger #9’s Papers",
+            "backdrop": "backdrop.noir-detective-office",
+            "things": [
+              {
+                "id": "rule-dossier",
+                "name": "Tonight’s Rulebook Dossier",
+                "asset": "prop.case-file",
+                "device": {
+                  "kind": "dossier",
+                  "title": "Border Directive Dec 30",
+                  "pages": [
+                    {
+                      "heading": "Rule 1: Valid Issuing Seals",
+                      "body": "Only Northport issues BLUE seals. Eastgate passports MUST bear a RED seal.",
+                      "highlight": "Northport = BLUE / Eastgate = RED"
+                    },
+                    {
+                      "heading": "Rule 2: Terminal Access",
+                      "body": "Tonight’s Watchlist Terminal passcode is 7709.",
+                      "highlight": "Terminal PIN: 7709"
+                    }
+                  ]
+                },
+                "x": 22,
+                "y": 74,
+                "size": 15
+              },
+              {
+                "id": "customs-pc",
+                "name": "Watchlist Terminal",
+                "asset": "prop.laptop-open",
+                "device": {
+                  "kind": "terminal",
+                  "title": "BORDER-OS v4.2",
+                  "lockCode": "7709",
+                  "lockHint": "Check Rulebook Dossier page 2",
+                  "files": [
+                    {
+                      "name": "WATCHLIST.TXT",
+                      "body": "Passenger #9 (Viktor): Zero criminal record! Whistleblower journalist fleeing censorship with his daughter!",
+                      "locked": true
+                    },
+                    {
+                      "name": "SHIFT_MEMO.TXT",
+                      "body": "Catching forged papers pays a +2,000 bonus. Unlawful approvals dock pay."
+                    }
+                  ]
+                },
+                "x": 66,
+                "y": 74,
+                "size": 15
+              },
+              {
+                "id": "forged-seal",
+                "name": "Eastgate Blue-Seal Passport",
+                "asset": "prop.keycard",
+                "note": "Direct Rule 1 violation: Eastgate origin bearing a BLUE seal!",
+                "x": 82,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "traveler",
+                "say": "Please, officer... Eastgate passport, blue seal, all fresh. My daughter is freezing in the car!",
+                "pose": "facepalm-done"
+              },
+              {
+                "who": "chief",
+                "say": "Check the rulebook dossier and terminal in your bag. Don’t miss a discrepancy.",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "evidence",
+              "prompt": "Present the exact item exposing Passenger #9’s discrepancy!",
+              "targetWho": "traveler",
+              "matches": [
+                {
+                  "itemId": "forged-seal",
+                  "outcome": {
+                    "change": {
+                      "duty": 3,
+                      "conscience": 1
+                    },
+                    "reply": {
+                      "who": "traveler",
+                      "say": "Sharp eyes... Yes, I forged the seal—but unlock WATCHLIST.TXT before you call the guards!",
+                      "pose": "shocked-rage"
+                    },
+                    "next": "s2-interrogate"
+                  }
+                },
+                {
+                  "itemId": "rule-dossier",
+                  "outcome": {
+                    "change": {
+                      "duty": 2
+                    },
+                    "reply": {
+                      "who": "traveler",
+                      "say": "Rule 1 caught me cold... Please check my file first, I’m no criminal!",
+                      "pose": "facepalm-done"
+                    },
+                    "next": "s2-interrogate"
+                  }
+                }
+              ],
+              "wrong": {
+                "change": {
+                  "duty": -2
+                },
+                "reply": {
+                  "who": "chief",
+                  "say": "Wrong item! Compare the Eastgate seal against tonight’s directive!",
+                  "pose": "shocked-rage"
+                },
+                "next": "s2-interrogate"
+              }
+            }
+          },
+          {
+            "id": "s2-interrogate",
+            "name": "Behind Bulletproof Glass: The Hidden File",
+            "backdrop": "backdrop.interrogation-room",
+            "lines": [
+              {
+                "who": "traveler",
+                "say": "I exposed corruption in the ministry. If that red stamp drops, my daughter and I disappear tonight.",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Press Viktor or stand by protocol:",
+              "options": [
+                {
+                  "change": {
+                    "conscience": 3,
+                    "duty": 1
+                  },
+                  "next": "s3-stamp",
+                  "id": "bp-opt-verify",
+                  "label": "Cross-examine his whistleblower evidence to verify his story",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "duty": 3,
+                    "conscience": -2
+                  },
+                  "next": "s3-stamp",
+                  "id": "bp-opt-strict",
+                  "label": "State coldly that the law makes no personal exceptions",
+                  "tone": "bold"
+                }
+              ],
+              "say": {
+                "to": "traveler",
+                "mode": "interrogate",
+                "goal": "Test Viktor’s truth before picking up the stamp",
+                "believed": {
+                  "change": {
+                    "conscience": 3,
+                    "duty": 1
+                  },
+                  "next": "s3-stamp"
+                },
+                "doubted": {
+                  "change": {
+                    "duty": 2,
+                    "conscience": -1
+                  },
+                  "next": "s3-stamp"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-stamp",
+            "name": "Stamp Hovering Over Paper: Green or Red?",
+            "backdrop": "backdrop.airport-gate",
+            "lines": [
+              {
+                "who": "chief",
+                "say": "Gate closes in thirty seconds. APPROVED or DENIED?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Choose the stamp that seals Passenger #9’s fate:",
+              "options": [
+                {
+                  "change": {
+                    "conscience": 4,
+                    "duty": -2
+                  },
+                  "next": "finish",
+                  "id": "bp-stamp-green",
+                  "label": "[GREEN APPROVED] Look past the blue seal and wave them across safely",
+                  "tone": "kind"
+                },
+                {
+                  "change": {
+                    "duty": 4,
+                    "conscience": -3
+                  },
+                  "next": "finish",
+                  "id": "bp-stamp-red",
+                  "label": "[RED DENIED] Hit the buzzer and detain him per strict protocol",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "duty": 2,
+                    "conscience": 3
+                  },
+                  "next": "finish",
+                  "id": "bp-stamp-asylum",
+                  "label": "[SECRET CLAUSE] Invoke Article 9 Emergency Asylum legally!",
+                  "tone": "honest"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-asylum-hero",
+            "title": "Article 9: Law & Humanity Both Win",
+            "text": "Your legal asylum invocation left the Chief speechless. Father and daughter escaped and broke the story!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "duty",
+                  "min": 7
+                },
+                {
+                  "id": "conscience",
+                  "min": 7
+                }
+              ],
+              "picked": ["bp-stamp-asylum"]
+            },
+            "keepsake": {
+              "asset": "prop.keycard",
+              "name": "Article-9 Asylum Stamp"
+            }
+          },
+          {
+            "id": "e-freedom-stamp",
+            "title": "Green Ink of Freedom",
+            "text": "One week’s pay docked—worth every baht when a postcard arrived safely from abroad.",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "conscience",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.envelope-sealed",
+              "name": "Postcard Beyond the Gate"
+            }
+          },
+          {
+            "id": "e-iron-inspector",
+            "title": "Flawless Iron Inspector",
+            "text": "Bonus earned, plaque awarded—yet the echo at the gate lingered all winter.",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "duty",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "Iron Protocol Plaque"
+            }
+          },
+          {
+            "id": "e-night-audit",
+            "title": "Internal Shift Audit",
+            "text": "Missed discrepancies triggered a full ledger audit until sunrise.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.case-file",
+              "name": "Night Shift Audit File"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-28-cabin-of-seven-lies",
+    "number": 28,
+    "category": "solo-deep",
+    "difficulty": 3,
+    "minutes": 9,
+    "boxStyle": "cinema-sub",
+    "actorKind": "living-portrait",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": false,
+      "hasMinigame": false,
+      "hasDevices": false,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "กระท่อมกลางหมอกกับคำโกหกเจ็ดชั้น",
+        "tagline": "แรงบันดาลใจ Slay the Princess: เสียงผู้บรรยายสั่งให้จับเธอ... แต่ทุกความเชื่อของคุณกำลังเปลี่ยนตัวตนของเธอ!",
+        "synopsis": "คุณยืนอยู่บนทางเดินกลางป่าหมอก เสียงผู้บรรยายบอกให้คุณเปิดประตูกระท่อมไปจับ \"หญิงสาวผู้โกหกโลก\" แต่ยิ่งคุณคุยกับเธอ คุณยิ่งสงสัยว่าใครกันแน่ที่เป็นคนโกหก (`oldLies` + Transformative Branching)!",
+        "mood": "spooky",
+        "format": "anime-vn",
+        "tags": ["anime", "psychological", "meta", "living"],
+        "theme": {
+          "boxStyle": "cinema-sub",
+          "font": "serif",
+          "hudStyle": "hidden",
+          "accent": "#c084fc"
+        },
+        "cast": [
+          {
+            "id": "girl",
+            "name": "หญิงสาวในกระท่อมหมอก",
+            "portrait": "cast.uw.mist-princess.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.37,
+              "mouthY": 0.54,
+              "mouthWidth": 0.11,
+              "blinkRate": 12,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "ตัวตนที่เปลี่ยนรูปลักษณ์และบุคลิกไปตามความหวาดระแวงหรือความเชื่อใจของผู้เล่น",
+            "speechExamples": [
+              "เสียงในหัวคุณสั่งให้ทำร้ายฉันอีกแล้วใช่ไหม?",
+              "ถ้าคุณเชื่อว่าฉันเป็นปีศาจ... ฉันก็จะกลายเป็นมันให้ดู"
+            ]
+          }
+        ],
+        "meters": [
+          {
+            "id": "doubt",
+            "label": "ความระแวง",
+            "start": 4,
+            "goal": 9,
+            "look": "fear"
+          },
+          {
+            "id": "empathy",
+            "label": "การรับรู้ความจริง",
+            "start": 4,
+            "goal": 9,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-path",
+            "name": "ทางเดินในป่าหมอก: คำสั่งของผู้บรรยาย",
+            "backdrop": "backdrop.misty-mountain-cafe",
+            "lines": [
+              {
+                "say": "[ผู้บรรยาย] ตรงหน้าคือกระท่อมไม้กลางหมอก ด้านในมีหญิงสาวที่จะทำลายโลกหากปล่อยเธอออกไป จงหยิบมีดบนโต๊ะแล้วจบเรื่องซะ",
+                "stage": {
+                  "shots": ["pull"]
+                }
+              },
+              {
+                "who": "girl",
+                "say": "ยินดีต้อนรับค่ะ... เสียงผู้บรรยายในหัวคุณสั่งให้ถือมีดเข้ามาหาฉันอีกแล้วใช่ไหมคะ?",
+                "pose": "roast-laugh",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "คุณจะเชื่อเสียงผู้บรรยาย หรือเชื่อสายตาของเธอ?",
+              "options": [
+                {
+                  "change": {
+                    "doubt": 3,
+                    "empathy": -1
+                  },
+                  "next": "s2-mirror",
+                  "id": "cb-opt-blade",
+                  "label": "หยิบมีดเหล็กขึ้นตั้งท่าป้องกันตัวตามเสียงผู้บรรยาย",
+                  "tone": "risky"
+                },
+                {
+                  "change": {
+                    "empathy": 3,
+                    "doubt": -2
+                  },
+                  "next": "s2-mirror",
+                  "id": "cb-opt-sit",
+                  "label": "วางอาวุธลงแล้วนั่งฝั่งตรงข้ามเพื่อฟังเรื่องของเธอ",
+                  "tone": "kind"
+                },
+                {
+                  "change": {
+                    "empathy": 2,
+                    "doubt": 1
+                  },
+                  "next": "s2-mirror",
+                  "id": "cb-opt-rebel",
+                  "label": "ตะโกนเถียงเสียงผู้บรรยายว่า \"นายเป็นใครถึงมาสั่งฉัน?!\"",
+                  "tone": "bold"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-mirror",
+            "name": "กระจกบานใหญ่ในกระท่อม: รูปร่างที่เปลี่ยนตามความเชื่อ",
+            "backdrop": "backdrop.mountain-cabin",
+            "lines": [
+              {
+                "who": "girl",
+                "say": "ลองมองในกระจกสิ... มันสะท้อนความกลัว \"{lie}\" ของคุณอยู่ข้างในใช่ไหม? ถ้าตั้งคำถามกับผู้บรรยาย หมอกข้างนอกจะจางลง",
+                "pose": "facepalm-done",
+                "stage": {
+                  "shots": ["sway"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "คุยกับเธอด้วยคำพูดของคุณเองหรือเลือกเส้นทางจิตวิทยา:",
+              "options": [
+                {
+                  "change": {
+                    "empathy": 2,
+                    "doubt": 2
+                  },
+                  "next": "s3-window",
+                  "id": "cb-opt-mirror",
+                  "label": "ทุบกระจกเพื่อพิสูจน์ว่าโลกนี้คือภาพลวงตา!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "empathy": 3,
+                    "doubt": -2
+                  },
+                  "next": "s3-window",
+                  "id": "cb-opt-hand",
+                  "label": "ยื่นมือชวนเธอเดินออกนอกกระท่อมไปดูความจริงด้วยกัน",
+                  "tone": "sweet"
+                }
+              ],
+              "say": {
+                "to": "girl",
+                "mode": "persuade",
+                "goal": "เปิดโปงว่าใครกันแน่ที่เป็นคนสร้างคำโกหกเจ็ดชั้นนี้",
+                "believed": {
+                  "change": {
+                    "empathy": 4,
+                    "doubt": -2
+                  },
+                  "next": "s3-window"
+                },
+                "doubted": {
+                  "change": {
+                    "doubt": 3,
+                    "empathy": -1
+                  },
+                  "next": "s3-window"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-window",
+            "name": "ประตูที่เจ็ด: ความจริงหลังหมอกจาง",
+            "backdrop": "backdrop.hidden-study",
+            "lines": [
+              {
+                "say": "[ผู้บรรยาย] อย่าเปิดประตูนั้นนะ!! ถ้าเธอออกไป เรื่องเล่านี้จะจบลงทันที!"
+              },
+              {
+                "who": "girl",
+                "say": "เหลือแค่ก้าวเดียวแล้ว... คุณจะเลือกเขียนตอนจบแบบไหนให้เราสองคน?",
+                "pose": "neutral",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เลือกบทสรุปของกระท่อมกลางหมอก:",
+              "options": [
+                {
+                  "change": {
+                    "empathy": 3
+                  },
+                  "next": "finish",
+                  "id": "cb-opt-leave",
+                  "label": "จูงมือเธอผลักประตูไม้เดินออกสู่แสงเช้าทิ้งผู้บรรยายไว้ข้างหลัง",
+                  "tone": "sweet"
+                },
+                {
+                  "change": {
+                    "doubt": 3
+                  },
+                  "next": "finish",
+                  "id": "cb-opt-narrator",
+                  "label": "ล็อกประตูขังเธอไว้ตลอดกาลตามคำสั่งผู้บรรยาย",
+                  "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "oldLies": [
+          {
+            "id": "first-truth",
+            "who": "girl",
+            "ask": "ก่อนเปิดประตูกระท่อม... คุณกลัวอะไรมากที่สุดในชีวิต?",
+            "ideas": ["การถูกหักหลัง", "การถูกทิ้งไว้คนเดียว", "ความจริงที่ไม่อยากรู้"],
+            "by": "phone"
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-true-awakening",
+            "title": "True Awakening: ก้าวพ้นเรื่องเล่าของผู้บรรยาย",
+            "text": "หมอกสลายกลายเป็นท้องฟ้ายามเช้า คุณและเธอเป็นอิสระจากเสียงบงการโดยสมบูรณ์!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "empathy",
+                  "min": 9
+                }
+              ],
+              "picked": ["cb-opt-leave"]
+            },
+            "keepsake": {
+              "asset": "prop.crystal-ball",
+              "name": "ปิ่นจันทร์เสี้ยวแห่งความจริง"
+            }
+          },
+          {
+            "id": "e-shattered-mirror",
+            "title": "The Rebel: ทุบกระจกเจ็ดชั้นแตกกระจาย",
+            "text": "คุณหักหลังสคริปต์ของผู้บรรยายจนเสียงเงียบกริบ เหลือเพียงคุณสองคนที่เป็นคนเขียนบทเอง!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["cb-opt-rebel"]
+            },
+            "keepsake": {
+              "asset": "prop.old-key",
+              "name": "กุญแจประตูที่เจ็ด"
+            }
+          },
+          {
+            "id": "e-eternal-loop",
+            "title": "The Mirror: คำโกหกที่สะท้อนตัวเอง",
+            "text": "ยิ่งระแวง เธอยิ่งกลายเป็นเงาสะท้อนความกลัว \"{lie}\" ของคุณเอง — วนกลับมาหน้าทางเดินป่าอีกครั้ง!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "doubt",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.diary",
+              "name": "บันทึกคำโกหกเจ็ดชั้น"
+            }
+          },
+          {
+            "id": "e-quiet-cabin",
+            "title": "The Prisoner: ชัยชนะอันเงียบเหงา",
+            "text": "ผู้บรรยายปรบมือชมว่าคุณทำตามคำสั่งเป๊ะ... แต่ในกระท่อมอันว่างเปล่า คุณกลับรู้สึกเหมือนถูกขังเสียเอง",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.candle-red",
+              "name": "เทียนกระท่อมเงียบงัน"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "The Mist Cabin of Seven Lies",
+        "tagline": "Slay the Princess-inspired: The Narrator commands you to bind her—yet your beliefs reshape who she is!",
+        "synopsis": "On a path in the misty woods, a disembodied Narrator orders you to stop the girl in the cabin. Question every word as reality mutates around your trust or paranoia!",
+        "mood": "spooky",
+        "format": "anime-vn",
+        "tags": ["anime", "psychological", "meta", "living"],
+        "theme": {
+          "boxStyle": "cinema-sub",
+          "font": "serif",
+          "hudStyle": "hidden",
+          "accent": "#c084fc"
+        },
+        "cast": [
+          {
+            "id": "girl",
+            "name": "The Girl in the Mist",
+            "portrait": "cast.uw.mist-princess.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.37,
+              "mouthY": 0.54,
+              "mouthWidth": 0.11,
+              "blinkRate": 12,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "An enigmatic presence whose nature transforms according to how you perceive her."
+          }
+        ],
+        "meters": [
+          {
+            "id": "doubt",
+            "label": "Paranoia",
+            "start": 4,
+            "goal": 9,
+            "look": "fear"
+          },
+          {
+            "id": "empathy",
+            "label": "Clarity",
+            "start": 4,
+            "goal": 9,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-path",
+            "name": "Path in the Mist: The Narrator’s Order",
+            "backdrop": "backdrop.misty-mountain-cafe",
+            "lines": [
+              {
+                "say": "[Narrator] Ahead stands a wooden cabin. Inside waits a deceiver who will end the world if freed. Take the blade and end it.",
+                "stage": {
+                  "shots": ["pull"]
+                }
+              },
+              {
+                "who": "girl",
+                "say": "Welcome... That voice in your head told you to bring a blade in here again, didn’t it?",
+                "pose": "roast-laugh",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Trust the Narrator, or trust her eyes?",
+              "options": [
+                {
+                  "change": {
+                    "doubt": 3,
+                    "empathy": -1
+                  },
+                  "next": "s2-mirror",
+                  "id": "cb-opt-blade",
+                  "label": "Grip the iron blade defensively just as the Narrator ordered",
+                  "tone": "risky"
+                },
+                {
+                  "change": {
+                    "empathy": 3,
+                    "doubt": -2
+                  },
+                  "next": "s2-mirror",
+                  "id": "cb-opt-sit",
+                  "label": "Leave the weapon untouched and sit across from her",
+                  "tone": "kind"
+                },
+                {
+                  "change": {
+                    "empathy": 2,
+                    "doubt": 1
+                  },
+                  "next": "s2-mirror",
+                  "id": "cb-opt-rebel",
+                  "label": "Shout back at the Narrator: \"Who gave YOU the script?!\"",
+                  "tone": "bold"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-mirror",
+            "name": "The Silver Mirror: Shaped by Belief",
+            "backdrop": "backdrop.mountain-cabin",
+            "lines": [
+              {
+                "who": "girl",
+                "say": "Look in the mirror... It reflects \"{lie}\" back at you. Question the Narrator, and the mist parts.",
+                "pose": "facepalm-done",
+                "stage": {
+                  "shots": ["sway"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Speak freely or choose your psychological turn:",
+              "options": [
+                {
+                  "change": {
+                    "empathy": 2,
+                    "doubt": 2
+                  },
+                  "next": "s3-window",
+                  "id": "cb-opt-mirror",
+                  "label": "Shatter the mirror to prove this cabin is a construct!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "empathy": 3,
+                    "doubt": -2
+                  },
+                  "next": "s3-window",
+                  "id": "cb-opt-hand",
+                  "label": "Extend your hand and invite her outside into the mist",
+                  "tone": "sweet"
+                }
+              ],
+              "say": {
+                "to": "girl",
+                "mode": "persuade",
+                "goal": "Uncover who truly built the seven layers of lies",
+                "believed": {
+                  "change": {
+                    "empathy": 4,
+                    "doubt": -2
+                  },
+                  "next": "s3-window"
+                },
+                "doubted": {
+                  "change": {
+                    "doubt": 3,
+                    "empathy": -1
+                  },
+                  "next": "s3-window"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-window",
+            "name": "The Seventh Door: Beyond the Mist",
+            "backdrop": "backdrop.hidden-study",
+            "lines": [
+              {
+                "say": "[Narrator] Do NOT open that door!! If she steps out, my story ends!"
+              },
+              {
+                "who": "girl",
+                "say": "One step left... Which ending will you write for us?",
+                "pose": "neutral",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Decide the ending of the Mist Cabin:",
+              "options": [
+                {
+                  "change": {
+                    "empathy": 3
+                  },
+                  "next": "finish",
+                  "id": "cb-opt-leave",
+                  "label": "Push the wooden door wide open into dawn, leaving the Narrator behind",
+                  "tone": "sweet"
+                },
+                {
+                  "change": {
+                    "doubt": 3
+                  },
+                  "next": "finish",
+                  "id": "cb-opt-narrator",
+                  "label": "Bolt the door shut forever exactly as the Narrator commanded",
+                  "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "oldLies": [
+          {
+            "id": "first-truth",
+            "who": "girl",
+            "ask": "Before opening the cabin door—what do you fear most in life?",
+            "ideas": ["Being betrayed", "Being left alone", "A truth I cannot unsee"],
+            "by": "phone"
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-true-awakening",
+            "title": "True Awakening: Beyond the Script",
+            "text": "The mist dissolved into sunlit morning—both of you walked free of the Narrator’s cage!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "empathy",
+                  "min": 9
+                }
+              ],
+              "picked": ["cb-opt-leave"]
+            },
+            "keepsake": {
+              "asset": "prop.crystal-ball",
+              "name": "Crescent Hairpin of Truth"
+            }
+          },
+          {
+            "id": "e-shattered-mirror",
+            "title": "The Rebel: Seven Mirrors Shattered",
+            "text": "You broke the Narrator’s script clean in half and claimed authorship of your own fate!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["cb-opt-rebel"]
+            },
+            "keepsake": {
+              "asset": "prop.old-key",
+              "name": "Key to Door Seven"
+            }
+          },
+          {
+            "id": "e-eternal-loop",
+            "title": "The Mirror: Echo of Your Own Fear",
+            "text": "Paranoia reshaped her into \"{lie}\" itself—and you woke back on the forest path.",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "doubt",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.diary",
+              "name": "Journal of Seven Lies"
+            }
+          },
+          {
+            "id": "e-quiet-cabin",
+            "title": "The Prisoner: Hollow Victory",
+            "text": "The Narrator applauded your obedience—yet the empty cabin felt suspiciously like your own cell.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.candle-red",
+              "name": "Silent Cabin Candle"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  }
+]

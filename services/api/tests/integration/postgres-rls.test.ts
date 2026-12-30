@@ -14,7 +14,7 @@ import {
 } from '../../src/adapters/postgres.ts'
 import { PostgresWalletStore } from '../../src/adapters/wallet.ts'
 import { runMigrations } from '../../src/db/migrate.ts'
-import { hashNormalizedMailbox } from '../../src/domain/billing.ts'
+import { hashNormalizedMailbox, WELCOME_PROMO_COINS } from '../../src/domain/billing.ts'
 import { createAuth } from '../../src/lib/auth.ts'
 import { parseApiEnv } from '../../src/lib/env.ts'
 import { AppError } from '../../src/lib/errors.ts'
@@ -22,7 +22,9 @@ import { deleteAllUserAccountData } from '../../src/routes/account.ts'
 import { registerEpisodeRoutes } from '../../src/routes/episodes.ts'
 
 const ADMIN_DATABASE_URL =
-  process.env.TEST_DATABASE_URL ?? 'postgres://ep:ep_dev_password@127.0.0.1:5432/excuse_podium'
+  process.env.TEST_DATABASE_URL ??
+  process.env.DATABASE_URL ??
+  'postgres://ep:ep_dev_password@127.0.0.1:5432/excuse_podium'
 
 function isLocalHost(urlString: string): boolean {
   try {
@@ -233,7 +235,7 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
 
     // 1. Alice performs full real operations under RLS-enforced least-privilege pool
     const aliceWallet = await walletStore.getOrInitWallet(aliceId)
-    expect(aliceWallet.totalBalance).toBe(100)
+    expect(aliceWallet.totalBalance).toBe(WELCOME_PROMO_COINS)
     const checkin = await walletStore.claimDailyCheckin(aliceId)
     expect(checkin.claimed).toBe(true)
     const promo = await walletStore.redeemPromoCode(aliceId, promoCode)
@@ -374,7 +376,7 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
         [user1, email1],
       )
       const w1 = await walletStore.getOrInitWallet(user1)
-      expect(w1.promoBalance).toBe(100)
+      expect(w1.promoBalance).toBe(WELCOME_PROMO_COINS)
       expect(w1.aiTrialBalance).toBe(20)
       expect(w1.firstTopupAvailable).toBe(true)
 

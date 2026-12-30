@@ -115,6 +115,7 @@ export function EpisodesPage() {
             {filtersOpen && (
               <FilterBar
                 filters={filters}
+                items={catalog?.items}
                 onChange={updateFilters}
                 onClear={clearFilters}
                 resultCount={filteredCount}
@@ -140,6 +141,7 @@ export function EpisodesPage() {
                 mood={deferredMood}
                 face={deferredFace}
                 filters={deferredFilters}
+                onClearFilters={clearFilters}
               />
             )
           )}
@@ -230,6 +232,7 @@ function Stories({
   mood,
   face,
   filters,
+  onClearFilters,
 }: {
   catalog: CatalogListResponse
   genre: string
@@ -237,6 +240,7 @@ function Stories({
   mood: StoryMood | undefined
   face: string | null
   filters: ExploreFilters
+  onClearFilters: () => void
 }) {
   const { t, i18n } = useTranslation()
   const nameOf = useCharacterName()
@@ -280,6 +284,21 @@ function Stories({
     const title = wanted
       ? t('pages.explore.found', { wanted })
       : t('pages.explore.filter.resultsHeading')
+    if (found.length === 0 && activeFilters > 0) {
+      return (
+        <section className="flex flex-col items-center gap-4 rounded-card border-2 border-cream/15 bg-ink-soft/70 px-6 py-12 text-center">
+          <p className="max-w-md text-lead text-cream-dim">{t('pages.explore.filter.emptyHint')}</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button variant="primary" onClick={onClearFilters}>
+              {t('pages.explore.filter.clearAllCta')}
+            </Button>
+            <Link href="/create" className={buttonClass('secondary', 'md')}>
+              {t('pages.explore.filter.createStyleCta')}
+            </Link>
+          </div>
+        </section>
+      )
+    }
     return <StoryGrid title={title} items={found} seasons={seasons} />
   }
   if (face) {

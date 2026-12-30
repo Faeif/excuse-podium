@@ -49,7 +49,13 @@ export function CreatorForm({
   const [home, setHome] = useState(creator?.home ?? null)
   const [frame, setFrame] = useState<CreatorFrame>(creator?.frame ?? 'marquee')
   const [greeting, setGreeting] = useState(creator?.greeting ?? t('creator.form.hello'))
-  const [state, setState] = useState<'idle' | 'saving' | 'failed' | 'refused' | 'taken'>('idle')
+  const [donateUrl, setDonateUrl] = useState(creator?.links?.donate ?? '')
+  const [tiktokUrl, setTiktokUrl] = useState(creator?.links?.tiktok ?? '')
+  const [discordUrl, setDiscordUrl] = useState(creator?.links?.discord ?? '')
+  const [websiteUrl, setWebsiteUrl] = useState(creator?.links?.website ?? '')
+  const [state, setState] = useState<
+    'idle' | 'saving' | 'failed' | 'refused' | 'taken' | 'cooldown'
+  >('idle')
 
   const cleanHandle = handle.trim().toLowerCase()
   useEffect(() => {
@@ -71,6 +77,15 @@ export function CreatorForm({
     return () => window.clearTimeout(timer)
   }, [cleanHandle, creator?.handle])
 
+  const cleanLinks = Object.fromEntries(
+    Object.entries({
+      donate: donateUrl.trim(),
+      tiktok: tiktokUrl.trim(),
+      discord: discordUrl.trim(),
+      website: websiteUrl.trim(),
+    }).filter(([, v]) => v.length > 0),
+  )
+
   const profile = CreatorProfile.safeParse({
     name,
     handle: cleanHandle || null,
@@ -82,6 +97,7 @@ export function CreatorForm({
     home,
     frame,
     pinned: creator?.pinned ?? null,
+    links: cleanLinks,
   })
 
   const rollRandomAvatar = () => {
@@ -118,6 +134,7 @@ export function CreatorForm({
       if (saved) onSaved(saved)
     } catch (error) {
       if (error instanceof SaveRejected && error.status === 409) setState('taken')
+      else if (error instanceof SaveRejected && error.status === 429) setState('cooldown')
       else setState(error instanceof SaveRejected && error.status === 422 ? 'refused' : 'failed')
     }
   }
@@ -269,9 +286,44 @@ export function CreatorForm({
           setBannerAssetId(null)
         }}
       />
-      {(state === 'failed' || state === 'refused' || state === 'taken') && (
+      <fieldset className="flex flex-col gap-2 rounded-lg border border-cream/15 bg-ink/70 p-3">
+        <legend className="px-1 font-display text-caption font-bold text-cream-dim">
+          {tc('social.profile.linksHeading')}
+        </legend>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <Input
+            type="url"
+            value={donateUrl}
+            placeholder={`${tc('social.profile.links.donate')} (https://...)`}
+            onChange={(e) => setDonateUrl(e.target.value)}
+          />
+          <Input
+            type="url"
+            value={tiktokUrl}
+            placeholder={`${tc('social.profile.links.tiktok')} (https://...)`}
+            onChange={(e) => setTiktokUrl(e.target.value)}
+          />
+          <Input
+            type="url"
+            value={discordUrl}
+            placeholder={`${tc('social.profile.links.discord')} (https://...)`}
+            onChange={(e) => setDiscordUrl(e.target.value)}
+          />
+          <Input
+            type="url"
+            value={websiteUrl}
+            placeholder={`${tc('social.profile.links.website')} (https://...)`}
+            onChange={(e) => setWebsiteUrl(e.target.value)}
+          />
+        </div>
+      </fieldset>
+      {(state === 'failed' || state === 'refused' || state === 'taken' || state === 'cooldown') && (
         <p role="alert" className="text-label font-bold text-onair">
-          {state === 'taken' ? tc('social.profile.handleStatus.taken') : t(`creator.form.${state}`)}
+          {state === 'taken'
+            ? tc('social.profile.handleStatus.taken')
+            : state === 'cooldown'
+              ? tc('social.profile.handleStatus.cooldown')
+              : t(`creator.form.${state}`)}
         </p>
       )}
       <Button

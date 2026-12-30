@@ -1,39 +1,40 @@
-import type { CreatorPage as Creator } from '@ep/contracts'
-import { normalizeLocale } from '@ep/i18n'
+import type { OwnCreator } from '@ep/contracts'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Redirect, useParams } from 'wouter'
 import { CreatorForm } from '../features/creators/CreatorForm.tsx'
 import { fetchOwnCreator } from '../features/creators/creatorsApi.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
-import { fetchCreatorByHandle } from '../features/social/socialApi.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { HeroBones } from '../ui/Bones.tsx'
 import { buttonClass, StageFrame } from '../ui/index.ts'
-import { NotFoundPage } from './NotFoundPage.tsx'
+import { CreatorPage } from './CreatorPage.tsx'
 
-/** `/me`: jump straight to the signed-in user's creator profile or let them claim their @handle in 1 step. */
+/**
+ * `/me`: zero-friction privacy-safe auto-provision + immediate redirect to canonical `/@handle`.
+ * Users get their own profile URL immediately (never leaking email prefix!) and can claim a custom handle for free.
+ */
 export function MyProfilePage() {
   const { t } = useTranslation('create')
   const { data: session, isPending } = useSession()
-  const [ownId, setOwnId] = useState<string | null | 'loading'>('loading')
+  const [own, setOwn] = useState<OwnCreator | 'loading'>('loading')
 
   useEffect(() => {
     if (isPending) return
     if (!session?.user) {
-      setOwnId(null)
+      setOwn(null)
       return
     }
     let active = true
-    fetchOwnCreator()
-      .then((own) => active && setOwnId(own?.id ?? null))
-      .catch(() => active && setOwnId(null))
+    fetchOwnCreator({ ensure: true })
+      .then((res) => active && setOwn(res))
+      .catch(() => active && setOwn(null))
     return () => {
       active = false
     }
   }, [session?.user, isPending])
 
-  if (isPending || ownId === 'loading') {
+  if (isPending || own === 'loading') {
     return (
       <StageFrame>
         <HeroBones label={t('creator.loading')} />
@@ -56,7 +57,8 @@ export function MyProfilePage() {
     )
   }
 
-  if (ownId) return <Redirect to={`/c/${ownId}`} replace />
+  if (own?.handle) return <Redirect to={`/@${own.handle}`} replace />
+  if (own?.id) return <Redirect to={`/c/${own.id}`} replace />
 
   return (
     <StageFrame>
@@ -67,42 +69,14 @@ export function MyProfilePage() {
           </h1>
           <p className="text-body text-cream-dim">{t('creator.form.hint')}</p>
         </header>
-        <CreatorForm creator={null} onSaved={(saved) => setOwnId(saved.id)} />
+        <CreatorForm creator={null} onSaved={(saved) => setOwn(saved)} />
       </div>
     </StageFrame>
   )
 }
 
-/** `/@:handle`: resolves a unique @username handle to the canonical CreatorProfile page. */
+/** `/@:handle`: renders CreatorPage directly so the canonical `/@handle` URL stays cleanly in the address bar! */
 export function HandleProfilePage() {
   const { handle } = useParams<{ handle: string }>()
-  const { t, i18n } = useTranslation('create')
-  const locale = normalizeLocale(i18n.language)
-  const [resolved, setResolved] = useState<Creator | 'loading' | 'missing'>('loading')
-
-  useEffect(() => {
-    if (!handle) {
-      setResolved('missing')
-      return
-    }
-    let active = true
-    setResolved('loading')
-    fetchCreatorByHandle(handle, locale).then(
-      (page) => active && setResolved(page),
-      () => active && setResolved('missing'),
-    )
-    return () => {
-      active = false
-    }
-  }, [handle, locale])
-
-  if (resolved === 'loading') {
-    return (
-      <StageFrame wide>
-        <HeroBones label={t('creator.loading')} />
-      </StageFrame>
-    )
-  }
-  if (resolved === 'missing') return <NotFoundPage />
-  return <Redirect to={`/c/${resolved.id}`} replace />
+  return <CreatorPage handleParam={handle} />
 }

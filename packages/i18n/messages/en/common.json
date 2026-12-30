@@ -564,6 +564,9 @@
         "button": "Filter",
         "title": "Detailed filters",
         "clear": "Clear filters",
+        "clearAllCta": "Clear all filters",
+        "createStyleCta": "Build this genre yourself (Studio / MCP)",
+        "emptyHint": "No stories match this exact filter combo yet. Clear filters or create your own world!",
         "resultsHeading": "Matching stories",
         "styleLabel": "Visual style",
         "formatLabel": "Format",
@@ -639,11 +642,81 @@
         "ok": "✓ Available — ready to claim!",
         "taken": "✗ Already taken. Try:",
         "reserved": "✗ Reserved handle. Try:",
-        "invalid": "Use lowercase a-z, 0-9, or _ (3–24 chars)"
+        "invalid": "Use lowercase a-z, 0-9, or _ (3–24 chars)",
+        "cooldown": "Handle was recently changed — you can change it again in 14 days"
+      },
+      "autoHandleBanner": "We assigned a privacy-safe handle @{{handle}} so your email stays private — claim your own @handle anytime for free!",
+      "claimHandleCta": "Claim @handle",
+      "copyLink": "Copy profile link",
+      "copiedLink": "Profile link copied!",
+      "stats": {
+        "stories": "Stories",
+        "following": "Following",
+        "followers": "Followers",
+        "engagement": "Plays & Hearts",
+        "plays": "Total plays",
+        "hearts": "Total hearts"
+      },
+      "badgesTitle": "Creator Badges",
+      "badgeCreator": "Verified Creator",
+      "badgeTrailblazer": "Worldbuilder",
+      "badgePopular": "Trending Creator",
+      "linksHeading": "Social & Support Links (optional)",
+      "links": {
+        "donate": "Support / Tip",
+        "tiktok": "TikTok",
+        "discord": "Discord",
+        "x": "X / Twitter",
+        "youtube": "YouTube",
+        "website": "Website"
+      },
+      "leavingModal": {
+        "title": "Leaving Excuse Podium",
+        "desc": "This link will take you to the external website below. Be careful with sites you don't recognize and never enter your password.",
+        "goBack": "Go back",
+        "visit": "Visit site"
+      },
+      "readMore": "Read more",
+      "showLess": "Show less",
+      "manageHome": "Manage home",
+      "manageHomeSections": {
+        "showLetters": "Fan mail box (Send a letter)",
+        "showPinned": "Pinned stories",
+        "showPopular": "Popular stories",
+        "showPosts": "Latest posts"
+      },
+      "letter": {
+        "cta": "Send a letter to {{name}}",
+        "modalTitle": "Letter to {{name}}",
+        "placeholder": "Write encouragement, a story request, or a note...",
+        "submit": "Send letter",
+        "sent": "Letter sent!",
+        "inboxHeading": "Fan mail ({{count}})",
+        "empty": "No letters yet",
+        "replyPlaceholder": "Write a reply...",
+        "replySubmit": "Reply",
+        "publicLabel": "Show publicly on profile"
+      },
+      "playlists": {
+        "heading": "All playlists",
+        "create": "Create playlist",
+        "titlePlaceholder": "e.g. Best Mystery Twists",
+        "public": "Public",
+        "private": "Private",
+        "pickStories": "Pick stories for this playlist",
+        "empty": "No playlists yet",
+        "itemsCount": "{{count}} stories"
+      },
+      "shorts": {
+        "heading": "Shorts & Viral Micro-Episodes",
+        "empty": "No short episodes (≤4 min) yet"
       },
       "tabs": {
+        "home": "Home",
         "stories": "Stories",
-        "posts": "Posts"
+        "playlists": "Playlists",
+        "posts": "Posts",
+        "shorts": "Shorts"
       }
     },
     "comments": {
@@ -683,7 +756,13 @@
       },
       "addImage": "Add photo (max 2)",
       "uploading": "Compressing...",
-      "attachStory": "Attach episode card (optional)",
+      "attachStory": "Attach episode",
+      "storyPickerTitle": "Attach an episode card",
+      "storyPickerSearch": "Search episodes...",
+      "storyPickerMine": "My stories",
+      "storyPickerCatalog": "All catalog",
+      "storyPickerClear": "No attachment",
+      "shareCopied": "Post link copied",
       "submit": "Post",
       "playCardCta": "Play →",
       "uploadFailed": "Image upload failed (PNG/JPG/WebP supported)",

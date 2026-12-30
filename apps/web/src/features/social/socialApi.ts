@@ -2,13 +2,18 @@ import {
   CommentListResponse,
   type CommentTargetKind,
   type CreateCommentRequest,
+  type CreateLetterRequest,
+  type CreatePlaylistRequest,
   type CreatePostRequest,
+  type CreatorLetterItem,
   CreatorPage,
+  type CreatorPlaylistItem,
   type CreatorPostItem,
   HandleCheckResponse,
   type Locale,
   NotificationListResponse,
   PostFeedResponse,
+  type ReplyLetterRequest,
   type SocialCommentItem,
   type SocialReportRequest,
 } from '@ep/contracts'
@@ -220,6 +225,86 @@ export async function reportSocialItem(body: SocialReportRequest): Promise<void>
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+}
+
+export async function fetchCreatorLetters(creatorId: string): Promise<CreatorLetterItem[]> {
+  const res = await fetch(`/api/creators/${encodeURIComponent(creatorId)}/letters`, {
+    credentials: 'include',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  const data = await readJson<{ letters: CreatorLetterItem[] }>(res)
+  return data.letters
+}
+
+export async function sendCreatorLetter(
+  creatorId: string,
+  body: CreateLetterRequest,
+): Promise<CreatorLetterItem> {
+  const res = await fetch(`/api/creators/${encodeURIComponent(creatorId)}/letters`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  const data = await readJson<{ letter: CreatorLetterItem }>(res)
+  return data.letter
+}
+
+export async function replyCreatorLetter(
+  letterId: string,
+  body: ReplyLetterRequest,
+): Promise<{ id: string; replyBody: string; repliedAt: string; isPublic: boolean }> {
+  const res = await fetch(`/api/creator-letters/${encodeURIComponent(letterId)}`, {
+    method: 'PATCH',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  return readJson(res)
+}
+
+export async function deleteCreatorLetter(letterId: string): Promise<void> {
+  const res = await fetch(`/api/creator-letters/${encodeURIComponent(letterId)}`, {
+    method: 'DELETE',
+    credentials: 'include',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+}
+
+export async function fetchCreatorPlaylists(creatorId: string): Promise<CreatorPlaylistItem[]> {
+  const res = await fetch(`/api/creators/${encodeURIComponent(creatorId)}/playlists`, {
+    credentials: 'include',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  const data = await readJson<{ playlists: CreatorPlaylistItem[] }>(res)
+  return data.playlists
+}
+
+export async function createCreatorPlaylist(
+  creatorId: string,
+  body: CreatePlaylistRequest,
+): Promise<CreatorPlaylistItem> {
+  const res = await fetch(`/api/creators/${encodeURIComponent(creatorId)}/playlists`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  const data = await readJson<{ playlist: CreatorPlaylistItem }>(res)
+  return data.playlist
+}
+
+export async function deleteCreatorPlaylist(playlistId: string): Promise<void> {
+  const res = await fetch(`/api/creator-playlists/${encodeURIComponent(playlistId)}`, {
+    method: 'DELETE',
+    credentials: 'include',
     signal: AbortSignal.timeout(TIMEOUT_MS),
   })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
