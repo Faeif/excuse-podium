@@ -44,6 +44,7 @@ export const CatalogCastMember = z
     titleTh: cleanSingleLineText(1, 60),
     titleEn: cleanSingleLineText(1, 60),
     assetId: AssetId,
+    visual: ActorVisual.optional(),
     personalityTh: cleanSingleLineText(4, 160),
     personalityEn: cleanSingleLineText(4, 160),
     speechStyleTh: cleanSingleLineText(4, 180),

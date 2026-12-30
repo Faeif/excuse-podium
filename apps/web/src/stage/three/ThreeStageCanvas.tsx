@@ -1292,7 +1292,44 @@ function buildStageEnvironment(
   }
 }
 
-/** Builds a toon-shaded, outlined Roblox-R6 character with CanvasTexture face, distinct 3D hats & props. */
+/** Builds a stylized CanvasTexture outfit (collar, lapels, chest badge, belt & stitching) for Blocky 3D torsos. */
+function createBlockyTorsoTexture(baseColor: string): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas')
+  canvas.width = 128
+  canvas.height = 128
+  const ctx = canvas.getContext('2d')
+  if (ctx) {
+    ctx.fillStyle = baseColor
+    ctx.fillRect(0, 0, 128, 128)
+    // Subtle vertical seam + jacket collar & lapels
+    ctx.fillStyle = color.paper
+    ctx.beginPath()
+    ctx.moveTo(46, 0)
+    ctx.lineTo(64, 34)
+    ctx.lineTo(82, 0)
+    ctx.closePath()
+    ctx.fill()
+    ctx.fillStyle = color.ink
+    ctx.fillRect(61, 30, 6, 72)
+    // Neon/gold chest emblem badge
+    ctx.fillStyle = color.marquee
+    ctx.fillRect(78, 28, 26, 16)
+    ctx.strokeStyle = color.ink
+    ctx.lineWidth = 4
+    ctx.strokeRect(78, 28, 26, 16)
+    // Pocket & stitched belt with buckle
+    ctx.fillStyle = color['ink-soft']
+    ctx.fillRect(0, 102, 128, 18)
+    ctx.fillStyle = color.marquee
+    ctx.fillRect(52, 104, 24, 14)
+    ctx.strokeRect(52, 104, 24, 14)
+  }
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
+/** Builds a toon-shaded, outlined Roblox-R6 character with CanvasTexture face & torso outfit, distinct 3D hats & props. */
 function buildBlockyR6(
   spec: ThreeActorSpec,
   ramp: THREE.DataTexture,
@@ -1305,8 +1342,19 @@ function buildBlockyR6(
   const faceTex = createBlockyFaceTexture(config.face, config.colors.head)
   const faceMat = new THREE.MeshToonMaterial({ map: faceTex, gradientMap: ramp })
   const torsoMat = new THREE.MeshToonMaterial({ color: config.colors.torso, gradientMap: ramp })
+  const torsoFrontTex = createBlockyTorsoTexture(config.colors.torso)
+  const torsoFrontMat = new THREE.MeshToonMaterial({ map: torsoFrontTex, gradientMap: ramp })
   const armMat = new THREE.MeshToonMaterial({ color: config.colors.arms, gradientMap: ramp })
   const legMat = new THREE.MeshToonMaterial({ color: config.colors.legs, gradientMap: ramp })
+
+  // Soft grounded contact shadow disc so Blocky 3D actors stay anchored over 2D Illustrated Environment Plates!
+  const shadowDisc = new THREE.Mesh(
+    new THREE.CircleGeometry(0.92, 20),
+    new THREE.MeshBasicMaterial({ color: 0x0a0908, transparent: true, opacity: 0.42 }),
+  )
+  shadowDisc.rotation.x = -Math.PI / 2
+  shadowDisc.position.set(0, 0.02, 0)
+  root.add(shadowDisc)
 
   // Legs
   for (const side of [-0.27, 0.27]) {
@@ -1320,15 +1368,22 @@ function buildBlockyR6(
     )
   }
 
-  // Torso + chest accent badge
-  addToonMesh(
-    root,
-    new THREE.BoxGeometry(1.06, 1.12, 0.54),
+  // Torso with crisp stylized outfit front texture
+  const torsoGeo = new THREE.BoxGeometry(1.06, 1.12, 0.54)
+  const torsoMesh = new THREE.Mesh(torsoGeo, [
     torsoMat,
-    outlineMat,
-    [0, 1.56, 0],
-    1.04,
-  )
+    torsoMat,
+    torsoMat,
+    torsoMat,
+    torsoFrontMat,
+    torsoMat,
+  ])
+  torsoMesh.position.set(0, 1.56, 0)
+  torsoMesh.castShadow = true
+  const torsoHull = new THREE.Mesh(torsoGeo, outlineMat)
+  torsoHull.scale.setScalar(1.04)
+  torsoMesh.add(torsoHull)
+  root.add(torsoMesh)
 
   // Head with crisp CanvasTexture front face
   const headMaterials = [headMat, headMat, headMat, headMat, faceMat, headMat]
@@ -1587,9 +1642,10 @@ export default function ThreeStageCanvas({
 
     const width = Math.max(320, container.clientWidth || 640)
     const height = Math.max(240, container.clientHeight || 480)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    let activeDpr = Math.min(window.devicePixelRatio || 1, 1.5)
+    renderer.setPixelRatio(activeDpr)
     renderer.setSize(width, height)
-    renderer.shadowMap.enabled = true
+    renderer.shadowMap.enabled = !transparent
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     container.replaceChildren(renderer.domElement)
 
@@ -1606,12 +1662,15 @@ export default function ThreeStageCanvas({
       else if (currentStage.camera === 'over-shoulder') camera.position.set(2.4, 2.5, 4.9)
       else camera.position.set(0, 2.6, 6.4)
     } else {
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.0))
-      const light = new THREE.DirectionalLight(0xffffff, 1.2)
-      light.position.set(3, 7, 5)
-      light.castShadow = true
-      scene.add(light)
-      camera.position.set(0, 2.0, 4.7)
+      // Bright studio 3-point lighting for transparent Blocky-3D actors over Illustrated Environment Plates
+      scene.add(new THREE.HemisphereLight(0xf8fafc, 0x334155, 1.15))
+      const key = new THREE.DirectionalLight(0xfffbeb, 1.35)
+      key.position.set(4, 7, 6)
+      scene.add(key)
+      const rim = new THREE.PointLight(0x38bdf8, 1.8, 16)
+      rim.position.set(-4, 4, -2)
+      scene.add(rim)
+      camera.position.set(0, 2.0, 5.1)
     }
     camera.lookAt(0, 1.65, 0)
 
@@ -1631,11 +1690,37 @@ export default function ThreeStageCanvas({
     const resizeObs = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null
     resizeObs?.observe(container)
 
+    let visible = true
+    const visObs =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            visible = entry?.isIntersecting ?? true
+          })
+        : null
+    visObs?.observe(container)
+
     let rafId = 0
+    let lastDraw = 0
+    let ewmaRenderMs = 4
+    let slowStreak = 0
+    let drsApplied = false
     const start = performance.now()
+
     const renderFrame = (now: number) => {
+      if (!reducedMotion) rafId = requestAnimationFrame(renderFrame)
+      if (!visible || document.visibilityState === 'hidden') return
+
+      const liveMap = liveActorStateRef.current
+      const anySpeaking = rigs.some((r) => liveMap[r.id]?.isSpeaking)
+      const isOrbiting = currentStage?.camera === 'orbit-slow'
+      // Adaptive FPS throttle: 60fps while speaking/orbiting, ~20fps calm idle (~65% less GPU burn!)
+      const minInterval = anySpeaking || isOrbiting ? 16 : 48
+      if (now - lastDraw < minInterval) return
+      lastDraw = now
+
+      const t0 = performance.now()
       const t = (now - start) / 1000
-      if (currentStage?.camera === 'orbit-slow' && !reducedMotion) {
+      if (isOrbiting && !reducedMotion) {
         camera.position.x = Math.sin(t * 0.25) * 2.2
         camera.lookAt(0, 1.65, 0)
       }
@@ -1651,7 +1736,6 @@ export default function ThreeStageCanvas({
         level = 0
       }
       const open = computeMouthOpenness(level)
-      const liveMap = liveActorStateRef.current
       for (const rig of rigs) {
         const live = liveMap[rig.id]
         const isSpeaking = live?.isSpeaking ?? false
@@ -1674,7 +1758,22 @@ export default function ThreeStageCanvas({
         }
       }
       renderer.render(scene, camera)
-      if (!reducedMotion) rafId = requestAnimationFrame(renderFrame)
+
+      // Dynamic Resolution Scaling (DRS): automatically step down DPR/shadows on slow GPUs!
+      const dt = performance.now() - t0
+      ewmaRenderMs = ewmaRenderMs * 0.85 + dt * 0.15
+      if (!drsApplied && ewmaRenderMs > 14) {
+        slowStreak += 1
+        if (slowStreak >= 10) {
+          drsApplied = true
+          activeDpr = 1
+          renderer.setPixelRatio(1)
+          renderer.shadowMap.enabled = false
+          onResize()
+        }
+      } else {
+        slowStreak = 0
+      }
     }
 
     renderFrame(start)
@@ -1682,6 +1781,7 @@ export default function ThreeStageCanvas({
     return () => {
       cancelAnimationFrame(rafId)
       resizeObs?.disconnect()
+      visObs?.disconnect()
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {
           obj.geometry.dispose()

@@ -1,6 +1,8 @@
 import { assetUrl, hasAsset } from '@ep/assets'
+import type { ActorVisual } from '@ep/contracts'
 import type { ReactNode } from 'react'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
+import { ActorAvatar } from '../../stage/renderers/ActorAvatar.tsx'
 
 /** Every page about one story: its cover stays on the left while the rest is read. */
 export function StoryColumns({ cover, children }: { cover: ReactNode; children: ReactNode }) {
@@ -36,20 +38,23 @@ export function StoryCover({ backdrop, portrait }: { backdrop: string; portrait?
 interface CastCardProps {
   name: string
   portrait: string
+  visual?: ActorVisual | undefined
   title?: string
   about: string
   line?: string
 }
 
-export function CastCard({ name, portrait, title, about, line }: CastCardProps) {
+export function CastCard({ name, portrait, visual, title, about, line }: CastCardProps) {
+  const showCustom = Boolean(visual && visual.kind !== 'portrait')
   return (
     <li className="flex gap-4 rounded-card border-2 border-cream/15 bg-ink-soft p-4">
-      {hasAsset(portrait) && (
-        <img
-          src={assetUrl(portrait, 256)}
-          alt=""
-          loading="lazy"
-          className="size-24 shrink-0 rounded-md bg-ink object-contain"
+      {(showCustom || hasAsset(portrait)) && (
+        <ActorAvatar
+          visual={visual}
+          portrait={portrait}
+          avatar
+          size={256}
+          className="size-24 shrink-0 rounded-md bg-ink object-contain p-1"
         />
       )}
       <div className="flex min-w-0 flex-col gap-1">

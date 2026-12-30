@@ -314,6 +314,13 @@ server {
     add_header Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; frame-ancestors 'self'" always;
   }
 
+  # Isolated sandbox for custom 2D actor rigs, interactive minigames, and in-story devices (must allow same-origin iframe embedding without X-Frame-Options: DENY).
+  location = /sandbox-box.html {
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; frame-ancestors 'self'" always;
+  }
+
   # Never long-cache the Service Worker, manifest, or offline fallback so deployments take effect cleanly.
   location = /sw.js {
     add_header Cache-Control "no-cache, no-store, must-revalidate" always;

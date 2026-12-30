@@ -22,6 +22,24 @@ describe('Wave 5 Eval Harness, Capabilities & Sandbox Budget Gates', () => {
     expect(html).toContain('mouth:')
   })
 
+  it('allows same-origin framing of /sandbox-box.html in Dockerfile and forbids shadowBlur in Stickman2DRenderer', () => {
+    const dockerfile = readFileSync(
+      resolve(import.meta.dirname, '../../../apps/web/Dockerfile'),
+      'utf8',
+    )
+    const blockMatch = dockerfile.match(/location\s*=\s*\/sandbox-box\.html\s*\{([^}]+)\}/)
+    expect(blockMatch, 'Dockerfile must configure location = /sandbox-box.html').toBeTruthy()
+    const block = blockMatch?.[1] ?? ''
+    expect(block).toContain("frame-ancestors 'self'")
+    expect(block).not.toContain('X-Frame-Options')
+
+    const stickman = readFileSync(
+      resolve(import.meta.dirname, '../../../apps/web/src/stage/renderers/Stickman2DRenderer.tsx'),
+      'utf8',
+    )
+    expect(stickman).not.toMatch(/ctx\.shadowBlur\s*=/)
+  })
+
   it('extracts accurate zero-mock storyCapabilities badges from real schema fields', () => {
     const story = CreatedStory.parse({
       locale: 'en',

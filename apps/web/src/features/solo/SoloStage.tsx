@@ -21,6 +21,8 @@ import { useStageSounds } from '../../stage/effects/useStageSounds.ts'
 import { HeldUp } from '../../stage/HeldUp.tsx'
 import { PlacePicture } from '../../stage/PlacePicture.tsx'
 import { posed } from '../../stage/posed.ts'
+import { plateForStagePreset } from '../../stage/renderers/stagePlates.ts'
+import { SandboxHost } from '../../stage/SandboxHost.tsx'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import type { OnStage } from '../../stage/standing.ts'
 import { StoryThemeProvider } from '../../stage/theme/StoryThemeProvider.tsx'
@@ -110,6 +112,15 @@ export function SoloStage({
   const sound = sceneSoundOf(place.backdrop)
   const shadow = direction?.shots?.includes('shade') && nextSpeaker(turn, beat)
   const stage3d = place.stageVisual?.kind === 'stage-3d' ? place.stageVisual : undefined
+  const stage2d = place.stageVisual?.kind === 'stage-2d' ? place.stageVisual : undefined
+  const stage2dCode = stage2d
+    ? (turn.rigs?.find((r) => r.id === stage2d.effectId)?.code ??
+      turn.effects?.find((e) => e.id === stage2d.effectId)?.code)
+    : undefined
+  const plateBackdrop = stage3d ? plateForStagePreset(stage3d.preset) : undefined
+  const effectiveBackdrop =
+    plateBackdrop ?? (hasAsset(place.backdrop) ? (place.backdrop as AssetId) : undefined)
+  const useFullThreeWorld = Boolean(stage3d && stage3d.camera === 'orbit-slow')
   const blockyActors = present.flatMap(({ id }, idx, arr) => {
     const member = turn.cast.find((one) => one.id === id)
     if (member?.visual?.kind !== 'blocky-3d') return []
@@ -126,50 +137,88 @@ export function SoloStage({
       },
     ]
   })
-  const needsThree = Boolean(stage3d) || blockyActors.length > 0
+  const needsThree = useFullThreeWorld || blockyActors.length > 0
+  const activePose = speaker?.who ? (poses[speaker.who] ?? speaker.pose ?? 'neutral') : 'neutral'
+  const cameraScale =
+    activePose === 'shocked-rage'
+      ? 1.06
+      : stage3d?.camera === 'dramatic-low'
+        ? 1.04
+        : stage3d?.camera === 'over-shoulder'
+          ? 1.03
+          : 1.01
+  const isBrightStage = Boolean(stage3d || stage2dCode)
   return (
     <StoryThemeProvider theme={turn.theme} className="min-h-dvh">
       <main
         ref={stage}
         className="relative isolate flex min-h-dvh flex-col overflow-clip bg-ink text-cream"
       >
-        {needsThree ? (
+        {stage2dCode ? (
+          <div className="pointer-events-none absolute inset-0 -z-20" data-stage="view">
+            <SandboxHost
+              mode="actor"
+              title={place.name}
+              code={stage2dCode}
+              width={1280}
+              height={720}
+              liveState={{
+                pose: activePose,
+                speaking: isSpeaking,
+              }}
+              className="size-full"
+            />
+          </div>
+        ) : useFullThreeWorld ? (
           <div className="absolute inset-0 -z-20" data-stage="view">
             <LazyThreeStage
               stageVisual={stage3d}
               actors={blockyActors}
               getVoiceRmsLevel={getVoiceRmsLevel}
-              transparent={!stage3d}
+              transparent={false}
             />
           </div>
         ) : (
-          hasAsset(place.backdrop) && (
-            <motion.div
-              key={place.backdrop}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="@container-size absolute inset-0 -z-20"
-              data-stage="view"
-            >
-              <PlacePicture
-                backdrop={place.backdrop as AssetId}
-                things={place.things}
-                className={`animate-drift transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
-              />
-            </motion.div>
-          )
+          <>
+            {effectiveBackdrop && (
+              <motion.div
+                key={effectiveBackdrop}
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: cameraScale }}
+                transition={{ duration: 0.55, ease: 'easeOut' }}
+                className="@container-size absolute inset-0 -z-20"
+                data-stage="view"
+              >
+                <PlacePicture
+                  backdrop={effectiveBackdrop}
+                  things={place.things}
+                  className={`animate-drift transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
+                />
+              </motion.div>
+            )}
+            {needsThree && (
+              <div className="pointer-events-none absolute inset-0 -z-15" data-stage="view">
+                <LazyThreeStage
+                  stageVisual={undefined}
+                  actors={blockyActors}
+                  getVoiceRmsLevel={getVoiceRmsLevel}
+                  transparent
+                />
+              </div>
+            )}
+          </>
         )}
         {effects === 'full' && <Air place={sound} mood={mood} />}
         <div
           className={
-            needsThree
+            isBrightStage
               ? 'absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent'
               : 'absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent'
           }
         />
         <div
           className={
-            needsThree
+            isBrightStage
               ? 'absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink/45 to-transparent'
               : 'absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent'
           }

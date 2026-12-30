@@ -66,6 +66,22 @@ export interface ConnectorRouteDeps {
 
 type Limits = (user: string) => Promise<PlanLimits>
 
+/**
+ * Per-story_id in-process write queue executed BEFORE acquiring a pg.Pool connection.
+ * Prevents parallel MCP tool bursts on the same story from starving pg.Pool(max=5) on FOR UPDATE locks.
+ */
+const storyWriteQueues = new Map<string, Promise<unknown>>()
+
+function enqueueStoryWrite<T>(storyId: string, run: () => Promise<T>): Promise<T> {
+  const prev = storyWriteQueues.get(storyId) ?? Promise.resolve()
+  const next = prev.catch(() => undefined).then(run)
+  const settled = next.finally(() => {
+    if (storyWriteQueues.get(storyId) === settled) storyWriteQueues.delete(storyId)
+  })
+  storyWriteQueues.set(storyId, settled)
+  return next
+}
+
 function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): StoryDesk {
   const asUser = <T>(run: (db: PoolClient) => Promise<T>) => withUserScope(pool, user, run)
   // In one transaction with the change itself: a change that fails is not counted.
@@ -101,14 +117,15 @@ function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): 
         throw error
       })
     },
-    change: async (id, change) => {
-      const { connectorEdits } = await limitsOf(user)
-      return asUser(async (db) => {
-        const result = await changeStory(db, user, id, change)
-        if (result?.ok) await count(db, connectorEdits)
-        return result
-      })
-    },
+    change: (id, change) =>
+      enqueueStoryWrite(`${user}:${id}`, async () => {
+        const { connectorEdits } = await limitsOf(user)
+        return asUser(async (db) => {
+          const result = await changeStory(db, user, id, change)
+          if (result?.ok) await count(db, connectorEdits)
+          return result
+        })
+      }),
     shelf: async () => shelfWith(await asUser((db) => listOwnThings(db, user))),
     linkTo: (id) => `${origin}/create/${id}`,
     saveTranslation: ({ storyId, targetLocale, title, tagline, payload, status }) =>

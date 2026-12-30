@@ -53,7 +53,7 @@ export function Earshot({ near, whispering }: { near: readonly Person[]; whisper
             }}
             className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill border-2 border-dashed border-ink bg-cream-warm py-0.5 pr-2.5 pl-1 text-ink shadow-offset-marquee transition-[translate,background-color] duration-fast hover:-translate-y-0.5 hover:bg-marquee focus-visible:outline-3 focus-visible:outline-marquee"
           >
-            <Face name={one.name} portrait={one.portrait} size="size-7" />
+            <Face name={one.name} portrait={one.portrait} visual={one.visual} size="size-7" />
             <span className="max-w-36 truncate font-bold">{one.name}</span>
             <BetMark bet={state.bets?.[one.id]} />
           </motion.button>
@@ -62,7 +62,7 @@ export function Earshot({ near, whispering }: { near: readonly Person[]; whisper
             key={one.id}
             className="flex items-center gap-1.5 rounded-pill border-2 border-ink bg-cream py-0.5 pr-2.5 pl-1 text-ink shadow-note"
           >
-            <Face name={one.name} portrait={one.portrait} size="size-6" />
+            <Face name={one.name} portrait={one.portrait} visual={one.visual} size="size-6" />
             <span className="max-w-36 truncate font-bold">{one.name}</span>
             <BetMark bet={state.bets?.[one.id]} />
           </span>

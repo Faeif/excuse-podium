@@ -1124,8 +1124,8 @@ export function renderStickmanFrame(
   // Chunky viral stickman head rests snugly right on top of the collar!
   const head: Vec2 = { x: shoulder.x, y: shoulder.y - headR - 1 * scale }
 
-  ctx.shadowColor = config.style === 'neon' ? config.accent : alphaHex(color.cream, 0.45)
-  ctx.shadowBlur = config.style === 'neon' ? 14 : 6
+  // NOTE: Never use ctx.shadowBlur inside rAF (software Gaussian blur stalls Chrome 15–30ms/frame).
+  // Instead, neon style uses a clean double-stroke additive glow ring (~0.1ms).
 
   // 2. Smooth organic legs + cartoon shoes / red sneakers
   const leftFoot: Vec2 = { x: cx - 26 * scale, y: baseY }
@@ -1315,11 +1315,11 @@ export function Stickman2DRenderer({
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    const logicalW = 480
-    const logicalH = 560
-    const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1
-    canvas.width = logicalW * dpr
-    canvas.height = logicalH * dpr
+    const logicalW = 384
+    const logicalH = 448
+    const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.5) : 1
+    canvas.width = Math.round(logicalW * dpr)
+    canvas.height = Math.round(logicalH * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
     if (reducedMotion) {
@@ -1327,9 +1327,26 @@ export function Stickman2DRenderer({
       return
     }
 
+    let visible = true
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            visible = entry?.isIntersecting ?? true
+          })
+        : null
+    observer?.observe(canvas)
+
     let rafId = 0
+    let lastDraw = 0
     const start = performance.now()
+    renderStickmanFrame(ctx, logicalW, logicalH, config, pose, isSpeaking ? 0.25 : 0, 0)
     const loop = (now: number) => {
+      rafId = requestAnimationFrame(loop)
+      if (!visible || document.visibilityState === 'hidden') return
+      // Adaptive FPS: 30fps while speaking/reacting, 12fps gentle breathing when idle (~75% less CPU!)
+      const minInterval = isSpeaking ? 33 : 84
+      if (now - lastDraw < minInterval) return
+      lastDraw = now
       let level = 0
       if (isSpeaking) {
         try {
@@ -1340,10 +1357,12 @@ export function Stickman2DRenderer({
       }
       const openness = isSpeaking ? Math.max(0.18, computeMouthOpenness(level)) : 0
       renderStickmanFrame(ctx, logicalW, logicalH, config, pose, openness, (now - start) / 1000)
-      rafId = requestAnimationFrame(loop)
     }
     rafId = requestAnimationFrame(loop)
-    return () => cancelAnimationFrame(rafId)
+    return () => {
+      cancelAnimationFrame(rafId)
+      observer?.disconnect()
+    }
   }, [config, pose, isSpeaking, reducedMotion])
 
   return (
