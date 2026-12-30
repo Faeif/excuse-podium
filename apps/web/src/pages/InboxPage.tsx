@@ -2,11 +2,21 @@ import { assetUrl, hasAsset } from '@ep/assets'
 import type {
   CatalogSummaryItem,
   CharacterMemoryItem,
+  CharacterMessageItem,
   CharacterThread,
   InboxQuotaStatus,
 } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
-import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import {
+  type FormEvent,
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
@@ -21,6 +31,7 @@ import {
   InboxReplyError,
   replyInbox,
   startInboxThread,
+  updateInboxPersona,
 } from '../features/solo/extrasApi.ts'
 import { useListen } from '../features/studio/useListen.ts'
 import { VoicePicker } from '../features/studio/VoicePicker.tsx'
@@ -31,9 +42,13 @@ import { plateForStagePreset } from '../stage/renderers/stagePlates.ts'
 import { RowBones } from '../ui/Bones.tsx'
 import { Button, buttonClass } from '../ui/Button.tsx'
 import {
+  IconArrowDown,
   IconChat,
+  IconCheck,
+  IconChevron,
   IconCoin,
   IconDots,
+  IconFilm,
   IconPanelRight,
   IconPlus,
   IconSearch,
@@ -41,8 +56,8 @@ import {
   IconSpark,
   IconTrash,
   IconVolume,
+  IconX,
 } from '../ui/ExploreIcons.tsx'
-import { Input } from '../ui/Field.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
 import { noteCoinsSpent } from '../voice/useCoinWallet.ts'
@@ -52,8 +67,6 @@ type InboxState =
   | { status: 'signedOut' }
   | { status: 'failed' }
   | { status: 'ready'; threads: CharacterThread[]; quota?: InboxQuotaStatus }
-
-type ChatMode = 'scene' | 'dm'
 
 const VOICE_PREF_KEY = 'ep:inbox-voices'
 
@@ -85,30 +98,17 @@ function isToday(iso: string): boolean {
   )
 }
 
-/** Splits `(narration)` or `*action*` segments from spoken dialogue in Scene-RP mode. */
-function parseSceneSegments(
-  body: string,
-): { id: string; kind: 'action' | 'speech'; text: string }[] {
-  const parts = body.split(/(\([^)]+\)|\*[^*]+\*)/g).filter((s) => s.trim().length > 0)
-  if (parts.length === 0) return [{ id: '0', kind: 'speech', text: body }]
-  let offset = 0
-  return parts.map((segment) => {
-    const trimmed = segment.trim()
-    const id = `${offset}:${trimmed.slice(0, 12)}`
-    offset += segment.length
-    if (
-      (trimmed.startsWith('(') && trimmed.endsWith(')')) ||
-      (trimmed.startsWith('*') && trimmed.endsWith('*'))
-    ) {
-      return { id, kind: 'action', text: trimmed.slice(1, -1).trim() }
-    }
-    return { id, kind: 'speech', text: trimmed }
-  })
+function formatClock(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime()) || d.getTime() === 0) return ''
+  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 }
 
+/** World-class full-viewport Private DM Messenger (Mobile Master-Detail + Edge-to-Edge Desktop). */
 export function InboxPage() {
   const { t, i18n } = useTranslation('solo')
   const locale = normalizeLocale(i18n.language)
+  const reducedMotion = useReducedMotion()
   const [params, setParams] = useSearchParams()
   const requestedStory = params.get('story')
   const { catalog } = useCatalog()
@@ -116,12 +116,16 @@ export function InboxPage() {
 
   const [state, setState] = useState<InboxState>({ status: 'loading' })
   const [activeStory, setActiveStory] = useState<string | null>(requestedStory)
-  const [mode, setMode] = useState<ChatMode>('scene')
-  const [showInspector, setShowInspector] = useState(true)
+  const [mobileShowThread, setMobileShowThread] = useState(Boolean(requestedStory))
+  const [showInspector, setShowInspector] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1280 : false,
+  )
   const [search, setSearch] = useState('')
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
+  const [optimisticText, setOptimisticText] = useState<string | null>(null)
   const [sendError, setSendError] = useState<'generic' | 'coins' | null>(null)
+  const [autoMemoryToast, setAutoMemoryToast] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [addModalOpen, setAddModalOpen] = useState(false)
   const [voiceModalOpen, setVoiceModalOpen] = useState(false)
@@ -129,7 +133,14 @@ export function InboxPage() {
   const [voicePrefs, setVoicePrefs] = useState<Record<string, string>>(readVoicePrefs)
   const [memories, setMemories] = useState<CharacterMemoryItem[]>([])
   const [memoryDraft, setMemoryDraft] = useState('')
+  const [personaDraft, setPersonaDraft] = useState('')
+  const [personaSaved, setPersonaSaved] = useState(false)
+  const [showScrollDown, setShowScrollDown] = useState(false)
+  const [activeBubbleMenu, setActiveBubbleMenu] = useState<string | null>(null)
+
+  const scrollContainerRef = useRef<HTMLDivElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: attempt retries load
   useEffect(() => {
@@ -148,6 +159,7 @@ export function InboxPage() {
             if (cur && res.threads.some((th) => th.story === cur)) return cur
             return res.threads[0]?.story ?? null
           })
+          if (requestedStory) setMobileShowThread(true)
         }
       },
       () => active && setState({ status: 'failed' }),
@@ -165,6 +177,13 @@ export function InboxPage() {
   )
 
   const selectedStoryId = selected?.story ?? null
+  const selectedPersona = selected?.playerPersona ?? ''
+  useEffect(() => {
+    if (!selectedStoryId) return
+    setPersonaDraft(selectedPersona)
+    setPersonaSaved(false)
+  }, [selectedStoryId, selectedPersona])
+
   useEffect(() => {
     if (!selectedStoryId) {
       setMemories([])
@@ -181,12 +200,51 @@ export function InboxPage() {
     }
   }, [selectedStoryId])
 
+  const scrollToBottom = useCallback(
+    (instant = false) => {
+      endRef.current?.scrollIntoView({
+        behavior: instant || reducedMotion ? 'auto' : 'smooth',
+        block: 'end',
+      })
+    },
+    [reducedMotion],
+  )
+
+  const scrollSignal = selected
+    ? `${selected.story}:${selected.messages.length}:${optimisticText ? 1 : 0}:${sending ? 1 : 0}`
+    : ''
+  useEffect(() => {
+    if (!scrollSignal) return
+    scrollToBottom()
+  }, [scrollSignal, scrollToBottom])
+
+  const onMessagesScroll = () => {
+    const el = scrollContainerRef.current
+    if (!el) return
+    const dist = el.scrollHeight - el.scrollTop - el.clientHeight
+    setShowScrollDown(dist > 140)
+  }
+
+  // Auto-grow composer textarea up to 4 lines.
+  const draftLen = draft.length
+  useEffect(() => {
+    const el = textareaRef.current
+    if (!el || draftLen < 0) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.min(el.scrollHeight, 120)}px`
+  }, [draftLen])
+
   async function onAddMemory(kind: 'memory' | 'pin', rawContent: string) {
     const content = rawContent.trim().slice(0, 200)
     if (!selected || !content) return
-    const created = await addInboxMemory(selected.story, { kind, content })
+    const created = await addInboxMemory(selected.story, {
+      kind,
+      content,
+      visibility: kind === 'pin' ? 'shared' : 'private',
+    })
     setMemories((prev) => [created, ...prev])
     if (kind === 'memory') setMemoryDraft('')
+    setActiveBubbleMenu(null)
   }
 
   async function onDeleteMemory(memoryId: string) {
@@ -195,11 +253,22 @@ export function InboxPage() {
     setMemories((prev) => prev.filter((m) => m.id !== memoryId))
   }
 
-  const scrollSignal = selected ? `${selected.story}:${selected.messages.length}` : ''
-  useEffect(() => {
-    if (!scrollSignal) return
-    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [scrollSignal])
+  async function onSavePersona() {
+    if (!selected) return
+    const saved = await updateInboxPersona(selected.story, personaDraft)
+    setState((prev) =>
+      prev.status !== 'ready'
+        ? prev
+        : {
+            ...prev,
+            threads: prev.threads.map((item) =>
+              item.story === selected.story ? { ...item, playerPersona: saved } : item,
+            ),
+          },
+    )
+    setPersonaSaved(true)
+    setTimeout(() => setPersonaSaved(false), 2000)
+  }
 
   const filteredThreads = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -218,8 +287,10 @@ export function InboxPage() {
   function selectThread(storyId: string) {
     stop()
     setActiveStory(storyId)
+    setMobileShowThread(true)
     setMenuStoryId(null)
     setSendError(null)
+    setActiveBubbleMenu(null)
     setParams({ story: storyId }, { replace: true })
   }
 
@@ -228,11 +299,14 @@ export function InboxPage() {
     if (!selected || !text || sending) return
     setSending(true)
     setSendError(null)
+    setOptimisticText(text)
+    setDraft('')
     try {
       const playerName = readSavedPlayerName()
       const res = await replyInbox(selected.story, {
         locale,
         text,
+        channel: 'dm',
         ...(playerName && { playerName }),
       })
       setState((prev) =>
@@ -246,772 +320,993 @@ export function InboxPage() {
               quota: res.quota ?? prev.quota,
             },
       )
-      setDraft('')
+      const addedMems = res.newMemories ?? []
+      if (addedMems.length > 0) {
+        setMemories((prev) => [...addedMems, ...prev])
+        const newest = addedMems[0]
+        if (newest) {
+          setAutoMemoryToast(newest.content)
+          setTimeout(() => setAutoMemoryToast(null), 4200)
+        }
+      }
       noteCoinsSpent()
     } catch (error) {
+      setDraft(text)
       if (error instanceof InboxReplyError && error.status === 402) {
         setSendError('coins')
       } else {
         setSendError('generic')
       }
     } finally {
+      setOptimisticText(null)
       setSending(false)
     }
   }
 
-  async function onSubmit(event: FormEvent) {
+  function onReplySubmit(event: FormEvent) {
     event.preventDefault()
-    await sendText(draft)
+    void sendText(draft)
   }
 
-  async function onStartCharacter(item: CatalogSummaryItem) {
-    const res = await startInboxThread(item.id, { locale })
-    if (res === 'signedOut') {
-      setState({ status: 'signedOut' })
-      return
+  function onComposerKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault()
+      void sendText(draft)
     }
-    setState((prev) => {
-      if (prev.status !== 'ready') return prev
-      const rest = prev.threads.filter((th) => th.story !== res.thread.story)
-      return {
-        status: 'ready',
-        threads: [res.thread, ...rest],
-        quota: res.quota ?? prev.quota,
-      }
-    })
-    setAddModalOpen(false)
-    selectThread(res.thread.story)
+  }
+
+  async function onStartDirectChat(item: CatalogSummaryItem) {
+    try {
+      const res = await startInboxThread(item.id, { locale })
+      if (res === 'signedOut') return
+      setState((prev) => {
+        if (prev.status !== 'ready') return prev
+        const exists = prev.threads.some((th) => th.story === res.thread.story)
+        const nextThreads = exists
+          ? prev.threads.map((th) => (th.story === res.thread.story ? res.thread : th))
+          : [res.thread, ...prev.threads]
+        return {
+          status: 'ready',
+          threads: nextThreads,
+          quota: res.quota ?? prev.quota,
+        }
+      })
+      setActiveStory(res.thread.story)
+      setMobileShowThread(true)
+      setParams({ story: res.thread.story }, { replace: true })
+      setAddModalOpen(false)
+    } catch {
+      // keep modal open for retry
+    }
   }
 
   async function onDeleteOrReset(storyId: string, resetOnly: boolean) {
     setMenuStoryId(null)
-    await deleteInboxThread(storyId, { resetOnly })
-    if (resetOnly) {
-      setAttempt((n) => n + 1)
-      return
-    }
-    setState((prev) => {
-      if (prev.status !== 'ready') return prev
-      const remaining = prev.threads.filter((th) => th.story !== storyId)
-      if (activeStory === storyId) {
-        setActiveStory(remaining[0]?.story ?? null)
+    try {
+      await deleteInboxThread(storyId, { resetOnly, ...(resetOnly ? { channel: 'dm' } : {}) })
+      const refreshed = await fetchInbox(locale)
+      if (refreshed === 'signedOut') return
+      setState({ status: 'ready', threads: refreshed.threads, quota: refreshed.quota })
+      if (!resetOnly && activeStory === storyId) {
+        const next = refreshed.threads[0]?.story ?? null
+        setActiveStory(next)
+        setMobileShowThread(Boolean(next))
+        if (next) setParams({ story: next }, { replace: true })
+        else setParams({}, { replace: true })
       }
-      return { ...prev, threads: remaining }
-    })
-  }
-
-  function speakMessage(msgId: string, body: string) {
-    if (!selected) return
-    if (heard?.key === msgId && heard.status === 'speaking') {
-      stop()
-      return
+    } catch {
+      // ignore transient error
     }
-    const chosenVoice = voicePrefs[selected.story]
-    void listen(msgId, {
-      locale,
-      say: body.slice(0, 220),
-      who: {
-        portrait: selected.portrait,
-        ...(chosenVoice ? { voice: chosenVoice } : {}),
-      },
-    })
   }
 
-  const plateBackdrop = selected
-    ? (plateForStagePreset(selected.stagePreset) ??
-      (hasAsset(selected.backdrop) ? selected.backdrop : undefined))
-    : undefined
-
-  const isQuestion = Boolean(selected?.messages.at(-1)?.body.includes('?'))
-  const quickReplies = selected
-    ? isQuestion
+  const quickReplies = useMemo(() => {
+    if (!selected) return []
+    const lastChar = [...selected.messages].reverse().find((m) => m.sender === 'character')
+    const isQuestion = Boolean(lastChar?.body.includes('?') || lastChar?.body.includes('？'))
+    return isQuestion
       ? [t('inbox.quickQuestion1'), t('inbox.quickQuestion2'), t('inbox.quickQuestion3')]
       : [t('inbox.quickDefault1'), t('inbox.quickDefault2'), t('inbox.quickDefault3')]
-    : []
+  }, [selected, t])
 
-  const freeRemaining = quota ? Math.max(0, quota.freeLimit - quota.freeUsed) : null
-  const bondLevel = selected ? Math.min(5, 1 + Math.floor(selected.messages.length / 4)) : 1
-  const bondProgressPct = selected ? Math.min(100, ((selected.messages.length % 4) / 4) * 100) : 0
+  const bondLevel = selected ? Math.min(10, 1 + Math.floor(selected.messages.length / 4)) : 1
+  const bondProgress = selected ? ((selected.messages.length % 4) / 4) * 100 : 0
+  const freeLeft = quota ? Math.max(0, quota.freeLimit - quota.freeUsed) : null
+
+  const displayMessages: CharacterMessageItem[] = useMemo(() => {
+    if (!selected) return []
+    if (!optimisticText) return selected.messages
+    return [
+      ...selected.messages,
+      {
+        id: 'optimistic-msg',
+        sender: 'player',
+        body: optimisticText,
+        createdAt: new Date().toISOString(),
+        channel: 'dm',
+        speakerKind: 'player',
+      },
+    ]
+  }, [selected, optimisticText])
+
+  if (state.status === 'loading') {
+    return (
+      <StageFrame wide>
+        <div className="py-6">
+          <RowBones label={t('inbox.title')} count={4} className="grid gap-3" />
+        </div>
+      </StageFrame>
+    )
+  }
+
+  if (state.status === 'signedOut') {
+    return (
+      <StageFrame wide>
+        <div className="flex flex-col items-center gap-4 rounded-card border-2 border-cream/15 bg-ink-soft p-10 text-center">
+          <Sticker id="sticker.sparkles" size="lg" />
+          <p className="font-display text-lead font-bold text-cream">{t('inbox.signIn')}</p>
+          <Link href={loginPath('/inbox')} className={buttonClass('primary', 'lg')}>
+            {t('inbox.signInCta')}
+          </Link>
+        </div>
+      </StageFrame>
+    )
+  }
+
+  if (state.status === 'failed') {
+    return (
+      <StageFrame wide>
+        <div role="alert" className="flex flex-col items-center gap-4 py-12 text-center">
+          <p className="text-lead text-cream">{t('failed')}</p>
+          <Button onClick={() => setAttempt((n) => n + 1)}>{t('retry')}</Button>
+        </div>
+      </StageFrame>
+    )
+  }
+
+  const activeVoice = selected ? voicePrefs[selected.story] : undefined
 
   return (
-    <StageFrame wide>
-      <div className="flex flex-col gap-4">
-        {state.status === 'loading' && (
-          <RowBones label={t('loading')} count={4} className="flex flex-col gap-3 py-8" />
-        )}
-
-        {state.status === 'signedOut' && (
-          <div className="flex flex-col items-center gap-4 rounded-card border-3 border-dashed border-cream/25 px-6 py-16 text-center">
-            <Sticker id="sticker.chat" size="lg" />
-            <h1 className="font-display text-heading font-black text-cream">{t('inbox.title')}</h1>
-            <p className="max-w-md text-lead text-cream-dim">{t('inbox.signIn')}</p>
-            <Link href={loginPath('/inbox')} className={buttonClass('primary', 'lg')}>
-              {t('inbox.signInCta')}
+    <div className="flex h-dvh w-full overflow-hidden bg-ink md:mt-2 md:h-[calc(100dvh-5rem)] md:border-t md:border-cream/10">
+      {/* LEFT COLUMN — Thread List (Full-screen on Mobile when no thread selected) */}
+      <aside
+        className={`flex min-h-0 w-full shrink-0 flex-col border-cream/10 bg-ink-soft/75 md:w-72 md:border-r lg:w-80 ${
+          mobileShowThread && selected ? 'hidden md:flex' : 'flex'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-cream/10 px-3.5 py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Link
+              href="/episodes"
+              aria-label={t('common.back', { ns: 'common' })}
+              className="flex size-9 shrink-0 items-center justify-center rounded-pill border border-cream/15 text-cream-dim hover:border-marquee hover:text-cream md:hidden"
+            >
+              <IconChevron direction="left" size={16} />
             </Link>
+            <IconChat size={18} className="shrink-0 text-marquee" />
+            <h1 className="truncate font-display text-lead font-black whitespace-nowrap text-cream italic">
+              {t('inbox.nav')}
+            </h1>
           </div>
-        )}
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={() => setAddModalOpen(true)}
+            className="min-h-9 shrink-0 gap-1 rounded-pill px-3 whitespace-nowrap"
+          >
+            <IconPlus size={14} />
+            {t('inbox.addFriendShort')}
+          </Button>
+        </div>
 
-        {state.status === 'failed' && (
-          <div role="alert" className="flex flex-col items-center gap-4 py-12 text-center">
-            <p className="text-lead text-onair">{t('failed')}</p>
-            <Button onClick={() => setAttempt((n) => n + 1)}>{t('retry')}</Button>
+        <div className="px-3 py-2.5">
+          <div className="relative">
+            <IconSearch
+              size={15}
+              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-cream-dim"
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t('inbox.searchPlaceholder')}
+              aria-label={t('inbox.searchPlaceholder')}
+              className="min-h-10 w-full rounded-pill border border-cream/15 bg-ink pr-3 pl-9 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+            />
           </div>
-        )}
+        </div>
 
-        {state.status === 'ready' && (
-          <div className="grid min-h-[calc(100dvh-7rem)] grid-cols-1 overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft lg:h-[calc(100dvh-7rem)] lg:grid-cols-[17.5rem_minmax(0,1fr)_auto]">
-            {/* LEFT COLUMN: Thread List + Search + Add-Friend */}
-            <aside className="flex min-h-0 flex-col border-b border-cream/15 bg-ink/85 lg:border-r lg:border-b-0">
-              <div className="flex items-center justify-between gap-2 border-b border-cream/10 px-3 py-3">
-                <h1 className="flex min-w-0 items-center gap-1.5 truncate font-display text-label font-black whitespace-nowrap text-cream">
-                  <IconChat size={17} className="shrink-0 text-marquee" />
-                  <span className="truncate">{t('inbox.nav')}</span>
-                </h1>
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-2 pb-4 [scrollbar-width:thin]">
+          {filteredThreads.length === 0 ? (
+            <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
+              <p className="text-small text-cream-dim">{t('inbox.emptySidebar')}</p>
+              <Button size="sm" onClick={() => setAddModalOpen(true)}>
+                {t('inbox.browseCharacters')}
+              </Button>
+            </div>
+          ) : (
+            <>
+              {todayThreads.length > 0 && (
+                <ThreadGroup
+                  label={t('inbox.today')}
+                  threads={todayThreads}
+                  activeStory={selected?.story ?? null}
+                  menuStoryId={menuStoryId}
+                  onSelect={selectThread}
+                  onToggleMenu={(id) => setMenuStoryId((cur) => (cur === id ? null : id))}
+                  onReset={(id) => void onDeleteOrReset(id, true)}
+                  onDelete={(id) => void onDeleteOrReset(id, false)}
+                />
+              )}
+              {olderThreads.length > 0 && (
+                <ThreadGroup
+                  label={t('inbox.earlier')}
+                  threads={olderThreads}
+                  activeStory={selected?.story ?? null}
+                  menuStoryId={menuStoryId}
+                  onSelect={selectThread}
+                  onToggleMenu={(id) => setMenuStoryId((cur) => (cur === id ? null : id))}
+                  onReset={(id) => void onDeleteOrReset(id, true)}
+                  onDelete={(id) => void onDeleteOrReset(id, false)}
+                />
+              )}
+            </>
+          )}
+        </div>
+      </aside>
+
+      {/* CENTER COLUMN — Pure Minimalist Private DM Messenger (Hiyam Frame 018 + iMessage/LINE) */}
+      <main
+        className={`relative flex min-h-0 min-w-0 flex-1 flex-col bg-ink ${
+          !mobileShowThread && selected ? 'hidden md:flex' : 'flex'
+        }`}
+      >
+        {selected ? (
+          <>
+            {/* Clean Native Chat Header */}
+            <header className="z-10 flex shrink-0 items-center justify-between gap-2 border-b border-cream/10 bg-ink/95 px-3 py-2.5 backdrop-blur-md sm:px-4">
+              <div className="flex min-w-0 items-center gap-2.5">
                 <button
                   type="button"
-                  onClick={() => setAddModalOpen(true)}
-                  className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1 rounded-pill bg-marquee px-2.5 font-display text-caption font-black whitespace-nowrap text-ink transition-transform hover:scale-105"
+                  onClick={() => setMobileShowThread(false)}
+                  aria-label={t('inbox.backToList')}
+                  className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill border border-cream/15 text-cream hover:border-marquee md:hidden"
                 >
-                  <IconPlus size={13} />
-                  {t('inbox.addFriend')}
+                  <IconChevron direction="left" size={16} />
                 </button>
-              </div>
-
-              <div className="p-2.5">
-                <div className="relative">
-                  <IconSearch
-                    size={15}
-                    className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-cream-dim"
-                  />
-                  <input
-                    type="search"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder={t('inbox.searchPlaceholder')}
-                    className="min-h-9 w-full rounded-pill border border-cream/15 bg-ink-soft pr-3 pl-8 text-caption text-cream placeholder:text-cream-dim/70 focus:border-marquee focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="flex-1 overflow-y-auto px-2 pb-3 [scrollbar-width:thin]">
-                {threads.length === 0 ? (
-                  <div className="flex flex-col items-center gap-3 px-3 py-10 text-center">
-                    <p className="text-small text-cream-dim">{t('inbox.emptySidebar')}</p>
-                    <Button size="sm" onClick={() => setAddModalOpen(true)}>
-                      <IconPlus size={14} />
-                      {t('inbox.browseCharacters')}
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-3">
-                    {todayThreads.length > 0 && (
-                      <ThreadGroup
-                        label={t('inbox.today')}
-                        items={todayThreads}
-                        selectedStory={selected?.story ?? null}
-                        menuStoryId={menuStoryId}
-                        actionsLabel={t('inbox.chatActions')}
-                        resetLabel={t('inbox.resetChat')}
-                        deleteLabel={t('inbox.deleteChat')}
-                        onSelect={selectThread}
-                        onToggleMenu={(id) => setMenuStoryId((cur) => (cur === id ? null : id))}
-                        onDelete={(id) => void onDeleteOrReset(id, false)}
-                        onReset={(id) => void onDeleteOrReset(id, true)}
-                      />
-                    )}
-                    {olderThreads.length > 0 && (
-                      <ThreadGroup
-                        label={t('inbox.earlier')}
-                        items={olderThreads}
-                        selectedStory={selected?.story ?? null}
-                        menuStoryId={menuStoryId}
-                        actionsLabel={t('inbox.chatActions')}
-                        resetLabel={t('inbox.resetChat')}
-                        deleteLabel={t('inbox.deleteChat')}
-                        onSelect={selectThread}
-                        onToggleMenu={(id) => setMenuStoryId((cur) => (cur === id ? null : id))}
-                        onDelete={(id) => void onDeleteOrReset(id, false)}
-                        onReset={(id) => void onDeleteOrReset(id, true)}
-                      />
-                    )}
-                  </div>
-                )}
-              </div>
-            </aside>
-
-            {/* CENTER COLUMN: Full-Viewport Scene-RP <-> DM Chat Room */}
-            <section className="relative isolate flex min-h-[28rem] min-w-0 flex-col bg-ink lg:min-h-0">
-              {selected ? (
-                <>
-                  {mode === 'scene' && plateBackdrop && (
-                    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-                      <img
-                        src={assetUrl(plateBackdrop, 1024)}
-                        alt=""
-                        className="size-full object-cover opacity-22"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/60 to-ink/95" />
-                    </div>
-                  )}
-
-                  {/* Chat Header */}
-                  <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/15 bg-ink/85 px-4 py-2.5 backdrop-blur-sm">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="size-10 shrink-0 overflow-hidden rounded-pill border-2 border-marquee bg-ink-soft">
-                        <ActorAvatar
-                          visual={selected.visual}
-                          portrait={selected.portrait}
-                          alt={selected.characterName}
-                          className="size-full object-cover object-top"
-                        />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <h2 className="truncate font-display text-label font-black text-cream">
-                            {selected.characterName}
-                          </h2>
-                          <span className="rounded-pill bg-marquee/20 px-2 py-0.5 font-mono text-caption font-bold text-marquee">
-                            Lv {bondLevel}
-                          </span>
-                        </div>
-                        <p className="truncate text-caption text-cream-dim">
-                          {selected.storyTitle} · {selected.endingTitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <div
-                        role="tablist"
-                        aria-label="Chat view mode"
-                        className="flex rounded-pill border border-cream/20 bg-ink-soft p-0.5"
-                      >
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={mode === 'scene'}
-                          onClick={() => setMode('scene')}
-                          className={`cursor-pointer rounded-pill px-3 py-1 font-display text-caption font-bold transition-colors ${
-                            mode === 'scene'
-                              ? 'bg-marquee text-ink'
-                              : 'text-cream-dim hover:text-cream'
-                          }`}
-                        >
-                          {t('inbox.modeScene')}
-                        </button>
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={mode === 'dm'}
-                          onClick={() => setMode('dm')}
-                          className={`cursor-pointer rounded-pill px-3 py-1 font-display text-caption font-bold transition-colors ${
-                            mode === 'dm'
-                              ? 'bg-marquee text-ink'
-                              : 'text-cream-dim hover:text-cream'
-                          }`}
-                        >
-                          DM
-                        </button>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setShowInspector((v) => !v)}
-                        aria-label={t('inbox.toggleInspector')}
-                        className={`hidden size-9 cursor-pointer items-center justify-center rounded-lg border transition-colors xl:flex ${
-                          showInspector
-                            ? 'border-marquee text-marquee'
-                            : 'border-cream/20 text-cream-dim hover:text-cream'
-                        }`}
-                      >
-                        <IconPanelRight size={17} />
-                      </button>
-                    </div>
-                  </header>
-
-                  {/* Messages Feed */}
-                  <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 [scrollbar-width:thin]">
-                    <div className="mx-auto flex max-w-2xl flex-col gap-3.5">
-                      <div className="rounded-lg border border-cream/10 bg-ink-soft/75 px-3.5 py-2 text-center text-caption text-cream-dim">
-                        {selected.isDirectChat
-                          ? t('inbox.directChatBanner', {
-                              name: selected.characterName,
-                              title: selected.storyTitle,
-                            })
-                          : t('inbox.fromStory', {
-                              title: selected.storyTitle,
-                              ending: selected.endingTitle,
-                            })}
-                      </div>
-
-                      {selected.messages.map((msg) => {
-                        const isPlayer = msg.sender === 'player'
-                        const isSpeakingThis = heard?.key === msg.id && heard.status === 'speaking'
-                        if (mode === 'scene' && !isPlayer) {
-                          const segments = parseSceneSegments(msg.body)
-                          return (
-                            <article
-                              key={msg.id}
-                              className="flex items-start gap-3 rounded-card border border-cream/15 bg-ink-soft/85 p-4 backdrop-blur-sm"
-                            >
-                              <span className="size-9 shrink-0 overflow-hidden rounded-pill border border-marquee/60 bg-ink">
-                                <ActorAvatar
-                                  visual={selected.visual}
-                                  portrait={selected.portrait}
-                                  alt={selected.characterName}
-                                  className="size-full object-cover object-top"
-                                />
-                              </span>
-                              <div className="flex min-w-0 flex-1 flex-col gap-2">
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="font-display text-caption font-black text-marquee">
-                                    {selected.characterName}
-                                  </span>
-                                  <div className="flex items-center gap-1.5">
-                                    <button
-                                      type="button"
-                                      onClick={() => void onAddMemory('pin', msg.body)}
-                                      aria-label={t('inbox.pinMessage')}
-                                      title={t('inbox.pinMessage')}
-                                      className="inline-flex h-7 cursor-pointer items-center justify-center rounded-pill border border-cream/20 px-2 text-caption text-cream-dim transition-colors hover:border-marquee hover:text-marquee"
-                                    >
-                                      {t('inbox.pinnedBadge')}
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => speakMessage(msg.id, msg.body)}
-                                      aria-label={t('inbox.listen')}
-                                      className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-pill border transition-colors ${
-                                        isSpeakingThis
-                                          ? 'border-marquee bg-marquee text-ink'
-                                          : 'border-cream/20 text-cream-dim hover:border-marquee hover:text-marquee'
-                                      }`}
-                                    >
-                                      <IconVolume size={13} />
-                                    </button>
-                                  </div>
-                                </div>
-                                {segments.map((seg) =>
-                                  seg.kind === 'action' ? (
-                                    <p
-                                      key={`${msg.id}-${seg.id}`}
-                                      className="text-small text-cream-dim italic"
-                                    >
-                                      {keepThaiWords(seg.text)}
-                                    </p>
-                                  ) : (
-                                    <p
-                                      key={`${msg.id}-${seg.id}`}
-                                      className="border-l-2 border-marquee pl-3 text-body text-cream"
-                                    >
-                                      {keepThaiWords(seg.text)}
-                                    </p>
-                                  ),
-                                )}
-                              </div>
-                            </article>
-                          )
-                        }
-
-                        return (
-                          <div
-                            key={msg.id}
-                            className={`flex items-end gap-2 ${isPlayer ? 'justify-end' : 'justify-start'}`}
-                          >
-                            {!isPlayer && (
-                              <span className="size-8 shrink-0 overflow-hidden rounded-pill border border-cream/20 bg-ink-soft">
-                                <ActorAvatar
-                                  visual={selected.visual}
-                                  portrait={selected.portrait}
-                                  alt={selected.characterName}
-                                  className="size-full object-cover object-top"
-                                />
-                              </span>
-                            )}
-                            <div
-                              className={`flex max-w-[82%] flex-col gap-1 rounded-card px-4 py-2.5 text-body ${
-                                isPlayer
-                                  ? 'bg-marquee font-medium text-ink'
-                                  : 'border border-cream/15 bg-ink-soft text-cream'
-                              }`}
-                            >
-                              <p>{keepThaiWords(msg.body)}</p>
-                              {!isPlayer && (
-                                <button
-                                  type="button"
-                                  onClick={() => speakMessage(msg.id, msg.body)}
-                                  className="self-end text-caption text-cream-dim hover:text-marquee"
-                                  aria-label={t('inbox.listen')}
-                                >
-                                  <IconVolume size={13} />
-                                </button>
-                              )}
-                            </div>
-                          </div>
-                        )
-                      })}
-                      <div ref={endRef} />
-                    </div>
-                  </div>
-
-                  {/* Tap-to-Reply Chips + Bottom Composer + Calm Non-Intrusive Quota Status */}
-                  <div className="border-t border-cream/15 bg-ink/90 px-4 py-3 backdrop-blur-sm">
-                    <div className="mx-auto flex max-w-2xl flex-col gap-2.5">
-                      {!sending && quickReplies.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="mr-1 text-caption font-bold text-cream-dim">
-                            {t('inbox.quickReplyLabel')}
-                          </span>
-                          {quickReplies.map((chip) => (
-                            <button
-                              key={chip}
-                              type="button"
-                              onClick={() => void sendText(chip)}
-                              className="cursor-pointer rounded-pill border border-cream/20 bg-ink-soft px-3 py-1 text-caption text-cream transition-colors hover:border-marquee hover:text-marquee"
-                            >
-                              {chip}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-
-                      {sendError === 'coins' && (
-                        <div
-                          role="alert"
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-onair/50 bg-ink-soft px-3 py-2 text-small text-cream"
-                        >
-                          <span>{t('inbox.coinsLow')}</span>
-                          <Link href="/account" className={buttonClass('primary', 'sm')}>
-                            {t('inbox.topUpCta')}
-                          </Link>
-                        </div>
-                      )}
-
-                      {sendError === 'generic' && (
-                        <p role="alert" className="text-small text-onair">
-                          {t('inbox.failed')}
-                        </p>
-                      )}
-
-                      <form onSubmit={(e) => void onSubmit(e)} className="flex items-center gap-2">
-                        <Input
-                          value={draft}
-                          maxLength={200}
-                          disabled={sending}
-                          placeholder={t('inbox.replyPlaceholder', {
-                            name: selected.characterName,
-                          })}
-                          onChange={(e) => setDraft(e.target.value)}
-                          className="min-h-11 flex-1"
-                        />
-                        <Button type="submit" disabled={sending || !draft.trim()}>
-                          <IconSend size={16} />
-                          <span className="max-sm:hidden">
-                            {t(sending ? 'inbox.sending' : 'inbox.send')}
-                          </span>
-                        </Button>
-                      </form>
-
-                      <div className="flex items-center justify-between text-caption text-cream-dim">
-                        <span>{t('inbox.fictionalNotice')}</span>
-                        {quota && (
-                          <span className="inline-flex items-center gap-1.5 rounded-pill border border-cream/15 bg-ink-soft px-2.5 py-0.5 font-mono text-caption text-cream-dim">
-                            {quota.unlimited ? (
-                              <>
-                                <IconSpark size={12} className="text-marquee" />
-                                {t('inbox.passUnlimited')}
-                              </>
-                            ) : freeRemaining && freeRemaining > 0 ? (
-                              t('inbox.freeQuotaLeft', {
-                                left: freeRemaining,
-                                limit: quota.freeLimit,
-                              })
-                            ) : (
-                              <>
-                                <IconCoin size={12} className="text-marquee" />
-                                {quota.costPerTurn}
-                              </>
-                            )}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-                  <Sticker id="sticker.chat" size="lg" />
-                  <h2 className="font-display text-heading font-black text-cream">
-                    {t('inbox.pickTitle')}
-                  </h2>
-                  <p className="max-w-md text-body text-cream-dim">{t('inbox.pickBody')}</p>
-                  <Button size="lg" onClick={() => setAddModalOpen(true)}>
-                    <IconPlus size={16} />
-                    {t('inbox.pickCta')}
-                  </Button>
-                </div>
-              )}
-            </section>
-
-            {/* RIGHT COLLAPSIBLE INSPECTOR */}
-            {selected && showInspector && (
-              <aside className="hidden w-76 flex-col gap-4 overflow-y-auto border-l border-cream/15 bg-ink/85 p-4 xl:flex [scrollbar-width:thin]">
-                <div className="relative isolate flex aspect-[4/3] items-end justify-center overflow-hidden rounded-card border-2 border-marquee/60 bg-ink-soft">
-                  {plateBackdrop && (
-                    <img
-                      src={assetUrl(plateBackdrop, 768)}
-                      alt=""
-                      className="absolute inset-0 -z-10 size-full object-cover opacity-80"
-                    />
-                  )}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-5 h-1/2 bg-gradient-to-t from-ink via-ink/35 to-transparent" />
+                <span className="relative size-10 shrink-0 overflow-hidden rounded-pill border-2 border-marquee/70 bg-ink-soft">
                   <ActorAvatar
                     visual={selected.visual}
                     portrait={selected.portrait}
                     alt={selected.characterName}
-                    className="h-[88%] w-[84%] object-contain object-bottom drop-shadow-md"
+                    pose="neutral"
+                    className="size-full object-cover object-top"
                   />
-                </div>
-
-                <div>
-                  <h3 className="font-display text-title font-black text-cream">
-                    {selected.characterName}
-                  </h3>
-                  <p className="text-caption text-cream-dim">{selected.storyTitle}</p>
-                </div>
-
-                <div className="flex flex-col gap-2 rounded-card border border-cream/15 bg-ink-soft p-3">
-                  <div className="flex items-center justify-between text-caption">
-                    <span className="font-bold text-cream">{t('inbox.bondLabel')}</span>
-                    <span className="font-mono font-bold text-marquee">
-                      Lv {bondLevel} · {t('inbox.msgsCount', { count: selected.messages.length })}
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-0 bottom-0 size-2.5 rounded-pill border-2 border-ink bg-saved"
+                  />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <h2 className="truncate font-display text-label font-black text-cream sm:text-lead">
+                      {keepThaiWords(selected.characterName)}
+                    </h2>
+                    <span className="shrink-0 rounded-pill bg-marquee/15 px-1.5 py-0.5 font-mono text-micro font-bold text-marquee">
+                      Lv {bondLevel}
                     </span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-pill bg-ink">
-                    <div
-                      className="h-full rounded-pill bg-marquee transition-[width]"
-                      style={{ width: `${Math.max(15, bondProgressPct)}%` }}
-                    />
-                  </div>
-                  <p className="text-caption text-cream-dim">
-                    {t('inbox.statusLabel', { status: selected.endingTitle })}
+                  <p className="truncate text-caption text-cream-dim">
+                    {sending ? (
+                      <span className="text-marquee">{t('inbox.typingStatus')}</span>
+                    ) : (
+                      selected.storyTitle
+                    )}
                   </p>
                 </div>
+              </div>
 
+              <div className="flex shrink-0 items-center gap-1.5">
+                <Link
+                  href={`/inbox/${encodeURIComponent(selected.story)}/scene`}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 font-display text-caption font-black text-marquee transition-colors hover:bg-marquee hover:text-ink focus-visible:outline-2 focus-visible:outline-cream"
+                >
+                  <IconFilm size={14} />
+                  <span>{t('inbox.enterSceneCta')}</span>
+                </Link>
                 <button
                   type="button"
-                  onClick={() => setVoiceModalOpen(true)}
-                  className="flex cursor-pointer items-center justify-between rounded-card border border-cream/20 bg-ink-soft px-3.5 py-2.5 text-left transition-colors hover:border-marquee"
+                  onClick={() => setShowInspector((v) => !v)}
+                  aria-label={t('inbox.toggleInspector')}
+                  aria-pressed={showInspector}
+                  className={`flex size-9 cursor-pointer items-center justify-center rounded-pill border transition-colors focus-visible:outline-2 focus-visible:outline-cream ${
+                    showInspector
+                      ? 'border-marquee bg-marquee/15 text-marquee'
+                      : 'border-cream/15 bg-ink-soft text-cream-dim hover:text-cream'
+                  }`}
                 >
-                  <span className="flex items-center gap-2 font-display text-caption font-bold text-cream">
-                    <IconVolume size={16} className="text-marquee" />
-                    {t('inbox.voiceTitle')}
-                  </span>
-                  <span className="text-caption text-marquee">
-                    {voicePrefs[selected.story] ? t('inbox.voiceCustom') : t('inbox.voiceChange')}
-                  </span>
+                  <IconPanelRight size={16} />
                 </button>
+              </div>
+            </header>
 
-                {/* Persistent Memories & Pinned Messages (v1.8.0 DB-backed) */}
-                <div className="flex flex-col gap-2 rounded-card border border-cream/15 bg-ink-soft p-3">
-                  <span className="font-display text-caption font-bold text-marquee">
-                    {t('inbox.memoriesHeading')}
-                  </span>
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault()
-                      void onAddMemory('memory', memoryDraft)
-                    }}
-                    className="flex gap-1.5"
-                  >
-                    <input
-                      type="text"
-                      value={memoryDraft}
-                      maxLength={200}
-                      onChange={(e) => setMemoryDraft(e.target.value)}
-                      placeholder={t('inbox.memoryPlaceholder')}
-                      className="min-h-8 min-w-0 flex-1 rounded-md border border-cream/15 bg-ink px-2.5 text-caption text-cream placeholder:text-cream-dim/60 focus:border-marquee focus:outline-none"
-                    />
-                    <Button type="submit" size="sm" disabled={!memoryDraft.trim()}>
-                      {t('inbox.memoryAdd')}
-                    </Button>
-                  </form>
-                  {memories.length === 0 ? (
-                    <p className="text-caption text-cream-dim">{t('inbox.memoriesEmpty')}</p>
-                  ) : (
-                    <ul className="flex max-h-40 flex-col gap-1.5 overflow-y-auto pr-0.5 [scrollbar-width:thin]">
-                      {memories.map((mem) => (
-                        <li
-                          key={mem.id}
-                          className="flex items-start justify-between gap-2 rounded-md border border-cream/10 bg-ink px-2.5 py-1.5 text-caption text-cream"
+            {/* Message Stream */}
+            <div
+              ref={scrollContainerRef}
+              onScroll={onMessagesScroll}
+              className="relative flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4 sm:px-6 [scrollbar-width:thin]"
+            >
+              <div className="mx-auto flex w-full max-w-2xl flex-col gap-1.5 pb-4">
+                <p className="mx-auto mb-3 rounded-pill border border-cream/10 bg-ink-soft/80 px-3.5 py-1 text-center text-micro text-cream-dim">
+                  {selected.isDirectChat
+                    ? t('inbox.directChatBanner', {
+                        name: selected.characterName,
+                        title: selected.storyTitle,
+                      })
+                    : t('inbox.fromStory', {
+                        title: selected.storyTitle,
+                        ending: selected.endingTitle,
+                      })}
+                </p>
+
+                <AnimatePresence initial={false}>
+                  {displayMessages.map((msg, idx) => {
+                    const isPlayer = msg.sender === 'player'
+                    const prev = displayMessages[idx - 1]
+                    const next = displayMessages[idx + 1]
+                    const samePrev = prev?.sender === msg.sender
+                    const sameNext = next?.sender === msg.sender
+                    const isLatestPlayer = isPlayer && idx === displayMessages.length - 1
+                    const isListening =
+                      heard?.key === `msg:${msg.id}` && heard.status === 'speaking'
+                    const menuOpen = activeBubbleMenu === msg.id
+
+                    const radius = isPlayer
+                      ? `${samePrev ? 'rounded-tr-md' : 'rounded-tr-2xl'} ${sameNext ? 'rounded-br-md' : 'rounded-br-sm'} rounded-l-2xl`
+                      : `${samePrev ? 'rounded-tl-md' : 'rounded-tl-2xl'} ${sameNext ? 'rounded-bl-md' : 'rounded-bl-sm'} rounded-r-2xl`
+
+                    return (
+                      <motion.div
+                        key={msg.id}
+                        layout="position"
+                        initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={
+                          reducedMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 360, damping: 28 }
+                        }
+                        className={`group flex flex-col ${isPlayer ? 'items-end' : 'items-start'} ${samePrev ? 'mt-0.5' : 'mt-3'}`}
+                      >
+                        <div
+                          className={`flex max-w-[85%] items-end gap-2 sm:max-w-[78%] ${isPlayer ? 'flex-row-reverse' : 'flex-row'}`}
                         >
-                          <span className="min-w-0 flex-1 break-words">
-                            {mem.kind === 'pin' && (
-                              <span className="mr-1 rounded bg-marquee/20 px-1 font-bold text-marquee">
-                                {t('inbox.pinnedBadge')}
+                          {!isPlayer && (
+                            <span
+                              className={`size-8 shrink-0 overflow-hidden rounded-pill border border-cream/15 bg-ink-soft ${sameNext ? 'invisible' : ''}`}
+                            >
+                              <ActorAvatar
+                                visual={selected.visual}
+                                portrait={selected.portrait}
+                                alt=""
+                                pose="neutral"
+                                className="size-full object-cover object-top"
+                              />
+                            </span>
+                          )}
+
+                          <div
+                            className={`relative px-4 py-2.5 text-body leading-relaxed shadow-sm ${radius} ${
+                              isPlayer
+                                ? 'bg-marquee font-medium text-ink'
+                                : 'border border-cream/10 bg-ink-soft text-cream'
+                            }`}
+                          >
+                            {isPlayer ? (
+                              <p className="whitespace-pre-wrap">{keepThaiWords(msg.body)}</p>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setActiveBubbleMenu((cur) => (cur === msg.id ? null : msg.id))
+                                }
+                                className="block w-full cursor-pointer text-left whitespace-pre-wrap focus-visible:outline-none"
+                              >
+                                {keepThaiWords(msg.body)}
+                              </button>
+                            )}
+
+                            {/* Floating hover / tap action pill for character bubbles (clean iMessage style) */}
+                            {!isPlayer && (
+                              <div
+                                className={`absolute -top-3.5 right-2 flex items-center gap-1 rounded-pill border border-cream/15 bg-ink px-1.5 py-0.5 shadow-float transition-opacity ${
+                                  menuOpen || isListening
+                                    ? 'opacity-100'
+                                    : 'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100'
+                                }`}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    void onAddMemory('pin', msg.body)
+                                  }}
+                                  aria-label={t('inbox.pinMessage')}
+                                  className="cursor-pointer rounded-pill px-1.5 py-0.5 text-micro font-bold text-cream-dim hover:text-marquee"
+                                >
+                                  {t('inbox.pinnedBadge')}
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label={t('inbox.listen')}
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    isListening
+                                      ? stop()
+                                      : listen(`msg:${msg.id}`, {
+                                          locale,
+                                          say: msg.body,
+                                          who: {
+                                            portrait: selected.portrait,
+                                            ...(activeVoice ? { voice: activeVoice } : {}),
+                                          },
+                                        })
+                                  }}
+                                  className={`cursor-pointer rounded-pill p-1 ${
+                                    isListening ? 'text-marquee' : 'text-cream-dim hover:text-cream'
+                                  }`}
+                                >
+                                  <IconVolume size={13} />
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {!sameNext && (
+                          <div
+                            className={`mt-1 flex items-center gap-1 text-micro text-cream-dim/70 ${isPlayer ? 'pr-1' : 'pl-10'}`}
+                          >
+                            <span>{formatClock(msg.createdAt)}</span>
+                            {isLatestPlayer && (
+                              <span className="inline-flex items-center gap-0.5 text-marquee/80">
+                                <IconCheck size={11} />
+                                {optimisticText ? t('inbox.sending') : t('inbox.sentStatus')}
                               </span>
                             )}
-                            {mem.content}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => void onDeleteMemory(mem.id)}
-                            aria-label={t('inbox.deleteChat')}
-                            className="shrink-0 cursor-pointer text-cream-dim hover:text-onair"
-                          >
-                            ✕
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                          </div>
+                        )}
+                      </motion.div>
+                    )
+                  })}
+                </AnimatePresence>
+
+                {/* Animated 60fps Typing Indicator (Hiyam frame 018 style) */}
+                <AnimatePresence>
+                  {sending && (
+                    <motion.div
+                      key="typing-indicator"
+                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      className="mt-3 flex items-end gap-2"
+                    >
+                      <span className="size-8 shrink-0 overflow-hidden rounded-pill border border-cream/15 bg-ink-soft">
+                        <ActorAvatar
+                          visual={selected.visual}
+                          portrait={selected.portrait}
+                          alt=""
+                          pose="neutral"
+                          className="size-full object-cover object-top"
+                        />
+                      </span>
+                      <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-cream/10 bg-ink-soft px-4 py-3">
+                        {[0, 1, 2].map((dot) => (
+                          <motion.span
+                            key={dot}
+                            animate={
+                              reducedMotion ? undefined : { y: [0, -4, 0], opacity: [0.4, 1, 0.4] }
+                            }
+                            transition={{
+                              repeat: Number.POSITIVE_INFINITY,
+                              duration: 0.9,
+                              delay: dot * 0.16,
+                            }}
+                            className="size-2 rounded-pill bg-cream-dim"
+                          />
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Auto-Memory Toast Chip */}
+                <AnimatePresence>
+                  {autoMemoryToast && (
+                    <motion.div
+                      initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="mx-auto mt-2 flex items-center gap-1.5 rounded-pill border border-marquee/40 bg-marquee/10 px-3 py-1 text-micro font-bold text-marquee"
+                    >
+                      <IconSpark size={12} />
+                      <span className="line-clamp-1">
+                        {t('inbox.autoRemembered', { fact: autoMemoryToast })}
+                      </span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <div ref={endRef} />
+              </div>
+
+              {/* Scroll-to-bottom floating pill */}
+              <AnimatePresence>
+                {showScrollDown && (
+                  <motion.button
+                    type="button"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    onClick={() => scrollToBottom()}
+                    className="sticky bottom-3 mx-auto inline-flex cursor-pointer items-center gap-1 rounded-pill border border-marquee/60 bg-ink-soft/95 px-3 py-1.5 font-display text-micro font-bold text-marquee shadow-float backdrop-blur-md"
+                  >
+                    <IconArrowDown size={13} />
+                    {t('inbox.scrollToBottom')}
+                  </motion.button>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Composer with safe-area padding & single-row quick replies */}
+            <div className="z-10 shrink-0 border-t border-cream/10 bg-ink/95 px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:px-5">
+              <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
+                {sendError === 'coins' ? (
+                  <div
+                    role="alert"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-onair/60 bg-onair/15 px-3 py-2 text-small text-cream"
+                  >
+                    <span>{t('inbox.coinsLow')}</span>
+                    <Link href="/settings?tab=plan" className={buttonClass('primary', 'sm')}>
+                      {t('inbox.topUpCta')}
+                    </Link>
+                  </div>
+                ) : sendError === 'generic' ? (
+                  <p role="alert" className="text-caption text-onair">
+                    {t('inbox.failed')}
+                  </p>
+                ) : null}
+
+                {/* Single-row scrollable quick replies (auto-hides once user starts typing) */}
+                {!draft.trim() && !sending && (
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
+                    {quickReplies.map((reply) => (
+                      <button
+                        key={reply}
+                        type="button"
+                        onClick={() => void sendText(reply)}
+                        className="shrink-0 cursor-pointer rounded-pill border border-cream/15 bg-ink-soft px-3 py-1 text-caption text-cream-dim transition-colors hover:border-marquee hover:text-cream"
+                      >
+                        {reply}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <form onSubmit={onReplySubmit} className="flex items-end gap-2">
+                  <textarea
+                    ref={textareaRef}
+                    rows={1}
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={onComposerKeyDown}
+                    placeholder={t('inbox.replyPlaceholder', { name: selected.characterName })}
+                    maxLength={240}
+                    disabled={sending}
+                    className="min-h-11 max-h-30 flex-1 resize-none rounded-2xl border border-cream/15 bg-ink-soft px-4 py-2.5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+                  />
+                  <Button
+                    type="submit"
+                    size="sm"
+                    disabled={sending || !draft.trim()}
+                    aria-label={t('inbox.send')}
+                    className="min-h-11 shrink-0 gap-1.5 rounded-2xl px-4"
+                  >
+                    <IconSend size={16} />
+                    <span className="max-sm:hidden">{t('inbox.send')}</span>
+                  </Button>
+                </form>
+
+                <div className="flex items-center justify-between text-micro text-cream-dim/70">
+                  <span>{t('inbox.fictionalNotice')}</span>
+                  {quota && (
+                    <span className="inline-flex items-center gap-1 font-mono font-bold text-cream-dim">
+                      {quota.unlimited ? (
+                        <span className="text-marquee">{t('inbox.passUnlimited')}</span>
+                      ) : freeLeft && freeLeft > 0 ? (
+                        <span>
+                          {t('inbox.freeQuotaLeft', { left: freeLeft, limit: quota.freeLimit })}
+                        </span>
+                      ) : (
+                        <>
+                          <IconCoin size={12} className="text-marquee" />
+                          <span>{quota.balance}</span>
+                        </>
+                      )}
+                    </span>
                   )}
                 </div>
-
-                <div className="mt-auto flex flex-col gap-2">
-                  <Link
-                    href={`/stories/${selected.story}/play`}
-                    className={`${buttonClass('primary')} w-full justify-center`}
-                  >
-                    {t('inbox.playEpisodeCta')}
-                  </Link>
-                  <Link
-                    href={`/stories/${selected.story}`}
-                    className={`${buttonClass('secondary', 'sm')} w-full justify-center`}
-                  >
-                    {t('inbox.episodeDetails')}
-                  </Link>
-                </div>
-              </aside>
-            )}
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+            <Sticker id="sticker.sparkles" size="lg" />
+            <h2 className="font-display text-heading font-black text-cream italic">
+              {t('inbox.pickTitle')}
+            </h2>
+            <p className="max-w-md text-body text-cream-dim">{t('inbox.pickBody')}</p>
+            <Button onClick={() => setAddModalOpen(true)} className="gap-2">
+              <IconPlus size={16} />
+              {t('inbox.pickCta')}
+            </Button>
           </div>
         )}
-      </div>
+      </main>
 
+      {/* RIGHT INSPECTOR — Collapsible Desktop Drawer / Mobile Bottom Sheet */}
+      {selected && showInspector && (
+        <aside className="fixed inset-0 z-40 flex items-end justify-end bg-ink/70 backdrop-blur-xs xl:static xl:z-auto xl:w-80 xl:shrink-0 xl:bg-transparent xl:backdrop-blur-none">
+          <div className="flex max-h-[85dvh] w-full flex-col gap-4 overflow-y-auto rounded-t-card border-t-2 border-marquee/40 bg-ink-soft p-4 xl:h-full xl:max-h-none xl:rounded-none xl:border-t-0 xl:border-l xl:border-cream/10 [scrollbar-width:thin]">
+            <div className="flex items-center justify-between xl:hidden">
+              <strong className="font-display text-lead font-black text-cream">
+                {keepThaiWords(selected.characterName)}
+              </strong>
+              <button
+                type="button"
+                onClick={() => setShowInspector(false)}
+                aria-label={t('common.close', { ns: 'common' })}
+                className="flex size-8 cursor-pointer items-center justify-center rounded-pill border border-cream/20 text-cream-dim"
+              >
+                <IconX size={15} />
+              </button>
+            </div>
+
+            <div className="relative isolate aspect-[4/3] w-full overflow-hidden rounded-lg border-2 border-marquee/50 bg-ink">
+              {(() => {
+                const bg =
+                  plateForStagePreset(selected.stagePreset) ??
+                  (hasAsset(selected.backdrop) ? selected.backdrop : undefined)
+                return bg ? (
+                  <img
+                    src={assetUrl(bg, 512)}
+                    alt=""
+                    className="absolute inset-0 -z-10 size-full object-cover brightness-80"
+                  />
+                ) : null
+              })()}
+              <ActorAvatar
+                visual={selected.visual}
+                portrait={selected.portrait}
+                alt={selected.characterName}
+                pose="neutral"
+                className="mx-auto h-full w-4/5 object-contain object-bottom drop-shadow-md"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <h3 className="font-display text-title font-black text-cream">
+                {keepThaiWords(selected.characterName)}
+              </h3>
+              <p className="text-caption text-cream-dim">{selected.storyTitle}</p>
+            </div>
+
+            {/* Bond Level */}
+            <div className="flex flex-col gap-1.5 rounded-lg border border-cream/10 bg-ink p-3">
+              <div className="flex items-center justify-between text-caption">
+                <span className="font-display font-bold text-cream">{t('inbox.bondLabel')}</span>
+                <span className="font-mono font-bold text-marquee">
+                  Lv {bondLevel} · {t('inbox.msgsCount', { count: selected.messages.length })}
+                </span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-pill bg-cream/10">
+                <div
+                  className="h-full rounded-pill bg-marquee transition-all"
+                  style={{ width: `${Math.max(12, bondProgress)}%` }}
+                />
+              </div>
+              <p className="text-micro text-cream-dim">
+                {t('inbox.statusLabel', { status: selected.endingTitle })}
+              </p>
+            </div>
+
+            {/* Player Persona ("WHO ARE YOU IN THIS STORY?" — Hiyam frame 015) */}
+            <div className="flex flex-col gap-2 rounded-lg border border-cream/10 bg-ink p-3">
+              <div className="flex items-center justify-between">
+                <span className="font-display text-caption font-bold text-cream">
+                  {t('inbox.personaHeading')}
+                </span>
+                {personaSaved && (
+                  <span className="text-micro font-bold text-saved">{t('inbox.personaSaved')}</span>
+                )}
+              </div>
+              <p className="text-micro text-cream-dim">{t('inbox.personaHint')}</p>
+              <textarea
+                rows={2}
+                value={personaDraft}
+                onChange={(e) => setPersonaDraft(e.target.value)}
+                maxLength={240}
+                placeholder={t('inbox.personaPlaceholder')}
+                className="w-full resize-none rounded-md border border-cream/15 bg-ink-soft px-2.5 py-2 text-caption text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+              />
+              <Button size="sm" variant="secondary" onClick={() => void onSavePersona()}>
+                {t('inbox.memoryAdd')}
+              </Button>
+            </div>
+
+            {/* Voice selector */}
+            <button
+              type="button"
+              onClick={() => setVoiceModalOpen(true)}
+              className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-cream/15 bg-ink px-3 py-2.5 text-left transition-colors hover:border-marquee"
+            >
+              <span className="flex items-center gap-2 text-caption font-bold text-cream">
+                <IconVolume size={15} className="text-marquee" />
+                {activeVoice ? t('inbox.voiceCustom') : t('inbox.voiceTitle')}
+              </span>
+              <span className="text-micro font-bold text-marquee">{t('inbox.voiceChange')}</span>
+            </button>
+
+            {/* Rolling Story Summary */}
+            {selected.summary && (
+              <div className="flex flex-col gap-1 rounded-lg border border-cream/10 bg-ink p-3">
+                <span className="font-display text-caption font-bold text-marquee">
+                  {t('inbox.summaryHeading')}
+                </span>
+                <p className="text-micro leading-relaxed text-cream-dim">{selected.summary}</p>
+              </div>
+            )}
+
+            {/* 4-Tier Memories & Pinned Notes */}
+            <div className="flex flex-col gap-2 rounded-lg border border-cream/10 bg-ink p-3">
+              <div className="flex items-center justify-between">
+                <span className="font-display text-caption font-bold text-cream">
+                  {t('inbox.memoriesHeading')}
+                </span>
+                <span className="font-mono text-micro text-cream-dim">{memories.length}</span>
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  void onAddMemory('memory', memoryDraft)
+                }}
+                className="flex flex-col gap-1.5"
+              >
+                <input
+                  type="text"
+                  value={memoryDraft}
+                  onChange={(e) => setMemoryDraft(e.target.value)}
+                  placeholder={t('inbox.memoryPlaceholder')}
+                  maxLength={200}
+                  className="min-h-9 w-full rounded-md border border-cream/15 bg-ink-soft px-2.5 text-caption text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+                />
+                <Button
+                  type="submit"
+                  size="sm"
+                  variant="secondary"
+                  disabled={!memoryDraft.trim()}
+                  className="w-full"
+                >
+                  {t('inbox.memoryAdd')}
+                </Button>
+              </form>
+              {memories.length === 0 ? (
+                <p className="text-micro text-cream-dim">{t('inbox.memoriesEmpty')}</p>
+              ) : (
+                <ul className="flex max-h-52 flex-col gap-1.5 overflow-y-auto pr-0.5 [scrollbar-width:thin]">
+                  {memories.map((mem) => (
+                    <li
+                      key={mem.id}
+                      className="flex items-start justify-between gap-2 rounded-md border border-cream/10 bg-ink-soft px-2.5 py-2 text-micro text-cream"
+                    >
+                      <span className="min-w-0 flex-1 leading-snug">
+                        <span className="mb-0.5 flex flex-wrap items-center gap-1">
+                          {mem.kind === 'pin' && (
+                            <span className="rounded bg-marquee/20 px-1 py-0.5 font-bold text-marquee">
+                              {t('inbox.pinnedBadge')}
+                            </span>
+                          )}
+                          {mem.kind === 'auto' && (
+                            <span className="rounded bg-saved/20 px-1 py-0.5 font-bold text-saved">
+                              {t('inbox.autoBadge')}
+                            </span>
+                          )}
+                          {mem.visibility && (
+                            <span className="rounded bg-cream/10 px-1 py-0.5 text-cream-dim">
+                              {t(
+                                mem.visibility === 'shared'
+                                  ? 'inbox.sharedBadge'
+                                  : 'inbox.privateBadge',
+                              )}
+                            </span>
+                          )}
+                        </span>
+                        {mem.content}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => void onDeleteMemory(mem.id)}
+                        aria-label={t('inbox.deleteChat')}
+                        className="shrink-0 cursor-pointer text-cream-dim hover:text-onair"
+                      >
+                        <IconTrash size={12} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="mt-auto flex flex-col gap-2 pt-2">
+              <Link
+                href={`/inbox/${encodeURIComponent(selected.story)}/scene`}
+                className={`${buttonClass('primary', 'sm')} w-full gap-1.5`}
+              >
+                <IconFilm size={15} />
+                {t('inbox.enterSceneCta')}
+              </Link>
+              <Link
+                href={`/stories/${encodeURIComponent(selected.story)}/play`}
+                className={`${buttonClass('secondary', 'sm')} w-full`}
+              >
+                {t('inbox.playEpisodeCta')}
+              </Link>
+              <Link
+                href={`/stories/${encodeURIComponent(selected.story)}`}
+                className={`${buttonClass('ghost', 'sm')} w-full`}
+              >
+                {t('inbox.episodeDetails')}
+              </Link>
+            </div>
+          </div>
+        </aside>
+      )}
+
+      {/* Add-Friend / Browse Characters Modal */}
       {addModalOpen && (
         <AddCharacterModal
-          items={catalog?.items ?? []}
-          existingStories={new Set(threads.map((th) => th.story))}
-          locale={locale}
-          title={t('inbox.addModalTitle')}
-          subtitle={t('inbox.addModalSub')}
-          searchPlaceholder={t('inbox.addModalSearch')}
-          openLabel={t('inbox.openExisting')}
-          startLabel={t('inbox.startChatChip')}
-          onPick={(item) => void onStartCharacter(item)}
+          catalog={catalog?.items ?? []}
+          existingStoryIds={new Set(threads.map((th) => th.story))}
+          onPick={(item) => void onStartDirectChat(item)}
           onClose={() => setAddModalOpen(false)}
         />
       )}
 
+      {/* Voice Picker Modal */}
       {voiceModalOpen && selected && (
-        <VoicePicker
-          portrait={selected.portrait}
-          value={voicePrefs[selected.story]}
-          locale={locale}
-          sample={
-            selected.messages.find((m) => m.sender === 'character')?.body.slice(0, 120) ??
-            selected.characterName
-          }
-          onPick={(voice) => {
-            saveVoicePref(selected.story, voice)
-            setVoicePrefs((prev) => ({ ...prev, [selected.story]: voice }))
-            setVoiceModalOpen(false)
-          }}
-          onClose={() => setVoiceModalOpen(false)}
-        />
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
+        >
+          <div className="flex max-h-[85dvh] w-full max-w-lg flex-col gap-4 overflow-y-auto rounded-card border-2 border-marquee/60 bg-ink-soft p-5 shadow-offset-onair">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-title font-black text-cream">
+                {t('inbox.voiceTitle')}
+              </h2>
+              <Button size="sm" variant="ghost" onClick={() => setVoiceModalOpen(false)}>
+                ✕
+              </Button>
+            </div>
+            <VoicePicker
+              portrait={selected.portrait}
+              value={activeVoice}
+              locale={locale}
+              sample={selected.messages[0]?.body ?? selected.characterName}
+              onPick={(nextVoice) => {
+                if (!nextVoice) return
+                saveVoicePref(selected.story, nextVoice)
+                setVoicePrefs((prev) => ({ ...prev, [selected.story]: nextVoice }))
+              }}
+              onClose={() => setVoiceModalOpen(false)}
+            />
+          </div>
+        </div>
       )}
-    </StageFrame>
+    </div>
   )
 }
 
 function ThreadGroup({
   label,
-  items,
-  selectedStory,
+  threads,
+  activeStory,
   menuStoryId,
-  actionsLabel,
-  resetLabel,
-  deleteLabel,
   onSelect,
   onToggleMenu,
-  onDelete,
   onReset,
+  onDelete,
 }: {
   label: string
-  items: readonly CharacterThread[]
-  selectedStory: string | null
+  threads: CharacterThread[]
+  activeStory: string | null
   menuStoryId: string | null
-  actionsLabel: string
-  resetLabel: string
-  deleteLabel: string
   onSelect: (storyId: string) => void
   onToggleMenu: (storyId: string) => void
-  onDelete: (storyId: string) => void
   onReset: (storyId: string) => void
+  onDelete: (storyId: string) => void
 }) {
+  const { t } = useTranslation('solo')
   return (
     <div className="flex flex-col gap-1">
-      <span className="px-2 py-1 text-caption font-bold text-cream-dim">{label}</span>
-      <ul className="flex flex-col gap-1">
-        {items.map((thread) => {
-          const isSelected = thread.story === selectedStory
-          const latest = thread.messages.at(-1)
-          const menuOpen = menuStoryId === thread.story
+      <span className="px-2.5 text-micro font-bold text-cream-dim">{label}</span>
+      <ul className="flex flex-col gap-0.5">
+        {threads.map((th) => {
+          const active = th.story === activeStory
+          const latest = th.messages.at(-1)?.body ?? th.storyTitle
+          const menuOpen = menuStoryId === th.story
           return (
-            <li key={thread.story} className="relative">
+            <li key={th.story} className="relative">
               <div
-                className={`flex items-center gap-2 rounded-lg border p-2 transition-colors ${
-                  isSelected
-                    ? 'border-marquee bg-ink-soft'
-                    : 'border-transparent hover:bg-ink-soft/70'
+                className={`group flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors ${
+                  active ? 'bg-marquee/15 ring-1 ring-marquee/50' : 'hover:bg-cream/5'
                 }`}
               >
                 <button
                   type="button"
-                  onClick={() => onSelect(thread.story)}
-                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-cream"
+                  onClick={() => onSelect(th.story)}
+                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left"
                 >
-                  <span className="size-10 shrink-0 overflow-hidden rounded-pill border border-cream/20 bg-ink">
+                  <span className="size-11 shrink-0 overflow-hidden rounded-pill border border-cream/15 bg-ink">
                     <ActorAvatar
-                      visual={thread.visual}
-                      portrait={thread.portrait}
-                      alt={thread.characterName}
+                      visual={th.visual}
+                      portrait={th.portrait}
+                      alt={th.characterName}
+                      pose="neutral"
                       className="size-full object-cover object-top"
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-display text-caption font-black text-cream">
-                      {thread.characterName}
+                    <span className="flex items-center justify-between gap-1">
+                      <span
+                        className={`block truncate font-display text-small font-bold ${
+                          active ? 'text-marquee' : 'text-cream'
+                        }`}
+                      >
+                        {keepThaiWords(th.characterName)}
+                      </span>
+                      <span className="shrink-0 text-micro text-cream-dim/70">
+                        {formatClock(th.updatedAt)}
+                      </span>
                     </span>
-                    <span className="block truncate text-caption text-cream-dim">
-                      {latest?.body ?? thread.storyTitle}
-                    </span>
+                    <span className="block truncate text-caption text-cream-dim">{latest}</span>
                   </span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => onToggleMenu(thread.story)}
-                  aria-label={actionsLabel}
-                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-cream-dim hover:bg-ink hover:text-cream"
+                  aria-label={t('inbox.chatActions')}
+                  onClick={() => onToggleMenu(th.story)}
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-pill text-cream-dim opacity-70 hover:bg-cream/10 hover:text-cream"
                 >
                   <IconDots size={15} />
                 </button>
               </div>
               {menuOpen && (
-                <div className="absolute top-12 right-2 z-30 flex w-44 flex-col gap-1 rounded-lg border border-cream/20 bg-ink p-1.5 shadow-stage">
+                <div className="absolute top-11 right-2 z-30 flex min-w-44 flex-col rounded-lg border border-cream/20 bg-ink p-1 shadow-offset-onair">
                   <button
                     type="button"
-                    onClick={() => onReset(thread.story)}
-                    className="flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-caption text-cream hover:bg-ink-soft"
+                    onClick={() => onReset(th.story)}
+                    className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-caption text-cream hover:bg-cream/10"
                   >
-                    {resetLabel}
+                    <IconSpark size={14} className="text-marquee" />
+                    {t('inbox.resetChat')}
                   </button>
                   <button
                     type="button"
-                    onClick={() => onDelete(thread.story)}
-                    className="flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-caption text-onair hover:bg-ink-soft"
+                    onClick={() => onDelete(th.story)}
+                    className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-caption text-onair hover:bg-onair/15"
                   >
-                    <IconTrash size={13} />
-                    {deleteLabel}
+                    <IconTrash size={14} />
+                    {t('inbox.deleteChat')}
                   </button>
                 </div>
               )}
@@ -1024,100 +1319,92 @@ function ThreadGroup({
 }
 
 function AddCharacterModal({
-  items,
-  existingStories,
-  locale,
-  title,
-  subtitle,
-  searchPlaceholder,
-  openLabel,
-  startLabel,
+  catalog,
+  existingStoryIds,
   onPick,
   onClose,
 }: {
-  items: readonly CatalogSummaryItem[]
-  existingStories: ReadonlySet<string>
-  locale: 'th' | 'en'
-  title: string
-  subtitle: string
-  searchPlaceholder: string
-  openLabel: string
-  startLabel: string
+  catalog: CatalogSummaryItem[]
+  existingStoryIds: Set<string>
   onPick: (item: CatalogSummaryItem) => void
   onClose: () => void
 }) {
+  const { t, i18n } = useTranslation('solo')
   const [query, setQuery] = useState('')
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    dialogRef.current?.showModal()
-  }, [])
-
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = q
-      ? items.filter((item) =>
-          [item.leadNameTh, item.leadNameEn, item.titleTh, item.titleEn, item.hookTh]
-            .join(' ')
-            .toLowerCase()
-            .includes(q),
+      ? catalog.filter((item) =>
+          [item.leadNameTh, item.leadNameEn, item.titleTh, item.titleEn].some((s) =>
+            s.toLowerCase().includes(q),
+          ),
         )
-      : items
-    return list.slice(0, 24)
-  }, [items, query])
+      : catalog
+    return list.slice(0, 36)
+  }, [catalog, query])
 
   return (
-    <dialog
-      ref={dialogRef}
-      onClose={onClose}
-      onCancel={onClose}
-      aria-label={title}
-      className="m-auto max-h-[82dvh] w-[min(92vw,42rem)] overflow-hidden rounded-card border-2 border-marquee bg-ink-soft p-0 text-cream shadow-stage backdrop:bg-ink/80 backdrop:backdrop-blur-sm"
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
     >
-      <div className="flex max-h-[82dvh] flex-col gap-4 p-5">
-        <div className="flex items-center justify-between gap-3">
+      <div className="flex max-h-[85dvh] w-full max-w-2xl flex-col gap-4 rounded-card border-2 border-marquee/60 bg-ink-soft p-5 shadow-offset-onair">
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-heading font-black text-cream">{title}</h2>
-            <p className="text-caption text-cream-dim">{subtitle}</p>
+            <h2 className="font-display text-title font-black text-cream">
+              {t('inbox.addModalTitle')}
+            </h2>
+            <p className="text-caption text-cream-dim">{t('inbox.addModalSub')}</p>
           </div>
           <Button size="sm" variant="ghost" onClick={onClose}>
             ✕
           </Button>
         </div>
 
-        <Input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={searchPlaceholder}
-        />
+        <div className="relative">
+          <IconSearch
+            size={16}
+            className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-cream-dim"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('inbox.addModalSearch')}
+            className="min-h-11 w-full rounded-pill border border-cream/15 bg-ink pr-4 pl-10 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+          />
+        </div>
 
-        <ul className="grid flex-1 grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 [scrollbar-width:thin]">
+        <ul className="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 [scrollbar-width:thin]">
           {filtered.map((item) => {
-            const name = pickLocale(locale, item.leadNameTh, item.leadNameEn)
-            const storyTitle = pickLocale(locale, item.titleTh, item.titleEn)
-            const already = existingStories.has(item.id)
+            const name = pickLocale(i18n.language, item.leadNameTh, item.leadNameEn)
+            const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
+            const already = existingStoryIds.has(item.id)
             return (
               <li key={item.id}>
                 <button
                   type="button"
                   onClick={() => onPick(item)}
-                  className="flex w-full cursor-pointer items-center gap-3 rounded-card border border-cream/15 bg-ink p-2.5 text-left transition-colors hover:border-marquee"
+                  className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-cream/15 bg-ink p-2.5 text-left transition-colors hover:border-marquee"
                 >
-                  <span className="size-12 shrink-0 overflow-hidden rounded-pill border border-cream/20 bg-ink-soft">
+                  <span className="size-12 shrink-0 overflow-hidden rounded-pill border border-cream/15 bg-ink-soft">
                     <ActorAvatar
                       visual={item.actorPreview}
                       portrait={item.leadAssetId}
                       alt={name}
+                      pose="neutral"
                       className="size-full object-cover object-top"
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-display text-label font-black text-cream">
-                      {name}
+                    <span className="block truncate font-display text-small font-bold text-cream">
+                      {keepThaiWords(name)}
                     </span>
-                    <span className="block truncate text-caption text-cream-dim">{storyTitle}</span>
+                    <span className="block truncate text-caption text-cream-dim">{title}</span>
                   </span>
-                  <span className="shrink-0 rounded-pill bg-marquee/20 px-2.5 py-1 font-display text-caption font-bold text-marquee">
-                    {already ? openLabel : startLabel}
+                  <span className="shrink-0 rounded-pill border border-marquee/60 px-2.5 py-1 font-display text-micro font-bold text-marquee">
+                    {already ? t('inbox.openExisting') : t('inbox.startChatChip')}
                   </span>
                 </button>
               </li>
@@ -1125,6 +1412,6 @@ function AddCharacterModal({
           })}
         </ul>
       </div>
-    </dialog>
+    </div>
   )
 }

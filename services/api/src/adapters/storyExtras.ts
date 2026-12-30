@@ -3,12 +3,15 @@ import {
   type ChallengeView,
   type CharacterInboxResponse,
   type CharacterMemoryItem,
+  type CharacterMemoryKind,
   type CharacterMessageItem,
   type CharacterThread,
+  type ChatChannel,
   type CreateChallengeRequest,
   CreatedStory,
   coverOf,
   type Locale,
+  type SpeakerKind,
   type TrophyItem,
   type TrophyShelfResponse,
   type WeeklyPromptEntry,
@@ -17,6 +20,15 @@ import {
 import { activeWeeklyPrompt, createdSoloStory, getSoloStory, type SoloStory } from '@ep/scenarios'
 import type { Pool } from 'pg'
 import { z } from 'zod'
+import {
+  buildCompactSummary,
+  classifyNewMemory,
+  inferImportance,
+  MAX_ACTIVE_MEMORIES_PER_THREAD,
+  type MemoryVisibility,
+  ROLLING_SUMMARY_INTERVAL,
+  type StoredMemory,
+} from '../domain/memoryEngine.ts'
 import { keepsakeForEnding } from '../domain/soloPlay.ts'
 import { findPublishedStory } from '../routes/createdStories.ts'
 import { withUserScope } from './postgres.ts'
@@ -293,13 +305,17 @@ interface CharacterThreadRow {
   character_id: string
   started_at: Date
   hidden_at: Date | null
+  summary: string | null
+  summary_msg_count: number
+  player_persona: string | null
 }
 
 async function loadCharacterThreadRows(pool: Pool, userId: string): Promise<CharacterThreadRow[]> {
   try {
     const res = await withUserScope(pool, userId, (db) =>
       db.query<CharacterThreadRow>(
-        `SELECT story, character_id, started_at, hidden_at
+        `SELECT story, character_id, started_at, hidden_at,
+                summary, COALESCE(summary_msg_count, 0) AS summary_msg_count, player_persona
          FROM character_threads
          WHERE user_id=$1
          ORDER BY started_at DESC
@@ -309,7 +325,24 @@ async function loadCharacterThreadRows(pool: Pool, userId: string): Promise<Char
     )
     return res.rows
   } catch (error) {
-    if ((error as { code?: string } | null)?.code === '42P01') return []
+    const code = (error as { code?: string } | null)?.code
+    if (code === '42P01') return []
+    if (code === '42703') {
+      // Fallback for databases before migration 030.
+      const res = await withUserScope(pool, userId, (db) =>
+        db.query<{ story: string; character_id: string; started_at: Date; hidden_at: Date | null }>(
+          `SELECT story, character_id, started_at, hidden_at
+           FROM character_threads WHERE user_id=$1 ORDER BY started_at DESC LIMIT $2`,
+          [userId, MAX_INBOX_STORIES * 2],
+        ),
+      )
+      return res.rows.map((r) => ({
+        ...r,
+        summary: null,
+        summary_msg_count: 0,
+        player_persona: null,
+      }))
+    }
     throw error
   }
 }
@@ -331,17 +364,44 @@ export async function startCharacterThread(
   )
 }
 
+export async function updateCharacterPersona(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  characterId: string,
+  persona: string,
+): Promise<string | null> {
+  const clean = persona.trim() || null
+  await withUserScope(pool, userId, (db) =>
+    db.query(
+      `INSERT INTO character_threads(user_id, story, character_id, started_at, hidden_at, player_persona)
+       VALUES($1, $2, $3, now(), NULL, $4)
+       ON CONFLICT (user_id, story)
+       DO UPDATE SET player_persona = EXCLUDED.player_persona, hidden_at = NULL`,
+      [userId, storyId, characterId, clean],
+    ),
+  )
+  return clean
+}
+
 export async function deleteCharacterThread(
   pool: Pool,
   userId: string,
   storyId: string,
-  opts?: { resetOnly?: boolean | undefined },
+  opts?: { resetOnly?: boolean | undefined; channel?: ChatChannel | undefined },
 ): Promise<void> {
   await withUserScope(pool, userId, async (db) => {
-    await db.query(`DELETE FROM character_messages WHERE user_id=$1 AND story=$2`, [
-      userId,
-      storyId,
-    ])
+    if (opts?.channel) {
+      await db.query(
+        `DELETE FROM character_messages WHERE user_id=$1 AND story=$2 AND channel=$3`,
+        [userId, storyId, opts.channel],
+      )
+    } else {
+      await db.query(`DELETE FROM character_messages WHERE user_id=$1 AND story=$2`, [
+        userId,
+        storyId,
+      ])
+    }
     if (!opts?.resetOnly) {
       await db.query(
         `INSERT INTO character_threads(user_id, story, character_id, started_at, hidden_at)
@@ -354,31 +414,130 @@ export async function deleteCharacterThread(
   })
 }
 
+interface StoredMessageRow {
+  id: string
+  story: string
+  character_id: string
+  sender: 'character' | 'player'
+  body: string
+  created_at: Date
+  channel?: ChatChannel
+  speaker_id?: string | null
+  speaker_kind?: SpeakerKind
+}
+
+async function queryStoredMessages(pool: Pool, userId: string): Promise<StoredMessageRow[]> {
+  try {
+    const res = await withUserScope(pool, userId, (db) =>
+      db.query<StoredMessageRow>(
+        `SELECT id, story, character_id, sender, body, created_at, channel, speaker_id, speaker_kind
+         FROM character_messages
+         WHERE user_id=$1
+         ORDER BY created_at ASC, id ASC`,
+        [userId],
+      ),
+    )
+    return res.rows
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === '42703') {
+      const res = await withUserScope(pool, userId, (db) =>
+        db.query<StoredMessageRow>(
+          `SELECT id, story, character_id, sender, body, created_at
+           FROM character_messages WHERE user_id=$1 ORDER BY created_at ASC`,
+          [userId],
+        ),
+      )
+      return res.rows
+    }
+    throw error
+  }
+}
+
+export async function loadChannelMessages(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  channel: ChatChannel,
+  castNameOf: (id: string) => string | undefined,
+  cursor?: string | null,
+  limit = 30,
+): Promise<{ messages: CharacterMessageItem[]; nextCursor: string | null }> {
+  const safeLimit = Math.max(1, Math.min(60, limit))
+  let beforeIso: string | null = null
+  if (cursor) {
+    const parsed = new Date(cursor)
+    if (!Number.isNaN(parsed.getTime())) beforeIso = parsed.toISOString()
+  }
+  const res = await withUserScope(pool, userId, (db) =>
+    db.query<StoredMessageRow>(
+      `SELECT id, story, character_id, sender, body, created_at, channel, speaker_id, speaker_kind
+       FROM character_messages
+       WHERE user_id=$1 AND story=$2 AND channel=$3
+         AND ($4::timestamptz IS NULL OR created_at < $4::timestamptz)
+       ORDER BY created_at DESC, id DESC
+       LIMIT $5`,
+      [userId, storyId, channel, beforeIso, safeLimit + 1],
+    ),
+  )
+  const hasMore = res.rows.length > safeLimit
+  const slice = res.rows.slice(0, safeLimit).reverse()
+  const messages: CharacterMessageItem[] = slice.map((row) => {
+    const speakerId = row.speaker_id ?? row.character_id
+    const speakerKind: SpeakerKind =
+      row.speaker_kind ?? (row.sender === 'player' ? 'player' : 'character')
+    const speakerName =
+      speakerKind === 'director'
+        ? 'Director'
+        : speakerKind === 'character'
+          ? castNameOf(speakerId)
+          : undefined
+    return {
+      id: row.id,
+      sender: row.sender,
+      body: row.body,
+      createdAt: row.created_at.toISOString(),
+      channel: row.channel ?? channel,
+      speakerId,
+      ...(speakerName ? { speakerName } : {}),
+      speakerKind,
+    }
+  })
+  const nextCursor = hasMore ? (slice[0]?.created_at.toISOString() ?? null) : null
+  return { messages, nextCursor }
+}
+
+function buildSceneOpener(story: SoloStory, locale: Locale): CharacterMessageItem {
+  const cleanTitle = cleanDisplayTitle(story.title)
+  const names = story.cast
+    .slice(0, 3)
+    .map((c) => c.name)
+    .join(', ')
+  const body =
+    locale === 'en'
+      ? `Scene live — "${cleanTitle}". ${names} are right here with you. Set the tone, drop a bold line, or tap Add tension to shake things up.`
+      : `เปิดฉากสด — “${cleanTitle}” (${names} อยู่ในฉากพร้อมกันแล้ว) พิมพ์เปิดบทพูดได้เลย หรือกด “เติมดราม่า” ให้ผู้กำกับโยนจังหวะพลิกล็อก!`
+  return {
+    id: `scene-opener-${story.id}`,
+    sender: 'character',
+    body,
+    createdAt: new Date(0).toISOString(),
+    channel: 'scene',
+    speakerId: 'director',
+    speakerName: 'Director',
+    speakerKind: 'director',
+  }
+}
+
 export async function loadCharacterInbox(
   pool: Pool,
   progress: StoryProgressStore,
   userId: string,
   locale: Locale,
 ): Promise<CharacterInboxResponse> {
-  const [rows, threadRows, stored] = await Promise.all([
+  const [rows, threadRows, storedRows] = await Promise.all([
     progress.detailed(userId, MAX_INBOX_STORIES),
     loadCharacterThreadRows(pool, userId),
-    withUserScope(pool, userId, (db) =>
-      db.query<{
-        id: string
-        story: string
-        character_id: string
-        sender: 'character' | 'player'
-        body: string
-        created_at: Date
-      }>(
-        `SELECT id, story, character_id, sender, body, created_at
-         FROM character_messages
-         WHERE user_id=$1
-         ORDER BY created_at ASC`,
-        [userId],
-      ),
-    ),
+    queryStoredMessages(pool, userId),
   ])
 
   const hiddenStories = new Set(threadRows.filter((t) => t.hidden_at !== null).map((t) => t.story))
@@ -402,16 +561,14 @@ export async function loadCharacterInbox(
   const activeIds = storyIds.slice(0, MAX_INBOX_STORIES)
   if (activeIds.length === 0) return { threads: [] }
 
-  const byStory = new Map<string, CharacterMessageItem[]>()
-  for (const msg of stored.rows) {
-    const list = byStory.get(msg.story) ?? []
-    list.push({
-      id: msg.id,
-      sender: msg.sender,
-      body: msg.body,
-      createdAt: msg.created_at.toISOString(),
-    })
-    byStory.set(msg.story, list)
+  const dmByStory = new Map<string, StoredMessageRow[]>()
+  const sceneByStory = new Map<string, StoredMessageRow[]>()
+  for (const msg of storedRows) {
+    const ch = msg.channel ?? 'dm'
+    const map = ch === 'scene' ? sceneByStory : dmByStory
+    const list = map.get(msg.story) ?? []
+    list.push(msg)
+    map.set(msg.story, list)
   }
 
   // Batch resolve stories in parallel to eliminate sequential N+1 round-trips.
@@ -430,6 +587,29 @@ export async function loadCharacterInbox(
       (progressRow ? pickInboxCharacter(story, progressRow) : story.cast[0])
     if (!char) continue
 
+    const castNameOf = (id: string) => story.cast.find((c) => c.id === id)?.name
+    const mapRow = (msg: StoredMessageRow, fallbackChannel: ChatChannel): CharacterMessageItem => {
+      const speakerId = msg.speaker_id ?? msg.character_id
+      const speakerKind: SpeakerKind =
+        msg.speaker_kind ?? (msg.sender === 'player' ? 'player' : 'character')
+      const speakerName =
+        speakerKind === 'director'
+          ? 'Director'
+          : speakerKind === 'character'
+            ? castNameOf(speakerId)
+            : undefined
+      return {
+        id: msg.id,
+        sender: msg.sender,
+        body: msg.body,
+        createdAt: msg.created_at.toISOString(),
+        channel: msg.channel ?? fallbackChannel,
+        speakerId,
+        ...(speakerName ? { speakerName } : {}),
+        speakerKind,
+      }
+    }
+
     const firstPlace = story.places[0]
     const backdrop = firstPlace?.backdrop ?? 'backdrop.classroom-r301'
     const stagePreset =
@@ -444,24 +624,57 @@ export async function loadCharacterInbox(
         ? buildCharacterOpener(story, progressRow, char.name, locale)
         : buildDirectChatOpener(story, char.name, locale),
       createdAt: baseTimestamp,
+      channel: 'dm',
+      speakerId: char.id,
+      speakerName: char.name,
+      speakerKind: 'character',
     }
-    const savedMessages = (byStory.get(storyId) ?? []).slice(-MAX_MESSAGES_PER_THREAD)
-    const messages = [opener, ...savedMessages]
-    const updatedAt = messages.at(-1)?.createdAt ?? baseTimestamp
+    const savedDm = (dmByStory.get(storyId) ?? [])
+      .slice(-MAX_MESSAGES_PER_THREAD)
+      .map((r) => mapRow(r, 'dm'))
+    const savedScene = (sceneByStory.get(storyId) ?? [])
+      .slice(-MAX_MESSAGES_PER_THREAD)
+      .map((r) => mapRow(r, 'scene'))
+    const messages = [opener, ...savedDm]
+    const sceneOpener = { ...buildSceneOpener(story, locale), createdAt: baseTimestamp }
+    const sceneMessages = [sceneOpener, ...savedScene]
+
+    const latestDm = messages.at(-1)?.createdAt ?? baseTimestamp
+    const latestScene = savedScene.at(-1)?.createdAt ?? ''
+    const updatedAt = latestScene.localeCompare(latestDm) > 0 ? latestScene : latestDm
+
+    const localizedEndingTitle = (() => {
+      if (!progressRow) return locale === 'en' ? 'Direct chat' : 'แชตตรง'
+      const matchedNode = story.nodes.find(
+        (n) => n.kind === 'ending' && n.id === progressRow.last.ending,
+      )
+      return matchedNode?.kind === 'ending' ? matchedNode.title : progressRow.last.title
+    })()
+
     threads.push({
       story: storyId,
       storyTitle: cleanDisplayTitle(story.title),
       endingId: progressRow?.last.ending ?? 'direct-chat',
-      endingTitle: progressRow?.last.title ?? (locale === 'en' ? 'Direct chat' : 'แชตตรง'),
+      endingTitle: localizedEndingTitle,
       characterId: char.id,
       characterName: char.name,
       portrait: char.portrait ?? 'avatar.f1-creator',
       ...(char.visual ? { visual: char.visual } : {}),
       ...(stagePreset ? { stagePreset } : {}),
       ...(isDirectChat ? { isDirectChat: true } : {}),
+      playerPersona: explicitRow?.player_persona ?? null,
+      summary: explicitRow?.summary ?? null,
+      cast: story.cast.map((c) => ({
+        id: c.id,
+        name: c.name,
+        portrait: c.portrait ?? 'avatar.f1-creator',
+        ...(c.visual ? { visual: c.visual } : {}),
+        ...(c.relation ? { relation: c.relation } : {}),
+      })),
       backdrop,
       updatedAt,
       messages,
+      sceneMessages,
     })
   }
   threads.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
@@ -475,12 +688,24 @@ export async function loadCharacterMemories(
 ): Promise<CharacterMemoryItem[]> {
   try {
     const res = await withUserScope(pool, userId, (db) =>
-      db.query<{ id: string; kind: 'memory' | 'pin'; content: string; created_at: Date }>(
-        `SELECT id, kind, content, created_at
+      db.query<{
+        id: string
+        kind: CharacterMemoryKind
+        content: string
+        importance: number
+        visibility: MemoryVisibility
+        access_count: number
+        created_at: Date
+      }>(
+        `SELECT id, kind, content,
+                COALESCE(importance, 3) AS importance,
+                COALESCE(visibility, 'private') AS visibility,
+                COALESCE(access_count, 0) AS access_count,
+                created_at
          FROM character_memories
-         WHERE user_id=$1 AND story=$2
-         ORDER BY created_at DESC
-         LIMIT 30`,
+         WHERE user_id=$1 AND story=$2 AND superseded_by IS NULL
+         ORDER BY (CASE WHEN kind='pin' THEN 0 ELSE 1 END), importance DESC, created_at DESC
+         LIMIT 60`,
         [userId, storyId],
       ),
     )
@@ -488,11 +713,101 @@ export async function loadCharacterMemories(
       id: r.id,
       kind: r.kind,
       content: r.content,
+      importance: r.importance,
+      visibility: r.visibility,
+      accessCount: r.access_count,
       createdAt: r.created_at.toISOString(),
     }))
   } catch (error) {
-    if ((error as { code?: string } | null)?.code === '42P01') return []
+    const code = (error as { code?: string } | null)?.code
+    if (code === '42P01') return []
+    if (code === '42703') {
+      const res = await withUserScope(pool, userId, (db) =>
+        db.query<{ id: string; kind: CharacterMemoryKind; content: string; created_at: Date }>(
+          `SELECT id, kind, content, created_at
+           FROM character_memories WHERE user_id=$1 AND story=$2 ORDER BY created_at DESC LIMIT 30`,
+          [userId, storyId],
+        ),
+      )
+      return res.rows.map((r) => ({
+        id: r.id,
+        kind: r.kind,
+        content: r.content,
+        createdAt: r.created_at.toISOString(),
+      }))
+    }
     throw error
+  }
+}
+
+export async function loadStoredMemoriesForRanking(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+): Promise<StoredMemory[]> {
+  try {
+    const res = await withUserScope(pool, userId, (db) =>
+      db.query<{
+        id: string
+        character_id: string
+        kind: CharacterMemoryKind
+        content: string
+        importance: number
+        visibility: MemoryVisibility
+        access_count: number
+        last_accessed_at: Date
+        created_at: Date
+        superseded_by: string | null
+      }>(
+        `SELECT id, character_id, kind, content,
+                COALESCE(importance, 3) AS importance,
+                COALESCE(visibility, 'private') AS visibility,
+                COALESCE(access_count, 0) AS access_count,
+                COALESCE(last_accessed_at, created_at) AS last_accessed_at,
+                created_at, superseded_by
+         FROM character_memories
+         WHERE user_id=$1 AND story=$2 AND superseded_by IS NULL
+         ORDER BY created_at DESC
+         LIMIT $3`,
+        [userId, storyId, MAX_ACTIVE_MEMORIES_PER_THREAD],
+      ),
+    )
+    return res.rows.map((r) => ({
+      id: r.id,
+      characterId: r.character_id,
+      kind: r.kind,
+      content: r.content,
+      importance: r.importance,
+      visibility: r.visibility,
+      accessCount: r.access_count,
+      lastAccessedAt: r.last_accessed_at,
+      createdAt: r.created_at,
+      supersededBy: r.superseded_by,
+    }))
+  } catch (error) {
+    const code = (error as { code?: string } | null)?.code
+    if (code === '42P01' || code === '42703') return []
+    throw error
+  }
+}
+
+export async function recordMemoryAccess(
+  pool: Pool,
+  userId: string,
+  memoryIds: readonly string[],
+): Promise<void> {
+  if (memoryIds.length === 0) return
+  try {
+    await withUserScope(pool, userId, (db) =>
+      db.query(
+        `UPDATE character_memories
+         SET access_count = access_count + 1, last_accessed_at = now()
+         WHERE user_id=$1 AND id = ANY($2::uuid[])`,
+        [userId, memoryIds],
+      ),
+    )
+  } catch {
+    // Non-critical reinforcement counter update; ignore if pre-030 schema.
   }
 }
 
@@ -501,29 +816,131 @@ export async function addCharacterMemory(
   userId: string,
   storyId: string,
   characterId: string,
-  kind: 'memory' | 'pin',
+  kind: CharacterMemoryKind,
   content: string,
+  opts?: { importance?: number | undefined; visibility?: MemoryVisibility | undefined },
 ): Promise<CharacterMemoryItem> {
-  const res = await withUserScope(pool, userId, (db) =>
-    db.query<{ id: string; kind: 'memory' | 'pin'; content: string; created_at: Date }>(
-      `INSERT INTO character_memories(user_id, story, character_id, kind, content)
-       VALUES($1, $2, $3, $4, $5)
-       RETURNING id, kind, content, created_at`,
-      [userId, storyId, characterId, kind, content],
-    ),
+  const importance = opts?.importance ?? (kind === 'pin' ? 5 : inferImportance(content))
+  const visibility: MemoryVisibility = opts?.visibility ?? (kind === 'pin' ? 'shared' : 'private')
+  try {
+    const res = await withUserScope(pool, userId, (db) =>
+      db.query<{
+        id: string
+        kind: CharacterMemoryKind
+        content: string
+        importance: number
+        visibility: MemoryVisibility
+        access_count: number
+        created_at: Date
+      }>(
+        `INSERT INTO character_memories(user_id, story, character_id, kind, content, importance, visibility)
+         VALUES($1, $2, $3, $4, $5, $6, $7)
+         RETURNING id, kind, content, importance, visibility, access_count, created_at`,
+        [userId, storyId, characterId, kind, content, importance, visibility],
+      ),
+    )
+    const row = res.rows[0] as {
+      id: string
+      kind: CharacterMemoryKind
+      content: string
+      importance: number
+      visibility: MemoryVisibility
+      access_count: number
+      created_at: Date
+    }
+    return {
+      id: row.id,
+      kind: row.kind,
+      content: row.content,
+      importance: row.importance,
+      visibility: row.visibility,
+      accessCount: row.access_count,
+      createdAt: row.created_at.toISOString(),
+    }
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === '42703') {
+      const legacyKind = kind === 'pin' ? 'pin' : 'memory'
+      const res = await withUserScope(pool, userId, (db) =>
+        db.query<{ id: string; kind: CharacterMemoryKind; content: string; created_at: Date }>(
+          `INSERT INTO character_memories(user_id, story, character_id, kind, content)
+           VALUES($1, $2, $3, $4, $5) RETURNING id, kind, content, created_at`,
+          [userId, storyId, characterId, legacyKind, content],
+        ),
+      )
+      const row = res.rows[0] as {
+        id: string
+        kind: CharacterMemoryKind
+        content: string
+        created_at: Date
+      }
+      return {
+        id: row.id,
+        kind: row.kind,
+        content: row.content,
+        createdAt: row.created_at.toISOString(),
+      }
+    }
+    throw error
+  }
+}
+
+/** Auto-extracts and deduplicates/supersedes a memory fact returned by the LLM at $0 extra call. */
+export async function applyAutoMemoryFact(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  characterId: string,
+  fact: string,
+  visibility: MemoryVisibility,
+  existing: readonly StoredMemory[],
+): Promise<CharacterMemoryItem | null> {
+  const decision = classifyNewMemory(fact, existing)
+  if (decision.action === 'skip') return null
+  const created = await addCharacterMemory(
+    pool,
+    userId,
+    storyId,
+    characterId,
+    'auto',
+    fact.slice(0, 200),
+    {
+      importance: inferImportance(fact),
+      visibility,
+    },
   )
-  const row = res.rows[0] as {
-    id: string
-    kind: 'memory' | 'pin'
-    content: string
-    created_at: Date
+  if (decision.action === 'supersede') {
+    await withUserScope(pool, userId, (db) =>
+      db.query(`UPDATE character_memories SET superseded_by=$1 WHERE user_id=$2 AND id=$3`, [
+        created.id,
+        userId,
+        decision.targetId,
+      ]),
+    ).catch(() => {})
   }
-  return {
-    id: row.id,
-    kind: row.kind,
-    content: row.content,
-    createdAt: row.created_at.toISOString(),
-  }
+  return created
+}
+
+/** Updates rolling narrative summary every ROLLING_SUMMARY_INTERVAL messages without blocking chat. */
+export async function maybeUpdateRollingSummary(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  characterId: string,
+  previousSummary: string | null | undefined,
+  exchanges: readonly { sender: string; body: string }[],
+): Promise<void> {
+  if (exchanges.length < ROLLING_SUMMARY_INTERVAL) return
+  if (exchanges.length % ROLLING_SUMMARY_INTERVAL !== 0) return
+  const nextSummary = buildCompactSummary(previousSummary, exchanges)
+  await withUserScope(pool, userId, (db) =>
+    db.query(
+      `INSERT INTO character_threads(user_id, story, character_id, started_at, summary, summary_msg_count)
+       VALUES($1, $2, $3, now(), $4, $5)
+       ON CONFLICT (user_id, story)
+       DO UPDATE SET summary = EXCLUDED.summary, summary_msg_count = EXCLUDED.summary_msg_count`,
+      [userId, storyId, characterId, nextSummary, exchanges.length],
+    ),
+  ).catch(() => {})
 }
 
 export async function deleteCharacterMemory(
@@ -541,25 +958,98 @@ export async function deleteCharacterMemory(
   )
 }
 
+export interface ReplyBeatInput {
+  speakerId: string
+  speakerKind: SpeakerKind
+  body: string
+}
+
 export async function appendCharacterExchange(
   pool: Pool,
   userId: string,
   storyId: string,
   characterId: string,
   playerBody: string,
-  characterBody: string,
-): Promise<void> {
-  await withUserScope(pool, userId, async (db) => {
-    await db.query(
-      `INSERT INTO character_messages(user_id, story, character_id, sender, body)
-       VALUES($1,$2,$3,'player',$4)`,
-      [userId, storyId, characterId, playerBody],
-    )
-    await db.query(
-      `INSERT INTO character_messages(user_id, story, character_id, sender, body)
-       VALUES($1,$2,$3,'character',$4)`,
-      [userId, storyId, characterId, characterBody],
-    )
+  characterBodyOrBeats: string | readonly ReplyBeatInput[],
+  channel: ChatChannel = 'dm',
+): Promise<CharacterMessageItem[]> {
+  const beats: readonly ReplyBeatInput[] =
+    typeof characterBodyOrBeats === 'string'
+      ? [{ speakerId: characterId, speakerKind: 'character', body: characterBodyOrBeats }]
+      : characterBodyOrBeats
+
+  return withUserScope(pool, userId, async (db) => {
+    const inserted: CharacterMessageItem[] = []
+    try {
+      const p = await db.query<{ id: string; created_at: Date }>(
+        `INSERT INTO character_messages(user_id, story, character_id, sender, body, channel, speaker_id, speaker_kind)
+         VALUES($1,$2,$3,'player',$4,$5,'player','player')
+         RETURNING id, created_at`,
+        [userId, storyId, characterId, playerBody, channel],
+      )
+      if (p.rows[0]) {
+        inserted.push({
+          id: p.rows[0].id,
+          sender: 'player',
+          body: playerBody,
+          createdAt: p.rows[0].created_at.toISOString(),
+          channel,
+          speakerId: 'player',
+          speakerKind: 'player',
+        })
+      }
+      for (const beat of beats) {
+        const r = await db.query<{ id: string; created_at: Date }>(
+          `INSERT INTO character_messages(user_id, story, character_id, sender, body, channel, speaker_id, speaker_kind)
+           VALUES($1,$2,$3,'character',$4,$5,$6,$7)
+           RETURNING id, created_at`,
+          [userId, storyId, characterId, beat.body, channel, beat.speakerId, beat.speakerKind],
+        )
+        if (r.rows[0]) {
+          inserted.push({
+            id: r.rows[0].id,
+            sender: 'character',
+            body: beat.body,
+            createdAt: r.rows[0].created_at.toISOString(),
+            channel,
+            speakerId: beat.speakerId,
+            speakerKind: beat.speakerKind,
+          })
+        }
+      }
+    } catch (error) {
+      if ((error as { code?: string } | null)?.code !== '42703') throw error
+      // Fallback for databases before migration 030.
+      const p = await db.query<{ id: string; created_at: Date }>(
+        `INSERT INTO character_messages(user_id, story, character_id, sender, body)
+         VALUES($1,$2,$3,'player',$4) RETURNING id, created_at`,
+        [userId, storyId, characterId, playerBody],
+      )
+      if (p.rows[0]) {
+        inserted.push({
+          id: p.rows[0].id,
+          sender: 'player',
+          body: playerBody,
+          createdAt: p.rows[0].created_at.toISOString(),
+        })
+      }
+      for (const beat of beats) {
+        const r = await db.query<{ id: string; created_at: Date }>(
+          `INSERT INTO character_messages(user_id, story, character_id, sender, body)
+           VALUES($1,$2,$3,'character',$4) RETURNING id, created_at`,
+          [userId, storyId, characterId, beat.body],
+        )
+        if (r.rows[0]) {
+          inserted.push({
+            id: r.rows[0].id,
+            sender: 'character',
+            body: beat.body,
+            createdAt: r.rows[0].created_at.toISOString(),
+          })
+        }
+      }
+    }
+    return inserted
   })
 }
 

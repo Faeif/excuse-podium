@@ -39,6 +39,7 @@ import {
 } from './prefetch.ts'
 
 const CreatorGuidePage = lazyPage('CreatorGuidePage', () => import('../pages/CreatorGuidePage.tsx'))
+const InboxScenePage = lazyPage('InboxScenePage', () => import('../pages/InboxScenePage.tsx'))
 
 const StagePreview = import.meta.env.DEV
   ? lazyPage('StagePreview', () => import('../stage/StagePreview.tsx'))
@@ -88,6 +89,7 @@ export function AppRouter() {
           <Route path="/stories/:id/play" component={SoloPlayPage} />
           <Route path="/trophies" component={TrophiesPage} />
           <Route path="/inbox" component={InboxPage} />
+          <Route path="/inbox/:storyId/scene" component={InboxScenePage} />
           <Route path="/challenge/:id" component={ChallengePage} />
           <Route path="/watch/:code" component={SoloWatchPage} />
           <Route path="/shared/:slug" component={SharedEpisodePage} />
