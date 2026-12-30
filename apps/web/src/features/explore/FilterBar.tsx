@@ -1,4 +1,5 @@
 import { type CatalogSummaryItem, STORY_FORMATS, type StoryFormat } from '@ep/contracts'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 export type StyleFilter = 'all' | 'illustrated' | 'stickman' | 'pixel' | '3d' | 'living'
@@ -103,6 +104,7 @@ const STYLE_OPTIONS: readonly StyleFilter[] = [
   '3d',
   'living',
 ]
+const FORMAT_OPTIONS: readonly ('all' | StoryFormat)[] = ['all', ...STORY_FORMATS]
 const DIFF_OPTIONS: readonly DiffFilter[] = ['all', 'easy', 'mid', 'hard']
 const LEN_OPTIONS: readonly LenFilter[] = ['all', 'short', 'mid', 'long']
 const PLAY_OPTIONS: readonly PlayFilter[] = ['all', 'solo', 'multi']
@@ -111,12 +113,14 @@ function FilterRow<T extends string>({
   label,
   value,
   options,
+  counts,
   labelOf,
   onChange,
 }: {
   label: string
   value: T
   options: readonly T[]
+  counts?: Readonly<Record<string, number>> | undefined
   labelOf: (opt: T) => string
   onChange: (next: T) => void
 }) {
@@ -126,19 +130,32 @@ function FilterRow<T extends string>({
       <div className="flex flex-wrap gap-1.5">
         {options.map((opt) => {
           const active = opt === value
+          const count = counts && opt !== 'all' ? counts[opt] : undefined
+          const isZero = count === 0 && !active
           return (
             <button
               key={opt}
               type="button"
               aria-pressed={active}
               onClick={() => onChange(opt)}
-              className={`min-h-8 cursor-pointer rounded-pill border px-3 py-1 font-display text-caption font-bold transition-colors focus-visible:outline-2 focus-visible:outline-cream ${
+              className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-pill border px-3 py-1 font-display text-caption font-bold transition-colors focus-visible:outline-2 focus-visible:outline-cream ${
                 active
                   ? 'border-marquee bg-marquee text-ink'
-                  : 'border-cream/15 bg-ink text-cream-dim hover:border-cream/40 hover:text-cream'
+                  : isZero
+                    ? 'border-cream/10 bg-ink text-cream-dim/55 opacity-55 hover:opacity-90'
+                    : 'border-cream/15 bg-ink text-cream-dim hover:border-cream/40 hover:text-cream'
               }`}
             >
-              {labelOf(opt)}
+              <span>{labelOf(opt)}</span>
+              {count !== undefined && (
+                <span
+                  className={`font-mono text-micro tabular-nums ${
+                    active ? 'text-ink/80' : 'text-cream-dim/75'
+                  }`}
+                >
+                  {count}
+                </span>
+              )}
             </button>
           )
         })}
@@ -149,17 +166,44 @@ function FilterRow<T extends string>({
 
 export function FilterBar({
   filters,
+  items,
   onChange,
   onClear,
   resultCount,
 }: {
   filters: ExploreFilters
+  items?: readonly CatalogSummaryItem[] | undefined
   onChange: (patch: Partial<ExploreFilters>) => void
   onClear: () => void
   resultCount: number
 }) {
   const { t } = useTranslation()
   const activeCount = countActiveFilters(filters)
+
+  // Cross-facet counts (Steam/Amazon standard): each row computes counts while honoring all OTHER rows.
+  const facetCounts = useMemo(() => {
+    if (!items || items.length === 0) return null
+    const countFor = <K extends keyof ExploreFilters>(
+      key: K,
+      opts: readonly ExploreFilters[K][],
+    ) => {
+      const base = applyExploreFilters(items, { ...filters, [key]: 'all' })
+      const map: Record<string, number> = {}
+      for (const opt of opts) {
+        if (opt === 'all') continue
+        map[opt] = applyExploreFilters(base, { ...EMPTY_FILTERS, [key]: opt }).length
+      }
+      return map
+    }
+    return {
+      style: countFor('style', STYLE_OPTIONS),
+      format: countFor('format', FORMAT_OPTIONS),
+      diff: countFor('diff', DIFF_OPTIONS),
+      len: countFor('len', LEN_OPTIONS),
+      play: countFor('play', PLAY_OPTIONS),
+    }
+  }, [items, filters])
+
   return (
     <section
       aria-label={t('pages.explore.filter.title')}
@@ -186,13 +230,15 @@ export function FilterBar({
         label={t('pages.explore.filter.styleLabel')}
         value={filters.style}
         options={STYLE_OPTIONS}
+        counts={facetCounts?.style}
         labelOf={(opt) => t(`pages.explore.filter.style.${opt}`)}
         onChange={(style) => onChange({ style })}
       />
       <FilterRow
         label={t('pages.explore.filter.formatLabel')}
         value={filters.format}
-        options={['all', ...STORY_FORMATS] as const}
+        options={FORMAT_OPTIONS}
+        counts={facetCounts?.format}
         labelOf={(opt) => t(`pages.explore.filter.format.${opt}`)}
         onChange={(format) => onChange({ format })}
       />
@@ -200,6 +246,7 @@ export function FilterBar({
         label={t('pages.explore.filter.diffLabel')}
         value={filters.diff}
         options={DIFF_OPTIONS}
+        counts={facetCounts?.diff}
         labelOf={(opt) => t(`pages.explore.filter.diff.${opt}`)}
         onChange={(diff) => onChange({ diff })}
       />
@@ -207,6 +254,7 @@ export function FilterBar({
         label={t('pages.explore.filter.lenLabel')}
         value={filters.len}
         options={LEN_OPTIONS}
+        counts={facetCounts?.len}
         labelOf={(opt) => t(`pages.explore.filter.len.${opt}`)}
         onChange={(len) => onChange({ len })}
       />
@@ -214,6 +262,7 @@ export function FilterBar({
         label={t('pages.explore.filter.playLabel')}
         value={filters.play}
         options={PLAY_OPTIONS}
+        counts={facetCounts?.play}
         labelOf={(opt) => t(`pages.explore.filter.play.${opt}`)}
         onChange={(play) => onChange({ play })}
       />

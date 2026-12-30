@@ -13,6 +13,7 @@ import {
   type PublicEnding,
   partsOf,
   playMinutes,
+  type StoryFormat,
 } from '@ep/contracts'
 import { z } from 'zod'
 import { playInBoth } from './plays.ts'
@@ -222,6 +223,35 @@ export function loadAllCatalogEpisodes(catalogDir = CATALOG_DIR): readonly Catal
   return all
 }
 
+/** Classifies classic episodes (s01-s10) into their authentic primary experience format. */
+function inferClassicFormat(ep: CatalogEpisode): StoryFormat {
+  const n = ep.episodeNumber
+  switch (ep.seasonId) {
+    case 's01-anime-isekai':
+      return n % 2 === 1 ? 'rpg-battle' : 'anime-vn'
+    case 's02-romcom-love':
+      return n % 3 === 0 ? 'webtoon' : n % 3 === 1 ? 'chat-rp' : 'anime-vn'
+    case 's03-campus-dorm':
+      return n % 3 === 0 ? 'chat-rp' : n % 3 === 1 ? 'webtoon' : 'anime-vn'
+    case 's04-office-startup':
+      return n % 3 === 0 ? 'webtoon' : n % 3 === 1 ? 'chat-rp' : 'anime-vn'
+    case 's05-detective-court':
+      return 'mystery-escape'
+    case 's06-thai-horror-comedy':
+      return n % 3 === 0 ? 'webtoon' : 'mystery-escape'
+    case 's07-survival-gameshow':
+      return 'party-social'
+    case 's08-family-squad':
+      return n % 3 === 0 ? 'chat-rp' : 'party-social'
+    case 's09-thailand-chaos':
+      return n % 4 === 0 ? 'chat-rp' : 'viral-shorts'
+    case 's10-slice-of-absurd':
+      return n % 4 === 0 ? 'webtoon' : 'viral-shorts'
+    default:
+      return 'anime-vn'
+  }
+}
+
 export function toCatalogSummary(ep: CatalogEpisode): CatalogSummaryItem {
   const lead = ep.cast[0]
   const part = partOf(ep.id)
@@ -254,12 +284,18 @@ export function toCatalogSummary(ep: CatalogEpisode): CatalogSummaryItem {
     leadLineEn: lead.catchphraseEn,
     endingCount: endingsOf(ep).length,
     chapterCount: ep.chapters.length,
+    format: inferClassicFormat(ep),
   }
 }
 
 export function toPublicCatalogEpisode(ep: CatalogEpisode): PublicCatalogEpisode {
   const { directorSecretNotes: _stripped, ...pub } = ep
-  return PublicCatalogEpisode.parse({ ...pub, endings: endingsOf(ep), part: partOf(ep.id) })
+  return PublicCatalogEpisode.parse({
+    ...pub,
+    endings: endingsOf(ep),
+    part: partOf(ep.id),
+    format: inferClassicFormat(ep),
+  })
 }
 
 export function getCatalogEpisodeById(id: string, catalogDir = CATALOG_DIR): CatalogEpisode | null {

@@ -117,7 +117,11 @@ export async function runMigrations(
 }
 
 async function main() {
-  if (process.env.NODE_ENV !== 'production') {
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    !process.env.DATABASE_URL &&
+    !process.env.DATABASE_URL_UNPOOLED
+  ) {
     const rootEnv = resolve(fileURLToPath(new URL('../../../../.env', import.meta.url)))
     if (existsSync(rootEnv)) {
       try {

@@ -4,10 +4,15 @@ import {
   CommentListResponse,
   CommentTargetKind,
   CreateCommentRequest,
+  CreateLetterRequest,
+  CreatePlaylistRequest,
   CreatePostRequest,
+  type CreatorLetterItem,
+  type CreatorPlaylistItem,
   type CreatorPostItem,
   NotificationListResponse,
   PostFeedResponse,
+  ReplyLetterRequest,
   type SocialCommentItem,
   SocialReportRequest,
   saysWholeWord,
@@ -982,6 +987,316 @@ export function registerSocialRoutes<E extends { Variables: { requestId: string 
             user,
             target,
           ]),
+    )
+    return c.body(null, 204)
+  })
+
+  // ---------------- FAN MAIL LETTERS ("Send a letter") ----------------
+  app.get('/api/creators/:id/letters', async (c) => {
+    const cid = z.uuid().safeParse(c.req.param('id'))
+    if (!cid.success) throw new AppError(404, 'NOT_FOUND')
+    if (!pool) return c.json({ letters: [] as CreatorLetterItem[] })
+    const viewer = await getUserId?.(c.req.raw)
+    try {
+      const res = await withUserScope(pool, viewer ?? 'anon', (db) =>
+        db.query<{
+          id: string
+          creator_id: string
+          recipient_user_id: string
+          sender_user_id: string
+          sender_name: string
+          body: string
+          reply_body: string | null
+          replied_at: Date | null
+          is_public: boolean
+          created_at: Date
+        }>(
+          `SELECT id, creator_id, recipient_user_id, sender_user_id, sender_name, body, reply_body, replied_at, is_public, created_at
+           FROM creator_letters
+           WHERE creator_id = $1::uuid
+           ORDER BY created_at DESC LIMIT 30`,
+          [cid.data],
+        ),
+      )
+      const letters: CreatorLetterItem[] = res.rows.map((r) => ({
+        id: r.id,
+        creatorId: r.creator_id,
+        senderName: r.sender_name,
+        body: r.body,
+        replyBody: r.reply_body,
+        repliedAt: r.replied_at ? r.replied_at.toISOString() : null,
+        isPublic: r.is_public,
+        isMine: Boolean(viewer && (r.recipient_user_id === viewer || r.sender_user_id === viewer)),
+        createdAt: r.created_at.toISOString(),
+      }))
+      return c.json({ letters })
+    } catch (error) {
+      if ((error as { code?: string } | null)?.code === '42P01') return c.json({ letters: [] })
+      throw error
+    }
+  })
+
+  app.post('/api/creators/:id/letters', limitBody, async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const cid = z.uuid().safeParse(c.req.param('id'))
+    if (!cid.success) throw new AppError(404, 'NOT_FOUND')
+    const verdict = await rateLimiter.consume('social-letter', user, 10, HOUR_MS)
+    if (!verdict.allowed) {
+      throw new AppError(429, 'RATE_LIMITED', undefined, rateLimitHeaders(verdict))
+    }
+    const parsed = CreateLetterRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    if (!isCleanPublicText(parsed.data.body)) throw new AppError(422, 'CONTENT_REFUSED')
+
+    const target = await pool.query<{ user_id: string }>(
+      `SELECT user_id FROM creators WHERE id=$1::uuid LIMIT 1`,
+      [cid.data],
+    )
+    const recipientUserId = target.rows[0]?.user_id
+    if (!recipientUserId) throw new AppError(404, 'NOT_FOUND')
+    const actor = await resolveActorInfo(pool, user)
+    const ins = await withUserScope(pool, user, (db) =>
+      db.query<{ id: string; created_at: Date }>(
+        `INSERT INTO creator_letters(creator_id, recipient_user_id, sender_user_id, sender_name, body)
+         VALUES($1::uuid, $2::text, $3::text, $4::text, $5::text)
+         RETURNING id, created_at`,
+        [cid.data, recipientUserId, user, actor.name.slice(0, 48), parsed.data.body],
+      ),
+    )
+    const row = ins.rows[0]
+    if (!row) throw new AppError(500, 'INTERNAL_ERROR')
+    void pushNotification(pool, {
+      recipientUserId,
+      actorUserId: user,
+      kind: 'comment',
+      targetUrl: `/c/${cid.data}`,
+      preview: parsed.data.body,
+    })
+    const letter: CreatorLetterItem = {
+      id: row.id,
+      creatorId: cid.data,
+      senderName: actor.name.slice(0, 48),
+      body: parsed.data.body,
+      replyBody: null,
+      repliedAt: null,
+      isPublic: false,
+      isMine: true,
+      createdAt: row.created_at.toISOString(),
+    }
+    return c.json({ letter }, 201)
+  })
+
+  app.patch('/api/creator-letters/:id', limitBody, async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const id = z.uuid().safeParse(c.req.param('id'))
+    if (!id.success) throw new AppError(404, 'NOT_FOUND')
+    const parsed = ReplyLetterRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    if (!isCleanPublicText(parsed.data.replyBody)) throw new AppError(422, 'CONTENT_REFUSED')
+    const upd = await withUserScope(pool, user, (db) =>
+      db.query<{ id: string; replied_at: Date; is_public: boolean }>(
+        `UPDATE creator_letters
+         SET reply_body=$2::text, replied_at=now(), is_public=$3::boolean
+         WHERE id=$1::uuid AND recipient_user_id=$4::text
+         RETURNING id, replied_at, is_public`,
+        [id.data, parsed.data.replyBody, parsed.data.isPublic, user],
+      ),
+    )
+    if (!upd.rows[0]) throw new AppError(404, 'NOT_FOUND')
+    return c.json({
+      id: upd.rows[0].id,
+      replyBody: parsed.data.replyBody,
+      repliedAt: upd.rows[0].replied_at.toISOString(),
+      isPublic: upd.rows[0].is_public,
+    })
+  })
+
+  app.delete('/api/creator-letters/:id', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const id = z.uuid().safeParse(c.req.param('id'))
+    if (!id.success) throw new AppError(404, 'NOT_FOUND')
+    await withUserScope(pool, user, (db) =>
+      db.query(
+        `DELETE FROM creator_letters WHERE id=$1::uuid AND (recipient_user_id=$2::text OR sender_user_id=$2::text)`,
+        [id.data, user],
+      ),
+    )
+    return c.body(null, 204)
+  })
+
+  // ---------------- CREATOR PLAYLISTS (3-Collage Story Shelves) ----------------
+  app.get('/api/creators/:id/playlists', async (c) => {
+    const cid = z.uuid().safeParse(c.req.param('id'))
+    if (!cid.success) throw new AppError(404, 'NOT_FOUND')
+    if (!pool) return c.json({ playlists: [] as CreatorPlaylistItem[] })
+    const viewer = await getUserId?.(c.req.raw)
+    try {
+      const res = await withUserScope(pool, viewer ?? 'anon', (db) =>
+        db.query<{
+          id: string
+          creator_id: string
+          owner_user_id: string
+          title: string
+          visibility: 'public' | 'private'
+          created_at: Date
+        }>(
+          `SELECT id, creator_id, owner_user_id, title, visibility, created_at
+           FROM creator_playlists
+           WHERE creator_id=$1::uuid
+           ORDER BY created_at DESC LIMIT 24`,
+          [cid.data],
+        ),
+      )
+      const playlistIds = res.rows.map((r) => r.id)
+      const itemsByPl = new Map<
+        string,
+        Array<{ story_kind: 'catalog' | 'story'; story_id: string }>
+      >()
+      if (playlistIds.length > 0) {
+        const it = await withUserScope(pool, viewer ?? 'anon', (db) =>
+          db.query<{ playlist_id: string; story_kind: 'catalog' | 'story'; story_id: string }>(
+            `SELECT playlist_id, story_kind, story_id
+             FROM creator_playlist_items
+             WHERE playlist_id = ANY($1::uuid[])
+             ORDER BY position ASC, added_at DESC`,
+            [playlistIds],
+          ),
+        )
+        for (const row of it.rows) {
+          const list = itemsByPl.get(row.playlist_id) ?? []
+          list.push(row)
+          itemsByPl.set(row.playlist_id, list)
+        }
+      }
+      const playlists: CreatorPlaylistItem[] = await Promise.all(
+        res.rows.map(async (r) => {
+          const refs = itemsByPl.get(r.id) ?? []
+          const resolved = (
+            await Promise.all(
+              refs.slice(0, 12).map(async (ref) => {
+                const card = await resolveAttachedStory(pool, ref.story_kind, ref.story_id)
+                if (!card) return null
+                return {
+                  kind: card.kind,
+                  id: card.id,
+                  title: card.title,
+                  ...(card.backdrop ? { backdrop: card.backdrop } : {}),
+                  href: card.href,
+                }
+              }),
+            )
+          ).filter((x): x is NonNullable<typeof x> => x !== null)
+          return {
+            id: r.id,
+            creatorId: r.creator_id,
+            title: r.title,
+            visibility: r.visibility,
+            itemsCount: refs.length,
+            previewBackdrops: resolved
+              .map((x) => x.backdrop)
+              .filter((b): b is string => Boolean(b))
+              .slice(0, 3),
+            items: resolved,
+            isMine: Boolean(viewer && r.owner_user_id === viewer),
+            createdAt: r.created_at.toISOString(),
+          }
+        }),
+      )
+      return c.json({ playlists })
+    } catch (error) {
+      if ((error as { code?: string } | null)?.code === '42P01') return c.json({ playlists: [] })
+      throw error
+    }
+  })
+
+  app.post('/api/creators/:id/playlists', limitBody, async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const cid = z.uuid().safeParse(c.req.param('id'))
+    if (!cid.success) throw new AppError(404, 'NOT_FOUND')
+    const own = await pool.query<{ id: string }>(
+      `SELECT id FROM creators WHERE id=$1::uuid AND user_id=$2::text LIMIT 1`,
+      [cid.data, user],
+    )
+    if (!own.rows[0]) throw new AppError(403, 'FORBIDDEN')
+    const parsed = CreatePlaylistRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    if (!isCleanPublicText(parsed.data.title)) throw new AppError(422, 'CONTENT_REFUSED')
+
+    const created = await withUserScope(pool, user, async (db) => {
+      const ins = await db.query<{ id: string; created_at: Date }>(
+        `INSERT INTO creator_playlists(creator_id, owner_user_id, title, visibility)
+         VALUES($1::uuid, $2::text, $3::text, $4::text)
+         RETURNING id, created_at`,
+        [cid.data, user, parsed.data.title, parsed.data.visibility],
+      )
+      const row = ins.rows[0]
+      if (!row) throw new AppError(500, 'INTERNAL_ERROR')
+      const items = parsed.data.items ?? []
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i]
+        if (!item) continue
+        await db.query(
+          `INSERT INTO creator_playlist_items(playlist_id, owner_user_id, story_kind, story_id, position)
+           VALUES($1::uuid, $2::text, $3::text, $4::text, $5::int)
+           ON CONFLICT DO NOTHING`,
+          [row.id, user, item.kind, item.id, i],
+        )
+      }
+      return row
+    })
+
+    const resolvedItems = (
+      await Promise.all(
+        (parsed.data.items ?? []).map(async (ref) => {
+          const card = await resolveAttachedStory(pool, ref.kind, ref.id)
+          if (!card) return null
+          return {
+            kind: card.kind,
+            id: card.id,
+            title: card.title,
+            ...(card.backdrop ? { backdrop: card.backdrop } : {}),
+            href: card.href,
+          }
+        }),
+      )
+    ).filter((x): x is NonNullable<typeof x> => x !== null)
+
+    const playlist: CreatorPlaylistItem = {
+      id: created.id,
+      creatorId: cid.data,
+      title: parsed.data.title,
+      visibility: parsed.data.visibility,
+      itemsCount: resolvedItems.length,
+      previewBackdrops: resolvedItems
+        .map((x) => x.backdrop)
+        .filter((b): b is string => Boolean(b))
+        .slice(0, 3),
+      items: resolvedItems,
+      isMine: true,
+      createdAt: created.created_at.toISOString(),
+    }
+    return c.json({ playlist }, 201)
+  })
+
+  app.delete('/api/creator-playlists/:id', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const id = z.uuid().safeParse(c.req.param('id'))
+    if (!id.success) throw new AppError(404, 'NOT_FOUND')
+    await withUserScope(pool, user, (db) =>
+      db.query(`DELETE FROM creator_playlists WHERE id=$1::uuid AND owner_user_id=$2::text`, [
+        id.data,
+        user,
+      ]),
     )
     return c.body(null, 204)
   })

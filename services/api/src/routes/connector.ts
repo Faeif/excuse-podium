@@ -75,9 +75,11 @@ const storyWriteQueues = new Map<string, Promise<unknown>>()
 function enqueueStoryWrite<T>(storyId: string, run: () => Promise<T>): Promise<T> {
   const prev = storyWriteQueues.get(storyId) ?? Promise.resolve()
   const next = prev.catch(() => undefined).then(run)
-  const settled = next.finally(() => {
-    if (storyWriteQueues.get(storyId) === settled) storyWriteQueues.delete(storyId)
-  })
+  const settled = next
+    .catch(() => undefined)
+    .finally(() => {
+      if (storyWriteQueues.get(storyId) === settled) storyWriteQueues.delete(storyId)
+    })
   storyWriteQueues.set(storyId, settled)
   return next
 }

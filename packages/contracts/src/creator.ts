@@ -17,10 +17,23 @@ export const CreatorLinks = z
   .object({
     x: SafeExternalUrl.optional(),
     youtube: SafeExternalUrl.optional(),
+    tiktok: SafeExternalUrl.optional(),
+    discord: SafeExternalUrl.optional(),
+    donate: SafeExternalUrl.optional(),
     website: SafeExternalUrl.optional(),
   })
   .strict()
 export type CreatorLinks = z.infer<typeof CreatorLinks>
+
+export const CreatorHomeLayout = z
+  .object({
+    showLetters: z.boolean().default(true),
+    showPosts: z.boolean().default(true),
+    showPopular: z.boolean().default(true),
+    showPinned: z.boolean().default(true),
+  })
+  .strict()
+export type CreatorHomeLayout = z.infer<typeof CreatorHomeLayout>
 
 const ImageAssetId = z.string().regex(/^cas\.(avatar|banner)\.[a-f0-9]{32}$/)
 
@@ -45,6 +58,8 @@ export const CreatorProfile = z
     pinned: z.uuid().nullable().default(null),
     links: CreatorLinks.optional(),
     showLikes: z.boolean().optional(),
+    handleIsAuto: z.boolean().optional(),
+    homeLayout: CreatorHomeLayout.optional(),
   })
   .strict()
 export type CreatorProfile = z.infer<typeof CreatorProfile>
@@ -80,6 +95,7 @@ const Price = z.number().int().positive().nullable()
 export const CreatorPage = CreatorProfile.extend({
   id: z.uuid(),
   followers: Total,
+  following: Total.optional(),
   plays: Total,
   hearts: Total,
   isFollowing: z.boolean(),

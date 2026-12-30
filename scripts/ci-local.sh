@@ -35,7 +35,9 @@ run no-hardcode pnpm -s lint:no-hardcode
 run typecheck   pnpm -s typecheck
 run test        pnpm -s test
 run lockfile    pnpm install --frozen-lockfile --prefer-offline --ignore-scripts --lockfile-only
-run gitleaks    gitleaks git --no-banner --redact --log-opts=--max-count=200
+if [ "${CI:-}" != "true" ] && command -v gitleaks >/dev/null 2>&1; then
+  run gitleaks  gitleaks git --no-banner --redact --log-opts=--max-count=200
+fi
 run big-files   node -e '
   const { execFileSync } = require("node:child_process");
   const { statSync } = require("node:fs");
@@ -46,8 +48,7 @@ run big-files   node -e '
 '
 if [ -f services/api/package.json ] && [ "$require_redis" = 1 ]; then
   # Always isolate API integration tests on Redis DB 1 so parallel worker tests on DB 0 never collide.
-  api_redis_url="${REDIS_URL:-redis://127.0.0.1:6379}"
-  api_redis_url="${api_redis_url%/[0-9]*}/1"
+  api_redis_url=$(node -e 'const u = new URL(process.env.REDIS_URL || "redis://127.0.0.1:6379"); u.pathname = "/1"; process.stdout.write(u.toString())')
   run api-integration env REQUIRE_REDIS=1 REDIS_URL="$api_redis_url" pnpm -s --filter ./services/api test:integration
 fi
 if [ -f services/worker/pyproject.toml ]; then

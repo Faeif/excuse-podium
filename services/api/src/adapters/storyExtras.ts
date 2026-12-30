@@ -980,12 +980,14 @@ export async function appendCharacterExchange(
 
   return withUserScope(pool, userId, async (db) => {
     const inserted: CharacterMessageItem[] = []
+    const baseMs = Date.now()
+    const playerTs = new Date(baseMs)
     try {
       const p = await db.query<{ id: string; created_at: Date }>(
-        `INSERT INTO character_messages(user_id, story, character_id, sender, body, channel, speaker_id, speaker_kind)
-         VALUES($1,$2,$3,'player',$4,$5,'player','player')
+        `INSERT INTO character_messages(user_id, story, character_id, sender, body, channel, speaker_id, speaker_kind, created_at)
+         VALUES($1,$2,$3,'player',$4,$5,'player','player',$6)
          RETURNING id, created_at`,
-        [userId, storyId, characterId, playerBody, channel],
+        [userId, storyId, characterId, playerBody, channel, playerTs],
       )
       if (p.rows[0]) {
         inserted.push({
@@ -998,12 +1000,24 @@ export async function appendCharacterExchange(
           speakerKind: 'player',
         })
       }
-      for (const beat of beats) {
+      for (let i = 0; i < beats.length; i++) {
+        const beat = beats[i]
+        if (!beat) continue
+        const beatTs = new Date(baseMs + (i + 1) * 10)
         const r = await db.query<{ id: string; created_at: Date }>(
-          `INSERT INTO character_messages(user_id, story, character_id, sender, body, channel, speaker_id, speaker_kind)
-           VALUES($1,$2,$3,'character',$4,$5,$6,$7)
+          `INSERT INTO character_messages(user_id, story, character_id, sender, body, channel, speaker_id, speaker_kind, created_at)
+           VALUES($1,$2,$3,'character',$4,$5,$6,$7,$8)
            RETURNING id, created_at`,
-          [userId, storyId, characterId, beat.body, channel, beat.speakerId, beat.speakerKind],
+          [
+            userId,
+            storyId,
+            characterId,
+            beat.body,
+            channel,
+            beat.speakerId,
+            beat.speakerKind,
+            beatTs,
+          ],
         )
         if (r.rows[0]) {
           inserted.push({
@@ -1021,9 +1035,9 @@ export async function appendCharacterExchange(
       if ((error as { code?: string } | null)?.code !== '42703') throw error
       // Fallback for databases before migration 030.
       const p = await db.query<{ id: string; created_at: Date }>(
-        `INSERT INTO character_messages(user_id, story, character_id, sender, body)
-         VALUES($1,$2,$3,'player',$4) RETURNING id, created_at`,
-        [userId, storyId, characterId, playerBody],
+        `INSERT INTO character_messages(user_id, story, character_id, sender, body, created_at)
+         VALUES($1,$2,$3,'player',$4,$5) RETURNING id, created_at`,
+        [userId, storyId, characterId, playerBody, playerTs],
       )
       if (p.rows[0]) {
         inserted.push({
@@ -1033,11 +1047,14 @@ export async function appendCharacterExchange(
           createdAt: p.rows[0].created_at.toISOString(),
         })
       }
-      for (const beat of beats) {
+      for (let i = 0; i < beats.length; i++) {
+        const beat = beats[i]
+        if (!beat) continue
+        const beatTs = new Date(baseMs + (i + 1) * 10)
         const r = await db.query<{ id: string; created_at: Date }>(
-          `INSERT INTO character_messages(user_id, story, character_id, sender, body)
-           VALUES($1,$2,$3,'character',$4) RETURNING id, created_at`,
-          [userId, storyId, characterId, beat.body],
+          `INSERT INTO character_messages(user_id, story, character_id, sender, body, created_at)
+           VALUES($1,$2,$3,'character',$4,$5) RETURNING id, created_at`,
+          [userId, storyId, characterId, beat.body, beatTs],
         )
         if (r.rows[0]) {
           inserted.push({

@@ -88,10 +88,15 @@ describe.skipIf(!local)('the public page of stories people made', () => {
   const wallets = new PostgresWalletStore(pool)
   registerCreatorRoutes(app, { pool, getUserId, walletStore: wallets })
 
+  let fakeIpSeq = 1
   const call = (user: string, method: string, path: string, body?: unknown) =>
     app.request(`/api/${path}`, {
       method,
-      headers: { user, 'content-type': 'application/json', 'x-forwarded-for': randomUUID() },
+      headers: {
+        user,
+        'content-type': 'application/json',
+        'x-forwarded-for': `203.0.113.${(fakeIpSeq++ % 250) + 1}`,
+      },
       ...(body !== undefined && { body: JSON.stringify(body) }),
     })
   const publish = async (id: string, draft: CreatedStory) => {

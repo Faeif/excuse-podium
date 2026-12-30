@@ -84,6 +84,10 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
   const runPublic = <T>(fn: () => Promise<T>) =>
     publicReadBulkhead ? publicReadBulkhead.run(fn) : fn()
 
+  const listedCache = new Map<string, { exp: number; promise: Promise<unknown> }>()
+  const cacheTtlMs = process.env.VITEST ? 0 : 15_000
+  const clearListedCache = () => listedCache.clear()
+
   app.get('/api/listed-stories', async (c) => {
     const query = PageQuery.safeParse(c.req.query())
     if (!query.success) throw new AppError(400, 'BAD_REQUEST')
@@ -91,6 +95,25 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
     const user = await getUserId(c.req.raw)
     if (following && !user) throw new AppError(401, 'UNAUTHORIZED')
     const follower = following && user ? user : undefined
+    // Micro-cache anonymous first-page non-following reads (15s) to absorb cold-start bursts cleanly.
+    if (cacheTtlMs > 0 && !user && !after && !follower) {
+      const key = `${rest.locale}:${rest.sort}:${rest.genre ?? 'all'}`
+      const now = Date.now()
+      const hit = listedCache.get(key)
+      if (hit && hit.exp > now) return c.json(await hit.promise)
+      const promise = runPublic(() =>
+        listedStories(
+          pool,
+          { ...rest, after: null, withAdult: false, follower: undefined },
+          ranking,
+        ),
+      ).catch((err) => {
+        listedCache.delete(key)
+        throw err
+      })
+      listedCache.set(key, { exp: now + cacheTtlMs, promise })
+      return c.json(await promise)
+    }
     return c.json(
       await runPublic(async () => {
         const withAdult = await isAdult(pool, user)
@@ -98,7 +121,7 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
       }),
     )
   })
-  registerCreatorSide(app, { pool, getUserId, reviewers })
+  registerCreatorSide(app, { pool, getUserId, reviewers, onChange: clearListedCache })
   app.post('/api/shared-stories/:slug/report', async (c) => {
     const slug = uuid(c.req.param('slug'))
     const report = await parsed(c, StoryReport)
@@ -109,30 +132,33 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
     await withUserScope(pool, reporter, (db) => reportStory(db, slug, reporter, report))
     return c.body(null, 204)
   })
-  registerReviewing(app, { pool, getUserId, reviewers, push })
+  registerReviewing(app, { pool, getUserId, reviewers, push, onChange: clearListedCache })
 }
 
 function registerCreatorSide<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, getUserId, reviewers }: Omit<Deps, 'secret'>,
+  { pool, getUserId, reviewers, onChange }: Omit<Deps, 'secret'> & { onChange?: () => void },
 ): void {
   const asCreator =
-    (run: (db: PoolClient, user: string, id: string) => Promise<unknown>) => async (c: Context) => {
+    (run: (db: PoolClient, user: string, id: string) => Promise<unknown>, mutates = false) =>
+    async (c: Context) => {
       // With nobody to review there is no page to ask for.
       if (reviewers.length === 0) throw new AppError(404, 'NOT_FOUND')
       const user = await getUserId(c.req.raw)
       if (!user) throw new AppError(401, 'UNAUTHORIZED')
       const id = uuid(c.req.param('id'))
-      return c.json(await withUserScope(pool, user, (db) => run(db, user, id)))
+      const result = await withUserScope(pool, user, (db) => run(db, user, id))
+      if (mutates) onChange?.()
+      return c.json(result)
     }
   app.get('/api/my-stories/:id/listing', asCreator(readListing))
-  app.put('/api/my-stories/:id/listing', asCreator(askForListing))
-  app.delete('/api/my-stories/:id/listing', asCreator(leaveListing))
+  app.put('/api/my-stories/:id/listing', asCreator(askForListing, true))
+  app.delete('/api/my-stories/:id/listing', asCreator(leaveListing, true))
 }
 
 function registerReviewing<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, getUserId, reviewers, push }: Omit<Deps, 'secret'>,
+  { pool, getUserId, reviewers, push, onChange }: Omit<Deps, 'secret'> & { onChange?: () => void },
 ): void {
   /** Anyone else learns nothing, not even that this exists. */
   const reviewerOf = async (c: Context) => {
@@ -149,6 +175,7 @@ function registerReviewing<E extends { Variables: { requestId: string } }>(
     const slug = uuid(c.req.param('slug'))
     const decision = await parsed(c, ReviewDecision)
     await withUserScope(pool, reviewer, (db) => decide(db, reviewer, slug, decision))
+    onChange?.()
     if (push && decision.decision !== 'keep') {
       const meta = await pool
         .query<{ id: string; author_id: string; title: string }>(

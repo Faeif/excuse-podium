@@ -1,4 +1,6 @@
+import { randomInt } from 'node:crypto'
 import {
+  type CreatorHomeLayout,
   type CreatorPage,
   type CreatorProfile,
   type CreatorRanking,
@@ -11,13 +13,54 @@ import {
 import type { CommunityRules } from '@ep/scenarios'
 import type { Pool } from 'pg'
 import { AppError } from '../lib/errors.ts'
+import { withUserScope } from './postgres.ts'
 
 const PROFILE_LEGACY = 'id,name,face,greeting,about,home,frame,pinned'
 const PROFILE_V2 = `id,name,handle,face,avatar_asset_id AS "avatarAssetId",banner_asset_id AS "bannerAssetId",greeting,about,home,frame,pinned,links,COALESCE(show_likes,true) AS "showLikes"`
+const PROFILE_V3 = `${PROFILE_V2},COALESCE(handle_is_auto,false) AS "handleIsAuto",COALESCE(home_layout,'{"showLetters":true,"showPosts":true,"showPopular":true,"showPinned":true}'::jsonb) AS "homeLayout"`
 const FOLLOWERS = '(SELECT count(*)::int FROM creator_followers f WHERE f.creator_id=c.id)'
+const FOLLOWING = '(SELECT count(*)::int FROM creator_followers f WHERE f.user_id=c.user_id)'
 const FOLLOWED =
   'EXISTS (SELECT 1 FROM creator_followers f WHERE f.creator_id=c.id AND f.user_id=$2)'
 const HANDLE_COOLDOWN_DAYS = 14
+const HANDLE_ADJECTIVES = [
+  'neon',
+  'star',
+  'turbo',
+  'pixel',
+  'lucky',
+  'cosmic',
+  'sunny',
+  'swift',
+  'velvet',
+  'crispy',
+] as const
+const HANDLE_NOUNS = [
+  'cat',
+  'fox',
+  'owl',
+  'panda',
+  'shiba',
+  'tiger',
+  'otter',
+  'koala',
+  'mochi',
+  'spark',
+] as const
+
+const DEFAULT_HOME_LAYOUT: CreatorHomeLayout = {
+  showLetters: true,
+  showPosts: true,
+  showPopular: true,
+  showPinned: true,
+}
+
+function generateFriendlyAutoHandle(): string {
+  const adj = HANDLE_ADJECTIVES[randomInt(HANDLE_ADJECTIVES.length)] ?? 'star'
+  const noun = HANDLE_NOUNS[randomInt(HANDLE_NOUNS.length)] ?? 'fox'
+  const digits = randomInt(100, 9999)
+  return `${adj}_${noun}_${digits}`
+}
 
 function cleanCreatorRow(row: Record<string, unknown>) {
   const out: Record<string, unknown> = {
@@ -37,6 +80,10 @@ function cleanCreatorRow(row: Record<string, unknown>) {
     out.links = row.links
   }
   if (typeof row.showLikes === 'boolean') out.showLikes = row.showLikes
+  if (typeof row.handleIsAuto === 'boolean') out.handleIsAuto = row.handleIsAuto
+  if (row.homeLayout && typeof row.homeLayout === 'object') {
+    out.homeLayout = { ...DEFAULT_HOME_LAYOUT, ...(row.homeLayout as Record<string, unknown>) }
+  }
   return out
 }
 
@@ -63,12 +110,27 @@ export async function checkHandleAvailability(
       `SELECT user_id FROM creators WHERE lower(handle) = lower($1) LIMIT 1`,
       [handle],
     )
-    if (!rows[0] || (excludeUserId && rows[0].user_id === excludeUserId)) {
-      return { handle, available: true, reason: 'ok' }
+    if (rows[0] && (!excludeUserId || rows[0].user_id !== excludeUserId)) {
+      const suffix = randomInt(10, 99)
+      const base = handle.slice(0, 20)
+      return { handle, available: false, reason: 'taken', suggestion: `${base}_${suffix}` }
     }
-    const suffix = Math.floor(10 + Math.random() * 89)
-    const base = handle.slice(0, 20)
-    return { handle, available: false, reason: 'taken', suggestion: `${base}_${suffix}` }
+    // Check 30-day anti-impersonation handle holds
+    try {
+      const hold = await pool.query<{ user_id: string }>(
+        `SELECT user_id FROM creator_handle_holds
+         WHERE lower(handle) = lower($1) AND expires_at > now() LIMIT 1`,
+        [handle],
+      )
+      if (hold.rows[0] && (!excludeUserId || hold.rows[0].user_id !== excludeUserId)) {
+        const suffix = randomInt(10, 99)
+        const base = handle.slice(0, 20)
+        return { handle, available: false, reason: 'taken', suggestion: `${base}_${suffix}` }
+      }
+    } catch (holdErr) {
+      if ((holdErr as { code?: string } | null)?.code !== '42P01') throw holdErr
+    }
+    return { handle, available: true, reason: 'ok' }
   } catch (error) {
     if ((error as { code?: string } | null)?.code === '42703') {
       return { handle, available: true, reason: 'ok' }
@@ -79,17 +141,91 @@ export async function checkHandleAvailability(
 
 export async function readOwnCreator(pool: Pool, user: string): Promise<OwnCreator> {
   try {
-    const { rows } = await pool.query(`SELECT ${PROFILE_V2} FROM creators WHERE user_id=$1`, [user])
+    const { rows } = await pool.query(`SELECT ${PROFILE_V3} FROM creators WHERE user_id=$1`, [user])
     return rows[0] ? (cleanCreatorRow(rows[0]) as OwnCreator) : null
   } catch (error) {
-    if ((error as { code?: string } | null)?.code === '42703') {
-      const { rows } = await pool.query(`SELECT ${PROFILE_LEGACY} FROM creators WHERE user_id=$1`, [
-        user,
-      ])
-      return rows[0] ?? null
+    const code = (error as { code?: string } | null)?.code
+    if (code === '42703') {
+      try {
+        const { rows } = await pool.query(`SELECT ${PROFILE_V2} FROM creators WHERE user_id=$1`, [
+          user,
+        ])
+        return rows[0] ? (cleanCreatorRow(rows[0]) as OwnCreator) : null
+      } catch (e2) {
+        if ((e2 as { code?: string } | null)?.code === '42703') {
+          const { rows } = await pool.query(
+            `SELECT ${PROFILE_LEGACY} FROM creators WHERE user_id=$1`,
+            [user],
+          )
+          return rows[0] ?? null
+        }
+        throw e2
+      }
     }
     throw error
   }
+}
+
+/**
+ * Privacy-safe zero-friction auto-provisioning: creates a creator profile using the user's
+ * display name (NEVER their email prefix!) and a random friendly @handle (`handle_is_auto = true`)
+ * so `/me` lands directly on their canonical `/@handle` page with 1 free first-time claim.
+ */
+export async function ensureOwnCreator(pool: Pool, user: string): Promise<OwnCreator> {
+  const existing = await readOwnCreator(pool, user)
+  if (existing) {
+    if (existing.handle) return existing
+    // Backfill privacy-safe auto handle on legacy creator row without a handle
+    for (let i = 0; i < 6; i++) {
+      const autoHandle = generateFriendlyAutoHandle()
+      try {
+        const { rows } = await pool.query(
+          `UPDATE creators SET handle=$2::text, handle_is_auto=true WHERE user_id=$1 AND handle IS NULL RETURNING ${PROFILE_V3}`,
+          [user, autoHandle],
+        )
+        if (rows[0]) return cleanCreatorRow(rows[0]) as OwnCreator
+        break
+      } catch (err) {
+        const code = (err as { code?: string } | null)?.code
+        if (code === '23505') continue
+        if (code === '42703') return existing
+        throw err
+      }
+    }
+    return (await readOwnCreator(pool, user)) ?? existing
+  }
+
+  let displayName = 'Player'
+  try {
+    const u = await pool.query<{ name: string | null }>(`SELECT name FROM "user" WHERE id=$1`, [
+      user,
+    ])
+    const candidate = (u.rows[0]?.name ?? '').replace(/\s+/g, ' ').trim().slice(0, 24)
+    if (candidate.length >= 2) displayName = candidate
+  } catch {
+    // fallback to Player when Better Auth user table isn't initialized in isolated unit tests
+  }
+
+  for (let i = 0; i < 6; i++) {
+    const autoHandle = generateFriendlyAutoHandle()
+    try {
+      const { rows } = await pool.query(
+        `INSERT INTO creators(user_id,name,handle,handle_is_auto,face,greeting,about,frame)
+         VALUES($1,$2,$3::text,true,'avatar.f1-creator','ยินดีต้อนรับสู่เวทีของฉัน!','','marquee')
+         ON CONFLICT (user_id) DO NOTHING
+         RETURNING ${PROFILE_V3}`,
+        [user, displayName, autoHandle],
+      )
+      if (rows[0]) return cleanCreatorRow(rows[0]) as OwnCreator
+      return readOwnCreator(pool, user)
+    } catch (err) {
+      const code = (err as { code?: string } | null)?.code
+      if (code === '23505') continue
+      if (code === '42703') return null
+      throw err
+    }
+  }
+  return readOwnCreator(pool, user)
 }
 
 export async function findCreatorIdByHandle(pool: Pool, rawHandle: string): Promise<string | null> {
@@ -100,7 +236,19 @@ export async function findCreatorIdByHandle(pool: Pool, rawHandle: string): Prom
       `SELECT id FROM creators WHERE lower(handle) = lower($1) LIMIT 1`,
       [parsed.data],
     )
-    return rows[0]?.id ?? null
+    if (rows[0]?.id) return rows[0].id
+    // Check 30-day old-handle redirect table so links to previous @handles keep working!
+    try {
+      const held = await pool.query<{ creator_id: string }>(
+        `SELECT creator_id FROM creator_handle_holds
+         WHERE lower(handle) = lower($1) AND expires_at > now() LIMIT 1`,
+        [parsed.data],
+      )
+      return held.rows[0]?.creator_id ?? null
+    } catch (holdErr) {
+      if ((holdErr as { code?: string } | null)?.code === '42P01') return null
+      throw holdErr
+    }
   } catch (error) {
     if ((error as { code?: string } | null)?.code === '42703') return null
     throw error
@@ -119,40 +267,95 @@ export async function saveCreator(
     throw new AppError(409, 'BAD_REQUEST')
   }
   try {
-    // Enforce 14-day handle change cooldown if changing an existing handle.
+    let prevHandle: string | null = null
+    let prevCreatorId: string | null = null
+    let prevIsAuto = false
     if (nextHandle !== null) {
-      const cur = await pool.query<{ handle: string | null; handle_changed_at: Date | null }>(
-        `SELECT handle, handle_changed_at FROM creators WHERE user_id=$1 LIMIT 1`,
-        [user],
-      )
+      const cur = await pool
+        .query<{
+          id: string
+          handle: string | null
+          handle_changed_at: Date | null
+          handle_is_auto: boolean | null
+        }>(
+          `SELECT id, handle, handle_changed_at, COALESCE(handle_is_auto, false) AS handle_is_auto
+           FROM creators WHERE user_id=$1 LIMIT 1`,
+          [user],
+        )
+        .catch(async (err) => {
+          if ((err as { code?: string } | null)?.code === '42703') {
+            return pool.query<{
+              id: string
+              handle: string | null
+              handle_changed_at: Date | null
+              handle_is_auto: boolean | null
+            }>(
+              `SELECT id, handle, handle_changed_at, false AS handle_is_auto FROM creators WHERE user_id=$1 LIMIT 1`,
+              [user],
+            )
+          }
+          throw err
+        })
       const prev = cur.rows[0]
+      prevHandle = prev?.handle ?? null
+      prevCreatorId = prev?.id ?? null
+      prevIsAuto = Boolean(prev?.handle_is_auto)
+      // Enforce 14-day cooldown ONLY after the user has already claimed a non-auto handle!
       if (
-        prev?.handle &&
-        prev.handle.toLowerCase() !== nextHandle.toLowerCase() &&
-        prev.handle_changed_at &&
+        prevHandle &&
+        !prevIsAuto &&
+        prevHandle.toLowerCase() !== nextHandle.toLowerCase() &&
+        prev?.handle_changed_at &&
         Date.now() - prev.handle_changed_at.getTime() < HANDLE_COOLDOWN_DAYS * 24 * 60 * 60_000
       ) {
         throw new AppError(429, 'RATE_LIMITED')
       }
+      // Reject claiming a handle currently held by another creator's 30-day hold
+      try {
+        const held = await pool.query<{ user_id: string }>(
+          `SELECT user_id FROM creator_handle_holds
+           WHERE lower(handle) = lower($1) AND expires_at > now() LIMIT 1`,
+          [nextHandle],
+        )
+        if (held.rows[0] && held.rows[0].user_id !== user) {
+          throw new AppError(409, 'BAD_REQUEST')
+        }
+      } catch (holdErr) {
+        if ((holdErr as { code?: string } | null)?.code !== '42P01') throw holdErr
+      }
     }
+
     const { rows } = await pool.query(
-      `INSERT INTO creators(user_id,name,handle,handle_changed_at,face,avatar_asset_id,banner_asset_id,greeting,about,home,frame,pinned,links,show_likes)
-       VALUES($1,$2,$9,CASE WHEN $9 IS NOT NULL THEN now() ELSE NULL END,$3,$10,$11,$4,$6,$7,$8,
-         (SELECT slug FROM story_listings WHERE slug=$5 AND author_id=$1),$12,$13)
+      `INSERT INTO creators(
+         user_id,name,handle,handle_changed_at,handle_is_auto,
+         face,avatar_asset_id,banner_asset_id,greeting,about,home,frame,pinned,links,show_likes,home_layout
+       )
+       VALUES(
+         $1::text,$2::text,$9::text,
+         CASE WHEN $9::text IS NOT NULL THEN now() ELSE NULL END,
+         false,
+         $3::text,$10::text,$11::text,$4::text,$6::text,$7::text,$8::text,
+         (SELECT slug FROM story_listings WHERE slug=$5::uuid AND author_id=$1::text),
+         $12::jsonb,$13::boolean,$17::jsonb
+       )
        ON CONFLICT (user_id) DO UPDATE SET
          name=EXCLUDED.name,
          handle=COALESCE(EXCLUDED.handle, creators.handle),
+         handle_is_auto=CASE
+           WHEN EXCLUDED.handle IS NOT NULL THEN false
+           ELSE creators.handle_is_auto END,
          handle_changed_at=CASE
            WHEN EXCLUDED.handle IS NOT NULL AND lower(EXCLUDED.handle) IS DISTINCT FROM lower(creators.handle)
            THEN now() ELSE creators.handle_changed_at END,
          face=EXCLUDED.face,
-         avatar_asset_id=CASE WHEN $14 THEN EXCLUDED.avatar_asset_id ELSE creators.avatar_asset_id END,
-         banner_asset_id=CASE WHEN $15 THEN EXCLUDED.banner_asset_id ELSE creators.banner_asset_id END,
+         avatar_asset_id=CASE WHEN $14::boolean THEN EXCLUDED.avatar_asset_id ELSE creators.avatar_asset_id END,
+         banner_asset_id=CASE WHEN $15::boolean THEN EXCLUDED.banner_asset_id ELSE creators.banner_asset_id END,
          greeting=EXCLUDED.greeting,about=EXCLUDED.about,home=EXCLUDED.home,frame=EXCLUDED.frame,
          pinned=EXCLUDED.pinned,
-         links=CASE WHEN $16 THEN EXCLUDED.links ELSE creators.links END,
-         show_likes=COALESCE($13, creators.show_likes)
-       RETURNING ${PROFILE_V2}`,
+         links=CASE WHEN $16::boolean THEN EXCLUDED.links ELSE creators.links END,
+         show_likes=COALESCE($13::boolean, creators.show_likes),
+         home_layout=CASE WHEN $18::boolean THEN EXCLUDED.home_layout ELSE creators.home_layout END
+       RETURNING ${PROFILE_V3}`,
       [
         user,
         name,
@@ -170,16 +373,36 @@ export async function saveCreator(
         profile.avatarAssetId !== undefined,
         profile.bannerAssetId !== undefined,
         profile.links !== undefined,
+        JSON.stringify(profile.homeLayout ?? DEFAULT_HOME_LAYOUT),
+        profile.homeLayout !== undefined,
       ],
     )
-    return rows[0] ? (cleanCreatorRow(rows[0]) as OwnCreator) : null
+    const saved = rows[0] ? (cleanCreatorRow(rows[0]) as OwnCreator) : null
+    // Put previous claimed handle on 30-day anti-impersonation hold + redirect
+    if (
+      saved &&
+      prevHandle &&
+      !prevIsAuto &&
+      nextHandle &&
+      prevHandle.toLowerCase() !== nextHandle.toLowerCase()
+    ) {
+      await withUserScope(pool, user, (db) =>
+        db.query(
+          `INSERT INTO creator_handle_holds(handle, creator_id, user_id, expires_at)
+           VALUES($1::text, $2::uuid, $3::text, now() + interval '30 days')
+           ON CONFLICT (handle) DO UPDATE SET creator_id=EXCLUDED.creator_id, user_id=EXCLUDED.user_id, expires_at=EXCLUDED.expires_at`,
+          [prevHandle.toLowerCase(), prevCreatorId ?? saved.id, user],
+        ),
+      ).catch(() => {})
+    }
+    return saved
   } catch (error) {
     const code = (error as { code?: string } | null)?.code
     if (code === '23505') throw new AppError(409, 'BAD_REQUEST')
     if (code === '42703') {
       const { rows } = await pool.query(
         `INSERT INTO creators(user_id,name,face,greeting,about,home,frame,pinned)
-         VALUES($1,$2,$3,$4,$6,$7,$8,(SELECT slug FROM story_listings WHERE slug=$5 AND author_id=$1))
+         VALUES($1,$2,$3,$4,$6,$7,$8,(SELECT slug FROM story_listings WHERE slug=$5::uuid AND author_id=$1))
          ON CONFLICT (user_id) DO UPDATE SET name=EXCLUDED.name,face=EXCLUDED.face,
            greeting=EXCLUDED.greeting,about=EXCLUDED.about,home=EXCLUDED.home,frame=EXCLUDED.frame,
            pinned=EXCLUDED.pinned
@@ -202,7 +425,10 @@ export async function readCreator(
     const { rows } = await pool.query(
       `SELECT c.id,c.name,c.handle,c.face,c.avatar_asset_id AS "avatarAssetId",c.banner_asset_id AS "bannerAssetId",
          c.greeting,c.about,c.home,c.frame,c.pinned,c.links,COALESCE(c.show_likes,true) AS "showLikes",
+         COALESCE(c.handle_is_auto,false) AS "handleIsAuto",
+         COALESCE(c.home_layout,'{"showLetters":true,"showPosts":true,"showPopular":true,"showPinned":true}'::jsonb) AS "homeLayout",
          ${FOLLOWERS} AS followers,
+         ${FOLLOWING} AS following,
          ${FOLLOWED} AS "isFollowing", c.user_id IS NOT DISTINCT FROM $2 AS "isMine",
          (SELECT count(*)::int FROM story_plays p JOIN story_listings l ON p.slug=l.slug::text
            WHERE l.author_id=c.user_id AND l.state='listed') AS plays,
@@ -216,6 +442,7 @@ export async function readCreator(
     return {
       ...base,
       followers: rows[0].followers,
+      following: rows[0].following,
       isFollowing: rows[0].isFollowing,
       isMine: rows[0].isMine,
       plays: rows[0].plays,

@@ -10,6 +10,7 @@ export interface UnchainedWorldEntry {
   id: string
   number: number
   category: UnchainedCategory
+  difficulty?: 1 | 2 | 3 | 4 | 5
   minutes: number
   boxStyle: string
   actorKind: string

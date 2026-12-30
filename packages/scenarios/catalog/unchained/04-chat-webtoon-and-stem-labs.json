@@ -1,0 +1,5195 @@
+[
+  {
+    "id": "uw-29-wrong-group-chat",
+    "number": 29,
+    "category": "solo-micro",
+    "difficulty": 2,
+    "minutes": 4,
+    "boxStyle": "chat-phone",
+    "actorKind": "portrait",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": false,
+      "has3DStage": false,
+      "hasMinigame": false,
+      "hasDevices": true,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "ส่งมีมนินทาหัวหน้าผิดกลุ่มไลน์บริษัท!",
+        "tagline": "เผลอส่งมีมล้อ CEO ลงกลุ่ม All-Hands 240 คน — ปุ่ม Unsend เหลือเวลาแค่ 15 วินาที!",
+        "synopsis": "นิ้วลั่นระดับชาติ! มีมล้อหัวหน้าเด้งเข้ากลุ่มใหญ่บริษัทที่มีทั้ง CEO และ HR แถมเด็กฝึกงานแคปจอไปแล้ว! เช็กแชตลับในมือถือ (`phone`) และแถสดกู้วิกฤต (`say`) ก่อนโดนเรียกเซ็นใบลาออก!",
+        "mood": "laugh",
+        "format": "chat-rp",
+        "tags": ["chat-rp", "office", "comedy", "panic"],
+        "theme": {
+          "boxStyle": "chat-phone",
+          "font": "display",
+          "hudStyle": "minimal",
+          "accent": "#22c55e"
+        },
+        "cast": [
+          {
+            "id": "hr",
+            "name": "พี่นุช HR (อ่านแล้ว 240)",
+            "portrait": "cast.office-meeting.hr-head.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.7
+            },
+            "about": "หัวหน้า HR ที่พิมพ์ \"ขออนุญาตเชิญคุยห้องกระจก 10 นาทีค่ะ\" ได้เร็วกว่าความเร็วแสง"
+          },
+          {
+            "id": "ceo",
+            "name": "ท่านประธานวิชัย",
+            "portrait": "cast.office-meeting.vip-client.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.6
+            },
+            "about": "CEO หน้านิ่งแต่แอบเล่น TikTok ตอนพักเที่ยงทุกวัน"
+          }
+        ],
+        "meters": [
+          {
+            "id": "job",
+            "label": "ความปลอดภัยของงาน",
+            "start": 4,
+            "goal": 8,
+            "look": "calm"
+          },
+          {
+            "id": "laughs",
+            "label": "สกิลเปลี่ยนวิกฤตเป็นฮา",
+            "start": 3,
+            "goal": 8,
+            "look": "laugh"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-sent",
+            "name": "กลุ่ม LINE บริษัท (240 คน): อ่านแล้ว 87!",
+            "backdrop": "backdrop.office-meeting",
+            "things": [
+              {
+                "id": "work-phone",
+                "name": "แชตลับกลุ่มเพื่อนออฟฟิศ",
+                "asset": "prop.phone-ringing",
+                "phone": {
+                  "owner": "คุณ (มือสั่น)",
+                  "chats": [
+                    {
+                      "with": "น้องมิ้นท์ ฝึกงาน",
+                      "messages": [
+                        {
+                          "text": "พี่!! หนูเห็น CEO แอบกดขำสติกเกอร์มีมนั้นไปแล้ว 1 วิ ก่อนพี่จะลบ!!",
+                          "at": "14:02"
+                        },
+                        {
+                          "text": "พี่อ้างว่าเป็นแคมเปญคอนเทนต์ไวรัลแบรนด์เราเลย เชื่อหนู!",
+                          "at": "14:02"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [],
+                  "notes": []
+                },
+                "x": 22,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "hr",
+                "say": "[LINE All-Hands] ...เอ่อ น้องคะ รูปมีม \"ประชุม 3 ชั่วโมงไม่ได้ข้อสรุป\" นี่ส่งผิดกลุ่มหรือเปล่าคะ? อ่านแล้ว 87 คนค่ะ!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เหลือ 15 วิ! จะแก้สถานการณ์ในแชตกลุ่มยังไง?",
+              "timerSec": 15,
+              "timeoutNext": "s2-ceo-dm",
+              "options": [
+                {
+                  "change": {
+                    "job": 3,
+                    "laughs": 3
+                  },
+                  "next": "s2-ceo-dm",
+                  "id": "gc-opt-pitch",
+                  "label": "พิมพ์ต่อทันที: \"นี่คือตัวอย่างคอนเทนต์ไวรัล Q4 ที่จะเสนอครับ!\"",
+                  "tone": "bluff"
+                },
+                {
+                  "change": {
+                    "laughs": 2,
+                    "job": -1
+                  },
+                  "next": "s2-ceo-dm",
+                  "id": "gc-opt-cat",
+                  "label": "ส่งรูปแมวแล้วอ้างว่าแมวเหยียบคีย์บอร์ด (ทั้งที่อยู่ออฟฟิศ!)",
+                  "tone": "playful"
+                },
+                {
+                  "change": {
+                    "job": 2
+                  },
+                  "next": "s2-ceo-dm",
+                  "id": "gc-opt-sorry",
+                  "label": "กราบขอโทษตรงๆ พร้อมเลี้ยงชานมทั้งแผนกบ่ายนี้",
+                  "tone": "honest"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-ceo-dm",
+            "name": "แชตส่วนตัวเด้ง: \"ท่านประธานวิชัย กำลังพิมพ์...\"",
+            "backdrop": "backdrop.ceo-office",
+            "lines": [
+              {
+                "who": "ceo",
+                "say": "DM ส่วนตัว: ผมเห็นมีมนั้นแล้วนะ... ตกลงคุณตั้งใจล้อผม หรือมีไอเดียอะไรจะเสนอจริงๆ?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "พิมพ์ตอบแชต CEO ตัวต่อตัว!",
+              "options": [
+                {
+                  "change": {
+                    "job": 3,
+                    "laughs": 3
+                  },
+                  "next": "s3-meeting",
+                  "id": "gc-opt-campaign",
+                  "label": "เสนอแคมเปญ \"Self-Roast Brand\" เจาะตลาด Gen Z ให้ CEO เป็นพรีเซนเตอร์!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "job": 2,
+                    "laughs": 1
+                  },
+                  "next": "s3-meeting",
+                  "id": "gc-opt-honest-ceo",
+                  "label": "สารภาพตรงๆ ว่ากดส่งผิดจริง แต่พร้อมปรับปรุงการประชุมให้กระชับขึ้น",
+                  "tone": "honest"
+                }
+              ],
+              "say": {
+                "to": "ceo",
+                "mode": "excuse",
+                "goal": "เปลี่ยนความผิดพลาดส่งมีมผิดกลุ่มให้ CEO ขำและเห็นคุณค่าในตัวคุณ",
+                "believed": {
+                  "change": {
+                    "job": 4,
+                    "laughs": 3
+                  },
+                  "next": "s3-meeting"
+                },
+                "doubted": {
+                  "change": {
+                    "job": -2,
+                    "laughs": 1
+                  },
+                  "next": "s3-meeting"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-meeting",
+            "name": "ห้องประชุมบ่ายสาม: บทสรุปหน้าบอร์ด",
+            "backdrop": "backdrop.company-meeting-room",
+            "lines": [
+              {
+                "who": "hr",
+                "say": "ท่านประธานเรียกเข้าห้องประชุมแล้วค่ะ พร้อมรับชะตากรรมหรือยังคะ?",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เปิดประตูห้องประชุมพร้อมประโยคปิด:",
+              "options": [
+                {
+                  "change": {
+                    "job": 2,
+                    "laughs": 2
+                  },
+                  "next": "finish",
+                  "id": "gc-opt-deck",
+                  "label": "เปิดสไลด์ Mockup แคมเปญมีมแบรนด์โชว์กลางจอ!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "job": 2
+                  },
+                  "next": "finish",
+                  "id": "gc-opt-boba",
+                  "label": "หิ้วชานมไข่มุก 20 แก้วเดินแจกรอบโต๊ะประชุม",
+                  "tone": "sweet"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-cmo-promo",
+            "title": "เลื่อนขั้นเป็นหัวหน้าคอนเทนต์เฉย!",
+            "text": "CEO ชอบมุก Self-Roast จนอนุมัติงบยิงแอด 2 ล้านบาท แถมให้คุณเป็นคนคิดมีมประจำบริษัท!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "job",
+                  "min": 8
+                },
+                {
+                  "id": "laughs",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "รางวัลมีมเปลี่ยนชีวิต"
+            }
+          },
+          {
+            "id": "e-safe-boba",
+            "title": "รอดพ้น HR ด้วยพลังชานมไข่มุก",
+            "text": "ทุกคนให้อภัยแถม CEO สั่งลดเวลาประชุมลงเหลือ 15 นาทีจริงๆ!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "job",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.boba",
+              "name": "ชานมไถ่โทษ 20 แก้ว"
+            }
+          },
+          {
+            "id": "e-office-legend",
+            "title": "ตำนานกลุ่มไลน์ที่เงียบไป 3 วัน",
+            "text": "ไม่โดนไล่ออก แต่ทุกครั้งที่คุณเข้าห้องประชุม เพื่อนร่วมงานจะแอบขำคิกคักตลอดปี",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "laughs",
+                  "min": 5
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.phone-ringing",
+              "name": "แชตกลุ่ม 240 คน"
+            }
+          },
+          {
+            "id": "e-hr-essay",
+            "title": "คอร์สอบรมมารยาทแชตองค์กร 4 ชั่วโมง",
+            "text": "รอดตกงานแบบฉิวเฉียด แต่วันเสาร์ต้องมานั่งเรียนวิธีตรวจชื่อกลุ่มก่อนกดส่ง!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.contract",
+              "name": "ใบประกาศคอร์สแชตปลอดภัย"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Sent a Boss Meme to the 240-Person Company Chat!",
+        "tagline": "Read by 87 coworkers already—and the Unsend timer expires in 15 seconds!",
+        "synopsis": "Career-ending fat finger! Your boss-roast meme landed straight in All-Hands with HR and the CEO watching. Check your intern’s side-DM and spin it live!",
+        "mood": "laugh",
+        "format": "chat-rp",
+        "tags": ["chat-rp", "office", "comedy", "panic"],
+        "theme": {
+          "boxStyle": "chat-phone",
+          "font": "display",
+          "hudStyle": "minimal",
+          "accent": "#22c55e"
+        },
+        "cast": [
+          {
+            "id": "hr",
+            "name": "HR Nuch (Read by 240)",
+            "portrait": "cast.office-meeting.hr-head.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.7
+            },
+            "about": "Types \"Please join me in the glass room\" faster than light."
+          },
+          {
+            "id": "ceo",
+            "name": "CEO Wichai",
+            "portrait": "cast.office-meeting.vip-client.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.6
+            },
+            "about": "Stoic executive who secretly scrolls meme TikTok at lunch."
+          }
+        ],
+        "meters": [
+          {
+            "id": "job",
+            "label": "Job Security",
+            "start": 4,
+            "goal": 8,
+            "look": "calm"
+          },
+          {
+            "id": "laughs",
+            "label": "Viral Spin",
+            "start": 3,
+            "goal": 8,
+            "look": "laugh"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-sent",
+            "name": "All-Hands Chat (240 Members): Read by 87!",
+            "backdrop": "backdrop.office-meeting",
+            "things": [
+              {
+                "id": "work-phone",
+                "name": "Secret Intern Side-Chat",
+                "asset": "prop.phone-ringing",
+                "phone": {
+                  "owner": "You (Sweating)",
+                  "chats": [
+                    {
+                      "with": "Intern Mint",
+                      "messages": [
+                        {
+                          "text": "OMG! The CEO reacted 😂 for one second before you freaked out!!",
+                          "at": "14:02"
+                        },
+                        {
+                          "text": "Pitch it as a Gen-Z brand meme campaign—trust me!",
+                          "at": "14:02"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [],
+                  "notes": []
+                },
+                "x": 22,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "hr",
+                "say": "[All-Hands] ...Did you mean to post that \"3-Hour Useless Meeting\" meme here? 87 people saw it!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "15 seconds! Type your recovery message:",
+              "timerSec": 15,
+              "timeoutNext": "s2-ceo-dm",
+              "options": [
+                {
+                  "change": {
+                    "job": 3,
+                    "laughs": 3
+                  },
+                  "next": "s2-ceo-dm",
+                  "id": "gc-opt-pitch",
+                  "label": "Follow up instantly: \"Sample Q4 viral brand hook for review!\"",
+                  "tone": "bluff"
+                },
+                {
+                  "change": {
+                    "laughs": 2,
+                    "job": -1
+                  },
+                  "next": "s2-ceo-dm",
+                  "id": "gc-opt-cat",
+                  "label": "Blame your cat stepping on the keyboard (at the office!)",
+                  "tone": "playful"
+                },
+                {
+                  "change": {
+                    "job": 2
+                  },
+                  "next": "s2-ceo-dm",
+                  "id": "gc-opt-sorry",
+                  "label": "Own up sincerely and promise boba tea for the whole floor",
+                  "tone": "honest"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-ceo-dm",
+            "name": "Direct Message: \"CEO Wichai is typing...\"",
+            "backdrop": "backdrop.ceo-office",
+            "lines": [
+              {
+                "who": "ceo",
+                "say": "Private DM: I saw the meme. Were you roasting me, or do you actually have a pitch?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Reply directly to the CEO:",
+              "options": [
+                {
+                  "change": {
+                    "job": 3,
+                    "laughs": 3
+                  },
+                  "next": "s3-meeting",
+                  "id": "gc-opt-campaign",
+                  "label": "Pitch a bold \"Self-Roast Brand\" Gen-Z campaign starring the CEO!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "job": 2,
+                    "laughs": 1
+                  },
+                  "next": "s3-meeting",
+                  "id": "gc-opt-honest-ceo",
+                  "label": "Admit the wrong-chat slip honestly and offer tighter meeting notes",
+                  "tone": "honest"
+                }
+              ],
+              "say": {
+                "to": "ceo",
+                "mode": "excuse",
+                "goal": "Turn the wrong-chat meme into a laugh or marketing win with the CEO",
+                "believed": {
+                  "change": {
+                    "job": 4,
+                    "laughs": 3
+                  },
+                  "next": "s3-meeting"
+                },
+                "doubted": {
+                  "change": {
+                    "job": -2,
+                    "laughs": 1
+                  },
+                  "next": "s3-meeting"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-meeting",
+            "name": "3 PM Boardroom: Verdict",
+            "backdrop": "backdrop.company-meeting-room",
+            "lines": [
+              {
+                "who": "hr",
+                "say": "The CEO is ready for you in Conference Room A. Deep breath.",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Walk into the boardroom with:",
+              "options": [
+                {
+                  "change": {
+                    "job": 2,
+                    "laughs": 2
+                  },
+                  "next": "finish",
+                  "id": "gc-opt-deck",
+                  "label": "A live mockup deck for the viral meme campaign!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "job": 2
+                  },
+                  "next": "finish",
+                  "id": "gc-opt-boba",
+                  "label": "Twenty cups of iced milk tea for every chair at the table",
+                  "tone": "sweet"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-cmo-promo",
+            "title": "Accidentally Promoted to Head of Viral!",
+            "text": "The CEO loved the self-roast angle and approved a 2M ad budget with you leading it!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "job",
+                  "min": 8
+                },
+                {
+                  "id": "laughs",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "Career-Saving Meme Award"
+            }
+          },
+          {
+            "id": "e-safe-boba",
+            "title": "Saved by 20 Cups of Boba",
+            "text": "All forgiven—and the CEO actually shortened weekly syncs to 15 minutes!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "job",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.boba",
+              "name": "Peace-Offering Boba"
+            }
+          },
+          {
+            "id": "e-office-legend",
+            "title": "All-Hands Folk Legend",
+            "text": "Kept your job, though coworkers still giggle every time you screen-share.",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "laughs",
+                  "min": 5
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.phone-ringing",
+              "name": "All-Hands Chat Log"
+            }
+          },
+          {
+            "id": "e-hr-essay",
+            "title": "Saturday Chat-Etiquette Workshop",
+            "text": "Job spared—in exchange for a 4-hour weekend seminar on checking chat names.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.contract",
+              "name": "Safe-Chat Certificate"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-30-found-phone-02am",
+    "number": 30,
+    "category": "solo-deep",
+    "difficulty": 3,
+    "minutes": 8,
+    "boxStyle": "chat-phone",
+    "actorKind": "living-portrait",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": false,
+      "hasMinigame": false,
+      "hasDevices": true,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask", "input"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "มือถือตกบนแท็กซี่ตี 2: ข้อความจากเจ้าของที่ยังไม่ถึงบ้าน",
+        "tagline": "แรงบันดาลใจ Sara Is Missing × Lifeline: คุ้ยแชต/โน้ตลับ ถอด PIN Cloud แล้วพาเธอรอดคืนนี้!",
+        "synopsis": "คุณเก็บมือถือที่ตกบนเบาะหลังแท็กซี่ตอนตีสองได้ แต่หน้าจอกลับเด้งแชต SOS รัวๆ จาก \"เมย์\" เจ้าของเครื่องที่เพิ่งหนีออกมาจากรถตู้ปริศนา! คุ้ยแชตในเครื่อง (`phone`), แกะรหัส 4 หลักปลดล็อก Cloud Backup (`terminal` + `input`) แล้วสั่งการพาเธอหนีแบบเรียลไทม์!",
+        "mood": "spooky",
+        "format": "chat-rp",
+        "tags": ["chat-rp", "thriller", "found-phone", "living"],
+        "theme": {
+          "boxStyle": "chat-phone",
+          "font": "display",
+          "hudStyle": "minimal",
+          "accent": "#38bdf8"
+        },
+        "cast": [
+          {
+            "id": "may",
+            "name": "เมย์ (แชต SOS ตี 2)",
+            "portrait": "cast.uw.taxi-caller.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.36,
+              "mouthY": 0.55,
+              "mouthWidth": 0.12,
+              "blinkRate": 18,
+              "breathAmp": 1.1,
+              "lipSyncGain": 1
+            },
+            "about": "นักศึกษาที่ทำมือถือหลักตกไว้บนแท็กซี่และกำลังส่งข้อความขอความช่วยเหลือจากมือถือสำรอง",
+            "speechExamples": [
+              "ใครเก็บเครื่องนี้ได้ช่วยตอบหน่อย! รถคันนั้นยังวนหาฉันอยู่เลย!",
+              "รหัส Cloud อยู่ในโน้ตวันเกิดหมาฉัน ช่วยเปิดดูพิกัดให้ที!"
+            ]
+          }
+        ],
+        "meters": [
+          {
+            "id": "safety",
+            "label": "ความปลอดภัยของเมย์",
+            "start": 4,
+            "goal": 9,
+            "look": "heart"
+          },
+          {
+            "id": "evidence",
+            "label": "หลักฐานส่งตำรวจ",
+            "start": 2,
+            "goal": 8,
+            "look": "clue"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-taxi-buzz",
+            "name": "เบาะหลังแท็กซี่ตี 2: แชต SOS เด้งรัว!",
+            "backdrop": "backdrop.khaosan-night",
+            "things": [
+              {
+                "id": "lost-phone",
+                "name": "มือถือที่ตกบนแท็กซี่ (เมย์)",
+                "asset": "prop.phone-ringing",
+                "phone": {
+                  "owner": "เมย์",
+                  "chats": [
+                    {
+                      "with": "พี่เบียร์ (สายน่าสงสัย)",
+                      "messages": [
+                        {
+                          "text": "เห็นนะว่าแอบถ่ายทะเบียนรถ 8กข-9942 ไว้ ส่งไฟล์มาเดี๋ยวนี้!",
+                          "at": "01:54"
+                        },
+                        {
+                          "mine": true,
+                          "text": "ฉันอัปโหลดขึ้น Cloud Backup ไปแล้ว อย่าตามมานะ!",
+                          "at": "01:55"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "191 สายด่วน",
+                      "at": "01:57",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "เตือนความจำ PIN",
+                      "text": "รหัส Cloud Backup = วันเกิดเจ้าถั่วแดง (เดือน 08 วันที่ 19 → 0819)"
+                    }
+                  ]
+                },
+                "x": 22,
+                "y": 74,
+                "size": 15
+              },
+              {
+                "id": "cloud-vault",
+                "name": "Cloud Backup รูปทะเบียนรถ",
+                "asset": "prop.laptop-open",
+                "device": {
+                  "kind": "terminal",
+                  "title": "MAY-CLOUD SYNC",
+                  "lockCode": "0819",
+                  "lockHint": "ดูโน้ตวันเกิดเจ้าถั่วแดงในมือถือที่ตกอยู่",
+                  "files": [
+                    {
+                      "name": "PLATE_PHOTO.JPG",
+                      "body": "ภาพชัดระดับ 4K: รถตู้สีดำทะเบียน 8กข-9942 จอดอยู่ปากซอยสุขุมวิท 22!",
+                      "locked": true
+                    }
+                  ]
+                },
+                "x": 66,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "may",
+                "say": "[แชตใหม่ 02:03 น.] คุณคือคนที่เก็บมือถือฉันได้ใช่ไหม?! ฉันซ่อนอยู่หลังป้ายรถเมล์ ซอยมืดมาก แบตเครื่องสำรองฉันเหลือ 5%!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ตอบแชตเมย์ด่วน! จะสั่งให้เธอไปทางไหนก่อน?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 3,
+                    "evidence": 1
+                  },
+                  "next": "s2-cloud-pin",
+                  "id": "fp-opt-711",
+                  "label": "\"วิ่งเข้าเซเว่นหัวมุมที่มีไฟสว่างกับกล้อง CCTV เดี๋ยวนี้!\"",
+                  "tone": "kind"
+                },
+                {
+                  "change": {
+                    "safety": 1,
+                    "evidence": 2
+                  },
+                  "next": "s2-cloud-pin",
+                  "id": "fp-opt-hide",
+                  "label": "\"หลบเงียบๆ หลังป้ายรถเมล์ก่อน อย่าเพิ่งเปิดไฟหน้าจอ!\"",
+                  "tone": "sneaky"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-cloud-pin",
+            "name": "ปลดล็อก Cloud Backup: กู้ภาพทะเบียนรถส่งตำรวจ",
+            "backdrop": "backdrop.rainy-bus-stop",
+            "lines": [
+              {
+                "who": "may",
+                "say": "ฉันเปิดโน้ตวันเกิดหมาไว้ในเครื่องที่อยู่กับคุณ! ช่วยกรอก PIN 4 หลักเปิด Cloud แล้วส่งทะเบียนรถให้ตำรวจที!",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "กรอก PIN 4 หลักจากโน้ตในมือถือของเมย์เพื่อกู้ไฟล์หลักฐาน:",
+              "placeholder": "รหัส 4 หลัก (ดูในโน้ตมือถือ)",
+              "hint": "เปิดมือถือในกระเป๋า → แท็บโน้ต (วันเกิดเจ้าถั่วแดง: 0819)",
+              "caseSensitive": false,
+              "accepted": ["0819"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "evidence": 4,
+                  "safety": 2
+                },
+                "reply": {
+                  "who": "may",
+                  "say": "ปลดล็อกได้แล้ว!! ทะเบียน 8กข-9942 ชัดแจ๋ว ฉันเห็นไฟไซเรนตำรวจเลี้ยวเข้าซอยแล้ว!",
+                  "pose": "neutral"
+                },
+                "next": "s3-rescue"
+              },
+              "wrong": {
+                "change": {
+                  "evidence": -1,
+                  "safety": -2
+                },
+                "reply": {
+                  "who": "may",
+                  "say": "Cloud ล็อกชั่วคราว! งั้นฉันจะวิ่งตรงไปป้อมตำรวจหน้าปากซอยเอง!",
+                  "pose": "shocked-rage"
+                },
+                "next": "s3-rescue"
+              }
+            }
+          },
+          {
+            "id": "s3-rescue",
+            "name": "หน้าเซเว่นตี 2 ครึ่ง: นัดคืนเครื่องและส่งตำรวจ",
+            "backdrop": "backdrop.convenience-store-2am",
+            "lines": [
+              {
+                "who": "may",
+                "say": "ฉันอยู่กับพี่ตำรวจหน้าเซเว่นแล้วค่ะ! ขอบคุณมากจริงๆ ถ้าไม่มีคุณตอบแชตคืนนี้ฉันคงแย่แน่",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "พิมพ์ข้อความสุดท้ายและตัดสินใจเรื่องหลักฐาน:",
+              "options": [
+                {
+                  "change": {
+                    "safety": 2,
+                    "evidence": 2
+                  },
+                  "next": "finish",
+                  "id": "fp-opt-station",
+                  "label": "บอกแท็กซี่วนไปส่งเครื่องและให้ปากคำเป็นพยานที่ สน. ด้วยกัน",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "safety": 2
+                  },
+                  "next": "finish",
+                  "id": "fp-opt-drop",
+                  "label": "ฝากมือถือไว้ที่ตำรวจหน้าเซเว่นแล้วแยกย้ายเงียบๆ แบบฮีโร่ไร้ชื่อ",
+                  "tone": "kind"
+                }
+              ],
+              "say": {
+                "to": "may",
+                "mode": "persuade",
+                "goal": "ปลอบขวัญเมย์ให้ใจเย็นลงและมั่นใจว่าปลอดภัยแล้ว",
+                "believed": {
+                  "change": {
+                    "safety": 3,
+                    "evidence": 1
+                  },
+                  "next": "finish"
+                },
+                "doubted": {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "finish"
+                }
+              }
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-case-cracked",
+            "title": "ฮีโร่ตี 2: รวบแก๊งรถตู้ยกก๊วน!",
+            "text": "ภาพทะเบียน 8กข-9942 จาก Cloud ทำให้ตำรวจสกัดจับได้ใน 15 นาที เมย์ปลอดภัยและเลี้ยงข้าวคุณชุดใหญ่!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "safety",
+                  "min": 8
+                },
+                {
+                  "id": "evidence",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.phone-ringing",
+              "name": "มือถือ SOS กู้ชีวิต"
+            }
+          },
+          {
+            "id": "e-safe-home",
+            "title": "ส่งเมย์ถึงบ้านอย่างปลอดภัย",
+            "text": "แม้แก๊งรถตู้จะหนีไปได้ก่อน แต่เมย์ปลอดภัยครบ 32 และส่งสติกเกอร์ขอบคุณคุณทุกเช้า!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "safety",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "เหรียญพลเมืองดีตี 2"
+            }
+          },
+          {
+            "id": "e-anonymous-hero",
+            "title": "พลเมืองดีไร้ชื่อแห่งกรุงเทพฯ ยามดึก",
+            "text": "คุณส่งคืนเครื่องให้ตำรวจแล้วนั่งแท็กซี่กลับบ้านเงียบๆ ทิ้งไว้แค่แชตหนึ่งบรรทัดว่า \"กลับบ้านดีๆ นะ\"",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["fp-opt-drop"]
+            },
+            "keepsake": {
+              "asset": "prop.receipt",
+              "name": "บิลแท็กซี่เที่ยงคืน"
+            }
+          },
+          {
+            "id": "e-close-call",
+            "title": "รอดหวุดหวิดแต่ไฟล์หาย",
+            "text": "ปลดล็อก Cloud ไม่ทันแต่เมย์วิ่งเข้าเซเว่นทันเวลา ตำรวจพาไปลงบันทึกประจำวันเรียบร้อย",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.cctv-monitor",
+              "name": "ภาพวงจรปิดหน้าเซเว่น"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Found Phone in a 2 AM Taxi: SOS from the Owner",
+        "tagline": "Sara Is Missing × Lifeline: Dig through chats & notes, crack the Cloud PIN, and guide her to safety!",
+        "synopsis": "You find a buzzing phone on a rainy Bangkok taxi seat at 2 AM. Its owner May is hiding from a suspicious van! Inspect her phone, crack the 4-digit Cloud Backup PIN, and direct her live!",
+        "mood": "spooky",
+        "format": "chat-rp",
+        "tags": ["chat-rp", "thriller", "found-phone", "living"],
+        "theme": {
+          "boxStyle": "chat-phone",
+          "font": "display",
+          "hudStyle": "minimal",
+          "accent": "#38bdf8"
+        },
+        "cast": [
+          {
+            "id": "may",
+            "name": "May (2 AM SOS)",
+            "portrait": "cast.uw.taxi-caller.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.36,
+              "mouthY": 0.55,
+              "mouthWidth": 0.12,
+              "blinkRate": 18,
+              "breathAmp": 1.1,
+              "lipSyncGain": 1
+            },
+            "about": "College student texting urgently from a spare burner while hiding in a rainy alley."
+          }
+        ],
+        "meters": [
+          {
+            "id": "safety",
+            "label": "May’s Safety",
+            "start": 4,
+            "goal": 9,
+            "look": "heart"
+          },
+          {
+            "id": "evidence",
+            "label": "Police Proof",
+            "start": 2,
+            "goal": 8,
+            "look": "clue"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-taxi-buzz",
+            "name": "2 AM Taxi Backseat: Rapid SOS Texts!",
+            "backdrop": "backdrop.khaosan-night",
+            "things": [
+              {
+                "id": "lost-phone",
+                "name": "Found Taxi Phone (May)",
+                "asset": "prop.phone-ringing",
+                "phone": {
+                  "owner": "May",
+                  "chats": [
+                    {
+                      "with": "Unknown Van Driver",
+                      "messages": [
+                        {
+                          "text": "I saw you snap our plate 8KK-9942. Hand over the file now.",
+                          "at": "01:54"
+                        },
+                        {
+                          "mine": true,
+                          "text": "Already synced to Cloud Backup. Stay away!",
+                          "at": "01:55"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "191 Emergency",
+                      "at": "01:57",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Cloud PIN Hint",
+                      "text": "Cloud Backup PIN = my puppy Bean’s birthday (Aug 19 -> 0819)"
+                    }
+                  ]
+                },
+                "x": 22,
+                "y": 74,
+                "size": 15
+              },
+              {
+                "id": "cloud-vault",
+                "name": "Cloud Plate Backup",
+                "asset": "prop.laptop-open",
+                "device": {
+                  "kind": "terminal",
+                  "title": "MAY-CLOUD SYNC",
+                  "lockCode": "0819",
+                  "lockHint": "Check the puppy birthday note inside May’s found phone",
+                  "files": [
+                    {
+                      "name": "PLATE_PHOTO.JPG",
+                      "body": "Crystal-clear 4K shot: Black van plate 8KK-9942 parked outside Sukhumvit Soi 22!",
+                      "locked": true
+                    }
+                  ]
+                },
+                "x": 66,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "may",
+                "say": "[02:03 AM] Did you find my phone?! I’m crouched behind a dark bus stop and my spare phone is at 5%!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Reply fast! Where should May move right now?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 3,
+                    "evidence": 1
+                  },
+                  "next": "s2-cloud-pin",
+                  "id": "fp-opt-711",
+                  "label": "\"Sprint into the bright 24/7 store with CCTV on the corner!\"",
+                  "tone": "kind"
+                },
+                {
+                  "change": {
+                    "safety": 1,
+                    "evidence": 2
+                  },
+                  "next": "s2-cloud-pin",
+                  "id": "fp-opt-hide",
+                  "label": "\"Stay hidden behind the shelter and dim your screen first!\"",
+                  "tone": "sneaky"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-cloud-pin",
+            "name": "Unlock Cloud Backup: Recover the Plate Photo",
+            "backdrop": "backdrop.rainy-bus-stop",
+            "lines": [
+              {
+                "who": "may",
+                "say": "My puppy’s birthday note is on that phone! Enter the 4-digit PIN to send the license plate to police!",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "Enter the 4-digit Cloud PIN from May’s phone notes:",
+              "placeholder": "4 digits (check phone notes)",
+              "hint": "Open the found phone in your bag -> Notes (0819)",
+              "caseSensitive": false,
+              "accepted": ["0819"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "evidence": 4,
+                  "safety": 2
+                },
+                "reply": {
+                  "who": "may",
+                  "say": "Unlocked!! Plate 8KK-9942 sent to 191—I see blue sirens turning into the street!",
+                  "pose": "neutral"
+                },
+                "next": "s3-rescue"
+              },
+              "wrong": {
+                "change": {
+                  "evidence": -1,
+                  "safety": -2
+                },
+                "reply": {
+                  "who": "may",
+                  "say": "Cloud locked out! I’m sprinting straight for the police kiosk myself!",
+                  "pose": "shocked-rage"
+                },
+                "next": "s3-rescue"
+              }
+            }
+          },
+          {
+            "id": "s3-rescue",
+            "name": "2:30 AM Bright Storefront: Safe Handoff",
+            "backdrop": "backdrop.convenience-store-2am",
+            "lines": [
+              {
+                "who": "may",
+                "say": "I’m with two officers right outside the 24/7 store! Thank you so much for answering!",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Send your final text & handoff decision:",
+              "options": [
+                {
+                  "change": {
+                    "safety": 2,
+                    "evidence": 2
+                  },
+                  "next": "finish",
+                  "id": "fp-opt-station",
+                  "label": "Have your taxi swing by the precinct to return the phone and file witness proof",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "safety": 2
+                  },
+                  "next": "finish",
+                  "id": "fp-opt-drop",
+                  "label": "Drop the phone with the officer and slip away like a nameless hero",
+                  "tone": "kind"
+                }
+              ],
+              "say": {
+                "to": "may",
+                "mode": "persuade",
+                "goal": "Reassure May now that she is safe with police",
+                "believed": {
+                  "change": {
+                    "safety": 3,
+                    "evidence": 1
+                  },
+                  "next": "finish"
+                },
+                "doubted": {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "finish"
+                }
+              }
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-case-cracked",
+            "title": "2 AM Hero: Full Arrest in 15 Minutes!",
+            "text": "Your recovered 4K plate photo intercepted the van two blocks away. May is safe and owes you dinner!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "safety",
+                  "min": 8
+                },
+                {
+                  "id": "evidence",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.phone-ringing",
+              "name": "Lifeline SOS Phone"
+            }
+          },
+          {
+            "id": "e-safe-home",
+            "title": "Home Safe Before Dawn",
+            "text": "May made it home without a scratch and still sends you grateful morning stickers!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "safety",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "2 AM Good Samaritan"
+            }
+          },
+          {
+            "id": "e-anonymous-hero",
+            "title": "Bangkok’s Nameless Midnight Guardian",
+            "text": "You left the phone with the officer and vanished into the rain with one last text: \"Get home safe.\"",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["fp-opt-drop"]
+            },
+            "keepsake": {
+              "asset": "prop.receipt",
+              "name": "Midnight Taxi Receipt"
+            }
+          },
+          {
+            "id": "e-close-call",
+            "title": "Narrow Escape, Locked Cloud",
+            "text": "The van slipped away without the photo, but May reached the bright storefront safely.",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.cctv-monitor",
+              "name": "Corner CCTV Clip"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-31-webtoon-rank-f-awaken",
+    "number": 31,
+    "category": "solo-deep",
+    "difficulty": 4,
+    "minutes": 9,
+    "boxStyle": "comic-bubble",
+    "actorKind": "living-portrait",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": false,
+      "hasMinigame": true,
+      "hasDevices": true,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask", "minigame"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "เว็บตูน: พนักงานแรงก์ F กับหน้าต่างระบบที่เห็นคนเดียว",
+        "tagline": "แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว้ในเกตสีแดง หน้าต่าง [SYSTEM] ก็เด้งขึ้น!",
+        "synopsis": "ฮันเตอร์แรงก์ F ที่ถูกกิลด์ทิ้งไว้หน้าแท่นบูชาในดันเจี้ยนเกตสีแดง! ทันใดนั้นหน้าต่างสีฟ้า `[SYSTEM]` เด้งขึ้นต่อหน้าคุณคนเดียว! ปลดล็อกสกิลลับใน System Terminal (`terminal`), ซัดบอสเกตด้วยจังหวะเงาสังหาร (`minigame`) แล้วเลือกว่าจะล้างแค้นกิลด์หรือก้าวเป็นราชาเงา!",
+        "mood": "heat",
+        "format": "webtoon",
+        "tags": ["webtoon", "solo-leveling", "system", "living"],
+        "theme": {
+          "boxStyle": "comic-bubble",
+          "font": "display",
+          "hudStyle": "rpg-bars",
+          "accent": "#38bdf8"
+        },
+        "cast": [
+          {
+            "id": "jin",
+            "name": "คิม (แรงก์ F ผู้ตื่นรู้)",
+            "portrait": "cast.uw.rankf-hunter.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.35,
+              "mouthY": 0.54,
+              "mouthWidth": 0.12,
+              "blinkRate": 13,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "พนักงานเงินเดือนที่โดนโยนเข้าเกตสีแดง แต่กลับปลดล็อกระบบลับ [PLAYER] ได้เป็นคนแรกในโลก",
+            "speechExamples": ["หน้าต่างสีฟ้านี่... มีแค่ฉันที่มองเห็นงั้นเหรอ?", "จงตื่นขึ้น — ARISE!"]
+          },
+          {
+            "id": "guild",
+            "name": "หัวหน้ากิลด์แรงก์ S",
+            "portrait": "cast.uw.court-prosecutor.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.34,
+              "mouthY": 0.56,
+              "mouthWidth": 0.13,
+              "blinkRate": 14,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "หัวหน้ากิลด์เย่อหยิ่งที่ทิ้งคุณไว้เป็นเหยื่อล่อบอสแล้วหนีออกไปปิดเกต"
+          }
+        ],
+        "meters": [
+          {
+            "id": "level",
+            "label": "เลเวลระบบ (LV)",
+            "start": 1,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "humanity",
+            "label": "ความเป็นมนุษย์",
+            "start": 6,
+            "goal": 8,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-red-gate",
+            "name": "ตอนที่ 1: ประตูเกตสีแดงปิดตาย!",
+            "backdrop": "backdrop.uw-cyber-alley",
+            "things": [
+              {
+                "id": "system-win",
+                "name": "หน้าต่าง [SYSTEM] ลับ",
+                "asset": "prop.crystal-ball",
+                "device": {
+                  "kind": "terminal",
+                  "title": "[SYSTEM ALERT: PLAYER AWAKENED]",
+                  "files": [
+                    {
+                      "name": "QUEST_01.SYS",
+                      "body": "เควสต์ลับ: กล้าหาญผู้เดียวดาย — ปฏิเสธการหนีและโค่นอัศวินแดงเพื่อปลดล็อกคลาส \"ราชาเงา\"!"
+                    },
+                    {
+                      "name": "STAT_BONUS.SYS",
+                      "body": "คำใบ้: กดจังหวะ Shadow Strike ในโซนสีฟ้าเรืองแสงเพื่อติด Critical 300%!"
+                    }
+                  ]
+                },
+                "x": 22,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "guild",
+                "say": "ขอโทษทีนะแรงก์ F! บอสห้องนี้แรงก์ S พวกฉันขอหนีออกก่อน ฝากถ่วงเวลาด้วยล่ะ!",
+                "pose": "roast-laugh",
+                "stage": {
+                  "shots": ["whip"]
+                }
+              },
+              {
+                "who": "jin",
+                "say": "[ติ๊ง!! หน้าต่างสีฟ้าปรากฏกลางอากาศ] \"คุณได้รับสิทธิ์เป็นผู้เล่น [PLAYER] — จะยอมรับหรือไม่?\"",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["manga"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "หน้าต่าง [SYSTEM] นับถอยหลัง 00:05 วิ!",
+              "options": [
+                {
+                  "change": {
+                    "level": 3
+                  },
+                  "next": "s2-boss-gate",
+                  "id": "wt-opt-accept",
+                  "label": "[ACCEPT] กดรับสิทธิ์ PLAYER และอัปค่าพลังความเร็วเต็มแม็กซ์!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "level": 2,
+                    "humanity": 2
+                  },
+                  "next": "s2-boss-gate",
+                  "id": "wt-opt-read",
+                  "label": "[INSPECT] อ่านเงื่อนไขเควสต์ลับในหน้าต่าง SYSTEM ก่อนตัดสินใจ",
+                  "tone": "honest"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-boss-gate",
+            "name": "ตอนที่ 2: ดวลเดี่ยวอัศวินแดงกลางโถงเกต!",
+            "backdrop": "backdrop.uw-pixel-dungeon",
+            "lines": [
+              {
+                "who": "jin",
+                "say": "อัศวินแดงพุ่งฟันลงมาแล้ว! เล็งแกนกลางสีฟ้าแล้วฟันสวนด้วย Shadow Strike!",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["drop"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "[SYSTEM] แตะหรือกด Space ตอนแถบแดงตัดเข้าแกนสีฟ้า!",
+              "widgetId": "webtoon-gate",
+              "timerSec": 18,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "level": 5,
+                    "humanity": 1
+                  },
+                  "reply": {
+                    "who": "jin",
+                    "say": "LEVEL UP!! +50 เลเวลรวดเดียว! \"จงตื่นขึ้น — ARISE!\"",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s3-return"
+                },
+                "win": {
+                  "change": {
+                    "level": 3
+                  },
+                  "reply": {
+                    "who": "jin",
+                    "say": "โค่นบอสสำเร็จ! ประตูเกตสีแดงแตกสลายกลายเป็นทางออก!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-return"
+                },
+                "lose": {
+                  "change": {
+                    "level": 1,
+                    "humanity": -1
+                  },
+                  "reply": {
+                    "who": "jin",
+                    "say": "HP เหลือ 1%! สกิลฟื้นฟูฉุกเฉินของระบบช่วยชีวิตไว้หวุดหวิด!",
+                    "pose": "facepalm-done"
+                  },
+                  "next": "s3-return"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-return",
+            "name": "ตอนที่ 3: เดินออกจากเกตต่อหน้าหัวหน้ากิลด์ที่ช็อกตาค้าง!",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "who": "guild",
+                "say": "ปะ...เป็นไปไม่ได้!! แรงก์ F เคลียร์เกตสีแดงคนเดียวได้ยังไง?! ออร่านั่นมันเกินแรงก์ S ไปแล้ว!!",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ฉากจบซีซัน 1 (Cliffhanger): คุณจะจัดการหัวหน้ากิลด์ที่ทิ้งคุณยังไง?",
+              "options": [
+                {
+                  "change": {
+                    "level": 2,
+                    "humanity": 2
+                  },
+                  "next": "finish",
+                  "id": "wt-opt-spare",
+                  "label": "เดินผ่านหน้าเงียบๆ ทิ้งใบลาออกไว้: \"กิลด์คุณมันเล็กเกินไปแล้ว\"",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "humanity": 3,
+                    "level": 1
+                  },
+                  "next": "finish",
+                  "id": "wt-opt-expose",
+                  "label": "ไลฟ์สดเปิดโปงคลิปที่กิลด์ทิ้งลูกทีมกลางสมาคมฮันเตอร์!",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "level": 3,
+                    "humanity": -3
+                  },
+                  "next": "finish",
+                  "id": "wt-opt-monarch",
+                  "label": "เรียกเงาอัศวินแดงออกมาข่มจนทั้งกิลด์คุกเข่าทันที!",
+                  "tone": "risky"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-shadow-monarch",
+            "title": "ราชาเงาผู้ไม่สูญเสียหัวใจ (True Rank S+)",
+            "text": "คุณก้าวขึ้นเป็นฮันเตอร์อันดับหนึ่งของโลกโดยยังปกป้องคนอ่อนแอ ซีซัน 2 เริ่มต้นที่นี่!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "level",
+                  "min": 9
+                },
+                {
+                  "id": "humanity",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.sword",
+              "name": "มีดสั้นราชาเงา"
+            }
+          },
+          {
+            "id": "e-solo-king",
+            "title": "จักรพรรดิเงาไร้พ่าย",
+            "text": "ทั้งสมาคมฮันเตอร์สั่นสะเทือนเมื่อกองทัพเงาของคุณปรากฏตัวกลางกรุงเทพฯ!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "level",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.crown",
+              "name": "มงกุฎแรงก์ S+"
+            }
+          },
+          {
+            "id": "e-viral-revenge",
+            "title": "แฉกิลด์ดังพังยับกลางไลฟ์สด",
+            "text": "หัวหน้ากิลด์ถูกยึดใบอนุญาต ส่วนคุณก่อตั้งกิลด์ใหม่สำหรับแรงก์ F ที่มีคนสมัครทะลุหมื่น!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["wt-opt-expose"]
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "ตรากิลด์แรงก์ F"
+            }
+          },
+          {
+            "id": "e-hospital-grind",
+            "title": "พักฟื้น 3 วันแต่ได้เควสต์วิ่ง 10 กิโล!",
+            "text": "รอดออกจากเกตได้หวุดหวิด ตื่นมาบนเตียงโรงพยาบาลเจอเควสต์ประจำวัน \"วิดพื้น 100 ที\"!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.dumbbell",
+              "name": "ดัมเบลเควสต์ประจำวัน"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Webtoon: Rank-F Clerk & the Secret System Window",
+        "tagline": "Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYSTEM] window opens only for you!",
+        "synopsis": "Betrayed by an S-Rank guild inside a sealed Red Gate, a glowing blue [SYSTEM] prompt awakens you as a Player! Unlock secret quests, land a Shadow Strike on the boss, and deliver an unforgettable Season-1 finale!",
+        "mood": "heat",
+        "format": "webtoon",
+        "tags": ["webtoon", "solo-leveling", "system", "living"],
+        "theme": {
+          "boxStyle": "comic-bubble",
+          "font": "display",
+          "hudStyle": "rpg-bars",
+          "accent": "#38bdf8"
+        },
+        "cast": [
+          {
+            "id": "jin",
+            "name": "Kim (Awakened Rank-F)",
+            "portrait": "cast.uw.rankf-hunter.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.35,
+              "mouthY": 0.54,
+              "mouthWidth": 0.12,
+              "blinkRate": 13,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "Left for dead in a Red Gate until a hidden blue System rewrote his destiny."
+          },
+          {
+            "id": "guild",
+            "name": "S-Rank Guild Master",
+            "portrait": "cast.uw.court-prosecutor.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.34,
+              "mouthY": 0.56,
+              "mouthWidth": 0.13,
+              "blinkRate": 14,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "Arrogant guild boss who used you as bait and fled out the portal."
+          }
+        ],
+        "meters": [
+          {
+            "id": "level",
+            "label": "System LV",
+            "start": 1,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "humanity",
+            "label": "Humanity",
+            "start": 6,
+            "goal": 8,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-red-gate",
+            "name": "Ep. 1: The Red Gate Seals Shut!",
+            "backdrop": "backdrop.uw-cyber-alley",
+            "things": [
+              {
+                "id": "system-win",
+                "name": "Hidden [SYSTEM] Window",
+                "asset": "prop.crystal-ball",
+                "device": {
+                  "kind": "terminal",
+                  "title": "[SYSTEM ALERT: PLAYER AWAKENED]",
+                  "files": [
+                    {
+                      "name": "QUEST_01.SYS",
+                      "body": "Hidden Quest: Courage of the Abandoned — Defeat the Crimson Knight to unlock Shadow Monarch."
+                    },
+                    {
+                      "name": "STAT_BONUS.SYS",
+                      "body": "Tip: Hit Shadow Strike inside the glowing cyan core for 300% Critical!"
+                    }
+                  ]
+                },
+                "x": 22,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "guild",
+                "say": "Sorry, Rank-F! That boss is S-tier. Stall it while we evacuate!",
+                "pose": "roast-laugh",
+                "stage": {
+                  "shots": ["whip"]
+                }
+              },
+              {
+                "who": "jin",
+                "say": "[DING!! Blue hologram flashes] \"You qualify to become a [PLAYER]. Will you accept?\"",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["manga"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "[SYSTEM] Countdown 00:05!",
+              "options": [
+                {
+                  "change": {
+                    "level": 3
+                  },
+                  "next": "s2-boss-gate",
+                  "id": "wt-opt-accept",
+                  "label": "[ACCEPT] Claim Player status and dump all stat points into Agility!",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "level": 2,
+                    "humanity": 2
+                  },
+                  "next": "s2-boss-gate",
+                  "id": "wt-opt-read",
+                  "label": "[INSPECT] Read the hidden quest terms inside the System window first",
+                  "tone": "honest"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-boss-gate",
+            "name": "Ep. 2: Solo Duel vs. the Crimson Knight!",
+            "backdrop": "backdrop.uw-pixel-dungeon",
+            "lines": [
+              {
+                "who": "jin",
+                "say": "The Crimson Knight dives! Lock onto the cyan core and unleash Shadow Strike!",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["drop"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "[SYSTEM] Tap or press Space inside the glowing cyan core!",
+              "widgetId": "webtoon-gate",
+              "timerSec": 18,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "level": 5,
+                    "humanity": 1
+                  },
+                  "reply": {
+                    "who": "jin",
+                    "say": "LEVEL UP!! +50 levels in one blow! \"ARISE!\"",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s3-return"
+                },
+                "win": {
+                  "change": {
+                    "level": 3
+                  },
+                  "reply": {
+                    "who": "jin",
+                    "say": "Boss shattered! The Red Gate cracked wide open!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-return"
+                },
+                "lose": {
+                  "change": {
+                    "level": 1,
+                    "humanity": -1
+                  },
+                  "reply": {
+                    "who": "jin",
+                    "say": "1% HP! Emergency System Recovery barely dragged you out alive!",
+                    "pose": "facepalm-done"
+                  },
+                  "next": "s3-return"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-return",
+            "name": "Ep. 3: Stepping Out Before the Shocked Guild!",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "who": "guild",
+                "say": "Im-impossible!! A Rank-F solo-cleared a Red Gate?! That aura is beyond S-Rank!!",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Season-1 Cliffhanger Finale: How do you answer the guild?",
+              "options": [
+                {
+                  "change": {
+                    "level": 2,
+                    "humanity": 2
+                  },
+                  "next": "finish",
+                  "id": "wt-opt-spare",
+                  "label": "Walk past silently and drop your badge: \"Your guild is too small now.\"",
+                  "tone": "bold"
+                },
+                {
+                  "change": {
+                    "humanity": 3,
+                    "level": 1
+                  },
+                  "next": "finish",
+                  "id": "wt-opt-expose",
+                  "label": "Livestream the guild’s betrayal straight to the Hunter Association!",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "level": 3,
+                    "humanity": -3
+                  },
+                  "next": "finish",
+                  "id": "wt-opt-monarch",
+                  "label": "Summon the Crimson Knight’s shadow until the whole guild kneels!",
+                  "tone": "risky"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-shadow-monarch",
+            "title": "True Rank S+: Shadow Monarch with a Heart",
+            "text": "World’s #1 Hunter who still shields the weak—Season 2 begins now!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "level",
+                  "min": 9
+                },
+                {
+                  "id": "humanity",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.sword",
+              "name": "Shadow Monarch Dagger"
+            }
+          },
+          {
+            "id": "e-solo-king",
+            "title": "Unrivaled Sovereign of Shadows",
+            "text": "The entire Hunter Association trembled as your shadow legion stepped into Bangkok!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "level",
+                  "min": 8
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.crown",
+              "name": "S+ Sovereign Crown"
+            }
+          },
+          {
+            "id": "e-viral-revenge",
+            "title": "Guild Exposed Live on Stream!",
+            "text": "Their license was revoked while your new Rank-F guild gained 10,000 applicants overnight!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["wt-opt-expose"]
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "Rank-F Guild Crest"
+            }
+          },
+          {
+            "id": "e-hospital-grind",
+            "title": "Hospital Bed & 10km Daily Quest!",
+            "text": "Survived by a hair—only to wake up to a glowing [DAILY QUEST: 100 PUSH-UPS]!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.dumbbell",
+              "name": "Daily Quest Dumbbell"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-32-webtoon-condo-1309",
+    "number": 32,
+    "category": "solo-deep",
+    "difficulty": 3,
+    "minutes": 7,
+    "boxStyle": "comic-bubble",
+    "actorKind": "portrait",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": false,
+      "hasMinigame": false,
+      "hasDevices": true,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask", "evidence"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "เว็บตูนหลอนปนฮา: เพื่อนบ้านห้อง 1309 ไม่เคยเดินลงลิฟต์",
+        "tagline": "ลิฟต์จอดชั้น 13 เองตอนตีหนึ่ง แถมกล่องพัสดุห้อง 1309 มาวางหน้าห้องคุณทุกคืน!",
+        "synopsis": "คอนโดเก่ากลางกรุงที่มีข่าวลือเรื่องห้อง 1309! ส่องตาแมวตรวจพัสดุ (`things`), ฟังเสียงอินเตอร์คอมที่คลื่นแทรก (`recorder`), แล้วปาหลักฐานไขความจริง (`evidence`) ว่าเพื่อนบ้านห้องข้างๆ เป็นผีหรือคนกันแน่!",
+        "mood": "spooky",
+        "format": "webtoon",
+        "tags": ["webtoon", "thai-horror", "mystery", "condo"],
+        "theme": {
+          "boxStyle": "comic-bubble",
+          "font": "comic",
+          "hudStyle": "hearts",
+          "accent": "#a855f7"
+        },
+        "cast": [
+          {
+            "id": "landlady",
+            "name": "ป้าพร นิติคอนโด",
+            "portrait": "cast.case.landlady.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.6
+            },
+            "about": "ผู้จัดการคอนโดที่รู้ทุกเรื่องแต่ชอบทำเสียงหลอนให้ลูกบ้านจ่ายค่าส่วนกลางตรงเวลา"
+          },
+          {
+            "id": "ghost",
+            "name": "คุณนิรนามห้อง 1309",
+            "portrait": "cast.case.dorm-ghost.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "cutout",
+              "bounce": 0.8
+            },
+            "about": "ไม่เคยโผล่ตอนกลางวัน แต่สั่งพัสดุของกินและฟิกเกอร์อนิเมะทุกสัปดาห์!"
+          }
+        ],
+        "meters": [
+          {
+            "id": "courage",
+            "label": "ความกล้า",
+            "start": 4,
+            "goal": 8,
+            "look": "courage"
+          },
+          {
+            "id": "truth",
+            "label": "เบาะแสห้อง 1309",
+            "start": 3,
+            "goal": 8,
+            "look": "clue"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-hallway",
+            "name": "โถงชั้น 13 ตอนตี 1: กล่องพัสดุปริศนาหน้าประตู",
+            "backdrop": "backdrop.condo-elevator-lobby",
+            "things": [
+              {
+                "id": "parcel-label",
+                "name": "กล่องพัสดุห้อง 1309",
+                "asset": "prop.cardboard-boxes",
+                "note": "ข้างกล่องเขียนว่า \"ปากกาสไตลัส + กาแฟดำ 3 ลัง\" ผีที่ไหนสั่งปากกาวาดรูป?!",
+                "x": 38,
+                "y": 74,
+                "size": 18
+              },
+              {
+                "id": "intercom-rec",
+                "name": "เครื่องอัดเสียงอินเตอร์คอม",
+                "asset": "prop.old-radio",
+                "device": {
+                  "kind": "recorder",
+                  "title": "อินเตอร์คอมชั้น 13",
+                  "targetFreq": 99.5,
+                  "clips": [
+                    {
+                      "label": "เสียงลิฟต์ตีหนึ่ง",
+                      "transcript": "ติ๊ง... ชั้น 13... ประตูเปิด... แต่ไม่มีใครเดินออกมา..."
+                    },
+                    {
+                      "label": "คลื่นลับ 99.5 MHz (ห้อง 1309)",
+                      "transcript": "ฮือๆ สั่งหมูทอดมาแล้วลืมลงไปเอา พี่ข้างห้องช่วยวางหน้าประตูหน่อย หนูเป็นนักวาดเว็บตูนปั่นเดดไลน์ไม่ได้ออกห้องมา 2 เดือนแล้ว!",
+                      "secret": true
+                    }
+                  ]
+                },
+                "x": 44,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "landlady",
+                "say": "อุ๊ย! ห้อง 1309 น่ะเหรอคะ? ป้าไม่เห็นเขาเดินลงลิฟต์มาสองเดือนแล้ว... สงสัยจะ... บรื๋อ!",
+                "pose": "roast-laugh",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ไฟโถงชั้น 13 กะพริบพรึ่บ! คุณจะทำยังไง?",
+              "options": [
+                {
+                  "change": {
+                    "truth": 3,
+                    "courage": 2
+                  },
+                  "next": "s2-corridor",
+                  "id": "c13-opt-parcel",
+                  "label": "ก้มลงตรวจฉลากกล่องพัสดุหน้าห้อง 1309 และฟังอินเตอร์คอม",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "courage": 3,
+                    "truth": 1
+                  },
+                  "next": "s2-corridor",
+                  "id": "c13-opt-amulet",
+                  "label": "กำพระเครื่องแน่นแล้วตะโกนถามหน้าประตูว่า \"มาดีหรือมาร้าย?!\"",
+                  "tone": "bold"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-corridor",
+            "name": "หน้าประตู 1309: เงาสีขาวโผล่จากช่องแง้มประตู!",
+            "backdrop": "backdrop.rainy-dorm-corridor",
+            "lines": [
+              {
+                "who": "ghost",
+                "say": "แง้มประตู... ขอบตาดำปี๋ ผมยุ่งฟู... \"ขะ...ขอ...กาแฟ...หน่อย...\"",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["whip"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "evidence",
+              "prompt": "ยื่นหลักฐานจากกระเป๋าเพื่อเปิดโปงตัวตนที่แท้จริงของห้อง 1309!",
+              "targetWho": "ghost",
+              "matches": [
+                {
+                  "itemId": "parcel-label",
+                  "outcome": {
+                    "change": {
+                      "truth": 4,
+                      "courage": 3
+                    },
+                    "reply": {
+                      "who": "ghost",
+                      "say": "อ้าว! พี่รู้เหรอว่าหนูไม่ใช่ผี?! หนูเป็นนักวาดเว็บตูนปั่นตอนจบไม่ได้นอนมา 48 ชั่วโมงเฉยๆ ค่ะ!",
+                      "pose": "neutral"
+                    },
+                    "next": "s3-reveal"
+                  }
+                },
+                {
+                  "itemId": "intercom-rec",
+                  "outcome": {
+                    "change": {
+                      "truth": 3,
+                      "courage": 2
+                    },
+                    "reply": {
+                      "who": "ghost",
+                      "say": "อินเตอร์คอมรั่วถึงห้องพี่เลยเหรอคะ?! อายจัง หนูแค่ปั่นต้นฉบับจนขอบตาดำเหมือนผีเอง!",
+                      "pose": "facepalm-done"
+                    },
+                    "next": "s3-reveal"
+                  }
+                }
+              ],
+              "wrong": {
+                "change": {
+                  "courage": -2,
+                  "truth": -2
+                },
+                "reply": {
+                  "who": "ghost",
+                  "say": "แฮ่... จริงๆ หนูแค่หิวข้าวค่ะพี่ ไม่ใช่ผีสักหน่อย!",
+                  "pose": "roast-laugh"
+                },
+                "next": "s3-reveal"
+              }
+            }
+          },
+          {
+            "id": "s3-reveal",
+            "name": "บันไดหนีไฟ: บทสรุปเพื่อนบ้านชั้น 13",
+            "backdrop": "backdrop.stairwell-night",
+            "lines": [
+              {
+                "who": "ghost",
+                "say": "ไหนๆ ก็รู้ความลับแล้ว พี่จะช่วยเก็บเป็นความลับหรือจะมาช่วยหนูคิดมุกเว็บตูนตอนหน้าดีคะ?",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ตอบเพื่อนบ้านนักวาดเว็บตูนห้อง 1309:",
+              "options": [
+                {
+                  "change": {
+                    "truth": 2,
+                    "courage": 1
+                  },
+                  "next": "finish",
+                  "id": "c13-opt-collab",
+                  "label": "ชงกาแฟให้ 1 แก้วแล้วขอรับบทตัวละครรับเชิญในเว็บตูนเรื่องหน้า!",
+                  "tone": "playful"
+                },
+                {
+                  "change": {
+                    "courage": 2
+                  },
+                  "next": "finish",
+                  "id": "c13-opt-prank",
+                  "label": "ร่วมมือแกล้งทำเสียงหลอนให้ป้าพรนิติตกใจเล่นแก้เผ็ด!",
+                  "tone": "sneaky"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-webtoon-cameo",
+            "title": "ได้เป็นพระเอกรับเชิญในเว็บตูนดัง!",
+            "text": "นักวาดห้อง 1309 วาดคุณเป็นตัวละครสุดหล่อในตอนพิเศษ ยอดอ่านทะลุล้านในคืนเดียว!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 8
+                }
+              ],
+              "picked": ["c13-opt-collab"]
+            },
+            "keepsake": {
+              "asset": "prop.diary",
+              "name": "ต้นฉบับเว็บตูนลายเซ็นสด"
+            }
+          },
+          {
+            "id": "e-prank-landlady",
+            "title": "คู่หูหลอนป่วนป้านิติคอนโด",
+            "text": "ป้าพรวิ่งหนีรองเท้าแตะหลุด ส่วนคุณสองคนได้สิทธิ์ส่วนลดค่าส่วนกลางไปอีกสามเดือน!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "courage",
+                  "min": 9
+                }
+              ],
+              "picked": ["c13-opt-prank"]
+            },
+            "keepsake": {
+              "asset": "prop.cardboard-boxes",
+              "name": "กล่องพัสดุชั้น 13"
+            }
+          },
+          {
+            "id": "e-calm-floor13",
+            "title": "คลี่คลายตำนานผีชั้น 13",
+            "text": "ความจริงกระจ่างทั่วคอนโด — และห้อง 1309 ก็ยอมลงลิฟต์มารับแดดเป็นครั้งแรกในรอบสองเดือน!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 5
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.coffee-spill",
+              "name": "กาแฟกู้ชีพนักวาด"
+            }
+          },
+          {
+            "id": "e-moved-out",
+            "title": "ช็อกจนเกือบย้ายคอนโดหนี",
+            "text": "นึกว่าเจอผีจริงจนวิ่งลงบันได 13 ชั้นรวด ก่อนจะเพิ่งมารู้ตอนเช้าว่าเป็นนักวาดการ์ตูน!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.amulet",
+              "name": "พระเครื่องกันนักวาด"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Webtoon Horror-Comedy: Room 1309 Never Takes the Elevator",
+        "tagline": "The elevator stops on Floor 13 by itself at 1 AM—and Room 1309 parcels pile outside your door!",
+        "synopsis": "Midnight rumors haunt Floor 13! Inspect the mysterious parcel, tune the crackling intercom recorder, and present the evidence proving whether your neighbor is a ghost—or something funnier!",
+        "mood": "spooky",
+        "format": "webtoon",
+        "tags": ["webtoon", "thai-horror", "mystery", "condo"],
+        "theme": {
+          "boxStyle": "comic-bubble",
+          "font": "comic",
+          "hudStyle": "hearts",
+          "accent": "#a855f7"
+        },
+        "cast": [
+          {
+            "id": "landlady",
+            "name": "Auntie Porn (Manager)",
+            "portrait": "cast.case.landlady.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "classic",
+              "bounce": 0.6
+            },
+            "about": "Loves spooky gossip almost as much as on-time maintenance fees."
+          },
+          {
+            "id": "ghost",
+            "name": "Room 1309 Resident",
+            "portrait": "cast.case.dorm-ghost.neutral",
+            "visual": {
+              "kind": "portrait",
+              "motion": "cutout",
+              "bounce": 0.8
+            },
+            "about": "Never seen in daylight, yet orders iced coffee and drawing tablets every week!"
+          }
+        ],
+        "meters": [
+          {
+            "id": "courage",
+            "label": "Nerve",
+            "start": 4,
+            "goal": 8,
+            "look": "courage"
+          },
+          {
+            "id": "truth",
+            "label": "Room 1309 Truth",
+            "start": 3,
+            "goal": 8,
+            "look": "clue"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-hallway",
+            "name": "Floor 13 Hallway, 1 AM: Mystery Parcel",
+            "backdrop": "backdrop.condo-elevator-lobby",
+            "things": [
+              {
+                "id": "parcel-label",
+                "name": "Room 1309 Parcel",
+                "asset": "prop.cardboard-boxes",
+                "note": "Since when do ghosts order Apple Pencil nibs and 3 crates of espresso?!",
+                "x": 38,
+                "y": 74,
+                "size": 18
+              },
+              {
+                "id": "intercom-rec",
+                "name": "Hallway Intercom Recorder",
+                "asset": "prop.old-radio",
+                "device": {
+                  "kind": "recorder",
+                  "title": "Floor 13 Intercom",
+                  "targetFreq": 99.5,
+                  "clips": [
+                    {
+                      "label": "1 AM Elevator Ding",
+                      "transcript": "Ding... Floor 13... doors open... empty hallway..."
+                    },
+                    {
+                      "label": "99.5 MHz Leak (Room 1309)",
+                      "transcript": "Ugh, forgot my fried pork delivery again! I’m a webtoon artist on crunch—haven’t left my desk in 2 months!",
+                      "secret": true
+                    }
+                  ]
+                },
+                "x": 44,
+                "y": 74,
+                "size": 15
+              }
+            ],
+            "lines": [
+              {
+                "who": "landlady",
+                "say": "Room 1309? Nobody has seen them ride the elevator in two whole months... spooky, right?",
+                "pose": "roast-laugh",
+                "stage": {
+                  "shots": ["closer"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "The fluorescent hallway tube flickers! Your move?",
+              "options": [
+                {
+                  "change": {
+                    "truth": 3,
+                    "courage": 2
+                  },
+                  "next": "s2-corridor",
+                  "id": "c13-opt-parcel",
+                  "label": "Inspect the Room 1309 parcel label and check the intercom",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "courage": 3,
+                    "truth": 1
+                  },
+                  "next": "s2-corridor",
+                  "id": "c13-opt-amulet",
+                  "label": "Grip your lucky charm and knock boldly on Door 1309!",
+                  "tone": "bold"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-corridor",
+            "name": "Door 1309 Cracks Open: Pale Silhouette!",
+            "backdrop": "backdrop.rainy-dorm-corridor",
+            "lines": [
+              {
+                "who": "ghost",
+                "say": "Door creaks... dark eyebags, wild hair... \"C-coffee... please...\"",
+                "pose": "shocked-rage",
+                "stage": {
+                  "shots": ["whip"]
+                }
+              }
+            ],
+            "after": {
+              "kind": "evidence",
+              "prompt": "Present the bag evidence revealing who Room 1309 really is!",
+              "targetWho": "ghost",
+              "matches": [
+                {
+                  "itemId": "parcel-label",
+                  "outcome": {
+                    "change": {
+                      "truth": 4,
+                      "courage": 3
+                    },
+                    "reply": {
+                      "who": "ghost",
+                      "say": "Wait—you knew I’m not a ghost?! I’m just a webtoon artist on a 48-hour deadline!",
+                      "pose": "neutral"
+                    },
+                    "next": "s3-reveal"
+                  }
+                },
+                {
+                  "itemId": "intercom-rec",
+                  "outcome": {
+                    "change": {
+                      "truth": 3,
+                      "courage": 2
+                    },
+                    "reply": {
+                      "who": "ghost",
+                      "say": "The intercom leaked?! So embarrassing—these eyebags are pure deadline ink!",
+                      "pose": "facepalm-done"
+                    },
+                    "next": "s3-reveal"
+                  }
+                }
+              ],
+              "wrong": {
+                "change": {
+                  "courage": -2,
+                  "truth": -2
+                },
+                "reply": {
+                  "who": "ghost",
+                  "say": "Relax! I’m just starving, not haunting anyone!",
+                  "pose": "roast-laugh"
+                },
+                "next": "s3-reveal"
+              }
+            }
+          },
+          {
+            "id": "s3-reveal",
+            "name": "Floor 13 Landing: Neighbor’s Offer",
+            "backdrop": "backdrop.stairwell-night",
+            "lines": [
+              {
+                "who": "ghost",
+                "say": "Now that my secret’s out—want to grab coffee or help plot my next episode?",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Answer your webtoon-artist neighbor:",
+              "options": [
+                {
+                  "change": {
+                    "truth": 2,
+                    "courage": 1
+                  },
+                  "next": "finish",
+                  "id": "c13-opt-collab",
+                  "label": "Brew them a fresh cup in exchange for a cameo in next week’s webtoon!",
+                  "tone": "playful"
+                },
+                {
+                  "change": {
+                    "courage": 2
+                  },
+                  "next": "finish",
+                  "id": "c13-opt-prank",
+                  "label": "Team up to fake one spooky whisper to prank Auntie Porn back!",
+                  "tone": "sneaky"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-webtoon-cameo",
+            "title": "Starring Cameo in a Hit Webtoon!",
+            "text": "Room 1309 drew you as the cool mystery lead—the episode hit 1M reads overnight!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 8
+                }
+              ],
+              "picked": ["c13-opt-collab"]
+            },
+            "keepsake": {
+              "asset": "prop.diary",
+              "name": "Signed Webtoon Manuscript"
+            }
+          },
+          {
+            "id": "e-prank-landlady",
+            "title": "Floor-13 Prank Duo",
+            "text": "Auntie Porn sprinted out of her flip-flops while you two laughed over fried pork!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "courage",
+                  "min": 9
+                }
+              ],
+              "picked": ["c13-opt-prank"]
+            },
+            "keepsake": {
+              "asset": "prop.cardboard-boxes",
+              "name": "Floor-13 Mystery Box"
+            }
+          },
+          {
+            "id": "e-calm-floor13",
+            "title": "Legend Solved: Sunlight at Last!",
+            "text": "Mystery cleared—and the artist finally took the elevator downstairs for sunshine!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 5
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.coffee-spill",
+              "name": "Artist’s Rescue Espresso"
+            }
+          },
+          {
+            "id": "e-moved-out",
+            "title": "13-Flight Panic Sprint",
+            "text": "Bolted down 13 floors thinking it was a spirit—only to meet them at the coffee cart at 9 AM!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.amulet",
+              "name": "Anti-Artist Charm"
+            }
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-33-physics-cannon-lab",
+    "number": 33,
+    "category": "solo-deep",
+    "difficulty": 2,
+    "minutes": 6,
+    "boxStyle": "viral-shorts",
+    "actorKind": "stickman-2d",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": false,
+      "hasMinigame": true,
+      "hasDevices": false,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask", "minigame"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "แล็บฟิสิกส์: ยิงเสบียงข้ามแม่น้ำเจ้าพระยา",
+        "tagline": "แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บนกราฟฟิสิกส์จริง (g = 9.81 m/s² + แรงลม)!",
+        "synopsis": "น้ำท่วมสะพานข้ามแม่น้ำขาด! ชาวหอฝั่งตรงข้ามกำลังหิวข้าว ต้องยิงแคปซูลเสบียงให้ตกตรงดาดฟ้าที่ระยะ 85 เมตรพอดี! ลองปรับสไลเดอร์มุม (`angle`) และความเร็ว (`speed`) ดูเส้นโค้งโปรเจกไทล์เรียลไทม์แล้วกดยิงจริง!",
+        "mood": "laugh",
+        "format": "learning-lab",
+        "tags": ["learning-lab", "physics", "stickman", "simulation"],
+        "theme": {
+          "boxStyle": "viral-shorts",
+          "font": "mono",
+          "hudStyle": "gauge",
+          "accent": "#38bdf8"
+        },
+        "cast": [
+          {
+            "id": "newton",
+            "name": "อาจารย์นิวตัน (สายทดลอง)",
+            "portrait": "cast.classroom-r301.ajarn-pae.neutral",
+            "visual": {
+              "kind": "stickman-2d",
+              "ink": "#111827",
+              "accent": "#38bdf8",
+              "lineWidth": 5,
+              "headShape": "circle",
+              "accessory": "glasses",
+              "prop": "folder",
+              "style": "clean",
+              "outfit": "lab-coat",
+              "outfitColor": "#e2e8f0",
+              "hair": "spiky",
+              "eyeStyle": "anime-spark"
+            },
+            "about": "อาจารย์ฟิสิกส์ที่ชอบให้ลองปรับสไลเดอร์เห็นภาพก่อนท่องสูตรเสมอ"
+          }
+        ],
+        "meters": [
+          {
+            "id": "accuracy",
+            "label": "ความแม่นยำฟิสิกส์",
+            "start": 3,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "relief",
+            "label": "เสบียงถึงมือชาวหอ",
+            "start": 3,
+            "goal": 8,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-intuition",
+            "name": "ริมแม่น้ำเจ้าพระยา: ทำความเข้าใจมุมยิงที่ไกลที่สุด",
+            "backdrop": "backdrop.loy-krathong-river",
+            "lines": [
+              {
+                "who": "newton",
+                "say": "ก่อนยิงเสบียงข้ามแม่น้ำ 85 เมตร มาทายสัญชาตญาณกันก่อน! ถ้าไม่มีแรงลม มุมยิงกี่องศาที่ทำให้วัตถุไปได้ไกลที่สุด?",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ทายสัญชาตญาณฟิสิกส์ (R = v₀² sin(2θ) / g):",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 3,
+                    "relief": 1
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "เป๊ะมาก! แต่ระวังนะ วันนี้มีลมต้าน -2.2 m/s ด้วย ต้องชดเชยความเร็วต้น!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-cannon",
+                  "id": "ph-opt-45",
+                  "label": "45° เพราะ sin(2×45°) = sin(90°) = 1 ให้ระยะไกลสุด!",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "ลอยนานจริงแต่ระยะแนวนอนจะสั้นลง! เดี๋ยวลองปรับสไลเดอร์ดูกราฟจริงเลย!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-cannon",
+                  "id": "ph-opt-70",
+                  "label": "70° ยิงสูงๆ จะได้ลอยนานๆ",
+                  "tone": "playful"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-cannon",
+            "name": "แล็บจำลองสด: ปรับมุม θ และ v₀ ให้ลงดาดฟ้า 85m!",
+            "backdrop": "backdrop.flooded-street",
+            "lines": [
+              {
+                "who": "newton",
+                "say": "เลื่อนสไลเดอร์มุมยิงกับความเร็วต้นด้านล่างดูเส้นประสีเหลืองสดๆ พอปลายเส้นลงที่ 85m (ดาดฟ้าสีเขียว) กดแตะยิงเลย!",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "ปรับสไลเดอร์ Angle & Speed ให้ระยะตกใกล้ 85m แล้วกดแตะเพื่อยิง!",
+              "widgetId": "projectile-sim",
+              "timerSec": 45,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "accuracy": 5,
+                    "relief": 5
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "ลงกลางดาดฟ้า 85m เป๊ะ!! ชาวหอเฮลั่นรับข้าวกล่องร้อนๆ ครบทุกคน!",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s3-wrap"
+                },
+                "win": {
+                  "change": {
+                    "accuracy": 3,
+                    "relief": 3
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "เฉียดเป้าไปนิดแต่ชาวหอรับกล่องเสบียงได้ครบ!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-wrap"
+                },
+                "lose": {
+                  "change": {
+                    "accuracy": -1,
+                    "relief": -1
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "จ๋อม!! แคปซูลตกแม่น้ำเจ้าพระยา ปลาสวายอิ่มแทนเลย!",
+                    "pose": "facepalm-done"
+                  },
+                  "next": "s3-wrap"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-wrap",
+            "name": "ดาดฟ้าหอพัก: สรุปสูตรแบบเห็นภาพ",
+            "backdrop": "backdrop.rooftop-building-5",
+            "lines": [
+              {
+                "who": "newton",
+                "say": "ถ้าลมต้านแรงขึ้นเป็นสองเท่าในรอบหน้า คุณจะปรับอะไรให้ยิงถึงดาดฟ้าเดิม?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "สรุปความเข้าใจฟิสิกส์โปรเจกไทล์:",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 2,
+                    "relief": 2
+                  },
+                  "next": "finish",
+                  "id": "ph-opt-vel",
+                  "label": "เพิ่มความเร็วต้น v₀ และลดมุมเล็กน้อยให้พุ่งฝ่าลมเร็วขึ้น",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "accuracy": -1
+                  },
+                  "next": "finish",
+                  "id": "ph-opt-high",
+                  "label": "ยิงขึ้นฟ้า 89° ให้ลมช่วยพัดกลับเข้าหาฝั่งเดิม",
+                  "tone": "playful"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-newton-gold",
+            "title": "ปรมาจารย์โปรเจกไทล์กู้ภัยเจ้าพระยา!",
+            "text": "แม่นยำระดับเซนติเมตร! มหาลัยนำระบบจำลองของคุณไปสอนนักศึกษาวิศวะรุ่นใหม่ทันที!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "accuracy",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "ถ้วยฟิสิกส์โปรเจกไทล์"
+            }
+          },
+          {
+            "id": "e-dorm-saved",
+            "title": "ภารกิจส่งเสบียงสำเร็จ 100%",
+            "text": "ชาวหอทุกคนได้กินข้าวร้อนๆ แถมเข้าใจกฎแรงโน้มถ่วง g = 9.81 โดยไม่ต้องท่องจำ!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "relief",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.compass",
+              "name": "วงเวียนคำนวณวิถี"
+            }
+          },
+          {
+            "id": "e-catfish-feast",
+            "title": "ปลาสวายหน้าวัดอิ่มแปล้!",
+            "text": "ยิงพลาดไปนิดแต่ได้เรียนรู้วิถีพาราโบลาเต็มๆ รอบหน้าปรับ v₀ เพิ่มอีกนิดลงเป้าแน่นอน!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "accuracy",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.clipboard",
+              "name": "สมุดกราฟโปรเจกไทล์"
+            }
+          },
+          {
+            "id": "e-splash-retry",
+            "title": "จ๋อมกลางแม่น้ำ — ทดลองใหม่ได้เลย!",
+            "text": "ฟิสิกส์คือการทดลอง! กดเล่นใหม่แล้วลองตั้งมุม 45° คู่กับ v₀ ≈ 31 m/s ดูสิ!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.calculator",
+              "name": "เครื่องคิดเลขฟิสิกส์"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "projectile-sim",
+            "name": "Projectile Motion Lab (g=9.81)",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const angle = s.knobs.angle || 45;\n  const v0 = s.knobs.speed || 30;\n  const wind = -2.2;\n  const g = 9.81;\n  const rad = (angle * Math.PI) / 180;\n  const vx = v0 * Math.cos(rad) + wind;\n  const vy = v0 * Math.sin(rad);\n  const flightT = Math.max(0.1, (2 * vy) / g);\n  const rangeM = vx * flightT; // target dorm roof at 75m..95m (bullseye 85m)\n  const scaleX = (w - 140) / 130;\n  const groundY = h * 0.78;\n\n  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);\n  ctx.fillStyle = '#0284c7'; ctx.fillRect(90, groundY, w - 220, h - groundY); // Chao Phraya river\n  ctx.fillStyle = '#475569'; ctx.fillRect(0, groundY - 12, 95, h - groundY + 12);\n  const tx = 70 + 85 * scaleX;\n  ctx.fillStyle = '#22c55e'; ctx.fillRect(tx - 10 * scaleX, groundY - 16, 20 * scaleX, 20);\n\n  // Live parabolic trajectory preview\n  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);\n  ctx.beginPath();\n  for (let i = 0; i <= 40; i++) {\n    const t = (flightT * i) / 40;\n    const x = 70 + vx * t * scaleX;\n    const y = groundY - (vy * t - 0.5 * g * t * t) * scaleX;\n    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);\n  }\n  ctx.stroke(); ctx.setLineDash([]);\n\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 17px monospace';\n  ctx.fillText('TARGET: 85m (GREEN ROOF) | ANGLE=' + angle + 'deg  v0=' + v0 + 'm/s  WIND=-2.2m/s', 20, 32);\n  ctx.fillText('PREDICTED LANDING: ' + rangeM.toFixed(1) + 'm — TAP / SPACE TO LAUNCH SUPPLY POD!', 20, 58);\n\n  if (s.taps.length > 0 || s.keys['Space']) {\n    const err = Math.abs(rangeM - 85);\n    if (err <= 5) s.finish('great', 100);\n    else if (err <= 11) s.finish('win', 75);\n    else s.finish('lose', Math.max(0, Math.round(60 - err)));\n  }\n}",
+            "knobs": [
+              {
+                "id": "angle",
+                "label": "มุมยิง θ (°)",
+                "min": 15,
+                "max": 75,
+                "value": 30
+              },
+              {
+                "id": "speed",
+                "label": "ความเร็วต้น v₀ (m/s)",
+                "min": 15,
+                "max": 50,
+                "value": 24
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Physics Lab: Chao Phraya Supply Cannon",
+        "tagline": "Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.81 m/s² + wind simulator!",
+        "synopsis": "Floodwaters cut off the bridge! Launch emergency food pods onto a dorm roof 85m across the river by adjusting live trajectory sliders against a -2.2 m/s headwind!",
+        "mood": "laugh",
+        "format": "learning-lab",
+        "tags": ["learning-lab", "physics", "stickman", "simulation"],
+        "theme": {
+          "boxStyle": "viral-shorts",
+          "font": "mono",
+          "hudStyle": "gauge",
+          "accent": "#38bdf8"
+        },
+        "cast": [
+          {
+            "id": "newton",
+            "name": "Prof. Newton (Lab Coach)",
+            "portrait": "cast.classroom-r301.ajarn-pae.neutral",
+            "visual": {
+              "kind": "stickman-2d",
+              "ink": "#111827",
+              "accent": "#38bdf8",
+              "lineWidth": 5,
+              "headShape": "circle",
+              "accessory": "glasses",
+              "prop": "folder",
+              "style": "clean",
+              "outfit": "lab-coat",
+              "outfitColor": "#e2e8f0",
+              "hair": "spiky",
+              "eyeStyle": "anime-spark"
+            },
+            "about": "Physics coach who teaches intuition first through live interactive simulations."
+          }
+        ],
+        "meters": [
+          {
+            "id": "accuracy",
+            "label": "Physics Mastery",
+            "start": 3,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "relief",
+            "label": "Dorm Relief",
+            "start": 3,
+            "goal": 8,
+            "look": "heart"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-intuition",
+            "name": "Riverbank: Projectile Intuition Warmup",
+            "backdrop": "backdrop.loy-krathong-river",
+            "lines": [
+              {
+                "who": "newton",
+                "say": "Before firing 85m across the river: with zero wind, which launch angle maximizes horizontal range?",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Test your physics intuition (R = v₀² sin(2θ) / g):",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 3,
+                    "relief": 1
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "Spot on! Watch out for the -2.2 m/s headwind in the simulator!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-cannon",
+                  "id": "ph-opt-45",
+                  "label": "45° because sin(2×45°) = sin(90°) = 1 peaks range!",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "Longer hang-time, shorter horizontal distance—see it live on the simulator!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-cannon",
+                  "id": "ph-opt-70",
+                  "label": "70° so it hangs in the air longer",
+                  "tone": "playful"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-cannon",
+            "name": "Live Simulator: Land on the 85m Green Roof!",
+            "backdrop": "backdrop.flooded-street",
+            "lines": [
+              {
+                "who": "newton",
+                "say": "Drag the Angle and Speed sliders below to bend the yellow arc right onto 85m, then tap to fire!",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "Tune Angle & Speed sliders to hit 85m (green roof), then tap to launch!",
+              "widgetId": "projectile-sim",
+              "timerSec": 45,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "accuracy": 5,
+                    "relief": 5
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "Dead-center 85m bullseye!! Warm lunchboxes delivered cleanly!",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s3-wrap"
+                },
+                "win": {
+                  "change": {
+                    "accuracy": 3,
+                    "relief": 3
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "Close drop—the dorm crew caught every pod!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-wrap"
+                },
+                "lose": {
+                  "change": {
+                    "accuracy": -1,
+                    "relief": -1
+                  },
+                  "reply": {
+                    "who": "newton",
+                    "say": "SPLASH! The river catfish enjoyed your lunchboxes!",
+                    "pose": "facepalm-done"
+                  },
+                  "next": "s3-wrap"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-wrap",
+            "name": "Dorm Roof: Visual Recap",
+            "backdrop": "backdrop.rooftop-building-5",
+            "lines": [
+              {
+                "who": "newton",
+                "say": "If the headwind doubles next round, how do you compensate?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Lock in your projectile takeaway:",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 2,
+                    "relief": 2
+                  },
+                  "next": "finish",
+                  "id": "ph-opt-vel",
+                  "label": "Raise initial speed v₀ and lower angle slightly to slice the wind",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "accuracy": -1
+                  },
+                  "next": "finish",
+                  "id": "ph-opt-high",
+                  "label": "Aim 89° straight up and let wind blow it backward",
+                  "tone": "playful"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-newton-gold",
+            "title": "Grandmaster of River Ballistics!",
+            "text": "Centimeter precision! Your live simulation became the engineering department’s favorite demo!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "accuracy",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "Projectile Physics Cup"
+            }
+          },
+          {
+            "id": "e-dorm-saved",
+            "title": "100% Relief Drop Complete",
+            "text": "Warm meals delivered—and you mastered g = 9.81 without memorizing a single dry textbook page!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "relief",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.compass",
+              "name": "Trajectory Compass"
+            }
+          },
+          {
+            "id": "e-catfish-feast",
+            "title": "River Catfish Banquet",
+            "text": "Slightly off target, huge intuition gained—tweak v₀ higher next run!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "accuracy",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.clipboard",
+              "name": "Ballistics Notebook"
+            }
+          },
+          {
+            "id": "e-splash-retry",
+            "title": "Splashdown — Iterate Like a Scientist!",
+            "text": "Try 45° with v₀ ≈ 31 m/s on your replay to nail 85.0m!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.calculator",
+              "name": "Physics Calculator"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "projectile-sim",
+            "name": "Projectile Motion Lab (g=9.81)",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const angle = s.knobs.angle || 45;\n  const v0 = s.knobs.speed || 30;\n  const wind = -2.2;\n  const g = 9.81;\n  const rad = (angle * Math.PI) / 180;\n  const vx = v0 * Math.cos(rad) + wind;\n  const vy = v0 * Math.sin(rad);\n  const flightT = Math.max(0.1, (2 * vy) / g);\n  const rangeM = vx * flightT; // target dorm roof at 75m..95m (bullseye 85m)\n  const scaleX = (w - 140) / 130;\n  const groundY = h * 0.78;\n\n  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);\n  ctx.fillStyle = '#0284c7'; ctx.fillRect(90, groundY, w - 220, h - groundY); // Chao Phraya river\n  ctx.fillStyle = '#475569'; ctx.fillRect(0, groundY - 12, 95, h - groundY + 12);\n  const tx = 70 + 85 * scaleX;\n  ctx.fillStyle = '#22c55e'; ctx.fillRect(tx - 10 * scaleX, groundY - 16, 20 * scaleX, 20);\n\n  // Live parabolic trajectory preview\n  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);\n  ctx.beginPath();\n  for (let i = 0; i <= 40; i++) {\n    const t = (flightT * i) / 40;\n    const x = 70 + vx * t * scaleX;\n    const y = groundY - (vy * t - 0.5 * g * t * t) * scaleX;\n    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);\n  }\n  ctx.stroke(); ctx.setLineDash([]);\n\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 17px monospace';\n  ctx.fillText('TARGET: 85m (GREEN ROOF) | ANGLE=' + angle + 'deg  v0=' + v0 + 'm/s  WIND=-2.2m/s', 20, 32);\n  ctx.fillText('PREDICTED LANDING: ' + rangeM.toFixed(1) + 'm — TAP / SPACE TO LAUNCH SUPPLY POD!', 20, 58);\n\n  if (s.taps.length > 0 || s.keys['Space']) {\n    const err = Math.abs(rangeM - 85);\n    if (err <= 5) s.finish('great', 100);\n    else if (err <= 11) s.finish('win', 75);\n    else s.finish('lose', Math.max(0, Math.round(60 - err)));\n  }\n}",
+            "knobs": [
+              {
+                "id": "angle",
+                "label": "Launch Angle θ (°)",
+                "min": 15,
+                "max": 75,
+                "value": 30
+              },
+              {
+                "id": "speed",
+                "label": "Initial Speed v₀ (m/s)",
+                "min": 15,
+                "max": 50,
+                "value": 24
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-34-circuit-ohms-lab",
+    "number": 34,
+    "category": "solo-deep",
+    "difficulty": 3,
+    "minutes": 6,
+    "boxStyle": "retro-rpg",
+    "actorKind": "pixel-2d",
+    "challengeKind": "minigame",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": false,
+      "hasMinigame": true,
+      "hasDevices": false,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["minigame", "input", "ask"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "แล็บวงจรไฟฟ้า: กู้ไฟคอนเสิร์ตด้วยกฎของโอห์ม",
+        "tagline": "ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I = V/R ไม่ให้ฟิวส์ 5A ขาด!",
+        "synopsis": "อีก 3 นาทีวงร็อกจะขึ้นเวทีแต่บอร์ดไฟลัดวงจร! ทดลองปรับ `voltage`, `r1`, `r2` บนวงจรจำลองสด (`minigame`) ให้กระแสอยู่ในโซนสว่าง `2.8A–3.6A` โดยห้ามเกินฟิวส์ `5A` แล้วคำนวณกำลังไฟ `P = VI` (`input`) เปิดไฟเวที!",
+        "mood": "heat",
+        "format": "learning-lab",
+        "tags": ["learning-lab", "circuits", "pixel", "ohms-law"],
+        "theme": {
+          "boxStyle": "retro-rpg",
+          "font": "pixel",
+          "hudStyle": "gauge",
+          "accent": "#facc15"
+        },
+        "cast": [
+          {
+            "id": "sparky",
+            "name": "ช่างไฟพิกเซล (สปาร์ก)",
+            "portrait": "cast.classroom-r301.captain-joke.neutral",
+            "visual": {
+              "kind": "pixel-2d",
+              "palette": ["#facc15", "#1e293b", "#fde68a", "#38bdf8"],
+              "archetype": "robot",
+              "prop": "flashlight"
+            },
+            "about": "วิศวกรแสงสีคอนเสิร์ตที่พูดเป็นหน่วยโวลต์ แอมป์ และโอห์ม"
+          }
+        ],
+        "meters": [
+          {
+            "id": "mastery",
+            "label": "ความเข้าใจกฎโอห์ม",
+            "start": 3,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "stage",
+            "label": "ไฟเวทีพร้อมโชว์",
+            "start": 3,
+            "goal": 8,
+            "look": "crowd"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-circuit",
+            "name": "บอร์ดไฟหลังเวที: จูนกระแส 2.8A – 3.6A!",
+            "backdrop": "backdrop.concert-stage",
+            "lines": [
+              {
+                "who": "sparky",
+                "say": "ฟิวส์รับได้สูงสุด 5A! ตอนนี้ V=24V, R₁+R₂=4Ω → กระแส 6A ฟิวส์ขาดแน่! ปรับสไลเดอร์ให้กระแส I = V/(R₁+R₂) อยู่ช่วง 2.8A–3.6A (ไฟสีเขียว) แล้วกดสับสวิตช์!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "ปรับ V, R₁, R₂ ให้กระแส I อยู่ระหว่าง 2.8A–3.6A แล้วแตะเปิดไฟ!",
+              "widgetId": "ohms-sim",
+              "timerSec": 45,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "mastery": 5,
+                    "stage": 5
+                  },
+                  "reply": {
+                    "who": "sparky",
+                    "say": "สว่างเจิดจ้า! อิเล็กตรอนวิ่งเนียนกริบ ฟิวส์ไม่ไหม้เลยสักตัว!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-power"
+                },
+                "win": {
+                  "change": {
+                    "mastery": 3,
+                    "stage": 3
+                  },
+                  "reply": {
+                    "who": "sparky",
+                    "say": "ไฟติดแล้ว ปลอดภัยไม่เกิน 5A!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-power"
+                },
+                "lose": {
+                  "change": {
+                    "mastery": -1,
+                    "stage": -2
+                  },
+                  "reply": {
+                    "who": "sparky",
+                    "say": "เปรี้ยง!! ฟิวส์ 5A ขาดควันโขมง! ต้องสลับไปบอร์ดสำรองด่วน!",
+                    "pose": "shocked-rage"
+                  },
+                  "next": "s2-power"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2-power",
+            "name": "บอร์ดสำรอง: คำนวณกำลังไฟ P = V × I",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "who": "sparky",
+                "say": "ด่านสุดท้าย! สปอตไลต์หลักใช้แรงดัน 20V และกระแส 3A — กำลังไฟฟ้า (P = V × I) เท่ากับกี่วัตต์?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "คำนวณกำลังไฟ P = 20V × 3A (ตอบเป็นตัวเลขวัตต์):",
+              "placeholder": "เช่น 60",
+              "hint": "ใช้สูตร P = V × I → 20 × 3 = 60",
+              "caseSensitive": false,
+              "accepted": ["60", "60w", "60W"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "mastery": 4,
+                  "stage": 3
+                },
+                "reply": {
+                  "who": "sparky",
+                  "say": "60 วัตต์เป๊ะ!! ไฟสปอตไลต์ทุกดวงเปิดพร้อมกันทั้งฮอลล์!",
+                  "pose": "roast-laugh"
+                },
+                "next": "s3-encore"
+              },
+              "wrong": {
+                "change": {
+                  "mastery": -1
+                },
+                "reply": {
+                  "who": "sparky",
+                  "say": "เฉลยคือ 20 × 3 = 60 วัตต์! เดี๋ยวผมตั้งค่าให้เอง ทันเปิดคอนเสิร์ตพอดี!",
+                  "pose": "facepalm-done"
+                },
+                "next": "s3-encore"
+              }
+            }
+          },
+          {
+            "id": "s3-encore",
+            "name": "เสียงกรี๊ดลั่นฮอลล์: บทสรุปคอนเสิร์ต",
+            "backdrop": "backdrop.talk-show-set",
+            "lines": [
+              {
+                "who": "sparky",
+                "say": "วงขึ้นเวทีแล้ว! อยากเปิดโหมดไฟสีรุ้งปิดท้ายไหม?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ปิดจ๊อบทีมแสงสีหลังเวที:",
+              "options": [
+                {
+                  "change": {
+                    "stage": 2
+                  },
+                  "next": "finish",
+                  "id": "ohm-opt-encore",
+                  "label": "เปิดไฟเลเซอร์ทุกดวงพร้อมเช็กแอมป์มิเตอร์ตลอดโชว์",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "stage": 1,
+                    "mastery": 1
+                  },
+                  "next": "finish",
+                  "id": "ohm-opt-rock",
+                  "label": "ปล่อยเอฟเฟกต์ควันกับไฟสโตรบเต็มสตรีม!",
+                  "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-ohm-master",
+            "title": "เทพวิศวกรแสงสีแห่งกฎของโอห์ม!",
+            "text": "คุมทั้ง I = V/R และ P = VI เป๊ะ 100% คอนเสิร์ตคืนนี้สว่างที่สุดในรอบสิบปี!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "mastery",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "ถ้วยกฎของโอห์ม 16-Bit"
+            }
+          },
+          {
+            "id": "e-show-goes-on",
+            "title": "เดอะโชว์มัสต์โกออน!",
+            "text": "ไฟเวทีติดครบทันนาทีสุดท้าย คนดูหมื่นคนกรี๊ดสนั่นโดยไม่รู้เลยว่าฟิวส์เกือบขาด!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "stage",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.desk-lamp",
+              "name": "สปอตไลต์ 60 วัตต์"
+            }
+          },
+          {
+            "id": "e-dim-acoustic",
+            "title": "คอนเสิร์ตอะคูสติกแสงสลัวสุดโรแมนติก",
+            "text": "ไฟติดไม่เต็มวัตต์แต่คนดูเปิดแฟลชมือถือโบกตามเพลงจนกลายเป็นไวรัลเฉย!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "mastery",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.flashlight",
+              "name": "แฟลชทะเลดาว"
+            }
+          },
+          {
+            "id": "e-blown-fuse",
+            "title": "ฟิวส์ 5A ระเบิดควันท่วมหลังเวที",
+            "text": "จำไว้ให้ขึ้นใจ: ลด V หรือเพิ่ม R เพื่อลดกระแส I — กดลองใหม่อีกรอบรับรองสว่างจ้า!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.calculator",
+              "name": "มิเตอร์วัดโอห์ม"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "ohms-sim",
+            "name": "Ohm Law Live Circuit (I=V/R)",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const V = s.knobs.voltage || 12;\n  const r1 = s.knobs.r1 || 2;\n  const r2 = s.knobs.r2 || 2;\n  const req = Math.max(0.5, r1 + r2);\n  const I = V / req;\n  const P = V * I;\n  const blown = I > 5.0;\n  const ideal = I >= 2.8 && I <= 3.6;\n\n  ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, w, h);\n  ctx.strokeStyle = blown ? '#ef4444' : ideal ? '#22c55e' : '#38bdf8';\n  ctx.lineWidth = 6;\n  ctx.strokeRect(110, 100, w - 220, h - 180);\n\n  // Moving electrons proportional to current I\n  const speed = blown ? 0 : Math.min(8, I * 1.4);\n  const perim = 2 * ((w - 220) + (h - 180));\n  for (let k = 0; k < 14; k++) {\n    const d = ((s.ms * 0.08 * speed + (k * perim) / 14) % perim);\n    let ex = 110, ey = 100;\n    const rw = w - 220, rh = h - 180;\n    if (d < rw) { ex = 110 + d; ey = 100; }\n    else if (d < rw + rh) { ex = 110 + rw; ey = 100 + (d - rw); }\n    else if (d < 2 * rw + rh) { ex = 110 + rw - (d - rw - rh); ey = 100 + rh; }\n    else { ex = 110; ey = 100 + rh - (d - 2 * rw - rh); }\n    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill();\n  }\n\n  // Concert stage spotlight bulb\n  const bx = w * 0.5, by = 100;\n  ctx.fillStyle = blown ? '#7f1d1d' : ideal ? '#fde047' : '#64748b';\n  ctx.beginPath(); ctx.arc(bx, by, 28, 0, Math.PI * 2); ctx.fill();\n\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 17px monospace';\n  ctx.fillText('OHM LAW: I = V/(R1+R2) = ' + V + '/(' + r1 + '+' + r2 + ') = ' + I.toFixed(2) + 'A  |  P=' + P.toFixed(1) + 'W', 20, 32);\n  ctx.fillStyle = blown ? '#ef4444' : ideal ? '#22c55e' : '#facc15';\n  ctx.fillText(blown ? 'FUSE OVERLOAD (>5A)! LOWER V OR RAISE R!' : 'GOAL: 2.8A - 3.6A (GREEN GLOW) THEN TAP SWITCH!', 20, 58);\n\n  if (s.taps.length > 0 || s.keys['Space']) {\n    if (ideal) s.finish('great', 100);\n    else if (!blown && I >= 2.2 && I <= 4.3) s.finish('win', 70);\n    else s.finish('lose', 10);\n  }\n}",
+            "knobs": [
+              {
+                "id": "voltage",
+                "label": "แรงดัน V (Volts)",
+                "min": 6,
+                "max": 36,
+                "value": 24
+              },
+              {
+                "id": "r1",
+                "label": "ตัวต้านทาน R1 (Ω)",
+                "min": 1,
+                "max": 10,
+                "value": 2
+              },
+              {
+                "id": "r2",
+                "label": "ตัวต้านทาน R2 (Ω)",
+                "min": 1,
+                "max": 10,
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Circuit Lab: Save the Concert with Ohm’s Law",
+        "tagline": "Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep I = V/R below the 5A fuse!",
+        "synopsis": "Three minutes until the rock band hits the stage and the lighting board shorts out! Adjust live V, R₁, R₂ sliders into the 2.8A–3.6A green zone, then compute P = VI!",
+        "mood": "heat",
+        "format": "learning-lab",
+        "tags": ["learning-lab", "circuits", "pixel", "ohms-law"],
+        "theme": {
+          "boxStyle": "retro-rpg",
+          "font": "pixel",
+          "hudStyle": "gauge",
+          "accent": "#facc15"
+        },
+        "cast": [
+          {
+            "id": "sparky",
+            "name": "Pixel Tech Spark",
+            "portrait": "cast.classroom-r301.captain-joke.neutral",
+            "visual": {
+              "kind": "pixel-2d",
+              "palette": ["#facc15", "#1e293b", "#fde68a", "#38bdf8"],
+              "archetype": "robot",
+              "prop": "flashlight"
+            },
+            "about": "Stage electrician who thinks exclusively in Volts, Amps, and Ohms."
+          }
+        ],
+        "meters": [
+          {
+            "id": "mastery",
+            "label": "Ohm’s Law",
+            "start": 3,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "stage",
+            "label": "Stage Ready",
+            "start": 3,
+            "goal": 8,
+            "look": "crowd"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-circuit",
+            "name": "Backstage Board: Tune Current to 2.8A–3.6A!",
+            "backdrop": "backdrop.concert-stage",
+            "lines": [
+              {
+                "who": "sparky",
+                "say": "Fuse blows above 5A! Right now 24V/(2+2Ω)=6A! Tune V, R₁, R₂ into the green 2.8A–3.6A zone and flip the switch!",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "Adjust V, R₁, R₂ sliders so I is 2.8A–3.6A, then tap!",
+              "widgetId": "ohms-sim",
+              "timerSec": 45,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "mastery": 5,
+                    "stage": 5
+                  },
+                  "reply": {
+                    "who": "sparky",
+                    "say": "Pure golden glow! Smooth electron flow and zero blown fuses!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-power"
+                },
+                "win": {
+                  "change": {
+                    "mastery": 3,
+                    "stage": 3
+                  },
+                  "reply": {
+                    "who": "sparky",
+                    "say": "Lights are up safely below 5A!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-power"
+                },
+                "lose": {
+                  "change": {
+                    "mastery": -1,
+                    "stage": -2
+                  },
+                  "reply": {
+                    "who": "sparky",
+                    "say": "POP!! 5A fuse smoked! Switching to backup board!",
+                    "pose": "shocked-rage"
+                  },
+                  "next": "s2-power"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2-power",
+            "name": "Backup Panel: Calculate Power P = V × I",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "who": "sparky",
+                "say": "Final check! The main rig runs at 20V and 3A. How many Watts (P = V × I)?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "Calculate Power P = 20V × 3A (in Watts):",
+              "placeholder": "e.g. 60",
+              "hint": "P = V × I -> 20 × 3 = 60",
+              "caseSensitive": false,
+              "accepted": ["60", "60w", "60W"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "mastery": 4,
+                  "stage": 3
+                },
+                "reply": {
+                  "who": "sparky",
+                  "say": "60 Watts exact!! Every arena spotlight just blazed to life!",
+                  "pose": "roast-laugh"
+                },
+                "next": "s3-encore"
+              },
+              "wrong": {
+                "change": {
+                  "mastery": -1
+                },
+                "reply": {
+                  "who": "sparky",
+                  "say": "It’s 20 × 3 = 60W! Punching it in now just before curtain!",
+                  "pose": "facepalm-done"
+                },
+                "next": "s3-encore"
+              }
+            }
+          },
+          {
+            "id": "s3-encore",
+            "name": "Arena Roar: Encore Lighting",
+            "backdrop": "backdrop.talk-show-set",
+            "lines": [
+              {
+                "who": "sparky",
+                "say": "Band is onstage! Ready for the finale cue?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Choose the concert lighting finale:",
+              "options": [
+                {
+                  "change": {
+                    "stage": 2
+                  },
+                  "next": "finish",
+                  "id": "ohm-opt-encore",
+                  "label": "Fire full lasers while monitoring the live ammeter",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "stage": 1,
+                    "mastery": 1
+                  },
+                  "next": "finish",
+                  "id": "ohm-opt-rock",
+                  "label": "Unleash fog machines and full strobe choreography!",
+                  "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-ohm-master",
+            "title": "Master Electrician of Ohm’s Law!",
+            "text": "Nailed both I = V/R and P = VI—brightest arena show in a decade!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "mastery",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "16-Bit Ohm Trophy"
+            }
+          },
+          {
+            "id": "e-show-goes-on",
+            "title": "The Show Goes On!",
+            "text": "Spotlights hit right on cue while 10,000 fans cheered cluelessly!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "stage",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.desk-lamp",
+              "name": "60W Stage Spotlight"
+            }
+          },
+          {
+            "id": "e-dim-acoustic",
+            "title": "Viral Phone-Flashlight Acoustic Set",
+            "text": "Dimmer bulbs inspired the whole crowd to wave phone lights—pure magic!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "mastery",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.flashlight",
+              "name": "Starlight Flash"
+            }
+          },
+          {
+            "id": "e-blown-fuse",
+            "title": "Smoked 5A Fuse — Retry!",
+            "text": "Lower V or raise R₁+R₂ to bring I into 2.8A–3.6A on your next try!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.calculator",
+              "name": "Ohm Multimeter"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "ohms-sim",
+            "name": "Ohm Law Live Circuit (I=V/R)",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const V = s.knobs.voltage || 12;\n  const r1 = s.knobs.r1 || 2;\n  const r2 = s.knobs.r2 || 2;\n  const req = Math.max(0.5, r1 + r2);\n  const I = V / req;\n  const P = V * I;\n  const blown = I > 5.0;\n  const ideal = I >= 2.8 && I <= 3.6;\n\n  ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, w, h);\n  ctx.strokeStyle = blown ? '#ef4444' : ideal ? '#22c55e' : '#38bdf8';\n  ctx.lineWidth = 6;\n  ctx.strokeRect(110, 100, w - 220, h - 180);\n\n  // Moving electrons proportional to current I\n  const speed = blown ? 0 : Math.min(8, I * 1.4);\n  const perim = 2 * ((w - 220) + (h - 180));\n  for (let k = 0; k < 14; k++) {\n    const d = ((s.ms * 0.08 * speed + (k * perim) / 14) % perim);\n    let ex = 110, ey = 100;\n    const rw = w - 220, rh = h - 180;\n    if (d < rw) { ex = 110 + d; ey = 100; }\n    else if (d < rw + rh) { ex = 110 + rw; ey = 100 + (d - rw); }\n    else if (d < 2 * rw + rh) { ex = 110 + rw - (d - rw - rh); ey = 100 + rh; }\n    else { ex = 110; ey = 100 + rh - (d - 2 * rw - rh); }\n    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill();\n  }\n\n  // Concert stage spotlight bulb\n  const bx = w * 0.5, by = 100;\n  ctx.fillStyle = blown ? '#7f1d1d' : ideal ? '#fde047' : '#64748b';\n  ctx.beginPath(); ctx.arc(bx, by, 28, 0, Math.PI * 2); ctx.fill();\n\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 17px monospace';\n  ctx.fillText('OHM LAW: I = V/(R1+R2) = ' + V + '/(' + r1 + '+' + r2 + ') = ' + I.toFixed(2) + 'A  |  P=' + P.toFixed(1) + 'W', 20, 32);\n  ctx.fillStyle = blown ? '#ef4444' : ideal ? '#22c55e' : '#facc15';\n  ctx.fillText(blown ? 'FUSE OVERLOAD (>5A)! LOWER V OR RAISE R!' : 'GOAL: 2.8A - 3.6A (GREEN GLOW) THEN TAP SWITCH!', 20, 58);\n\n  if (s.taps.length > 0 || s.keys['Space']) {\n    if (ideal) s.finish('great', 100);\n    else if (!blown && I >= 2.2 && I <= 4.3) s.finish('win', 70);\n    else s.finish('lose', 10);\n  }\n}",
+            "knobs": [
+              {
+                "id": "voltage",
+                "label": "Voltage V (Volts)",
+                "min": 6,
+                "max": 36,
+                "value": 24
+              },
+              {
+                "id": "r1",
+                "label": "Resistor R1 (Ω)",
+                "min": 1,
+                "max": 10,
+                "value": 2
+              },
+              {
+                "id": "r2",
+                "label": "Resistor R2 (Ω)",
+                "min": 1,
+                "max": 10,
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-35-math-hacker-lab",
+    "number": 35,
+    "category": "solo-deep",
+    "difficulty": 4,
+    "minutes": 7,
+    "boxStyle": "terminal",
+    "actorKind": "blocky-3d",
+    "challengeKind": "minigame",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": true,
+      "hasMinigame": true,
+      "hasDevices": false,
+      "hasCustomTheme": true,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["minigame", "input", "ask"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "แล็บคณิตศาสตร์: แฮ็กประตูเลเซอร์ด้วยพาราโบลา & เลขฐานสอง",
+        "tagline": "ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด + ถอดรหัส Binary 8-Bit!",
+        "synopsis": "เจาะห้องนิรภัยไซเบอร์ 3D ด้วยพลังคณิตศาสตร์ล้วนๆ! ด่านแรกปรับสไลเดอร์พาราโบลา `a, h, k` บนกราฟพิกัดสดให้เส้นโค้งพาดผ่านจุดสีเขียวทั้ง 3 จุด (`(-1,1), (1,3), (3,1)`) ด่านสองแปลงเลขฐานสอง `00101010` เป็นฐานสิบ!",
+        "mood": "wild",
+        "format": "learning-lab",
+        "tags": ["learning-lab", "math", "3d", "parabola"],
+        "theme": {
+          "boxStyle": "terminal",
+          "font": "mono",
+          "hudStyle": "gauge",
+          "accent": "#a855f7"
+        },
+        "cast": [
+          {
+            "id": "cipher",
+            "name": "แฮ็กเกอร์ไซเฟอร์ 3D",
+            "portrait": "cast.uw.cyber-anchor.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#c084fc",
+                "torso": "#1e1b4b",
+                "arms": "#38bdf8",
+                "legs": "#0f172a"
+              },
+              "face": "visor",
+              "hat": "headphones",
+              "prop": "phone"
+            },
+            "about": "จอมโจรสายคณิตศาสตร์ที่ใช้กราฟฟังก์ชันแทนปืนเลเซอร์"
+          }
+        ],
+        "meters": [
+          {
+            "id": "math",
+            "label": "พลังคณิตศาสตร์",
+            "start": 3,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "stealth",
+            "label": "ไฟร์วอลล์ปลอดภัย",
+            "start": 4,
+            "goal": 8,
+            "look": "clue"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-parabola",
+            "name": "กำแพงเลเซอร์ 3D: ดัดกราฟพาราโบลาผ่าน 3 จุด!",
+            "backdrop": "backdrop.cyber-bangkok",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "void-grid",
+              "fog": 0.25,
+              "camera": "orbit-slow",
+              "lighting": "neon"
+            },
+            "lines": [
+              {
+                "who": "cipher",
+                "say": "เลื่อนสไลเดอร์จุดยอด (h, k) กับความโค้ง (a) จนจุดทั้ง 3 เปลี่ยนเป็นสีเขียว (ใบ้: จุดยอดอยู่ที่ h=1, k=3, คว่ำลง a=-10) แล้วกดแตะยิงสัญญาณ!",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "ปรับสไลเดอร์ a, h, k ให้เส้นโค้งผ่านจุดทั้ง 3 จนเป็นสีเขียว แล้วแตะยิง!",
+              "widgetId": "parabola-sim",
+              "timerSec": 50,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "math": 5,
+                    "stealth": 3
+                  },
+                  "reply": {
+                    "who": "cipher",
+                    "say": "y = -0.5(x - 1)² + 3 เป๊ะทุกพิกัด!! กำแพงเลเซอร์ดับหมดแล้ว!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-binary"
+                },
+                "win": {
+                  "change": {
+                    "math": 3,
+                    "stealth": 2
+                  },
+                  "reply": {
+                    "who": "cipher",
+                    "say": "ทะลุช่องเลเซอร์มาได้แบบเฉียดฉิว!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-binary"
+                },
+                "lose": {
+                  "change": {
+                    "math": -1,
+                    "stealth": -2
+                  },
+                  "reply": {
+                    "who": "cipher",
+                    "say": "ชนเลเซอร์! สลับไปแฮ็กประตูล็อกเลขฐานสองด่วน!",
+                    "pose": "shocked-rage"
+                  },
+                  "next": "s2-binary"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2-binary",
+            "name": "ประตูนิรภัยฐานสอง: แปลง 00101010 เป็นฐานสิบ",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "who": "cipher",
+                "say": "รหัสประตูนิรภัยคือเลขฐานสอง 8-Bit: `00101010` (หลักที่มี 1 คือ 32 + 8 + 2) — แปลงเป็นเลขฐานสิบได้เท่าไร?",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "แปลงเลขฐานสอง 00101010 เป็นเลขฐานสิบ (32 + 8 + 2):",
+              "placeholder": "ตัวเลขฐานสิบ",
+              "hint": "ตำแหน่งบิต 1 คือ 2⁵(32) + 2³(8) + 2¹(2) = 42",
+              "caseSensitive": false,
+              "accepted": ["42"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "math": 4,
+                  "stealth": 3
+                },
+                "reply": {
+                  "who": "cipher",
+                  "say": "42!! คำตอบแห่งจักรวาล! ประตูห้องนิรภัยเปิดกว้างแล้ว!",
+                  "pose": "roast-laugh"
+                },
+                "next": "s3-vault"
+              },
+              "wrong": {
+                "change": {
+                  "math": -1
+                },
+                "reply": {
+                  "who": "cipher",
+                  "say": "32 + 8 + 2 = 42 ไงเพื่อน! ระบบรีบูตฉุกเฉินเปิดให้แทนแล้ว!",
+                  "pose": "facepalm-done"
+                },
+                "next": "s3-vault"
+              }
+            }
+          },
+          {
+            "id": "s3-vault",
+            "name": "ห้องนิรภัย 42: ข้อความลับกลางเซิร์ฟเวอร์",
+            "backdrop": "backdrop.uw-bank-vault",
+            "lines": [
+              {
+                "who": "cipher",
+                "say": "เราเจาะเข้าเซิร์ฟเวอร์สำเร็จ! จะอัปโหลดเฉลยการบ้านให้ทั้งคณะ หรือทิ้งลายเซ็นแฮ็กเกอร์ไว้เฉยๆ?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เลือกปิดภารกิจแฮ็กเกอร์คณิตศาสตร์:",
+              "options": [
+                {
+                  "change": {
+                    "stealth": 2,
+                    "math": 1
+                  },
+                  "next": "finish",
+                  "id": "mh-opt-patch",
+                  "label": "แจ้งช่องโหว่ให้มหาลัยอัปเกรดความปลอดภัยแบบ White-Hat",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "finish",
+                  "id": "mh-opt-art",
+                  "label": "ทิ้งกราฟพาราโบลารูปหน้ายิ้มไว้บนหน้าจอแล้วชิ่ง!",
+                  "tone": "playful"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-euler-god",
+            "title": "ไวท์แฮตระดับตำนาน: พาราโบลา & 42",
+            "text": "ทั้งกราฟและเลขฐานสองเป๊ะ 100%! ได้รับเชิญเป็นทีมแข่ง CTF ระดับประเทศทันที!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "math",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "ถ้วยไวท์แฮต 42"
+            }
+          },
+          {
+            "id": "e-clean-hack",
+            "title": "เจาะห้องนิรภัยไร้ร่องรอย",
+            "text": "ไม่โดนไฟร์วอลล์จับ แถมเข้าใจทั้งรูป Vertex Form ของพาราโบลาและเลขฐานสอง!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "stealth",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.laptop-open",
+              "name": "แล็ปท็อปไซเฟอร์ 3D"
+            }
+          },
+          {
+            "id": "e-smiley-graph",
+            "title": "ศิลปินกราฟหน้ายิ้มกลางเซิร์ฟเวอร์",
+            "text": "อาจารย์เปิดจอมาเจอกราฟรูปหน้ายิ้มแล้วชื่นชมว่าสมการสวยมาก!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["mh-opt-art"]
+            },
+            "keepsake": {
+              "asset": "prop.calculator",
+              "name": "เครื่องพล็อตกราฟ 3D"
+            }
+          },
+          {
+            "id": "e-firewall-boot",
+            "title": "โดนไฟร์วอลล์เตะออก — ลองจูนใหม่!",
+            "text": "ใบ้รอบหน้า: ตั้ง h=1, k=3, a=-10 และฐานสอง 00101010 = 42 รับรองผ่านฉลุย!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.old-key",
+              "name": "คีย์ฐานสอง 00101010"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "parabola-sim",
+            "name": "Parabola Laser Plotter",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const a = (s.knobs.a || -10) / 20; // -1.0 .. +1.0\n  const hk = s.knobs.h || 0;         // -4 .. +4\n  const k = s.knobs.k || 2;          // -4 .. +4\n  const cx = w * 0.5, cy = h * 0.55, unit = 32;\n\n  ctx.fillStyle = '#050816'; ctx.fillRect(0, 0, w, h);\n  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;\n  for (let gx = -8; gx <= 8; gx++) {\n    ctx.beginPath(); ctx.moveTo(cx + gx * unit, 60); ctx.lineTo(cx + gx * unit, h - 20); ctx.stroke();\n  }\n  for (let gy = -5; gy <= 5; gy++) {\n    ctx.beginPath(); ctx.moveTo(40, cy - gy * unit); ctx.lineTo(w - 40, cy - gy * unit); ctx.stroke();\n  }\n  ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;\n  ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(w - 40, cy); ctx.moveTo(cx, 60); ctx.lineTo(cx, h - 20); ctx.stroke();\n\n  // Target checkpoints for y = -0.5*(x - 1)^2 + 3: (-1, 1), (1, 3), (3, 1)\n  const pts = [[-1, 1], [1, 3], [3, 1]];\n  let totalErr = 0;\n  for (const [px, py] of pts) {\n    const yPred = a * (px - hk) * (px - hk) + k;\n    totalErr += Math.abs(yPred - py);\n    ctx.fillStyle = Math.abs(yPred - py) < 0.45 ? '#22c55e' : '#f43f5e';\n    ctx.beginPath(); ctx.arc(cx + px * unit, cy - py * unit, 10, 0, Math.PI * 2); ctx.fill();\n  }\n\n  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;\n  ctx.beginPath();\n  for (let x = -7; x <= 7; x += 0.2) {\n    const y = a * (x - hk) * (x - hk) + k;\n    const sx = cx + x * unit, sy = cy - y * unit;\n    if (x === -7) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);\n  }\n  ctx.stroke();\n\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px monospace';\n  ctx.fillText('y = ' + a.toFixed(2) + '(x - ' + hk + ')^2 + ' + k + '  |  PASS ALL 3 DOTS & TAP FIRE!', 20, 34);\n  if (s.taps.length > 0 || s.keys['Space']) {\n    if (totalErr < 0.9) s.finish('great', 100);\n    else if (totalErr < 2.2) s.finish('win', 70);\n    else s.finish('lose', 15);\n  }\n}",
+            "knobs": [
+              {
+                "id": "a",
+                "label": "ความชัน 20a (เป้า -10)",
+                "min": -20,
+                "max": 20,
+                "value": 10
+              },
+              {
+                "id": "h",
+                "label": "จุดยอด X (h)",
+                "min": -4,
+                "max": 4,
+                "value": -2
+              },
+              {
+                "id": "k",
+                "label": "จุดยอด Y (k)",
+                "min": -4,
+                "max": 4,
+                "value": -1
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Math Hacker Lab: Parabola Lasers & Binary Vault",
+        "tagline": "Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Binary 00101010!",
+        "synopsis": "Crack a 3D cyber-vault with pure math! Drag live vertex sliders (a, h, k) to thread a parabola through 3 checkpoints, then convert 8-bit binary 00101010 to decimal!",
+        "mood": "wild",
+        "format": "learning-lab",
+        "tags": ["learning-lab", "math", "3d", "parabola"],
+        "theme": {
+          "boxStyle": "terminal",
+          "font": "mono",
+          "hudStyle": "gauge",
+          "accent": "#a855f7"
+        },
+        "cast": [
+          {
+            "id": "cipher",
+            "name": "Cipher 3D",
+            "portrait": "cast.uw.cyber-anchor.neutral",
+            "visual": {
+              "kind": "blocky-3d",
+              "colors": {
+                "head": "#c084fc",
+                "torso": "#1e1b4b",
+                "arms": "#38bdf8",
+                "legs": "#0f172a"
+              },
+              "face": "visor",
+              "hat": "headphones",
+              "prop": "phone"
+            },
+            "about": "White-hat math hacker who bends functions instead of picking locks."
+          }
+        ],
+        "meters": [
+          {
+            "id": "math",
+            "label": "Math Skill",
+            "start": 3,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "stealth",
+            "label": "Firewall Stealth",
+            "start": 4,
+            "goal": 8,
+            "look": "clue"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-parabola",
+            "name": "3D Laser Grid: Thread the Parabola!",
+            "backdrop": "backdrop.cyber-bangkok",
+            "stageVisual": {
+              "kind": "stage-3d",
+              "preset": "void-grid",
+              "fog": 0.25,
+              "camera": "orbit-slow",
+              "lighting": "neon"
+            },
+            "lines": [
+              {
+                "who": "cipher",
+                "say": "Tune vertex (h, k) and curvature (a) until all 3 dots turn green (hint: h=1, k=3, a=-10), then tap to fire!",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "Adjust a, h, k sliders to pass all 3 dots, then tap!",
+              "widgetId": "parabola-sim",
+              "timerSec": 50,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "math": 5,
+                    "stealth": 3
+                  },
+                  "reply": {
+                    "who": "cipher",
+                    "say": "y = -0.5(x - 1)² + 3 nailed every node!! Lasers disabled!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-binary"
+                },
+                "win": {
+                  "change": {
+                    "math": 3,
+                    "stealth": 2
+                  },
+                  "reply": {
+                    "who": "cipher",
+                    "say": "Squeezed through the laser grid!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-binary"
+                },
+                "lose": {
+                  "change": {
+                    "math": -1,
+                    "stealth": -2
+                  },
+                  "reply": {
+                    "who": "cipher",
+                    "say": "Tripped a beam! Switching to the Binary lock!",
+                    "pose": "shocked-rage"
+                  },
+                  "next": "s2-binary"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2-binary",
+            "name": "Binary Vault: Decode 00101010",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "who": "cipher",
+                "say": "Vault key is 8-bit binary `00101010` (active bits: 32 + 8 + 2). Enter the decimal!",
+                "pose": "facepalm-done"
+              }
+            ],
+            "after": {
+              "kind": "input",
+              "prompt": "Convert binary 00101010 to decimal (32 + 8 + 2):",
+              "placeholder": "Decimal number",
+              "hint": "2^5(32) + 2^3(8) + 2^1(2) = 42",
+              "caseSensitive": false,
+              "accepted": ["42"],
+              "maxTries": 3,
+              "correct": {
+                "change": {
+                  "math": 4,
+                  "stealth": 3
+                },
+                "reply": {
+                  "who": "cipher",
+                  "say": "42!! Answer to the universe! Vault door swinging wide!",
+                  "pose": "roast-laugh"
+                },
+                "next": "s3-vault"
+              },
+              "wrong": {
+                "change": {
+                  "math": -1
+                },
+                "reply": {
+                  "who": "cipher",
+                  "say": "32 + 8 + 2 = 42! Triggering backup unlock now!",
+                  "pose": "facepalm-done"
+                },
+                "next": "s3-vault"
+              }
+            }
+          },
+          {
+            "id": "s3-vault",
+            "name": "Vault 42: Core Server",
+            "backdrop": "backdrop.uw-bank-vault",
+            "lines": [
+              {
+                "who": "cipher",
+                "say": "We’re in! File a responsible white-hat bug report or leave a parabola smiley?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Wrap up your math heist:",
+              "options": [
+                {
+                  "change": {
+                    "stealth": 2,
+                    "math": 1
+                  },
+                  "next": "finish",
+                  "id": "mh-opt-patch",
+                  "label": "Submit a clean White-Hat security patch report",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "finish",
+                  "id": "mh-opt-art",
+                  "label": "Leave a smiling quadratic curve on the monitor and vanish!",
+                  "tone": "playful"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-euler-god",
+            "title": "White-Hat Legend: Parabola & 42",
+            "text": "100% accuracy on vertex form and binary—instant invite to the national CTF finals!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "math",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "White-Hat 42 Trophy"
+            }
+          },
+          {
+            "id": "e-clean-hack",
+            "title": "Zero-Trace Vault Clear",
+            "text": "Firewall never blinked—and you mastered vertex form and binary conversion!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "stealth",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.laptop-open",
+              "name": "Cipher 3D Deck"
+            }
+          },
+          {
+            "id": "e-smiley-graph",
+            "title": "Quadratic Smiley Artist",
+            "text": "Even the professor complimented the clean parabola smile left on the main screen!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": ["mh-opt-art"]
+            },
+            "keepsake": {
+              "asset": "prop.calculator",
+              "name": "3D Graph Plotter"
+            }
+          },
+          {
+            "id": "e-firewall-boot",
+            "title": "Firewall Kick — Retune & Retry!",
+            "text": "Hint for replay: h=1, k=3, a=-10 and 00101010 = 42!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.old-key",
+              "name": "Binary Key 00101010"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "parabola-sim",
+            "name": "Parabola Laser Plotter",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const a = (s.knobs.a || -10) / 20; // -1.0 .. +1.0\n  const hk = s.knobs.h || 0;         // -4 .. +4\n  const k = s.knobs.k || 2;          // -4 .. +4\n  const cx = w * 0.5, cy = h * 0.55, unit = 32;\n\n  ctx.fillStyle = '#050816'; ctx.fillRect(0, 0, w, h);\n  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;\n  for (let gx = -8; gx <= 8; gx++) {\n    ctx.beginPath(); ctx.moveTo(cx + gx * unit, 60); ctx.lineTo(cx + gx * unit, h - 20); ctx.stroke();\n  }\n  for (let gy = -5; gy <= 5; gy++) {\n    ctx.beginPath(); ctx.moveTo(40, cy - gy * unit); ctx.lineTo(w - 40, cy - gy * unit); ctx.stroke();\n  }\n  ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;\n  ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(w - 40, cy); ctx.moveTo(cx, 60); ctx.lineTo(cx, h - 20); ctx.stroke();\n\n  // Target checkpoints for y = -0.5*(x - 1)^2 + 3: (-1, 1), (1, 3), (3, 1)\n  const pts = [[-1, 1], [1, 3], [3, 1]];\n  let totalErr = 0;\n  for (const [px, py] of pts) {\n    const yPred = a * (px - hk) * (px - hk) + k;\n    totalErr += Math.abs(yPred - py);\n    ctx.fillStyle = Math.abs(yPred - py) < 0.45 ? '#22c55e' : '#f43f5e';\n    ctx.beginPath(); ctx.arc(cx + px * unit, cy - py * unit, 10, 0, Math.PI * 2); ctx.fill();\n  }\n\n  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;\n  ctx.beginPath();\n  for (let x = -7; x <= 7; x += 0.2) {\n    const y = a * (x - hk) * (x - hk) + k;\n    const sx = cx + x * unit, sy = cy - y * unit;\n    if (x === -7) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);\n  }\n  ctx.stroke();\n\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px monospace';\n  ctx.fillText('y = ' + a.toFixed(2) + '(x - ' + hk + ')^2 + ' + k + '  |  PASS ALL 3 DOTS & TAP FIRE!', 20, 34);\n  if (s.taps.length > 0 || s.keys['Space']) {\n    if (totalErr < 0.9) s.finish('great', 100);\n    else if (totalErr < 2.2) s.finish('win', 70);\n    else s.finish('lose', 15);\n  }\n}",
+            "knobs": [
+              {
+                "id": "a",
+                "label": "Curve 20a (hint -10)",
+                "min": -20,
+                "max": 20,
+                "value": 10
+              },
+              {
+                "id": "h",
+                "label": "Vertex X (h)",
+                "min": -4,
+                "max": 4,
+                "value": -2
+              },
+              {
+                "id": "k",
+                "label": "Vertex Y (k)",
+                "min": -4,
+                "max": 4,
+                "value": -1
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  },
+  {
+    "id": "uw-36-chem-potion-lab",
+    "number": 36,
+    "category": "solo-deep",
+    "difficulty": 3,
+    "minutes": 6,
+    "boxStyle": "showtime",
+    "actorKind": "living-portrait",
+    "challengeKind": "ask",
+    "follows": null,
+    "capabilities": {
+      "hasAnimatedRig": true,
+      "has3DStage": false,
+      "hasMinigame": true,
+      "hasDevices": false,
+      "hasCustomTheme": false,
+      "hasAsymmetricRoles": false,
+      "hasSeries": false,
+      "interactionModes": ["ask", "minigame"]
+    },
+    "stories": {
+      "th": {
+        "locale": "th",
+        "title": "แล็บเคมี: ปรุงน้ำยาปรับค่า pH กู้สระว่ายน้ำก่อนแข่ง",
+        "tagline": "ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงกรด → เขียวกลาง (pH 7.0–7.4)!",
+        "synopsis": "ก่อนแข่งว่ายน้ำชิงแชมป์ 10 นาที มีคนแอบเทกรดลงสระจนค่า pH ร่วงเหลือ 2.4! ร่วมมือกับโค้ชเคมีสุดปั่นปรับสไลเดอร์ปริมาณเบส `NaOH` และ `Buffer` บนบีกเกอร์จำลองสด (`minigame`) ให้กลับมาเป็นกลาง `pH 7.00–7.40` (สีเขียว)!",
+        "mood": "laugh",
+        "format": "learning-lab",
+        "tags": ["learning-lab", "chemistry", "ph", "living"],
+        "theme": {
+          "boxStyle": "showtime",
+          "font": "display",
+          "hudStyle": "gauge",
+          "accent": "#22c55e"
+        },
+        "cast": [
+          {
+            "id": "coach-chem",
+            "name": "โค้ชเคมีเอกภพ",
+            "portrait": "cast.uw.chem-coach.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.35,
+              "mouthY": 0.52,
+              "mouthWidth": 0.13,
+              "blinkRate": 16,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "อาจารย์เคมีอารมณ์ดีที่สวมแว่นตานิรภัยติดหัวตลอดเวลาและชอบอธิบายกรด-เบสด้วยสีสัน",
+            "speechExamples": [
+              "สีแดงคือกรดจัด สีม่วงคือเบสจัด เป้าเราคือสีเขียวมรกต pH 7.0–7.4!",
+              "อย่าเท NaOH เพลินจนกลายเป็นสบู่ล่ะ!"
+            ]
+          }
+        ],
+        "meters": [
+          {
+            "id": "chem",
+            "label": "ความเป๊ะเคมี",
+            "start": 3,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "pool",
+            "label": "ความใสของสระแข่ง",
+            "start": 3,
+            "goal": 8,
+            "look": "calm"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-test",
+            "name": "ขอบสระว่ายน้ำ: น้ำกลายเป็นกรด pH 2.4!",
+            "backdrop": "backdrop.swimming-pool-night",
+            "lines": [
+              {
+                "who": "coach-chem",
+                "say": "แย่แล้ว! กระดาษลิตมัสเปลี่ยนเป็นสีแดงแจ๋เลย! ค่า pH 2.4 คือกรดแรงระดับน้ำมะนาว ถ้าเราจะสะเทินให้เป็นกลาง pH 7 ต้องเติมสารประเภทไหน?",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เลือกหลักการสะเทินกรด-เบสให้ถูกต้อง:",
+              "options": [
+                {
+                  "change": {
+                    "chem": 3,
+                    "pool": 1
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "ถูกต้อง 100%! กรด + เบส → เกลือ + น้ำ! ไปลองไทเทรตบนบีกเกอร์จริงกันเลย!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-titrate",
+                  "id": "ch-opt-base",
+                  "label": "เติมสารละลายเบส (NaOH) + บัฟเฟอร์เพื่อปรับค่า pH ขึ้นสู่ 7.0–7.4",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "chem": -1
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "เฮ้ย! น้ำส้มสายชูก็เป็นกรดเหมือนกัน ยิ่งเปรี้ยวหนักกว่าเดิม! เดี๋ยวไปลองปรับเบสบนบีกเกอร์จริงกัน!",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s2-titrate",
+                  "id": "ch-opt-acid",
+                  "label": "เติมน้ำส้มสายชูเพิ่มให้มันกลบกลิ่นกรดเดิม",
+                  "tone": "playful"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-titrate",
+            "name": "บีกเกอร์จำลองสด: ปรับ pH สู่โซนสีเขียว 7.00–7.40!",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "who": "coach-chem",
+                "say": "เลื่อนสไลเดอร์ NaOH กับ Buffer ด้านล่างดูสีอินดิเคเตอร์เปลี่ยนสดๆ! พอสีกลายเป็นเขียวมรกต (pH 7.00–7.40) แตะเทลงสระเลย!",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "ปรับ NaOH & Buffer ให้ pH อยู่ในช่วง 7.00–7.40 (สีเขียว) แล้วแตะเท!",
+              "widgetId": "ph-beaker",
+              "timerSec": 45,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "chem": 5,
+                    "pool": 5
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "pH 7.2 เป๊ะระดับห้องแล็บโอลิมปิก!! น้ำสระใสปิ๊งไม่แสบตาเลย!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-race"
+                },
+                "win": {
+                  "change": {
+                    "chem": 3,
+                    "pool": 3
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "ใกล้เคียงกลางมาก นักกีฬาลงแข่งได้ปลอดภัยแล้ว!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-race"
+                },
+                "lose": {
+                  "change": {
+                    "chem": -1,
+                    "pool": -2
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "โอเวอร์ชูต!! สีน้ำเปลี่ยนเป็นม่วงเข้ม (เบสจัด) หรือยังแดงอยู่เลย!",
+                    "pose": "shocked-rage"
+                  },
+                  "next": "s3-race"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-race",
+            "name": "เสียงนกหวีดเปิดสนาม: ผลการทดสอบรอบสุดท้าย",
+            "backdrop": "backdrop.pharmacy",
+            "lines": [
+              {
+                "who": "coach-chem",
+                "say": "กรรมการมาตรวจค่าน้ำรอบสุดท้ายแล้ว! คุณอยากอธิบายเคล็ดลับให้เด็กๆ ฟังไหม?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "สรุปบทเรียนเคมีก่อนพิธีเปิด:",
+              "options": [
+                {
+                  "change": {
+                    "chem": 2,
+                    "pool": 1
+                  },
+                  "next": "finish",
+                  "id": "ch-opt-explain",
+                  "label": "อธิบายสเกล pH 0–14 ด้วยสีอินดิเคเตอร์ (แดงกรด · เขียวกลาง · ม่วงเบส)",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "pool": 2
+                  },
+                  "next": "finish",
+                  "id": "ch-opt-splash",
+                  "label": "กระโดดลงสระพิสูจน์เองว่าน้ำใสกริบไม่แสบตา!",
+                  "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-nobel-pool",
+            "title": "นักเคมีเหรียญทองกู้สระแชมป์!",
+            "text": "pH 7.20 นิ่งกริบทั้งวันแข่ง นักกีฬาทำลายสถิติใหม่และโค้ชชวนคุณเข้าค่ายเคมีโอลิมปิก!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "chem",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "ฟลาสก์ทองคำ pH 7.2"
+            }
+          },
+          {
+            "id": "e-crystal-race",
+            "title": "สระใสปิ๊งพร้อมแข่งชิงแชมป์",
+            "text": "การแข่งขันผ่านไปอย่างสวยงาม และคุณจำสี Universal Indicator ได้ขึ้นใจตลอดชีวิต!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "pool",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "ตรากู้สระเคมี"
+            }
+          },
+          {
+            "id": "e-rainbow-lab",
+            "title": "โชว์น้ำเปลี่ยนสี 7 เฉดกลางสระ",
+            "text": "เด็กๆ ตื่นเต้นกับสีแดง-ส้ม-เขียว-ม่วงจนอาจารย์ให้เปิดบูธวิทย์หน้าสระเลย!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "chem",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.crystal-ball",
+              "name": "ขวดสีอินดิเคเตอร์"
+            }
+          },
+          {
+            "id": "e-soapy-pool",
+            "title": "สระฟองสบู่เบสจัด — ไทเทรตใหม่!",
+            "text": "ลองปรับ NaOH แถวๆ 47–50 mL คู่กับ Buffer 3–4 จะได้สีเขียวมรกต pH 7.2 เป๊ะ!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.clipboard",
+              "name": "ตารางสเกล pH 0–14"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "ph-beaker",
+            "name": "Universal Indicator pH Titration",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const baseMl = s.knobs.baseMl || 10;\n  const buffer = s.knobs.buffer || 2;\n  // Starting acid pool pH = 2.4; baseMl=46..54 with buffer>=4 hits neutral 7.0..7.4!\n  const ph = Math.max(0.5, Math.min(13.8, 2.4 + baseMl * 0.098 + (buffer - 3) * 0.12));\n  const liqColor = ph < 4 ? '#ef4444' : ph < 6.2 ? '#f97316' : ph <= 7.6 ? '#22c55e' : ph < 10 ? '#3b82f6' : '#9333ea';\n\n  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);\n  // Beaker\n  const bx = w * 0.36, bw = w * 0.28, by = 92, bh = h - 130;\n  const fillH = bh * Math.min(0.85, 0.35 + baseMl / 160);\n  ctx.fillStyle = liqColor;\n  ctx.fillRect(bx + 6, by + bh - fillH, bw - 12, fillH);\n  // Animated reaction bubbles\n  ctx.fillStyle = 'rgba(255,255,255,0.55)';\n  for (let i = 0; i < 8; i++) {\n    const bubX = bx + 20 + ((i * 37) % (bw - 40));\n    const bubY = by + bh - ((s.ms * 0.06 + i * 29) % Math.max(20, fillH));\n    ctx.beginPath(); ctx.arc(bubX, bubY, 5 + (i % 3), 0, Math.PI * 2); ctx.fill();\n  }\n  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5;\n  ctx.strokeRect(bx, by, bw, bh);\n\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 18px monospace';\n  ctx.fillText('POOL WATER pH = ' + ph.toFixed(2) + '  (TARGET NEUTRAL: 7.00 - 7.40 GREEN)', 20, 34);\n  ctx.fillText('TUNE NaOH BASE (mL) & BUFFER SLIDERS, THEN TAP POUR!', 20, 60);\n\n  if (s.taps.length > 0 || s.keys['Space']) {\n    if (ph >= 7.0 && ph <= 7.45) s.finish('great', 100);\n    else if (ph >= 6.5 && ph <= 7.9) s.finish('win', 75);\n    else s.finish('lose', 15);\n  }\n}",
+            "knobs": [
+              {
+                "id": "baseMl",
+                "label": "เติมเบส NaOH (mL)",
+                "min": 0,
+                "max": 100,
+                "value": 12
+              },
+              {
+                "id": "buffer",
+                "label": "สารบัฟเฟอร์ (ระดับ)",
+                "min": 1,
+                "max": 6,
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      },
+      "en": {
+        "locale": "en",
+        "title": "Chemistry Lab: Titrate the Pool pH Before Finals",
+        "tagline": "Live animated titration beaker! Shift Universal Indicator from Acid Red to Neutral Emerald (pH 7.0–7.4)!",
+        "synopsis": "Ten minutes before the swim championship, acid drops pool pH to 2.4! Team up with Coach Ekkapop and tune live NaOH Base & Buffer sliders on the beaker simulator to restore neutral pH 7.00–7.40!",
+        "mood": "laugh",
+        "format": "learning-lab",
+        "tags": ["learning-lab", "chemistry", "ph", "living"],
+        "theme": {
+          "boxStyle": "showtime",
+          "font": "display",
+          "hudStyle": "gauge",
+          "accent": "#22c55e"
+        },
+        "cast": [
+          {
+            "id": "coach-chem",
+            "name": "Coach Ekkapop (Chem Lab)",
+            "portrait": "cast.uw.chem-coach.neutral",
+            "visual": {
+              "kind": "living-portrait",
+              "eyeY": 0.35,
+              "mouthY": 0.52,
+              "mouthWidth": 0.13,
+              "blinkRate": 16,
+              "breathAmp": 1,
+              "lipSyncGain": 1
+            },
+            "about": "Enthusiastic Thai chemistry teacher who lives for colorful acid-base demos."
+          }
+        ],
+        "meters": [
+          {
+            "id": "chem",
+            "label": "Chem Precision",
+            "start": 3,
+            "goal": 9,
+            "look": "skill"
+          },
+          {
+            "id": "pool",
+            "label": "Pool Clarity",
+            "start": 3,
+            "goal": 8,
+            "look": "calm"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "s1-test",
+            "name": "Poolside Deck: Water Dropped to pH 2.4!",
+            "backdrop": "backdrop.swimming-pool-night",
+            "lines": [
+              {
+                "who": "coach-chem",
+                "say": "Litmus turned crimson! pH 2.4 is lemon-juice acidic! To neutralize it back toward pH 7, what do we add?",
+                "pose": "shocked-rage"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Pick the right acid-base neutralization principle:",
+              "options": [
+                {
+                  "change": {
+                    "chem": 3,
+                    "pool": 1
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "100% right! Acid + Base -> Salt + Water! Let’s titrate live!",
+                    "pose": "neutral"
+                  },
+                  "next": "s2-titrate",
+                  "id": "ch-opt-base",
+                  "label": "Add an alkaline Base (NaOH) + Buffer to raise pH into 7.0–7.4",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "chem": -1
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "Whoa—vinegar is also an acid! Let’s balance it with NaOH on the beaker!",
+                    "pose": "roast-laugh"
+                  },
+                  "next": "s2-titrate",
+                  "id": "ch-opt-acid",
+                  "label": "Pour in extra vinegar to mask the odor",
+                  "tone": "playful"
+                }
+              ]
+            }
+          },
+          {
+            "id": "s2-titrate",
+            "name": "Live Titration Beaker: Hit Emerald pH 7.00–7.40!",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "who": "coach-chem",
+                "say": "Slide NaOH and Buffer below and watch the Universal Indicator shift! Tap to pour when it glows emerald green (7.00–7.40)!",
+                "pose": "roast-laugh"
+              }
+            ],
+            "after": {
+              "kind": "minigame",
+              "prompt": "Tune NaOH & Buffer to pH 7.00–7.40 (emerald green), then tap!",
+              "widgetId": "ph-beaker",
+              "timerSec": 45,
+              "outcomes": {
+                "great": {
+                  "change": {
+                    "chem": 5,
+                    "pool": 5
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "pH 7.20 Olympiad precision!! Crystal-clear water, zero eye sting!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-race"
+                },
+                "win": {
+                  "change": {
+                    "chem": 3,
+                    "pool": 3
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "Right near neutral—swimmers are cleared to dive!",
+                    "pose": "neutral"
+                  },
+                  "next": "s3-race"
+                },
+                "lose": {
+                  "change": {
+                    "chem": -1,
+                    "pool": -2
+                  },
+                  "reply": {
+                    "who": "coach-chem",
+                    "say": "Overshot!! Deep alkaline purple or still fiery acid!",
+                    "pose": "shocked-rage"
+                  },
+                  "next": "s3-race"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3-race",
+            "name": "Opening Whistle: Final Check",
+            "backdrop": "backdrop.pharmacy",
+            "lines": [
+              {
+                "who": "coach-chem",
+                "say": "Referees approved the pool! How do you close out the lab?",
+                "pose": "neutral"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Wrap up the chemistry rescue:",
+              "options": [
+                {
+                  "change": {
+                    "chem": 2,
+                    "pool": 1
+                  },
+                  "next": "finish",
+                  "id": "ch-opt-explain",
+                  "label": "Show kids the pH 0–14 rainbow (Red Acid · Green Neutral · Purple Base)",
+                  "tone": "honest"
+                },
+                {
+                  "change": {
+                    "pool": 2
+                  },
+                  "next": "finish",
+                  "id": "ch-opt-splash",
+                  "label": "Cannonball straight in to prove the water is silky smooth!",
+                  "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [
+          {
+            "id": "e-nobel-pool",
+            "title": "Gold-Medal Titration Chemist!",
+            "text": "Rock-solid pH 7.20 all meet long—new swim records set and a Chemistry Olympiad invite!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "chem",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.trophy",
+              "name": "Golden pH 7.2 Flask"
+            }
+          },
+          {
+            "id": "e-crystal-race",
+            "title": "Crystal-Clear Championship Meet",
+            "text": "Finals kicked off on time, and you’ll never forget the Universal Indicator spectrum!",
+            "tone": "good",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "pool",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.golden-trophy",
+              "name": "Poolside Chem Badge"
+            }
+          },
+          {
+            "id": "e-rainbow-lab",
+            "title": "7-Color Poolside Science Show",
+            "text": "Students loved the color shifts so much you opened an interactive science booth!",
+            "tone": "funny",
+            "lines": [],
+            "when": {
+              "meters": [
+                {
+                  "id": "chem",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "keepsake": {
+              "asset": "prop.crystal-ball",
+              "name": "Indicator Spectrum Vial"
+            }
+          },
+          {
+            "id": "e-soapy-pool",
+            "title": "Alkaline Bubble Pool — Retitrate!",
+            "text": "Replay hint: try NaOH ~48 mL with Buffer 3–4 to nail emerald pH 7.20!",
+            "tone": "bad",
+            "lines": [],
+            "keepsake": {
+              "asset": "prop.clipboard",
+              "name": "pH 0–14 Scale Chart"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "ph-beaker",
+            "name": "Universal Indicator pH Titration",
+            "kind": "minigame",
+            "code": "function drawGame(ctx, s) {\n  const w = s.width, h = s.height;\n  const baseMl = s.knobs.baseMl || 10;\n  const buffer = s.knobs.buffer || 2;\n  // Starting acid pool pH = 2.4; baseMl=46..54 with buffer>=4 hits neutral 7.0..7.4!\n  const ph = Math.max(0.5, Math.min(13.8, 2.4 + baseMl * 0.098 + (buffer - 3) * 0.12));\n  const liqColor = ph < 4 ? '#ef4444' : ph < 6.2 ? '#f97316' : ph <= 7.6 ? '#22c55e' : ph < 10 ? '#3b82f6' : '#9333ea';\n\n  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);\n  // Beaker\n  const bx = w * 0.36, bw = w * 0.28, by = 92, bh = h - 130;\n  const fillH = bh * Math.min(0.85, 0.35 + baseMl / 160);\n  ctx.fillStyle = liqColor;\n  ctx.fillRect(bx + 6, by + bh - fillH, bw - 12, fillH);\n  // Animated reaction bubbles\n  ctx.fillStyle = 'rgba(255,255,255,0.55)';\n  for (let i = 0; i < 8; i++) {\n    const bubX = bx + 20 + ((i * 37) % (bw - 40));\n    const bubY = by + bh - ((s.ms * 0.06 + i * 29) % Math.max(20, fillH));\n    ctx.beginPath(); ctx.arc(bubX, bubY, 5 + (i % 3), 0, Math.PI * 2); ctx.fill();\n  }\n  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5;\n  ctx.strokeRect(bx, by, bw, bh);\n\n  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 18px monospace';\n  ctx.fillText('POOL WATER pH = ' + ph.toFixed(2) + '  (TARGET NEUTRAL: 7.00 - 7.40 GREEN)', 20, 34);\n  ctx.fillText('TUNE NaOH BASE (mL) & BUFFER SLIDERS, THEN TAP POUR!', 20, 60);\n\n  if (s.taps.length > 0 || s.keys['Space']) {\n    if (ph >= 7.0 && ph <= 7.45) s.finish('great', 100);\n    else if (ph >= 6.5 && ph <= 7.9) s.finish('win', 75);\n    else s.finish('lose', 15);\n  }\n}",
+            "knobs": [
+              {
+                "id": "baseMl",
+                "label": "Add NaOH Base (mL)",
+                "min": 0,
+                "max": 100,
+                "value": 12
+              },
+              {
+                "id": "buffer",
+                "label": "Buffer Level",
+                "min": 1,
+                "max": 6,
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "words": {
+          "must": [],
+          "banned": []
+        },
+        "rules": {
+          "judge": "ai",
+          "rounds": 3,
+          "strictness": "normal"
+        },
+        "remix": false
+      }
+    }
+  }
+]

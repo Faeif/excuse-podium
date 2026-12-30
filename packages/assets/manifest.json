@@ -1109,6 +1109,16 @@
       "1536": "files/backdrop/uw-donut-street@1536.webp"
     }
   },
+  "backdrop.uw-midnight-platform": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "512": "files/backdrop/uw-midnight-platform@512.webp",
+      "1024": "files/backdrop/uw-midnight-platform@1024.webp",
+      "1536": "files/backdrop/uw-midnight-platform@1536.webp"
+    }
+  },
   "backdrop.uw-pixel-dungeon": {
     "kind": "backdrop",
     "width": 1536,
@@ -2198,6 +2208,15 @@
       "1024": "files/cast/uw.bomb-guide.neutral@1024.webp"
     }
   },
+  "cast.uw.chem-coach.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/uw.chem-coach.neutral@512.webp",
+      "1024": "files/cast/uw.chem-coach.neutral@1024.webp"
+    }
+  },
   "cast.uw.court-prosecutor.neutral": {
     "kind": "cast",
     "width": 1024,
@@ -2252,6 +2271,15 @@
       "1024": "files/cast/uw.fence-uncle.neutral@1024.webp"
     }
   },
+  "cast.uw.mist-princess.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/uw.mist-princess.neutral@512.webp",
+      "1024": "files/cast/uw.mist-princess.neutral@1024.webp"
+    }
+  },
   "cast.uw.porch-auntie.neutral": {
     "kind": "cast",
     "width": 1024,
@@ -2259,6 +2287,33 @@
     "src": {
       "512": "files/cast/uw.porch-auntie.neutral@512.webp",
       "1024": "files/cast/uw.porch-auntie.neutral@1024.webp"
+    }
+  },
+  "cast.uw.rankf-hunter.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/uw.rankf-hunter.neutral@512.webp",
+      "1024": "files/cast/uw.rankf-hunter.neutral@1024.webp"
+    }
+  },
+  "cast.uw.taxi-caller.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/uw.taxi-caller.neutral@512.webp",
+      "1024": "files/cast/uw.taxi-caller.neutral@1024.webp"
+    }
+  },
+  "cast.uw.timeloop-girl.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/uw.timeloop-girl.neutral@512.webp",
+      "1024": "files/cast/uw.timeloop-girl.neutral@1024.webp"
     }
   },
   "character.bride": {

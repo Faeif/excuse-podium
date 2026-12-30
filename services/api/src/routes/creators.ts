@@ -6,6 +6,7 @@ import { z } from 'zod'
 import {
   accountOf,
   checkHandleAvailability,
+  ensureOwnCreator,
   findCreatorIdByHandle,
   popularStories,
   rankCreators,
@@ -70,7 +71,26 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
     return user
   }
 
-  app.get('/api/creator', async (c) => c.json(await readOwnCreator(pool, await signedIn(c))))
+  const microCache = new Map<string, { exp: number; promise: Promise<unknown> }>()
+  const cacheEnabled = !process.env.VITEST
+  const cachedPublic = <T>(key: string, ttlMs: number, loader: () => Promise<T>): Promise<T> => {
+    if (!cacheEnabled || ttlMs <= 0) return runPublic(loader)
+    const now = Date.now()
+    const hit = microCache.get(key)
+    if (hit && hit.exp > now) return hit.promise as Promise<T>
+    const promise = runPublic(loader).catch((err) => {
+      microCache.delete(key)
+      throw err
+    })
+    microCache.set(key, { exp: now + ttlMs, promise })
+    return promise
+  }
+
+  app.get('/api/creator', async (c) => {
+    const user = await signedIn(c)
+    const ensure = c.req.query('ensure') === '1'
+    return c.json(ensure ? await ensureOwnCreator(pool, user) : await readOwnCreator(pool, user))
+  })
   app.get('/api/creator/handle-check', async (c) => {
     const raw = c.req.query('handle') ?? ''
     const user = await getUserId(c.req.raw)
@@ -105,8 +125,7 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   app.get('/api/creators', async (c) => {
     c.header('Cache-Control', FOR_A_MINUTE)
     const locale = localeOf(c)
-    // Sequential inside 1 bulkhead slot so 3 concurrent requests never claim >3 of pg.Pool(max=5).
-    const combined = await runPublic(async () => {
+    const combined = await cachedPublic(`creators:${locale}`, 15_000, async () => {
       const players = await rankCreators(pool, locale, rules)
       const ours = await rankPenNames(pool, penNames, locale)
       return [...players, ...ours].slice(0, rules.creatorsShown)
@@ -186,6 +205,8 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   })
   app.get('/api/popular-stories', async (c) => {
     c.header('Cache-Control', FOR_A_MINUTE)
-    return c.json(await runPublic(() => popularStories(pool, rules.popular)))
+    return c.json(
+      await cachedPublic('popular-stories', 15_000, () => popularStories(pool, rules.popular)),
+    )
   })
 }
