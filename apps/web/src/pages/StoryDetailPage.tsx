@@ -183,6 +183,9 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
           <SoloEntry
             storyId={episode.id}
             leadCharacterId={leadMember?.id}
+            hasSaga={Boolean(episode.hasSaga)}
+            supportsMultiplayer={episode.playModes.some((m) => m === 'party' || m === 'online')}
+            allowRemix={episode.allowRemix !== false}
             after={
               episode.part && {
                 id: episode.part.after,
@@ -260,14 +263,23 @@ function MoreLikeThis({ episode }: { episode: PublicCatalogEpisode }) {
 function SoloEntry({
   storyId,
   leadCharacterId,
+  hasSaga = false,
+  supportsMultiplayer = true,
+  allowRemix = true,
   after,
-}: Parameters<typeof SoloPlayLinks>[0] & { leadCharacterId?: string | undefined }) {
+}: Parameters<typeof SoloPlayLinks>[0] & {
+  leadCharacterId?: string | undefined
+  hasSaga?: boolean
+  supportsMultiplayer?: boolean
+  allowRemix?: boolean
+}) {
   const { t, i18n } = useTranslation('solo')
   const { t: tc } = useTranslation()
   const locale = normalizeLocale(i18n.language)
   const [, navigate] = useLocation()
   const [copied, setCopied] = useState(false)
   const [startingChat, setStartingChat] = useState(false)
+  const [chatError, setChatError] = useState(false)
   const copyShare = () => {
     const url = `${window.location.origin}/stories/${storyId}/play`
     navigator.clipboard
@@ -281,6 +293,7 @@ function SoloEntry({
   const openDirectChat = async () => {
     if (startingChat) return
     setStartingChat(true)
+    setChatError(false)
     try {
       const res = await startInboxThread(storyId, {
         locale,
@@ -290,15 +303,25 @@ function SoloEntry({
         navigate(loginPath(`/stories/${storyId}`))
         return
       }
+      if (!res) {
+        setChatError(true)
+        return
+      }
       navigate(`/inbox?story=${encodeURIComponent(storyId)}`)
+    } catch {
+      setChatError(true)
     } finally {
       setStartingChat(false)
     }
   }
+  const guideSteps = (
+    hasSaga ? t('saga.howToSaga', { returnObjects: true }) : t('howTo', { returnObjects: true })
+  ) as string[]
+
   return (
     <>
       <ol className="flex flex-col gap-1 text-body text-cream-dim">
-        {t('howTo', { returnObjects: true }).map((step, index) => (
+        {guideSteps.map((step, index) => (
           <li key={step} className="flex gap-2">
             <span className="font-display font-bold text-marquee">{index + 1}</span>
             {step}
@@ -316,18 +339,30 @@ function SoloEntry({
           <IconChat size={17} />
           {tc(startingChat ? 'pages.explore.openingChat' : 'pages.explore.chatNow')}
         </Button>
-        <Link href={`/room/new/setup?stage=${storyId}`} className={buttonClass('secondary', 'lg')}>
-          {t('withFriends')}
-        </Link>
+        {supportsMultiplayer && (
+          <Link
+            href={`/room/new/setup?stage=${storyId}`}
+            className={buttonClass('secondary', 'lg')}
+          >
+            {t('withFriends')}
+          </Link>
+        )}
         {!after && (
           <Button variant="secondary" size="lg" onClick={copyShare}>
             {t(copied ? 'preview.linkCopied' : 'preview.shareLink')}
           </Button>
         )}
-        <Link href={`/create/new?from=${storyId}`} className={buttonClass('ghost', 'lg')}>
-          {t('start.fromThis', { ns: 'studio' })}
-        </Link>
+        {allowRemix && (
+          <Link href={`/create/new?from=${storyId}`} className={buttonClass('ghost', 'lg')}>
+            {t('start.fromThis', { ns: 'studio' })}
+          </Link>
+        )}
       </div>
+      {chatError && (
+        <p role="alert" className="text-caption font-bold text-onair">
+          {t('saga.chatStartError')}
+        </p>
+      )}
       <PlayerName />
     </>
   )

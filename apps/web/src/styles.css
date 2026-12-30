@@ -5,6 +5,10 @@
   font-family: "IBM Plex Sans Thai", var(--font-body);
 }
 
+.font-novel-serif {
+  font-family: "Noto Serif Thai", "IBM Plex Sans Thai", serif;
+}
+
 .saga-text-shadow {
   text-shadow:
     0 2px 14px var(--color-ink),
@@ -16,6 +20,117 @@
   text-shadow:
     0 1px 8px var(--color-ink),
     0 1px 2px var(--color-ink);
+}
+
+/* True Book Light-Novel Paper Themes (derived cleanly from design tokens) */
+.novel-paper-sepia {
+  background-color: var(--color-cream-warm);
+  color: var(--color-ink);
+}
+.novel-paper-charcoal {
+  background-color: var(--color-ink);
+  color: var(--color-cream-warm);
+}
+.novel-paper-white {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* GPU-Only Cinema Camera Choreography (transform/opacity only, zero layout thrash, ZERO bounce!) */
+@keyframes sagaCamNormal {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+}
+@keyframes sagaCamSlowZoom {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1.085);
+  }
+}
+@keyframes sagaCamCloseUp {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(0, -1.2%, 0) scale(1.11);
+  }
+}
+@keyframes sagaCamPanLeft {
+  from {
+    transform: translate3d(2.4%, 0, 0) scale(1.07);
+  }
+  to {
+    transform: translate3d(-2.4%, 0, 0) scale(1.07);
+  }
+}
+@keyframes sagaCamPanRight {
+  from {
+    transform: translate3d(-2.4%, 0, 0) scale(1.07);
+  }
+  to {
+    transform: translate3d(2.4%, 0, 0) scale(1.07);
+  }
+}
+@keyframes sagaCamImpactRecoil {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  18% {
+    transform: translate3d(-10px, -4px, 0) scale(1.06);
+  }
+  38% {
+    transform: translate3d(8px, 3px, 0) scale(1.05);
+  }
+  62% {
+    transform: translate3d(-4px, -2px, 0) scale(1.035);
+  }
+  84% {
+    transform: translate3d(2px, 1px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+}
+@keyframes sagaCamFlashOverlay {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.saga-cam-normal {
+  animation: sagaCamNormal 9s ease-out forwards;
+}
+.saga-cam-slow-zoom {
+  animation: sagaCamSlowZoom 8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.saga-cam-close-up {
+  animation: sagaCamCloseUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.saga-cam-pan-left {
+  animation: sagaCamPanLeft 8s linear forwards;
+}
+.saga-cam-pan-right {
+  animation: sagaCamPanRight 8s linear forwards;
+}
+.saga-cam-shake {
+  animation: sagaCamImpactRecoil 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 1 forwards;
+}
+.saga-cam-flash {
+  animation: sagaCamFlashOverlay 220ms ease-out 1 forwards;
+}
+
+.novel-cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 220px;
 }
 
 /* The in-app "reduce motion" setting must also stop CSS motion, not only motion/react. */

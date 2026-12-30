@@ -18,6 +18,7 @@ import {
   IconFolder,
   IconFriends,
   IconHome,
+  IconPanelLeft,
   IconSpark,
   IconSwipe,
   IconTrophy,
@@ -153,13 +154,9 @@ export function GenreRail({
               aria-label={t(
                 collapsed ? 'pages.explore.expandSidebar' : 'pages.explore.collapseSidebar',
               )}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-pill border border-cream/15 bg-ink-soft/75 px-2.5 font-display text-micro font-bold text-cream-dim transition-colors hover:border-marquee hover:text-cream"
+              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl border border-cream/15 bg-ink-soft/75 text-cream-dim transition-colors hover:border-marquee hover:text-cream"
             >
-              <IconChevron
-                size={14}
-                className={`transition-transform ${collapsed ? '-rotate-90' : 'rotate-90'}`}
-              />
-              {!collapsed && <span>{t('pages.explore.collapseSidebar')}</span>}
+              <IconPanelLeft size={17} collapsed={collapsed} />
             </button>
           </div>
         )}
@@ -223,7 +220,7 @@ export function GenreRail({
           </div>
         ) : (
           <>
-            {/* 1. Daily Check-in Mini-Card (collapses to a sleek 1-line streak pill after claiming) */}
+            {/* 1. Daily Check-in Mini-Card (disappears cleanly once claimed!) */}
             {signedIn && wallet ? (
               wallet.canClaimDaily || checkinToast ? (
                 <button
@@ -248,19 +245,7 @@ export function GenreRail({
                     {t('pages.explore.checkinStreakHint')}
                   </p>
                 </button>
-              ) : (
-                <div className="flex items-center justify-between gap-2 rounded-pill border border-cream/15 bg-ink-soft/60 px-3 py-2 text-caption">
-                  <span className="inline-flex min-w-0 items-center gap-1.5 truncate font-display font-bold text-saved">
-                    <IconCoin size={13} className="shrink-0" />
-                    <span className="truncate">
-                      {t('pages.explore.checkinDone', { count: wallet.checkinStreak })}
-                    </span>
-                  </span>
-                  <span className="shrink-0 font-mono font-bold text-cream tabular-nums">
-                    {wallet.totalBalance}
-                  </span>
-                </div>
-              )
+              ) : null
             ) : (
               <Link
                 href="/inbox"

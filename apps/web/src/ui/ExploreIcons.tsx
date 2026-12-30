@@ -300,6 +300,60 @@ export function IconBolt(props: IconProps) {
   )
 }
 
+export function IconPanelLeft(props: IconProps & { collapsed?: boolean }) {
+  const { collapsed = false, ...rest } = props
+  return (
+    <Base {...rest}>
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <path d="M9 4v16" />
+      {collapsed ? <path d="m13 10 2 2-2 2" /> : <path d="m15 10-2 2 2 2" />}
+    </Base>
+  )
+}
+
+export function IconMenu(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Base>
+  )
+}
+
+export function IconEyeOff(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </Base>
+  )
+}
+
+export function IconBook(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" />
+      <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2V5.5Z" />
+    </Base>
+  )
+}
+
+export function IconPlay(props: IconProps) {
+  return (
+    <Base {...props}>
+      <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none" />
+    </Base>
+  )
+}
+
+export function IconPause(props: IconProps) {
+  return (
+    <Base {...props}>
+      <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+      <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+    </Base>
+  )
+}
+
 export function IconCheck(props: IconProps) {
   return (
     <Base {...props}>

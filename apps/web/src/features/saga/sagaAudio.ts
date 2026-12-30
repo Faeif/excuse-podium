@@ -1,130 +1,49 @@
 import type { SagaBgmMood, SagaSfxTag } from '@ep/contracts'
 
 /**
- * Cinema Ambient Orchestral Soundscape + Layered Foley SFX + TTS Ducking Engine.
- * Uses a procedural stereo Cathedral Hall ConvolverNode reverb, detuned warm low-pass string pads,
- * sub-cello pedal bass, and soft air room tone — ZERO harsh 8-bit/beepy arpeggios.
+ * Cinema Orchestral Audio Engine for Saga Mode:
+ * - Streams real CC0 orchestral `.m4a` loops on demand (zero initial bundle bloat)
+ * - Decodes & caches up to 3 decoded AudioBuffers (LRU eviction for iOS Safari RAM safety)
+ * - Smooth 1.2s equal-power crossfades between moods
+ * - 100% Neural Human TTS playback with real-time playbackRate & smooth BGM ducking
+ *   (ZERO robotic browser speechSynthesis / Siri fallback!)
+ * - Tactile layered foley SFX (sword clash, wood slice, crystal crack, footsteps, heartbeat)
  */
-interface MoodProfile {
-  barSec: number
-  chords: readonly (readonly number[])[]
-  lowpassHz: number
-  timpani: boolean
-  warmthGain: number
+
+const MOOD_AUDIO_URL: Record<SagaBgmMood, string> = {
+  academy: '/audio/saga/bgm-academy.m4a',
+  midnight: '/audio/saga/bgm-midnight.m4a',
+  duel: '/audio/saga/bgm-duel.m4a',
+  tension: '/audio/saga/bgm-tension.m4a',
+  romance: '/audio/saga/bgm-romance.m4a',
+  victory: '/audio/saga/bgm-victory.m4a',
 }
 
-const MOOD_PROFILES: Record<SagaBgmMood, MoodProfile> = {
-  academy: {
-    barSec: 5.2,
-    chords: [
-      [45, 52, 57, 64], // Am9 warm open voicing
-      [41, 48, 53, 60], // Fmaj7
-      [43, 50, 55, 62], // G6
-      [40, 47, 52, 59], // Em7
-    ],
-    lowpassHz: 560,
-    timpani: false,
-    warmthGain: 0.14,
-  },
-  midnight: {
-    barSec: 6.4,
-    chords: [
-      [38, 45, 50, 57], // Dm9 deep nocturnal
-      [36, 43, 48, 55], // Csus2
-      [34, 41, 46, 53], // Bbmaj7
-      [33, 40, 45, 52], // A5
-    ],
-    lowpassHz: 420,
-    timpani: false,
-    warmthGain: 0.13,
-  },
-  duel: {
-    barSec: 3.4,
-    chords: [
-      [33, 40, 45, 52], // A minor power
-      [31, 38, 43, 50], // G5
-      [29, 36, 41, 48], // F5
-      [28, 35, 40, 47], // E5
-    ],
-    lowpassHz: 780,
-    timpani: true,
-    warmthGain: 0.16,
-  },
-  tension: {
-    barSec: 4.4,
-    chords: [
-      [35, 42, 47, 53], // Bm(b5)
-      [34, 41, 46, 52], // Bb dim tension
-      [33, 40, 45, 51], // A dim
-      [32, 39, 44, 50], // G# dim
-    ],
-    lowpassHz: 520,
-    timpani: true,
-    warmthGain: 0.14,
-  },
-  romance: {
-    barSec: 5.8,
-    chords: [
-      [41, 48, 53, 57], // Fmaj7
-      [43, 50, 55, 59], // G6
-      [40, 47, 52, 55], // Em7
-      [45, 52, 57, 60], // Am7
-    ],
-    lowpassHz: 490,
-    timpani: false,
-    warmthGain: 0.13,
-  },
-  victory: {
-    barSec: 4.6,
-    chords: [
-      [36, 43, 48, 55], // Cmaj9
-      [41, 48, 53, 60], // Fmaj9
-      [43, 50, 55, 62], // Gsus4
-      [48, 55, 60, 64], // C triumphant
-    ],
-    lowpassHz: 720,
-    timpani: true,
-    warmthGain: 0.15,
-  },
-}
+const MAX_DECODED_BUFFERS = 3
+const CROSSFADE_SEC = 1.2
 
-function midiToHz(midi: number): number {
-  return 440 * 2 ** ((midi - 69) / 12)
-}
-
-function createHallImpulse(ctx: AudioContext, durationSec = 2.4): AudioBuffer {
-  const rate = ctx.sampleRate
-  const length = Math.floor(rate * durationSec)
-  const buf = ctx.createBuffer(2, length, rate)
-  for (let ch = 0; ch < 2; ch++) {
-    const data = buf.getChannelData(ch)
-    let lp = 0
-    for (let i = 0; i < length; i++) {
-      const t = i / length
-      const decay = (1 - t) ** 2.6
-      const white = Math.random() * 2 - 1
-      // One-pole lowpass inside impulse so reverb tail is velvety dark, never metallic
-      lp = lp * 0.78 + white * 0.22
-      data[i] = lp * decay
-    }
-  }
-  return buf
+interface ActiveTrack {
+  mood: SagaBgmMood
+  source: AudioBufferSourceNode
+  gain: GainNode
 }
 
 class SagaAudioEngine {
   private ctx: AudioContext | null = null
   private bgmMaster: GainNode | null = null
-  private bgmReverb: ConvolverNode | null = null
   private sfxMaster: GainNode | null = null
-  private airNode: AudioBufferSourceNode | null = null
-  private currentMood: SagaBgmMood | null = null
-  private timer: number | null = null
-  private barIndex = 0
+  private decodedCache = new Map<SagaBgmMood, AudioBuffer>()
+  private inflightLoads = new Map<SagaBgmMood, Promise<AudioBuffer | null>>()
+  private activeTrack: ActiveTrack | null = null
+  private targetMood: SagaBgmMood | null = null
+  private loadSeq = 0
+
   private bgmVolume = 0.45
   private sfxVolume = 0.75
   private muted = false
   private ducked = false
   private ttsAudio: HTMLAudioElement | null = null
+  private voiceSpeed = 1.0
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null
@@ -138,25 +57,9 @@ class SagaAudioEngine {
 
       this.bgmMaster = ctx.createGain()
       this.sfxMaster = ctx.createGain()
-      this.bgmReverb = ctx.createConvolver()
-      this.bgmReverb.buffer = createHallImpulse(ctx, 2.5)
-
-      const wet = ctx.createGain()
-      wet.gain.value = 0.58
-      const dry = ctx.createGain()
-      dry.gain.value = 0.52
-
-      this.bgmMaster.connect(dry)
-      dry.connect(ctx.destination)
-      this.bgmMaster.connect(this.bgmReverb)
-      this.bgmReverb.connect(wet)
-      wet.connect(ctx.destination)
-
+      this.bgmMaster.connect(ctx.destination)
       this.sfxMaster.connect(ctx.destination)
-      this.sfxMaster.connect(this.bgmReverb)
-
       this.applyMasterGains(0.05)
-      this.startAirBed(ctx)
     }
     if (this.ctx.state === 'suspended') {
       void this.ctx.resume().catch(() => {})
@@ -164,46 +67,19 @@ class SagaAudioEngine {
     return this.ctx
   }
 
-  private startAirBed(ctx: AudioContext): void {
-    if (this.airNode || !this.bgmMaster) return
-    const len = ctx.sampleRate * 4
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate)
-    const ch = buf.getChannelData(0)
-    let b0 = 0
-    let b1 = 0
-    for (let i = 0; i < len; i++) {
-      const w = Math.random() * 2 - 1
-      b0 = 0.995 * b0 + w * 0.05
-      b1 = 0.98 * b1 + b0 * 0.08
-      ch[i] = b1
-    }
-    const src = ctx.createBufferSource()
-    src.buffer = buf
-    src.loop = true
-    const lp = ctx.createBiquadFilter()
-    lp.type = 'lowpass'
-    lp.frequency.value = 260
-    const gain = ctx.createGain()
-    gain.gain.value = 0.14
-    src.connect(lp)
-    lp.connect(gain)
-    gain.connect(this.bgmMaster)
-    src.start()
-    this.airNode = src
-  }
-
-  private applyMasterGains(tc = 0.18): void {
+  private applyMasterGains(tc = 0.16): void {
     if (!this.ctx || !this.bgmMaster || !this.sfxMaster) return
     const now = this.ctx.currentTime
-    const duckFactor = this.ducked ? 0.35 : 1
+    const duckFactor = this.ducked ? 0.28 : 1
     this.bgmMaster.gain.setTargetAtTime(
-      this.muted ? 0 : this.bgmVolume * 0.34 * duckFactor,
+      this.muted ? 0 : this.bgmVolume * 0.62 * duckFactor,
       now,
       tc,
     )
-    this.sfxMaster.gain.setTargetAtTime(this.muted ? 0 : this.sfxVolume * 0.45, now, 0.08)
+    this.sfxMaster.gain.setTargetAtTime(this.muted ? 0 : this.sfxVolume * 0.55, now, 0.08)
   }
 
+  /** Call synchronously inside a user tap/click handler to satisfy iOS Safari AudioContext rules. */
   unlock(): void {
     this.ensureContext()
   }
@@ -218,147 +94,126 @@ class SagaAudioEngine {
     this.bgmVolume = Math.max(0, Math.min(1, bgm))
     this.sfxVolume = Math.max(0, Math.min(1, sfx))
     this.muted = muted
-    this.applyMasterGains(0.15)
+    this.applyMasterGains(0.14)
+  }
+
+  setVoiceSpeed(speed: number): void {
+    this.voiceSpeed = Math.max(0.8, Math.min(1.35, speed))
+    if (this.ttsAudio) {
+      this.ttsAudio.playbackRate = this.voiceSpeed
+    }
+  }
+
+  private async loadMoodBuffer(ctx: AudioContext, mood: SagaBgmMood): Promise<AudioBuffer | null> {
+    const cached = this.decodedCache.get(mood)
+    if (cached) {
+      // Refresh LRU recency
+      this.decodedCache.delete(mood)
+      this.decodedCache.set(mood, cached)
+      return cached
+    }
+    const existing = this.inflightLoads.get(mood)
+    if (existing) return existing
+
+    const job = (async (): Promise<AudioBuffer | null> => {
+      try {
+        const res = await fetch(MOOD_AUDIO_URL[mood])
+        if (!res.ok) return null
+        const raw = await res.arrayBuffer()
+        const decoded = await ctx.decodeAudioData(raw.slice(0))
+        if (this.decodedCache.size >= MAX_DECODED_BUFFERS) {
+          const oldest = this.decodedCache.keys().next().value
+          if (oldest && oldest !== this.activeTrack?.mood) {
+            this.decodedCache.delete(oldest)
+          }
+        }
+        this.decodedCache.set(mood, decoded)
+        return decoded
+      } catch {
+        return null
+      } finally {
+        this.inflightLoads.delete(mood)
+      }
+    })()
+
+    this.inflightLoads.set(mood, job)
+    return job
   }
 
   setMood(mood: SagaBgmMood): void {
-    if (this.currentMood === mood && this.timer !== null) return
-    this.currentMood = mood
-    if (this.timer !== null) {
-      window.clearInterval(this.timer)
-      this.timer = null
-    }
+    if (this.targetMood === mood && this.activeTrack?.mood === mood) return
+    this.targetMood = mood
     const ctx = this.ensureContext()
-    if (!ctx) return
-    const profile = MOOD_PROFILES[mood]
-    this.barIndex = 0
-    this.playBar(profile)
-    this.timer = window.setInterval(() => this.playBar(profile), Math.round(profile.barSec * 1000))
+    if (!ctx || !this.bgmMaster) return
+    const seq = ++this.loadSeq
+
+    void this.loadMoodBuffer(ctx, mood).then((buffer) => {
+      if (!buffer || seq !== this.loadSeq || this.targetMood !== mood) return
+      if (!this.ctx || !this.bgmMaster) return
+      const now = this.ctx.currentTime
+
+      // Fade out previous track cleanly
+      const prev = this.activeTrack
+      if (prev) {
+        try {
+          prev.gain.gain.cancelScheduledValues(now)
+          prev.gain.gain.setValueAtTime(Math.max(0.0001, prev.gain.gain.value), now)
+          prev.gain.gain.linearRampToValueAtTime(0.0001, now + CROSSFADE_SEC)
+          prev.source.stop(now + CROSSFADE_SEC + 0.08)
+        } catch {
+          // ignore already-stopped source
+        }
+      }
+
+      // Crossfade in the new orchestral loop
+      const source = this.ctx.createBufferSource()
+      source.buffer = buffer
+      source.loop = true
+      const gain = this.ctx.createGain()
+      gain.gain.setValueAtTime(0.0001, now)
+      gain.gain.linearRampToValueAtTime(1.0, now + CROSSFADE_SEC)
+      source.connect(gain)
+      gain.connect(this.bgmMaster)
+      source.start(now)
+      this.activeTrack = { mood, source, gain }
+    })
   }
 
   stop(): void {
-    if (this.timer !== null) {
-      window.clearInterval(this.timer)
-      this.timer = null
-    }
-    this.currentMood = null
-    this.stopVoice()
-  }
-
-  private playBar(profile: MoodProfile): void {
-    const ctx = this.ctx
-    const out = this.bgmMaster
-    if (!ctx || !out || ctx.state !== 'running' || this.muted || this.bgmVolume <= 0.01) return
-
-    const now = ctx.currentTime
-    const chord = profile.chords[this.barIndex % profile.chords.length]
-    this.barIndex += 1
-    if (!chord) return
-
-    const dur = profile.barSec * 1.28
-
-    // 1. Lush Detuned Warm String Ensemble (pure triangle + sine, velvety low-pass swell)
-    for (let idx = 0; idx < chord.length; idx++) {
-      const midi = chord[idx]
-      if (midi === undefined) continue
-      const freq = midiToHz(midi)
-      for (const detuneCents of [-6, 6]) {
-        const osc = ctx.createOscillator()
-        const filter = ctx.createBiquadFilter()
-        const gain = ctx.createGain()
-        osc.type = idx === 0 ? 'sine' : 'triangle'
-        osc.frequency.value = freq
-        osc.detune.value = detuneCents
-        filter.type = 'lowpass'
-        filter.Q.value = 0.7
-        filter.frequency.setValueAtTime(profile.lowpassHz * 0.65, now)
-        filter.frequency.linearRampToValueAtTime(profile.lowpassHz * 1.15, now + dur * 0.45)
-        filter.frequency.linearRampToValueAtTime(profile.lowpassHz * 0.7, now + dur)
-
-        const voicePeak = profile.warmthGain / chord.length
-        gain.gain.setValueAtTime(0.0001, now)
-        gain.gain.linearRampToValueAtTime(voicePeak, now + 1.15)
-        gain.gain.setValueAtTime(voicePeak * 0.9, now + dur * 0.65)
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur)
-
-        osc.connect(filter)
-        filter.connect(gain)
-        gain.connect(out)
-        osc.start(now)
-        osc.stop(now + dur + 0.08)
-      }
-    }
-
-    // 2. Deep Cello Sub-Pedal (1 octave below chord root for cinematic weight)
-    const rootMidi = chord[0]
-    if (rootMidi !== undefined) {
-      const cello = ctx.createOscillator()
-      const cGain = ctx.createGain()
-      cello.type = 'sine'
-      cello.frequency.value = midiToHz(Math.max(24, rootMidi - 12))
-      cGain.gain.setValueAtTime(0.0001, now)
-      cGain.gain.linearRampToValueAtTime(0.16, now + 0.9)
-      cGain.gain.exponentialRampToValueAtTime(0.0001, now + dur)
-      cello.connect(cGain)
-      cGain.connect(out)
-      cello.start(now)
-      cello.stop(now + dur + 0.08)
-    }
-
-    // 3. Distant Orchestral Timpani Swell for Duel / Tension / Victory (deep boom, never beepy)
-    if (profile.timpani) {
-      for (const offsetFrac of [0, 0.5]) {
-        const t0 = now + profile.barSec * offsetFrac
-        const drum = ctx.createOscillator()
-        const dGain = ctx.createGain()
-        drum.type = 'sine'
-        drum.frequency.setValueAtTime(64, t0)
-        drum.frequency.exponentialRampToValueAtTime(34, t0 + 0.35)
-        dGain.gain.setValueAtTime(0.0001, t0)
-        dGain.gain.linearRampToValueAtTime(0.22, t0 + 0.025)
-        dGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.48)
-        drum.connect(dGain)
-        dGain.connect(out)
-        drum.start(t0)
-        drum.stop(t0 + 0.52)
-      }
-    }
-  }
-
-  /** Plays a pre-fetched MP3 ObjectURL or falls back to native Web Speech synthesis, smoothly ducking BGM. */
-  playVoice(url: string | null, fallbackText?: string, locale: 'th' | 'en' = 'th'): void {
-    this.stopVoice()
-    if (this.muted) return
-    if (url) {
-      const audio = new Audio(url)
-      audio.volume = Math.min(1, Math.max(0.35, this.sfxVolume + 0.15))
-      this.ttsAudio = audio
-      this.setDucked(true)
-      const finish = () => {
-        if (this.ttsAudio === audio) {
-          this.ttsAudio = null
-          this.setDucked(false)
-        }
-      }
-      audio.onended = finish
-      audio.onerror = finish
-      void audio.play().catch(finish)
-      return
-    }
-    if (fallbackText && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    this.loadSeq += 1
+    this.targetMood = null
+    if (this.activeTrack && this.ctx) {
       try {
-        const utter = new SpeechSynthesisUtterance(fallbackText)
-        utter.lang = locale === 'th' ? 'th-TH' : 'en-US'
-        utter.rate = 1.02
-        utter.volume = Math.min(1, this.sfxVolume + 0.1)
-        this.setDucked(true)
-        utter.onend = () => this.setDucked(false)
-        utter.onerror = () => this.setDucked(false)
-        window.speechSynthesis.speak(utter)
+        this.activeTrack.source.stop()
       } catch {
+        // ignore
+      }
+      this.activeTrack = null
+    }
+    this.stopVoice()
+  }
+
+  /**
+   * Plays a neural TTS audio clip URL while smoothly ducking orchestral BGM.
+   * NEVER falls back to robotic OS speechSynthesis (silent cleanly if URL is null).
+   */
+  playVoice(url: string | null, speed = this.voiceSpeed): void {
+    this.stopVoice()
+    if (this.muted || !url) return
+    const audio = new Audio(url)
+    audio.volume = Math.min(1, Math.max(0.4, this.sfxVolume + 0.15))
+    audio.playbackRate = Math.max(0.8, Math.min(1.35, speed))
+    this.ttsAudio = audio
+    this.setDucked(true)
+    const finish = () => {
+      if (this.ttsAudio === audio) {
+        this.ttsAudio = null
         this.setDucked(false)
       }
     }
+    audio.onended = finish
+    audio.onerror = finish
+    void audio.play().catch(finish)
   }
 
   stopVoice(): void {
@@ -366,13 +221,6 @@ class SagaAudioEngine {
       this.ttsAudio.pause()
       this.ttsAudio.currentTime = 0
       this.ttsAudio = null
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel()
-      } catch {
-        // ignore
-      }
     }
     this.setDucked(false)
   }
@@ -412,30 +260,30 @@ class SagaAudioEngine {
 
     switch (tag) {
       case 'sword_clash': {
-        burstNoise(0.24, 'bandpass', 2400, 3.2, 0.38)
+        burstNoise(0.24, 'bandpass', 2400, 3.2, 0.36)
         for (const freq of [1380, 2110]) {
           const osc = ctx.createOscillator()
           const g = ctx.createGain()
           osc.type = 'triangle'
           osc.frequency.setValueAtTime(freq, now)
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.88, now + 0.48)
-          g.gain.setValueAtTime(0.16, now)
-          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.5)
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.88, now + 0.45)
+          g.gain.setValueAtTime(0.14, now)
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.48)
           osc.connect(g)
           g.connect(out)
           osc.start(now)
-          osc.stop(now + 0.52)
+          osc.stop(now + 0.5)
         }
         break
       }
       case 'wood_slice': {
-        burstNoise(0.14, 'bandpass', 820, 1.5, 0.45)
+        burstNoise(0.14, 'bandpass', 820, 1.5, 0.42)
         const thud = ctx.createOscillator()
         const g = ctx.createGain()
         thud.type = 'sine'
         thud.frequency.setValueAtTime(140, now)
         thud.frequency.exponentialRampToValueAtTime(42, now + 0.16)
-        g.gain.setValueAtTime(0.32, now)
+        g.gain.setValueAtTime(0.3, now)
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.18)
         thud.connect(g)
         g.connect(out)
@@ -444,14 +292,14 @@ class SagaAudioEngine {
         break
       }
       case 'crystal_crack': {
-        burstNoise(0.32, 'highpass', 3200, 1.2, 0.32)
+        burstNoise(0.32, 'highpass', 3200, 1.2, 0.3)
         for (const [idx, freq] of [1560, 2090, 2630].entries()) {
           const osc = ctx.createOscillator()
           const g = ctx.createGain()
           osc.type = 'sine'
           osc.frequency.value = freq
           g.gain.setValueAtTime(0.0001, now + idx * 0.03)
-          g.gain.linearRampToValueAtTime(0.1, now + idx * 0.03 + 0.015)
+          g.gain.linearRampToValueAtTime(0.09, now + idx * 0.03 + 0.015)
           g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.03 + 0.42)
           osc.connect(g)
           g.connect(out)
@@ -461,15 +309,15 @@ class SagaAudioEngine {
         break
       }
       case 'footsteps': {
-        burstNoise(0.1, 'lowpass', 280, 1.0, 0.24)
+        burstNoise(0.1, 'lowpass', 280, 1.0, 0.22)
         break
       }
       case 'gasp': {
-        burstNoise(0.24, 'bandpass', 1200, 2.2, 0.2)
+        burstNoise(0.24, 'bandpass', 1200, 2.2, 0.18)
         break
       }
       case 'crowd_murmur': {
-        burstNoise(0.55, 'bandpass', 480, 1.0, 0.16)
+        burstNoise(0.55, 'bandpass', 480, 1.0, 0.15)
         break
       }
       case 'magic_pulse': {
@@ -479,7 +327,7 @@ class SagaAudioEngine {
         osc.frequency.setValueAtTime(160, now)
         osc.frequency.exponentialRampToValueAtTime(420, now + 0.48)
         g.gain.setValueAtTime(0.0001, now)
-        g.gain.linearRampToValueAtTime(0.18, now + 0.12)
+        g.gain.linearRampToValueAtTime(0.16, now + 0.12)
         g.gain.exponentialRampToValueAtTime(0.0008, now + 0.56)
         osc.connect(g)
         g.connect(out)
@@ -494,7 +342,7 @@ class SagaAudioEngine {
           osc.type = 'sine'
           osc.frequency.setValueAtTime(66, now + offset)
           osc.frequency.exponentialRampToValueAtTime(34, now + offset + 0.16)
-          g.gain.setValueAtTime(0.32, now + offset)
+          g.gain.setValueAtTime(0.3, now + offset)
           g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.19)
           osc.connect(g)
           g.connect(out)

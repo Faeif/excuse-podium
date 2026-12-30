@@ -118,5 +118,53 @@
     "lufsTarget": -16,
     "license": "CC0-1.0",
     "source": "excuse-podium-procedural-synth"
+  },
+  "audio.bgm.saga-academy": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-academy.m4a",
+    "durationMs": 50000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-orchestral"
+  },
+  "audio.bgm.saga-midnight": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-midnight.m4a",
+    "durationMs": 50000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-orchestral"
+  },
+  "audio.bgm.saga-duel": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-duel.m4a",
+    "durationMs": 50000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-orchestral"
+  },
+  "audio.bgm.saga-tension": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-tension.m4a",
+    "durationMs": 50000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-orchestral"
+  },
+  "audio.bgm.saga-romance": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-romance.m4a",
+    "durationMs": 50000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-orchestral"
+  },
+  "audio.bgm.saga-victory": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-victory.m4a",
+    "durationMs": 30960,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-orchestral"
   }
 }

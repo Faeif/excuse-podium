@@ -667,19 +667,19 @@
     "thoughtTag": "Inner Thought",
     "tiers": {
       "spark": {
-        "name": "GPT-6 Luna",
+        "name": "GPT",
         "provider": "OpenAI",
         "cost": "2 Coins/turn",
-        "desc": "Ultra-fast, snappy pacing & lightweight (free guest preview)"
+        "desc": "Ultra-fast, snappy pacing & lightweight"
       },
       "aurora": {
-        "name": "Gemini 3.8 Flash",
+        "name": "Gemini",
         "provider": "Google",
         "cost": "5 Coins/turn",
         "desc": "Recommended · Crisp light-novel prose & tight 60-node continuity"
       },
       "stella": {
-        "name": "Claude Sonnet 5.6",
+        "name": "Claude",
         "provider": "Anthropic",
         "cost": "10 Coins/turn",
         "desc": "Peak literary craft, emotional subtext & dramatic twists"
@@ -710,6 +710,60 @@
     "sfxVolume": "SFX",
     "endingReached": "Ending Unlocked!",
     "forkToReplay": "Fork Timeline for Another Ending",
-    "notEnoughCoins": "Not enough coins for this tier — switch to Spark or top up"
+    "notEnoughCoins": "Not enough coins for this tier — switch to GPT or top up",
+    "menuButton": "Menu",
+    "drawerTitle": "Play Settings & Story",
+    "routePickerTitle": "Where would you like to begin?",
+    "routePickerSubtitle": "Pick an opening route to launch the saga with full orchestral audio",
+    "routeStartCta": "Start This Route",
+    "streamingProgress": "Staging scene · +{{count}} frames ready",
+    "streamingFirst": "Director writing next scene…",
+    "streamingCanTap": "Tap ahead while beats stream",
+    "voiceSpeed": "Voice Speed",
+    "voiceStyle": "Voice Style",
+    "voiceStyles": {
+      "natural": "Natural",
+      "soft": "Soft / Whisper",
+      "dramatic": "Dramatic",
+      "anime": "Expressive"
+    },
+    "typewriterSpeed": "Text Reveal",
+    "typewriterInstant": "Instant",
+    "typewriterNormal": "Normal",
+    "typewriterFast": "Fast",
+    "novelTheme": "Book Paper",
+    "novelThemes": {
+      "sepia": "Warm Sepia",
+      "charcoal": "Night Charcoal",
+      "white": "Paper White"
+    },
+    "novelFont": "Typography",
+    "novelFontSans": "Clean Sans",
+    "novelFontSerif": "Print Serif",
+    "novelChapter": "Chapter {{num}}",
+    "clipPreviewLabel": "Live Clip Preview",
+    "clipSetCover": "Set Frame as Cover",
+    "clipCoverBadge": "Cover",
+    "clipPresetLast10": "Last 10",
+    "clipPresetLast20": "Last 20",
+    "clipPresetCurrent": "Current Scene",
+    "clipPlay": "Play Preview",
+    "clipPause": "Pause",
+    "commandsLabel": "/ Commands",
+    "skipCutscene": "Skip Cutscene",
+    "signInGateTitle": "Sign in free to decide what happens next!",
+    "signInGateBody": "Your opening progress and choice are ready. Sign in free to claim starter coins and let the live AI Director unfold the saga.",
+    "signInGateCta": "Sign in free & continue",
+    "outOfCoinsTitle": "Out of coins for this turn",
+    "outOfCoinsBody": "Top up coins or claim your daily check-in to continue seamlessly from this exact frame.",
+    "outOfCoinsTopup": "Open Coin Shop / Pass",
+    "outOfCoinsSwitchFast": "Switch to GPT (2 coins/turn)",
+    "outOfCoinsClaimDaily": "Claim Daily Free Coins",
+    "howToSaga": [
+      "Pick an opening route and experience the cinematic orchestral intro",
+      "Choose options, write freely, or trigger / slash commands at any moment",
+      "Unlock 60 story events, collect CG plates, and publish highlight clips"
+    ],
+    "chatStartError": "Could not open chat right now. Please try again."
   }
 }

@@ -200,6 +200,7 @@ const CatalogVisualExtras = {
   hasSaga: z.boolean().optional(),
   eventNodeCount: z.number().int().min(1).max(90).optional(),
   coverTypography: SagaCoverTypography.optional(),
+  allowRemix: z.boolean().optional(),
 }
 
 export const PublicCatalogEpisode = CatalogEpisodeBase.extend({
