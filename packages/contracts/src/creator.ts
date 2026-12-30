@@ -1,16 +1,39 @@
 import { z } from 'zod'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
+import { HandleSchema } from './social.ts'
 import { CreatorFrame, ListedStory } from './storyListing.ts'
 
 export const CREATOR_LIMITS = { name: 24, greeting: 120, about: 160 } as const
+
+const SafeExternalUrl = z
+  .string()
+  .trim()
+  .url()
+  .max(200)
+  .refine((u) => /^https?:\/\//i.test(u), { message: 'must be http(s) URL' })
+
+export const CreatorLinks = z
+  .object({
+    x: SafeExternalUrl.optional(),
+    youtube: SafeExternalUrl.optional(),
+    website: SafeExternalUrl.optional(),
+  })
+  .strict()
+export type CreatorLinks = z.infer<typeof CreatorLinks>
+
+const ImageAssetId = z.string().regex(/^cas\.(avatar|banner)\.[a-f0-9]{32}$/)
 
 /** What somebody chooses to be known by. Never filled in from their account. */
 export const CreatorProfile = z
   .object({
     name: cleanSingleLineText(2, CREATOR_LIMITS.name),
-    /** A character of the game: nobody's own photo ends up here. */
+    /** Optional unique @handle (case-insensitive, 3-24 lowercase alphanumeric + underscore). */
+    handle: HandleSchema.nullable().optional(),
+    /** A character of the game: nobody's own photo ends up here unless uploaded via avatarAssetId. */
     face: z.string().regex(/^(?:avatar|cast|character)(?:\.[a-z0-9-]+)+$/),
+    avatarAssetId: ImageAssetId.nullable().optional(),
+    bannerAssetId: ImageAssetId.nullable().optional(),
     greeting: cleanSingleLineText(2, CREATOR_LIMITS.greeting),
     about: cleanSingleLineText(0, CREATOR_LIMITS.about).default(''),
     /** The place behind them on their page. Without one it is that of their first story. */
@@ -20,6 +43,8 @@ export const CreatorProfile = z
     frame: CreatorFrame.default('marquee'),
     /** The story shown first. */
     pinned: z.uuid().nullable().default(null),
+    links: CreatorLinks.optional(),
+    showLikes: z.boolean().optional(),
   })
   .strict()
 export type CreatorProfile = z.infer<typeof CreatorProfile>

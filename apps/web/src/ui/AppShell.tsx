@@ -1,7 +1,8 @@
 import { assetUrl } from '@ep/assets'
+import type { NotificationItem } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { motion } from 'motion/react'
-import { createContext, type ReactNode, useState } from 'react'
+import { createContext, type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
 import { setAppLocale } from '../app/i18n.ts'
@@ -12,10 +13,12 @@ import { PwaBanners } from '../components/PwaBanners.tsx'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { PhoneBottomNav } from '../features/phone-hub/PhoneBottomNav.tsx'
 import { useLiveTalkEnabled } from '../features/room-setup/useLiveTalkEnabled.ts'
+import { fetchNotifications, markNotificationsRead } from '../features/social/socialApi.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { findStoredRoomBearerToken } from '../lib/voiceClone.ts'
 import { useCoinWallet } from '../voice/useCoinWallet.ts'
 import { BrandLogo } from './BrandLogo.tsx'
+import { IconBell } from './ExploreIcons.tsx'
 import { JoinRoomModal } from './JoinRoomModal.tsx'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 import { Sticker } from './Sticker.tsx'
@@ -24,6 +27,7 @@ export const InsideAppShell = createContext(false)
 
 const NAV_ITEMS = [
   { href: '/episodes', labelKey: 'nav.episodes' },
+  { href: '/feed', labelKey: 'social.nav.feed' },
   { href: '/create', labelKey: 'nav.create' },
   { href: '/settings', labelKey: 'nav.settings' },
 ] as const
@@ -61,8 +65,41 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { data: session, isPending: sessionPending } = useSession()
   const [storedRoomToken] = useState(findStoredRoomBearerToken)
   const [joinOpen, setJoinOpen] = useState(false)
+  const [notifOpen, setNotifOpen] = useState(false)
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const [notifications, setNotifications] = useState<NotificationItem[]>([])
+  const [unreadCount, setUnreadCount] = useState(0)
+  const [avatarFailed, setAvatarFailed] = useState(false)
   const showNav = hasShellNav(location)
   const isMobileFullscreenInbox = location === '/inbox'
+
+  useEffect(() => {
+    if (!showNav || !session?.user) {
+      setNotifications([])
+      setUnreadCount(0)
+      return
+    }
+    let active = true
+    fetchNotifications()
+      .then((res) => {
+        if (!active || !res) return
+        setNotifications(res.notifications)
+        setUnreadCount(res.unreadCount)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [showNav, session?.user])
+
+  // Close header dropdowns on route change.
+  const routeKey = location
+  useEffect(() => {
+    if (routeKey) {
+      setNotifOpen(false)
+      setUserMenuOpen(false)
+    }
+  }, [routeKey])
   const billing = useCoinWallet({
     enabled: showNav,
     playerToken: storedRoomToken,
@@ -170,21 +207,130 @@ export function AppShell({ children }: { children: ReactNode }) {
               <div className="hidden sm:inline-flex">
                 <LanguageSwitcher compact />
               </div>
-              <div className="flex min-w-11 shrink-0 justify-end">
+              <div className="relative flex min-w-11 shrink-0 items-center justify-end gap-1.5">
+                {session?.user && (
+                  <div className="relative">
+                    <button
+                      type="button"
+                      aria-label={t('social.nav.notifications')}
+                      aria-expanded={notifOpen}
+                      onClick={() => {
+                        setUserMenuOpen(false)
+                        setNotifOpen((open) => {
+                          if (!open && unreadCount > 0) {
+                            void markNotificationsRead()
+                            setUnreadCount(0)
+                          }
+                          return !open
+                        })
+                      }}
+                      className="relative flex size-10 cursor-pointer items-center justify-center rounded-pill border-2 border-ink-soft bg-ink-soft text-cream-dim transition-colors hover:border-marquee hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
+                    >
+                      <IconBell size={17} />
+                      {unreadCount > 0 && (
+                        <span className="absolute top-1.5 right-1.5 size-2.5 rounded-pill bg-onair ring-2 ring-ink" />
+                      )}
+                    </button>
+                    {notifOpen && (
+                      <div className="absolute top-12 right-0 z-50 flex w-80 max-w-[90vw] flex-col gap-2 rounded-card border-2 border-cream/20 bg-ink-soft p-3 shadow-offset-onair">
+                        <div className="flex items-center justify-between border-b border-cream/10 pb-2">
+                          <strong className="font-display text-caption font-black text-cream">
+                            {t('social.nav.notifications')}
+                          </strong>
+                        </div>
+                        {notifications.length === 0 ? (
+                          <p className="py-4 text-center text-caption text-cream-dim">
+                            {t('social.nav.noNotifications')}
+                          </p>
+                        ) : (
+                          <ul className="flex max-h-72 flex-col gap-1.5 overflow-y-auto [scrollbar-width:thin]">
+                            {notifications.slice(0, 12).map((item) => (
+                              <li key={item.id}>
+                                <Link
+                                  href={item.targetUrl}
+                                  onClick={() => setNotifOpen(false)}
+                                  className="block rounded-lg border border-cream/10 bg-ink p-2.5 text-caption transition-colors hover:border-marquee"
+                                >
+                                  <span className="font-display font-bold text-marquee">
+                                    {item.actorName}
+                                  </span>{' '}
+                                  <span className="text-cream-dim">
+                                    {t(`social.notif.${item.kind}`)}
+                                  </span>
+                                  {item.preview && (
+                                    <p className="mt-0.5 line-clamp-1 text-micro text-cream/80">
+                                      {item.preview}
+                                    </p>
+                                  )}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {session?.user ? (
-                  <Link
-                    href="/settings"
-                    className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-pill font-display text-caption font-bold text-cream focus-visible:outline-3 focus-visible:outline-cream xl:pl-2"
-                  >
-                    <span className="hidden max-w-24 truncate xl:inline">
-                      {session.user.name || t('roles.host')}
-                    </span>
-                    <img
-                      src={session.user.image || assetUrl('avatar.f1-creator', 256)}
-                      alt={t('nav.hostProfileAlt')}
-                      className="size-10 rounded-pill border-2 border-marquee object-cover"
-                    />
-                  </Link>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      aria-expanded={userMenuOpen}
+                      onClick={() => {
+                        setNotifOpen(false)
+                        setUserMenuOpen((open) => !open)
+                      }}
+                      className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-pill font-display text-caption font-bold text-cream focus-visible:outline-3 focus-visible:outline-cream xl:pl-2"
+                    >
+                      <span className="hidden max-w-24 truncate xl:inline">
+                        {session.user.name || t('roles.host')}
+                      </span>
+                      <img
+                        src={
+                          !avatarFailed && session.user.image
+                            ? session.user.image
+                            : assetUrl('avatar.f1-creator', 256)
+                        }
+                        referrerPolicy="no-referrer"
+                        onError={() => setAvatarFailed(true)}
+                        alt={t('nav.hostProfileAlt')}
+                        className="size-10 rounded-pill border-2 border-marquee object-cover"
+                      />
+                    </button>
+                    {userMenuOpen && (
+                      <div className="absolute top-12 right-0 z-50 flex min-w-48 flex-col gap-1 rounded-card border-2 border-cream/20 bg-ink-soft p-1.5 shadow-offset-onair">
+                        <Link
+                          href="/me"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="rounded-lg px-3 py-2 font-display text-caption font-bold text-cream hover:bg-marquee hover:text-ink"
+                        >
+                          {t('social.nav.myProfile')}
+                        </Link>
+                        <Link
+                          href="/feed"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="rounded-lg px-3 py-2 font-display text-caption font-bold text-cream hover:bg-cream/10"
+                        >
+                          {t('social.nav.feed')}
+                        </Link>
+                        <Link
+                          href="/episodes/mine"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="rounded-lg px-3 py-2 font-display text-caption font-bold text-cream hover:bg-cream/10"
+                        >
+                          {t('social.nav.myWorks')}
+                        </Link>
+                        <Link
+                          href="/settings"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="rounded-lg px-3 py-2 font-display text-caption font-bold text-cream-dim hover:bg-cream/10 hover:text-cream"
+                        >
+                          {t('nav.settings')}
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 ) : sessionPending ? (
                   <span
                     aria-hidden="true"

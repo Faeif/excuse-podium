@@ -15,6 +15,7 @@ import { Pill } from '../../ui/Pill.tsx'
 import { stockShelf } from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
 import { CatalogStandingBar, StandingBar } from '../creators/StandingBar.tsx'
+import { CommentSection } from '../social/CommentSection.tsx'
 import { createChallenge } from './extrasApi.ts'
 import { Face } from './phone/PhoneApps.tsx'
 import { ShareDialog } from './ShareDialog.tsx'
@@ -207,12 +208,17 @@ export function SoloEnding({
         </p>
       )}
       {!isDraft && (
-        <div className="w-full max-w-2xl text-left empty:hidden">
+        <div className="flex w-full max-w-2xl flex-col gap-4 text-left empty:hidden">
           {home.startsWith('/s/') ? (
             <StandingBar slug={storyId} />
           ) : (
             <CatalogStandingBar story={storyId} here={home} />
           )}
+          <CommentSection
+            targetKind={home.startsWith('/s/') ? 'story' : 'catalog'}
+            targetId={storyId}
+            compact
+          />
         </div>
       )}
       {shared && isSharing && <ShareDialog line={shared} onClose={() => setSharing(false)} />}

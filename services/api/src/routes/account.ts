@@ -198,6 +198,32 @@ export async function deleteAllUserAccountData(
     if (await tableExists(client, 'public.character_messages')) {
       await client.query('DELETE FROM character_messages WHERE user_id = $1', [userId])
     }
+    if (await tableExists(client, 'public.character_threads')) {
+      await client.query('DELETE FROM character_threads WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.character_memories')) {
+      await client.query('DELETE FROM character_memories WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.notifications')) {
+      await client.query('DELETE FROM notifications WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.user_blocks')) {
+      await client.query('DELETE FROM user_blocks WHERE user_id = $1 OR blocked_user_id = $1', [
+        userId,
+      ])
+    }
+    if (await tableExists(client, 'public.social_comment_hearts')) {
+      await client.query('DELETE FROM social_comment_hearts WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.social_comments')) {
+      await client.query('DELETE FROM social_comments WHERE author_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.creator_post_hearts')) {
+      await client.query('DELETE FROM creator_post_hearts WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.creator_posts')) {
+      await client.query('DELETE FROM creator_posts WHERE author_id = $1', [userId])
+    }
     if (await tableExists(client, 'public.push_subscriptions')) {
       await client.query('DELETE FROM push_subscriptions WHERE user_id = $1', [userId])
     }

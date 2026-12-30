@@ -11,16 +11,16 @@ import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import {
   casAssetId,
-  casObjectKey,
   MAX_CODE_BUNDLE_BYTES,
   MAX_GLB_BYTES,
   validateGlbBuffer,
 } from '../domain/glbValidator.ts'
+import { type ImageUploadPreset, processUploadedImage } from '../domain/imageProcessor.ts'
 import type { Bulkhead } from '../lib/bulkhead.ts'
 import { AppError } from '../lib/errors.ts'
 
 const HOUR_MS = 60 * 60_000
-const CAS_ID_RE = /^cas\.(glb|vrm|code|face-mesh)\.[a-f0-9]{32}$/
+const CAS_ID_RE = /^cas\.(glb|vrm|code|face-mesh|avatar|banner|post-image)\.[a-f0-9]{32}$/
 
 export interface CreatorAssetDeps {
   pool?: Pool | undefined
@@ -30,10 +30,12 @@ export interface CreatorAssetDeps {
   publicReadBulkhead?: Bulkhead | undefined
 }
 
+type AssetKind = 'glb' | 'vrm' | 'code' | 'face-mesh' | 'avatar' | 'banner' | 'post-image'
+
 interface CreatorAssetRow {
   id: string
   author_id: string
-  kind: 'glb' | 'vrm' | 'code' | 'face-mesh'
+  kind: AssetKind
   sha256: string
   bytes: number
   tri_count: number | null
@@ -41,15 +43,17 @@ interface CreatorAssetRow {
   created_at: Date
 }
 
-function extForKind(kind: 'glb' | 'vrm' | 'code' | 'face-mesh'): 'glb' | 'vrm' | 'js' | 'json' {
+function extForKind(kind: AssetKind): 'glb' | 'vrm' | 'js' | 'json' | 'webp' {
   if (kind === 'code') return 'js'
   if (kind === 'face-mesh') return 'json'
+  if (kind === 'avatar' || kind === 'banner' || kind === 'post-image') return 'webp'
   return kind
 }
 
-function contentTypeForKind(kind: 'glb' | 'vrm' | 'code' | 'face-mesh'): string {
+function contentTypeForKind(kind: AssetKind): string {
   if (kind === 'code') return 'application/javascript; charset=utf-8'
   if (kind === 'face-mesh') return 'application/json; charset=utf-8'
+  if (kind === 'avatar' || kind === 'banner' || kind === 'post-image') return 'image/webp'
   return 'model/gltf-binary'
 }
 
@@ -110,17 +114,33 @@ export function registerCreatorAssetRoutes(
     }
 
     const kindHeader = (c.req.header('x-asset-kind') ?? 'glb').toLowerCase()
-    if (kindHeader !== 'glb' && kindHeader !== 'vrm' && kindHeader !== 'code') {
+    const allowedKinds = new Set(['glb', 'vrm', 'code', 'avatar', 'banner', 'post-image'])
+    if (!allowedKinds.has(kindHeader)) {
       throw new AppError(400, 'BAD_REQUEST')
     }
 
-    const buf = new Uint8Array(await c.req.arrayBuffer())
-    let kind: 'glb' | 'vrm' | 'code' = kindHeader
+    let buf: Uint8Array = new Uint8Array(await c.req.arrayBuffer())
+    let kind = kindHeader as Exclude<AssetKind, 'face-mesh'>
     let sha256 = ''
     let triCount: number | null = null
     let meta: Record<string, unknown> = {}
 
-    if (kind === 'glb' || kind === 'vrm') {
+    if (kind === 'avatar' || kind === 'banner' || kind === 'post-image') {
+      try {
+        const processed = await processUploadedImage(buf, kind as ImageUploadPreset)
+        buf = processed.buffer
+        sha256 = processed.sha256
+        meta = {
+          width: processed.width,
+          height: processed.height,
+          bytes: processed.bytes,
+          blurDataUrl: processed.blurDataUrl,
+        }
+      } catch (err) {
+        const code = err instanceof Error ? err.message : 'INVALID_IMAGE'
+        return c.json({ error: code, message: 'Invalid or oversized image file' }, 400)
+      }
+    } else if (kind === 'glb' || kind === 'vrm') {
       const check = validateGlbBuffer(buf)
       if (!check.ok) {
         return c.json({ error: check.code, message: check.reason }, 400)
@@ -147,8 +167,11 @@ export function registerCreatorAssetRoutes(
       meta = { bytes: buf.byteLength }
     }
 
-    const id = casAssetId(sha256, kind)
-    const objectKey = casObjectKey(sha256, extForKind(kind))
+    const id =
+      kind === 'avatar' || kind === 'banner' || kind === 'post-image'
+        ? `cas.${kind}.${sha256.slice(0, 32)}`
+        : casAssetId(sha256, kind)
+    const objectKey = `cas/${sha256}.${extForKind(kind)}`
 
     // Instant CAS deduplication: if sha256 already exists in GCS/DB, store $0 duplicate bytes!
     const existing = await pool.query<{ id: string }>(
@@ -157,7 +180,7 @@ export function registerCreatorAssetRoutes(
     )
     const deduplicated = existing.rows.length > 0
     if (!deduplicated) {
-      await files.save(objectKey, buf)
+      await files.save(objectKey, new Uint8Array(buf))
       await withUserScope(pool, user, (db) =>
         db.query(
           `INSERT INTO creator_assets(id, author_id, kind, sha256, bytes, tri_count, meta)
@@ -189,15 +212,15 @@ export function registerCreatorAssetRoutes(
     if (!pool || !files) throw new AppError(503, 'INTERNAL_ERROR')
 
     const row = await runPublic(async () => {
-      const { rows } = await pool.query<{
-        kind: 'glb' | 'vrm' | 'code' | 'face-mesh'
-        sha256: string
-      }>(`SELECT kind, sha256 FROM creator_assets WHERE id=$1 LIMIT 1`, [assetId])
+      const { rows } = await pool.query<{ kind: AssetKind; sha256: string }>(
+        `SELECT kind, sha256 FROM creator_assets WHERE id=$1 LIMIT 1`,
+        [assetId],
+      )
       return rows[0] ?? null
     })
     if (!row) throw new AppError(404, 'NOT_FOUND')
 
-    const stream = await files.read(casObjectKey(row.sha256, extForKind(row.kind)))
+    const stream = await files.read(`cas/${row.sha256}.${extForKind(row.kind)}`)
     if (!stream) throw new AppError(404, 'NOT_FOUND')
 
     return new Response(stream, {

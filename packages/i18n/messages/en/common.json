@@ -612,6 +612,94 @@
   "story": {
     "playerFallback": "Player"
   },
+  "social": {
+    "nav": {
+      "feed": "Updates Feed",
+      "myProfile": "My Profile",
+      "myWorks": "My Works",
+      "notifications": "Notifications",
+      "noNotifications": "No new notifications yet",
+      "markAllRead": "Mark all read"
+    },
+    "notif": {
+      "comment": "commented on your work",
+      "reply": "replied to your comment",
+      "heart": "hearted your story",
+      "post_heart": "liked your post",
+      "follow": "started following you"
+    },
+    "profile": {
+      "randomAvatar": "Roll Avatar",
+      "uploadAvatar": "Upload Avatar",
+      "uploadBanner": "Upload Banner",
+      "handleLabel": "Unique username (@handle)",
+      "handlePlaceholder": "e.g. hackatui_01",
+      "handleStatus": {
+        "checking": "Checking availability...",
+        "ok": "✓ Available — ready to claim!",
+        "taken": "✗ Already taken. Try:",
+        "reserved": "✗ Reserved handle. Try:",
+        "invalid": "Use lowercase a-z, 0-9, or _ (3–24 chars)"
+      },
+      "tabs": {
+        "stories": "Stories",
+        "posts": "Posts"
+      }
+    },
+    "comments": {
+      "heading": "Comments ({{count}})",
+      "placeholder": "Share your thoughts, review, or favorite ending...",
+      "spoilerToggle": "Mark as spoiler (tap to reveal)",
+      "submit": "Post comment",
+      "signInPrompt": "Sign in to comment and heart stories",
+      "empty": "No comments yet — be the first to start the conversation!",
+      "sort": {
+        "top": "Top",
+        "new": "Newest"
+      },
+      "creatorBadge": "Creator",
+      "finishedBadge": "{{count}} endings",
+      "pinnedBadge": "Pinned",
+      "revealSpoiler": "Spoiler hidden — tap to reveal",
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply...",
+      "replySubmit": "Reply",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "delete": "Delete",
+      "report": "Report",
+      "loadMore": "Load more",
+      "refused": "Comment contains disallowed content",
+      "rateLimited": "Too fast — wait a moment before posting again",
+      "failed": "Could not post comment"
+    },
+    "posts": {
+      "placeholder": "Share a devlog update, new episode drop, or teaser...",
+      "kinds": {
+        "update": "Update",
+        "release": "New Release",
+        "teaser": "Teaser",
+        "poll": "Poll"
+      },
+      "addImage": "Add photo (max 2)",
+      "uploading": "Compressing...",
+      "attachStory": "Attach episode card (optional)",
+      "submit": "Post",
+      "playCardCta": "Play →",
+      "uploadFailed": "Image upload failed (PNG/JPG/WebP supported)",
+      "postFailed": "Could not publish post. Try again."
+    },
+    "feed": {
+      "heading": "Creator Updates Feed",
+      "subtitle": "New world drops, teasers, and devlogs from creators",
+      "tabs": {
+        "latest": "Latest",
+        "following": "Following"
+      },
+      "signInToPost": "Sign in to post updates and follow creators",
+      "empty": "No posts here yet — publish the first update!"
+    }
+  },
   "promo": {
     "title": "Redeem a coin code",
     "openButton": "Enter code",
