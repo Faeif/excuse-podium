@@ -156,6 +156,55 @@ export async function forkSagaSession(
   return (await res.json()) as { session: SagaSessionState; frames: ResolvedSagaFrame[] }
 }
 
+const ttsUrlCache = new Map<string, string | null>()
+const ttsInflight = new Map<string, Promise<string | null>>()
+
+/** Fetches (or returns cached) per-character Soniox MP3 voice URL for a Saga dialogue beat. */
+export async function fetchSagaTtsUrl(
+  storyId: string,
+  input: { text: string; speaker?: string; expression?: string; locale: 'th' | 'en' },
+): Promise<string | null> {
+  const key = `${storyId}:${input.speaker ?? ''}:${input.expression ?? ''}:${input.text}`
+  if (ttsUrlCache.has(key)) return ttsUrlCache.get(key) ?? null
+  const pending = ttsInflight.get(key)
+  if (pending) return pending
+
+  const job = (async () => {
+    try {
+      const res = await fetch(`/api/solo/${encodeURIComponent(storyId)}/saga-tts`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      })
+      if (res.status !== 200) {
+        ttsUrlCache.set(key, null)
+        return null
+      }
+      const blob = await res.blob()
+      if (blob.size === 0) return null
+      if (ttsUrlCache.size >= 40) {
+        const oldestKey = ttsUrlCache.keys().next().value
+        if (oldestKey) {
+          const oldUrl = ttsUrlCache.get(oldestKey)
+          if (oldUrl) URL.revokeObjectURL(oldUrl)
+          ttsUrlCache.delete(oldestKey)
+        }
+      }
+      const url = URL.createObjectURL(blob)
+      ttsUrlCache.set(key, url)
+      return url
+    } catch {
+      return null
+    } finally {
+      ttsInflight.delete(key)
+    }
+  })()
+
+  ttsInflight.set(key, job)
+  return job
+}
+
 export async function fetchFrameClips(opts?: {
   creatorId?: string
   storyId?: string

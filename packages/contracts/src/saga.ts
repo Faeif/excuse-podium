@@ -34,8 +34,34 @@ export type SagaModelTier = z.infer<typeof SagaModelTier>
 export const SAGA_MODEL_COIN_COST: Record<SagaModelTier, number> = {
   spark: 2,
   aurora: 5,
-  stella: 12,
+  stella: 10,
 }
+
+export const SAGA_TTS_COIN_COST = 2
+
+export const SAGA_MODEL_DISPLAY: Record<
+  SagaModelTier,
+  { provider: string; name: string; shortName: string; recommended?: boolean }
+> = {
+  spark: { provider: 'OpenAI', name: 'GPT-6 Luna', shortName: 'GPT-6 Luna' },
+  aurora: {
+    provider: 'Google',
+    name: 'Gemini 3.8 Flash',
+    shortName: 'Gemini 3.8',
+    recommended: true,
+  },
+  stella: { provider: 'Anthropic', name: 'Claude Sonnet 5.6', shortName: 'Sonnet 5.6' },
+}
+
+export const SagaTtsRequest = z
+  .object({
+    text: z.string().trim().min(1).max(320),
+    speaker: z.string().max(48).optional(),
+    expression: z.string().max(40).optional(),
+    locale: Locale.default('th'),
+  })
+  .strict()
+export type SagaTtsRequest = z.infer<typeof SagaTtsRequest>
 
 export const SAGA_CAMERA_MOVES = [
   'normal',
@@ -299,6 +325,7 @@ export const SagaTurnRequest = z
     locale: Locale.default('th'),
     sessionId: z.uuid().optional(),
     modelTier: SagaModelTier.optional(),
+    ttsEnabled: z.boolean().optional(),
     memoryNote: z.string().max(SAGA_LIMITS.memoryNote).optional(),
     action: z.discriminatedUnion('kind', [
       z

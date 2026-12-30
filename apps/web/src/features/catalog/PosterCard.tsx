@@ -27,14 +27,6 @@ const STAGE_POSTER_BG: Record<string, string> = {
   cafe: 'from-ink-soft via-chaos/45 to-marquee/35',
 }
 
-const MANHWA_KICKER_TONE: Record<string, string> = {
-  'manhwa-gold': 'text-marquee',
-  'action-crimson': 'text-onair',
-  'anime-sky': 'text-logic',
-  'noir-mono': 'text-cream-dim',
-  'romance-rose': 'text-drama',
-}
-
 interface PosterCardProps {
   item: CatalogSummaryItem
   seasonLabel: string
@@ -62,7 +54,6 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
     plateId ?? (hasAsset(item.primaryBackdropId) ? item.primaryBackdropId : undefined)
   const hasCustomVisual = Boolean(item.actorPreview && item.actorPreview.kind !== 'portrait')
   const isManhwaCover = Boolean(item.hasSaga || item.coverTypography)
-  const manhwaPreset = item.coverTypography?.preset ?? 'manhwa-gold'
   const manhwaArt = isManhwaCover ? (
     <div className="absolute inset-0 overflow-hidden bg-ink">
       {hasAsset(item.primaryBackdropId) && (
@@ -73,26 +64,6 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
           className="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
         />
       )}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-ink via-ink/80 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-2.5 bottom-8 z-10 flex flex-col gap-0.5 text-left">
-        {item.coverTypography?.kicker && (
-          <span
-            className={`font-mono text-micro font-black tracking-widest uppercase drop-shadow ${
-              MANHWA_KICKER_TONE[manhwaPreset] ?? 'text-marquee'
-            }`}
-          >
-            {item.coverTypography.kicker}
-          </span>
-        )}
-        <span className="line-clamp-2 font-display text-lead leading-tight font-black text-cream drop-shadow-md">
-          {title}
-        </span>
-        {item.coverTypography?.subtitle && (
-          <span className="line-clamp-1 text-micro text-cream/85 drop-shadow">
-            {item.coverTypography.subtitle}
-          </span>
-        )}
-      </div>
     </div>
   ) : undefined
 
@@ -108,7 +79,7 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
             alt=""
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 size-full object-cover brightness-80 transition-transform duration-300 ease-out group-hover:scale-105"
+            className="absolute inset-0 size-full object-cover brightness-85 transition-transform duration-300 ease-out group-hover:scale-105"
           />
         )}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
@@ -117,7 +88,7 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
           portrait={item.leadAssetId}
           alt={title}
           pose="neutral"
-          className="relative z-1 h-[82%] w-[86%] object-contain object-bottom drop-shadow-md transition-transform duration-200 ease-out group-hover:scale-105"
+          className="relative z-0 mb-8 h-[62%] w-[70%] object-contain object-bottom drop-shadow-md transition-transform duration-200 ease-out group-hover:scale-105"
         />
       </div>
     ) : undefined)
@@ -142,13 +113,13 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
       face={pen && <CreatorFace face={pen.face} className="size-6" />}
     >
       {rank && (
-        <span className="absolute top-0 left-0 min-w-12 rounded-br-card bg-marquee px-3 py-0.5 text-center font-display text-heading font-black text-ink italic tabular-nums">
+        <span className="absolute top-0 left-0 z-20 min-w-12 rounded-br-card bg-marquee px-3 py-0.5 text-center font-display text-heading font-black text-ink italic tabular-nums">
           {rank}
         </span>
       )}
       {/* Manhwa/Saga covers keep only one clean top pill so hero faces stay 100% unobstructed. */}
       {isManhwaCover ? (
-        <div className="pointer-events-none absolute top-2 left-2 z-10">
+        <div className="pointer-events-none absolute top-2 left-2 z-20">
           <span className="rounded-pill border border-marquee/60 bg-ink/85 px-2.5 py-0.5 font-display text-micro font-black text-marquee backdrop-blur-xs">
             {item.coverTypography?.badge ??
               t('saga.badge', { ns: 'solo', count: item.eventNodeCount ?? 60 })}
@@ -156,7 +127,7 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
         </div>
       ) : (
         (hasTopBadges || modePill || stylePill) && (
-          <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-wrap items-start justify-between gap-1">
+          <div className="pointer-events-none absolute inset-x-2 top-2 z-20 flex flex-wrap items-start justify-between gap-1">
             <div className="flex min-w-0 flex-wrap gap-1">
               {modePill ? (
                 <span className="rounded-sm bg-ink/85 px-2 py-0.5 font-display text-caption font-extrabold text-marquee ring-1 ring-marquee/50 backdrop-blur-xs">
@@ -187,9 +158,9 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent"
       />
-      <div className="pointer-events-none absolute inset-x-2 bottom-2 flex items-end justify-between gap-1.5">
+      <div className="pointer-events-none absolute inset-x-2 bottom-2 z-20 flex items-end justify-between gap-1.5">
         {found > 0 ? (
           <span className="inline-flex min-w-0 items-center gap-1 rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink tabular-nums">
             <Sticker id="sticker.star" size="xs" alt={t('endingFound', { ns: 'solo' })} />

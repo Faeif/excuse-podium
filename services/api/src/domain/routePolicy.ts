@@ -224,6 +224,7 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
     streaming: true,
   }),
   policy('POST', '/api/solo/:id/saga-fork', 'write', { maxBodyBytes: 8 * 1024 }),
+  policy('POST', '/api/solo/:id/saga-tts', 'expensive', { maxBodyBytes: 4 * 1024 }),
   policy('GET', '/api/frame-clips', 'public_read'),
   policy('POST', '/api/frame-clips', 'write', { maxBodyBytes: 32 * 1024 }),
   policy('PUT', '/api/frame-clips/:id/heart', 'write'),

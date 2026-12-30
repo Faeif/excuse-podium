@@ -1,10 +1,11 @@
-import type {
-  ResolvedSagaFrame,
-  SagaChoice,
-  SagaModelTier,
-  SagaPersona,
-  SagaSessionState,
-  SagaTimeOfDay,
+import {
+  type ResolvedSagaFrame,
+  SAGA_MODEL_DISPLAY,
+  type SagaChoice,
+  type SagaModelTier,
+  type SagaPersona,
+  type SagaSessionState,
+  type SagaTimeOfDay,
 } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { AnimatePresence, motion } from 'motion/react'
@@ -24,11 +25,29 @@ import {
 } from './SagaModals.tsx'
 import {
   fetchSagaSession,
+  fetchSagaTtsUrl,
   forkSagaSession,
   type PublicSagaSpec,
   streamSagaTurn,
 } from './sagaApi.ts'
 import { sagaAudio } from './sagaAudio.ts'
+
+const SPEAKER_ACCENT: Record<string, { border: string; badge: string }> = {
+  selena: { border: 'border-logic', badge: 'border-logic/50 text-cream bg-logic/25' },
+  scarlet: { border: 'border-onair', badge: 'border-onair/50 text-cream bg-onair/25' },
+  vivienne: { border: 'border-drama', badge: 'border-drama/50 text-cream bg-drama/25' },
+  mirelle: { border: 'border-saved', badge: 'border-saved/50 text-cream bg-saved/25' },
+  caspian: { border: 'border-chaos', badge: 'border-chaos/50 text-cream bg-chaos/25' },
+  luna: { border: 'border-marquee', badge: 'border-marquee/50 text-marquee bg-marquee/15' },
+  kael: { border: 'border-marquee', badge: 'border-marquee/50 text-marquee bg-marquee/15' },
+  player: { border: 'border-marquee', badge: 'border-marquee/50 text-marquee bg-marquee/15' },
+}
+
+const FONT_SIZE_CLASS = {
+  sm: 'text-body leading-[1.75] sm:text-lead',
+  md: 'text-lead leading-[1.8] sm:text-title',
+  lg: 'text-title leading-[1.75] sm:text-heading',
+} as const
 
 const TIME_TINT: Record<SagaTimeOfDay, string> = {
   morning: 'from-logic/20 via-transparent to-ink/90',
@@ -200,6 +219,9 @@ export function SagaPlayStage({
   const [streaming, setStreaming] = useState(false)
   const [bannerMsg, setBannerMsg] = useState<string | null>(null)
   const [freeform, setFreeform] = useState('')
+  const [forceInputOpen, setForceInputOpen] = useState(false)
+  const [ttsEnabled, setTtsEnabled] = useState(false)
+  const [fontSize, setFontSize] = useState<'sm' | 'md' | 'lg'>('md')
   const [modelTier, setModelTier] = useState<SagaModelTier>('aurora')
   const [bgmVol, setBgmVol] = useState(0.45)
   const [sfxVol, setSfxVol] = useState(0.75)
@@ -234,6 +256,8 @@ export function SagaPlayStage({
       setStreaming(true)
       setEnding(null)
       setChoices([])
+      setForceInputOpen(false)
+      sagaAudio.stopVoice()
 
       let firstNewIdx = -1
       const res = await streamSagaTurn(
@@ -242,6 +266,7 @@ export function SagaPlayStage({
           locale,
           ...(session?.sessionId && action.kind !== 'start' && { sessionId: session.sessionId }),
           modelTier: overrides?.tier ?? modelTier,
+          ttsEnabled,
           ...(overrides?.memoryNote !== undefined && { memoryNote: overrides.memoryNote }),
           action,
         },
@@ -270,7 +295,7 @@ export function SagaPlayStage({
             setChoices(ev.choices)
             if (ev.ending) setEnding(ev.ending)
             if (ev.unlockedNode) {
-              showToast(`${ev.unlockedNode.id}: ${ev.unlockedNode.title}`)
+              showToast(ev.unlockedNode.title)
             }
           } else if (ev.t === 'error') {
             showToast(ev.message)
@@ -284,7 +309,7 @@ export function SagaPlayStage({
         showToast(t('saga.notEnoughCoins'))
       }
     },
-    [streaming, storyId, locale, session?.sessionId, modelTier, showToast, t],
+    [streaming, storyId, locale, session?.sessionId, modelTier, ttsEnabled, showToast, t],
   )
 
   const runTurnRef = useRef(runTurn)
@@ -319,7 +344,7 @@ export function SagaPlayStage({
     }
   }, [storyId, hasColdOpen])
 
-  // Sync orchestral BGM mood + layered Foley SFX + 3-frame GPU prewarm on cursor change
+  // Sync ambient orchestral BGM + Foley SFX + 3-frame GPU prewarm + per-character TTS playback
   useEffect(() => {
     if (!currentFrame) return
     if (currentFrame.beat.bgmMood) sagaAudio.setMood(currentFrame.beat.bgmMood)
@@ -333,7 +358,38 @@ export function SagaPlayStage({
         f.media.cgUrl,
       ]),
     )
-  }, [currentFrame, cursor, frames])
+
+    if (!ttsEnabled || mode !== 'drama') {
+      sagaAudio.stopVoice()
+      return
+    }
+    let cancelled = false
+    if (currentFrame.beat.kind === 'dialogue') {
+      void fetchSagaTtsUrl(storyId, {
+        text: currentFrame.beat.text,
+        speaker: currentFrame.beat.speaker,
+        expression: currentFrame.beat.expression,
+        locale,
+      }).then((url) => {
+        if (!cancelled) sagaAudio.playVoice(url, currentFrame.beat.text, locale)
+      })
+    } else {
+      sagaAudio.stopVoice()
+    }
+    // Pre-fetch next dialogue beat silently so advancing feels instantaneous (<50ms)
+    const nextDialogue = upcoming.find((f) => f.beat.kind === 'dialogue')
+    if (nextDialogue) {
+      void fetchSagaTtsUrl(storyId, {
+        text: nextDialogue.beat.text,
+        speaker: nextDialogue.beat.speaker,
+        expression: nextDialogue.beat.expression,
+        locale,
+      })
+    }
+    return () => {
+      cancelled = true
+    }
+  }, [currentFrame, cursor, frames, ttsEnabled, mode, storyId, locale])
 
   // Auto-play frame advancement
   useEffect(() => {
@@ -569,9 +625,28 @@ export function SagaPlayStage({
             <button
               type="button"
               onClick={() => setOpenModal('model')}
-              className="cursor-pointer rounded-pill border border-marquee/50 bg-ink/80 px-3 py-1.5 font-display text-micro font-black text-marquee uppercase backdrop-blur-md"
+              className="cursor-pointer rounded-pill border border-marquee/50 bg-ink/80 px-3 py-1.5 font-display text-micro font-black text-marquee backdrop-blur-md"
             >
-              {modelTier}
+              {SAGA_MODEL_DISPLAY[modelTier].shortName}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sagaAudio.unlock()
+                setTtsEnabled((v) => {
+                  const next = !v
+                  if (!next) sagaAudio.stopVoice()
+                  return next
+                })
+              }}
+              title={t('saga.voiceToggleHint')}
+              className={`cursor-pointer rounded-pill border px-2.5 py-1.5 font-display text-micro font-bold backdrop-blur-md ${
+                ttsEnabled
+                  ? 'border-saved bg-saved/25 text-paper'
+                  : 'border-cream/20 bg-ink/75 text-cream-dim hover:border-marquee hover:text-cream'
+              }`}
+            >
+              {ttsEnabled ? t('saga.voiceOn') : t('saga.voiceOff')}
             </button>
             <button
               type="button"
@@ -683,37 +758,79 @@ export function SagaPlayStage({
             </div>
           )}
 
-          {/* ZERO-HEAVY-BOX DRAMA SCRIM (FronTia signature floating typography) */}
+          {/* CINEMA DRAMA SCRIM: Distinct visual grammar for Dialogue vs Narration vs Inner Thought */}
           {!uiHidden && (
-            <div className="pointer-events-none relative z-10 bg-gradient-to-t from-ink via-ink/85 to-transparent px-4 pt-12 pb-3 sm:px-6">
-              <div className="pointer-events-auto mx-auto flex w-full max-w-2xl flex-col gap-1.5">
-                {currentFrame?.beat.kind === 'dialogue' && (
-                  <span className="inline-flex w-fit rounded-pill border border-marquee/40 bg-ink/80 px-3 py-0.5 font-display text-caption font-black text-marquee">
-                    {currentFrame.beat.speaker === 'player'
-                      ? (session?.persona.name ?? 'Kael')
-                      : (currentFrame.beat.speakerName ?? currentFrame.beat.speaker)}
-                  </span>
-                )}
+            <div className="pointer-events-none relative z-10 bg-gradient-to-t from-ink via-ink/88 to-transparent px-4 pt-20 pb-[max(0.9rem,env(safe-area-inset-bottom))] sm:px-6">
+              <div className="pointer-events-auto mx-auto flex w-full max-w-2xl flex-col gap-2">
                 <AnimatePresence mode="wait">
-                  <motion.p
-                    key={currentFrame?.frameIndex ?? 'loading'}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.16 }}
-                    className={`min-h-14 text-lead leading-relaxed drop-shadow-md sm:text-title ${
-                      currentFrame?.beat.kind === 'thought'
-                        ? 'text-cream-dim italic'
-                        : 'font-medium text-cream'
-                    }`}
-                  >
-                    {currentFrame
-                      ? keepThaiWords(currentFrame.beat.text)
-                      : t('saga.thinkingDirector')}
-                  </motion.p>
+                  {currentFrame?.beat.kind === 'dialogue' ? (
+                    (() => {
+                      const speakerKey = (currentFrame.beat.speaker ?? '').toLowerCase()
+                      const accent = SPEAKER_ACCENT[speakerKey] ?? {
+                        border: 'border-marquee',
+                        badge: 'border-marquee/50 text-marquee bg-ink/85',
+                      }
+                      const speakerLabel =
+                        currentFrame.beat.speaker === 'player'
+                          ? (session?.persona.name ?? 'Kael')
+                          : (currentFrame.beat.speakerName ?? currentFrame.beat.speaker)
+                      return (
+                        <motion.div
+                          key={currentFrame.frameIndex}
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.16 }}
+                          className={`flex flex-col gap-2 rounded-2xl border border-cream/15 border-l-4 ${accent.border} bg-ink/78 px-4 py-3.5 shadow-float backdrop-blur-md sm:px-5 sm:py-4`}
+                        >
+                          <span
+                            className={`inline-flex w-fit items-center rounded-pill border px-3 py-0.5 font-display text-caption font-black tracking-wide ${accent.badge}`}
+                          >
+                            {speakerLabel}
+                          </span>
+                          <p
+                            className={`font-novel font-semibold text-paper saga-dialogue-shadow ${FONT_SIZE_CLASS[fontSize]}`}
+                          >
+                            “{keepThaiWords(currentFrame.beat.text)}”
+                          </p>
+                        </motion.div>
+                      )
+                    })()
+                  ) : currentFrame?.beat.kind === 'thought' ? (
+                    <motion.div
+                      key={currentFrame.frameIndex}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.16 }}
+                      className="flex flex-col gap-1 px-1"
+                    >
+                      <span className="font-display text-micro font-bold tracking-wider text-cream-dim/80 uppercase">
+                        {t('saga.thoughtTag')}
+                      </span>
+                      <p
+                        className={`font-novel text-cream-dim italic saga-text-shadow ${FONT_SIZE_CLASS[fontSize]}`}
+                      >
+                        ( {keepThaiWords(currentFrame.beat.text)} )
+                      </p>
+                    </motion.div>
+                  ) : (
+                    <motion.p
+                      key={currentFrame?.frameIndex ?? 'loading'}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.16 }}
+                      className={`min-h-14 px-1 font-novel font-normal text-cream-warm saga-text-shadow ${FONT_SIZE_CLASS[fontSize]}`}
+                    >
+                      {currentFrame
+                        ? keepThaiWords(currentFrame.beat.text)
+                        : t('saga.thinkingDirector')}
+                    </motion.p>
+                  )}
                 </AnimatePresence>
 
-                <div className="mt-1 flex items-center justify-between gap-2 text-micro text-cream-dim">
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-micro text-cream-dim">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
@@ -734,6 +851,18 @@ export function SagaPlayStage({
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
+                    {!atLatestFrame && !forceInputOpen && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setForceInputOpen(true)
+                        }}
+                        className="cursor-pointer rounded-pill border border-cream/15 px-2.5 py-1 hover:border-marquee hover:text-marquee"
+                      >
+                        {t('saga.writeNow')}
+                      </button>
+                    )}
                     {session && frames.length >= 2 && (
                       <button
                         type="button"
@@ -771,9 +900,12 @@ export function SagaPlayStage({
         </main>
       )}
 
-      {/* BOTTOM FREEFORM ACTION INPUT BAR */}
-      {!uiHidden && (
-        <form
+      {/* CONTEXTUAL FREEFORM INPUT BAR: Only appears on final frame (or when user clicks "Type now") */}
+      {!uiHidden && (mode === 'novel' || atLatestFrame || forceInputOpen) && (
+        <motion.form
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.18 }}
           onSubmit={submitFreeform}
           className="relative z-30 border-t border-cream/10 bg-ink/95 px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:px-6"
         >
@@ -784,7 +916,7 @@ export function SagaPlayStage({
               disabled={streaming}
               maxLength={600}
               placeholder={streaming ? t('saga.thinkingDirector') : t('saga.freeformPlaceholder')}
-              className="min-h-11 min-w-0 flex-1 rounded-pill border border-cream/20 bg-ink-soft px-4 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none disabled:opacity-60"
+              className="min-h-11 min-w-0 flex-1 rounded-pill border border-cream/20 bg-ink-soft px-4 font-novel text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none disabled:opacity-60"
             />
             <Button
               type="submit"
@@ -796,7 +928,7 @@ export function SagaPlayStage({
               {t('saga.sendAction')}
             </Button>
           </div>
-        </form>
+        </motion.form>
       )}
 
       {/* AUDIO MIXER DRAWER */}
@@ -844,6 +976,25 @@ export function SagaPlayStage({
               }}
             />
           </label>
+          <div className="flex items-center justify-between border-t border-cream/10 pt-2.5 text-caption text-cream-dim">
+            <span>{t('saga.fontSize')}</span>
+            <div className="flex gap-1">
+              {(['sm', 'md', 'lg'] as const).map((sz) => (
+                <button
+                  key={sz}
+                  type="button"
+                  onClick={() => setFontSize(sz)}
+                  className={`cursor-pointer rounded-md border px-2 py-0.5 font-display text-micro font-bold uppercase ${
+                    fontSize === sz
+                      ? 'border-marquee bg-marquee text-ink'
+                      : 'border-cream/15 bg-ink text-cream-dim hover:text-cream'
+                  }`}
+                >
+                  {sz === 'sm' ? 'S' : sz === 'md' ? 'M' : 'L'}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 

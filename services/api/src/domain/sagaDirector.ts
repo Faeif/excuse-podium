@@ -37,9 +37,9 @@ function manifestAssetUrl(id: string, preferredWidth: number): string | undefine
 }
 
 export const SAGA_TIER_MODELS: Record<SagaModelTier, string> = {
-  spark: 'google/gemini-2.5-flash',
-  aurora: 'google/gemini-2.5-pro',
-  stella: 'anthropic/claude-sonnet-4',
+  spark: 'openai/gpt-6-luna',
+  aurora: 'google/gemini-3.8-flash',
+  stella: 'anthropic/claude-sonnet-5.6',
 }
 
 export const BANNED_SLOP_PHRASES: readonly string[] = [
@@ -448,7 +448,13 @@ export function assembleSagaPrompt(params: {
   const userContent = [
     recentText ? `Recent Beats:\n${recentText}` : 'Opening Turn: Begin the scene cinematically!',
     `<PLAYER_INPUT_${nonce}>${params.actionText}</PLAYER_INPUT_${nonce}>`,
-    `Output 7-11 crisp NDJSON lines ({"t":"beat",...}) followed by ONE {"t":"turn_end",...} line. Write strictly in ${langName}.`,
+    `Output 11-16 rich, dramatic NDJSON lines ({"t":"beat",...}) followed by ONE {"t":"turn_end",...} line.
+Pacing structure for this turn:
+- 2 beats setting sensory atmosphere & camera motion (narration)
+- 6-8 beats of lively character banter, micro-reactions, subtext, and expression shifts (mix dialogue & narration, alternating speakers cleanly)
+- 2-3 beats of protagonist inner thought ("thought") or dramatic escalation / allowed Action CG ("action_cg")
+- 1-2 beats ending on a tense cliffhanger hook leading naturally into the 3-4 player choices.
+Keep each beat punchy (70-170 chars) and write strictly in ${langName}.`,
   ].join('\n\n')
 
   return {
@@ -836,8 +842,8 @@ export async function runStreamingSagaTurn(
           body: JSON.stringify({
             model,
             stream: true,
-            temperature: modelTier === 'stella' ? 0.85 : 0.8,
-            max_tokens: 1800,
+            temperature: modelTier === 'stella' ? 0.86 : 0.82,
+            max_tokens: 3200,
             messages: [systemMessage, { role: 'user', content: assembled.userContent }],
           }),
         })
