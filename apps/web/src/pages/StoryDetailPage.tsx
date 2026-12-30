@@ -12,6 +12,7 @@ import { loginPath } from '../features/entry/returnPath.ts'
 import { genrePath } from '../features/explore/GenreRail.tsx'
 import { Shelf } from '../features/explore/Shelf.tsx'
 import { StoryCard } from '../features/explore/StoryCard.tsx'
+import { CommentSection } from '../features/social/CommentSection.tsx'
 import { startInboxThread } from '../features/solo/extrasApi.ts'
 import { PartList } from '../features/solo/PartList.tsx'
 import { PlayerName } from '../features/solo/PlayerName.tsx'
@@ -222,6 +223,8 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
           endings={episode.endings}
           found={save.endings.filter((id) => episode.endings.some((ending) => ending.id === id))}
         />
+
+        <CommentSection targetKind="catalog" targetId={episode.id} />
       </StoryColumns>
       <MoreLikeThis episode={episode} />
     </>

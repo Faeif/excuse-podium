@@ -1,8 +1,8 @@
 import { assetUrl, hasAsset } from '@ep/assets'
-import type { CreatorPage as Creator } from '@ep/contracts'
+import type { CreatorPage as Creator, CreatorPostItem } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
 import { MadeCard } from '../features/community/MadeCard.tsx'
@@ -15,6 +15,8 @@ import { penNameById } from '../features/creators/penNames.ts'
 import { FollowButton } from '../features/creators/Toggles.tsx'
 import { useLoaded } from '../features/creators/useLoaded.ts'
 import { POSTER_GRID } from '../features/explore/StoryGrid.tsx'
+import { PostCard, PostComposer } from '../features/social/PostFeedWidgets.tsx'
+import { fetchPosts } from '../features/social/socialApi.ts'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { HeroBones } from '../ui/Bones.tsx'
 import { Button, buttonClass, Pill, StageFrame } from '../ui/index.ts'
@@ -22,28 +24,90 @@ import { NotFoundPage } from './NotFoundPage.tsx'
 
 const SPRING = { type: 'spring', stiffness: 260, damping: 20 } as const
 
-/** Somebody's own stage: their character says hello, and their stories are under it. */
+/** Somebody's own stage: their character says hello, and their stories & X-style posts are under it. */
 export function CreatorPage() {
   const { id } = useParams<{ id: string }>()
   const { t, i18n } = useTranslation('create')
+  const { t: tc } = useTranslation()
   const locale = normalizeLocale(i18n.language)
   const [creator, setCreator] = useLoaded<Creator>(
     () => fetchCreator(id, locale),
     `${id} ${locale}`,
   )
+  const [tab, setTab] = useState<'stories' | 'posts'>('stories')
   const pen = penNameById(id)
   if (creator === 'failed') return <NotFoundPage />
   return (
     <StageFrame wide>
       {creator ? (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6">
           <Hello creator={creator} onChange={setCreator} />
-          {pen ? <PenNameWorks pen={pen} /> : <Works creator={creator} onChange={setCreator} />}
+          {!pen && (
+            <div className="flex items-center gap-2 border-b border-cream/15 pb-2">
+              {(['stories', 'posts'] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setTab(k)}
+                  className={`cursor-pointer rounded-pill px-4 py-1.5 font-display text-label font-bold transition-colors ${
+                    tab === k ? 'bg-marquee text-ink' : 'text-cream-dim hover:text-cream'
+                  }`}
+                >
+                  {tc(`social.profile.tabs.${k}`)}
+                </button>
+              ))}
+            </div>
+          )}
+          {pen ? (
+            <PenNameWorks pen={pen} />
+          ) : tab === 'posts' ? (
+            <CreatorPostsTab creator={creator} />
+          ) : (
+            <Works creator={creator} onChange={setCreator} />
+          )}
         </div>
       ) : (
         <HeroBones label={t('creator.loading')} />
       )}
     </StageFrame>
+  )
+}
+
+function CreatorPostsTab({ creator }: { creator: Creator }) {
+  const { t } = useTranslation()
+  const [posts, setPosts] = useState<CreatorPostItem[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let active = true
+    setLoading(true)
+    fetchPosts({ scope: 'creator', creatorId: creator.id })
+      .then((res) => active && setPosts(res.posts))
+      .catch(() => {})
+      .finally(() => active && setLoading(false))
+    return () => {
+      active = false
+    }
+  }, [creator.id])
+
+  return (
+    <section className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+      {creator.isMine && <PostComposer onCreated={(post) => setPosts((prev) => [post, ...prev])} />}
+      {loading ? (
+        <p className="py-8 text-center text-caption text-cream-dim">{t('pages.catalog.loading')}</p>
+      ) : posts.length === 0 ? (
+        <p className="py-8 text-center text-lead text-cream-dim">{t('social.feed.empty')}</p>
+      ) : (
+        posts.map((post) => (
+          <PostCard
+            key={post.id}
+            post={post}
+            onDeleted={(pid) => setPosts((prev) => prev.filter((p) => p.id !== pid))}
+            onUpdated={(next) => setPosts((prev) => prev.map((p) => (p.id === next.id ? next : p)))}
+          />
+        ))
+      )}
+    </section>
   )
 }
 
@@ -55,29 +119,46 @@ interface PartProps {
 function Hello({ creator, onChange }: PartProps) {
   const { t } = useTranslation('create')
   const [isEditing, setIsEditing] = useState(false)
-  const { id, name, face, greeting, about, home, frame, pinned, stories } = creator
+  const {
+    id,
+    name,
+    handle,
+    face,
+    avatarAssetId,
+    bannerAssetId,
+    greeting,
+    about,
+    home,
+    frame,
+    pinned,
+    stories,
+  } = creator
   const { followers, isMine, isFollowing, gift } = creator
   const pen = penNameById(id)
   const front = stories.find(({ slug }) => slug === pinned) ?? stories[0]
   const place = home ?? front?.backdrop ?? 'backdrop.game-show-stage'
-  const here = `/c/${id}`
+  const here = handle ? `/@${handle}` : `/c/${id}`
   const totals = { followers, plays: creator.plays, hearts: creator.hearts }
+  const bannerUrl = bannerAssetId
+    ? `/api/assets/${bannerAssetId}`
+    : hasAsset(place)
+      ? assetUrl(place, 1536)
+      : null
   return (
     <section
       className={`relative isolate grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-card border-3 ${RING[frame]} shadow-offset-onair sm:min-h-96 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]`}
     >
-      {hasAsset(place) && (
-        <img
-          src={assetUrl(place, 1536)}
-          alt=""
-          className="absolute inset-0 -z-10 size-full object-cover"
-        />
+      {bannerUrl && (
+        <img src={bannerUrl} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
       )}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/80 to-ink/20 sm:bg-gradient-to-r sm:from-ink sm:via-ink/75 sm:to-transparent" />
       <div className="flex flex-col items-start justify-center gap-4 p-5 max-sm:order-2 sm:p-8">
-        <h1 className="font-display text-display font-black text-balance text-cream italic sm:text-hero">
-          {name}
-        </h1>
+        <div>
+          <h1 className="font-display text-display font-black text-balance text-cream italic sm:text-hero">
+            {name}
+          </h1>
+          {handle && <p className="font-mono text-label text-marquee">@{handle}</p>}
+        </div>
         {about && <p className="-mt-1 max-w-xl text-lead text-cream">{keepThaiWords(about)}</p>}
         {pen && <Pill tone="marquee">{t('creator.team')}</Pill>}
         <dl className="flex gap-6">
@@ -117,17 +198,29 @@ function Hello({ creator, onChange }: PartProps) {
           </div>
         )}
       </div>
-      <div className="relative h-64 sm:h-auto">
-        {hasAsset(face) && (
+      <div className="relative flex h-64 items-center justify-center sm:h-auto">
+        {avatarAssetId ? (
           <motion.img
-            key={face}
-            src={assetUrl(face, 1024)}
+            key={avatarAssetId}
+            src={`/api/assets/${avatarAssetId}`}
             alt=""
-            initial={{ x: 60, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
             transition={SPRING}
-            className="absolute right-0 bottom-0 h-[96%] object-contain object-bottom sm:inset-x-0 sm:mx-auto"
+            className="size-48 rounded-pill border-4 border-marquee object-cover shadow-offset-onair sm:size-60"
           />
+        ) : (
+          hasAsset(face) && (
+            <motion.img
+              key={face}
+              src={assetUrl(face, 1024)}
+              alt=""
+              initial={{ x: 60, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={SPRING}
+              className="absolute right-0 bottom-0 h-[96%] object-contain object-bottom sm:inset-x-0 sm:mx-auto"
+            />
+          )
         )}
         <motion.p
           key={greeting}

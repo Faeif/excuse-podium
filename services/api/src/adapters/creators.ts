@@ -1,41 +1,195 @@
-import type {
-  CreatorPage,
-  CreatorProfile,
-  CreatorRanking,
-  OwnCreator,
-  PopularStories,
-  StoryStanding,
+import {
+  type CreatorPage,
+  type CreatorProfile,
+  type CreatorRanking,
+  HandleSchema,
+  isReservedHandle,
+  type OwnCreator,
+  type PopularStories,
+  type StoryStanding,
 } from '@ep/contracts'
 import type { CommunityRules } from '@ep/scenarios'
 import type { Pool } from 'pg'
 import { AppError } from '../lib/errors.ts'
 
-const PROFILE = 'id,name,face,greeting,about,home,frame,pinned'
+const PROFILE_LEGACY = 'id,name,face,greeting,about,home,frame,pinned'
+const PROFILE_V2 = `id,name,handle,face,avatar_asset_id AS "avatarAssetId",banner_asset_id AS "bannerAssetId",greeting,about,home,frame,pinned,links,COALESCE(show_likes,true) AS "showLikes"`
 const FOLLOWERS = '(SELECT count(*)::int FROM creator_followers f WHERE f.creator_id=c.id)'
 const FOLLOWED =
   'EXISTS (SELECT 1 FROM creator_followers f WHERE f.creator_id=c.id AND f.user_id=$2)'
+const HANDLE_COOLDOWN_DAYS = 14
+
+function cleanCreatorRow(row: Record<string, unknown>) {
+  const out: Record<string, unknown> = {
+    id: row.id,
+    name: row.name,
+    face: row.face,
+    greeting: row.greeting,
+    about: row.about ?? '',
+    home: row.home ?? null,
+    frame: row.frame ?? 'marquee',
+    pinned: row.pinned ?? null,
+  }
+  if (row.handle !== undefined) out.handle = row.handle
+  if (row.avatarAssetId !== undefined) out.avatarAssetId = row.avatarAssetId
+  if (row.bannerAssetId !== undefined) out.bannerAssetId = row.bannerAssetId
+  if (row.links && typeof row.links === 'object' && Object.keys(row.links).length > 0) {
+    out.links = row.links
+  }
+  if (typeof row.showLikes === 'boolean') out.showLikes = row.showLikes
+  return out
+}
+
+export async function checkHandleAvailability(
+  pool: Pool,
+  rawHandle: string,
+  excludeUserId?: string | null,
+): Promise<{
+  handle: string
+  available: boolean
+  reason: 'ok' | 'invalid' | 'reserved' | 'taken'
+  suggestion?: string
+}> {
+  const parsed = HandleSchema.safeParse(rawHandle)
+  if (!parsed.success) {
+    return { handle: rawHandle.trim().toLowerCase(), available: false, reason: 'invalid' }
+  }
+  const handle = parsed.data
+  if (isReservedHandle(handle)) {
+    return { handle, available: false, reason: 'reserved', suggestion: `${handle}_ep` }
+  }
+  try {
+    const { rows } = await pool.query<{ user_id: string }>(
+      `SELECT user_id FROM creators WHERE lower(handle) = lower($1) LIMIT 1`,
+      [handle],
+    )
+    if (!rows[0] || (excludeUserId && rows[0].user_id === excludeUserId)) {
+      return { handle, available: true, reason: 'ok' }
+    }
+    const suffix = Math.floor(10 + Math.random() * 89)
+    const base = handle.slice(0, 20)
+    return { handle, available: false, reason: 'taken', suggestion: `${base}_${suffix}` }
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === '42703') {
+      return { handle, available: true, reason: 'ok' }
+    }
+    throw error
+  }
+}
 
 export async function readOwnCreator(pool: Pool, user: string): Promise<OwnCreator> {
-  const { rows } = await pool.query(`SELECT ${PROFILE} FROM creators WHERE user_id=$1`, [user])
-  return rows[0] ?? null
+  try {
+    const { rows } = await pool.query(`SELECT ${PROFILE_V2} FROM creators WHERE user_id=$1`, [user])
+    return rows[0] ? (cleanCreatorRow(rows[0]) as OwnCreator) : null
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === '42703') {
+      const { rows } = await pool.query(`SELECT ${PROFILE_LEGACY} FROM creators WHERE user_id=$1`, [
+        user,
+      ])
+      return rows[0] ?? null
+    }
+    throw error
+  }
+}
+
+export async function findCreatorIdByHandle(pool: Pool, rawHandle: string): Promise<string | null> {
+  const parsed = HandleSchema.safeParse(rawHandle)
+  if (!parsed.success) return null
+  try {
+    const { rows } = await pool.query<{ id: string }>(
+      `SELECT id FROM creators WHERE lower(handle) = lower($1) LIMIT 1`,
+      [parsed.data],
+    )
+    return rows[0]?.id ?? null
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === '42703') return null
+    throw error
+  }
 }
 
 /** Only a story of their own can be pinned; anything else is left out. */
 export async function saveCreator(
   pool: Pool,
   user: string,
-  { name, face, greeting, about, home, frame, pinned }: CreatorProfile,
+  profile: CreatorProfile,
 ): Promise<OwnCreator> {
-  const { rows } = await pool.query(
-    `INSERT INTO creators(user_id,name,face,greeting,about,home,frame,pinned)
-     VALUES($1,$2,$3,$4,$6,$7,$8,(SELECT slug FROM story_listings WHERE slug=$5 AND author_id=$1))
-     ON CONFLICT (user_id) DO UPDATE SET name=EXCLUDED.name,face=EXCLUDED.face,
-       greeting=EXCLUDED.greeting,about=EXCLUDED.about,home=EXCLUDED.home,frame=EXCLUDED.frame,
-       pinned=EXCLUDED.pinned
-     RETURNING ${PROFILE}`,
-    [user, name, face, greeting, pinned, about, home, frame],
-  )
-  return rows[0]
+  const { name, face, greeting, about, home, frame, pinned } = profile
+  const nextHandle = profile.handle ?? null
+  if (nextHandle && isReservedHandle(nextHandle)) {
+    throw new AppError(409, 'BAD_REQUEST')
+  }
+  try {
+    // Enforce 14-day handle change cooldown if changing an existing handle.
+    if (nextHandle !== null) {
+      const cur = await pool.query<{ handle: string | null; handle_changed_at: Date | null }>(
+        `SELECT handle, handle_changed_at FROM creators WHERE user_id=$1 LIMIT 1`,
+        [user],
+      )
+      const prev = cur.rows[0]
+      if (
+        prev?.handle &&
+        prev.handle.toLowerCase() !== nextHandle.toLowerCase() &&
+        prev.handle_changed_at &&
+        Date.now() - prev.handle_changed_at.getTime() < HANDLE_COOLDOWN_DAYS * 24 * 60 * 60_000
+      ) {
+        throw new AppError(429, 'RATE_LIMITED')
+      }
+    }
+    const { rows } = await pool.query(
+      `INSERT INTO creators(user_id,name,handle,handle_changed_at,face,avatar_asset_id,banner_asset_id,greeting,about,home,frame,pinned,links,show_likes)
+       VALUES($1,$2,$9,CASE WHEN $9 IS NOT NULL THEN now() ELSE NULL END,$3,$10,$11,$4,$6,$7,$8,
+         (SELECT slug FROM story_listings WHERE slug=$5 AND author_id=$1),$12,$13)
+       ON CONFLICT (user_id) DO UPDATE SET
+         name=EXCLUDED.name,
+         handle=COALESCE(EXCLUDED.handle, creators.handle),
+         handle_changed_at=CASE
+           WHEN EXCLUDED.handle IS NOT NULL AND lower(EXCLUDED.handle) IS DISTINCT FROM lower(creators.handle)
+           THEN now() ELSE creators.handle_changed_at END,
+         face=EXCLUDED.face,
+         avatar_asset_id=CASE WHEN $14 THEN EXCLUDED.avatar_asset_id ELSE creators.avatar_asset_id END,
+         banner_asset_id=CASE WHEN $15 THEN EXCLUDED.banner_asset_id ELSE creators.banner_asset_id END,
+         greeting=EXCLUDED.greeting,about=EXCLUDED.about,home=EXCLUDED.home,frame=EXCLUDED.frame,
+         pinned=EXCLUDED.pinned,
+         links=CASE WHEN $16 THEN EXCLUDED.links ELSE creators.links END,
+         show_likes=COALESCE($13, creators.show_likes)
+       RETURNING ${PROFILE_V2}`,
+      [
+        user,
+        name,
+        face,
+        greeting,
+        pinned,
+        about,
+        home,
+        frame,
+        nextHandle,
+        profile.avatarAssetId ?? null,
+        profile.bannerAssetId ?? null,
+        JSON.stringify(profile.links ?? {}),
+        profile.showLikes ?? true,
+        profile.avatarAssetId !== undefined,
+        profile.bannerAssetId !== undefined,
+        profile.links !== undefined,
+      ],
+    )
+    return rows[0] ? (cleanCreatorRow(rows[0]) as OwnCreator) : null
+  } catch (error) {
+    const code = (error as { code?: string } | null)?.code
+    if (code === '23505') throw new AppError(409, 'BAD_REQUEST')
+    if (code === '42703') {
+      const { rows } = await pool.query(
+        `INSERT INTO creators(user_id,name,face,greeting,about,home,frame,pinned)
+         VALUES($1,$2,$3,$4,$6,$7,$8,(SELECT slug FROM story_listings WHERE slug=$5 AND author_id=$1))
+         ON CONFLICT (user_id) DO UPDATE SET name=EXCLUDED.name,face=EXCLUDED.face,
+           greeting=EXCLUDED.greeting,about=EXCLUDED.about,home=EXCLUDED.home,frame=EXCLUDED.frame,
+           pinned=EXCLUDED.pinned
+         RETURNING ${PROFILE_LEGACY}`,
+        [user, name, face, greeting, pinned, about, home, frame],
+      )
+      return rows[0]
+    }
+    throw error
+  }
 }
 
 /** Plays and hearts count only for stories on the public page: the rest are nobody's business. */
@@ -44,18 +198,46 @@ export async function readCreator(
   id: string,
   user: string | null,
 ): Promise<Omit<CreatorPage, 'stories' | 'gift'>> {
-  const { rows } = await pool.query(
-    `SELECT c.id,c.name,c.face,c.greeting,c.about,c.home,c.frame,c.pinned,${FOLLOWERS} AS followers,
-       ${FOLLOWED} AS "isFollowing", c.user_id IS NOT DISTINCT FROM $2 AS "isMine",
-       (SELECT count(*)::int FROM story_plays p JOIN story_listings l ON p.slug=l.slug::text
-         WHERE l.author_id=c.user_id AND l.state='listed') AS plays,
-       (SELECT count(*)::int FROM story_hearts h JOIN story_listings l ON h.slug=l.slug
-         WHERE l.author_id=c.user_id AND l.state='listed') AS hearts
-     FROM creators c WHERE c.id=$1`,
-    [id, user],
-  )
-  if (!rows[0]) throw new AppError(404, 'NOT_FOUND')
-  return rows[0]
+  try {
+    const { rows } = await pool.query(
+      `SELECT c.id,c.name,c.handle,c.face,c.avatar_asset_id AS "avatarAssetId",c.banner_asset_id AS "bannerAssetId",
+         c.greeting,c.about,c.home,c.frame,c.pinned,c.links,COALESCE(c.show_likes,true) AS "showLikes",
+         ${FOLLOWERS} AS followers,
+         ${FOLLOWED} AS "isFollowing", c.user_id IS NOT DISTINCT FROM $2 AS "isMine",
+         (SELECT count(*)::int FROM story_plays p JOIN story_listings l ON p.slug=l.slug::text
+           WHERE l.author_id=c.user_id AND l.state='listed') AS plays,
+         (SELECT count(*)::int FROM story_hearts h JOIN story_listings l ON h.slug=l.slug
+           WHERE l.author_id=c.user_id AND l.state='listed') AS hearts
+       FROM creators c WHERE c.id=$1`,
+      [id, user],
+    )
+    if (!rows[0]) throw new AppError(404, 'NOT_FOUND')
+    const base = cleanCreatorRow(rows[0])
+    return {
+      ...base,
+      followers: rows[0].followers,
+      isFollowing: rows[0].isFollowing,
+      isMine: rows[0].isMine,
+      plays: rows[0].plays,
+      hearts: rows[0].hearts,
+    } as Omit<CreatorPage, 'stories' | 'gift'>
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === '42703') {
+      const { rows } = await pool.query(
+        `SELECT c.id,c.name,c.face,c.greeting,c.about,c.home,c.frame,c.pinned,${FOLLOWERS} AS followers,
+           ${FOLLOWED} AS "isFollowing", c.user_id IS NOT DISTINCT FROM $2 AS "isMine",
+           (SELECT count(*)::int FROM story_plays p JOIN story_listings l ON p.slug=l.slug::text
+             WHERE l.author_id=c.user_id AND l.state='listed') AS plays,
+           (SELECT count(*)::int FROM story_hearts h JOIN story_listings l ON h.slug=l.slug
+             WHERE l.author_id=c.user_id AND l.state='listed') AS hearts
+         FROM creators c WHERE c.id=$1`,
+        [id, user],
+      )
+      if (!rows[0]) throw new AppError(404, 'NOT_FOUND')
+      return rows[0]
+    }
+    throw error
+  }
 }
 
 /** Who the presents for this creator go to. */

@@ -8,6 +8,7 @@ import { ReportStory } from '../features/community/ReportStory.tsx'
 import { fetchPoster } from '../features/create/madeStories.ts'
 import { StoryPoster } from '../features/create/StoryPoster.tsx'
 import { StandingBar } from '../features/creators/StandingBar.tsx'
+import { CommentSection } from '../features/social/CommentSection.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { Curtain } from '../ui/Curtain.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
@@ -117,6 +118,7 @@ function MadeStory({ slug, story }: { slug: string; story: Poster }) {
       }
       after={
         <>
+          <CommentSection targetKind="story" targetId={slug} />
           <MadeShelf title={t('wall.more')} without={slug} />
           <ReportStory slug={slug} />
         </>

@@ -1,10 +1,12 @@
-import { CreatorProfile, Locale } from '@ep/contracts'
+import { CreatorProfile, HandleCheckResponse, Locale } from '@ep/contracts'
 import { loadCommunityRules, loadPenNames } from '@ep/scenarios'
 import type { Context, Hono } from 'hono'
 import type { Pool } from 'pg'
 import { z } from 'zod'
 import {
   accountOf,
+  checkHandleAvailability,
+  findCreatorIdByHandle,
   popularStories,
   rankCreators,
   readCreator,
@@ -69,6 +71,28 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   }
 
   app.get('/api/creator', async (c) => c.json(await readOwnCreator(pool, await signedIn(c))))
+  app.get('/api/creator/handle-check', async (c) => {
+    const raw = c.req.query('handle') ?? ''
+    const user = await getUserId(c.req.raw)
+    const result = await checkHandleAvailability(pool, raw, user)
+    return c.json(HandleCheckResponse.parse(result))
+  })
+  app.get('/api/creators/by-handle/:handle', async (c) => {
+    const handle = c.req.param('handle')
+    const user = await getUserId(c.req.raw)
+    const locale = localeOf(c)
+    const creatorId = await runPublic(() => findCreatorIdByHandle(pool, handle))
+    if (!creatorId) throw new AppError(404, 'NOT_FOUND')
+    return c.json(
+      await runPublic(async () => {
+        const page = await readCreator(pool, creatorId, user)
+        const withAdult = await isAdult(pool, user)
+        const wanted = { locale, after: null, withAdult, sort: 'new', creator: creatorId } as const
+        const { stories } = await listedStories(pool, wanted, rules.ranking)
+        return { ...page, gift, stories }
+      }),
+    )
+  })
   app.put('/api/creator', async (c) => {
     const user = await signedIn(c)
     const given = CreatorProfile.safeParse(await c.req.json().catch(() => null))
