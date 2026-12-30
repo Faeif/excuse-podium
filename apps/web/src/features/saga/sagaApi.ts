@@ -7,10 +7,30 @@ import type {
   SagaEventCg,
   SagaEventEdge,
   SagaSessionState,
+  SagaTtsStyle,
   SagaTurnRequest,
   SagaTurnStreamEvent,
   SagaWorldBible,
 } from '@ep/contracts'
+
+export interface PublicSagaOpeningRoute {
+  id: string
+  title: string
+  subtitle: string
+  badge?: string
+  coverAssetId: string
+  coverUrl?: string
+  startNodeId: string
+  scriptedFrames?: ResolvedSagaFrame[]
+  openingChoices?: SagaChoice[]
+}
+
+export interface PublicSagaCommand {
+  command: string
+  label: string
+  description: string
+  badge?: string
+}
 
 export interface PublicSagaNode {
   id: string
@@ -22,6 +42,7 @@ export interface PublicSagaNode {
   timeOfDay: 'morning' | 'noon' | 'sunset' | 'midnight'
   defaultBgmMood: 'academy' | 'midnight' | 'duel' | 'tension' | 'romance' | 'victory'
   featuredCastIds: string[]
+  videoUrl?: string
   endingTone?: string
 }
 
@@ -35,7 +56,10 @@ export interface PublicSagaCast {
 }
 
 export interface PublicSagaSpec {
-  worldBible: SagaWorldBible
+  worldBible: Omit<SagaWorldBible, 'openings' | 'commands'> & {
+    openings?: PublicSagaOpeningRoute[]
+    commands?: PublicSagaCommand[]
+  }
   castVoices: Record<string, PublicSagaCast>
   eventGraph: {
     startNodeId: string
@@ -159,12 +183,19 @@ export async function forkSagaSession(
 const ttsUrlCache = new Map<string, string | null>()
 const ttsInflight = new Map<string, Promise<string | null>>()
 
-/** Fetches (or returns cached) per-character Soniox MP3 voice URL for a Saga dialogue beat. */
+/** Fetches (or returns cached) per-character neural voice URL for a Saga dialogue beat. */
 export async function fetchSagaTtsUrl(
   storyId: string,
-  input: { text: string; speaker?: string; expression?: string; locale: 'th' | 'en' },
+  input: {
+    text: string
+    speaker?: string
+    expression?: string
+    speed?: number
+    style?: SagaTtsStyle
+    locale: 'th' | 'en'
+  },
 ): Promise<string | null> {
-  const key = `${storyId}:${input.speaker ?? ''}:${input.expression ?? ''}:${input.text}`
+  const key = `${storyId}:${input.speaker ?? ''}:${input.expression ?? ''}:${input.speed ?? 1}:${input.style ?? 'natural'}:${input.text}`
   if (ttsUrlCache.has(key)) return ttsUrlCache.get(key) ?? null
   const pending = ttsInflight.get(key)
   if (pending) return pending
@@ -178,7 +209,6 @@ export async function fetchSagaTtsUrl(
         body: JSON.stringify(input),
       })
       if (res.status !== 200) {
-        ttsUrlCache.set(key, null)
         return null
       }
       const blob = await res.blob()

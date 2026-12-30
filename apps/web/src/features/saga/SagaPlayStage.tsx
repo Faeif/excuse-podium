@@ -1,32 +1,43 @@
 import {
   type ResolvedSagaFrame,
   SAGA_MODEL_DISPLAY,
+  SAGA_TTS_STYLES,
+  type SagaCameraMove,
   type SagaChoice,
   type SagaModelTier,
   type SagaPersona,
   type SagaSessionState,
   type SagaTimeOfDay,
+  type SagaTtsStyle,
 } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'wouter'
+import { Link, useLocation } from 'wouter'
+import { CoinShopModal } from '../../components/CoinShopModal.tsx'
 import { useSession } from '../../lib/auth-client.ts'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
-import { IconX } from '../../ui/ExploreIcons.tsx'
+import { IconBook, IconEyeOff, IconMenu, IconX } from '../../ui/ExploreIcons.tsx'
 import { Button } from '../../ui/index.ts'
+import { noteCoinsSpent, useCoinWallet } from '../../voice/useCoinWallet.ts'
+import { loginPath } from '../entry/returnPath.ts'
+import { NovelReader } from './NovelReader.tsx'
+import { RoutePickerOverlay } from './RoutePickerOverlay.tsx'
 import {
   EventGraphModal,
   MakeClipModal,
   MediaGalleryModal,
   ModelTierModal,
+  OutOfCoinsModal,
   PersonaModal,
+  SignInToContinueModal,
 } from './SagaModals.tsx'
 import {
   fetchSagaSession,
   fetchSagaTtsUrl,
   forkSagaSession,
+  type PublicSagaOpeningRoute,
   type PublicSagaSpec,
   streamSagaTurn,
 } from './sagaApi.ts'
@@ -56,8 +67,19 @@ const TIME_TINT: Record<SagaTimeOfDay, string> = {
   midnight: 'from-ink/45 via-logic/15 to-ink/95',
 }
 
+const CAMERA_CLASS: Record<SagaCameraMove, string> = {
+  normal: 'saga-cam-normal',
+  slow_zoom: 'saga-cam-slow-zoom',
+  close_up: 'saga-cam-close-up',
+  pan_left: 'saga-cam-pan-left',
+  pan_right: 'saga-cam-pan-right',
+  shake: 'saga-cam-shake',
+  flash: 'saga-cam-normal',
+}
+
 const AUTO_SPEEDS = [0, 1, 1.5, 2] as const
-const NOVEL_WINDOW_SIZE = 120
+const VOICE_SPEEDS = [0.85, 1, 1.15, 1.3] as const
+const TYPEWRITER_CHAR_MS = { instant: 0, fast: 12, normal: 24 } as const
 
 function formatClock(minutes: number): string {
   const wrapped = ((minutes % 1440) + 1440) % 1440
@@ -66,7 +88,7 @@ function formatClock(minutes: number): string {
   return `${hh}:${mm}`
 }
 
-/** GPU-accelerated image pre-warmer: decodes upcoming frames off-main-thread before tap! */
+/** GPU-accelerated image pre-warmer: decodes upcoming frames off-main-thread before tap. */
 function prewarmImages(urls: readonly (string | undefined)[]): void {
   if (typeof window === 'undefined') return
   for (const url of urls) {
@@ -132,12 +154,14 @@ function LivingCharacterSprite({
   alt,
   focused,
   side,
+  closeUp,
 }: {
   src: string
   blinkSrc?: string | undefined
   alt: string
   focused: boolean
   side: 'center' | 'left' | 'right'
+  closeUp: boolean
 }) {
   const blinking = useHumanBlink(Boolean(blinkSrc))
   const posClass =
@@ -147,6 +171,8 @@ function LivingCharacterSprite({
         ? 'left-[4%] sm:left-[12%] md:left-[16%]'
         : 'right-[4%] sm:right-[12%] md:right-[16%]'
 
+  const targetScale = focused ? (closeUp ? 1.11 : 1.03) : 0.93
+
   return (
     <motion.div
       layout
@@ -154,13 +180,13 @@ function LivingCharacterSprite({
       animate={{
         opacity: focused ? 1 : 0.72,
         y: [0, -4, 0],
-        scale: focused ? 1.03 : 0.93,
+        scale: targetScale,
         filter: focused ? 'brightness(1)' : 'brightness(0.66)',
       }}
       exit={{ opacity: 0, y: 12 }}
       transition={{
         opacity: { duration: 0.22 },
-        scale: { duration: 0.24 },
+        scale: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
         y: { duration: 4.4, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' },
       }}
       className={`pointer-events-none absolute bottom-0 ${posClass} ${focused ? 'z-20' : 'z-10'} flex h-[68dvh] max-h-[820px] w-[72vw] max-w-[460px] items-end justify-center sm:h-[74dvh]`}
@@ -172,7 +198,6 @@ function LivingCharacterSprite({
           decoding="async"
           className="max-h-full max-w-full object-contain object-bottom drop-shadow-2xl transition-opacity duration-180"
         />
-        {/* Feathered eye-band real anime blink overlay: keeps hair/outfit 100% locked while real eyelashes close */}
         {blinkSrc && (
           <img
             src={blinkSrc}
@@ -204,8 +229,15 @@ export function SagaPlayStage({
   const { t, i18n } = useTranslation('solo')
   const locale = normalizeLocale(i18n.language)
   const { data: auth } = useSession()
+  const signedIn = Boolean(auth?.user)
+  const [, navigate] = useLocation()
 
-  const [showColdOpen, setShowColdOpen] = useState(Boolean(saga.worldBible.coldOpenVideoUrl))
+  const openings = useMemo(() => saga.worldBible.openings ?? [], [saga.worldBible.openings])
+  const commands = useMemo(() => saga.worldBible.commands ?? [], [saga.worldBible.commands])
+
+  const [hydrated, setHydrated] = useState(false)
+  const [showRoutePicker, setShowRoutePicker] = useState(false)
+  const [selectedStartNodeId, setSelectedStartNodeId] = useState(saga.eventGraph.startNodeId)
   const [session, setSession] = useState<SagaSessionState | null>(null)
   const [frames, setFrames] = useState<ResolvedSagaFrame[]>([])
   const [cursor, setCursor] = useState(0)
@@ -215,51 +247,112 @@ export function SagaPlayStage({
 
   const [mode, setMode] = useState<'drama' | 'novel'>('drama')
   const [uiHidden, setUiHidden] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const [autoSpeedIdx, setAutoSpeedIdx] = useState(0)
   const [streaming, setStreaming] = useState(false)
+  const [streamedCount, setStreamedCount] = useState(0)
   const [bannerMsg, setBannerMsg] = useState<string | null>(null)
   const [freeform, setFreeform] = useState('')
   const [forceInputOpen, setForceInputOpen] = useState(false)
+  const [showCommands, setShowCommands] = useState(false)
+
+  // Audio, Voice & Typography settings
   const [ttsEnabled, setTtsEnabled] = useState(false)
+  const [voiceSpeed, setVoiceSpeed] = useState<number>(1)
+  const [voiceStyle, setVoiceStyle] = useState<SagaTtsStyle>('natural')
   const [fontSize, setFontSize] = useState<'sm' | 'md' | 'lg'>('md')
+  const [typeSpeed, setTypeSpeed] = useState<'instant' | 'fast' | 'normal'>('fast')
+  const [revealedChars, setRevealedChars] = useState(9999)
   const [modelTier, setModelTier] = useState<SagaModelTier>('aurora')
   const [bgmVol, setBgmVol] = useState(0.45)
   const [sfxVol, setSfxVol] = useState(0.75)
 
+  // Mid-frame video cutscene state
+  const [cutsceneDismissedFrame, setCutsceneDismissedFrame] = useState<number | null>(null)
+
   const [openModal, setOpenModal] = useState<
-    null | 'events' | 'media' | 'persona' | 'model' | 'clip' | 'audio'
+    null | 'events' | 'media' | 'persona' | 'model' | 'clip' | 'signin' | 'coins'
   >(null)
 
+  const coinWallet = useCoinWallet({
+    enabled: signedIn,
+    playerToken: null,
+    apiBase: '',
+    defaultCurrency: locale === 'th' ? 'thb' : 'usd',
+  })
+
   const abortRef = useRef<AbortController | null>(null)
+  const framesLenRef = useRef(0)
+  framesLenRef.current = frames.length
+
   const autoSpeed = AUTO_SPEEDS[autoSpeedIdx] ?? 0
   const currentFrame = frames[cursor]
   const atLatestFrame = frames.length > 0 && cursor >= frames.length - 1
+  const fullBeatText = currentFrame?.beat.text ?? ''
+  const isRevealing = typeSpeed !== 'instant' && revealedChars < fullBeatText.length
 
   const showToast = useCallback((msg: string) => {
     setBannerMsg(msg)
     window.setTimeout(() => setBannerMsg((cur) => (cur === msg ? null : cur)), 3200)
   }, [])
 
+  // Progressive Typewriter Effect on Drama Beat Change
+  useEffect(() => {
+    if (mode !== 'drama' || !currentFrame || typeSpeed === 'instant') {
+      setRevealedChars(9999)
+      return
+    }
+    const msPerChar = TYPEWRITER_CHAR_MS[typeSpeed]
+    const total = currentFrame.beat.text.length
+    setRevealedChars(0)
+    const timer = window.setInterval(() => {
+      setRevealedChars((n) => {
+        if (n + 2 >= total) {
+          window.clearInterval(timer)
+          return total
+        }
+        return n + 2
+      })
+    }, msPerChar)
+    return () => window.clearInterval(timer)
+  }, [currentFrame, mode, typeSpeed])
+
   const runTurn = useCallback(
     async (
       action:
-        | { kind: 'start'; persona?: SagaPersona }
+        | { kind: 'start'; persona?: SagaPersona; startNodeId?: string }
         | { kind: 'choice'; choiceId: string; label: string }
         | { kind: 'freeform'; text: string },
       overrides?: { memoryNote?: string; tier?: SagaModelTier },
     ) => {
       if (streaming) return
+      if (!signedIn) {
+        setOpenModal('signin')
+        return
+      }
       sagaAudio.unlock()
       abortRef.current?.abort()
       const ctrl = new AbortController()
       abortRef.current = ctrl
       setStreaming(true)
+      setStreamedCount(0)
       setEnding(null)
       setChoices([])
       setForceInputOpen(false)
+      setShowCommands(false)
       sagaAudio.stopVoice()
 
-      let firstNewIdx = -1
+      // Instant 0ms player-action confirmation echo so player never thinks the UI froze
+      if (action.kind === 'choice') {
+        showToast(`› ${action.label.slice(0, 64)}`)
+      } else if (action.kind === 'freeform') {
+        showToast(`› ${action.text.slice(0, 64)}`)
+      }
+
+      const startIndexForTurn = framesLenRef.current
+      let jumpedToFirstBeat = false
+      let receivedBeats = 0
+
       const res = await streamSagaTurn(
         storyId,
         {
@@ -268,21 +361,26 @@ export function SagaPlayStage({
           modelTier: overrides?.tier ?? modelTier,
           ttsEnabled,
           ...(overrides?.memoryNote !== undefined && { memoryNote: overrides.memoryNote }),
-          action,
+          action:
+            action.kind === 'start'
+              ? {
+                  ...action,
+                  startNodeId: action.startNodeId ?? selectedStartNodeId,
+                }
+              : action,
         },
         (ev) => {
           if (ev.t === 'meta') {
             setSession(ev.session)
             prewarmImages(ev.preloadUrls)
           } else if (ev.t === 'beat') {
-            setFrames((prev) => {
-              const next = [...prev, ev.frame]
-              if (firstNewIdx < 0) {
-                firstNewIdx = prev.length
-                setCursor(firstNewIdx)
-              }
-              return next
-            })
+            receivedBeats += 1
+            setStreamedCount(receivedBeats)
+            setFrames((prev) => [...prev, ev.frame])
+            if (!jumpedToFirstBeat) {
+              jumpedToFirstBeat = true
+              setCursor(startIndexForTurn)
+            }
             prewarmImages([
               ev.frame.media.backdropUrl,
               ev.frame.media.speakerUrl,
@@ -293,6 +391,7 @@ export function SagaPlayStage({
           } else if (ev.t === 'turn_end') {
             setSession(ev.session)
             setChoices(ev.choices)
+            if (ev.coinsCharged > 0) noteCoinsSpent()
             if (ev.ending) setEnding(ev.ending)
             if (ev.unlockedNode) {
               showToast(ev.unlockedNode.title)
@@ -305,18 +404,60 @@ export function SagaPlayStage({
       )
 
       setStreaming(false)
-      if (res.status === 402) {
-        showToast(t('saga.notEnoughCoins'))
+      if (res.status === 401) {
+        setOpenModal('signin')
+      } else if (res.status === 402) {
+        setOpenModal('coins')
       }
     },
-    [streaming, storyId, locale, session?.sessionId, modelTier, ttsEnabled, showToast, t],
+    [
+      streaming,
+      signedIn,
+      storyId,
+      locale,
+      session?.sessionId,
+      modelTier,
+      ttsEnabled,
+      selectedStartNodeId,
+      showToast,
+    ],
   )
 
   const runTurnRef = useRef(runTurn)
   runTurnRef.current = runTurn
-  const hasColdOpen = Boolean(saga.worldBible.coldOpenVideoUrl)
 
-  // Initial session hydration or auto-start
+  const startFromRoute = useCallback(
+    (route: PublicSagaOpeningRoute) => {
+      sagaAudio.unlock()
+      setSelectedStartNodeId(route.startNodeId)
+      setShowRoutePicker(false)
+      if (route.scriptedFrames && route.scriptedFrames.length > 0) {
+        // Hook-First $0 Scripted Opening (plays instantaneously even before Sign-In!)
+        setFrames(route.scriptedFrames)
+        setCursor(0)
+        setChoices(route.openingChoices ?? [])
+        prewarmImages(
+          route.scriptedFrames
+            .slice(0, 4)
+            .flatMap((f) => [
+              f.media.backdropUrl,
+              f.media.speakerUrl,
+              f.media.speakerBlinkUrl,
+              f.media.cgUrl,
+            ]),
+        )
+        return
+      }
+      if (!signedIn) {
+        setOpenModal('signin')
+        return
+      }
+      void runTurnRef.current({ kind: 'start', startNodeId: route.startNodeId })
+    },
+    [signedIn],
+  )
+
+  // Initial session hydration or Route Picker presentation
   useEffect(() => {
     let active = true
     fetchSagaSession(storyId)
@@ -329,24 +470,31 @@ export function SagaPlayStage({
           setChoices(loaded.lastChoices)
           setModelTier(loaded.session.modelTier)
           setUnlockedMedia(loaded.unlockedMedia.map((u) => u.assetId))
-          setShowColdOpen(false)
-        } else if (!hasColdOpen) {
+          setShowRoutePicker(false)
+        } else if (openings.length > 0) {
+          setShowRoutePicker(true)
+        } else if (signedIn) {
           void runTurnRef.current({ kind: 'start' })
+        } else {
+          setOpenModal('signin')
         }
+        setHydrated(true)
       })
       .catch(() => {
-        if (active && !hasColdOpen) void runTurnRef.current({ kind: 'start' })
+        if (!active) return
+        if (openings.length > 0) setShowRoutePicker(true)
+        setHydrated(true)
       })
     return () => {
       active = false
       abortRef.current?.abort()
       sagaAudio.stop()
     }
-  }, [storyId, hasColdOpen])
+  }, [storyId, openings.length, signedIn])
 
-  // Sync ambient orchestral BGM + Foley SFX + 3-frame GPU prewarm + per-character TTS playback
+  // Sync orchestral BGM + Foley SFX + 3-frame GPU prewarm + 100% Neural TTS playback
   useEffect(() => {
-    if (!currentFrame) return
+    if (!currentFrame || showRoutePicker) return
     if (currentFrame.beat.bgmMood) sagaAudio.setMood(currentFrame.beat.bgmMood)
     if (currentFrame.beat.sfx) sagaAudio.playSfx(currentFrame.beat.sfx)
     const upcoming = frames.slice(cursor + 1, cursor + 4)
@@ -359,7 +507,7 @@ export function SagaPlayStage({
       ]),
     )
 
-    if (!ttsEnabled || mode !== 'drama') {
+    if (!ttsEnabled || mode !== 'drama' || !signedIn) {
       sagaAudio.stopVoice()
       return
     }
@@ -369,42 +517,62 @@ export function SagaPlayStage({
         text: currentFrame.beat.text,
         speaker: currentFrame.beat.speaker,
         expression: currentFrame.beat.expression,
+        speed: voiceSpeed,
+        style: voiceStyle,
         locale,
       }).then((url) => {
-        if (!cancelled) sagaAudio.playVoice(url, currentFrame.beat.text, locale)
+        if (!cancelled) sagaAudio.playVoice(url, voiceSpeed)
       })
     } else {
       sagaAudio.stopVoice()
     }
-    // Pre-fetch next dialogue beat silently so advancing feels instantaneous (<50ms)
     const nextDialogue = upcoming.find((f) => f.beat.kind === 'dialogue')
     if (nextDialogue) {
       void fetchSagaTtsUrl(storyId, {
         text: nextDialogue.beat.text,
         speaker: nextDialogue.beat.speaker,
         expression: nextDialogue.beat.expression,
+        speed: voiceSpeed,
+        style: voiceStyle,
         locale,
       })
     }
     return () => {
       cancelled = true
     }
-  }, [currentFrame, cursor, frames, ttsEnabled, mode, storyId, locale])
+  }, [
+    currentFrame,
+    cursor,
+    frames,
+    ttsEnabled,
+    voiceSpeed,
+    voiceStyle,
+    mode,
+    storyId,
+    locale,
+    showRoutePicker,
+    signedIn,
+  ])
 
   // Auto-play frame advancement
   useEffect(() => {
     if (autoSpeed <= 0 || mode !== 'drama' || !currentFrame || atLatestFrame) return
-    const baseMs = Math.max(1800, Math.min(4800, currentFrame.beat.text.length * 42))
+    if (currentFrame.media.videoUrl && cutsceneDismissedFrame !== currentFrame.frameIndex) return
+    const baseMs = Math.max(2000, Math.min(5000, currentFrame.beat.text.length * 44))
     const timer = window.setTimeout(() => {
       setCursor((c) => Math.min(frames.length - 1, c + 1))
     }, baseMs / autoSpeed)
     return () => window.clearTimeout(timer)
-  }, [autoSpeed, mode, currentFrame, atLatestFrame, frames.length])
+  }, [autoSpeed, mode, currentFrame, atLatestFrame, frames.length, cutsceneDismissedFrame])
 
   const advanceFrame = () => {
     sagaAudio.unlock()
     if (uiHidden) {
       setUiHidden(false)
+      return
+    }
+    if (isRevealing) {
+      setRevealedChars(fullBeatText.length)
       return
     }
     if (cursor < frames.length - 1) setCursor((c) => c + 1)
@@ -414,13 +582,14 @@ export function SagaPlayStage({
     if (!session || !currentFrame) return
     const forked = await forkSagaSession(storyId, session.sessionId, currentFrame.frameIndex)
     if (!forked) {
-      showToast(t('saga.clipNeedSignIn'))
+      setOpenModal('signin')
       return
     }
     setSession(forked.session)
     setFrames(forked.frames)
     setCursor(Math.max(0, forked.frames.length - 1))
     setEnding(null)
+    setDrawerOpen(false)
     showToast(t('saga.forkDone', { frame: currentFrame.frameIndex }))
   }
 
@@ -432,72 +601,34 @@ export function SagaPlayStage({
     void runTurn({ kind: 'freeform', text: clean })
   }
 
-  const novelSlice = useMemo(() => {
-    if (frames.length <= NOVEL_WINDOW_SIZE) return frames
-    return frames.slice(frames.length - NOVEL_WINDOW_SIZE)
-  }, [frames])
-
-  // Full-bleed Cold-Open Cutscene Screen (lazy video loaded only here!)
-  if (showColdOpen && saga.worldBible.coldOpenVideoUrl) {
-    return (
-      <div className="relative flex min-h-dvh w-full flex-col items-center justify-end overflow-hidden bg-ink text-cream">
-        <video
-          src={saga.worldBible.coldOpenVideoUrl}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 size-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/35" />
-        <div className="relative z-10 flex w-full max-w-2xl flex-col items-center gap-4 px-6 pb-12 text-center">
-          <span className="rounded-pill border border-marquee/50 bg-ink/80 px-4 py-1 font-display text-caption font-bold text-marquee backdrop-blur-md">
-            {t('saga.headphonesHint')}
-          </span>
-          <h1 className="font-display text-display font-black text-cream drop-shadow-lg sm:text-hero">
-            {keepThaiWords(title)}
-          </h1>
-          <p className="max-w-lg text-body text-cream/90">
-            {keepThaiWords(saga.worldBible.premise)}
-          </p>
-          <div className="mt-2 flex flex-wrap justify-center gap-3">
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => {
-                sagaAudio.unlock()
-                setShowColdOpen(false)
-                if (frames.length === 0) void runTurn({ kind: 'start' })
-              }}
-            >
-              {t('saga.beginSaga')}
-            </Button>
-          </div>
-        </div>
-      </div>
-    )
+  // Route Picker Overlay ("อยากเริ่มจากบทไหนดี?")
+  if (showRoutePicker && openings.length > 0) {
+    return <RoutePickerOverlay title={title} routes={openings} onPickRoute={startFromRoute} />
   }
 
   const timeTint = TIME_TINT[currentFrame?.beat.timeOfDay ?? 'sunset']
   const hasSecondary = Boolean(currentFrame?.media.secondaryUrl)
   const isCgFrame = Boolean(currentFrame?.media.cgUrl)
-  const cameraClass =
-    currentFrame?.beat.camera === 'shake'
-      ? 'animate-bounce'
-      : currentFrame?.beat.camera === 'slow_zoom' || currentFrame?.beat.camera === 'close_up'
-        ? 'scale-105'
-        : 'scale-100'
+  const activeCutsceneUrl =
+    currentFrame?.media.videoUrl && cutsceneDismissedFrame !== currentFrame.frameIndex
+      ? currentFrame.media.videoUrl
+      : null
+  const cameraMove: SagaCameraMove = currentFrame?.beat.camera ?? 'normal'
+  const cameraClass = CAMERA_CLASS[cameraMove] ?? 'saga-cam-normal'
+  const isFlashBeat = cameraMove === 'flash'
+  const isCloseUp = cameraMove === 'close_up'
+  const displayedText = isRevealing ? fullBeatText.slice(0, revealedChars) : fullBeatText
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-ink text-cream select-none">
-      {/* LAYER 1: Responsive Full-Bleed Backdrop + GPU Time-of-Day Shader */}
+      {/* LAYER 1: Responsive Full-Bleed Backdrop + GPU Cinema Camera Choreography */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {currentFrame?.media.backdropUrl && (
           <img
+            key={`bg-${currentFrame.frameIndex}-${cameraMove}`}
             src={currentFrame.media.backdropUrl}
             alt=""
-            className={`size-full object-cover object-center transition-transform duration-700 ease-out ${cameraClass}`}
+            className={`size-full object-cover object-center will-change-transform ${cameraClass}`}
           />
         )}
         <div
@@ -506,7 +637,7 @@ export function SagaPlayStage({
       </div>
 
       {/* LAYER 2: Living 2-Character Focus/Dim Compositor with Real Eye-Blink */}
-      {mode === 'drama' && !isCgFrame && currentFrame && (
+      {mode === 'drama' && !isCgFrame && !activeCutsceneUrl && currentFrame && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <AnimatePresence mode="popLayout">
             {currentFrame.media.secondaryUrl && (
@@ -517,6 +648,7 @@ export function SagaPlayStage({
                 alt={currentFrame.beat.secondary ?? ''}
                 focused={false}
                 side="right"
+                closeUp={false}
               />
             )}
             {currentFrame.media.speakerUrl && (
@@ -527,20 +659,21 @@ export function SagaPlayStage({
                 alt={currentFrame.beat.speakerName ?? currentFrame.beat.speaker ?? ''}
                 focused={true}
                 side={hasSecondary ? 'left' : 'center'}
+                closeUp={isCloseUp}
               />
             )}
           </AnimatePresence>
         </div>
       )}
 
-      {/* LAYER 3: Full-Impact Action Event CG (Multi-Device Ambient-Blur / Focal-Locked Cover) */}
-      {mode === 'drama' && isCgFrame && currentFrame?.media.cgUrl && (
+      {/* LAYER 3: Full-Impact Action Event CG */}
+      {mode === 'drama' && isCgFrame && !activeCutsceneUrl && currentFrame?.media.cgUrl && (
         <motion.div
           key={`cg-${currentFrame.frameIndex}`}
           initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.35 }}
-          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden"
+          transition={{ duration: 0.32 }}
+          className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden ${cameraClass}`}
         >
           {currentFrame.media.cgLayout === 'ambient-blur' ? (
             <>
@@ -569,18 +702,56 @@ export function SagaPlayStage({
         </motion.div>
       )}
 
-      {/* TOP HUD BAR (Hidden cleanly when 👁️ Hide UI is active) */}
+      {/* LAYER 3b: Mid-Scene Cinema Video Cutscene (Fullscreen + Skip) */}
+      {mode === 'drama' && activeCutsceneUrl && currentFrame && (
+        <div className="absolute inset-0 z-25 flex items-center justify-center bg-ink">
+          <video
+            key={`vid-${currentFrame.frameIndex}`}
+            src={activeCutsceneUrl}
+            autoPlay
+            playsInline
+            muted={bgmVol <= 0.01}
+            onEnded={() => {
+              setCutsceneDismissedFrame(currentFrame.frameIndex)
+              if (cursor < frames.length - 1) setCursor((c) => c + 1)
+            }}
+            className="size-full object-cover"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
+          <button
+            type="button"
+            onClick={() => {
+              setCutsceneDismissedFrame(currentFrame.frameIndex)
+              if (cursor < frames.length - 1) setCursor((c) => c + 1)
+            }}
+            className="absolute top-20 right-4 z-30 cursor-pointer rounded-pill border border-cream/30 bg-ink/80 px-4 py-1.5 font-display text-caption font-bold text-cream backdrop-blur-md hover:border-marquee hover:text-marquee"
+          >
+            {t('saga.skipCutscene')} ›
+          </button>
+        </div>
+      )}
+
+      {/* ONE-SHOT WHITE IMPACT FLASH OVERLAY (220ms) */}
+      {mode === 'drama' && isFlashBeat && currentFrame && (
+        <div
+          key={`flash-${currentFrame.frameIndex}`}
+          aria-hidden="true"
+          className="saga-cam-flash pointer-events-none absolute inset-0 z-25 bg-paper"
+        />
+      )}
+
+      {/* MINIMAL TOP HUD (ONLY 4 Right Buttons: Novel/Drama, Auto, Hide UI, Menu Drawer) */}
       {!uiHidden && (
-        <header className="relative z-30 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-b from-ink/85 via-ink/45 to-transparent px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-4 sm:px-5">
-          <div className="flex items-center gap-2">
+        <header className="relative z-30 flex items-center justify-between gap-2 bg-gradient-to-b from-ink/85 via-ink/45 to-transparent px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2">
             <Link
               href={home}
-              className="inline-flex size-10 items-center justify-center rounded-pill border border-cream/20 bg-ink/75 text-cream backdrop-blur-md hover:border-marquee"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-pill border border-cream/20 bg-ink/75 text-cream backdrop-blur-md hover:border-marquee"
             >
-              <IconX size={16} />
+              <IconX size={15} />
             </Link>
-            <div className="flex flex-col">
-              <span className="max-w-44 truncate font-display text-caption font-black text-cream sm:max-w-xs">
+            <div className="flex min-w-0 flex-col">
+              <span className="truncate font-display text-caption font-black text-cream sm:max-w-xs">
                 {keepThaiWords(title)}
               </span>
               {session && (
@@ -593,67 +764,14 @@ export function SagaPlayStage({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={() => setMode((m) => (m === 'drama' ? 'novel' : 'drama'))}
-              className="cursor-pointer rounded-pill border border-cream/20 bg-ink/75 px-3 py-1.5 font-display text-micro font-bold text-cream backdrop-blur-md hover:border-marquee"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-cream/20 bg-ink/75 px-3 py-1.5 font-display text-micro font-bold text-cream backdrop-blur-md hover:border-marquee"
             >
-              {mode === 'drama' ? t('saga.novelMode') : t('saga.dramaMode')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpenModal('events')}
-              className="cursor-pointer rounded-pill border border-cream/20 bg-ink/75 px-3 py-1.5 font-display text-micro font-bold text-cream backdrop-blur-md hover:border-marquee tabular-nums"
-            >
-              {t('saga.events')} {session?.unlockedNodes.length ?? 0}/{saga.eventGraph.nodes.length}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpenModal('media')}
-              className="cursor-pointer rounded-pill border border-cream/20 bg-ink/75 px-3 py-1.5 font-display text-micro font-bold text-cream backdrop-blur-md hover:border-marquee tabular-nums"
-            >
-              {t('saga.media')} {unlockedMedia.length}/{saga.totalMediaCount}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpenModal('persona')}
-              className="hidden cursor-pointer rounded-pill border border-cream/20 bg-ink/75 px-3 py-1.5 font-display text-micro font-bold text-cream backdrop-blur-md hover:border-marquee sm:inline-flex"
-            >
-              {t('saga.persona')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpenModal('model')}
-              className="cursor-pointer rounded-pill border border-marquee/50 bg-ink/80 px-3 py-1.5 font-display text-micro font-black text-marquee backdrop-blur-md"
-            >
-              {SAGA_MODEL_DISPLAY[modelTier].shortName}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sagaAudio.unlock()
-                setTtsEnabled((v) => {
-                  const next = !v
-                  if (!next) sagaAudio.stopVoice()
-                  return next
-                })
-              }}
-              title={t('saga.voiceToggleHint')}
-              className={`cursor-pointer rounded-pill border px-2.5 py-1.5 font-display text-micro font-bold backdrop-blur-md ${
-                ttsEnabled
-                  ? 'border-saved bg-saved/25 text-paper'
-                  : 'border-cream/20 bg-ink/75 text-cream-dim hover:border-marquee hover:text-cream'
-              }`}
-            >
-              {ttsEnabled ? t('saga.voiceOn') : t('saga.voiceOff')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpenModal('audio')}
-              className="cursor-pointer rounded-pill border border-cream/20 bg-ink/75 px-2.5 py-1.5 font-display text-micro font-bold text-cream backdrop-blur-md hover:border-marquee"
-            >
-              {t('saga.bgmVolume')}
+              <IconBook size={14} />
+              <span>{mode === 'drama' ? t('saga.novelMode') : t('saga.dramaMode')}</span>
             </button>
             <button
               type="button"
@@ -661,7 +779,7 @@ export function SagaPlayStage({
               className={`cursor-pointer rounded-pill border px-2.5 py-1.5 font-display text-micro font-bold backdrop-blur-md ${
                 autoSpeed > 0
                   ? 'border-marquee bg-marquee text-ink'
-                  : 'border-cream/20 bg-ink/75 text-cream'
+                  : 'border-cream/20 bg-ink/75 text-cream hover:border-marquee'
               }`}
             >
               {autoSpeed > 0 ? `×${autoSpeed}` : t('saga.autoPlay')}
@@ -669,54 +787,55 @@ export function SagaPlayStage({
             <button
               type="button"
               onClick={() => setUiHidden(true)}
-              className="cursor-pointer rounded-pill border border-cream/20 bg-ink/75 px-2.5 py-1.5 font-display text-micro font-bold text-cream backdrop-blur-md hover:border-marquee"
+              title={t('saga.hideUi')}
+              aria-label={t('saga.hideUi')}
+              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-pill border border-cream/20 bg-ink/75 text-cream backdrop-blur-md hover:border-marquee"
             >
-              {t('saga.hideUi')}
+              <IconEyeOff size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              title={t('saga.menuButton')}
+              aria-label={t('saga.menuButton')}
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/50 bg-ink/80 px-3 font-display text-micro font-black text-marquee backdrop-blur-md hover:bg-marquee hover:text-ink"
+            >
+              <IconMenu size={15} />
+              <span className="hidden sm:inline">{t('saga.menuButton')}</span>
             </button>
           </div>
         </header>
       )}
 
-      {/* EVENT UNLOCK / TOAST BANNER */}
-      {bannerMsg && !uiHidden && (
-        <div className="pointer-events-none relative z-40 mx-auto mt-1 rounded-pill border border-marquee/60 bg-ink/90 px-4 py-1.5 font-display text-caption font-bold text-marquee shadow-float backdrop-blur-md">
-          {bannerMsg}
+      {/* LIVE STREAMING PROGRESS PILL OR TOAST BANNER */}
+      {!uiHidden && (streaming || bannerMsg) && (
+        <div className="pointer-events-none relative z-40 mx-auto mt-1 flex items-center gap-2 rounded-pill border border-marquee/60 bg-ink/90 px-4 py-1.5 font-display text-caption font-bold text-marquee shadow-float backdrop-blur-md">
+          {streaming && <span className="size-2 animate-pulse rounded-pill bg-marquee" />}
+          <span>
+            {streaming
+              ? streamedCount > 0
+                ? `${t('saga.streamingProgress', { count: streamedCount })} · ${t('saga.streamingCanTap')}`
+                : t('saga.streamingFirst')
+              : bannerMsg}
+          </span>
         </div>
       )}
 
-      {/* NOVEL MODE (Windowed Vertical Light-Novel Transcript) */}
+      {/* MAIN CONTENT: TRUE BOOK NOVEL READER vs CINEMA DRAMA STAGE */}
       {mode === 'novel' ? (
-        <main className="relative z-30 mx-auto flex w-full max-w-2xl flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 [scrollbar-width:thin]">
-          {novelSlice.map((f) => (
-            <article
-              key={f.frameIndex}
-              className="flex flex-col gap-1.5 rounded-xl border border-cream/10 bg-ink/80 p-3.5 backdrop-blur-sm"
-            >
-              {f.beat.speakerName && (
-                <span className="font-display text-caption font-black text-marquee">
-                  {f.beat.speakerName}
-                </span>
-              )}
-              {f.media.cgUrl && (
-                <img
-                  src={f.media.cgUrl}
-                  alt=""
-                  loading="lazy"
-                  className="my-1 max-h-56 w-full rounded-lg object-cover"
-                />
-              )}
-              <p
-                className={`text-body leading-relaxed ${
-                  f.beat.kind === 'thought' ? 'text-cream-dim italic' : 'text-cream'
-                }`}
-              >
-                {keepThaiWords(f.beat.text)}
-              </p>
-            </article>
-          ))}
-        </main>
+        <NovelReader
+          saga={saga}
+          frames={frames}
+          choices={choices}
+          streaming={streaming}
+          protagonistName={
+            session?.persona.name ?? saga.worldBible.personaConfig?.defaultName ?? 'Kael'
+          }
+          onSelectChoice={(ch) =>
+            void runTurn({ kind: 'choice', choiceId: ch.id, label: ch.label })
+          }
+        />
       ) : (
-        /* DRAMA MODE: Tap anywhere on stage to advance frame + Translucent Floating Choices */
         <main className="relative z-30 flex flex-1 flex-col justify-end">
           <button
             type="button"
@@ -724,7 +843,8 @@ export function SagaPlayStage({
             onClick={advanceFrame}
             className="absolute inset-0 z-0 cursor-pointer"
           />
-          {/* Floating Translucent Choices (positioned cleanly above scrim, never blocking faces) */}
+
+          {/* Floating Translucent Choices */}
           {!uiHidden && atLatestFrame && !streaming && choices.length > 0 && !ending && (
             <div className="relative z-10 mx-auto mb-3 flex w-full max-w-xl flex-col gap-2 px-4">
               {choices.map((ch) => (
@@ -732,7 +852,7 @@ export function SagaPlayStage({
                   key={ch.id}
                   type="button"
                   onClick={() => void runTurn({ kind: 'choice', choiceId: ch.id, label: ch.label })}
-                  className="w-full cursor-pointer rounded-2xl border border-cream/25 bg-ink/75 px-4 py-3 text-left font-display text-small font-bold text-cream backdrop-blur-md transition-all hover:border-marquee hover:bg-ink/90 active:scale-[0.99]"
+                  className="w-full cursor-pointer rounded-2xl border border-cream/25 bg-ink/78 px-4 py-3 text-left font-display text-small font-bold text-cream backdrop-blur-md transition-all hover:border-marquee hover:bg-ink/92 active:scale-[0.99]"
                 >
                   {keepThaiWords(ch.label)}
                 </button>
@@ -758,9 +878,9 @@ export function SagaPlayStage({
             </div>
           )}
 
-          {/* CINEMA DRAMA SCRIM: Distinct visual grammar for Dialogue vs Narration vs Inner Thought */}
+          {/* CINEMA DRAMA SCRIM */}
           {!uiHidden && (
-            <div className="pointer-events-none relative z-10 bg-gradient-to-t from-ink via-ink/88 to-transparent px-4 pt-20 pb-[max(0.9rem,env(safe-area-inset-bottom))] sm:px-6">
+            <div className="pointer-events-none relative z-10 bg-gradient-to-t from-ink via-ink/88 to-transparent px-4 pt-18 pb-[max(0.85rem,env(safe-area-inset-bottom))] sm:px-6">
               <div className="pointer-events-auto mx-auto flex w-full max-w-2xl flex-col gap-2">
                 <AnimatePresence mode="wait">
                   {currentFrame?.beat.kind === 'dialogue' ? (
@@ -791,7 +911,7 @@ export function SagaPlayStage({
                           <p
                             className={`font-novel font-semibold text-paper saga-dialogue-shadow ${FONT_SIZE_CLASS[fontSize]}`}
                           >
-                            “{keepThaiWords(currentFrame.beat.text)}”
+                            “{keepThaiWords(displayedText.replace(/^[“"]|[”"]$/g, ''))}”
                           </p>
                         </motion.div>
                       )
@@ -811,7 +931,7 @@ export function SagaPlayStage({
                       <p
                         className={`font-novel text-cream-dim italic saga-text-shadow ${FONT_SIZE_CLASS[fontSize]}`}
                       >
-                        ( {keepThaiWords(currentFrame.beat.text)} )
+                        ( {keepThaiWords(displayedText)} )
                       </p>
                     </motion.div>
                   ) : (
@@ -824,8 +944,10 @@ export function SagaPlayStage({
                       className={`min-h-14 px-1 font-novel font-normal text-cream-warm saga-text-shadow ${FONT_SIZE_CLASS[fontSize]}`}
                     >
                       {currentFrame
-                        ? keepThaiWords(currentFrame.beat.text)
-                        : t('saga.thinkingDirector')}
+                        ? keepThaiWords(displayedText)
+                        : hydrated
+                          ? t('saga.thinkingDirector')
+                          : ''}
                     </motion.p>
                   )}
                 </AnimatePresence>
@@ -863,35 +985,14 @@ export function SagaPlayStage({
                         {t('saga.writeNow')}
                       </button>
                     )}
-                    {session && frames.length >= 2 && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          void handleFork()
-                        }}
-                        className="cursor-pointer rounded-pill border border-cream/15 px-2.5 py-1 hover:border-marquee hover:text-marquee"
-                      >
-                        {t('saga.fork')}
-                      </button>
-                    )}
-                    {session && auth?.user && frames.length >= 4 && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          setOpenModal('clip')
-                        }}
-                        className="cursor-pointer rounded-pill border border-marquee/40 px-2.5 py-1 font-bold text-marquee hover:bg-marquee hover:text-ink"
-                      >
-                        {t('saga.makeClip')}
-                      </button>
-                    )}
                     {!atLatestFrame && (
                       <span className="animate-pulse font-bold text-marquee">
                         {t('saga.tapToContinue')} ›
                       </span>
                     )}
+                    <span className="pointer-events-none ml-1 font-mono text-micro tracking-[0.22em] text-cream/15 uppercase select-none">
+                      EXCUSE PODIUM
+                    </span>
                   </div>
                 </div>
               </div>
@@ -900,7 +1001,7 @@ export function SagaPlayStage({
         </main>
       )}
 
-      {/* CONTEXTUAL FREEFORM INPUT BAR: Only appears on final frame (or when user clicks "Type now") */}
+      {/* CONTEXTUAL FREEFORM INPUT + SLASH COMMANDS BAR */}
       {!uiHidden && (mode === 'novel' || atLatestFrame || forceInputOpen) && (
         <motion.form
           initial={{ opacity: 0, y: 14 }}
@@ -909,94 +1010,330 @@ export function SagaPlayStage({
           onSubmit={submitFreeform}
           className="relative z-30 border-t border-cream/10 bg-ink/95 px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:px-6"
         >
-          <div className="mx-auto flex w-full max-w-2xl items-center gap-2">
-            <input
-              value={freeform}
-              onChange={(e) => setFreeform(e.target.value)}
-              disabled={streaming}
-              maxLength={600}
-              placeholder={streaming ? t('saga.thinkingDirector') : t('saga.freeformPlaceholder')}
-              className="min-h-11 min-w-0 flex-1 rounded-pill border border-cream/20 bg-ink-soft px-4 font-novel text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none disabled:opacity-60"
-            />
-            <Button
-              type="submit"
-              variant="primary"
-              size="sm"
-              disabled={streaming || !freeform.trim()}
-              className="min-h-11 shrink-0 rounded-pill px-5"
-            >
-              {t('saga.sendAction')}
-            </Button>
+          <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
+            {showCommands && commands.length > 0 && (
+              <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:thin]">
+                {commands.map((cmd) => (
+                  <button
+                    key={cmd.command}
+                    type="button"
+                    title={cmd.description}
+                    onClick={() => {
+                      setShowCommands(false)
+                      void runTurn({ kind: 'freeform', text: cmd.command })
+                    }}
+                    className="shrink-0 cursor-pointer rounded-pill border border-marquee/40 bg-ink-soft px-3 py-1 font-display text-micro font-bold text-marquee hover:bg-marquee hover:text-ink"
+                  >
+                    {cmd.command} · {cmd.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="flex items-center gap-2">
+              {commands.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowCommands((v) => !v)}
+                  className={`min-h-11 shrink-0 cursor-pointer rounded-pill border px-3 font-mono text-caption font-bold transition-colors ${
+                    showCommands
+                      ? 'border-marquee bg-marquee text-ink'
+                      : 'border-cream/20 bg-ink-soft text-marquee hover:border-marquee'
+                  }`}
+                >
+                  {t('saga.commandsLabel')}
+                </button>
+              )}
+              <input
+                value={freeform}
+                onChange={(e) => setFreeform(e.target.value)}
+                disabled={streaming}
+                maxLength={600}
+                placeholder={streaming ? t('saga.thinkingDirector') : t('saga.freeformPlaceholder')}
+                className="min-h-11 min-w-0 flex-1 rounded-pill border border-cream/20 bg-ink-soft px-4 font-novel text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none disabled:opacity-60"
+              />
+              <Button
+                type="submit"
+                variant="primary"
+                size="sm"
+                disabled={streaming || !freeform.trim()}
+                className="min-h-11 shrink-0 rounded-pill px-5"
+              >
+                {t('saga.sendAction')}
+              </Button>
+            </div>
           </div>
         </motion.form>
       )}
 
-      {/* AUDIO MIXER DRAWER */}
-      {openModal === 'audio' && (
-        <div className="fixed right-4 bottom-20 z-50 flex w-72 flex-col gap-3 rounded-card border-2 border-cream/20 bg-ink-soft p-4 shadow-offset-onair">
-          <div className="flex items-center justify-between">
-            <strong className="font-display text-caption font-black text-cream">
-              {t('saga.audioTitle')}
-            </strong>
-            <button
+      {/* SLIDE-OVER RIGHT DRAWER (☰ เมนู: Story Tools, AI Brand Tier, Neural Voice Speed & Style, Audio & Typography) */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <div className="fixed inset-0 z-50 flex justify-end">
+            <motion.button
               type="button"
-              onClick={() => setOpenModal(null)}
-              className="cursor-pointer text-cream-dim hover:text-cream"
+              aria-label={t('common.close', { ns: 'common' })}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setDrawerOpen(false)}
+              className="absolute inset-0 bg-ink/70 backdrop-blur-xs"
+            />
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 28, stiffness: 300 }}
+              className="relative z-10 flex h-full w-80 max-w-[90vw] flex-col gap-4 overflow-y-auto border-l border-cream/15 bg-ink-soft p-5 shadow-2xl [scrollbar-width:thin]"
             >
-              <IconX size={14} />
-            </button>
-          </div>
-          <label className="flex flex-col gap-1 text-caption text-cream-dim">
-            <span>{t('saga.bgmVolume')}</span>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={bgmVol}
-              onChange={(e) => {
-                const v = Number(e.target.value)
-                setBgmVol(v)
-                sagaAudio.setVolumes(v, sfxVol)
-              }}
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-caption text-cream-dim">
-            <span>{t('saga.sfxVolume')}</span>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={sfxVol}
-              onChange={(e) => {
-                const v = Number(e.target.value)
-                setSfxVol(v)
-                sagaAudio.setVolumes(bgmVol, v)
-              }}
-            />
-          </label>
-          <div className="flex items-center justify-between border-t border-cream/10 pt-2.5 text-caption text-cream-dim">
-            <span>{t('saga.fontSize')}</span>
-            <div className="flex gap-1">
-              {(['sm', 'md', 'lg'] as const).map((sz) => (
+              <div className="flex items-center justify-between border-b border-cream/10 pb-3">
+                <strong className="font-display text-lead font-black text-cream">
+                  {t('saga.drawerTitle')}
+                </strong>
                 <button
-                  key={sz}
                   type="button"
-                  onClick={() => setFontSize(sz)}
-                  className={`cursor-pointer rounded-md border px-2 py-0.5 font-display text-micro font-bold uppercase ${
-                    fontSize === sz
-                      ? 'border-marquee bg-marquee text-ink'
-                      : 'border-cream/15 bg-ink text-cream-dim hover:text-cream'
-                  }`}
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex size-8 cursor-pointer items-center justify-center rounded-pill border border-cream/15 text-cream-dim hover:border-marquee hover:text-cream"
                 >
-                  {sz === 'sm' ? 'S' : sz === 'md' ? 'M' : 'L'}
+                  <IconX size={15} />
                 </button>
-              ))}
-            </div>
+              </div>
+
+              {/* Story Quick Actions */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false)
+                    setOpenModal('events')
+                  }}
+                  className="cursor-pointer rounded-xl border border-cream/15 bg-ink px-3 py-2.5 text-left font-display text-caption font-bold text-cream hover:border-marquee"
+                >
+                  {t('saga.events')}
+                  <span className="mt-0.5 block font-mono text-micro text-marquee tabular-nums">
+                    {session?.unlockedNodes.length ?? 0}/{saga.eventGraph.nodes.length}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false)
+                    setOpenModal('media')
+                  }}
+                  className="cursor-pointer rounded-xl border border-cream/15 bg-ink px-3 py-2.5 text-left font-display text-caption font-bold text-cream hover:border-marquee"
+                >
+                  {t('saga.media')}
+                  <span className="mt-0.5 block font-mono text-micro text-marquee tabular-nums">
+                    {unlockedMedia.length}/{saga.totalMediaCount}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false)
+                    setOpenModal('model')
+                  }}
+                  className="cursor-pointer rounded-xl border border-marquee/40 bg-ink px-3 py-2.5 text-left font-display text-caption font-bold text-cream hover:border-marquee"
+                >
+                  {t('saga.model')}
+                  <span className="mt-0.5 block font-display text-micro font-black text-marquee">
+                    {SAGA_MODEL_DISPLAY[modelTier].name}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  disabled={!session}
+                  onClick={() => {
+                    setDrawerOpen(false)
+                    setOpenModal('persona')
+                  }}
+                  className="cursor-pointer rounded-xl border border-cream/15 bg-ink px-3 py-2.5 text-left font-display text-caption font-bold text-cream hover:border-marquee disabled:opacity-40"
+                >
+                  {t('saga.persona')}
+                  <span className="mt-0.5 block truncate text-micro text-cream-dim">
+                    {session?.persona.name ?? saga.worldBible.personaConfig?.defaultName ?? 'Kael'}
+                  </span>
+                </button>
+              </div>
+
+              {/* Neural Voice Acting Section (Speed + Style) */}
+              <section className="flex flex-col gap-3 rounded-xl border border-cream/10 bg-ink/70 p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-caption font-black text-cream">
+                    {ttsEnabled ? t('saga.voiceOn') : t('saga.voiceOff')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sagaAudio.unlock()
+                      setTtsEnabled((v) => {
+                        const next = !v
+                        if (!next) sagaAudio.stopVoice()
+                        return next
+                      })
+                    }}
+                    className={`cursor-pointer rounded-pill border px-3 py-1 font-display text-micro font-black ${
+                      ttsEnabled
+                        ? 'border-saved bg-saved text-ink'
+                        : 'border-cream/20 bg-ink-soft text-cream-dim'
+                    }`}
+                  >
+                    {ttsEnabled ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+                <p className="text-micro text-cream-dim">{t('saga.voiceToggleHint')}</p>
+
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-micro font-bold text-cream-dim">
+                    {t('saga.voiceSpeed')}
+                  </span>
+                  <div className="grid grid-cols-4 gap-1">
+                    {VOICE_SPEEDS.map((sp) => (
+                      <button
+                        key={sp}
+                        type="button"
+                        onClick={() => {
+                          setVoiceSpeed(sp)
+                          sagaAudio.setVoiceSpeed(sp)
+                        }}
+                        className={`cursor-pointer rounded-lg border py-1 font-mono text-micro font-bold ${
+                          voiceSpeed === sp
+                            ? 'border-marquee bg-marquee text-ink'
+                            : 'border-cream/15 bg-ink text-cream-dim hover:text-cream'
+                        }`}
+                      >
+                        {sp}×
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-micro font-bold text-cream-dim">
+                    {t('saga.voiceStyle')}
+                  </span>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {SAGA_TTS_STYLES.map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => setVoiceStyle(st)}
+                        className={`cursor-pointer rounded-lg border px-2 py-1.5 font-display text-micro font-bold ${
+                          voiceStyle === st
+                            ? 'border-marquee bg-marquee text-ink'
+                            : 'border-cream/15 bg-ink text-cream-dim hover:text-cream'
+                        }`}
+                      >
+                        {t(`saga.voiceStyles.${st}`)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Orchestral Audio Sliders */}
+              <section className="flex flex-col gap-2.5 rounded-xl border border-cream/10 bg-ink/70 p-3.5">
+                <label className="flex flex-col gap-1 text-micro font-bold text-cream-dim">
+                  <span>{t('saga.bgmVolume')}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={bgmVol}
+                    onChange={(e) => {
+                      const v = Number(e.target.value)
+                      setBgmVol(v)
+                      sagaAudio.setVolumes(v, sfxVol)
+                    }}
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-micro font-bold text-cream-dim">
+                  <span>{t('saga.sfxVolume')}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={sfxVol}
+                    onChange={(e) => {
+                      const v = Number(e.target.value)
+                      setSfxVol(v)
+                      sagaAudio.setVolumes(bgmVol, v)
+                    }}
+                  />
+                </label>
+              </section>
+
+              {/* Text Size & Typewriter Speed */}
+              <section className="flex flex-col gap-2.5 rounded-xl border border-cream/10 bg-ink/70 p-3.5">
+                <div className="flex items-center justify-between text-micro font-bold text-cream-dim">
+                  <span>{t('saga.fontSize')}</span>
+                  <div className="flex gap-1">
+                    {(['sm', 'md', 'lg'] as const).map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => setFontSize(sz)}
+                        className={`cursor-pointer rounded-md border px-2 py-0.5 font-mono uppercase ${
+                          fontSize === sz
+                            ? 'border-marquee bg-marquee text-ink'
+                            : 'border-cream/15 bg-ink text-cream-dim'
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between text-micro font-bold text-cream-dim">
+                  <span>{t('saga.typewriterSpeed')}</span>
+                  <div className="flex gap-1">
+                    {(['instant', 'fast', 'normal'] as const).map((sp) => (
+                      <button
+                        key={sp}
+                        type="button"
+                        onClick={() => setTypeSpeed(sp)}
+                        className={`cursor-pointer rounded-md border px-2 py-0.5 font-display ${
+                          typeSpeed === sp
+                            ? 'border-marquee bg-marquee text-ink'
+                            : 'border-cream/15 bg-ink text-cream-dim'
+                        }`}
+                      >
+                        {sp === 'instant'
+                          ? t('saga.typewriterInstant')
+                          : sp === 'fast'
+                            ? t('saga.typewriterFast')
+                            : t('saga.typewriterNormal')}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Timeline Fork & Visual Clip Studio */}
+              <div className="mt-auto flex flex-col gap-2 pt-2">
+                {session && frames.length >= 2 && (
+                  <Button variant="secondary" size="sm" onClick={() => void handleFork()}>
+                    {t('saga.fork')}
+                  </Button>
+                )}
+                {session && signedIn && frames.length >= 4 && (
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => {
+                      setDrawerOpen(false)
+                      setOpenModal('clip')
+                    }}
+                  >
+                    {t('saga.makeClip')}
+                  </Button>
+                )}
+              </div>
+            </motion.aside>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
 
       {/* MODALS */}
       {openModal === 'events' && (
@@ -1041,6 +1378,54 @@ export function SagaPlayStage({
           onClose={() => setOpenModal(null)}
         />
       )}
+      {openModal === 'signin' && (
+        <SignInToContinueModal
+          onSignIn={() => navigate(loginPath(`/stories/${storyId}/play`))}
+          onClose={() => setOpenModal(null)}
+        />
+      )}
+      {openModal === 'coins' && (
+        <OutOfCoinsModal
+          canClaimDaily={Boolean(coinWallet.wallet?.canClaimDaily)}
+          isClaimingDaily={coinWallet.isClaimingDaily}
+          currentTier={modelTier}
+          onOpenShop={() => {
+            setOpenModal(null)
+            coinWallet.openCoinShop()
+          }}
+          onClaimDaily={() => {
+            void coinWallet.claimDailyCheckin().then(() => {
+              setOpenModal(null)
+              showToast(t('pages.explore.checkinClaimed', { ns: 'common' }))
+            })
+          }}
+          onSwitchFast={() => {
+            setModelTier('spark')
+            setOpenModal(null)
+          }}
+          onClose={() => setOpenModal(null)}
+        />
+      )}
+
+      {/* Reused Official CoinShopModal for seamless in-stage top-up */}
+      <CoinShopModal
+        open={coinWallet.coinShopOpen}
+        wallet={coinWallet.wallet}
+        unauthorized={coinWallet.walletUnauthorized}
+        onSignIn={() => navigate(loginPath(`/stories/${storyId}/play`))}
+        catalog={coinWallet.catalog}
+        currency={coinWallet.currency}
+        onCurrencyChange={coinWallet.setCurrency}
+        isClaimingDaily={coinWallet.isClaimingDaily}
+        isClaimingPassDaily={coinWallet.isClaimingPassDaily}
+        onClaimDaily={() => void coinWallet.claimDailyCheckin()}
+        onClaimPassDaily={() => void coinWallet.claimPassDaily()}
+        liveTalkEnabled={true}
+        checkoutPackId={coinWallet.checkoutPackId}
+        errorCode={coinWallet.billingError}
+        onBuy={(packId) => void coinWallet.startCheckout(packId, coinWallet.currency)}
+        onClose={coinWallet.closeCoinShop}
+      />
     </div>
   )
 }

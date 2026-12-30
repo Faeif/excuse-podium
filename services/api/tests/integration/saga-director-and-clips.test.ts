@@ -163,16 +163,30 @@ describe.runIf(shouldRun)(
       }
     })
 
-    test('GET /api/solo/saga-01-astra-academy/saga-spec serves 60 nodes and strips secret directorBrief', async () => {
+    test('GET /api/solo/saga-01-astra-academy/saga-spec serves 60 nodes, 4 routes, 6 commands & strips secrets', async () => {
       const res = await app.request('/api/solo/saga-01-astra-academy/saga-spec')
       expect(res.status).toBe(200)
       const body = (await res.json()) as {
         storyId: string
-        saga: { eventGraph: { nodes: Array<Record<string, unknown>> }; totalMediaCount: number }
+        saga: {
+          worldBible: {
+            openings?: Array<{ id: string; scriptedFrames?: unknown[]; openingChoices?: unknown[] }>
+            commands?: Array<Record<string, unknown>>
+          }
+          eventGraph: { nodes: Array<Record<string, unknown>> }
+          totalMediaCount: number
+        }
       }
       expect(body.storyId).toBe('saga-01-astra-academy')
       expect(body.saga.eventGraph.nodes).toHaveLength(60)
       expect(body.saga.totalMediaCount).toBeGreaterThanOrEqual(20)
+      expect(body.saga.worldBible.openings?.length).toBe(4)
+      expect(body.saga.worldBible.openings?.[0]?.scriptedFrames?.length).toBe(10)
+      expect(body.saga.worldBible.openings?.[0]?.openingChoices?.length).toBe(4)
+      expect(body.saga.worldBible.commands?.length).toBe(6)
+      for (const cmd of body.saga.worldBible.commands ?? []) {
+        expect(cmd.directive).toBeUndefined()
+      }
       for (const node of body.saga.eventGraph.nodes) {
         expect(node.directorBrief).toBeUndefined()
       }
@@ -350,40 +364,39 @@ describe.runIf(shouldRun)(
       expect(await unheartRes.json()).toEqual({ heartsCount: 0, isHearted: false })
     })
 
-    test('anonymous guest plays Turn 1 + Turn 2 without polluting PostgreSQL story_saga_sessions', async () => {
-      const before = await adminPool.query<{ cnt: string }>(
-        "SELECT count(*) AS cnt FROM story_saga_sessions WHERE user_id LIKE 'guest:%'",
-      )
-      const r1 = await app.request('/api/solo/saga-01-astra-academy/saga-turn', {
+    test('strict login gate rejects unauthenticated /saga-turn and /saga-tts with 401 while keeping /saga-spec public', async () => {
+      const turnRes = await app.request('/api/solo/saga-01-astra-academy/saga-turn', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ locale: 'th', action: { kind: 'start' } }),
       })
-      expect(r1.status).toBe(200)
-      const ev1 = await parseNdjson(r1)
-      const end1 = ev1.find((e) => e.t === 'turn_end')
-      if (end1?.t !== 'turn_end') throw new Error('expected guest turn_end 1')
+      expect(turnRes.status).toBe(401)
 
-      const r2 = await app.request('/api/solo/saga-01-astra-academy/saga-turn', {
+      const ttsRes = await app.request('/api/solo/saga-01-astra-academy/saga-tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          text: 'สวัสดีค่ะ',
+          speaker: 'selena',
+          speed: 1.15,
+          style: 'soft',
           locale: 'th',
-          sessionId: end1.session.sessionId,
-          action: { kind: 'freeform', text: 'จับดาบไม้ตั้งการ์ด!' },
         }),
       })
-      expect(r2.status).toBe(200)
-      const ev2 = await parseNdjson(r2)
-      const end2 = ev2.find((e) => e.t === 'turn_end')
-      if (end2?.t !== 'turn_end') throw new Error('expected guest turn_end 2')
-      expect(end2.session.frameCount).toBeGreaterThan(end1.session.frameCount)
-      expect(end2.coinsCharged).toBe(0)
+      expect(ttsRes.status).toBe(401)
 
-      const after = await adminPool.query<{ cnt: string }>(
-        "SELECT count(*) AS cnt FROM story_saga_sessions WHERE user_id LIKE 'guest:%'",
-      )
-      expect(after.rows[0]?.cnt).toBe(before.rows[0]?.cnt)
+      const slashRes = await app.request('/api/solo/saga-01-astra-academy/saga-turn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-test-user': alice },
+        body: JSON.stringify({
+          locale: 'th',
+          modelTier: 'spark',
+          action: { kind: 'freeform', text: '/ไดอารี่' },
+        }),
+      })
+      expect(slashRes.status).toBe(200)
+      const slashEvents = await parseNdjson(slashRes)
+      expect(slashEvents.some((e) => e.t === 'turn_end')).toBe(true)
     })
   },
 )

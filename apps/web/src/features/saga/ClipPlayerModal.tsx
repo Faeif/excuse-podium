@@ -147,6 +147,9 @@ export function ClipPlayerModal({ clip, onClose }: { clip: FrameClipItem; onClos
                 {t('saga.clipPlayStory')}
               </Link>
             </div>
+            <span className="pointer-events-none self-end font-mono text-micro tracking-[0.22em] text-cream/20 uppercase select-none">
+              EXCUSE PODIUM
+            </span>
           </div>
         </div>
       </div>

@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   type ActorRig,
-  type CreatedStory,
+  CreatedStory,
   compileCreatedStory,
+  FINISH,
   type Locale,
   type OldLie,
   type OwnEffect,
@@ -16,6 +17,7 @@ import {
 import { getCase } from './cases.ts'
 import { CATALOG_DIR, getCatalogEpisodeById } from './catalog.ts'
 import { getPlay, type WrittenPlay } from './plays.ts'
+import { getCatalogSagaPublicEpisode } from './sagas/index.ts'
 import { getStageStory } from './stageStory.ts'
 import { getUnchainedWorld } from './unchainedWorlds.ts'
 
@@ -66,15 +68,83 @@ export function getSoloStory(id: string, locale: Locale): SoloStory | null {
   const mystery = play ? null : getCase(id, locale)
   const unchained = play || mystery ? null : getUnchainedWorld(id, locale)
   const fromStage = play || mystery || unchained ? null : getStageStory(id, locale)
+  const fromSaga = play || mystery || unchained || fromStage ? null : getSagaSoloStory(id, locale)
   const story = play
     ? { ...createdSoloStory(play.story), leadsTo: nextAfter(id, play, locale) }
     : mystery
       ? createdSoloStory(mystery)
       : unchained
         ? createdSoloStory(unchained)
-        : fromStage && createdSoloStory(fromStage)
+        : fromStage
+          ? createdSoloStory(fromStage)
+          : fromSaga
   if (story) compiled.set(key, story)
   return story
+}
+
+/** Bridges registered Catalog Sagas into SoloStory so Inbox DM / character chat resolves every Saga cast member. */
+function getSagaSoloStory(id: string, locale: Locale): SoloStory | null {
+  const ep = getCatalogSagaPublicEpisode(id)
+  if (!ep) return null
+  const isTh = locale === 'th'
+  const firstChapter = ep.chapters[0]
+  const lead = ep.cast[0]
+  if (!lead) return null
+  const place = firstChapter?.backdropId ?? ep.secondaryBackdropId
+  return createdSoloStory(
+    CreatedStory.parse({
+      locale,
+      title: isTh ? ep.titleTh : ep.titleEn,
+      tagline: isTh ? ep.hookTh : ep.hookEn,
+      synopsis: isTh ? ep.tropeInspirationTh : ep.tropeInspirationEn,
+      mood: ep.mood,
+      backdrop: place,
+      bgm: ep.bgmId,
+      cast: ep.cast.map((member) => ({
+        id: member.id,
+        name: isTh ? member.nameTh : member.nameEn,
+        relation: isTh ? member.titleTh : member.titleEn,
+        want: isTh ? member.personalityTh : member.personalityEn,
+        secret: isTh ? member.secretTipTh : member.secretTipEn,
+        bond: 40,
+        portrait: member.assetId,
+        ...(member.visual ? { visual: member.visual } : {}),
+        voice: isTh ? member.speechStyleTh : member.speechStyleEn,
+      })),
+      meters: [
+        {
+          id: 'bond',
+          label: isTh ? ep.relationship.secondaryLabelTh : ep.relationship.secondaryLabelEn,
+          start: ep.relationship.startSecondary,
+          goal: 100,
+        },
+      ],
+      items: [],
+      words: { must: [], banned: [] },
+      startNodeId: 'saga-dm-root',
+      nodes: [
+        {
+          id: 'saga-dm-root',
+          kind: 'scene',
+          place,
+          lines: [
+            {
+              who: lead.id,
+              say: isTh ? lead.catchphraseTh : lead.catchphraseEn,
+            },
+          ],
+          next: FINISH,
+        },
+      ],
+      endings: ep.endings.slice(0, 3).map((e) => ({
+        id: e.id,
+        title: isTh ? e.titleTh : e.titleEn,
+        text: isTh ? e.epilogueTh : e.epilogueEn,
+        tone: 'good',
+        when: {},
+      })),
+    }),
+  )
 }
 
 function nextAfter(from: string, { leadsTo: { id, line } }: WrittenPlay, locale: Locale) {

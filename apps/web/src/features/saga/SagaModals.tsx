@@ -10,7 +10,8 @@ import {
 } from '@ep/contracts'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { IconX } from '../../ui/ExploreIcons.tsx'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
+import { IconPause, IconPlay, IconX } from '../../ui/ExploreIcons.tsx'
 import { Button } from '../../ui/index.ts'
 import { type PublicSagaSpec, publishFrameClip } from './sagaApi.ts'
 
@@ -407,7 +408,7 @@ export function ModelTierModal({
   )
 }
 
-/** Publish 4-60 Frame Zero-Transcode Interactive Clip Reel Modal. */
+/** Pro Visual Clip Studio Modal: Embedded Mini-Stage Player + Frame Filmstrip + Cover Picker. */
 export function MakeClipModal({
   sessionId,
   frames,
@@ -427,16 +428,44 @@ export function MakeClipModal({
   const defaultStart = Math.max(1, defaultEnd - 9)
   const [startFrame, setStartFrame] = useState(defaultStart)
   const [endFrame, setEndFrame] = useState(defaultEnd)
+  const [coverOffset, setCoverOffset] = useState(0)
+  const [previewIdx, setPreviewIdx] = useState(0)
+  const [playing, setPlaying] = useState(true)
   const [title, setTitle] = useState('')
   const [caption, setCaption] = useState('')
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
 
-  const selectedCount = Math.max(0, endFrame - startFrame + 1)
+  const clipFrames = useMemo(
+    () => frames.filter((f) => f.frameIndex >= startFrame && f.frameIndex <= endFrame),
+    [frames, startFrame, endFrame],
+  )
+  const selectedCount = clipFrames.length
+  const safePreviewIdx = clipFrames.length > 0 ? previewIdx % clipFrames.length : 0
+  const previewFrame = clipFrames[safePreviewIdx] ?? clipFrames[0]
+  const safeCoverIdx = Math.min(Math.max(0, coverOffset), Math.max(0, clipFrames.length - 1))
+
+  useEffect(() => {
+    if (!playing || clipFrames.length <= 1) return
+    const timer = window.setInterval(() => {
+      setPreviewIdx((i) => (i + 1) % clipFrames.length)
+    }, 2100)
+    return () => window.clearInterval(timer)
+  }, [playing, clipFrames.length])
+
   const valid =
     selectedCount >= SAGA_LIMITS.clipMinFrames &&
     selectedCount <= SAGA_LIMITS.clipMaxFrames &&
     title.trim().length > 0
+
+  function applyRange(nextStart: number, nextEnd: number) {
+    const s = Math.max(1, Math.min(maxFrame, nextStart))
+    const e = Math.max(s, Math.min(maxFrame, nextEnd))
+    setStartFrame(s)
+    setEndFrame(e)
+    setPreviewIdx(0)
+    setCoverOffset(0)
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -449,7 +478,7 @@ export function MakeClipModal({
       endFrame,
       title: title.trim().slice(0, 60),
       caption: caption.trim().slice(0, 500),
-      coverFrameIndex: 0,
+      coverFrameIndex: safeCoverIdx,
       isPublic: true,
     })
     setSaving(false)
@@ -464,53 +493,281 @@ export function MakeClipModal({
   return (
     <ModalShell title={t('saga.clipTitle')} subtitle={t('saga.clipHint')} onClose={onClose}>
       <form className="flex flex-col gap-4 pt-2" onSubmit={(e) => void submit(e)}>
-        <div className="grid grid-cols-2 gap-3">
-          <label className="flex flex-col gap-1">
-            <span className="text-caption font-bold text-cream-dim">{t('saga.clipStart')}</span>
+        <div className="grid gap-4 md:grid-cols-[13.5rem_1fr]">
+          {/* Embedded Mini-Stage Live Preview Player */}
+          <div className="flex flex-col gap-2">
+            <div className="relative mx-auto aspect-[9/14] w-52 overflow-hidden rounded-card border-2 border-cream/20 bg-ink shadow-float">
+              {previewFrame?.media.cgUrl ? (
+                <img
+                  src={previewFrame.media.cgUrl}
+                  alt=""
+                  className="absolute inset-0 size-full object-cover"
+                />
+              ) : (
+                <>
+                  {previewFrame?.media.backdropUrl && (
+                    <img
+                      src={previewFrame.media.backdropUrl}
+                      alt=""
+                      className="absolute inset-0 size-full object-cover"
+                    />
+                  )}
+                  {previewFrame?.media.speakerUrl && (
+                    <img
+                      src={previewFrame.media.speakerUrl}
+                      alt=""
+                      className="absolute bottom-0 left-1/2 h-[72%] -translate-x-1/2 object-contain object-bottom"
+                    />
+                  )}
+                </>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-ink/50" />
+              <div className="relative z-10 flex gap-0.5 p-2">
+                {clipFrames.slice(0, 24).map((f, i) => (
+                  <span
+                    key={f.frameIndex}
+                    className={`h-0.5 flex-1 rounded-pill ${
+                      i <= safePreviewIdx ? 'bg-marquee' : 'bg-cream/25'
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-1 p-3">
+                {previewFrame?.beat.speakerName && (
+                  <span className="w-fit rounded-pill bg-ink/80 px-2 py-0.5 font-display text-micro font-black text-marquee">
+                    {previewFrame.beat.speakerName}
+                  </span>
+                )}
+                <p className="line-clamp-3 font-novel text-micro leading-snug text-cream">
+                  {previewFrame ? keepThaiWords(previewFrame.beat.text) : ''}
+                </p>
+                <span className="self-end font-mono text-micro tracking-[0.2em] text-cream/20 uppercase select-none">
+                  EXCUSE PODIUM
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-pill border border-cream/20 bg-ink px-2.5 py-1 font-display text-micro font-bold text-cream hover:border-marquee"
+              >
+                {playing ? <IconPause size={12} /> : <IconPlay size={12} />}
+                {playing ? t('saga.clipPause') : t('saga.clipPlay')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setCoverOffset(safePreviewIdx)}
+                className={`cursor-pointer rounded-pill border px-2.5 py-1 font-display text-micro font-bold ${
+                  safeCoverIdx === safePreviewIdx
+                    ? 'border-marquee bg-marquee text-ink'
+                    : 'border-cream/20 bg-ink text-cream-dim hover:border-marquee hover:text-cream'
+                }`}
+              >
+                {t('saga.clipSetCover')}
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Quick Presets, Range, Title & Caption */}
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => applyRange(Math.max(1, maxFrame - 9), maxFrame)}
+                className="cursor-pointer rounded-pill border border-cream/20 bg-ink px-2.5 py-1 font-display text-micro font-bold text-cream-dim hover:border-marquee hover:text-cream"
+              >
+                {t('saga.clipPresetLast10')}
+              </button>
+              <button
+                type="button"
+                onClick={() => applyRange(Math.max(1, maxFrame - 19), maxFrame)}
+                className="cursor-pointer rounded-pill border border-cream/20 bg-ink px-2.5 py-1 font-display text-micro font-bold text-cream-dim hover:border-marquee hover:text-cream"
+              >
+                {t('saga.clipPresetLast20')}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  applyRange(
+                    Math.max(1, currentFrameIndex - 4),
+                    Math.min(maxFrame, currentFrameIndex + 5),
+                  )
+                }
+                className="cursor-pointer rounded-pill border border-cream/20 bg-ink px-2.5 py-1 font-display text-micro font-bold text-cream-dim hover:border-marquee hover:text-cream"
+              >
+                {t('saga.clipPresetCurrent')}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-micro font-bold text-cream-dim">{t('saga.clipStart')}</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={maxFrame}
+                  value={startFrame}
+                  onChange={(e) => applyRange(Number(e.target.value), endFrame)}
+                  className="min-h-10 rounded-xl border border-cream/20 bg-ink px-3 font-mono text-small text-cream"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-micro font-bold text-cream-dim">{t('saga.clipEnd')}</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={maxFrame}
+                  value={endFrame}
+                  onChange={(e) => applyRange(startFrame, Number(e.target.value))}
+                  className="min-h-10 rounded-xl border border-cream/20 bg-ink px-3 font-mono text-small text-cream"
+                />
+              </label>
+            </div>
+
+            <p className="text-caption font-bold text-marquee tabular-nums">
+              {t('saga.clipFramesCount', { count: selectedCount })}
+            </p>
+
             <input
-              type="number"
-              min={1}
-              max={maxFrame}
-              value={startFrame}
-              onChange={(e) => setStartFrame(Number(e.target.value))}
-              className="min-h-11 rounded-xl border border-cream/20 bg-ink px-3 font-mono text-body text-cream"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              maxLength={60}
+              placeholder={t('saga.clipNamePlaceholder')}
+              className="min-h-11 rounded-xl border border-cream/20 bg-ink px-3.5 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
             />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="text-caption font-bold text-cream-dim">{t('saga.clipEnd')}</span>
-            <input
-              type="number"
-              min={1}
-              max={maxFrame}
-              value={endFrame}
-              onChange={(e) => setEndFrame(Number(e.target.value))}
-              className="min-h-11 rounded-xl border border-cream/20 bg-ink px-3 font-mono text-body text-cream"
+            <textarea
+              rows={3}
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              maxLength={500}
+              placeholder={t('saga.clipCaptionPlaceholder')}
+              className="rounded-xl border border-cream/20 bg-ink p-3 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
             />
-          </label>
+          </div>
         </div>
-        <p className="text-caption font-bold text-marquee">
-          {t('saga.clipFramesCount', { count: selectedCount })}
-        </p>
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          maxLength={60}
-          placeholder={t('saga.clipNamePlaceholder')}
-          className="min-h-11 rounded-xl border border-cream/20 bg-ink px-3.5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
-        />
-        <textarea
-          rows={3}
-          value={caption}
-          onChange={(e) => setCaption(e.target.value)}
-          maxLength={500}
-          placeholder={t('saga.clipCaptionPlaceholder')}
-          className="rounded-xl border border-cream/20 bg-ink p-3 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
-        />
+
+        {/* Visual Frame Filmstrip Picker */}
+        <div className="flex gap-2 overflow-x-auto rounded-xl border border-cream/10 bg-ink/80 p-2 [scrollbar-width:thin]">
+          {frames.slice(-40).map((f) => {
+            const inRange = f.frameIndex >= startFrame && f.frameIndex <= endFrame
+            const rangeOffset = f.frameIndex - startFrame
+            const isCover = inRange && rangeOffset === safeCoverIdx
+            const thumb = f.media.cgUrl ?? f.media.backdropUrl
+            return (
+              <button
+                key={f.frameIndex}
+                type="button"
+                onClick={() => {
+                  if (inRange) {
+                    setPreviewIdx(Math.max(0, rangeOffset))
+                    setPlaying(false)
+                  } else if (f.frameIndex < startFrame) {
+                    applyRange(f.frameIndex, endFrame)
+                  } else {
+                    applyRange(startFrame, f.frameIndex)
+                  }
+                }}
+                className={`relative h-20 w-14 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition-all ${
+                  isCover
+                    ? 'border-saved ring-2 ring-saved/40'
+                    : inRange
+                      ? 'border-marquee'
+                      : 'border-cream/15 opacity-55 hover:opacity-90'
+                }`}
+              >
+                {thumb && <img src={thumb} alt="" className="size-full object-cover" />}
+                <span className="absolute right-0.5 bottom-0.5 rounded bg-ink/85 px-1 font-mono text-micro font-bold text-cream">
+                  {f.frameIndex}
+                </span>
+                {isCover && (
+                  <span className="absolute top-0.5 left-0.5 rounded bg-saved px-1 font-display text-micro font-black text-ink">
+                    {t('saga.clipCoverBadge')}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+
         {failed && <p className="text-caption font-bold text-onair">{t('saga.clipNeedSignIn')}</p>}
         <Button type="submit" variant="primary" disabled={!valid || saving} className="w-full">
           {t('saga.clipPublish')}
         </Button>
       </form>
+    </ModalShell>
+  )
+}
+
+/** Hook-First Guest Sign-In Gate Modal (triggered after scripted opening before live AI turn). */
+export function SignInToContinueModal({
+  onSignIn,
+  onClose,
+}: {
+  onSignIn: () => void
+  onClose: () => void
+}) {
+  const { t } = useTranslation('solo')
+  return (
+    <ModalShell title={t('saga.signInGateTitle')} onClose={onClose}>
+      <div className="flex flex-col gap-4 pt-2">
+        <p className="font-novel text-body leading-relaxed text-cream-dim">
+          {t('saga.signInGateBody')}
+        </p>
+        <Button variant="primary" size="lg" className="w-full" onClick={onSignIn}>
+          {t('saga.signInGateCta')}
+        </Button>
+      </div>
+    </ModalShell>
+  )
+}
+
+/** FronTia-style Out-of-Coins Sheet reusing CoinShopModal + Daily Check-in + Fast GPT fallback. */
+export function OutOfCoinsModal({
+  canClaimDaily,
+  isClaimingDaily,
+  currentTier,
+  onOpenShop,
+  onClaimDaily,
+  onSwitchFast,
+  onClose,
+}: {
+  canClaimDaily: boolean
+  isClaimingDaily: boolean
+  currentTier: SagaModelTier
+  onOpenShop: () => void
+  onClaimDaily: () => void
+  onSwitchFast: () => void
+  onClose: () => void
+}) {
+  const { t } = useTranslation('solo')
+  return (
+    <ModalShell title={t('saga.outOfCoinsTitle')} onClose={onClose}>
+      <div className="flex flex-col gap-3 pt-2">
+        <p className="font-novel text-body leading-relaxed text-cream-dim">
+          {t('saga.outOfCoinsBody')}
+        </p>
+        <Button variant="primary" size="lg" className="w-full" onClick={onOpenShop}>
+          {t('saga.outOfCoinsTopup')}
+        </Button>
+        {canClaimDaily && (
+          <Button
+            variant="secondary"
+            size="lg"
+            disabled={isClaimingDaily}
+            className="w-full"
+            onClick={onClaimDaily}
+          >
+            {t('saga.outOfCoinsClaimDaily')}
+          </Button>
+        )}
+        {currentTier !== 'spark' && (
+          <Button variant="ghost" size="lg" className="w-full" onClick={onSwitchFast}>
+            {t('saga.outOfCoinsSwitchFast')}
+          </Button>
+        )}
+      </div>
     </ModalShell>
   )
 }

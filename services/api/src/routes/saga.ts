@@ -31,6 +31,8 @@ import {
   buildNodePreloadUrls,
   computeNextCandidateNodes,
   parseStartClockMinutes,
+  resolveBeatMedia,
+  resolveSafeAssetUrl,
   runStreamingSagaTurn,
 } from '../domain/sagaDirector.ts'
 import { SONIOX_TTS_MODEL } from '../domain/voice.ts'
@@ -67,10 +69,52 @@ async function resolveSagaSpec(
   return null
 }
 
-/** Strips server-only secret directorBriefs before sending Saga structure to clients. */
+/** Strips server-only secret directorBriefs & slash directives before sending Saga structure to clients. */
 function toPublicSagaSpec(spec: SagaSpec) {
+  const nodeMap = new Map(spec.eventGraph.nodes.map((n) => [n.id, n]))
+  const publicOpenings = (spec.worldBible.openings ?? []).map((route) => {
+    const startNode = nodeMap.get(route.startNodeId) ?? spec.eventGraph.nodes[0]
+    const resolvedFrames =
+      route.scriptedFrames && startNode
+        ? route.scriptedFrames.map((beat, idx) => ({
+            frameIndex: idx + 1,
+            eventNodeId: startNode.id,
+            beat,
+            media: resolveBeatMedia(spec, startNode, beat).media,
+          }))
+        : undefined
+    return {
+      id: route.id,
+      title: route.title,
+      subtitle: route.subtitle,
+      badge: route.badge,
+      coverAssetId: route.coverAssetId,
+      coverUrl: resolveSafeAssetUrl(route.coverAssetId, 1024),
+      startNodeId: route.startNodeId,
+      ...(resolvedFrames ? { scriptedFrames: resolvedFrames } : {}),
+      ...(route.openingChoices ? { openingChoices: route.openingChoices } : {}),
+    }
+  })
+
+  const publicCommands = (spec.worldBible.commands ?? []).map((cmd) => ({
+    command: cmd.command,
+    label: cmd.label,
+    description: cmd.description,
+    badge: cmd.badge,
+  }))
+
   return {
-    worldBible: spec.worldBible,
+    worldBible: {
+      premise: spec.worldBible.premise,
+      rules: spec.worldBible.rules,
+      toneTags: spec.worldBible.toneTags,
+      writingStyle: spec.worldBible.writingStyle,
+      worldClock: spec.worldBible.worldClock,
+      coldOpenVideoUrl: spec.worldBible.coldOpenVideoUrl,
+      personaConfig: spec.worldBible.personaConfig,
+      openings: publicOpenings,
+      commands: publicCommands,
+    },
     castVoices: Object.fromEntries(
       Object.entries(spec.castVoices).map(([id, c]) => [
         id,
@@ -96,6 +140,7 @@ function toPublicSagaSpec(spec: SagaSpec) {
         timeOfDay: n.timeOfDay,
         defaultBgmMood: n.defaultBgmMood,
         featuredCastIds: n.featuredCastIds,
+        videoUrl: n.videoUrl,
         endingTone: n.endingTone,
       })),
       edges: spec.eventGraph.edges,
@@ -133,6 +178,13 @@ const SAGA_TTS_EXPR_TAG: Record<string, string> = {
   whisper: '[whispering]',
 }
 
+const SAGA_TTS_STYLE_TAG: Record<string, string | undefined> = {
+  natural: undefined,
+  soft: '[whispering]',
+  dramatic: '[stern]',
+  anime: '[excited]',
+}
+
 function pickSagaVoice(
   speaker: string | undefined,
   spec: SagaSpec,
@@ -150,6 +202,7 @@ function pickSagaVoice(
 
 const MAX_TTS_CACHE_ITEMS = 200
 const MAX_TTS_AUDIO_BYTES = 512 * 1024
+const DAILY_TTS_USER_CAP = 120
 
 export function registerSagaRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
@@ -157,9 +210,10 @@ export function registerSagaRoutes(
 ) {
   const store =
     deps.sagaStore ?? (deps.pool ? createPostgresSagaStore(deps.pool) : createInMemorySagaStore())
-  const guestStore = createInMemorySagaStore()
   const locks = deps.concurrencyLocks ?? new InMemoryConcurrencyLockStore()
   const ttsCache = new Map<string, Uint8Array>()
+  const ttsInFlight = new Map<string, Promise<Uint8Array | null>>()
+  const ttsDailyUsage = new Map<string, number>()
 
   // 1. Public Saga Spec (world bible, cast, 60-node Event-Graph skeleton, collectible media catalog)
   app.get('/api/solo/:id/saga-spec', async (c) => {
@@ -212,18 +266,19 @@ export function registerSagaRoutes(
     const req = body.data
 
     const authUserId = (await deps.getUserId?.(c.req.raw)) ?? null
-    const isGuest = !authUserId
-    const activeStore = isGuest ? guestStore : store
-    const effectiveUserId = authUserId ?? 'guest:ephemeral'
-    const modelTier: SagaModelTier = isGuest ? 'spark' : (req.modelTier ?? 'aurora')
-    const isOpeningStart = req.action.kind === 'start'
-    const ttsExtra = !isGuest && !isOpeningStart && req.ttsEnabled ? SAGA_TTS_COIN_COST : 0
-    const coinCost = isGuest || isOpeningStart ? 0 : SAGA_MODEL_COIN_COST[modelTier] + ttsExtra
+    if (!authUserId) throw new AppError(401, 'UNAUTHORIZED')
 
-    // Load or initialize session (guests use ephemeral in-memory store so they never pollute Postgres)
+    const activeStore = store
+    const effectiveUserId = authUserId
+    const modelTier: SagaModelTier = req.modelTier ?? 'aurora'
+    const isOpeningStart = req.action.kind === 'start'
+    const ttsExtra = !isOpeningStart && req.ttsEnabled ? SAGA_TTS_COIN_COST : 0
+    const coinCost = isOpeningStart ? 0 : SAGA_MODEL_COIN_COST[modelTier] + ttsExtra
+
+    // Load or initialize session
     const loaded = req.sessionId
       ? await activeStore.getSession(effectiveUserId, req.sessionId)
-      : !isGuest && req.action.kind !== 'start'
+      : req.action.kind !== 'start'
         ? await activeStore.getLatestSession(effectiveUserId, idParsed.data)
         : null
 
@@ -438,8 +493,11 @@ export function registerSagaRoutes(
     return c.json(forked, 201)
   })
 
-  // 4b. Expressive Per-Character TTS for Saga Dialogue (Soniox tts-rt-v2 + 200-clip SHA-256 LRU cache)
+  // 4b. Expressive Per-Character Neural TTS (auth-gated, singleflight, 15s + retry, speed/style, 200-clip LRU)
   app.post('/api/solo/:id/saga-tts', async (c) => {
+    const userId = (await deps.getUserId?.(c.req.raw)) ?? null
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+
     const idParsed = Slug.safeParse(c.req.param('id'))
     if (!idParsed.success) throw new AppError(400, 'BAD_REQUEST')
     const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created)
@@ -451,7 +509,11 @@ export function registerSagaRoutes(
     const apiKey = deps.env.VOICE_MODE === 'soniox' ? deps.env.SONIOX_API_KEY : undefined
     if (!apiKey) return c.body(null, 204)
 
-    const { voice, speed } = pickSagaVoice(body.data.speaker, found.spec)
+    const { voice, speed: baseSpeed } = pickSagaVoice(body.data.speaker, found.spec)
+    const finalSpeed = Math.max(
+      0.75,
+      Math.min(1.4, Number(((body.data.speed ?? 1.0) * baseSpeed).toFixed(2))),
+    )
     const cleanText = body.data.text
       .replace(/[“”"「」『』()]/g, '')
       .replace(/\s+/g, ' ')
@@ -459,13 +521,15 @@ export function registerSagaRoutes(
       .slice(0, 220)
     if (!cleanText) return c.body(null, 204)
 
+    const styleTag = body.data.style ? SAGA_TTS_STYLE_TAG[body.data.style] : undefined
     const exprTag = body.data.expression
       ? SAGA_TTS_EXPR_TAG[body.data.expression.toLowerCase()]
       : undefined
-    const spoken = exprTag ? `${exprTag} ${cleanText}` : cleanText
+    const tag = styleTag ?? exprTag
+    const spoken = tag ? `${tag} ${cleanText}` : cleanText
     const lang = /[\u0e00-\u0e7f]/.test(cleanText) ? 'th' : body.data.locale
     const cacheKey = createHash('sha256')
-      .update(`${voice}:${speed}:${lang}:${spoken}`)
+      .update(`${voice}:${finalSpeed}:${lang}:${spoken}`)
       .digest('hex')
 
     const cached = ttsCache.get(cacheKey)
@@ -482,51 +546,73 @@ export function registerSagaRoutes(
       })
     }
 
-    const doFetch = deps.fetchFn ?? fetch
-    try {
-      const res = await doFetch(SONIOX_TTS_REST_URL, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: SONIOX_TTS_MODEL,
-          language: lang,
-          voice,
-          audio_format: 'mp3',
-          speed,
-          silence_reduction: true,
-          text: spoken,
-        }),
-        signal: AbortSignal.timeout(9000),
-      })
-      if (!res.ok) {
-        deps.logger?.warn({ status: res.status, voice }, 'saga_tts_upstream_error')
-        return c.body(null, 204)
-      }
-      const ct = res.headers.get('content-type') ?? ''
-      if (!ct.toLowerCase().startsWith('audio/')) return c.body(null, 204)
-      const bytes = new Uint8Array(await res.arrayBuffer())
-      if (bytes.byteLength === 0 || bytes.byteLength > MAX_TTS_AUDIO_BYTES) {
-        return c.body(null, 204)
-      }
-      if (ttsCache.size >= MAX_TTS_CACHE_ITEMS) {
-        const oldest = ttsCache.keys().next().value
-        if (oldest) ttsCache.delete(oldest)
-      }
-      ttsCache.set(cacheKey, bytes)
-      return new Response(bytes, {
-        status: 200,
-        headers: {
-          'Content-Type': 'audio/mpeg',
-          'Cache-Control': 'private, max-age=86400',
-          'X-TTS-Cache': 'MISS',
-        },
-      })
-    } catch {
-      return c.body(null, 204)
+    // Per-user daily TTS budget guard (120 fresh syntheses/day; cache hits are free!)
+    const dayKey = `${userId}:${new Date().toISOString().slice(0, 10)}`
+    const usedToday = ttsDailyUsage.get(dayKey) ?? 0
+    if (usedToday >= DAILY_TTS_USER_CAP) {
+      throw new AppError(429, 'RATE_LIMITED')
     }
+    if (ttsDailyUsage.size > 4000) ttsDailyUsage.clear()
+    ttsDailyUsage.set(dayKey, usedToday + 1)
+
+    const doFetch = deps.fetchFn ?? fetch
+    let inflight = ttsInFlight.get(cacheKey)
+    if (!inflight) {
+      inflight = (async (): Promise<Uint8Array | null> => {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const res = await doFetch(SONIOX_TTS_REST_URL, {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${apiKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: SONIOX_TTS_MODEL,
+                language: lang,
+                voice,
+                audio_format: 'mp3',
+                speed: finalSpeed,
+                silence_reduction: true,
+                text: spoken,
+              }),
+              signal: AbortSignal.timeout(15_000),
+            })
+            if (!res.ok) {
+              deps.logger?.warn({ status: res.status, voice, attempt }, 'saga_tts_upstream_error')
+              continue
+            }
+            const ct = res.headers.get('content-type') ?? ''
+            if (!ct.toLowerCase().startsWith('audio/')) return null
+            const bytes = new Uint8Array(await res.arrayBuffer())
+            if (bytes.byteLength === 0 || bytes.byteLength > MAX_TTS_AUDIO_BYTES) return null
+            if (ttsCache.size >= MAX_TTS_CACHE_ITEMS) {
+              const oldest = ttsCache.keys().next().value
+              if (oldest) ttsCache.delete(oldest)
+            }
+            ttsCache.set(cacheKey, bytes)
+            return bytes
+          } catch {
+            // retry once on transient network/timeout
+          }
+        }
+        return null
+      })().finally(() => {
+        ttsInFlight.delete(cacheKey)
+      })
+      ttsInFlight.set(cacheKey, inflight)
+    }
+
+    const bytes = await inflight
+    if (!bytes) return c.body(null, 204)
+    return new Response(new Uint8Array(bytes), {
+      status: 200,
+      headers: {
+        'Content-Type': 'audio/mpeg',
+        'Cache-Control': 'private, max-age=86400',
+        'X-TTS-Cache': 'MISS',
+      },
+    })
   })
 
   // 5. Public Interactive Frame-Clip Reels feed (Home Reels strip & Creator Profiles)

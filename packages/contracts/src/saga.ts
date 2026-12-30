@@ -43,25 +43,37 @@ export const SAGA_MODEL_DISPLAY: Record<
   SagaModelTier,
   { provider: string; name: string; shortName: string; recommended?: boolean }
 > = {
-  spark: { provider: 'OpenAI', name: 'GPT-6 Luna', shortName: 'GPT-6 Luna' },
+  spark: { provider: 'OpenAI', name: 'GPT', shortName: 'GPT' },
   aurora: {
     provider: 'Google',
-    name: 'Gemini 3.8 Flash',
-    shortName: 'Gemini 3.8',
+    name: 'Gemini',
+    shortName: 'Gemini',
     recommended: true,
   },
-  stella: { provider: 'Anthropic', name: 'Claude Sonnet 5.6', shortName: 'Sonnet 5.6' },
+  stella: { provider: 'Anthropic', name: 'Claude', shortName: 'Claude' },
 }
+
+export const SAGA_TTS_STYLES = ['natural', 'soft', 'dramatic', 'anime'] as const
+export const SagaTtsStyle = z.enum(SAGA_TTS_STYLES)
+export type SagaTtsStyle = z.infer<typeof SagaTtsStyle>
 
 export const SagaTtsRequest = z
   .object({
     text: z.string().trim().min(1).max(320),
     speaker: z.string().max(48).optional(),
     expression: z.string().max(40).optional(),
+    speed: z.number().min(0.75).max(1.4).optional(),
+    style: SagaTtsStyle.optional(),
     locale: Locale.default('th'),
   })
   .strict()
 export type SagaTtsRequest = z.infer<typeof SagaTtsRequest>
+
+export const SafeSagaVideoUrl = z
+  .string()
+  .max(240)
+  .regex(/^\/files\/video\/[a-z0-9._-]+\.mp4$|^own\.clip\.[a-z0-9-]+$|^\/api\/clips\/[a-z0-9-]+$/)
+export type SafeSagaVideoUrl = z.infer<typeof SafeSagaVideoUrl>
 
 export const SAGA_CAMERA_MOVES = [
   'normal',
@@ -118,6 +130,63 @@ export const SagaPersona = z
   .strict()
 export type SagaPersona = z.infer<typeof SagaPersona>
 
+export const SagaChoice = z
+  .object({
+    id: z.string().min(1).max(48),
+    tone: z.enum(['bold', 'tactical', 'cool', 'sweet', 'wild']).default('bold'),
+    label: cleanSingleLineText(2, 120),
+  })
+  .strict()
+export type SagaChoice = z.infer<typeof SagaChoice>
+
+export const MicroBeat = z
+  .object({
+    kind: z.enum(['narration', 'dialogue', 'action_cg', 'thought', 'system']),
+    speaker: z.string().max(48).optional(),
+    speakerName: z.string().max(64).optional(),
+    expression: z.string().max(40).optional(),
+    secondary: z.string().max(48).optional(),
+    secondaryExpression: z.string().max(40).optional(),
+    text: z.string().trim().min(1).max(320),
+    cgId: z.string().max(80).optional(),
+    backdrop: z.string().max(120).optional(),
+    timeOfDay: SagaTimeOfDay.optional(),
+    camera: SagaCameraMove.optional(),
+    bgmMood: SagaBgmMood.optional(),
+    sfx: SagaSfxTag.optional(),
+    videoUrl: SafeSagaVideoUrl.optional(),
+  })
+  .strict()
+export type MicroBeat = z.infer<typeof MicroBeat>
+
+export const SagaOpeningRoute = z
+  .object({
+    id: Slug.max(48),
+    title: cleanSingleLineText(2, 72),
+    subtitle: cleanSingleLineText(4, 180),
+    badge: cleanSingleLineText(1, 32).optional(),
+    coverAssetId: z.string().min(2).max(120),
+    startNodeId: Slug.max(48),
+    scriptedFrames: z.array(MicroBeat).max(20).optional(),
+    openingChoices: z.array(SagaChoice).max(4).optional(),
+  })
+  .strict()
+export type SagaOpeningRoute = z.infer<typeof SagaOpeningRoute>
+
+export const SagaSlashCommand = z
+  .object({
+    command: z
+      .string()
+      .trim()
+      .regex(/^\/[^\s]{1,24}$/),
+    label: cleanSingleLineText(1, 48),
+    description: cleanSingleLineText(2, 140),
+    directive: z.string().trim().min(6).max(600),
+    badge: cleanSingleLineText(1, 24).optional(),
+  })
+  .strict()
+export type SagaSlashCommand = z.infer<typeof SagaSlashCommand>
+
 export const SagaWorldBible = z
   .object({
     premise: z.string().trim().min(20).max(1200),
@@ -134,7 +203,9 @@ export const SagaWorldBible = z
       })
       .strict()
       .default({ startTime: '16:14', startDayLabel: 'Day 1' }),
-    coldOpenVideoUrl: z.string().max(300).optional(),
+    coldOpenVideoUrl: SafeSagaVideoUrl.optional(),
+    openings: z.array(SagaOpeningRoute).max(8).optional(),
+    commands: z.array(SagaSlashCommand).max(16).optional(),
     personaConfig: z
       .object({
         enabled: z.boolean().default(true),
@@ -190,6 +261,7 @@ export const SagaEventNode = z
     defaultBgmMood: SagaBgmMood.default('academy'),
     allowedCgIds: z.array(z.string().min(1).max(80)).max(15).default([]),
     featuredCastIds: z.array(Slug.max(40)).max(8).default([]),
+    videoUrl: SafeSagaVideoUrl.optional(),
     endingTone: z.enum(['good', 'bad', 'funny', 'secret', 'true']).optional(),
   })
   .strict()
@@ -245,25 +317,6 @@ export const SagaSpec = z
   .strict()
 export type SagaSpec = z.infer<typeof SagaSpec>
 
-export const MicroBeat = z
-  .object({
-    kind: z.enum(['narration', 'dialogue', 'action_cg', 'thought', 'system']),
-    speaker: z.string().max(48).optional(),
-    speakerName: z.string().max(64).optional(),
-    expression: z.string().max(40).optional(),
-    secondary: z.string().max(48).optional(),
-    secondaryExpression: z.string().max(40).optional(),
-    text: z.string().trim().min(1).max(320),
-    cgId: z.string().max(80).optional(),
-    backdrop: z.string().max(120).optional(),
-    timeOfDay: SagaTimeOfDay.optional(),
-    camera: SagaCameraMove.optional(),
-    bgmMood: SagaBgmMood.optional(),
-    sfx: SagaSfxTag.optional(),
-  })
-  .strict()
-export type MicroBeat = z.infer<typeof MicroBeat>
-
 export const ResolvedBeatMedia = z
   .object({
     backdropUrl: z.string().max(320).optional(),
@@ -275,6 +328,7 @@ export const ResolvedBeatMedia = z
     cgLayout: z.enum(['cover', 'ambient-blur']).optional(),
     focalX: z.number().min(0).max(100).optional(),
     focalY: z.number().min(0).max(100).optional(),
+    videoUrl: SafeSagaVideoUrl.optional(),
   })
   .strict()
 export type ResolvedBeatMedia = z.infer<typeof ResolvedBeatMedia>
@@ -288,15 +342,6 @@ export const ResolvedSagaFrame = z
   })
   .strict()
 export type ResolvedSagaFrame = z.infer<typeof ResolvedSagaFrame>
-
-export const SagaChoice = z
-  .object({
-    id: z.string().min(1).max(48),
-    tone: z.enum(['bold', 'tactical', 'cool', 'sweet', 'wild']).default('bold'),
-    label: cleanSingleLineText(2, 120),
-  })
-  .strict()
-export type SagaChoice = z.infer<typeof SagaChoice>
 
 export const SagaSessionState = z
   .object({
@@ -312,6 +357,7 @@ export const SagaSessionState = z
     affinities: z.record(z.string(), z.number().int().min(-100).max(100)),
     persona: SagaPersona,
     memoryNote: z.string().max(SAGA_LIMITS.memoryNote),
+    storyRecap: z.array(z.string().max(160)).max(24).optional(),
     modelTier: SagaModelTier,
     frameCount: z.number().int().min(0),
     parentSessionId: z.uuid().nullable().optional(),
@@ -573,6 +619,31 @@ export function auditSagaGraph(spec: SagaSpec): SagaGraphAudit {
       at: 'eventGraph',
       message: 'Saga must contain at least one ending node',
     })
+  }
+
+  for (const opening of spec.worldBible.openings ?? []) {
+    if (!nodeMap.has(opening.startNodeId)) {
+      issues.push({
+        severity: 'error',
+        code: 'INVALID_OPENING_START_NODE',
+        at: opening.id,
+        message: `Opening route "${opening.id}" references missing startNodeId "${opening.startNodeId}"`,
+      })
+    }
+  }
+
+  const seenCommands = new Set<string>()
+  for (const cmd of spec.worldBible.commands ?? []) {
+    const key = cmd.command.toLowerCase()
+    if (seenCommands.has(key)) {
+      issues.push({
+        severity: 'warning',
+        code: 'DUPLICATE_SLASH_COMMAND',
+        at: cmd.command,
+        message: `Duplicate slash command "${cmd.command}"`,
+      })
+    }
+    seenCommands.add(key)
   }
 
   return {
