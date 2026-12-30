@@ -196,7 +196,19 @@ describe.runIf(shouldRun)(
       const beats1 = startEvents.filter((e) => e.t === 'beat')
       const end1 = startEvents.find((e) => e.t === 'turn_end')
       expect(meta?.t).toBe('meta')
+      if (meta?.t === 'meta') {
+        for (const u of meta.preloadUrls) expect(u.startsWith('/')).toBe(true)
+      }
       expect(beats1.length).toBeGreaterThanOrEqual(4)
+      for (const b of beats1) {
+        if (b.t === 'beat') {
+          expect(b.frame.media.backdropUrl?.startsWith('/')).toBe(true)
+          if (b.frame.media.speakerUrl) expect(b.frame.media.speakerUrl.startsWith('/')).toBe(true)
+          if (b.frame.media.speakerBlinkUrl) {
+            expect(b.frame.media.speakerBlinkUrl.startsWith('/')).toBe(true)
+          }
+        }
+      }
       expect(end1?.t).toBe('turn_end')
       if (end1?.t !== 'turn_end') throw new Error('expected turn_end')
       expect(end1.coinsCharged).toBe(0)

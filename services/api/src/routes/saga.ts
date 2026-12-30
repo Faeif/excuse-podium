@@ -279,8 +279,10 @@ export function registerSagaRoutes(
           },
           {
             apiKey: deps.env.OPENROUTER_API_KEY,
+            fallbackModel: deps.env.OPENROUTER_MODEL,
             fetchFn: deps.fetchFn,
             signal: abortController.signal,
+            logger: deps.logger,
             onBeat: (frame) => {
               pendingWrites.push(writeEvent({ t: 'beat', frame }))
             },

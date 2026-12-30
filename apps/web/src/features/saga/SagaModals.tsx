@@ -7,7 +7,7 @@ import {
   type SagaModelTier,
   type SagaPersona,
 } from '@ep/contracts'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconX } from '../../ui/ExploreIcons.tsx'
 import { Button } from '../../ui/index.ts'
@@ -25,6 +25,13 @@ function ModalShell({
   children: React.ReactNode
 }) {
   const { t } = useTranslation()
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
   return (
     <div
       role="dialog"
@@ -111,7 +118,7 @@ export function EventGraphModal({
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-                {nodes.map((node) => {
+                {nodes.map((node, idx) => {
                   const isOpen = unlocked.has(node.id)
                   const isCurrent = node.id === currentNodeId
                   const outgoingCount = saga.eventGraph.edges.filter(
@@ -129,8 +136,8 @@ export function EventGraphModal({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-mono text-micro font-bold text-cream-dim uppercase">
-                          {node.id}
+                        <span className="font-mono text-micro font-bold text-cream-dim tabular-nums">
+                          #{String(idx + 1).padStart(2, '0')}
                         </span>
                         {isCurrent ? (
                           <span className="size-2 animate-pulse rounded-pill bg-marquee" />

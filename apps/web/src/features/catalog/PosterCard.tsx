@@ -67,9 +67,8 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
     <div className="absolute inset-0 overflow-hidden bg-ink">
       {hasAsset(item.primaryBackdropId) && (
         <img
-          src={assetUrl(item.primaryBackdropId, 1024)}
+          src={assetUrl(item.primaryBackdropId, 512)}
           alt={title}
-          loading="lazy"
           decoding="async"
           className="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
         />

@@ -291,10 +291,6 @@ export function GenreRail({
 
         {/* 4. Your Space + Collapsible Genres */}
         <div className="flex flex-col gap-1 border-t border-cream/10 pt-3">
-          <NavRow href="/feed" active={false}>
-            <IconSpark size={16} />
-            {t('social.nav.feed')}
-          </NavRow>
           <NavRow href="/me" active={false}>
             <IconFriends size={16} />
             {t('social.nav.myProfile')}
