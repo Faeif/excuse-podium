@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { catalogRoomEpisode } from './catalogRoom.ts'
+import { listCatalogSagaSummaries } from './sagas/index.ts'
 import { getSoloStory } from './soloStory.ts'
 import { getUnchainedPublicEpisode, listUnchainedCatalogSummaries } from './unchainedCatalog.ts'
 import { loadUnchainedWorlds } from './unchainedWorlds.ts'
@@ -95,9 +96,9 @@ describe('Unchained Worlds — 36 Handcrafted Multi-Style Games & Anti-Slop Gate
     expect(games.some((g) => (g.stories.th.roleBriefs?.length ?? 0) >= 6)).toBe(true)
   })
 
-  it('surfaces all 36 games in Explore summaries, PublicCatalogEpisode detail, getSoloStory(), and multiplayer rooms', () => {
+  it('surfaces all 36 games + registered sagas in Explore summaries, PublicCatalogEpisode detail, getSoloStory(), and multiplayer rooms', () => {
     const summaries = listUnchainedCatalogSummaries()
-    expect(summaries).toHaveLength(36)
+    expect(summaries).toHaveLength(36 + listCatalogSagaSummaries().length)
     for (const entry of games) {
       const th = getSoloStory(entry.id, 'th')
       const en = getSoloStory(entry.id, 'en')

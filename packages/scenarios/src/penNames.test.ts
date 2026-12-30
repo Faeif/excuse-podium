@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import {
+  listCatalogSagaIds,
   loadAllCatalogEpisodes,
   loadPenNames,
   loadScenarios,
@@ -14,7 +15,12 @@ test('every story and stage is by exactly one pen name', () => {
   const written = penNames.flatMap(({ stories }) => stories)
   const stages = loadScenarios().stages.map(({ spec }) => spec)
   const unchained = loadUnchainedWorlds()
-  const all = [...loadAllCatalogEpisodes(), ...stages, ...unchained].map(({ id }) => id)
+  const all = [
+    ...loadAllCatalogEpisodes().map(({ id }) => id),
+    ...stages.map(({ id }) => id),
+    ...unchained.map(({ id }) => id),
+    ...listCatalogSagaIds(),
+  ]
   expect(written.toSorted()).toEqual(all.toSorted())
 })
 

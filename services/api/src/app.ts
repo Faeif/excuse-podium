@@ -75,6 +75,7 @@ import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
 import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
 import { registerRoomDoorRoutes } from './routes/roomDoor.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
+import { registerSagaRoutes } from './routes/saga.ts'
 import { registerSocialRoutes } from './routes/social.ts'
 import { registerSoloRoutes } from './routes/solo.ts'
 import { registerSoloWatchRoutes } from './routes/soloWatch.ts'
@@ -589,6 +590,16 @@ export function createApp(deps: AppDeps) {
     rateLimiter,
     publicReadBulkhead,
     reportSecret: deps.env.BETTER_AUTH_SECRET,
+  })
+  registerSagaRoutes(app, {
+    env: deps.env,
+    pool: deps.pool,
+    walletStore: deps.billing?.walletStore,
+    concurrencyLocks,
+    created: deps.pool && getUserId ? createdStorySource(deps.pool, getUserId) : undefined,
+    getUserId,
+    fetchFn: deps.fetchFn,
+    logger: deps.logger,
   })
   registerEpisodeRoutes(app, {
     pool: deps.pool,

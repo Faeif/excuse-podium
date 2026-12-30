@@ -14,6 +14,7 @@ import { StoryFormat, StoryMood } from './mood.ts'
 import { OLD_LIE_LIMITS, OldLieShape } from './oldLie.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
+import { SagaSpec } from './saga.ts'
 import { ActorRig, SANDBOX_LIMITS, SandboxWidget } from './sandboxWidget.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { AnswerTone, Staging } from './staging.ts'
@@ -370,6 +371,8 @@ export const CreatedStory = z
     adult: z.literal(true).optional(),
     /** Optional ISO week tag when written for the weekly prompt. */
     promptWeek: PromptWeek.optional(),
+    /** Optional interactive Saga spec (World Bible + Event-Graph DAG + Cast Voices + Lorebook + Action CGs). */
+    saga: SagaSpec.optional(),
     /** The story this one was started from. */
     basedOn: z
       .object({ slug: Slug, title: z.string().max(LIMITS.title) })

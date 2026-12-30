@@ -675,6 +675,74 @@
     "backdrop.uw-cyber-server-core": {
       "theme": "tense",
       "air": "crowd"
+    },
+    "backdrop.astra-sky-gate": {
+      "theme": "throne",
+      "air": "arena"
+    },
+    "backdrop.astra-grand-hall": {
+      "theme": "throne",
+      "air": "crowd"
+    },
+    "backdrop.astra-arena-day": {
+      "theme": "throne",
+      "air": "arena"
+    },
+    "backdrop.astra-arena-night": {
+      "theme": "spooky",
+      "air": "night"
+    },
+    "backdrop.astra-dorm-night": {
+      "theme": "cozy",
+      "air": "night"
+    },
+    "backdrop.astra-forbidden-library": {
+      "theme": "mystery",
+      "air": "night"
+    },
+    "backdrop.astra-crystal-dungeon": {
+      "theme": "spooky",
+      "air": "night"
+    },
+    "backdrop.astra-eclipse-colosseum": {
+      "theme": "throne",
+      "air": "arena"
+    },
+    "backdrop.astra-cg-wooden-sword-fps": {
+      "theme": "action",
+      "air": "arena"
+    },
+    "backdrop.astra-cg-midnight-log-split": {
+      "theme": "tense",
+      "air": "night"
+    },
+    "backdrop.astra-cg-blade-clash": {
+      "theme": "action",
+      "air": "arena"
+    },
+    "backdrop.astra-cg-mirelle-intercept": {
+      "theme": "tense",
+      "air": "arena"
+    },
+    "backdrop.astra-cg-crystal-shatter": {
+      "theme": "epic",
+      "air": "crowd"
+    },
+    "backdrop.astra-cg-dungeon-ambush": {
+      "theme": "chase",
+      "air": "night"
+    },
+    "backdrop.astra-cg-frost-lance-duel": {
+      "theme": "action",
+      "air": "arena"
+    },
+    "backdrop.astra-cg-eclipse-finals": {
+      "theme": "epic",
+      "air": "arena"
+    },
+    "backdrop.astra-cg-astral-rift": {
+      "theme": "epic",
+      "air": "night"
     }
   },
   "themes": {

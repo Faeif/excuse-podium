@@ -24,6 +24,7 @@ const TAB_OF: Record<StoryChange['part'], HandTab> = {
   effect: 'scenes',
   rig: 'cast',
   widget: 'scenes',
+  saga: 'scenes',
 }
 const placeOf = ({ part, id }: StoryTarget) => ({
   ...(part === 'scene' && { scene: id, line: 0 }),

@@ -617,5 +617,17 @@
       "uw-35-math-hacker-lab",
       "uw-36-chem-potion-lab"
     ]
+  },
+  {
+    "id": "b14a7c9e-2d11-4f88-9a30-7c1e5a2b0006",
+    "nameTh": "สตูดิโอมังฮวา อัสทรา",
+    "nameEn": "Astra Manhwa Studio",
+    "face": "cast.astra.selena.neutral",
+    "home": "backdrop.astra-sky-gate",
+    "greetingTh": "มหากาพย์อนิเมะ 60 เหตุการณ์ ที่คุณกำหนดทุกคำพูดและทุกคมดาบด้วยตัวเอง",
+    "greetingEn": "60-node interactive anime sagas where your words and steel rewrite fate.",
+    "aboutTh": "สตูดิโอสร้างสรรค์มหากาพย์ไลท์โนเวล & มังฮวาแบบ Live AI Director พร้อมภาพประกอบและ 10 ฉากจบ",
+    "aboutEn": "Flagship studio crafting live AI-directed light-novel & manhwa sagas with bespoke art and 10 endings.",
+    "stories": ["saga-01-astra-academy"]
   }
 ]

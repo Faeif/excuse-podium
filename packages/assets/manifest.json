@@ -155,6 +155,159 @@
       "1536": "files/backdrop/antique-shop@1536.webp"
     }
   },
+  "backdrop.astra-arena-day": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-arena-day@768.webp",
+      "1536": "files/backdrop/astra-arena-day@1536.webp"
+    }
+  },
+  "backdrop.astra-arena-night": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-arena-night@768.webp",
+      "1536": "files/backdrop/astra-arena-night@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-astral-rift": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/astra-cg-astral-rift@768.webp",
+      "1536": "files/backdrop/astra-cg-astral-rift@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-blade-clash": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/astra-cg-blade-clash@768.webp",
+      "1536": "files/backdrop/astra-cg-blade-clash@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-crystal-shatter": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/astra-cg-crystal-shatter@768.webp",
+      "1536": "files/backdrop/astra-cg-crystal-shatter@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-dungeon-ambush": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/astra-cg-dungeon-ambush@768.webp",
+      "1536": "files/backdrop/astra-cg-dungeon-ambush@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-eclipse-finals": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/astra-cg-eclipse-finals@768.webp",
+      "1536": "files/backdrop/astra-cg-eclipse-finals@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-frost-lance-duel": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/astra-cg-frost-lance-duel@768.webp",
+      "1536": "files/backdrop/astra-cg-frost-lance-duel@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-midnight-log-split": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/astra-cg-midnight-log-split@768.webp",
+      "1536": "files/backdrop/astra-cg-midnight-log-split@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-mirelle-intercept": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/astra-cg-mirelle-intercept@768.webp",
+      "1536": "files/backdrop/astra-cg-mirelle-intercept@1536.webp"
+    }
+  },
+  "backdrop.astra-cg-wooden-sword-fps": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-cg-wooden-sword-fps@768.webp",
+      "1536": "files/backdrop/astra-cg-wooden-sword-fps@1536.webp"
+    }
+  },
+  "backdrop.astra-crystal-dungeon": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-crystal-dungeon@768.webp",
+      "1536": "files/backdrop/astra-crystal-dungeon@1536.webp"
+    }
+  },
+  "backdrop.astra-dorm-night": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-dorm-night@768.webp",
+      "1536": "files/backdrop/astra-dorm-night@1536.webp"
+    }
+  },
+  "backdrop.astra-eclipse-colosseum": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-eclipse-colosseum@768.webp",
+      "1536": "files/backdrop/astra-eclipse-colosseum@1536.webp"
+    }
+  },
+  "backdrop.astra-forbidden-library": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-forbidden-library@768.webp",
+      "1536": "files/backdrop/astra-forbidden-library@1536.webp"
+    }
+  },
+  "backdrop.astra-grand-hall": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-grand-hall@768.webp",
+      "1536": "files/backdrop/astra-grand-hall@1536.webp"
+    }
+  },
+  "backdrop.astra-sky-gate": {
+    "kind": "backdrop",
+    "width": 1176,
+    "height": 786,
+    "src": {
+      "768": "files/backdrop/astra-sky-gate@768.webp",
+      "1536": "files/backdrop/astra-sky-gate@1536.webp"
+    }
+  },
   "backdrop.attic": {
     "kind": "backdrop",
     "width": 1536,
@@ -1162,6 +1315,150 @@
     "src": {
       "768": "files/backdrop/wedding@768.webp",
       "1536": "files/backdrop/wedding@1536.webp"
+    }
+  },
+  "cast.astra.caspian.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.caspian.neutral@512.webp",
+      "1024": "files/cast/astra.caspian.neutral@1024.webp"
+    }
+  },
+  "cast.astra.caspian.smirk": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.caspian.smirk@512.webp",
+      "1024": "files/cast/astra.caspian.smirk@1024.webp"
+    }
+  },
+  "cast.astra.kael.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.kael.neutral@512.webp",
+      "1024": "files/cast/astra.kael.neutral@1024.webp"
+    }
+  },
+  "cast.astra.luna.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.luna.neutral@512.webp",
+      "1024": "files/cast/astra.luna.neutral@1024.webp"
+    }
+  },
+  "cast.astra.mirelle.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.mirelle.neutral@512.webp",
+      "1024": "files/cast/astra.mirelle.neutral@1024.webp"
+    }
+  },
+  "cast.astra.mirelle.serious": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.mirelle.serious@512.webp",
+      "1024": "files/cast/astra.mirelle.serious@1024.webp"
+    }
+  },
+  "cast.astra.scarlet.angry": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.scarlet.angry@512.webp",
+      "1024": "files/cast/astra.scarlet.angry@1024.webp"
+    }
+  },
+  "cast.astra.scarlet.blink": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.scarlet.blink@512.webp",
+      "1024": "files/cast/astra.scarlet.blink@1024.webp"
+    }
+  },
+  "cast.astra.scarlet.blush": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.scarlet.blush@512.webp",
+      "1024": "files/cast/astra.scarlet.blush@1024.webp"
+    }
+  },
+  "cast.astra.scarlet.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.scarlet.neutral@512.webp",
+      "1024": "files/cast/astra.scarlet.neutral@1024.webp"
+    }
+  },
+  "cast.astra.selena.blink": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.selena.blink@512.webp",
+      "1024": "files/cast/astra.selena.blink@1024.webp"
+    }
+  },
+  "cast.astra.selena.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.selena.neutral@512.webp",
+      "1024": "files/cast/astra.selena.neutral@1024.webp"
+    }
+  },
+  "cast.astra.selena.teasing": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.selena.teasing@512.webp",
+      "1024": "files/cast/astra.selena.teasing@1024.webp"
+    }
+  },
+  "cast.astra.vivienne.blink": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.vivienne.blink@512.webp",
+      "1024": "files/cast/astra.vivienne.blink@1024.webp"
+    }
+  },
+  "cast.astra.vivienne.blush": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.vivienne.blush@512.webp",
+      "1024": "files/cast/astra.vivienne.blush@1024.webp"
+    }
+  },
+  "cast.astra.vivienne.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/cast/astra.vivienne.neutral@512.webp",
+      "1024": "files/cast/astra.vivienne.neutral@1024.webp"
     }
   },
   "cast.case.butler.neutral": {
@@ -2656,6 +2953,15 @@
     "src": {
       "512": "files/poster/academic-court@512.webp",
       "1024": "files/poster/academic-court@1024.webp"
+    }
+  },
+  "poster.astra-academy-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/astra-academy-cover@512.webp",
+      "1024": "files/poster/astra-academy-cover@1024.webp"
     }
   },
   "poster.dorm-mystery": {

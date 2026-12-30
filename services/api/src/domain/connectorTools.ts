@@ -1,4 +1,5 @@
 import {
+  auditSagaGraph,
   CONTENT_LOCALES,
   type CreatedStory,
   findStoryProblems,
@@ -156,6 +157,25 @@ function addReadingTools(server: McpServer, { desk, skills }: ConnectorOptions) 
       if (!story) return refuse(NOT_FOUND)
       const left = whatIsLeft(story)
       return left.length > 0 ? refuse(`it cannot be played yet: ${left}`) : say(playTest(story))
+    },
+  )
+  server.registerTool(
+    'audit_saga_graph',
+    {
+      description:
+        'Audit a Saga Event-Graph DAG for unreachable nodes, dead ends, missing start node, invalid turn bounds, or unknown CG/cast references before publishing.',
+      inputSchema: z.object({ story_id: storyId }),
+      annotations: READS,
+    },
+    async ({ story_id }) => {
+      const story = await desk.open(story_id)
+      if (!story) return refuse(NOT_FOUND)
+      if (!story.saga) {
+        return refuse(
+          'this story has no SagaSpec yet; use set_world_bible and upsert_event_node first',
+        )
+      }
+      return say(auditSagaGraph(story.saga))
     },
   )
 }

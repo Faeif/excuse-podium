@@ -395,7 +395,8 @@
       "rig": "actor rig",
       "widget": "widget",
       "thing": "Thing",
-      "item": "Item"
+      "item": "Item",
+      "saga": "Saga world"
     },
     "why": {
       "budget": "That is the budget you set. Go on, or raise it",
@@ -450,7 +451,8 @@
       "rig": "{{count}} actor rigs",
       "widget": "{{count}} widgets",
       "thing": "{{count}} things",
-      "item": "{{count}} items"
+      "item": "{{count}} items",
+      "saga": "{{count}} saga nodes"
     },
     "doing": {
       "set_story": "Naming the story",
@@ -483,7 +485,15 @@
       "remove_item": "Taking an item out",
       "set_deals": "Deciding who trades what",
       "set_map": "Drawing the map",
-      "set_old_lies": "Thinking of an old lie"
+      "set_old_lies": "Thinking of an old lie",
+      "set_world_bible": "Writing the World Bible",
+      "upsert_cast_voice": "Crafting a character voice sheet",
+      "upsert_lore_entry": "Adding a Lorebook entry",
+      "upsert_event_node": "Building a Saga event node",
+      "connect_event_edge": "Connecting story branches",
+      "register_event_cg": "Binding an Action CG",
+      "set_manhwa_cover": "Styling the Manhwa cover",
+      "audit_saga_graph": "Auditing the Event-Graph DAG"
     },
     "effort": {
       "heading": "How long to think",
@@ -608,6 +618,14 @@
       "parts": {
         "name": "Stories in parts",
         "about": "A next part that opens differently after every ending"
+      },
+      "light-novel-director": {
+        "name": "Light-Novel & Anime Director",
+        "about": "Directs 6-12 sensory micro-beats per turn with zero AI-slop phrasing"
+      },
+      "saga-world-architect": {
+        "name": "Saga World Architect",
+        "about": "Designs World Bibles, 18-60 node Event-Graph DAGs, Lorebooks, and Action CGs"
       }
     },
     "left": "{{count}} AI coins left (Gold + Trial)",

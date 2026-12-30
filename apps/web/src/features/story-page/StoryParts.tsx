@@ -15,13 +15,18 @@ export function StoryColumns({ cover, children }: { cover: ReactNode; children: 
 }
 
 export function StoryCover({ backdrop, portrait }: { backdrop: string; portrait?: string }) {
+  const isFullPoster = !portrait && backdrop.startsWith('poster.')
   return (
     <div className="relative isolate aspect-[3/4] overflow-hidden rounded-card border-3 border-marquee bg-ink-soft shadow-offset-onair max-lg:aspect-[16/10] lg:sticky lg:top-24 lg:-rotate-1">
       {hasAsset(backdrop) && (
         <img
           src={assetUrl(backdrop, 1024)}
           alt=""
-          className="absolute inset-0 -z-10 size-full object-cover brightness-75"
+          className={
+            isFullPoster
+              ? 'absolute inset-0 -z-10 size-full object-cover object-top'
+              : 'absolute inset-0 -z-10 size-full object-cover brightness-75'
+          }
         />
       )}
       {portrait && hasAsset(portrait) && (

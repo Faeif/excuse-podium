@@ -27,6 +27,14 @@ const STAGE_POSTER_BG: Record<string, string> = {
   cafe: 'from-ink-soft via-chaos/45 to-marquee/35',
 }
 
+const MANHWA_KICKER_TONE: Record<string, string> = {
+  'manhwa-gold': 'text-marquee',
+  'action-crimson': 'text-onair',
+  'anime-sky': 'text-logic',
+  'noir-mono': 'text-cream-dim',
+  'romance-rose': 'text-drama',
+}
+
 interface PosterCardProps {
   item: CatalogSummaryItem
   seasonLabel: string
@@ -53,29 +61,67 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
   const coverBackdrop =
     plateId ?? (hasAsset(item.primaryBackdropId) ? item.primaryBackdropId : undefined)
   const hasCustomVisual = Boolean(item.actorPreview && item.actorPreview.kind !== 'portrait')
-  const visualArt = hasCustomVisual ? (
-    <div
-      className={`absolute inset-0 flex items-end justify-center overflow-hidden bg-gradient-to-b ${posterGradient}`}
-    >
-      {coverBackdrop && (
+  const isManhwaCover = Boolean(item.hasSaga || item.coverTypography)
+  const manhwaPreset = item.coverTypography?.preset ?? 'manhwa-gold'
+  const manhwaArt = isManhwaCover ? (
+    <div className="absolute inset-0 overflow-hidden bg-ink">
+      {hasAsset(item.primaryBackdropId) && (
         <img
-          src={assetUrl(coverBackdrop, 512)}
-          alt=""
+          src={assetUrl(item.primaryBackdropId, 1024)}
+          alt={title}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 size-full object-cover brightness-80 transition-transform duration-300 ease-out group-hover:scale-105"
+          className="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
         />
       )}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
-      <ActorAvatar
-        visual={item.actorPreview}
-        portrait={item.leadAssetId}
-        alt={title}
-        pose="neutral"
-        className="relative z-1 h-[82%] w-[86%] object-contain object-bottom drop-shadow-md transition-transform duration-200 ease-out group-hover:scale-105"
-      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-ink via-ink/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-2.5 bottom-8 z-10 flex flex-col gap-0.5 text-left">
+        {item.coverTypography?.kicker && (
+          <span
+            className={`font-mono text-micro font-black tracking-widest uppercase drop-shadow ${
+              MANHWA_KICKER_TONE[manhwaPreset] ?? 'text-marquee'
+            }`}
+          >
+            {item.coverTypography.kicker}
+          </span>
+        )}
+        <span className="line-clamp-2 font-display text-lead leading-tight font-black text-cream drop-shadow-md">
+          {title}
+        </span>
+        {item.coverTypography?.subtitle && (
+          <span className="line-clamp-1 text-micro text-cream/85 drop-shadow">
+            {item.coverTypography.subtitle}
+          </span>
+        )}
+      </div>
     </div>
   ) : undefined
+
+  const visualArt =
+    manhwaArt ??
+    (hasCustomVisual ? (
+      <div
+        className={`absolute inset-0 flex items-end justify-center overflow-hidden bg-gradient-to-b ${posterGradient}`}
+      >
+        {coverBackdrop && (
+          <img
+            src={assetUrl(coverBackdrop, 512)}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover brightness-80 transition-transform duration-300 ease-out group-hover:scale-105"
+          />
+        )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
+        <ActorAvatar
+          visual={item.actorPreview}
+          portrait={item.leadAssetId}
+          alt={title}
+          pose="neutral"
+          className="relative z-1 h-[82%] w-[86%] object-contain object-bottom drop-shadow-md transition-transform duration-200 ease-out group-hover:scale-105"
+        />
+      </div>
+    ) : undefined)
 
   const modePill = item.modeLabel ? t(`pages.explore.mode.${item.modeLabel}`) : null
   const stylePill =
@@ -101,35 +147,44 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
           {rank}
         </span>
       )}
-      {/* Single flex overlay row guarantees mode/style/genre/part badges never collide at any width. */}
-      {(hasTopBadges || modePill || stylePill) && (
-        <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-wrap items-start justify-between gap-1">
-          <div className="flex min-w-0 flex-wrap gap-1">
-            {modePill ? (
-              <span className="rounded-sm bg-ink/85 px-2 py-0.5 font-display text-caption font-extrabold text-marquee ring-1 ring-marquee/50 backdrop-blur-xs">
-                {modePill}
-              </span>
-            ) : (
-              seasonLabel && (
-                <span
-                  className={`min-w-0 truncate rounded-sm px-2 py-0.5 font-display text-caption font-extrabold max-sm:hidden ${accent}`}
-                >
-                  {seasonLabel}
+      {/* Manhwa/Saga covers keep only one clean top pill so hero faces stay 100% unobstructed. */}
+      {isManhwaCover ? (
+        <div className="pointer-events-none absolute top-2 left-2 z-10">
+          <span className="rounded-pill border border-marquee/60 bg-ink/85 px-2.5 py-0.5 font-display text-micro font-black text-marquee backdrop-blur-xs">
+            {item.coverTypography?.badge ??
+              t('saga.badge', { ns: 'solo', count: item.eventNodeCount ?? 60 })}
+          </span>
+        </div>
+      ) : (
+        (hasTopBadges || modePill || stylePill) && (
+          <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-wrap items-start justify-between gap-1">
+            <div className="flex min-w-0 flex-wrap gap-1">
+              {modePill ? (
+                <span className="rounded-sm bg-ink/85 px-2 py-0.5 font-display text-caption font-extrabold text-marquee ring-1 ring-marquee/50 backdrop-blur-xs">
+                  {modePill}
                 </span>
-              )
-            )}
-            {stylePill && (
-              <span className="rounded-sm bg-ink/80 px-1.5 py-0.5 font-display text-micro font-bold text-cream backdrop-blur-xs">
-                {stylePill}
+              ) : (
+                seasonLabel && (
+                  <span
+                    className={`min-w-0 truncate rounded-sm px-2 py-0.5 font-display text-caption font-extrabold max-sm:hidden ${accent}`}
+                  >
+                    {seasonLabel}
+                  </span>
+                )
+              )}
+              {stylePill && (
+                <span className="rounded-sm bg-ink/80 px-1.5 py-0.5 font-display text-micro font-bold text-cream backdrop-blur-xs">
+                  {stylePill}
+                </span>
+              )}
+            </div>
+            {item.part && (
+              <span className="ml-auto shrink-0 rounded-sm bg-onair px-2 py-0.5 font-display text-caption font-black whitespace-nowrap text-cream italic">
+                {t('parts.number', { ns: 'solo', number: item.part.number })}
               </span>
             )}
           </div>
-          {item.part && (
-            <span className="ml-auto shrink-0 rounded-sm bg-onair px-2 py-0.5 font-display text-caption font-black whitespace-nowrap text-cream italic">
-              {t('parts.number', { ns: 'solo', number: item.part.number })}
-            </span>
-          )}
-        </div>
+        )
       )}
       <div
         aria-hidden="true"

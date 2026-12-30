@@ -1,4 +1,5 @@
 import {
+  auditSagaGraph,
   ChatPlan,
   type ChatQuestion,
   ChatQuestions,
@@ -31,6 +32,11 @@ const TALK_TOOLS = {
   play_test: {
     description:
       'Play the story as it is now a few hundred times with random answers. Shows how often each ending comes up and how much an average player reads and decides.',
+    input: z.object({}).strict(),
+  },
+  audit_saga_graph: {
+    description:
+      'Audit the Saga Event-Graph DAG for unreachable nodes, dead ends, missing start node, invalid turn bounds, or unknown CG/cast references.',
     input: z.object({}).strict(),
   },
   suggest_next: {
@@ -105,6 +111,11 @@ const runners: {
     event: { kind: 'skill', skill },
   }),
   play_test: (_, { story }) => runPlayTest(story),
+  audit_saga_graph: (_, { story }) => ({
+    answer: story.saga
+      ? JSON.stringify(auditSagaGraph(story.saga))
+      : 'no SagaSpec yet; call set_world_bible and upsert_event_node first',
+  }),
   suggest_next: ({ ideas }, { story, isPlanning }) =>
     problemsOf(story) && !isPlanning
       ? { answer: 'noted; first finish what still keeps the story from being played' }
