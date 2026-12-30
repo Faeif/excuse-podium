@@ -1,17 +1,33 @@
 import { assetUrl } from '@ep/assets'
-import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import {
+  type ActorVisual,
+  DEFAULT_ACTOR_VISUALS,
+  CREATED_STORY_LIMITS as LIMITS,
+  PIXEL_ARCHETYPES,
+  PROP_SLOTS,
+  STICKMAN_EYE_STYLES,
+  STICKMAN_HAIR,
+  STICKMAN_OUTFITS,
+} from '@ep/contracts'
 import { addCast, freeId, patchCast, removeCast } from '@ep/contracts/story-edit'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ActorAvatar } from '../../stage/renderers/ActorAvatar.tsx'
 import { Button } from '../../ui/Button.tsx'
+import { Choice } from '../../ui/Choice.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
+import { Picker } from '../../ui/Picker.tsx'
 import { CastVoice } from './CastVoice.tsx'
 import { Labelled } from './Labelled.tsx'
 import { LibraryPicker } from './LibraryPicker.tsx'
 import { isDrawn } from './library.ts'
+import { SandboxCodeEditor } from './SandboxCodeEditor.tsx'
 import { chosen, useStudioContext } from './studioContext.ts'
 
-/** Who is in the story: any of the characters, under any name. */
+const BLOCKY_FACES = ['classic', 'smug', 'anime', 'visor', 'pixel', 'blank'] as const
+const BLOCKY_HATS = ['none', 'tophat', 'cap', 'crown', 'helmet', 'horns', 'headphones'] as const
+
+/** Who is in the story: any of the characters, under any name and visual style (Portrait / 2.5D / Pixel / 3D / Custom Rig). */
 export function CastPanel() {
   const studio = useStudioContext()
   const { story, edit, goTo } = studio
@@ -20,10 +36,16 @@ export function CastPanel() {
   const { member } = chosen(studio)
   const patch = (field: 'name' | 'about' | 'secret', value: string) =>
     edit(patchCast(member.id, { [field]: value }), `${member.id}-${field}`)
+  const setVisual = (visual: ActorVisual | undefined) =>
+    edit(patchCast(member.id, { visual }), `${member.id}-visual`)
+  const visual = member.visual
+  const currentKind: ActorVisual['kind'] = visual?.kind ?? 'portrait'
+  const rigs = story.rigs ?? []
+
   return (
     <>
       <ul className="grid grid-cols-4 gap-2">
-        {story.cast.map(({ id, name, portrait }) => (
+        {story.cast.map(({ id, name, portrait, visual: itemVisual }) => (
           <li key={id}>
             <button
               type="button"
@@ -31,12 +53,23 @@ export function CastPanel() {
               onClick={() => goTo({ cast: id })}
               className="flex w-full cursor-pointer flex-col overflow-hidden rounded-md border-3 border-ink bg-ink-soft hover:border-cream focus-visible:outline-3 focus-visible:outline-cream aria-pressed:border-marquee"
             >
-              {isDrawn(portrait) && (
-                <img
-                  src={assetUrl(portrait, 256)}
-                  alt=""
-                  className="aspect-square w-full bg-cream object-cover object-top"
-                />
+              {itemVisual && itemVisual.kind !== 'portrait' ? (
+                <div className="aspect-square w-full bg-ink">
+                  <ActorAvatar
+                    visual={itemVisual}
+                    portrait={portrait}
+                    alt={name}
+                    className="size-full object-contain object-bottom"
+                  />
+                </div>
+              ) : (
+                isDrawn(portrait) && (
+                  <img
+                    src={assetUrl(portrait, 256)}
+                    alt=""
+                    className="aspect-square w-full bg-cream object-cover object-top"
+                  />
+                )
               )}
               <span className="w-full truncate p-1 font-display text-caption font-bold">
                 {name || t('empty.name')}
@@ -63,6 +96,115 @@ export function CastPanel() {
           onChange={(event) => patch('name', event.target.value)}
         />
       </Labelled>
+
+      {/* Studio Visual Style Selector */}
+      <section className="flex flex-col gap-2.5 rounded-card border-2 border-cream/15 bg-ink-soft p-3">
+        <div className="flex items-center justify-between gap-2">
+          <strong className="font-display text-caption font-black text-marquee">
+            {t('visual.heading')}
+          </strong>
+          {visual && visual.kind !== 'portrait' && (
+            <div className="size-14 overflow-hidden rounded-md border border-cream/20 bg-ink">
+              <ActorAvatar
+                visual={visual}
+                portrait={member.portrait}
+                alt={member.name}
+                className="size-full object-contain object-bottom"
+              />
+            </div>
+          )}
+        </div>
+        <Choice
+          label={t('visual.kind')}
+          value={currentKind}
+          options={[
+            { value: 'portrait', label: t('visual.portrait') },
+            { value: 'stickman-2d', label: t('visual.stickman') },
+            { value: 'pixel-2d', label: t('visual.pixel') },
+            { value: 'blocky-3d', label: t('visual.blocky') },
+            { value: 'custom-2d', label: t('visual.custom') },
+          ]}
+          onPick={(kind) =>
+            setVisual(kind === 'portrait' ? undefined : DEFAULT_ACTOR_VISUALS[kind](rigs[0]?.id))
+          }
+        />
+
+        {visual?.kind === 'stickman-2d' && (
+          <div className="grid grid-cols-2 gap-2">
+            <Picker
+              label={t('visual.outfit')}
+              value={visual.outfit ?? 'none'}
+              options={STICKMAN_OUTFITS.map((v) => ({ value: v, label: v }))}
+              onPick={(outfit) => setVisual({ ...visual, outfit })}
+            />
+            <Picker
+              label={t('visual.hair')}
+              value={visual.hair ?? 'none'}
+              options={STICKMAN_HAIR.map((v) => ({ value: v, label: v }))}
+              onPick={(hair) => setVisual({ ...visual, hair })}
+            />
+            <Picker
+              label={t('visual.eyes')}
+              value={visual.eyeStyle ?? 'cartoon'}
+              options={STICKMAN_EYE_STYLES.map((v) => ({ value: v, label: v }))}
+              onPick={(eyeStyle) => setVisual({ ...visual, eyeStyle })}
+            />
+            <Picker
+              label={t('visual.prop')}
+              value={visual.prop}
+              options={PROP_SLOTS.map((v) => ({ value: v, label: v }))}
+              onPick={(prop) => setVisual({ ...visual, prop })}
+            />
+          </div>
+        )}
+
+        {visual?.kind === 'pixel-2d' && (
+          <div className="grid grid-cols-2 gap-2">
+            <Picker
+              label={t('visual.archetype')}
+              value={visual.archetype}
+              options={PIXEL_ARCHETYPES.map((v) => ({ value: v, label: v }))}
+              onPick={(archetype) => setVisual({ ...visual, archetype })}
+            />
+            <Picker
+              label={t('visual.prop')}
+              value={visual.prop}
+              options={PROP_SLOTS.map((v) => ({ value: v, label: v }))}
+              onPick={(prop) => setVisual({ ...visual, prop })}
+            />
+          </div>
+        )}
+
+        {visual?.kind === 'blocky-3d' && (
+          <div className="grid grid-cols-2 gap-2">
+            <Picker
+              label={t('visual.face')}
+              value={visual.face}
+              options={BLOCKY_FACES.map((v) => ({ value: v, label: v }))}
+              onPick={(face) => setVisual({ ...visual, face })}
+            />
+            <Picker
+              label={t('visual.hat')}
+              value={visual.hat}
+              options={BLOCKY_HATS.map((v) => ({ value: v, label: v }))}
+              onPick={(hat) => setVisual({ ...visual, hat })}
+            />
+          </div>
+        )}
+
+        {visual?.kind === 'custom-2d' &&
+          (rigs.length > 0 ? (
+            <Picker
+              label={t('visual.rigId')}
+              value={visual.rigId}
+              options={rigs.map((r) => ({ value: r.id, label: `${r.name} (${r.id})` }))}
+              onPick={(rigId) => setVisual({ ...visual, rigId })}
+            />
+          ) : (
+            <p className="text-caption text-cream-dim">{t('visual.noRigs')}</p>
+          ))}
+      </section>
+
       <CastVoice key={member.id} />
       <Labelled label={t('cast.about')}>
         <TextArea
@@ -95,6 +237,7 @@ export function CastPanel() {
           {t('cast.remove')}
         </Button>
       </footer>
+      <SandboxCodeEditor />
       {picking && (
         <LibraryPicker
           kind="character"

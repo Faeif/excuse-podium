@@ -1,6 +1,6 @@
 # Excuse Podium — Open Game Engine & MCP Creator Reference (`llms.txt`)
 
-> Build viral 2.5D cel-shaded stickman shorts, stylized 3D Low-Poly / Voxel worlds, 8-bit RPGs, 3-part reactive sagas, 2P Asymmetric Co-op, and 3–16 player Social Deduction rooms via MCP.
+> Build anything without genre walls: viral 2.5D cel-shaded stickman shorts, anime VNs, webtoons, character chat-RP, 16-bit RPGs, math/science/physics interactive learning labs, 3D Low-Poly / Voxel worlds, 3-part reactive sagas, 2P Asymmetric Co-op, and 3–16 player Social Deduction rooms via MCP.
 
 ## MCP Server Connection
 
@@ -8,19 +8,24 @@
 - **Auth:** OAuth 2.1 discovery at `/.well-known/oauth-protected-resource/api/mcp` (sign in with your Excuse Podium account when prompted by Claude Desktop, Cursor, Antigravity, or Codex).
 
 ### Recommended Agent Workflow (Zero-Slop)
-1. Call `read_skill` on `game-mechanics`, `visual-styles`, `human-dialogue`, `viral-hooks`, and `game-feel` (plus `thai-talk` for Thai stories, `actor-rigs` for `custom-2d`, `minigames-and-devices` for `minigame` / `custom` device code).
-2. Create the draft via `new_story` → `set_story` → `set_theme`.
-3. Add characters via `put_character` with rich `visual`, `speechExamples`, and `tensions`.
-4. Add interactive scenes via `put_scene` mixing at least 2 interaction modes (`ask` + `timerSec`/multi-outcome `talk`, `evidence`, `input`, `slider`, `minigame`) plus `put_item` devices (`terminal`, `dossier`, `recorder`, `scanner`, `phone`, `custom`).
-5. Add custom sandbox rigs (`put_actor_rig`) or minigames (`put_widget`) when needed.
-6. Run `play_test` to confirm `left_to_do` is empty and every ending is reachable.
+1. Call `read_skill` on `game-mechanics`, `visual-styles`, `human-dialogue`, `viral-hooks`, and `game-feel` (plus `thai-talk` for Thai stories, `actor-rigs` for `custom-2d`/`stage-2d`, `minigames-and-devices` for `minigame` / `custom` device code).
+2. Create the draft via `new_story` → `set_story` (with `format`, `tags[]`, `mood`, `genre`) → `set_theme`.
+3. Use `change_many` (up to **30 steps per call**) to add cast (`<= 10`), meters (`<= 5`), scenes (`<= 30`, `<= 16` lines/scene), endings (`<= 12`), custom rigs (`<= 10`), and widgets (`<= 10`).
+4. Mix at least 2 interaction modes (`ask` + `timerSec`/multi-outcome `talk`, `evidence`, `input`, `slider`, `minigame`) plus interactive `put_item` devices (`terminal`, `dossier`, `recorder`, `scanner`, `phone`, `custom`).
+5. Run `play_test` to confirm `left_to_do` is empty and every ending is reachable.
 
 ---
 
-## Visual Engine Primitives
+## Story Discovery Taxonomy (`set_story`)
+- **`format` (8):** `anime-vn`, `webtoon`, `chat-rp`, `viral-shorts`, `rpg-battle`, `learning-lab`, `mystery-escape`, `party-social`
+- **`tags`:** up to 6 free-form discovery tags (max 24 chars each)
+
+---
+
+## Visual Engine Primitives (60fps StageClock + EWMA Governor)
 
 ### 1. Dialogue Box Themes (`set_theme`)
-- **`boxStyle` (9):** `viral-shorts` (bold yellow-stroked viral TikTok/Shorts captions), `showtime`, `vn-classic`, `comic-bubble`, `retro-rpg`, `chat-phone`, `terminal`, `cinema-sub`, `courtroom`
+- **`boxStyle` (9):** `viral-shorts`, `showtime`, `vn-classic`, `comic-bubble`, `retro-rpg`, `chat-phone`, `terminal`, `cinema-sub`, `courtroom`
 - **`font` (5):** `display`, `serif`, `mono`, `pixel`, `comic`
 - **`hudStyle` (6):** `podium`, `rpg-bars`, `hearts`, `gauge`, `minimal`, `hidden`
 
@@ -31,26 +36,26 @@
   - `eyeStyle`: `cartoon`, `heavy-lidded`, `anime-spark`, `spiral-dizzy`, `classic-dot`
   - `accessory`: `none`, `glasses`, `cap`, `crown`, `tie`, `horns`, `halo`, `scarf`, `headset`
   - `prop`: `none`, `donut`, `watering-can`, `sprayer`, `pickaxe`, `briefcase`, `mic`, `sword`, `flashlight`, `folder`, `coffee`, `phone`, `gavel`, `glasses`, `crown`, `sign`
-- **`pixel-2d` (32×48 Outlined Cel-Shaded Pixel Art):** `palette` (2–8 hex), `archetype` (`hero`, `mage`, `detective`, `office`, `cat`, `robot`, `ghost`, `villain`), `prop`
+- **`pixel-2d` (48×64 Outlined 16-bit Pixel Art):** `palette` (2–8 hex), `archetype` (`hero`, `mage`, `detective`, `office`, `cat`, `robot`, `ghost`, `villain`), `prop`
 - **`blocky-3d` (Roblox-R6 Toon 3D):** `colors` (`head`, `torso`, `arms`, `legs`), `face` (`classic`, `smug`, `anime`, `visor`, `pixel`, `blank`), `hat` (`none`, `tophat`, `cap`, `crown`, `helmet`, `horns`, `headphones`), `prop`
 - **`custom-2d`:** references a sandboxed rig ID created via `put_actor_rig` (`function drawActor(ctx, state)`)
 - **`portrait`:** `motion` (`classic`, `pngtuber`, `cutout`), `bounce` (`0..2`)
 
-### 3. Stylized 3D Environments (`put_scene.stageVisual`)
-- **`stage-3d` Presets (15):**
-  - Viral 2.5D/3D worlds: `backyard-fence`, `voxel-meadow`, `bank-vault`, `toon-porch`, `donut-street`
-  - Classic worlds: `courtroom`, `interrogation`, `classroom`, `rooftop`, `dungeon`, `cyber-alley`, `spaceship`, `cafe`, `stage-arena`, `void-grid`
+### 3. Worlds & Coded Stages (`put_scene.stageVisual`)
+- **`stage-3d` Presets (15):** `backyard-fence`, `voxel-meadow`, `bank-vault`, `toon-porch`, `donut-street`, `courtroom`, `interrogation`, `classroom`, `rooftop`, `dungeon`, `cyber-alley`, `spaceship`, `cafe`, `stage-arena`, `void-grid` (plus optional custom hex `sky` & `floor` overrides!)
+- **`stage-2d`:** full-screen 16:9 coded Canvas 2D world (`effectId` referencing a `put_actor_rig` or `put_effect` module)
 - **`camera`:** `wide`, `dramatic-low`, `over-shoulder`, `orbit-slow`
 - **`lighting`:** `day`, `sunset`, `noir`, `neon`, `horror`
 
 ---
 
-## Sandbox SDK (`sandbox-box.html`)
-- Strict CSP (`default-src 'none'`), no network/storage/WASM/SharedArrayBuffer, 400ms frame watchdog, `720×720` max dimension, 16KB per item / 96KB per story.
-- **Actor rig entry:** `function drawActor(ctx, state)` (`state`: `{ width, height, ms, t, speaking, pose, prop, knobs }`)
-- **Minigame entry:** `function drawGame(ctx, state)` (`state`: `{ width, height, ms, t, leftMs, taps, pointer, knobs, finish(outcome, score) }`) — call `state.finish('great' | 'win' | 'lose', score)` when complete.
-- **Device entry:** `function drawDevice(ctx, state)` (`state`: `{ width, height, ms, t, taps, pointer, knobs, emit(result) }`)
-- Built-in math helpers: `EP.ik2`, `EP.spring`, `EP.limb`, `EP.mouth`, `EP.lerp`, `EP.clamp`.
+## Roblox-Grade Sandbox SDK (`sandbox-box.html`)
+- Strict CSP (`default-src 'none'`), no network/storage/WASM/SharedArrayBuffer, 400ms frame watchdog, **16:9 `1280×720` responsive canvas**, 16 KB per module / **160 KB per story**.
+- **Inputs:** `state.taps`, `state.pointer` (`{ x, y, down }`), **`state.keys`** (live keyboard WASD / Arrows / Space / Digits), and **`state.knobs`** (live interactive slider controls automatically rendered below `minigame` & `device` canvases!).
+- **Actor / Stage-2D entry:** `function drawActor(ctx, state)` (`state`: `{ width, height, ms, t, speaking, pose, prop, knobs, keys }`)
+- **Minigame entry:** `function drawGame(ctx, state)` (`state`: `{ width, height, ms, t, leftMs, taps, pointer, keys, knobs, finish(outcome, score), emit(result) }`) — call `state.finish('great' | 'win' | 'lose', score)` when complete.
+- **Device entry:** `function drawDevice(ctx, state)` (`state`: `{ width, height, ms, t, taps, pointer, keys, knobs, emit(result) }`)
+- Built-in math helpers: `EP.ik2`, `EP.spring`, `EP.limb`, `EP.mouth`, `EP.lerp`, `EP.clamp`, `EP.ease`, `EP.noise`.
 
 ## Multiplayer & Asymmetric Roles
 - Add `roleBriefs: [{ seat, title, secret, clues? }]` to deliver private per-seat secret role cards directly to each player's phone in 2P Co-op, 1v1 Duel, and Party 3–16 Social Deduction rooms.
