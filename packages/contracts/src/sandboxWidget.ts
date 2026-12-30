@@ -3,11 +3,11 @@ import { cleanSingleLineText } from './player.ts'
 import { Slug } from './scenario.ts'
 
 export const SANDBOX_LIMITS = {
-  rigs: 6,
-  widgets: 6,
+  rigs: 10,
+  widgets: 10,
   knobs: 8,
   code: 16_000,
-  totalStoryCode: 96_000,
+  totalStoryCode: 160_000,
 } as const
 
 export const SandboxKnob = z

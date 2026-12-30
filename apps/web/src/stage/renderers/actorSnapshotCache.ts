@@ -6,6 +6,8 @@ import { renderStickmanFrame } from './Stickman2DRenderer.tsx'
 
 const MAX_CACHE_ENTRIES = 64
 const cache = new Map<string, string>()
+const pendingQueue: Array<() => void> = []
+let pumpScheduled = false
 
 let sharedCanvas: HTMLCanvasElement | null = null
 
@@ -15,6 +17,22 @@ function getSharedCanvas(width: number, height: number): HTMLCanvasElement | nul
   sharedCanvas.width = width
   sharedCanvas.height = height
   return sharedCanvas
+}
+
+function scheduleIdlePump() {
+  if (pumpScheduled) return
+  pumpScheduled = true
+  const runNext = () => {
+    pumpScheduled = false
+    const job = pendingQueue.shift()
+    if (job) job()
+    if (pendingQueue.length > 0) scheduleIdlePump()
+  }
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(runNext, { timeout: 120 })
+  } else {
+    setTimeout(runNext, 16)
+  }
 }
 
 /**
@@ -189,27 +207,11 @@ function renderCustomRigPortrait(ctx: CanvasRenderingContext2D, w: number, h: nu
   ctx.stroke()
 }
 
-/**
- * Staff-SWE Zero-Canvas-in-Lists Singleton Snapshot LRU Cache.
- * Renders ANY ActorVisual once on a single shared offscreen canvas and returns a cached data URL
- * so Explore, StoryDetail, CastCard, and Also-listening render plain `<img>` with 0 live rAF loops.
- */
-export function getActorSnapshotUrl(
-  visual: ActorVisual,
-  options: { pose?: CastPose; avatar?: boolean } = {},
-): string | null {
-  if (visual.kind === 'portrait') return null
-  const pose = options.pose ?? 'neutral'
-  const avatar = options.avatar ?? false
-  const key = `${avatar ? 'av' : 'cv'}:${pose}:${JSON.stringify(visual)}`
-  const existing = cache.get(key)
-  if (existing) {
-    // Refresh LRU recency
-    cache.delete(key)
-    cache.set(key, existing)
-    return existing
-  }
-
+function drawVisualToCanvas(
+  visual: Exclude<ActorVisual, { kind: 'portrait' }>,
+  pose: CastPose,
+  avatar: boolean,
+): HTMLCanvasElement | null {
   const w = avatar ? 192 : visual.kind === 'pixel-2d' ? 384 : 320
   const h = avatar ? 192 : visual.kind === 'pixel-2d' ? 512 : 400
   const canvas = getSharedCanvas(w, h)
@@ -218,7 +220,6 @@ export function getActorSnapshotUrl(
 
   if (visual.kind === 'stickman-2d') {
     if (avatar) {
-      // Crop snug onto head & upper shoulders for crisp square CastCard / Also-listening avatars!
       const full = getSharedCanvas(320, 400)
       const fctx = full?.getContext('2d')
       if (!full || !fctx) return null
@@ -227,9 +228,7 @@ export function getActorSnapshotUrl(
       crop.width = 192
       crop.height = 192
       crop.getContext('2d')?.drawImage(full, 44, 24, 232, 232, 0, 0, 192, 192)
-      const url = crop.toDataURL('image/png')
-      saveCache(key, url)
-      return url
+      return crop
     }
     renderStickmanFrame(ctx, w, h, visual, pose, 0, 0)
   } else if (visual.kind === 'pixel-2d') {
@@ -246,9 +245,7 @@ export function getActorSnapshotUrl(
         cctx.imageSmoothingEnabled = false
         cctx.drawImage(full, 56, 24, 272, 272, 0, 0, 192, 192)
       }
-      const url = crop.toDataURL('image/png')
-      saveCache(key, url)
-      return url
+      return crop
     }
     renderPixelFrame(ctx, visual, pose, 0, 0, false)
   } else if (visual.kind === 'blocky-3d') {
@@ -261,24 +258,113 @@ export function getActorSnapshotUrl(
       crop.width = 192
       crop.height = 192
       crop.getContext('2d')?.drawImage(full, 54, 26, 212, 212, 0, 0, 192, 192)
-      const url = crop.toDataURL('image/png')
-      saveCache(key, url)
-      return url
+      return crop
     }
     renderBlockyPortrait(ctx, w, h, visual)
   } else if (visual.kind === 'custom-2d') {
     renderCustomRigPortrait(ctx, w, h)
   }
+  return canvas
+}
 
-  const url = canvas.toDataURL('image/png')
+function cacheKeyOf(visual: ActorVisual, pose: CastPose, avatar: boolean) {
+  return `${avatar ? 'av' : 'cv'}:${pose}:${JSON.stringify(visual)}`
+}
+
+/** Synchronous cache lookup (never encodes PNG on main thread during React render). */
+export function peekActorSnapshotUrl(
+  visual: ActorVisual,
+  options: { pose?: CastPose; avatar?: boolean } = {},
+): string | null {
+  if (visual.kind === 'portrait') return null
+  const key = cacheKeyOf(visual, options.pose ?? 'neutral', options.avatar ?? false)
+  const hit = cache.get(key)
+  if (!hit) return null
+  cache.delete(key)
+  cache.set(key, hit)
+  return hit
+}
+
+/**
+ * Staff-SWE Non-Blocking Snapshot Queue:
+ * Staggers uncached cards 1-per-idle-slice and uses off-main-thread `canvas.toBlob()` + `URL.createObjectURL`
+ * so /episodes & /stories/:id render with ZERO Long Tasks even on cold load!
+ */
+export function requestActorSnapshotUrl(
+  visual: ActorVisual,
+  options: { pose?: CastPose; avatar?: boolean } = {},
+): Promise<string | null> {
+  if (visual.kind === 'portrait') return Promise.resolve(null)
+  const pose = options.pose ?? 'neutral'
+  const avatar = options.avatar ?? false
+  const key = cacheKeyOf(visual, pose, avatar)
+  const hit = peekActorSnapshotUrl(visual, options)
+  if (hit) return Promise.resolve(hit)
+
+  return new Promise((resolve) => {
+    pendingQueue.push(() => {
+      const again = cache.get(key)
+      if (again) {
+        resolve(again)
+        return
+      }
+      const rendered = drawVisualToCanvas(visual, pose, avatar)
+      if (!rendered) {
+        resolve(null)
+        return
+      }
+      if (typeof rendered.toBlob === 'function' && typeof URL.createObjectURL === 'function') {
+        rendered.toBlob(
+          (blob) => {
+            if (!blob) {
+              resolve(null)
+              return
+            }
+            const url = URL.createObjectURL(blob)
+            saveCache(key, url)
+            resolve(url)
+          },
+          'image/webp',
+          0.9,
+        )
+      } else {
+        const url = rendered.toDataURL('image/png')
+        saveCache(key, url)
+        resolve(url)
+      }
+    })
+    scheduleIdlePump()
+  })
+}
+
+/** Synchronous helper retained for unit tests or immediate non-list exports. */
+export function getActorSnapshotUrl(
+  visual: ActorVisual,
+  options: { pose?: CastPose; avatar?: boolean } = {},
+): string | null {
+  if (visual.kind === 'portrait') return null
+  const pose = options.pose ?? 'neutral'
+  const avatar = options.avatar ?? false
+  const key = cacheKeyOf(visual, pose, avatar)
+  const hit = peekActorSnapshotUrl(visual, options)
+  if (hit) return hit
+  const rendered = drawVisualToCanvas(visual, pose, avatar)
+  if (!rendered) return null
+  const url = rendered.toDataURL('image/png')
   saveCache(key, url)
   return url
 }
 
 function saveCache(key: string, url: string) {
   if (cache.size >= MAX_CACHE_ENTRIES) {
-    const oldest = cache.keys().next().value
-    if (oldest !== undefined) cache.delete(oldest)
+    const oldestKey = cache.keys().next().value
+    if (oldestKey !== undefined) {
+      const oldestUrl = cache.get(oldestKey)
+      cache.delete(oldestKey)
+      if (oldestUrl?.startsWith('blob:') && typeof URL.revokeObjectURL === 'function') {
+        URL.revokeObjectURL(oldestUrl)
+      }
+    }
   }
   cache.set(key, url)
 }

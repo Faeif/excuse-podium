@@ -1,3 +1,4 @@
+import type { SandboxKnob } from '@ep/contracts'
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -11,6 +12,8 @@ interface SandboxHostProps {
   height?: number
   lengthMs?: number
   knobs?: Record<string, number>
+  /** Optional interactive knob definitions rendered as a live slider bar below the canvas (great for math/science/physics/combat sandboxes). */
+  knobSpecs?: readonly SandboxKnob[] | undefined
   liveState?: {
     mouth?: number
     pose?: string
@@ -37,10 +40,11 @@ export function SandboxHost({
   mode,
   title,
   code,
-  width = 360,
-  height = 420,
+  width = 640,
+  height = 360,
   lengthMs = 0,
   knobs,
+  knobSpecs,
   liveState,
   onFinish,
   onEmit,
@@ -52,9 +56,23 @@ export function SandboxHost({
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
   const crashesRef = useRef(0)
   const [tripped, setTripped] = useState(false)
+  const [knobValues, setKnobValues] = useState<Record<string, number>>(() => ({
+    ...(knobSpecs ? Object.fromEntries(knobSpecs.map((k) => [k.id, k.value])) : {}),
+    ...(knobs ?? {}),
+  }))
+  const knobsRef = useRef(knobValues)
+  knobsRef.current = knobValues
 
   const callbacksRef = useRef({ onFinish, onEmit, onFallback })
   callbacksRef.current = { onFinish, onEmit, onFallback }
+
+  useEffect(() => {
+    if (!knobSpecs && !knobs) return
+    setKnobValues({
+      ...(knobSpecs ? Object.fromEntries(knobSpecs.map((k) => [k.id, k.value])) : {}),
+      ...(knobs ?? {}),
+    })
+  }, [knobSpecs, knobs])
 
   useEffect(() => {
     if (tripped) return
@@ -80,7 +98,7 @@ export function SandboxHost({
             width,
             height,
             length: lengthMs,
-            knobs: knobs ?? {},
+            knobs: knobsRef.current,
           },
           '*',
         )
@@ -123,7 +141,37 @@ export function SandboxHost({
       iframe.remove()
       iframeRef.current = null
     }
-  }, [mode, title, code, width, height, lengthMs, knobs, reducedMotion, tripped])
+  }, [mode, title, code, width, height, lengthMs, reducedMotion, tripped])
+
+  useEffect(() => {
+    if (tripped) return
+    iframeRef.current?.contentWindow?.postMessage({ kind: 'knobs', knobs: knobValues }, '*')
+  }, [knobValues, tripped])
+
+  useEffect(() => {
+    if (tripped || (mode !== 'minigame' && mode !== 'device')) return
+    const pressed: Record<string, boolean> = {}
+    const sync = () =>
+      iframeRef.current?.contentWindow?.postMessage({ kind: 'keys', keys: { ...pressed } }, '*')
+    const onDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
+      pressed[e.code] = true
+      if (e.key) pressed[e.key.toLowerCase()] = true
+      sync()
+    }
+    const onUp = (e: KeyboardEvent) => {
+      delete pressed[e.code]
+      if (e.key) delete pressed[e.key.toLowerCase()]
+      sync()
+    }
+    window.addEventListener('keydown', onDown)
+    window.addEventListener('keyup', onUp)
+    return () => {
+      window.removeEventListener('keydown', onDown)
+      window.removeEventListener('keyup', onUp)
+    }
+  }, [mode, tripped])
 
   useEffect(() => {
     if (!liveState || tripped) return
@@ -131,5 +179,41 @@ export function SandboxHost({
   }, [liveState, tripped])
 
   if (tripped) return null
-  return <div ref={holderRef} className={`relative overflow-clip ${className}`} />
+  const hasSliders = Boolean(
+    knobSpecs && knobSpecs.length > 0 && (mode === 'minigame' || mode === 'device'),
+  )
+  return (
+    <div className={`flex flex-col overflow-clip ${className}`}>
+      <div ref={holderRef} className="relative min-h-0 flex-1 overflow-clip" />
+      {hasSliders && knobSpecs && (
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-cream/15 bg-ink/95 px-3 py-2 sm:grid-cols-3">
+          {knobSpecs.map((k) => {
+            const val = knobValues[k.id] ?? k.value
+            const step = Math.max(0.01, (k.max - k.min) / 100)
+            return (
+              <label key={k.id} className="flex flex-col gap-0.5 text-caption text-cream-dim">
+                <span className="flex items-center justify-between gap-1 font-semibold">
+                  <span className="truncate">{k.label}</span>
+                  <span className="font-mono text-marquee tabular-nums">
+                    {Number.isInteger(val) ? val : val.toFixed(1)}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={k.min}
+                  max={k.max}
+                  step={step}
+                  value={val}
+                  onChange={(e) =>
+                    setKnobValues((prev) => ({ ...prev, [k.id]: Number(e.target.value) }))
+                  }
+                  className="h-1.5 w-full cursor-pointer accent-marquee"
+                />
+              </label>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
 }

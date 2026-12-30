@@ -22,7 +22,7 @@ const BondRange = z.object({ who: Slug, min: Bond.optional(), max: Bond.optional
 const Condition = z
   .object({
     bond: BondRange.optional(),
-    allBonds: z.array(BondRange).min(1).max(4).optional(),
+    allBonds: z.array(BondRange).min(1).max(5).optional(),
     clue: Slug.optional(),
     flag: Slug.optional(),
     notFlag: Slug.optional(),
@@ -154,7 +154,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
       kind: z.literal('scene'),
       place: Slug,
       act: Act,
-      lines: z.array(SpokenLine).min(1).max(12),
+      lines: z.array(SpokenLine).min(1).max(16),
       effect: Effect.optional(),
       next: Slug,
     })
@@ -164,7 +164,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
       id: Slug,
       kind: z.literal('chat'),
       with: Slug,
-      lines: z.array(SpokenLine).min(1).max(12),
+      lines: z.array(SpokenLine).min(1).max(16),
       effect: Effect.optional(),
       next: Slug,
     })
@@ -208,7 +208,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
     .object({
       id: Slug,
       kind: z.literal('gate'),
-      routes: z.array(z.object({ when: Condition, next: Slug }).strict()).max(8),
+      routes: z.array(z.object({ when: Condition, next: Slug }).strict()).max(12),
       otherwise: Slug,
     })
     .strict(),
@@ -262,7 +262,7 @@ export const StoryGraph = z
           .strict(),
       )
       .min(1)
-      .max(6),
+      .max(10),
     places: z
       .array(
         z
@@ -277,11 +277,11 @@ export const StoryGraph = z
           .strict(),
       )
       .min(1)
-      .max(40),
+      .max(50),
     /** Things that rise and fall without belonging to one character. */
     meters: z
       .array(z.object({ id: Slug, label: Label, start: Bond, goal: Bond, ...MeterFace }).strict())
-      .max(3)
+      .max(5)
       .optional(),
     clues: z.array(z.object({ id: Slug, text: Line }).strict()).max(100),
     /** Things that lie nowhere until somebody hands them over or finds them. */

@@ -101,11 +101,11 @@ describe('Soniox Voice Cloning domain & routes', () => {
     })
     expect(res.status).toBe(503)
     const wallet = await walletStore.getOrInitWallet('user-alice')
-    expect(wallet.totalBalance).toBe(100)
+    expect(wallet.totalBalance).toBe(30)
   })
 
   it('enforces explicit consent gate, file validation, and 50-coin balance check', async () => {
-    const { app, walletStore } = makeTestApp()
+    const { app } = makeTestApp()
 
     const noConsent = await app.request('/api/voices/clone', {
       method: 'POST',
@@ -119,13 +119,7 @@ describe('Soniox Voice Cloning domain & routes', () => {
     })
     expect(tooShort.status).toBe(400)
 
-    // Drain wallet below 50 coins -> expect 402
-    await walletStore.spendCoins({
-      userId: 'user-alice',
-      amount: 70,
-      reason: 'live_voice_12s',
-      idempotencyKey: 'drain-test-1',
-    })
+    // Wallet starts with 30 welcome coins (< 50 required) -> expect 402
     const poor = await app.request('/api/voices/clone', {
       method: 'POST',
       body: buildCloneForm(),
@@ -171,7 +165,15 @@ describe('Soniox Voice Cloning domain & routes', () => {
       return new Response('unexpected', { status: 500 })
     })
 
-    const { app, setUserId } = makeTestApp({ fetchFn: fetchMock as unknown as typeof fetch })
+    const { app, walletStore, setUserId } = makeTestApp({
+      fetchFn: fetchMock as unknown as typeof fetch,
+    })
+    await walletStore.creditCoins({
+      userId: 'user-alice',
+      paidDelta: 70,
+      reason: 'test:topup',
+      idempotencyKey: 'topup-clone-1',
+    })
 
     const createRes = await app.request('/api/voices/clone', {
       method: 'POST',
@@ -243,6 +245,12 @@ describe('Soniox Voice Cloning domain & routes', () => {
     }) as unknown as typeof fetch
 
     const { app, walletStore } = makeTestApp({ fetchFn: fetchMock })
+    await walletStore.creditCoins({
+      userId: 'user-alice',
+      paidDelta: 70,
+      reason: 'test:topup',
+      idempotencyKey: 'topup-clone-fail-1',
+    })
     const res = await app.request('/api/voices/clone', {
       method: 'POST',
       headers: { 'X-Idempotency-Key': 'clone-fail-001' },
@@ -256,13 +264,13 @@ describe('Soniox Voice Cloning domain & routes', () => {
     }
     expect(body.error).toBe('VOICE_AUDIO_TOO_LONG')
     expect(body.refunded).toBe(true)
-    expect(body.wallet.promoBalance).toBe(100)
-    expect(body.wallet.paidBalance).toBe(0)
+    expect(body.wallet.promoBalance).toBe(30)
+    expect(body.wallet.paidBalance).toBe(70)
     expect(body.wallet.totalBalance).toBe(100)
 
     const persisted = await walletStore.getOrInitWallet('user-alice')
-    expect(persisted.promoBalance).toBe(100)
-    expect(persisted.paidBalance).toBe(0)
+    expect(persisted.promoBalance).toBe(30)
+    expect(persisted.paidBalance).toBe(70)
   })
 
   it('blocks X-Idempotency-Key replay with 409 (no free second clone and no bogus refund)', async () => {
@@ -284,6 +292,12 @@ describe('Soniox Voice Cloning domain & routes', () => {
     }) as unknown as typeof fetch
 
     const { app, walletStore } = makeTestApp({ fetchFn: fetchMock })
+    await walletStore.creditCoins({
+      userId: 'user-alice',
+      paidDelta: 70,
+      reason: 'test:topup',
+      idempotencyKey: 'topup-clone-replay-1',
+    })
 
     // 1st clone pays 50 coins -> balance 100 -> 50
     const first = await app.request('/api/voices/clone', {

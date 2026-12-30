@@ -112,7 +112,7 @@ export const STORY_TOOLS = {
   set_story: tool({
     description: [
       'Set what players see before they start, or the rules. Leave out what should stay.',
-      'tagline is one line under the title; synopsis says in two to four sentences what the player is caught in, without giving an ending away. mood and genre say where it is found. cover is the picture on its card: who (id of a character), pose (their expression) and backdrop; what it leaves out comes from the first scene.',
+      'tagline is one line under the title; synopsis says in two to four sentences what the player is caught in, without giving an ending away. mood, genre, format (anime-vn, webtoon, chat-rp, viral-shorts, rpg-battle, learning-lab, mystery-escape, party-social), and tags (up to 6 discovery tags) say where it is found. cover is the picture on its card: who (id of a character), pose (their expression) and backdrop; what it leaves out comes from the first scene.',
       'words: must help an excuse, banned hurt it.',
       'rules: judge, rounds and strictness say how hard it is to talk somebody round. witness lets the player ask somebody on stage to back them up, bets lets the cast bet on them in a group chat; both are on unless you say false. stake is what they bet.',
       'helper is the id of a character whom a player who is stuck can call while looking around a place; what they say then is the tip of a thing. promptWeek tags this story for the active weekly writing prompt (YYYY-Www).',
@@ -124,6 +124,8 @@ export const STORY_TOOLS = {
         synopsis: shape.synopsis,
         mood: shape.mood,
         genre: shape.genre,
+        format: shape.format,
+        tags: shape.tags,
         cover: shape.cover,
         words: StoryWords.optional(),
         rules: StoryRules.optional(),

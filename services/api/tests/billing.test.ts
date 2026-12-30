@@ -107,7 +107,7 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     expect(expiredSnap.vip.level).toBe(3)
     expect(expiredSnap.vip.isActive).toBe(false)
     expect(expiredSnap.vip.perks.directorNotesMax).toBe(10)
-    expect(expiredSnap.vip.perks.voiceNoteCost).toBe(2)
+    expect(expiredSnap.vip.perks.voiceNoteCost).toBe(COIN_COSTS.voiceNote)
 
     // Subscribing to pass_99 reactivates VIP and unlocks +15 daily Pass coins
     await store.creditCoins(
@@ -128,27 +128,30 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     expect(dailyDup.claimed).toBe(false)
   })
 
-  test('wallet grants 100 welcome promo coins, drains promo before paid, expires promo at 7d, never expires paid', async () => {
+  test('wallet grants welcome promo coins, drains promo before paid, expires promo at 7d, never expires paid', async () => {
     const store = new InMemoryWalletStore()
     const t0 = new Date('2026-12-21T03:00:00+07:00')
 
     const w0 = await store.getOrInitWallet('u1', t0)
     expect(w0.promoBalance).toBe(WELCOME_PROMO_COINS)
     expect(w0.paidBalance).toBe(0)
-    expect(w0.liveMinutesRemaining).toBe(10)
+    expect(w0.liveMinutesRemaining).toBe(
+      Math.floor(WELCOME_PROMO_COINS / COIN_COSTS.liveVoicePerMin),
+    )
 
     await store.creditCoins(
       { userId: 'u1', paidDelta: 500, reason: 'stripe:party_89', idempotencyKey: 'evt_1' },
       t0,
     )
-    // Spend 120 -> takes 100 from promo first, then 20 from paid
+    // Spend 120 -> takes WELCOME_PROMO_COINS from promo first, then remainder from paid
+    const expectedPaidAfter = 500 - (120 - WELCOME_PROMO_COINS)
     const s1 = await store.spendCoins(
       { userId: 'u1', amount: 120, reason: 'live_voice', idempotencyKey: 'tick_1' },
       t0,
     )
     expect(s1.ok).toBe(true)
     expect(s1.wallet.promoBalance).toBe(0)
-    expect(s1.wallet.paidBalance).toBe(480)
+    expect(s1.wallet.paidBalance).toBe(expectedPaidAfter)
 
     // Duplicate idempotencyKey does NOT double-spend
     const s1Dup = await store.spendCoins(
@@ -156,7 +159,7 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
       t0,
     )
     expect(s1Dup.alreadyProcessed).toBe(true)
-    expect(s1Dup.wallet.paidBalance).toBe(480)
+    expect(s1Dup.wallet.paidBalance).toBe(expectedPaidAfter)
 
     // Daily check-in awards +20 promo, expires 8 days later while paid balance stays intact
     const d1 = await store.claimDailyCheckin('u1', t0)
@@ -181,11 +184,11 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     }
     expect(streakWallet.promoBalance).toBeGreaterThan(0)
 
-    // After 8 days of inactivity, promo expires to 0 while paidBalance stays 480 forever
+    // After 8 days of inactivity, promo expires to 0 while paidBalance stays intact forever
     const tExpired = new Date(t0.getTime() + 15 * 86_400_000)
     const afterExp = await store.getOrInitWallet('u1', tExpired)
     expect(afterExp.promoBalance).toBe(0)
-    expect(afterExp.paidBalance).toBe(480)
+    expect(afterExp.paidBalance).toBe(expectedPaidAfter)
   })
 
   test('verifies Stripe webhook signature and rejects tampered or stale timestamps', () => {
@@ -306,16 +309,24 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
       body: eventPayload,
     })
     expect(wh1.status).toBe(200)
-    expect(await wh1.json()).toEqual({ received: true, applied: true, balance: 400 })
+    expect(await wh1.json()).toEqual({
+      received: true,
+      applied: true,
+      balance: 300 + WELCOME_PROMO_COINS,
+    })
 
-    // Duplicate webhook is idempotent (applied: false, balance stays 400!)
+    // Duplicate webhook is idempotent
     const wh2 = await app.request('/api/billing/webhook', {
       method: 'POST',
       headers: { 'stripe-signature': makeStripeSig(eventPayload, WEBHOOK_SECRET) },
       body: eventPayload,
     })
     expect(wh2.status).toBe(200)
-    expect(await wh2.json()).toEqual({ received: true, applied: false, balance: 400 })
+    expect(await wh2.json()).toEqual({
+      received: true,
+      applied: false,
+      balance: 300 + WELCOME_PROMO_COINS,
+    })
 
     // Trying to buy first_topup_29 a second time is rejected (409)
     const coAgain = await app.request('/api/billing/checkout', {
@@ -351,7 +362,7 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     }
     expect(vnJson.spent).toBe(COIN_COSTS.voiceNote)
     expect(vnJson.voiceNoteAudioUrl).toMatch(/^data:audio\/mpeg;base64,/)
-    expect(vnJson.wallet.totalBalance).toBe(398)
+    expect(vnJson.wallet.totalBalance).toBe(300 + WELCOME_PROMO_COINS - COIN_COSTS.voiceNote)
   })
 
   describe('Security audit hardening (all 6 coin fixes + daily quotas)', () => {
@@ -513,9 +524,9 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
       const originalExpiry = w0.promoExpiresAt
       expect(originalExpiry).not.toBeNull()
 
-      // Claiming 6 consecutive days must NOT extend originalExpiry and must cap at MAX_PROMO_BALANCE
+      // Claiming 7 consecutive days (Day 7 includes streak bonus) must NOT extend originalExpiry and must cap at MAX_PROMO_BALANCE
       let last = w0
-      for (let d = 0; d < 6; d++) {
+      for (let d = 0; d < 7; d++) {
         const res = await store.claimDailyCheckin('u_cap', new Date(t0.getTime() + d * 86_400_000))
         last = res.wallet
         expect(last.promoExpiresAt).toBe(originalExpiry)
@@ -690,13 +701,17 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
       })
       expect(unpaid.applied).toBe(false)
 
-      // 1st paid first_topup_29 -> credits 300 (x2) + 100 welcome = 400
+      // 1st paid first_topup_29 -> credits 300 (x2) + welcome
       const first = await sendWebhook('evt_ft_1', 'checkout.session.completed', {
         id: 'cs_ft_1',
         payment_status: 'paid',
         metadata: { user_id: 'auth-race-1', pack_id: 'first_topup_29' },
       })
-      expect(first).toEqual({ received: true, applied: true, balance: 400 })
+      expect(first).toEqual({
+        received: true,
+        applied: true,
+        balance: 300 + WELCOME_PROMO_COINS,
+      })
 
       // 2nd concurrent tab first_topup_29 (via async_payment_succeeded) -> ONLY baseCoins (150), NOT 300!
       const second = await sendWebhook('evt_ft_2', 'checkout.session.async_payment_succeeded', {
@@ -704,7 +719,11 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
         payment_status: 'paid',
         metadata: { user_id: 'auth-race-1', pack_id: 'first_topup_29' },
       })
-      expect(second).toEqual({ received: true, applied: true, balance: 550 })
+      expect(second).toEqual({
+        received: true,
+        applied: true,
+        balance: 450 + WELCOME_PROMO_COINS,
+      })
     })
   })
 

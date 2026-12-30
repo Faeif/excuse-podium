@@ -530,6 +530,8 @@ export function createApp(deps: AppDeps) {
     rateLimiter,
     publicReadBulkhead,
     push: pushDispatcher,
+    walletStore: deps.billing?.walletStore,
+    userQuotas: deps.userQuotas,
   })
   if (includeRealtime) {
     registerSoloWatchRoutes(app, {

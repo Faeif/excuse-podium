@@ -3,6 +3,7 @@ import {
   ChallengeView,
   CharacterInboxResponse,
   CharacterReplyRequest,
+  CharacterStartRequest,
   CreateChallengeRequest,
   Locale,
   Slug,
@@ -17,6 +18,7 @@ import type { Pool } from 'pg'
 import { z } from 'zod'
 import enSolo from '../../../../packages/i18n/messages/en/solo.json' with { type: 'json' }
 import thSolo from '../../../../packages/i18n/messages/th/solo.json' with { type: 'json' }
+import type { UserDailyQuotaStore } from '../adapters/dailyQuotas.ts'
 import {
   InMemoryRateLimiterStore,
   type RateLimiterStore,
@@ -25,15 +27,19 @@ import {
 import {
   appendCharacterExchange,
   buildTrophyShelf,
+  deleteCharacterThread,
   insertChallenge,
   insertChallengeReply,
   loadChallenge,
   loadCharacterInbox,
   loadWeeklyPromptView,
   resolveStoryForExtras,
+  startCharacterThread,
 } from '../adapters/storyExtras.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
 import type { WebPushDispatcher } from '../adapters/webPush.ts'
+import { consumeAiChatTurn, readAiChatQuota } from '../domain/aiQuota.ts'
+import type { WalletStore } from '../domain/billing.ts'
 import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
@@ -68,6 +74,8 @@ export interface StoryExtrasDeps {
   rateLimiter?: RateLimiterStore | undefined
   publicReadBulkhead?: Bulkhead | undefined
   push?: WebPushDispatcher | undefined
+  walletStore?: WalletStore | undefined
+  userQuotas?: UserDailyQuotaStore | undefined
 }
 
 export function registerStoryExtrasRoutes(
@@ -83,6 +91,8 @@ export function registerStoryExtrasRoutes(
     rateLimiter: providedLimiter,
     publicReadBulkhead,
     push,
+    walletStore,
+    userQuotas,
   }: StoryExtrasDeps,
 ): void {
   const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
@@ -243,9 +253,51 @@ export function registerStoryExtrasRoutes(
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
     if (!pool || !progress) return c.json(CharacterInboxResponse.parse({ threads: [] }))
     const locale = Locale.catch('th').parse(c.req.query('locale'))
-    return c.json(
-      CharacterInboxResponse.parse(await loadCharacterInbox(pool, progress, user, locale)),
-    )
+    const [inbox, quota] = await Promise.all([
+      loadCharacterInbox(pool, progress, user, locale),
+      readAiChatQuota({ userId: user, walletStore, userQuotas }),
+    ])
+    return c.json(CharacterInboxResponse.parse({ ...inbox, ...(quota ? { quota } : {}) }))
+  })
+
+  app.post('/api/inbox/:storyId/start', limitBody, async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool || !progress) throw new AppError(503, 'INTERNAL_ERROR')
+    const verdict = await rateLimiter.consume('inbox-start', user, 20, MINUTE_MS)
+    if (!verdict.allowed) {
+      throw new AppError(429, 'RATE_LIMITED', undefined, rateLimitHeaders(verdict))
+    }
+    const slug = Slug.safeParse(c.req.param('storyId'))
+    if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    const parsed = CharacterStartRequest.safeParse(await c.req.json().catch(() => ({})))
+    const locale = parsed.success ? parsed.data.locale : 'th'
+    const resolved = await resolveStoryForExtras(pool, slug.data, locale)
+    if (!resolved) throw new AppError(404, 'NOT_FOUND')
+    const requestedChar = parsed.success ? parsed.data.characterId : undefined
+    const char =
+      resolved.story.cast.find((member) => member.id === requestedChar) ?? resolved.story.cast[0]
+    if (!char) throw new AppError(404, 'NOT_FOUND')
+
+    await startCharacterThread(pool, user, slug.data, char.id)
+    const [refreshed, quota] = await Promise.all([
+      loadCharacterInbox(pool, progress, user, locale),
+      readAiChatQuota({ userId: user, walletStore, userQuotas }),
+    ])
+    const thread = refreshed.threads.find((t) => t.story === slug.data)
+    if (!thread) throw new AppError(404, 'NOT_FOUND')
+    return c.json({ thread, ...(quota ? { quota } : {}) }, 201)
+  })
+
+  app.delete('/api/inbox/:storyId', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const slug = Slug.safeParse(c.req.param('storyId'))
+    if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    const resetOnly = c.req.query('reset') === '1'
+    await deleteCharacterThread(pool, user, slug.data, { resetOnly })
+    return c.json({ ok: true, story: slug.data, resetOnly })
   })
 
   app.post('/api/inbox/:storyId/reply', limitBody, async (c) => {
@@ -267,6 +319,18 @@ export function registerStoryExtrasRoutes(
     const inbox = await loadCharacterInbox(pool, progress, user, locale)
     const thread = inbox.threads.find((t) => t.story === slug.data)
     if (!thread) throw new AppError(404, 'NOT_FOUND')
+
+    const billing = await consumeAiChatTurn({
+      userId: user,
+      requestId: c.get('requestId'),
+      refId: slug.data,
+      channel: 'inbox_ai',
+      walletStore,
+      userQuotas,
+    })
+    if (!billing.allowed) {
+      throw new AppError(402, 'QUOTA_EXCEEDED')
+    }
 
     const resolved = await resolveStoryForExtras(pool, slug.data, locale)
     const inboxCopy = FALLBACK_COPY[locale] ?? FALLBACK_COPY.th
@@ -309,9 +373,22 @@ export function registerStoryExtrasRoutes(
     }
 
     await appendCharacterExchange(pool, user, slug.data, thread.characterId, text, replyBody)
-    const refreshed = await loadCharacterInbox(pool, progress, user, locale)
+    const [refreshed, quota] = await Promise.all([
+      loadCharacterInbox(pool, progress, user, locale),
+      readAiChatQuota({ userId: user, walletStore, userQuotas }),
+    ])
     const updated = refreshed.threads.find((t) => t.story === slug.data) ?? thread
-    return c.json({ thread: updated })
+    return c.json({
+      thread: updated,
+      billing: {
+        usedFreeSlot: billing.usedFreeSlot,
+        coinsSpent: billing.coinsSpent,
+        freeRemaining: billing.freeRemaining,
+        balance: billing.balance,
+        unlimited: billing.unlimited,
+      },
+      ...(quota ? { quota } : {}),
+    })
   })
 
   app.get('/api/weekly-prompt', async (c) => {

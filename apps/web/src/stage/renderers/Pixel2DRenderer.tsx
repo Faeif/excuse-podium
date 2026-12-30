@@ -3,6 +3,7 @@ import { color } from '@ep/tokens'
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { computeMouthOpenness } from '../CastRig.tsx'
+import { subscribeStageFrame } from '../stageClock.ts'
 import { alphaHex, shadeHex, tintHex } from './colorMath.ts'
 
 type PixelConfig = Extract<ActorVisual, { kind: 'pixel-2d' }>
@@ -424,41 +425,40 @@ export function Pixel2DRenderer({
         : null
     observer?.observe(canvas)
 
-    let rafId = 0
     let lastDraw = 0
     let lastSprite: HTMLCanvasElement | null = null
     const start = performance.now()
-    const loop = (now: number) => {
-      rafId = requestAnimationFrame(loop)
-      if (!visible || document.visibilityState === 'hidden') return
-      // Throttle pixel sprite swaps: 12fps when speaking, 4fps when idle (authentic 16-bit feel + ~0% CPU!)
-      const minInterval = isSpeaking ? 80 : 240
-      if (now - lastDraw < minInterval) return
-      lastDraw = now
-      const t = (now - start) / 1000
-      let sprite = Math.sin(t * 2.4) > 0.2 ? frames.idleB : frames.idleA
-      if (isSpeaking) {
-        let level = 0.45
-        try {
-          level = rmsRef.current?.() ?? 0.45
-        } catch {
-          level = 0.45
-        }
-        const open = computeMouthOpenness(level)
-        sprite = open > 0.35 ? frames.talkWide : open > 0.12 ? frames.talkMid : frames.idleA
-      } else if (pose === 'neutral' && Math.sin(t * 1.9) > 0.92) {
-        sprite = frames.blink
-      }
-      if (sprite !== lastSprite) {
-        blit(sprite)
-        lastSprite = sprite
-      }
-    }
     blit(frames.idleA)
     lastSprite = frames.idleA
-    rafId = requestAnimationFrame(loop)
+    const unsubscribe = subscribeStageFrame(
+      (now) => {
+        if (!visible) return
+        const minInterval = isSpeaking ? 80 : 240
+        if (now - lastDraw < minInterval) return
+        lastDraw = now
+        const t = (now - start) / 1000
+        let sprite = Math.sin(t * 2.4) > 0.2 ? frames.idleB : frames.idleA
+        if (isSpeaking) {
+          let level = 0.45
+          try {
+            level = rmsRef.current?.() ?? 0.45
+          } catch {
+            level = 0.45
+          }
+          const open = computeMouthOpenness(level)
+          sprite = open > 0.35 ? frames.talkWide : open > 0.12 ? frames.talkMid : frames.idleA
+        } else if (pose === 'neutral' && Math.sin(t * 1.9) > 0.92) {
+          sprite = frames.blink
+        }
+        if (sprite !== lastSprite) {
+          blit(sprite)
+          lastSprite = sprite
+        }
+      },
+      { targetFps: 15 },
+    )
     return () => {
-      cancelAnimationFrame(rafId)
+      unsubscribe()
       observer?.disconnect()
     }
   }, [config, pose, isSpeaking, reducedMotion])

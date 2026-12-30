@@ -206,15 +206,15 @@ export function ChallengePanel({
           )}
         </div>
         {widget && !sandboxFailed ? (
-          <div className="mx-auto aspect-[16/10] w-full max-w-lg overflow-hidden rounded-md border-2 border-cream/20 bg-ink">
+          <div className="mx-auto aspect-video w-full max-w-2xl overflow-hidden rounded-md border-2 border-cream/20 bg-ink">
             <SandboxHost
               mode="minigame"
               title={widget.name}
               code={widget.code}
-              width={520}
-              height={325}
+              width={640}
+              height={360}
               lengthMs={lengthMs}
-              knobs={Object.fromEntries(widget.knobs.map((k) => [k.id, k.value]))}
+              knobSpecs={widget.knobs}
               onFinish={(outcome, score) => {
                 if (!disabled) onMinigame?.(outcome, score)
               }}

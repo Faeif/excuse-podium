@@ -3,25 +3,25 @@ import { Locale, mailboxOf } from '@ep/contracts'
 import { z } from 'zod'
 import { normalizePromoCode } from './storyFormat.ts'
 
-export const WELCOME_PROMO_COINS = 100
+export const WELCOME_PROMO_COINS = 30
 /** Coins for the story AI that everyone gets once. Keep in step with migration 007. */
 export const AI_TRIAL_COINS = 20
 /** Hard ceiling on promotional play-bonus balance to prevent infinite check-in/promo hoarding. */
-export const MAX_PROMO_BALANCE = 200
+export const MAX_PROMO_BALANCE = 80
 /** A hold this old belongs to an answer that never got to its end, so it is given back. */
 export const LOST_HOLD_MS = 15 * 60_000
-export const DAILY_CHECKIN_COINS = 20
-export const DAY7_STREAK_BONUS_COINS = 50
+export const DAILY_CHECKIN_COINS = 5
+export const DAY7_STREAK_BONUS_COINS = 20
 export const PASS_DAILY_BONUS_COINS = 15
 export const PROMO_COINS_TTL_DAYS = 7
 export const VIP_ACTIVE_DAYS = 30
 export const VIP_RENEW_MIN_POINTS = 39
-export const FREE_SOLO_AI_TURNS_PER_DAY = 15
+export const FREE_SOLO_AI_TURNS_PER_DAY = 5
 
 export const COIN_COSTS = {
-  liveVoiceTick12s: 2,
-  liveVoicePerMin: 10,
-  voiceNote: 2,
+  liveVoiceTick12s: 3,
+  liveVoicePerMin: 15,
+  voiceNote: 3,
   voiceClone: 50,
   soloAi: 2,
   storyTranslate: 8,
@@ -115,7 +115,7 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     coins: 300,
     baseCoins: 150,
     bonusPct: 100,
-    liveMinutes: 30,
+    liveMinutes: 20,
     thbAmount: 29,
     usdAmount: 0.99,
     vipPoints: 29,
@@ -133,7 +133,7 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     coins: 200,
     baseCoins: 200,
     bonusPct: 0,
-    liveMinutes: 20,
+    liveMinutes: 13,
     thbAmount: 39,
     usdAmount: 1.29,
     vipPoints: 39,
@@ -151,7 +151,7 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     coins: 440,
     baseCoins: 400,
     bonusPct: 10,
-    liveMinutes: 44,
+    liveMinutes: 29,
     thbAmount: 79,
     usdAmount: 2.49,
     vipPoints: 79,
@@ -169,7 +169,7 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     coins: 950,
     baseCoins: 760,
     bonusPct: 25,
-    liveMinutes: 95,
+    liveMinutes: 63,
     thbAmount: 149,
     usdAmount: 4.99,
     vipPoints: 149,
@@ -187,7 +187,7 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     coins: 2150,
     baseCoins: 1530,
     bonusPct: 40,
-    liveMinutes: 215,
+    liveMinutes: 143,
     thbAmount: 299,
     usdAmount: 9.99,
     vipPoints: 299,
@@ -205,7 +205,7 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     coins: 4750,
     baseCoins: 3060,
     bonusPct: 55,
-    liveMinutes: 475,
+    liveMinutes: 316,
     thbAmount: 599,
     usdAmount: 19.99,
     vipPoints: 599,
@@ -223,7 +223,7 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     coins: 300,
     baseCoins: 300,
     bonusPct: 150,
-    liveMinutes: 75,
+    liveMinutes: 50,
     thbAmount: 99,
     usdAmount: 3.49,
     vipPoints: 99,
@@ -241,7 +241,7 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     coins: 1000,
     baseCoins: 1000,
     bonusPct: 0,
-    liveMinutes: 100,
+    liveMinutes: 66,
     thbAmount: 299,
     usdAmount: 9.99,
     vipPoints: 299,
@@ -279,8 +279,8 @@ export const VIP_TIERS: readonly VipTierSpec[] = [
     freeCloneGrant: 0,
     maxClonedVoices: 2,
     directorNotesMax: 6,
-    activeVoiceNoteCost: 2,
-    activeVoiceCloneCost: 50,
+    activeVoiceNoteCost: COIN_COSTS.voiceNote,
+    activeVoiceCloneCost: COIN_COSTS.voiceClone,
     activeCheckinBonusPct: 0,
     activeProAudioTags: false,
   },
@@ -372,8 +372,8 @@ const BASE_VIP_TIER: VipTierSpec = {
   freeCloneGrant: 0,
   maxClonedVoices: 2,
   directorNotesMax: 6,
-  activeVoiceNoteCost: 2,
-  activeVoiceCloneCost: 50,
+  activeVoiceNoteCost: COIN_COSTS.voiceNote,
+  activeVoiceCloneCost: COIN_COSTS.voiceClone,
   activeCheckinBonusPct: 0,
   activeProAudioTags: false,
 }
