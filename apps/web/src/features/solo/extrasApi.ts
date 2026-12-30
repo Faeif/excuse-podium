@@ -2,6 +2,9 @@ import {
   type ChallengeReplyRequest,
   ChallengeView,
   CharacterInboxResponse,
+  type CharacterMemoryCreateRequest,
+  type CharacterMemoryItem,
+  CharacterMemoryListResponse,
   type CharacterReplyBilling,
   type CharacterReplyRequest,
   type CharacterStartRequest,
@@ -114,6 +117,42 @@ export async function deleteInboxThread(
     credentials: 'include',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+}
+
+export async function fetchInboxMemories(storyId: string): Promise<CharacterMemoryItem[]> {
+  const res = await fetch(`/api/inbox/${encodeURIComponent(storyId)}/memories`, {
+    credentials: 'include',
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
+  if (!res.ok) return []
+  return CharacterMemoryListResponse.parse(await res.json()).memories
+}
+
+export async function addInboxMemory(
+  storyId: string,
+  body: CharacterMemoryCreateRequest,
+): Promise<CharacterMemoryItem> {
+  const res = await fetch(`/api/inbox/${encodeURIComponent(storyId)}/memories`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
+  const data = await readJson<{ memory: CharacterMemoryItem }>(res)
+  return data.memory
+}
+
+export async function deleteInboxMemory(storyId: string, memoryId: string): Promise<void> {
+  const res = await fetch(
+    `/api/inbox/${encodeURIComponent(storyId)}/memories/${encodeURIComponent(memoryId)}`,
+    {
+      method: 'DELETE',
+      credentials: 'include',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    },
+  )
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
 }
 

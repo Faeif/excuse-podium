@@ -1,5 +1,10 @@
 import { assetUrl, hasAsset } from '@ep/assets'
-import type { CatalogSummaryItem, CharacterThread, InboxQuotaStatus } from '@ep/contracts'
+import type {
+  CatalogSummaryItem,
+  CharacterMemoryItem,
+  CharacterThread,
+  InboxQuotaStatus,
+} from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -8,8 +13,11 @@ import { pickLocale } from '../components/StageLorePanels.tsx'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
 import {
+  addInboxMemory,
+  deleteInboxMemory,
   deleteInboxThread,
   fetchInbox,
+  fetchInboxMemories,
   InboxReplyError,
   replyInbox,
   startInboxThread,
@@ -119,6 +127,8 @@ export function InboxPage() {
   const [voiceModalOpen, setVoiceModalOpen] = useState(false)
   const [menuStoryId, setMenuStoryId] = useState<string | null>(null)
   const [voicePrefs, setVoicePrefs] = useState<Record<string, string>>(readVoicePrefs)
+  const [memories, setMemories] = useState<CharacterMemoryItem[]>([])
+  const [memoryDraft, setMemoryDraft] = useState('')
   const endRef = useRef<HTMLDivElement>(null)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: attempt retries load
@@ -153,6 +163,37 @@ export function InboxPage() {
     () => threads.find((item) => item.story === activeStory) ?? threads[0] ?? null,
     [threads, activeStory],
   )
+
+  const selectedStoryId = selected?.story ?? null
+  useEffect(() => {
+    if (!selectedStoryId) {
+      setMemories([])
+      return
+    }
+    let active = true
+    fetchInboxMemories(selectedStoryId)
+      .then((list) => {
+        if (active) setMemories(list)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [selectedStoryId])
+
+  async function onAddMemory(kind: 'memory' | 'pin', rawContent: string) {
+    const content = rawContent.trim().slice(0, 200)
+    if (!selected || !content) return
+    const created = await addInboxMemory(selected.story, { kind, content })
+    setMemories((prev) => [created, ...prev])
+    if (kind === 'memory') setMemoryDraft('')
+  }
+
+  async function onDeleteMemory(memoryId: string) {
+    if (!selected) return
+    await deleteInboxMemory(selected.story, memoryId)
+    setMemories((prev) => prev.filter((m) => m.id !== memoryId))
+  }
 
   const scrollSignal = selected ? `${selected.story}:${selected.messages.length}` : ''
   useEffect(() => {
@@ -321,17 +362,17 @@ export function InboxPage() {
           <div className="grid min-h-[calc(100dvh-7rem)] grid-cols-1 overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft lg:h-[calc(100dvh-7rem)] lg:grid-cols-[17.5rem_minmax(0,1fr)_auto]">
             {/* LEFT COLUMN: Thread List + Search + Add-Friend */}
             <aside className="flex min-h-0 flex-col border-b border-cream/15 bg-ink/85 lg:border-r lg:border-b-0">
-              <div className="flex items-center justify-between gap-2 border-b border-cream/10 px-3.5 py-3">
-                <h1 className="flex items-center gap-2 font-display text-title font-black text-cream">
-                  <IconChat size={18} className="text-marquee" />
-                  {t('inbox.nav')}
+              <div className="flex items-center justify-between gap-2 border-b border-cream/10 px-3 py-3">
+                <h1 className="flex min-w-0 items-center gap-1.5 truncate font-display text-label font-black whitespace-nowrap text-cream">
+                  <IconChat size={17} className="shrink-0 text-marquee" />
+                  <span className="truncate">{t('inbox.nav')}</span>
                 </h1>
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(true)}
-                  className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-pill bg-marquee px-3 font-display text-caption font-black text-ink transition-transform hover:scale-105"
+                  className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1 rounded-pill bg-marquee px-2.5 font-display text-caption font-black whitespace-nowrap text-ink transition-transform hover:scale-105"
                 >
-                  <IconPlus size={14} />
+                  <IconPlus size={13} />
                   {t('inbox.addFriend')}
                 </button>
               </div>
@@ -526,18 +567,29 @@ export function InboxPage() {
                                   <span className="font-display text-caption font-black text-marquee">
                                     {selected.characterName}
                                   </span>
-                                  <button
-                                    type="button"
-                                    onClick={() => speakMessage(msg.id, msg.body)}
-                                    aria-label={t('inbox.listen')}
-                                    className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-pill border transition-colors ${
-                                      isSpeakingThis
-                                        ? 'border-marquee bg-marquee text-ink'
-                                        : 'border-cream/20 text-cream-dim hover:border-marquee hover:text-marquee'
-                                    }`}
-                                  >
-                                    <IconVolume size={13} />
-                                  </button>
+                                  <div className="flex items-center gap-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => void onAddMemory('pin', msg.body)}
+                                      aria-label={t('inbox.pinMessage')}
+                                      title={t('inbox.pinMessage')}
+                                      className="inline-flex h-7 cursor-pointer items-center justify-center rounded-pill border border-cream/20 px-2 text-caption text-cream-dim transition-colors hover:border-marquee hover:text-marquee"
+                                    >
+                                      {t('inbox.pinnedBadge')}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => speakMessage(msg.id, msg.body)}
+                                      aria-label={t('inbox.listen')}
+                                      className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-pill border transition-colors ${
+                                        isSpeakingThis
+                                          ? 'border-marquee bg-marquee text-ink'
+                                          : 'border-cream/20 text-cream-dim hover:border-marquee hover:text-marquee'
+                                      }`}
+                                    >
+                                      <IconVolume size={13} />
+                                    </button>
+                                  </div>
                                 </div>
                                 {segments.map((seg) =>
                                   seg.kind === 'action' ? (
@@ -759,6 +811,61 @@ export function InboxPage() {
                     {voicePrefs[selected.story] ? t('inbox.voiceCustom') : t('inbox.voiceChange')}
                   </span>
                 </button>
+
+                {/* Persistent Memories & Pinned Messages (v1.8.0 DB-backed) */}
+                <div className="flex flex-col gap-2 rounded-card border border-cream/15 bg-ink-soft p-3">
+                  <span className="font-display text-caption font-bold text-marquee">
+                    {t('inbox.memoriesHeading')}
+                  </span>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      void onAddMemory('memory', memoryDraft)
+                    }}
+                    className="flex gap-1.5"
+                  >
+                    <input
+                      type="text"
+                      value={memoryDraft}
+                      maxLength={200}
+                      onChange={(e) => setMemoryDraft(e.target.value)}
+                      placeholder={t('inbox.memoryPlaceholder')}
+                      className="min-h-8 min-w-0 flex-1 rounded-md border border-cream/15 bg-ink px-2.5 text-caption text-cream placeholder:text-cream-dim/60 focus:border-marquee focus:outline-none"
+                    />
+                    <Button type="submit" size="sm" disabled={!memoryDraft.trim()}>
+                      {t('inbox.memoryAdd')}
+                    </Button>
+                  </form>
+                  {memories.length === 0 ? (
+                    <p className="text-caption text-cream-dim">{t('inbox.memoriesEmpty')}</p>
+                  ) : (
+                    <ul className="flex max-h-40 flex-col gap-1.5 overflow-y-auto pr-0.5 [scrollbar-width:thin]">
+                      {memories.map((mem) => (
+                        <li
+                          key={mem.id}
+                          className="flex items-start justify-between gap-2 rounded-md border border-cream/10 bg-ink px-2.5 py-1.5 text-caption text-cream"
+                        >
+                          <span className="min-w-0 flex-1 break-words">
+                            {mem.kind === 'pin' && (
+                              <span className="mr-1 rounded bg-marquee/20 px-1 font-bold text-marquee">
+                                {t('inbox.pinnedBadge')}
+                              </span>
+                            )}
+                            {mem.content}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => void onDeleteMemory(mem.id)}
+                            aria-label={t('inbox.deleteChat')}
+                            className="shrink-0 cursor-pointer text-cream-dim hover:text-onair"
+                          >
+                            ✕
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
 
                 <div className="mt-auto flex flex-col gap-2">
                   <Link

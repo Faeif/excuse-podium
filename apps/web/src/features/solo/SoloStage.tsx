@@ -34,8 +34,15 @@ type Cast = SoloTurnResponse['cast']
 
 function usePreloadCast(cast: Cast) {
   useEffect(() => {
-    for (const { portrait } of cast) {
-      for (const art of new Set(CAST_POSES.map((pose) => posed(portrait, pose)))) {
+    for (const member of cast) {
+      if (
+        member.visual &&
+        member.visual.kind !== 'portrait' &&
+        member.visual.kind !== 'living-portrait'
+      ) {
+        continue
+      }
+      for (const art of new Set(CAST_POSES.map((pose) => posed(member.portrait, pose)))) {
         if (hasAsset(art))
           preload(assetUrl(art, 1024), { as: 'image', imageSrcSet: assetSrcSet(art) })
       }

@@ -180,6 +180,32 @@ export const CharacterReplyBilling = z
   .strict()
 export type CharacterReplyBilling = z.infer<typeof CharacterReplyBilling>
 
+/** Persistent character memories & pinned messages inside the 3-column Character Inbox. */
+export const CharacterMemoryItem = z
+  .object({
+    id: z.uuid(),
+    kind: z.enum(['memory', 'pin']),
+    content: z.string(),
+    createdAt: z.string(),
+  })
+  .strict()
+export type CharacterMemoryItem = z.infer<typeof CharacterMemoryItem>
+
+export const CharacterMemoryCreateRequest = z
+  .object({
+    kind: z.enum(['memory', 'pin']).default('memory'),
+    content: cleanSingleLineText(1, 200),
+  })
+  .strict()
+export type CharacterMemoryCreateRequest = z.infer<typeof CharacterMemoryCreateRequest>
+
+export const CharacterMemoryListResponse = z
+  .object({
+    memories: z.array(CharacterMemoryItem),
+  })
+  .strict()
+export type CharacterMemoryListResponse = z.infer<typeof CharacterMemoryListResponse>
+
 /** Weekly writing prompt ranked strictly by real play counts. */
 export const WeeklyPromptEntry = z
   .object({

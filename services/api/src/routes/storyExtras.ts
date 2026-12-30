@@ -2,6 +2,8 @@ import {
   ChallengeReplyRequest,
   ChallengeView,
   CharacterInboxResponse,
+  CharacterMemoryCreateRequest,
+  CharacterMemoryListResponse,
   CharacterReplyRequest,
   CharacterStartRequest,
   CreateChallengeRequest,
@@ -25,13 +27,16 @@ import {
   rateLimitHeaders,
 } from '../adapters/distributedLimits.ts'
 import {
+  addCharacterMemory,
   appendCharacterExchange,
   buildTrophyShelf,
+  deleteCharacterMemory,
   deleteCharacterThread,
   insertChallenge,
   insertChallengeReply,
   loadChallenge,
   loadCharacterInbox,
+  loadCharacterMemories,
   loadWeeklyPromptView,
   resolveStoryForExtras,
   startCharacterThread,
@@ -300,6 +305,47 @@ export function registerStoryExtrasRoutes(
     return c.json({ ok: true, story: slug.data, resetOnly })
   })
 
+  app.get('/api/inbox/:storyId/memories', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) return c.json(CharacterMemoryListResponse.parse({ memories: [] }))
+    const slug = Slug.safeParse(c.req.param('storyId'))
+    if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    const memories = await loadCharacterMemories(pool, user, slug.data)
+    return c.json(CharacterMemoryListResponse.parse({ memories }))
+  })
+
+  app.post('/api/inbox/:storyId/memories', limitBody, async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const slug = Slug.safeParse(c.req.param('storyId'))
+    if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    const parsed = CharacterMemoryCreateRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    if (checkSafeText(parsed.data.content)) throw new AppError(422, 'CONTENT_REFUSED')
+    const item = await addCharacterMemory(
+      pool,
+      user,
+      slug.data,
+      'lead',
+      parsed.data.kind,
+      parsed.data.content,
+    )
+    return c.json({ memory: item }, 201)
+  })
+
+  app.delete('/api/inbox/:storyId/memories/:memoryId', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const slug = Slug.safeParse(c.req.param('storyId'))
+    const memId = z.uuid().safeParse(c.req.param('memoryId'))
+    if (!slug.success || !memId.success) throw new AppError(404, 'NOT_FOUND')
+    await deleteCharacterMemory(pool, user, slug.data, memId.data)
+    return c.json({ ok: true })
+  })
+
   app.post('/api/inbox/:storyId/reply', limitBody, async (c) => {
     const user = await getUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
@@ -340,10 +386,17 @@ export function registerStoryExtrasRoutes(
       const { story } = resolved
       const { bonds } = startStory(story)
       const endNode = story.nodes.find((n) => n.id === thread.endingId) ?? story.nodes[0]
-      const recent = thread.messages.slice(-8).map((msg) => ({
-        from: msg.sender === 'player' ? ('you' as const) : ('them' as const),
-        text: msg.body.slice(0, 140),
-      }))
+      const savedMemories = await loadCharacterMemories(pool, user, slug.data)
+      const memoryPrefix = savedMemories
+        .slice(0, 4)
+        .map((m) => ({ from: 'them' as const, text: `[Memory] ${m.content.slice(0, 120)}` }))
+      const recent = [
+        ...memoryPrefix,
+        ...thread.messages.slice(-8).map((msg) => ({
+          from: msg.sender === 'player' ? ('you' as const) : ('them' as const),
+          text: msg.body.slice(0, 140),
+        })),
+      ]
       const aiReply = await answerText(
         {
           story,

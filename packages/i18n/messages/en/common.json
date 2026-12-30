@@ -480,7 +480,9 @@
         "stickman-2d": "2.5D Stickman",
         "pixel-2d": "8-Bit Pixel",
         "blocky-3d": "3D Blocky",
-        "custom-2d": "Custom Rig"
+        "custom-2d": "Custom Rig",
+        "living-portrait": "Living Portrait",
+        "model-3d": "3D Model"
       },
       "friends": "Play with friends",
       "friendsHint": "Play 2-player duo, online with friends, or gather around one big screen",

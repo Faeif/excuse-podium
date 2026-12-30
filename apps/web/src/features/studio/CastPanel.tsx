@@ -119,10 +119,12 @@ export function CastPanel() {
           value={currentKind}
           options={[
             { value: 'portrait', label: t('visual.portrait') },
+            { value: 'living-portrait', label: t('visual.livingPortrait') },
             { value: 'stickman-2d', label: t('visual.stickman') },
             { value: 'pixel-2d', label: t('visual.pixel') },
             { value: 'blocky-3d', label: t('visual.blocky') },
             { value: 'custom-2d', label: t('visual.custom') },
+            { value: 'model-3d', label: t('visual.model3d') },
           ]}
           onPick={(kind) =>
             setVisual(kind === 'portrait' ? undefined : DEFAULT_ACTOR_VISUALS[kind](rigs[0]?.id))

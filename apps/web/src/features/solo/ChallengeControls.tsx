@@ -88,6 +88,8 @@ export function ChallengePanel({
   const [text, setText] = useState('')
   const [tries, setTries] = useState(0)
   const [sandboxFailed, setSandboxFailed] = useState(false)
+  const [hitStopActive, setHitStopActive] = useState(false)
+  const [emittedBanner, setEmittedBanner] = useState<string | null>(null)
   const [sliderVal, setSliderVal] = useState(() =>
     challenge.kind === 'slider' ? Math.round((challenge.min + challenge.max) / 2) : 0,
   )
@@ -206,7 +208,19 @@ export function ChallengePanel({
           )}
         </div>
         {widget && !sandboxFailed ? (
-          <div className="mx-auto aspect-video w-full max-w-2xl overflow-hidden rounded-md border-2 border-cream/20 bg-ink">
+          <div
+            className={`relative mx-auto aspect-video w-full max-w-2xl overflow-hidden rounded-md border-2 bg-ink transition-transform duration-75 ${
+              hitStopActive ? 'scale-[1.015] border-onair brightness-125' : 'border-cream/20'
+            }`}
+          >
+            {emittedBanner && (
+              <div
+                role="status"
+                className="pointer-events-none absolute top-2 left-1/2 z-20 -translate-x-1/2 rounded-pill border border-marquee bg-ink/90 px-3 py-1 font-display text-caption font-black text-marquee shadow-stage"
+              >
+                {emittedBanner}
+              </div>
+            )}
             <SandboxHost
               mode="minigame"
               title={widget.name}
@@ -215,6 +229,31 @@ export function ChallengePanel({
               height={360}
               lengthMs={lengthMs}
               knobSpecs={widget.knobs}
+              onEmit={(payload) => {
+                if (!payload || typeof payload !== 'object') return
+                const event = payload as {
+                  hitStopMs?: unknown
+                  toast?: unknown
+                  meterDelta?: Record<string, unknown>
+                }
+                if (typeof event.hitStopMs === 'number' && event.hitStopMs > 0) {
+                  setHitStopActive(true)
+                  window.setTimeout(() => setHitStopActive(false), Math.min(180, event.hitStopMs))
+                }
+                if (typeof event.toast === 'string' && event.toast.trim()) {
+                  setEmittedBanner(event.toast.trim().slice(0, 64))
+                  window.setTimeout(() => setEmittedBanner(null), 1600)
+                } else if (event.meterDelta && typeof event.meterDelta === 'object') {
+                  const summary = Object.entries(event.meterDelta)
+                    .filter(([, v]) => typeof v === 'number' && v !== 0)
+                    .map(([k, v]) => `${k} ${(v as number) > 0 ? `+${v}` : v}`)
+                    .join(' · ')
+                  if (summary) {
+                    setEmittedBanner(summary.slice(0, 64))
+                    window.setTimeout(() => setEmittedBanner(null), 1600)
+                  }
+                }
+              }}
               onFinish={(outcome, score) => {
                 if (!disabled) onMinigame?.(outcome, score)
               }}

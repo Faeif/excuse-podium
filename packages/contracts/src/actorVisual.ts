@@ -171,6 +171,36 @@ export const ActorVisual = z.discriminatedUnion('kind', [
       prop: z.enum(PROP_SLOTS).default('none'),
     })
     .strict(),
+  /** Tier-1 client-side 60fps Living Photorealistic Portrait (WebGL UV FaceMesh warp: natural blink, breathing, multi-language FFT lip-sync at $0/turn). */
+  z
+    .object({
+      kind: z.literal('living-portrait'),
+      /** Normalized vertical center of eyes (0 = top, 1 = bottom). */
+      eyeY: z.number().min(0.15).max(0.65).default(0.34),
+      /** Normalized vertical center of mouth (0 = top, 1 = bottom). */
+      mouthY: z.number().min(0.35).max(0.85).default(0.56),
+      /** Normalized horizontal half-width of mouth warp region. */
+      mouthWidth: z.number().min(0.05).max(0.35).default(0.13),
+      /** Average blinks per minute (0 disables blinking). */
+      blinkRate: z.number().min(0).max(40).default(16),
+      /** Subtle 2.5D head breathing amplitude (0..2). */
+      breathAmp: z.number().min(0).max(2).default(1),
+      /** Acoustic lip-sync jaw-drop gain (0..2). */
+      lipSyncGain: z.number().min(0).max(2).default(1),
+    })
+    .strict(),
+  /** Production 3D glTF binary (.glb) or VRM 1.0 humanoid avatar hosted in Content-Addressed Storage (CAS). */
+  z
+    .object({
+      kind: z.literal('model-3d'),
+      /** CAS asset ID (`cas.<sha256>`) or safe relative `/api/assets/<id>` reference. */
+      assetId: cleanSingleLineText(1, 120),
+      format: z.enum(['glb', 'vrm']).default('glb'),
+      scale: z.number().min(0.2).max(4).default(1),
+      yOffset: z.number().min(-2).max(2).default(0),
+      lipSync: z.boolean().default(true),
+    })
+    .strict(),
 ])
 export type ActorVisual = z.infer<typeof ActorVisual>
 
@@ -180,6 +210,15 @@ export const DEFAULT_ACTOR_VISUALS: Record<
   (firstRigId?: string) => ActorVisual
 > = {
   portrait: () => ({ kind: 'portrait', motion: 'classic', bounce: 1 }),
+  'living-portrait': () => ({
+    kind: 'living-portrait',
+    eyeY: 0.34,
+    mouthY: 0.56,
+    mouthWidth: 0.13,
+    blinkRate: 16,
+    breathAmp: 1,
+    lipSyncGain: 1,
+  }),
   'stickman-2d': () => ({
     kind: 'stickman-2d',
     ink: '#111827',
@@ -210,6 +249,14 @@ export const DEFAULT_ACTOR_VISUALS: Record<
     kind: 'custom-2d',
     rigId: firstRigId ?? 'rig-1',
     prop: 'none',
+  }),
+  'model-3d': () => ({
+    kind: 'model-3d',
+    assetId: '',
+    format: 'glb',
+    scale: 1,
+    yOffset: 0,
+    lipSync: true,
   }),
 }
 

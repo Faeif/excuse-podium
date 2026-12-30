@@ -28,13 +28,18 @@ export const ActorAvatar = memo(function ActorAvatar({
   size = 256,
   className = '',
 }: ActorAvatarProps) {
-  const isCustom = Boolean(visual && visual.kind !== 'portrait')
+  const isCustom = Boolean(
+    visual &&
+      visual.kind !== 'portrait' &&
+      visual.kind !== 'living-portrait' &&
+      visual.kind !== 'model-3d',
+  )
   const [snapshotUrl, setSnapshotUrl] = useState<string | null>(() =>
     visual && isCustom ? peekActorSnapshotUrl(visual, { pose, avatar }) : null,
   )
 
   useEffect(() => {
-    if (!visual || visual.kind === 'portrait') {
+    if (!visual || !isCustom) {
       setSnapshotUrl(null)
       return
     }
@@ -50,7 +55,7 @@ export const ActorAvatar = memo(function ActorAvatar({
     return () => {
       active = false
     }
-  }, [visual, pose, avatar])
+  }, [visual, isCustom, pose, avatar])
 
   if (isCustom) {
     if (!snapshotUrl) {
