@@ -200,6 +200,8 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/inbox', 'auth_read'),
   policy('POST', '/api/inbox/:storyId/start', 'write', { maxBodyBytes: 16 * 1024 }),
   policy('DELETE', '/api/inbox/:storyId', 'write'),
+  policy('GET', '/api/inbox/:storyId/messages', 'auth_read'),
+  policy('PUT', '/api/inbox/:storyId/persona', 'write', { maxBodyBytes: 4 * 1024 }),
   policy('GET', '/api/inbox/:storyId/memories', 'auth_read'),
   policy('POST', '/api/inbox/:storyId/memories', 'write', { maxBodyBytes: 16 * 1024 }),
   policy('DELETE', '/api/inbox/:storyId/memories/:memoryId', 'write'),

@@ -45,6 +45,7 @@ export function hasShellNav(location: string): boolean {
   if (location.startsWith('/j/')) return false
   if (location.startsWith('/room/') && !location.endsWith('/setup')) return false
   if (/^\/stories\/[^/]+\/play$/.test(location)) return false
+  if (/^\/inbox\/[^/]+\/scene$/.test(location)) return false
   if (location.startsWith('/create/')) return false
   return true
 }
@@ -61,6 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [storedRoomToken] = useState(findStoredRoomBearerToken)
   const [joinOpen, setJoinOpen] = useState(false)
   const showNav = hasShellNav(location)
+  const isMobileFullscreenInbox = location === '/inbox'
   const billing = useCoinWallet({
     enabled: showNav,
     playerToken: storedRoomToken,
@@ -78,7 +80,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {showNav && (
           <motion.header
             layoutRoot
-            className="sticky top-3 z-30 mx-auto mt-3 flex w-[calc(100%-1rem)] max-w-7xl items-center justify-between gap-1 rounded-pill border-2 border-ink-soft bg-ink/90 p-1 pl-2 shadow-float backdrop-blur-md sm:w-[calc(100%-1.5rem)] sm:gap-2 sm:p-1.5 sm:pl-3"
+            className={`sticky top-3 z-30 mx-auto mt-3 flex w-[calc(100%-1rem)] max-w-7xl items-center justify-between gap-1 rounded-pill border-2 border-ink-soft bg-ink/90 p-1 pl-2 shadow-float backdrop-blur-md sm:w-[calc(100%-1.5rem)] sm:gap-2 sm:p-1.5 sm:pl-3 ${isMobileFullscreenInbox ? 'max-md:hidden' : ''}`}
           >
             <Link
               href="/"
@@ -203,7 +205,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="flex min-h-0 flex-1 flex-col">{children}</div>
 
-        {showNav && <PhoneBottomNav />}
+        {showNav && !isMobileFullscreenInbox && <PhoneBottomNav />}
         {showNav && <BillingModals billing={billing} onSignIn={() => navigate(signInPath)} />}
         {showNav && <JoinRoomModal open={joinOpen} onClose={() => setJoinOpen(false)} />}
         <PwaBanners />

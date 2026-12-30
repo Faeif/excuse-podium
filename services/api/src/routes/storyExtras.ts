@@ -3,9 +3,13 @@ import {
   ChallengeView,
   CharacterInboxResponse,
   CharacterMemoryCreateRequest,
+  type CharacterMemoryItem,
   CharacterMemoryListResponse,
+  CharacterMessagesResponse,
+  CharacterPersonaUpdateRequest,
   CharacterReplyRequest,
   CharacterStartRequest,
+  ChatChannel,
   CreateChallengeRequest,
   Locale,
   Slug,
@@ -29,23 +33,31 @@ import {
 import {
   addCharacterMemory,
   appendCharacterExchange,
+  applyAutoMemoryFact,
   buildTrophyShelf,
   deleteCharacterMemory,
   deleteCharacterThread,
   insertChallenge,
   insertChallengeReply,
   loadChallenge,
+  loadChannelMessages,
   loadCharacterInbox,
   loadCharacterMemories,
+  loadStoredMemoriesForRanking,
   loadWeeklyPromptView,
+  maybeUpdateRollingSummary,
+  type ReplyBeatInput,
+  recordMemoryAccess,
   resolveStoryForExtras,
   startCharacterThread,
+  updateCharacterPersona,
 } from '../adapters/storyExtras.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
 import type { WebPushDispatcher } from '../adapters/webPush.ts'
 import { consumeAiChatTurn, readAiChatQuota } from '../domain/aiQuota.ts'
 import type { WalletStore } from '../domain/billing.ts'
 import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
+import { formatMemoryPrefixLines, rankMemoriesForPrompt } from '../domain/memoryEngine.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { judgeExcuse } from '../domain/soloPlay.ts'
@@ -301,8 +313,57 @@ export function registerStoryExtrasRoutes(
     const slug = Slug.safeParse(c.req.param('storyId'))
     if (!slug.success) throw new AppError(404, 'NOT_FOUND')
     const resetOnly = c.req.query('reset') === '1'
-    await deleteCharacterThread(pool, user, slug.data, { resetOnly })
+    const channelParam = ChatChannel.safeParse(c.req.query('channel')).data
+    await deleteCharacterThread(pool, user, slug.data, { resetOnly, channel: channelParam })
     return c.json({ ok: true, story: slug.data, resetOnly })
+  })
+
+  app.get('/api/inbox/:storyId/messages', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const slug = Slug.safeParse(c.req.param('storyId'))
+    if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    const channel = ChatChannel.catch('dm').parse(c.req.query('channel'))
+    const locale = Locale.catch('th').parse(c.req.query('locale'))
+    const cursor = c.req.query('cursor') ?? null
+    const limit = Number(c.req.query('limit') ?? '30') || 30
+    const resolved = await resolveStoryForExtras(pool, slug.data, locale)
+    const castNameOf = (id: string) => resolved?.story.cast.find((m) => m.id === id)?.name
+    const page = await loadChannelMessages(
+      pool,
+      user,
+      slug.data,
+      channel,
+      castNameOf,
+      cursor,
+      limit,
+    )
+    return c.json(
+      CharacterMessagesResponse.parse({
+        story: slug.data,
+        channel,
+        messages: page.messages,
+        nextCursor: page.nextCursor,
+      }),
+    )
+  })
+
+  app.put('/api/inbox/:storyId/persona', limitBody, async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const slug = Slug.safeParse(c.req.param('storyId'))
+    if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    const parsed = CharacterPersonaUpdateRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    if (parsed.data.persona && checkSafeText(parsed.data.persona)) {
+      throw new AppError(422, 'CONTENT_REFUSED')
+    }
+    const resolved = await resolveStoryForExtras(pool, slug.data, 'th')
+    const leadId = resolved?.story.cast[0]?.id ?? 'lead'
+    const saved = await updateCharacterPersona(pool, user, slug.data, leadId, parsed.data.persona)
+    return c.json({ ok: true, story: slug.data, persona: saved })
   })
 
   app.get('/api/inbox/:storyId/memories', async (c) => {
@@ -331,6 +392,10 @@ export function registerStoryExtrasRoutes(
       'lead',
       parsed.data.kind,
       parsed.data.content,
+      {
+        importance: parsed.data.importance,
+        visibility: parsed.data.visibility,
+      },
     )
     return c.json({ memory: item }, 201)
   })
@@ -359,11 +424,26 @@ export function registerStoryExtrasRoutes(
     if (!slug.success) throw new AppError(404, 'NOT_FOUND')
     const parsed = CharacterReplyRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
-    const { locale, text, playerName } = parsed.data
+    const {
+      locale,
+      text,
+      playerName,
+      channel = 'dm',
+      pacing = 'normal',
+      targetCharacterId,
+    } = parsed.data
     if (checkSafeText(`${playerName ?? ''}\n${text}`)) throw new AppError(422, 'CONTENT_REFUSED')
 
     const inbox = await loadCharacterInbox(pool, progress, user, locale)
-    const thread = inbox.threads.find((t) => t.story === slug.data)
+    let thread = inbox.threads.find((t) => t.story === slug.data)
+    if (!thread) {
+      const resolvedInit = await resolveStoryForExtras(pool, slug.data, locale)
+      const firstCast = resolvedInit?.story.cast[0]
+      if (!resolvedInit || !firstCast) throw new AppError(404, 'NOT_FOUND')
+      await startCharacterThread(pool, user, slug.data, firstCast.id)
+      const refreshedInit = await loadCharacterInbox(pool, progress, user, locale)
+      thread = refreshedInit.threads.find((t) => t.story === slug.data)
+    }
     if (!thread) throw new AppError(404, 'NOT_FOUND')
 
     const billing = await consumeAiChatTurn({
@@ -380,28 +460,85 @@ export function registerStoryExtrasRoutes(
 
     const resolved = await resolveStoryForExtras(pool, slug.data, locale)
     const inboxCopy = FALLBACK_COPY[locale] ?? FALLBACK_COPY.th
-    let replyBody = renderFallback(inboxCopy.inboxReply, { title: thread.storyTitle })
+    const activeCharId =
+      (targetCharacterId && resolved?.story.cast.some((m) => m.id === targetCharacterId)
+        ? targetCharacterId
+        : thread.characterId) || thread.characterId
+    let replyBeats: ReplyBeatInput[] = [
+      {
+        speakerId: activeCharId,
+        speakerKind: 'character',
+        body: renderFallback(inboxCopy.inboxReply, { title: thread.storyTitle }),
+      },
+    ]
+    const newMemories: CharacterMemoryItem[] = []
 
     if (resolved) {
       const { story } = resolved
       const { bonds } = startStory(story)
       const endNode = story.nodes.find((n) => n.id === thread.endingId) ?? story.nodes[0]
-      const savedMemories = await loadCharacterMemories(pool, user, slug.data)
-      const memoryPrefix = savedMemories
-        .slice(0, 4)
-        .map((m) => ({ from: 'them' as const, text: `[Memory] ${m.content.slice(0, 120)}` }))
+      const allStoredMemories = await loadStoredMemoriesForRanking(pool, user, slug.data)
+      const ranked = rankMemoriesForPrompt(allStoredMemories, {
+        query: text,
+        channel,
+        activeCharacterId: activeCharId,
+        allowGossipPrivate: channel === 'scene' && story.cast.length > 1,
+      })
+      // Fire-and-forget access reinforcement (never slows down reply).
+      if (ranked.selectedIds.length > 0) {
+        void recordMemoryAccess(pool, user, ranked.selectedIds)
+      }
+
+      const memoryPrefix = formatMemoryPrefixLines({
+        playerPersona: thread.playerPersona,
+        summary: thread.summary,
+        pinned: ranked.pinned,
+        ranked: ranked.ranked,
+      })
+
+      const channelHistory = channel === 'scene' ? (thread.sceneMessages ?? []) : thread.messages
+      const modeDirective =
+        channel === 'dm'
+          ? {
+              from: 'them' as const,
+              text:
+                locale === 'en'
+                  ? '[Style: Private 1-on-1 DM] Reply naturally like a real chat text in 1-2 short bubbles. No stage directions or parentheses. Match the language the player writes in.'
+                  : '[สไตล์: แชตส่วนตัว DM] ตอบสั้นกระชับเหมือนแชตคนจริง 1-2 บับเบิล ไม่ต้องใส่วงเล็บบรรยายฉาก และตอบด้วยภาษาที่ผู้เล่นพิมพ์มา',
+            }
+          : {
+              from: 'them' as const,
+              text:
+                pacing === 'add_tension'
+                  ? locale === 'en'
+                    ? '[Style: Group Scene · DIRECTOR ADD TENSION] Escalate drama right now! First bubble: brief vivid "(scene action)" twist or interruption; second bubble: reactive in-character dialogue. Match player language.'
+                    : '[สไตล์: ฉากกลุ่ม · ผู้กำกับเติมดราม่า] โยนจังหวะพลิกล็อกหรือคนแทรกเข้าฉากทันที! บับเบิลแรกใส่ (บรรยายเหตุการณ์/ท่าทางในวงเล็บ) บับเบิลถัดไปเป็นบทพูดอินกับฉาก'
+                  : pacing === 'next_beat'
+                    ? locale === 'en'
+                      ? '[Style: Group Scene · DIRECTOR NEXT BEAT] Move the scene forward to the next moment or location! First bubble: "(transition narration)"; second bubble: character dialogue reacting to the new moment.'
+                      : '[สไตล์: ฉากกลุ่ม · ผู้กำกับขยับฉาก] พาเรื่องขยับไปจังหวะหรือเหตุการณ์ถัดไปทันที! บับเบิลแรกใส่ (บรรยายการเปลี่ยนจังหวะในวงเล็บ) บับเบิลถัดไปเป็นบทพูดตัวละคร'
+                    : locale === 'en'
+                      ? '[Style: Group Scene Roleplay] Vivid roleplay with brief (action/expression) + in-character dialogue. Other cast members present may chime in naturally in bubble 2.'
+                      : '[สไตล์: ฉากกลุ่มสวมบทบาท] ใส่ (บรรยายท่าทาง/สีหน้าสั้นๆ) คู่กับบทพูดธรรมชาติ ตัวละครอื่นในฉากสามารถแทรกแซวได้ในบับเบิลที่ 2',
+            }
+
       const recent = [
+        modeDirective,
         ...memoryPrefix,
-        ...thread.messages.slice(-8).map((msg) => ({
+        ...channelHistory.slice(-10).map((msg) => ({
           from: msg.sender === 'player' ? ('you' as const) : ('them' as const),
-          text: msg.body.slice(0, 140),
+          text:
+            msg.speakerName && msg.sender !== 'player'
+              ? `${msg.speakerName}: ${msg.body.slice(0, 140)}`
+              : msg.body.slice(0, 140),
         })),
       ]
+
       const aiReply = await answerText(
         {
           story,
           locale,
-          to: thread.characterId,
+          to: activeCharId,
           text,
           name: playerName,
           thread: recent,
@@ -420,12 +557,94 @@ export function registerStoryExtrasRoutes(
             logger?.warn({ requestId: c.get('requestId'), reason }, 'inbox_reply_failed'),
         },
       )
+
       if (aiReply.bubbles.length > 0) {
-        replyBody = aiReply.bubbles.join(' ')
+        if (channel === 'dm') {
+          // Multi-bubble real messenger feel (up to 2 short bubbles, like Hiyam frame 018).
+          replyBeats = aiReply.bubbles.slice(0, 2).map((b) => ({
+            speakerId: activeCharId,
+            speakerKind: 'character' as const,
+            body: b,
+          }))
+        } else {
+          // Multi-character + Director beats in 1 single LLM call!
+          const otherCast = story.cast.filter((m) => m.id !== activeCharId)
+          replyBeats = aiReply.bubbles.slice(0, 3).map((b, idx) => {
+            const trimmed = b.trim()
+            const looksDirector =
+              (pacing !== 'normal' && idx === 0) ||
+              (trimmed.startsWith('(') && trimmed.endsWith(')') && !trimmed.includes('"'))
+            if (looksDirector) {
+              return { speakerId: 'director', speakerKind: 'director' as const, body: trimmed }
+            }
+            // If there is a 2nd/3rd character bubble in a multi-cast scene, let a co-star chime in cleanly.
+            if (idx >= 1 && otherCast.length > 0) {
+              const mentioned = otherCast.find((m) => trimmed.startsWith(`${m.name}:`))
+              if (mentioned) {
+                return {
+                  speakerId: mentioned.id,
+                  speakerKind: 'character' as const,
+                  body: trimmed.slice(mentioned.name.length + 1).trim(),
+                }
+              }
+              if (idx === 2 || (idx === 1 && pacing === 'normal' && aiReply.bubbles.length >= 2)) {
+                const coStar = otherCast[(channelHistory.length + idx) % otherCast.length]
+                if (coStar) {
+                  return {
+                    speakerId: coStar.id,
+                    speakerKind: 'character' as const,
+                    body: trimmed,
+                  }
+                }
+              }
+            }
+            return { speakerId: activeCharId, speakerKind: 'character' as const, body: trimmed }
+          })
+        }
+      }
+
+      // $0 extra-call Auto-Memory extraction with Mem0 dedup + supersede!
+      if (aiReply.noted?.fact) {
+        const savedAuto = await applyAutoMemoryFact(
+          pool,
+          user,
+          slug.data,
+          activeCharId,
+          aiReply.noted.fact,
+          channel === 'scene' ? 'shared' : 'private',
+          allStoredMemories,
+        ).catch(() => null)
+        if (savedAuto) newMemories.push(savedAuto)
       }
     }
 
-    await appendCharacterExchange(pool, user, slug.data, thread.characterId, text, replyBody)
+    const newMessages = await appendCharacterExchange(
+      pool,
+      user,
+      slug.data,
+      activeCharId,
+      text,
+      replyBeats,
+      channel,
+    )
+
+    // Non-blocking rolling narrative summary every 16 messages.
+    const nextChannelMessages = [
+      ...(channel === 'scene' ? (thread.sceneMessages ?? []) : thread.messages),
+      ...newMessages,
+    ]
+    void maybeUpdateRollingSummary(
+      pool,
+      user,
+      slug.data,
+      activeCharId,
+      thread.summary,
+      nextChannelMessages.map((m) => ({
+        sender: m.sender === 'player' ? 'player' : (m.speakerName ?? thread.characterName),
+        body: m.body,
+      })),
+    )
+
     const [refreshed, quota] = await Promise.all([
       loadCharacterInbox(pool, progress, user, locale),
       readAiChatQuota({ userId: user, walletStore, userQuotas }),
@@ -433,6 +652,8 @@ export function registerStoryExtrasRoutes(
     const updated = refreshed.threads.find((t) => t.story === slug.data) ?? thread
     return c.json({
       thread: updated,
+      newMessages,
+      newMemories,
       billing: {
         usedFreeSlot: billing.usedFreeSlot,
         coinsSpent: billing.coinsSpent,

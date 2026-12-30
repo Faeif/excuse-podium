@@ -109,15 +109,30 @@ export async function startInboxThread(
 
 export async function deleteInboxThread(
   storyId: string,
-  opts?: { resetOnly?: boolean },
+  opts?: { resetOnly?: boolean; channel?: 'dm' | 'scene' },
 ): Promise<void> {
-  const suffix = opts?.resetOnly ? '?reset=1' : ''
+  const qs = new URLSearchParams()
+  if (opts?.resetOnly) qs.set('reset', '1')
+  if (opts?.channel) qs.set('channel', opts.channel)
+  const suffix = qs.size > 0 ? `?${qs.toString()}` : ''
   const res = await fetch(`/api/inbox/${encodeURIComponent(storyId)}${suffix}`, {
     method: 'DELETE',
     credentials: 'include',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
+}
+
+export async function updateInboxPersona(storyId: string, persona: string): Promise<string | null> {
+  const res = await fetch(`/api/inbox/${encodeURIComponent(storyId)}/persona`, {
+    method: 'PUT',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ persona }),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
+  const data = await readJson<{ persona: string | null }>(res)
+  return data.persona
 }
 
 export async function fetchInboxMemories(storyId: string): Promise<CharacterMemoryItem[]> {
@@ -161,6 +176,8 @@ export async function replyInbox(
   body: CharacterReplyRequest,
 ): Promise<{
   thread: CharacterThread
+  newMessages?: CharacterThread['messages']
+  newMemories?: CharacterMemoryItem[]
   billing?: CharacterReplyBilling
   quota?: InboxQuotaStatus
 }> {
@@ -174,6 +191,8 @@ export async function replyInbox(
   if (!res.ok) throw new InboxReplyError(res.status, `HTTP ${res.status}`)
   return (await res.json()) as {
     thread: CharacterThread
+    newMessages?: CharacterThread['messages']
+    newMemories?: CharacterMemoryItem[]
     billing?: CharacterReplyBilling
     quota?: InboxQuotaStatus
   }

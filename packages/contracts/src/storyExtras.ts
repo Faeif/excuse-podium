@@ -103,15 +103,39 @@ export const ChallengeView = z
 export type ChallengeView = z.infer<typeof ChallengeView>
 
 /** Character follow-up inbox after finishing a story. */
+export const ChatChannel = z.enum(['dm', 'scene'])
+export type ChatChannel = z.infer<typeof ChatChannel>
+
+export const SpeakerKind = z.enum(['player', 'character', 'director'])
+export type SpeakerKind = z.infer<typeof SpeakerKind>
+
+export const ScenePacingAction = z.enum(['normal', 'add_tension', 'next_beat'])
+export type ScenePacingAction = z.infer<typeof ScenePacingAction>
+
 export const CharacterMessageItem = z
   .object({
     id: z.string(),
     sender: z.enum(['character', 'player']),
     body: z.string(),
     createdAt: z.string(),
+    channel: ChatChannel.optional(),
+    speakerId: z.string().optional(),
+    speakerName: z.string().optional(),
+    speakerKind: SpeakerKind.optional(),
   })
   .strict()
 export type CharacterMessageItem = z.infer<typeof CharacterMessageItem>
+
+export const ThreadCastMember = z
+  .object({
+    id: Slug,
+    name: z.string(),
+    portrait: AssetId,
+    visual: ActorVisual.optional(),
+    relation: z.string().optional(),
+  })
+  .strict()
+export type ThreadCastMember = z.infer<typeof ThreadCastMember>
 
 export const CharacterThread = z
   .object({
@@ -127,8 +151,12 @@ export const CharacterThread = z
     format: StoryFormat.optional(),
     backdrop: AssetId,
     isDirectChat: z.boolean().optional(),
+    playerPersona: z.string().nullable().optional(),
+    summary: z.string().nullable().optional(),
+    cast: z.array(ThreadCastMember).optional(),
     updatedAt: z.string(),
     messages: z.array(CharacterMessageItem),
+    sceneMessages: z.array(CharacterMessageItem).optional(),
   })
   .strict()
 export type CharacterThread = z.infer<typeof CharacterThread>
@@ -152,6 +180,16 @@ export const CharacterInboxResponse = z
   .strict()
 export type CharacterInboxResponse = z.infer<typeof CharacterInboxResponse>
 
+export const CharacterMessagesResponse = z
+  .object({
+    story: Slug,
+    channel: ChatChannel,
+    messages: z.array(CharacterMessageItem),
+    nextCursor: z.string().nullable(),
+  })
+  .strict()
+export type CharacterMessagesResponse = z.infer<typeof CharacterMessagesResponse>
+
 export const CharacterStartRequest = z
   .object({
     locale: Locale,
@@ -160,11 +198,21 @@ export const CharacterStartRequest = z
   .strict()
 export type CharacterStartRequest = z.infer<typeof CharacterStartRequest>
 
+export const CharacterPersonaUpdateRequest = z
+  .object({
+    persona: cleanSingleLineText(0, 240),
+  })
+  .strict()
+export type CharacterPersonaUpdateRequest = z.infer<typeof CharacterPersonaUpdateRequest>
+
 export const CharacterReplyRequest = z
   .object({
     locale: Locale,
-    text: cleanSingleLineText(1, 200),
+    text: cleanSingleLineText(1, 240),
     playerName: cleanSingleLineText(1, 24).optional(),
+    channel: ChatChannel.optional(),
+    pacing: ScenePacingAction.optional(),
+    targetCharacterId: Slug.optional(),
   })
   .strict()
 export type CharacterReplyRequest = z.infer<typeof CharacterReplyRequest>
@@ -180,12 +228,18 @@ export const CharacterReplyBilling = z
   .strict()
 export type CharacterReplyBilling = z.infer<typeof CharacterReplyBilling>
 
-/** Persistent character memories & pinned messages inside the 3-column Character Inbox. */
+/** Persistent 4-tier character memories & pinned messages inside Character Inbox & Scene. */
+export const CharacterMemoryKind = z.enum(['memory', 'pin', 'semantic', 'episodic', 'auto'])
+export type CharacterMemoryKind = z.infer<typeof CharacterMemoryKind>
+
 export const CharacterMemoryItem = z
   .object({
     id: z.uuid(),
-    kind: z.enum(['memory', 'pin']),
+    kind: CharacterMemoryKind,
     content: z.string(),
+    importance: z.number().int().min(1).max(5).optional(),
+    visibility: z.enum(['private', 'shared']).optional(),
+    accessCount: z.number().int().min(0).optional(),
     createdAt: z.string(),
   })
   .strict()
@@ -193,8 +247,10 @@ export type CharacterMemoryItem = z.infer<typeof CharacterMemoryItem>
 
 export const CharacterMemoryCreateRequest = z
   .object({
-    kind: z.enum(['memory', 'pin']).default('memory'),
+    kind: CharacterMemoryKind.default('memory'),
     content: cleanSingleLineText(1, 200),
+    importance: z.number().int().min(1).max(5).optional(),
+    visibility: z.enum(['private', 'shared']).optional(),
   })
   .strict()
 export type CharacterMemoryCreateRequest = z.infer<typeof CharacterMemoryCreateRequest>
