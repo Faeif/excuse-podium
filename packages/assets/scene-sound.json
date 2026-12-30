@@ -785,6 +785,18 @@
     "backdrop.uw-courtroom": {
       "theme": "tense",
       "air": "crowd"
+    },
+    "backdrop.uw-donut-alley-chase": {
+      "theme": "action",
+      "air": "rain"
+    },
+    "backdrop.uw-porch-living-room": {
+      "theme": "mystery",
+      "air": "crowd"
+    },
+    "backdrop.uw-cyber-server-core": {
+      "theme": "tense",
+      "air": "crowd"
     }
   }
 }
