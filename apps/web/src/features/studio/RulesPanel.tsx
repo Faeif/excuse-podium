@@ -1,7 +1,12 @@
 import {
+  BOX_STYLES,
   type CreatedStory,
+  HUD_STYLES,
   CREATED_STORY_LIMITS as LIMITS,
   partyStory,
+  STORY_FORMATS,
+  type StoryFormat,
+  THEME_FONTS,
   type WeeklyPromptView,
 } from '@ep/contracts'
 import { type Edit, setHelper } from '@ep/contracts/story-edit'
@@ -62,12 +67,170 @@ export function RulesPanel() {
       )}
       <WordList kind="must" />
       <WordList kind="banned" />
+      <OpenUgcSettings />
       <WeeklyPromptRule />
       <PartEditor />
       <OldLiesEditor />
       {rules.judge === 'ai' && <CastRules />}
       <WithFriends />
     </>
+  )
+}
+
+/** Open UGC discovery format, tags, box/HUD theme, and asymmetric multiplayer roleBriefs. */
+function OpenUgcSettings() {
+  const { story, edit } = useStudioContext()
+  const { t } = useTranslation('studio')
+  const theme = story.theme ?? {
+    boxStyle: 'showtime' as const,
+    font: 'display' as const,
+    hudStyle: 'podium' as const,
+  }
+  const roleBriefs = story.roleBriefs ?? []
+
+  return (
+    <div className="flex flex-col gap-3 rounded-card border-2 border-cream/15 bg-ink-soft p-3.5">
+      <strong className="font-display text-caption font-black text-marquee">
+        {t('openUgc.formatHeading')}
+      </strong>
+      <Picker
+        label={t('openUgc.formatLabel')}
+        value={story.format ?? ''}
+        options={[
+          { value: '', label: t('openUgc.formatNone') },
+          ...STORY_FORMATS.map((f) => ({ value: f, label: f })),
+        ]}
+        onPick={(next) =>
+          edit((current) => {
+            if (!next) {
+              const { format: _, ...rest } = current
+              return rest
+            }
+            return { ...current, format: next as StoryFormat }
+          })
+        }
+      />
+      <Labelled label={t('openUgc.tagsLabel')}>
+        <Input
+          value={(story.tags ?? []).join(', ')}
+          placeholder={t('openUgc.tagsPlaceholder')}
+          onChange={(e) => {
+            const tags = e.target.value
+              .split(',')
+              .map((s) => s.trim().slice(0, LIMITS.tag))
+              .filter(Boolean)
+              .slice(0, LIMITS.tags)
+            edit(
+              (current) => ({ ...current, tags: tags.length > 0 ? tags : undefined }),
+              'story-tags',
+            )
+          }}
+        />
+      </Labelled>
+
+      <strong className="mt-1 font-display text-caption font-black text-marquee">
+        {t('openUgc.themeHeading')}
+      </strong>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <Picker
+          label={t('openUgc.boxStyle')}
+          value={theme.boxStyle}
+          options={BOX_STYLES.map((v) => ({ value: v, label: v }))}
+          onPick={(boxStyle) => edit((cur) => ({ ...cur, theme: { ...theme, boxStyle } }))}
+        />
+        <Picker
+          label={t('openUgc.font')}
+          value={theme.font}
+          options={THEME_FONTS.map((v) => ({ value: v, label: v }))}
+          onPick={(font) => edit((cur) => ({ ...cur, theme: { ...theme, font } }))}
+        />
+        <Picker
+          label={t('openUgc.hudStyle')}
+          value={theme.hudStyle}
+          options={HUD_STYLES.map((v) => ({ value: v, label: v }))}
+          onPick={(hudStyle) => edit((cur) => ({ ...cur, theme: { ...theme, hudStyle } }))}
+        />
+      </div>
+
+      <strong className="mt-1 font-display text-caption font-black text-marquee">
+        {t('openUgc.rolesHeading')}
+      </strong>
+      {roleBriefs.map((brief) => (
+        <div
+          key={brief.seat}
+          className="flex flex-col gap-2 rounded-md border border-cream/15 bg-ink p-2.5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-display text-caption font-bold text-marquee">
+              {t('openUgc.seat', { seat: brief.seat })}
+            </span>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() =>
+                edit((cur) => ({
+                  ...cur,
+                  roleBriefs: (cur.roleBriefs ?? []).filter((b) => b.seat !== brief.seat),
+                }))
+              }
+            >
+              {t('openUgc.removeRole')}
+            </Button>
+          </div>
+          <Input
+            aria-label={t('openUgc.roleTitle')}
+            value={brief.title}
+            maxLength={60}
+            placeholder={t('openUgc.roleTitle')}
+            onChange={(e) =>
+              edit(
+                (cur) => ({
+                  ...cur,
+                  roleBriefs: (cur.roleBriefs ?? []).map((b) =>
+                    b.seat === brief.seat ? { ...b, title: e.target.value } : b,
+                  ),
+                }),
+                `role-${brief.seat}-title`,
+              )
+            }
+          />
+          <Input
+            aria-label={t('openUgc.roleSecret')}
+            value={brief.secret}
+            maxLength={220}
+            placeholder={t('openUgc.roleSecret')}
+            onChange={(e) =>
+              edit(
+                (cur) => ({
+                  ...cur,
+                  roleBriefs: (cur.roleBriefs ?? []).map((b) =>
+                    b.seat === brief.seat ? { ...b, secret: e.target.value } : b,
+                  ),
+                }),
+                `role-${brief.seat}-secret`,
+              )
+            }
+          />
+        </div>
+      ))}
+      <Button
+        size="sm"
+        variant="secondary"
+        disabled={roleBriefs.length >= 16}
+        onClick={() => {
+          const nextSeat = roleBriefs.reduce((max, b) => Math.max(max, b.seat), 0) + 1
+          edit((cur) => ({
+            ...cur,
+            roleBriefs: [
+              ...(cur.roleBriefs ?? []),
+              { seat: nextSeat, title: `Role ${nextSeat}`, secret: 'Secret mission' },
+            ],
+          }))
+        }}
+      >
+        {t('openUgc.addRole')}
+      </Button>
+    </div>
   )
 }
 

@@ -174,6 +174,45 @@ export const ActorVisual = z.discriminatedUnion('kind', [
 ])
 export type ActorVisual = z.infer<typeof ActorVisual>
 
+/** Default visual starter configs for each renderer kind (shared by Studio UI and MCP). */
+export const DEFAULT_ACTOR_VISUALS: Record<
+  ActorVisual['kind'],
+  (firstRigId?: string) => ActorVisual
+> = {
+  portrait: () => ({ kind: 'portrait', motion: 'classic', bounce: 1 }),
+  'stickman-2d': () => ({
+    kind: 'stickman-2d',
+    ink: '#111827',
+    accent: '#f5b82e',
+    lineWidth: 5,
+    headShape: 'circle',
+    accessory: 'none',
+    prop: 'none',
+    style: 'clean',
+    outfit: 'hoodie',
+    hair: 'spiky',
+    eyeStyle: 'cartoon',
+  }),
+  'pixel-2d': () => ({
+    kind: 'pixel-2d',
+    palette: ['#1e1b4b', '#facc15', '#38bdf8', '#f8fafc'],
+    archetype: 'hero',
+    prop: 'sword',
+  }),
+  'blocky-3d': () => ({
+    kind: 'blocky-3d',
+    colors: { head: '#fde68a', torso: '#3b82f6', arms: '#fde68a', legs: '#1e293b' },
+    face: 'classic',
+    hat: 'none',
+    prop: 'none',
+  }),
+  'custom-2d': (firstRigId) => ({
+    kind: 'custom-2d',
+    rigId: firstRigId ?? 'rig-1',
+    prop: 'none',
+  }),
+}
+
 /** Per-scene backdrop renderer: static image, procedural Canvas 2D layer, or declarative 3D Three.js stage. */
 export const StageVisual = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('backdrop') }).strict(),
