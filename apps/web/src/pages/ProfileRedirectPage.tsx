@@ -1,7 +1,7 @@
 import type { OwnCreator } from '@ep/contracts'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Redirect, useParams } from 'wouter'
+import { Link, Redirect, useLocation, useParams } from 'wouter'
 import { CreatorForm } from '../features/creators/CreatorForm.tsx'
 import { fetchOwnCreator } from '../features/creators/creatorsApi.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
@@ -77,6 +77,9 @@ export function MyProfilePage() {
 
 /** `/@:handle`: renders CreatorPage directly so the canonical `/@handle` URL stays cleanly in the address bar! */
 export function HandleProfilePage() {
-  const { handle } = useParams<{ handle: string }>()
-  return <CreatorPage handleParam={handle} />
+  const params = useParams<Record<string, string | undefined>>()
+  const [location] = useLocation()
+  const matched =
+    params.handle ?? params[0] ?? location.match(/^\/@([a-z0-9._-]+)\/?$/i)?.[1] ?? undefined
+  return <CreatorPage handleParam={matched} />
 }

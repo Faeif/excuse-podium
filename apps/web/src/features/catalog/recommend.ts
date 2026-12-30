@@ -4,7 +4,22 @@ import type { SoloSave } from '../solo/soloSave.ts'
 const EASY = 2
 const MAX_SEASON_PULL = 3
 const SEEN_STORAGE_KEY = 'ep:explore:seen'
+const SESSION_SEED_KEY = 'ep:explore:seed'
 const MAX_SEEN_IDS = 36
+
+/** Advance a browser-session seed on every page load / F5 so recommendations rotate deterministically. */
+export function nextSessionSeed(): number {
+  const fresh = (Math.floor(Date.now() / 1000) ^ Math.floor(Math.random() * 0xffff)) >>> 0
+  try {
+    const prev = Number(sessionStorage.getItem(SESSION_SEED_KEY) ?? '0')
+    const step = Math.max(1, (Math.floor(Math.random() * 7) + 1) | 0)
+    const seed = prev ? (prev + step) >>> 0 : fresh
+    sessionStorage.setItem(SESSION_SEED_KEY, String(seed))
+    return seed
+  } catch {
+    return fresh
+  }
+}
 
 /** Read story IDs already impressed at the top of Explore during this browser session. */
 export function readSessionSeen(): Set<string> {
@@ -87,7 +102,7 @@ export function stockShelf(
         Math.min(MAX_SEASON_PULL, seasonPlays.get(item.seasonId) ?? 0) / MAX_SEASON_PULL
       const moodPull = Math.min(3, moodPlays.get(item.mood) ?? 0) / 3
       const stylePull = Math.min(3, stylePlays.get(item.visualStyle ?? 'portrait') ?? 0) / 3
-      const newcomerEase = isNewcomer && item.difficulty <= EASY ? 0.55 : 0
+      const newcomerEase = isNewcomer && item.difficulty <= EASY ? 0.65 : 0
       const affinity = Math.min(
         1,
         seasonPull * 0.55 + moodPull * 0.25 + stylePull * 0.2 + newcomerEase,
@@ -101,10 +116,10 @@ export function stockShelf(
         (item.episodeNumber / maxEp) * 0.75 + (item.flagship ? 0.25 : 0),
       )
       const explore = seededRandom(seed, item.episodeNumber)
-      const seenPenalty = seenIds.has(item.id) ? 0.35 : 0
+      const seenPenalty = seenIds.has(item.id) ? 0.65 : 0
 
       const score =
-        0.35 * affinity + 0.25 * bayesianQuality + 0.2 * freshness + 0.2 * explore - seenPenalty
+        0.3 * affinity + 0.2 * bayesianQuality + 0.15 * freshness + 0.35 * explore - seenPenalty
       return { item, score }
     })
     .sort((a, b) => b.score - a.score)

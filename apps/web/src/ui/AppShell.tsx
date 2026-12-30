@@ -27,7 +27,6 @@ export const InsideAppShell = createContext(false)
 
 const NAV_ITEMS = [
   { href: '/episodes', labelKey: 'nav.episodes' },
-  { href: '/feed', labelKey: 'social.nav.feed' },
   { href: '/create', labelKey: 'nav.create' },
   { href: '/settings', labelKey: 'nav.settings' },
 ] as const
@@ -306,13 +305,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                           className="rounded-lg px-3 py-2 font-display text-caption font-bold text-cream hover:bg-marquee hover:text-ink"
                         >
                           {t('social.nav.myProfile')}
-                        </Link>
-                        <Link
-                          href="/feed"
-                          onClick={() => setUserMenuOpen(false)}
-                          className="rounded-lg px-3 py-2 font-display text-caption font-bold text-cream hover:bg-cream/10"
-                        >
-                          {t('social.nav.feed')}
                         </Link>
                         <Link
                           href="/episodes/mine"
