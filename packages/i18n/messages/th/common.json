@@ -387,7 +387,20 @@
       "presetGroup": "วงเพื่อน (3–6 คน)",
       "presetGroupHint": "ทุกคนขึ้นแถบนจอตัวเอง",
       "presetBig": "ปาร์ตี้จอใหญ่ (3–20+ คน)",
-      "presetBigHint": "ขึ้นทีวี/โปรเจกเตอร์ · มีลูกขุนป่วน"
+      "presetBigHint": "ขึ้นทีวี/โปรเจกเตอร์ · มีลูกขุนป่วน",
+      "tabParty": "ฉากปาร์ตี้",
+      "tabUnchained": "โลก 2.5D/3D",
+      "tabAll": "ทั้งหมด",
+      "searchStagesPlaceholder": "ค้นหาจากทั้งหมด 112 ด่าน...",
+      "tutorialButton": "วิธีเล่น (30 วิ)",
+      "tutorialHeading": "เล่นกับเพื่อนใน 3 ขั้นตอน",
+      "tutorialStep1Title": "เปิดห้อง & สแกน QR",
+      "tutorialStep1Body": "เลือกด่านจากทั้ง 112 เรื่อง กดเปิดห้อง แล้วส่งโค้ดหรือ QR ให้เพื่อนเข้าผ่านมือถือได้ทันที",
+      "tutorialStep2Title": "รับบท & โยนการ์ดป่วน",
+      "tutorialStep2Body": "เพื่อนสามารถโยนคำต้องห้าม/คำบังคับป่วนคุณ ส่วนโหมดแยกสอบคู่หูต้องเตี๊ยมคำให้การให้ตรงกัน",
+      "tutorialStep3Title": "กรรมการ AI + โหวตตัดสิน",
+      "tutorialStep3Body": "กรรมการ AI จับพิรุธคำให้การแบบเรียลไทม์ พร้อมคะแนนโหวตจากเพื่อนเพื่อหาผู้รอดตัวจริง",
+      "tutorialGotIt": "เข้าใจแล้ว ลุยเลย!"
     },
     "hostRoom": {
       "roomBadge": "ห้อง {{code}}",
@@ -546,7 +559,54 @@
       "hostPartyCta": "เปิดห้องเล่นกับเพื่อน →",
       "yourRole": "คุณรับบทเป็น",
       "chatNow": "ทักแชตเลย",
-      "openingChat": "กำลังเปิดแชต..."
+      "openingChat": "กำลังเปิดแชต...",
+      "filter": {
+        "button": "ตัวกรอง",
+        "title": "กรองด่านแบบละเอียด",
+        "clear": "ล้างตัวกรอง",
+        "resultsHeading": "ด่านที่ตรงกับตัวกรอง",
+        "styleLabel": "สไตล์ภาพ",
+        "formatLabel": "รูปแบบเกม",
+        "diffLabel": "ความยาก",
+        "lenLabel": "ความยาว",
+        "playLabel": "โหมดเล่น",
+        "style": {
+          "all": "ทั้งหมด",
+          "illustrated": "2D ภาพวาด",
+          "stickman": "Stickman 2D",
+          "pixel": "Pixel",
+          "3d": "3D / Voxel",
+          "living": "Living / Model 3D"
+        },
+        "format": {
+          "all": "ทั้งหมด",
+          "anime-vn": "อนิเมะ / นิยายภาพ",
+          "webtoon": "เว็บตูน",
+          "chat-rp": "แชตสวมบทบาท",
+          "viral-shorts": "คลิปสั้นไวรัล",
+          "rpg-battle": "RPG / ผจญภัย",
+          "learning-lab": "การเรียนรู้",
+          "mystery-escape": "สืบสวน / หนีห้อง",
+          "party-social": "ปาร์ตี้ / วงเพื่อน"
+        },
+        "diff": {
+          "all": "ทั้งหมด",
+          "easy": "ชิล (1–2)",
+          "mid": "กำลังดี (3)",
+          "hard": "โหด (4–5)"
+        },
+        "len": {
+          "all": "ทั้งหมด",
+          "short": "สั้น (≤4 นาที)",
+          "mid": "กลาง (5–8 นาที)",
+          "long": "ยาว (9+ นาที)"
+        },
+        "play": {
+          "all": "ทั้งหมด",
+          "solo": "เล่นเดี่ยว",
+          "multi": "เล่นกับเพื่อนได้"
+        }
+      }
     }
   },
   "story": {

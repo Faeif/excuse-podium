@@ -140,35 +140,42 @@ export function GenreRail({
 
       {/* Desktop 4-group minimine-inspired Sidebar */}
       <div className="hidden lg:flex lg:flex-col lg:gap-4">
-        {/* 1. Daily Check-in Mini-Card */}
+        {/* 1. Daily Check-in Mini-Card (collapses to a sleek 1-line streak pill after claiming) */}
         {signedIn && wallet ? (
-          <button
-            type="button"
-            disabled={!wallet.canClaimDaily || isClaimingDaily}
-            onClick={() => void onCheckin()}
-            className={`group flex flex-col gap-1 rounded-card border-2 px-3.5 py-3 text-left transition-colors focus-visible:outline-3 focus-visible:outline-cream ${
-              wallet.canClaimDaily
-                ? 'cursor-pointer border-marquee/70 bg-ink-soft hover:border-marquee'
-                : 'border-cream/15 bg-ink-soft/60'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-display text-caption font-black text-marquee">
-                <IconCoin size={14} />
-                {t('pages.explore.checkinTitle')}
+          wallet.canClaimDaily || checkinToast ? (
+            <button
+              type="button"
+              disabled={!wallet.canClaimDaily || isClaimingDaily}
+              onClick={() => void onCheckin()}
+              className="group flex cursor-pointer flex-col gap-1 rounded-card border-2 border-marquee/70 bg-ink-soft px-3.5 py-3 text-left transition-colors hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-display text-caption font-black text-marquee">
+                  <IconCoin size={14} />
+                  {t('pages.explore.checkinTitle')}
+                </span>
+                <span className="font-mono text-caption font-bold text-cream tabular-nums">
+                  {wallet.totalBalance}
+                </span>
+              </div>
+              <p className="font-display text-label font-bold text-cream">
+                {checkinToast ?? t('pages.explore.checkinClaim')}
+              </p>
+              <p className="text-caption text-cream-dim">{t('pages.explore.checkinStreakHint')}</p>
+            </button>
+          ) : (
+            <div className="flex items-center justify-between gap-2 rounded-pill border border-cream/15 bg-ink-soft/60 px-3 py-2 text-caption">
+              <span className="inline-flex min-w-0 items-center gap-1.5 truncate font-display font-bold text-saved">
+                <IconCoin size={13} className="shrink-0" />
+                <span className="truncate">
+                  {t('pages.explore.checkinDone', { count: wallet.checkinStreak })}
+                </span>
               </span>
-              <span className="font-mono text-caption font-bold text-cream tabular-nums">
+              <span className="shrink-0 font-mono font-bold text-cream tabular-nums">
                 {wallet.totalBalance}
               </span>
             </div>
-            <p className="font-display text-label font-bold text-cream">
-              {checkinToast ??
-                (wallet.canClaimDaily
-                  ? t('pages.explore.checkinClaim')
-                  : t('pages.explore.checkinDone', { count: wallet.checkinStreak }))}
-            </p>
-            <p className="text-caption text-cream-dim">{t('pages.explore.checkinStreakHint')}</p>
-          </button>
+          )
         ) : (
           <Link
             href="/inbox"

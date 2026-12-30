@@ -59,22 +59,24 @@ export function useNear(onNear: () => void, isOn: boolean, length = 0) {
   return element
 }
 
-/** Shows a long list a stretch at a time while somebody scrolls. */
+/** Shows a long list smoothly as somebody scrolls, without pausing behind a "Show more" wall. */
 export function useGrowingList(total: number) {
-  const [shown, setShown] = useState(shownBefore)
-  const [until, setUntil] = useState(() => Math.max(BY_ITSELF, shownBefore()))
-  const grow = useCallback(() => setShown((count) => count + STEP), [])
+  const [shown, setShown] = useState(() => Math.min(total || STEP, Math.max(STEP, shownBefore())))
+  const grow = useCallback(() => setShown((count) => Math.min(total, count + STEP)), [total])
+  useEffect(() => {
+    setShown((count) => {
+      if (total <= STEP) return total
+      return Math.min(total, Math.max(STEP, count))
+    })
+  }, [total])
   useEffect(() => keepNumber('shown', shown), [shown])
   const isMore = shown < total
-  const end = useNear(grow, isMore && shown < until, shown)
+  const end = useNear(grow, isMore, shown)
   return {
     shown,
     end,
     left: Math.max(0, total - shown),
-    asks: isMore && shown >= until,
-    goOn: () => {
-      setUntil(shown + BY_ITSELF)
-      grow()
-    },
+    asks: false,
+    goOn: grow,
   }
 }

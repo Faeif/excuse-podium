@@ -12,6 +12,8 @@ import { MyStories } from '../features/studio/MyStories.tsx'
 import { readLocalDraft } from '../features/studio/unsavedDraft.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
+import { ActorAvatar } from '../stage/renderers/ActorAvatar.tsx'
+import { plateForStagePreset } from '../stage/renderers/stagePlates.ts'
 import { Input } from '../ui/Field.tsx'
 import { Button, StageFrame, Sticker } from '../ui/index.ts'
 
@@ -118,12 +120,16 @@ function CopyShelf() {
       title: text.title,
       backdrop: spec.backdrop as string,
       lead: undefined as string | undefined,
+      actorPreview: undefined,
+      stagePreset: undefined,
     })),
     ...(catalog.catalog ? catalog.catalog.items : []).map((item) => ({
       id: item.id,
       title: pickLocale(i18n.language, item.titleTh, item.titleEn),
       backdrop: item.primaryBackdropId as string,
       lead: item.leadAssetId as string | undefined,
+      actorPreview: item.actorPreview,
+      stagePreset: item.stagePreset,
     })),
   ].filter(({ title }) => title.toLowerCase().includes(search.trim().toLowerCase()))
   const shown = isOpen || search ? items : items.slice(0, SHOWN_AT_FIRST)
@@ -147,34 +153,50 @@ function CopyShelf() {
       </div>
       {catalog.status === 'error' && <p role="alert">{t('start.copyFailed')}</p>}
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {shown.map(({ id, title, backdrop, lead }) => (
-          <li key={id}>
-            <Link
-              href={`/create/new?from=${id}`}
-              className="relative isolate flex aspect-video flex-col justify-end overflow-hidden rounded-md border-3 border-ink-soft p-2 hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
-            >
-              {hasAsset(backdrop) && (
-                <img
-                  src={assetUrl(backdrop, 512)}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 -z-10 size-full object-cover brightness-60"
-                />
-              )}
-              {lead && hasAsset(lead) && (
-                <img
-                  src={assetUrl(lead, 256)}
-                  alt=""
-                  loading="lazy"
-                  className="absolute right-0 bottom-0 -z-10 h-[90%] object-contain"
-                />
-              )}
-              <span className="line-clamp-2 font-display text-label font-black text-cream text-shadow-lg">
-                {keepThaiWords(title)}
-              </span>
-            </Link>
-          </li>
-        ))}
+        {shown.map(({ id, title, backdrop, lead, actorPreview, stagePreset }) => {
+          const plate = plateForStagePreset(stagePreset)
+          const bg = plate ?? (hasAsset(backdrop) ? backdrop : undefined)
+          const hasProcedural = Boolean(actorPreview && actorPreview.kind !== 'portrait')
+          return (
+            <li key={id}>
+              <Link
+                href={`/create/new?from=${id}`}
+                className="relative isolate flex aspect-video flex-col justify-end overflow-hidden rounded-md border-3 border-ink-soft bg-ink-soft p-2 hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
+              >
+                {bg && (
+                  <img
+                    src={assetUrl(bg, 512)}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 -z-10 size-full object-cover brightness-65"
+                  />
+                )}
+                {hasProcedural ? (
+                  <ActorAvatar
+                    visual={actorPreview}
+                    portrait={lead}
+                    alt=""
+                    pose="neutral"
+                    className="pointer-events-none absolute right-1 bottom-0 -z-10 h-[92%] w-1/2 object-contain object-bottom"
+                  />
+                ) : (
+                  lead &&
+                  hasAsset(lead) && (
+                    <img
+                      src={assetUrl(lead, 256)}
+                      alt=""
+                      loading="lazy"
+                      className="absolute right-0 bottom-0 -z-10 h-[90%] object-contain"
+                    />
+                  )
+                )}
+                <span className="line-clamp-2 font-display text-label font-black text-cream text-shadow-lg">
+                  {keepThaiWords(title)}
+                </span>
+              </Link>
+            </li>
+          )
+        })}
       </ul>
       {shown.length < items.length && (
         <Button variant="secondary" className="self-center" onClick={() => setIsOpen(true)}>

@@ -223,3 +223,95 @@ export function IconDots(props: IconProps) {
     </Base>
   )
 }
+
+export function IconFilter(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 6h16M7 12h10M10 18h4" />
+    </Base>
+  )
+}
+
+export function IconShuffle(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M16 4h4v4M4 20 20 4M16 20h4v-4M4 4l5.5 5.5M14.5 14.5 20 20" />
+    </Base>
+  )
+}
+
+export function IconHelp(props: IconProps) {
+  return (
+    <Base {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2-2.5 3.5" />
+      <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none" />
+    </Base>
+  )
+}
+
+export function IconBell(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M6 9a6 6 0 1 1 12 0c0 4.5 2 6 2 6H4s2-1.5 2-6" />
+      <path d="M10 19a2 2 0 0 0 4 0" />
+    </Base>
+  )
+}
+
+export function IconHeart(props: IconProps & { filled?: boolean }) {
+  const { filled = false, ...rest } = props
+  return (
+    <Base {...rest}>
+      <path
+        d="M12 20.3s-7-4.5-8.7-8.7A5.1 5.1 0 0 1 12 6.7a5.1 5.1 0 0 1 8.7 4.9c-1.7 4.2-8.7 8.7-8.7 8.7Z"
+        fill={filled ? 'currentColor' : 'none'}
+      />
+    </Base>
+  )
+}
+
+export function IconDice(props: IconProps) {
+  return (
+    <Base {...props}>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="9" r="1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+      <circle cx="9" cy="15" r="1" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="15" r="1" fill="currentColor" stroke="none" />
+    </Base>
+  )
+}
+
+export function IconX(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </Base>
+  )
+}
+
+export function IconBolt(props: IconProps) {
+  return (
+    <Base {...props}>
+      <polygon points="13 2.5 4.5 13.5 11.5 13.5 10.5 21.5 19.5 10.5 12.5 10.5 13 2.5" />
+    </Base>
+  )
+}
+
+export function IconCheck(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </Base>
+  )
+}
+
+export function IconArrowDown(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" />
+    </Base>
+  )
+}
