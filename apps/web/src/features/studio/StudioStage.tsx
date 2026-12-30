@@ -1,4 +1,4 @@
-import { sceneSoundOf } from '@ep/assets'
+import { assetUrl, sceneSoundOf } from '@ep/assets'
 import type { Staging } from '@ep/contracts'
 import { patchEnding, patchScene } from '@ep/contracts/story-edit'
 import { useCallback, useMemo, useRef, useState } from 'react'
@@ -10,8 +10,10 @@ import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
 import { useMoves } from '../../stage/effects/useMoves.ts'
 import { HeldUp } from '../../stage/HeldUp.tsx'
 import { PlacePicture } from '../../stage/PlacePicture.tsx'
+import { plateForStagePreset } from '../../stage/renderers/stagePlates.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import type { OnStage } from '../../stage/standing.ts'
+import { LazyThreeStage } from '../../stage/three/LazyThreeStage.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { usePreferences } from '../settings/preferencesStore.ts'
@@ -89,6 +91,18 @@ export function StudioStage() {
   const speaker = spot.tab === 'cast' ? member.id : (line?.who ?? null)
   const name = story.cast.find(({ id }) => id === line?.who)?.name
   const turn = (step: number) => goTo({ tab: isEnding ? 'endings' : 'scenes', line: at + step })
+  const stage3dVisual =
+    !isEnding && scene.stageVisual?.kind === 'stage-3d' ? scene.stageVisual : undefined
+  const presetPlate = plateForStagePreset(stage3dVisual?.preset)
+  const threeActors = shown.flatMap(({ id }) => {
+    const known = story.cast.find((one) => one.id === id)
+    if (known?.visual?.kind !== 'blocky-3d') return []
+    const pose = poses[id] ?? ((id === line?.who && line.pose) || 'neutral')
+    return [
+      { id, name: known.name, config: known.visual, pose, isSpeaking: isPlaying && id === speaker },
+    ]
+  })
+  const showThreeStage = Boolean(stage3dVisual && (!presetPlate || threeActors.length > 0))
   return (
     <>
       <section
@@ -96,15 +110,33 @@ export function StudioStage() {
         aria-label={t('stage.label')}
         className={`relative isolate flex min-h-0 flex-1 flex-col justify-end overflow-hidden bg-ink ${spot.asPhone ? 'lg:aspect-[9/16] lg:self-center lg:rounded-card lg:border-3 lg:border-cream/30' : ''}`}
       >
-        {isDrawn(backdrop) && (
+        {showThreeStage && stage3dVisual ? (
           <div data-stage="view" className="@container-size absolute inset-0 -z-20">
-            <PlacePicture
-              key={backdrop}
-              backdrop={backdrop}
-              things={things}
-              sizes="(min-width: 1024px) 60vw, 150vh"
+            <LazyThreeStage
+              stageVisual={stage3dVisual}
+              actors={threeActors.map((actor, slotIndex) => ({
+                ...actor,
+                slotIndex,
+                slotCount: threeActors.length,
+              }))}
+              className="size-full"
             />
           </div>
+        ) : presetPlate ? (
+          <div data-stage="view" className="@container-size absolute inset-0 -z-20">
+            <img src={assetUrl(presetPlate, 1024)} alt="" className="size-full object-cover" />
+          </div>
+        ) : (
+          isDrawn(backdrop) && (
+            <div data-stage="view" className="@container-size absolute inset-0 -z-20">
+              <PlacePicture
+                key={backdrop}
+                backdrop={backdrop}
+                things={things}
+                sizes="(min-width: 1024px) 60vw, 150vh"
+              />
+            </div>
+          )
         )}
         <Air place={sceneSoundOf(backdrop)} mood={mood} />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-ink/90 to-transparent" />
@@ -116,9 +148,25 @@ export function StudioStage() {
             actors={shown.flatMap(({ id, spot }) => {
               const known = story.cast.find((one) => one.id === id)
               if (!known) return []
+              if (showThreeStage && known.visual?.kind === 'blocky-3d') {
+                return []
+              }
               const pose = poses[id] ?? ((id === line?.who && line.pose) || 'neutral')
               const asset = known.portrait.replace(/\.neutral$/, '')
-              return { id, name: known.name, asset, pose, isPlaced: isPlaced(id), spot }
+              const customRig =
+                known.visual?.kind === 'custom-2d'
+                  ? story.rigs?.find((r) => r.id === (known.visual as { rigId: string }).rigId)
+                  : undefined
+              return {
+                id,
+                name: known.name,
+                asset,
+                visual: known.visual,
+                customRig,
+                pose,
+                isPlaced: isPlaced(id),
+                spot,
+              }
             })}
             speakerId={speaker}
             isNarrow={spot.asPhone}

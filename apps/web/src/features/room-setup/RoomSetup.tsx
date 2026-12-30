@@ -20,6 +20,7 @@ import { stagesIn, stageViewFor } from '../../content.ts'
 import { useSession } from '../../lib/auth-client.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { DoorSettings } from '../apart/DoorSettings.tsx'
+import { useCatalog } from '../catalog/useCatalog.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import { FlowEditor } from './FlowEditor.tsx'
 import { defaultFlow, defaultTurnOrder } from './flow.ts'
@@ -315,11 +316,14 @@ export function RoomSetup({
     }
   }
 
+  const { catalog } = useCatalog()
+  const catalogItems = catalog?.items ?? []
   const createdStage =
     createdEpisode && stageViewFor({ stageId: initialStage, customEpisode: createdEpisode, locale })
   const stages = stagesIn(i18n.language)
   const options = createdStage ? [createdStage, ...stages] : stages
   const stage = options.find(({ spec }) => spec.id === stageId)
+  const selectedCatalogItem = stage ? undefined : catalogItems.find((item) => item.id === stageId)
 
   return (
     <div className="@container">
@@ -328,10 +332,13 @@ export function RoomSetup({
         className="grid gap-5 pb-6 @min-[52rem]:grid-cols-[1.6fr_1fr] @min-[52rem]:grid-rows-[auto_1fr] @min-[52rem]:gap-x-8"
       >
         <div className="flex min-w-0 flex-col gap-5 @min-[52rem]:col-start-2">
-          {stage && <StagePoster stage={stage} />}
+          {(stage || selectedCatalogItem) && (
+            <StagePoster stage={stage} catalogItem={selectedCatalogItem} />
+          )}
           {!stageFixed && (
             <StageThumbnails
               options={options}
+              catalogItems={catalogItems}
               selected={stageId}
               onSelect={(nextStage) => {
                 setStage(nextStage)

@@ -25,8 +25,9 @@ export function shelvesOf(
   { items, seasons }: CatalogListResponse,
   saveOf: (id: string) => SoloSave,
   seed: number,
+  seenIds?: ReadonlySet<string>,
 ): Shelves {
-  const { unfinished, fresh } = stockShelf(items, saveOf, seed)
+  const { unfinished, fresh } = stockShelf(items, saveOf, seed, seenIds)
   const known = new Set([...unfinished, ...fresh])
   const finished = items.filter((item) => !known.has(item))
   const isOpen = (item: CatalogSummaryItem) =>

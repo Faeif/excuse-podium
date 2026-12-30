@@ -4,11 +4,12 @@ import {
   StoryMood,
   UNCHAINED_SEASON_ID,
 } from '@ep/contracts'
-import { useDeferredValue, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { CaseShelf } from '../features/cases/CaseShelf.tsx'
+import { readSessionSeen, recordSessionSeen } from '../features/catalog/recommend.ts'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { MadeShelf } from '../features/community/MadeShelf.tsx'
 import { FollowedShelf } from '../features/creators/FollowedShelf.tsx'
@@ -19,6 +20,13 @@ import {
   MoodPicker,
   useCharacterName,
 } from '../features/explore/choices.tsx'
+import {
+  applyExploreFilters,
+  countActiveFilters,
+  type ExploreFilters,
+  FilterBar,
+  readExploreFilters,
+} from '../features/explore/FilterBar.tsx'
 import { FOR_YOU, GenreRail, genrePath, WITH_FRIENDS } from '../features/explore/GenreRail.tsx'
 import { CreatorsShelf, PopularShelf } from '../features/explore/PeopleShelves.tsx'
 import { LaterShelf, Shelf } from '../features/explore/Shelf.tsx'
@@ -31,27 +39,66 @@ import { useKeepPlace } from '../features/explore/useGrowingList.ts'
 import { readSoloSave } from '../features/solo/soloSave.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { Bone, PosterBones } from '../ui/Bones.tsx'
-import { IconSearch, IconSpark } from '../ui/ExploreIcons.tsx'
+import { IconFilter, IconSearch, IconSpark } from '../ui/ExploreIcons.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
-const DAY_MS = 24 * 60 * 60_000
+const SESSION_SEED_KEY = 'ep:explore:seed'
+
+function nextSessionSeed(): number {
+  const fresh = Math.floor(Date.now() / 1000) ^ Math.floor(Math.random() * 0xffff)
+  try {
+    const prev = Number(sessionStorage.getItem(SESSION_SEED_KEY) ?? '0')
+    const seed = prev ? prev + 1 : fresh
+    sessionStorage.setItem(SESSION_SEED_KEY, String(seed))
+    return seed
+  } catch {
+    return fresh
+  }
+}
 
 /** Where somebody finds something to play. */
 export function EpisodesPage() {
   const { t } = useTranslation()
   const { catalog, status, retry } = useCatalog()
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const genre = params.get('genre') ?? FOR_YOU
   const wanted = params.get('q') ?? ''
   const mood = StoryMood.safeParse(params.get('mood')).data
   const face = params.get('with')
+  const filters = useMemo(() => readExploreFilters(params), [params])
+  const activeFilterCount = countActiveFilters(filters)
+  const [filtersOpen, setFiltersOpen] = useState(activeFilterCount > 0)
+
   // Defer heavy poster-grid swaps so clicking a genre pill or typing search responds in <16ms.
   const deferredGenre = useDeferredValue(genre)
   const deferredWanted = useDeferredValue(wanted)
   const deferredMood = useDeferredValue(mood)
   const deferredFace = useDeferredValue(face)
-  const isFront = genre === FOR_YOU && !wanted && !face
+  const deferredFilters = useDeferredValue(filters)
+  const hasFilters = countActiveFilters(deferredFilters) > 0
+  const isFront = genre === FOR_YOU && !wanted && !face && activeFilterCount === 0
   useKeepPlace(catalog !== null)
+
+  const updateFilters = (patch: Partial<ExploreFilters>) => {
+    const next = new URLSearchParams(params)
+    for (const [key, val] of Object.entries(patch)) {
+      if (!val || val === 'all') next.delete(key)
+      else next.set(key, val)
+    }
+    setParams(next, { replace: true })
+  }
+
+  const clearFilters = () => {
+    const next = new URLSearchParams(params)
+    for (const key of ['style', 'format', 'diff', 'len', 'play']) next.delete(key)
+    setParams(next, { replace: true })
+  }
+
+  const filteredCount = useMemo(() => {
+    if (!catalog) return 0
+    return applyExploreFilters(catalog.items, filters).length
+  }, [catalog, filters])
+
   return (
     <StageFrame wide>
       <h1 className="sr-only">{t('pages.episodes.heading')}</h1>
@@ -59,7 +106,20 @@ export function EpisodesPage() {
         <GenreRail catalog={catalog} chosen={wanted ? '' : genre} />
         <div className="flex min-w-0 flex-col gap-8 max-sm:gap-6">
           <div className="flex min-w-0 flex-col gap-3">
-            <TopBar wanted={wanted} />
+            <TopBar
+              wanted={wanted}
+              filtersOpen={filtersOpen}
+              activeFilterCount={activeFilterCount}
+              onToggleFilters={() => setFiltersOpen((open) => !open)}
+            />
+            {filtersOpen && (
+              <FilterBar
+                filters={filters}
+                onChange={updateFilters}
+                onClear={clearFilters}
+                resultCount={filteredCount}
+              />
+            )}
             {isFront && <MoodPicker chosen={mood} />}
           </div>
           {status === 'loading' && <ExploreBones />}
@@ -69,7 +129,7 @@ export function EpisodesPage() {
               <Button onClick={retry}>{t('retry', { ns: 'solo' })}</Button>
             </div>
           )}
-          {deferredGenre === WITH_FRIENDS && !deferredWanted ? (
+          {deferredGenre === WITH_FRIENDS && !deferredWanted && !hasFilters ? (
             <FriendsHub catalog={catalog} />
           ) : (
             catalog && (
@@ -79,6 +139,7 @@ export function EpisodesPage() {
                 wanted={deferredWanted}
                 mood={deferredMood}
                 face={deferredFace}
+                filters={deferredFilters}
               />
             )
           )}
@@ -95,7 +156,17 @@ export function EpisodesPage() {
   )
 }
 
-function TopBar({ wanted }: { wanted: string }) {
+function TopBar({
+  wanted,
+  filtersOpen,
+  activeFilterCount,
+  onToggleFilters,
+}: {
+  wanted: string
+  filtersOpen: boolean
+  activeFilterCount: number
+  onToggleFilters: () => void
+}) {
   const { t } = useTranslation()
   const [, navigate] = useLocation()
   const look = (text: string) =>
@@ -103,7 +174,7 @@ function TopBar({ wanted }: { wanted: string }) {
       replace: wanted !== '',
     })
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2.5">
       <div className="relative min-w-0 flex-1">
         <IconSearch
           size={18}
@@ -119,12 +190,21 @@ function TopBar({ wanted }: { wanted: string }) {
           className="min-h-12 w-full min-w-0 rounded-pill border-2 border-cream/15 bg-ink-soft pr-5 pl-11 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
         />
       </div>
-      <Link
-        href="/room/new/setup?preset=duo"
-        className={`${buttonClass('secondary', 'sm')} shrink-0 max-sm:hidden`}
+      <Button
+        variant={filtersOpen || activeFilterCount > 0 ? 'primary' : 'secondary'}
+        size="sm"
+        aria-expanded={filtersOpen}
+        onClick={onToggleFilters}
+        className="min-h-12 shrink-0 gap-1.5 rounded-pill px-4"
       >
-        {t('pages.explore.duoQuick')}
-      </Link>
+        <IconFilter size={16} />
+        <span className="max-sm:hidden">{t('pages.explore.filter.button')}</span>
+        {activeFilterCount > 0 && (
+          <span className="inline-flex size-5 items-center justify-center rounded-pill bg-ink font-mono text-micro font-black text-marquee">
+            {activeFilterCount}
+          </span>
+        )}
+      </Button>
       <Link href="/create" className={`${buttonClass('primary', 'sm')} shrink-0 gap-1.5 lg:hidden`}>
         <IconSpark size={14} />
         {t('pages.explore.createShort')}
@@ -149,30 +229,58 @@ function Stories({
   wanted,
   mood,
   face,
+  filters,
 }: {
   catalog: CatalogListResponse
   genre: string
   wanted: string
   mood: StoryMood | undefined
   face: string | null
+  filters: ExploreFilters
 }) {
   const { t, i18n } = useTranslation()
   const nameOf = useCharacterName()
-  const [seed, setSeed] = useState(() => Math.floor(Date.now() / DAY_MS))
-  const shelves = useMemo(() => shelvesOf(catalog, readSoloSave, seed), [catalog, seed])
+  const [seed, setSeed] = useState(nextSessionSeed)
+  const [seenIds] = useState<ReadonlySet<string>>(readSessionSeen)
+  const shelves = useMemo(
+    () => shelvesOf(catalog, readSoloSave, seed, seenIds),
+    [catalog, seed, seenIds],
+  )
   const { seasons } = catalog
-  if (wanted) {
+  const activeFilters = countActiveFilters(filters)
+
+  useEffect(() => {
+    const shownAtTop = [
+      ...(shelves.pick ? [shelves.pick.id] : []),
+      ...shelves.forYou.slice(0, 5).map(({ id }) => id),
+    ]
+    recordSessionSeen(shownAtTop)
+  }, [shelves.pick, shelves.forYou])
+
+  if (wanted || activeFilters > 0) {
     const needle = wanted.trim().toLowerCase()
-    const found = shelves.all.filter(
-      ({ id, titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn }) => {
-        const { nameTh = '', nameEn = '' } = penNameOfStory(id) ?? {}
-        const texts = [titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn, nameTh, nameEn]
-        return texts.some((text) => text.toLowerCase().includes(needle))
-      },
-    )
-    return (
-      <StoryGrid title={t('pages.explore.found', { wanted })} items={found} seasons={seasons} />
-    )
+    const base = activeFilters > 0 ? applyExploreFilters(shelves.all, filters) : shelves.all
+    const found = needle
+      ? base.filter(({ id, titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn, tags }) => {
+          const { nameTh = '', nameEn = '' } = penNameOfStory(id) ?? {}
+          const texts = [
+            titleTh,
+            titleEn,
+            hookTh,
+            hookEn,
+            leadNameTh,
+            leadNameEn,
+            nameTh,
+            nameEn,
+            ...(tags ?? []),
+          ]
+          return texts.some((text) => text.toLowerCase().includes(needle))
+        })
+      : base
+    const title = wanted
+      ? t('pages.explore.found', { wanted })
+      : t('pages.explore.filter.resultsHeading')
+    return <StoryGrid title={title} items={found} seasons={seasons} />
   }
   if (face) {
     const found = shelves.all.filter(({ castAssetIds }) => castAssetIds.includes(face))

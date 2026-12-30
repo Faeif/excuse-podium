@@ -10,13 +10,16 @@ import { describe, expect, test } from 'vitest'
 import { loadAllCatalogEpisodes, loadScenarios } from './index.ts'
 import { playIds } from './plays.ts'
 import { copyWrittenStory } from './storyCopy.ts'
+import { listUnchainedWorldIds } from './unchainedWorlds.ts'
 
 const stages = loadScenarios().stages.map(({ spec }) => spec.id)
-const ids = [...stages, ...loadAllCatalogEpisodes().map(({ id }) => id)]
+const unchainedIds = listUnchainedWorldIds()
+const ids = [...stages, ...loadAllCatalogEpisodes().map(({ id }) => id), ...unchainedIds]
 
 describe('starting from a story that already exists', () => {
   test('covers all of them', () => {
-    expect(ids).toHaveLength(111)
+    expect(ids).toHaveLength(111 + unchainedIds.length)
+    expect(unchainedIds.length).toBeGreaterThanOrEqual(12)
     expect(playIds()).toHaveLength(105)
   })
 

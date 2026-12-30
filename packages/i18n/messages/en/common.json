@@ -387,7 +387,20 @@
       "presetGroup": "Friends (3–6)",
       "presetGroupHint": "Everyone plays on their own device",
       "presetBig": "Big screen party (3–20+)",
-      "presetBigHint": "TV / projector with live jury chaos"
+      "presetBigHint": "TV / projector with live jury chaos",
+      "tabParty": "Party",
+      "tabUnchained": "2.5D/3D Worlds",
+      "tabAll": "All",
+      "searchStagesPlaceholder": "Search all 112 episodes...",
+      "tutorialButton": "How to play (30s)",
+      "tutorialHeading": "Play with friends in 3 steps",
+      "tutorialStep1Title": "Open room & share QR",
+      "tutorialStep1Body": "Pick any of 112 episodes, launch the room, and let friends join from their phone via QR or room code.",
+      "tutorialStep2Title": "Roleplay & throw chaos cards",
+      "tutorialStep2Body": "Friends toss banned/must-say words to trip you up — or try Alibi Sync where partners must match stories.",
+      "tutorialStep3Title": "AI Judge + live vote",
+      "tutorialStep3Body": "The AI judge spots contradictions live while friends vote on who delivered the smoothest excuse.",
+      "tutorialGotIt": "Got it, let's play!"
     },
     "hostRoom": {
       "roomBadge": "Room {{code}}",
@@ -546,7 +559,54 @@
       "hostPartyCta": "Host Party Room →",
       "yourRole": "Your role",
       "chatNow": "Chat Now",
-      "openingChat": "Opening chat..."
+      "openingChat": "Opening chat...",
+      "filter": {
+        "button": "Filter",
+        "title": "Detailed filters",
+        "clear": "Clear filters",
+        "resultsHeading": "Matching stories",
+        "styleLabel": "Visual style",
+        "formatLabel": "Format",
+        "diffLabel": "Difficulty",
+        "lenLabel": "Length",
+        "playLabel": "Mode",
+        "style": {
+          "all": "All",
+          "illustrated": "2D Illustrated",
+          "stickman": "Stickman 2D",
+          "pixel": "Pixel",
+          "3d": "3D / Voxel",
+          "living": "Living / 3D Model"
+        },
+        "format": {
+          "all": "All",
+          "anime-vn": "Anime / VN",
+          "webtoon": "Webtoon",
+          "chat-rp": "Chat RP",
+          "viral-shorts": "Viral Shorts",
+          "rpg-battle": "RPG / Adventure",
+          "learning-lab": "Learning Lab",
+          "mystery-escape": "Mystery / Escape",
+          "party-social": "Party / Social"
+        },
+        "diff": {
+          "all": "All",
+          "easy": "Chill (1–2)",
+          "mid": "Balanced (3)",
+          "hard": "Hard (4–5)"
+        },
+        "len": {
+          "all": "All",
+          "short": "Short (≤4m)",
+          "mid": "Medium (5–8m)",
+          "long": "Long (9+m)"
+        },
+        "play": {
+          "all": "All",
+          "solo": "Solo",
+          "multi": "Multiplayer"
+        }
+      }
     }
   },
   "story": {
