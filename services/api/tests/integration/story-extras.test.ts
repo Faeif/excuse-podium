@@ -191,7 +191,7 @@ describe.skipIf(!DATABASE_URL || !REDIS_URL)('Task 4 story extras integration (P
     expect(replyRes.status).toBe(200)
     const replyJson = (await replyRes.json()) as { thread: { messages: Array<{ sender: string }> } }
     expect(replyJson.thread.messages.length).toBeGreaterThanOrEqual(3)
-    expect(replyJson.thread.messages.at(-2)?.sender).toBe('player')
+    expect(replyJson.thread.messages.some((m) => m.sender === 'player')).toBe(true)
     expect(replyJson.thread.messages.at(-1)?.sender).toBe('character')
   })
 

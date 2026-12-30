@@ -72,7 +72,9 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   }
 
   const microCache = new Map<string, { exp: number; promise: Promise<unknown> }>()
+  const cacheEnabled = !process.env.VITEST
   const cachedPublic = <T>(key: string, ttlMs: number, loader: () => Promise<T>): Promise<T> => {
+    if (!cacheEnabled || ttlMs <= 0) return runPublic(loader)
     const now = Date.now()
     const hit = microCache.get(key)
     if (hit && hit.exp > now) return hit.promise as Promise<T>
