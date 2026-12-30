@@ -5,6 +5,7 @@ import {
   PublicCatalogEpisode,
   UNCHAINED_SEASON_ID,
 } from '@ep/contracts'
+import { getCatalogSagaPublicEpisode, listCatalogSagaSummaries } from './sagas/index.ts'
 import { loadUnchainedWorlds, type UnchainedWorldEntry } from './unchainedWorlds.ts'
 
 export const UNCHAINED_SEASON_META: CatalogSeasonMeta = {
@@ -128,7 +129,7 @@ export function listUnchainedCatalogSummaries(filters?: {
   flagshipOnly?: boolean | undefined
 }): CatalogSummaryItem[] {
   if (filters?.seasonId && filters.seasonId !== UNCHAINED_SEASON_ID) return []
-  let items = loadUnchainedWorlds().map(entryToSummary)
+  let items = [...listCatalogSagaSummaries(), ...loadUnchainedWorlds().map(entryToSummary)]
   if (filters?.difficulty !== undefined) {
     items = items.filter((item) => item.difficulty === filters.difficulty)
   }
@@ -152,6 +153,8 @@ export function listUnchainedCatalogSummaries(filters?: {
 }
 
 export function getUnchainedPublicEpisode(id: string): PublicCatalogEpisode | null {
+  const sagaEpisode = getCatalogSagaPublicEpisode(id)
+  if (sagaEpisode) return sagaEpisode
   const entry = loadUnchainedWorlds().find((item) => item.id === id)
   if (!entry) return null
   const th = entry.stories.th

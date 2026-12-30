@@ -55,6 +55,8 @@ export const SKILL_IDS = [
   'spooky',
   'romance',
   'critique',
+  'light-novel-director',
+  'saga-world-architect',
 ] as const
 export const SkillId = z.enum(SKILL_IDS)
 export type SkillId = z.infer<typeof SkillId>

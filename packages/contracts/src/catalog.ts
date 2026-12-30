@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { ActorVisual, STAGE_3D_PRESETS } from './actorVisual.ts'
 import { StoryFormat, StoryMood } from './mood.ts'
 import { cleanSingleLineText } from './player.ts'
+import { SagaCoverTypography } from './saga.ts'
 import { AssetId, Slug } from './scenario.ts'
 import { BOX_STYLES } from './storyTheme.ts'
 
@@ -196,6 +197,9 @@ const CatalogVisualExtras = {
   boxStyle: z.enum(BOX_STYLES).optional(),
   format: StoryFormat.optional(),
   tags: z.array(cleanSingleLineText(1, 24)).max(6).optional(),
+  hasSaga: z.boolean().optional(),
+  eventNodeCount: z.number().int().min(1).max(90).optional(),
+  coverTypography: SagaCoverTypography.optional(),
 }
 
 export const PublicCatalogEpisode = CatalogEpisodeBase.extend({

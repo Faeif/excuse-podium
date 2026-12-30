@@ -92,7 +92,10 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
   const coverBackdrop =
     plateId ?? (hasAsset(episode.primaryBackdropId) ? episode.primaryBackdropId : undefined)
   const hasCustomCover = Boolean(episode.actorPreview && episode.actorPreview.kind !== 'portrait')
-  const cover = hasCustomCover ? (
+  const isFullPoster = episode.primaryBackdropId.startsWith('poster.')
+  const cover = isFullPoster ? (
+    <StoryCover backdrop={episode.primaryBackdropId} />
+  ) : hasCustomCover ? (
     <div className="relative isolate flex aspect-[3/4] items-end justify-center overflow-hidden rounded-card border-3 border-marquee bg-ink-soft shadow-offset-onair max-lg:aspect-[16/10] lg:sticky lg:top-24 lg:-rotate-1">
       {coverBackdrop && (
         <img

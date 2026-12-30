@@ -20,6 +20,7 @@ import { penNameById } from '../features/creators/penNames.ts'
 import { FollowButton } from '../features/creators/Toggles.tsx'
 import { useLoaded } from '../features/creators/useLoaded.ts'
 import { POSTER_GRID } from '../features/explore/StoryGrid.tsx'
+import { FrameClipsStrip } from '../features/saga/ClipPlayerModal.tsx'
 import { PostCard, PostComposer } from '../features/social/PostFeedWidgets.tsx'
 import { fetchCreatorByHandle, fetchPosts } from '../features/social/socialApi.ts'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
@@ -707,22 +708,21 @@ function ShortsTab({ creator }: { creator: Creator }) {
   const { t } = useTranslation()
   const shorts = creator.stories.filter((s) => (s.minutes ?? 6) <= 4)
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="font-display text-heading font-black text-cream">
-        {t('social.profile.shorts.heading')}
-      </h2>
-      {shorts.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-card border border-cream/10 bg-ink-soft/60 py-12 text-center">
-          <p className="text-lead text-cream-dim">{t('social.profile.shorts.empty')}</p>
+    <section className="flex flex-col gap-6">
+      <FrameClipsStrip creatorId={creator.id} hideWhenEmpty={shorts.length > 0} />
+      {shorts.length > 0 && (
+        <div className="flex flex-col gap-3">
+          <h2 className="font-display text-heading font-black text-cream">
+            {t('social.profile.shorts.heading')}
+          </h2>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {shorts.map((story) => (
+              <li key={story.slug}>
+                <MadeCard story={story} isPinned={story.slug === creator.pinned} />
+              </li>
+            ))}
+          </ul>
         </div>
-      ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {shorts.map((story) => (
-            <li key={story.slug}>
-              <MadeCard story={story} isPinned={story.slug === creator.pinned} />
-            </li>
-          ))}
-        </ul>
       )}
     </section>
   )

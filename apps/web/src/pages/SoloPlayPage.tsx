@@ -3,7 +3,11 @@ import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Redirect, useParams } from 'wouter'
+import { pickLocale } from '../components/StageLorePanels.tsx'
+import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
+import { SagaPlayStage } from '../features/saga/SagaPlayStage.tsx'
+import { fetchSagaSpec, type PublicSagaSpec } from '../features/saga/sagaApi.ts'
 import { Bag } from '../features/solo/Bag.tsx'
 import { startSoloWatch, syncSoloWatch, watchStreamUrl } from '../features/solo/extrasApi.ts'
 import { FlyingWords } from '../features/solo/FlyingWords.tsx'
@@ -34,6 +38,45 @@ import { Button, buttonClass, Pill, StageFrame } from '../ui/index.ts'
 
 export function SoloPlayPage() {
   const { id } = useParams<{ id: string }>()
+  const { i18n } = useTranslation()
+  const { catalog } = useCatalog()
+  const [sagaState, setSagaState] = useState<
+    { status: 'checking' } | { status: 'saga'; saga: PublicSagaSpec } | { status: 'classic' }
+  >({ status: 'checking' })
+
+  useEffect(() => {
+    let active = true
+    setSagaState({ status: 'checking' })
+    fetchSagaSpec(id)
+      .then((res) => {
+        if (!active) return
+        if (res?.saga) setSagaState({ status: 'saga', saga: res.saga })
+        else setSagaState({ status: 'classic' })
+      })
+      .catch(() => active && setSagaState({ status: 'classic' }))
+    return () => {
+      active = false
+    }
+  }, [id])
+
+  if (sagaState.status === 'checking') {
+    return <Curtain label="" isOpen={false} />
+  }
+  if (sagaState.status === 'saga') {
+    const item = catalog?.items.find((it) => it.id === id)
+    const title = item
+      ? pickLocale(i18n.language, item.titleTh, item.titleEn)
+      : (sagaState.saga.eventGraph.nodes[0]?.title ?? id)
+    return (
+      <SagaPlayStage
+        key={id}
+        storyId={id}
+        title={title}
+        saga={sagaState.saga}
+        home={storyPath(id)}
+      />
+    )
+  }
   return <SoloPlayer key={id} id={id} home={storyPath(id)} />
 }
 

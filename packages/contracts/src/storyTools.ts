@@ -20,6 +20,16 @@ import { readVoiceName } from './library.ts'
 import { OLD_LIE_LIMITS } from './oldLie.ts'
 import { OwnEffect } from './ownEffect.ts'
 import { picturesOnPhone } from './phone.ts'
+import {
+  SagaCastVoice,
+  SagaCoverTypography,
+  SagaEventCg,
+  SagaEventEdge,
+  SagaEventNode,
+  SagaLoreEntry,
+  type SagaSpec,
+  SagaWorldBible,
+} from './saga.ts'
 import { ActorRig, SANDBOX_LIMITS, SandboxWidget, totalStoryCodeBytes } from './sandboxWidget.ts'
 import { ClipName, STAGE_SOUNDS, STAGE_SPOTS, STAGING_LIMITS, Staging } from './staging.ts'
 import {
@@ -51,6 +61,7 @@ export const STORY_PARTS = [
   'effect',
   'rig',
   'widget',
+  'saga',
 ] as const
 export type StoryPart = (typeof STORY_PARTS)[number]
 /** One item of a story: what a change touched, or the only thing it may touch. */
@@ -106,6 +117,44 @@ const linesOf = (list: readonly { id: string; lines: StoryLine[] }[], id: string
 
 const lineOf = (story: CreatedStory, part: 'scene' | 'ending', id: string, line: number) =>
   linesOf(part === 'scene' ? story.scenes : story.endings, id)[line]
+
+const ensureSaga = (story: CreatedStory): SagaSpec =>
+  story.saga ?? {
+    worldBible: {
+      premise:
+        story.synopsis && story.synopsis.length >= 20
+          ? story.synopsis
+          : `${story.title || 'Untitled Saga'} — interactive branching anime saga.`,
+      rules: [],
+      toneTags: story.tags ?? [],
+      writingStyle: 'light-novel',
+      worldClock: { startTime: '16:14', startDayLabel: 'Day 1' },
+    },
+    castVoices: {},
+    lorebook: [],
+    eventGraph: {
+      startNodeId: 'p01-opening',
+      nodes: [
+        {
+          id: 'p01-opening',
+          kind: 'prologue',
+          act: 0,
+          title: story.title || 'Opening',
+          directorBrief: 'Open the saga with a vivid sensory hook and introduce the lead cast.',
+          exitCriteria: 'Player makes their opening commitment.',
+          minTurnsInNode: 1,
+          maxTurnsInNode: 4,
+          defaultBackdrop: story.scenes[0]?.backdrop ?? 'backdrop.game-show-stage',
+          timeOfDay: 'sunset',
+          defaultBgmMood: 'academy',
+          allowedCgIds: [],
+          featuredCastIds: [],
+        },
+      ],
+      edges: [],
+    },
+    eventCgs: [],
+  }
 
 /** Everything that can be done to a story from outside the studio's own panels. */
 export const STORY_TOOLS = {
@@ -458,6 +507,104 @@ export const STORY_TOOLS = {
       return stageLine(part, id, line, Object.keys(next).length > 0 ? next : undefined)(story)
     },
   }),
+  set_world_bible: tool({
+    description:
+      'Set the Saga World Bible (premise, hard world laws, toneTags, writingStyle, worldClock, personaConfig, optional coldOpenVideoUrl). Enables the live Streaming Creative Director for long-form anime/manhwa/novel sagas.',
+    input: SagaWorldBible,
+    target: () => ({ part: 'saga', id: 'world-bible' }),
+    run: (story, worldBible) => ({
+      ...story,
+      saga: { ...ensureSaga(story), worldBible },
+    }),
+  }),
+  upsert_cast_voice: tool({
+    description:
+      'Add or update a deep Saga Cast Voice Sheet (archetype, speechStyle, 1-4 sampleLines, hiddenMotive, expressionAssets, optional blinkAssetId).',
+    input: SagaCastVoice,
+    target: ({ id }) => ({ part: 'saga', id }),
+    run: (story, voice) => {
+      const saga = ensureSaga(story)
+      return {
+        ...story,
+        saga: { ...saga, castVoices: { ...saga.castVoices, [voice.id]: voice } },
+      }
+    },
+  }),
+  upsert_lore_entry: tool({
+    description:
+      'Add or update a keyword-triggered Saga Lorebook entry (injected only when keywords appear during play to save tokens).',
+    input: SagaLoreEntry,
+    target: ({ id }) => ({ part: 'saga', id }),
+    run: (story, entry) => {
+      const saga = ensureSaga(story)
+      return {
+        ...story,
+        saga: { ...saga, lorebook: put(saga.lorebook, entry) },
+      }
+    },
+  }),
+  upsert_event_node: tool({
+    description:
+      'Add or update a node in the Saga Event-Graph DAG (prologue, main, side, or ending) with secret directorBrief, exitCriteria, min/maxTurnsInNode, defaultBackdrop, timeOfDay, defaultBgmMood, allowedCgIds, and featuredCastIds.',
+    input: SagaEventNode.extend({ isStart: z.boolean().optional() }).strict(),
+    target: ({ id }) => ({ part: 'saga', id }),
+    run: (story, { isStart, ...node }) => {
+      const saga = ensureSaga(story)
+      return {
+        ...story,
+        saga: {
+          ...saga,
+          eventGraph: {
+            ...saga.eventGraph,
+            startNodeId: isStart ? node.id : saga.eventGraph.startNodeId,
+            nodes: put(saga.eventGraph.nodes, node),
+          },
+        },
+      }
+    },
+  }),
+  connect_event_edge: tool({
+    description:
+      'Connect two Event-Graph nodes (from -> to) with an optional conditionHint. Replaces existing edge with the same (from, to) pair.',
+    input: SagaEventEdge,
+    target: ({ from, to }) => ({ part: 'saga', id: `${from}--${to}` }),
+    run: (story, edge) => {
+      const saga = ensureSaga(story)
+      const filtered = saga.eventGraph.edges.filter(
+        (existing) => !(existing.from === edge.from && existing.to === edge.to),
+      )
+      return {
+        ...story,
+        saga: {
+          ...saga,
+          eventGraph: { ...saga.eventGraph, edges: [...filtered, edge] },
+        },
+      }
+    },
+  }),
+  register_event_cg: tool({
+    description:
+      'Bind an artwork assetId to a semantic Action Event CG tag (with caption, focalX/focalY, and cover/ambient-blur layout) for the Runtime Media Resolver.',
+    input: SagaEventCg,
+    target: ({ id }) => ({ part: 'saga', id }),
+    run: (story, cg) => {
+      const saga = ensureSaga(story)
+      return {
+        ...story,
+        saga: { ...saga, eventCgs: put(saga.eventCgs, cg) },
+      }
+    },
+  }),
+  set_manhwa_cover: tool({
+    description:
+      'Configure 2:3 Manhwa/Manga Cover Typography (preset, kicker, subtitle, badge) displayed on Explore cards and story headers.',
+    input: SagaCoverTypography,
+    target: () => ({ part: 'saga', id: 'cover-typography' }),
+    run: (story, coverTypography) => ({
+      ...story,
+      saga: { ...ensureSaga(story), coverTypography },
+    }),
+  }),
 } as const
 export type StoryToolName = keyof typeof STORY_TOOLS
 
@@ -473,6 +620,7 @@ const itemsOf = (story: CreatedStory, part: StoryPart): { id: string; name: stri
   if (part === 'thing') return thingsIn(story)
   if (part === 'item') return story.items ?? []
   if (part === 'ending') return story.endings.map(({ id, title }) => ({ id, name: title }))
+  if (part === 'saga') return [{ id: 'saga', name: story.title }]
   return [{ id: 'story', name: story.title }]
 }
 

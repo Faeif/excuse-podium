@@ -40,6 +40,7 @@ import { POSTER_GRID, StoryGrid } from '../features/explore/StoryGrid.tsx'
 import { type Shelves, shelvesOf } from '../features/explore/shelves.ts'
 import { TodaysPick } from '../features/explore/TodaysPick.tsx'
 import { useKeepPlace } from '../features/explore/useGrowingList.ts'
+import { FrameClipsStrip } from '../features/saga/ClipPlayerModal.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { Bone, PosterBones } from '../ui/Bones.tsx'
@@ -423,6 +424,7 @@ function ForYou({
           {cards(unchainedItems)}
         </Shelf>
       )}
+      <FrameClipsStrip />
       {unfinished.length > 0 && <Shelf title={t('pages.explore.goOn')}>{cards(unfinished)}</Shelf>}
       <FriendsShelf />
       <CaseShelf />
