@@ -1,9 +1,10 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import type { StoryPhone } from '@ep/contracts'
+import type { ActorVisual, StoryPhone } from '@ep/contracts'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../../lib/thaiWrap.ts'
 import { play } from '../../../sfx/sfx.ts'
+import { ActorAvatar } from '../../../stage/renderers/ActorAvatar.tsx'
 
 type Chat = StoryPhone['chats'][number]
 type Photo = StoryPhone['photos'][number]
@@ -11,12 +12,24 @@ type Photo = StoryPhone['photos'][number]
 export function Face({
   name,
   portrait,
+  visual,
   size = 'size-13',
 }: {
   name: string
   portrait?: string | undefined
+  visual?: ActorVisual | undefined
   size?: string
 }) {
+  if (visual && visual.kind !== 'portrait') {
+    return (
+      <ActorAvatar
+        visual={visual}
+        portrait={portrait}
+        avatar
+        className={`${size} shrink-0 rounded-pill bg-linear-to-b from-cream to-cream-warm object-contain p-0.5`}
+      />
+    )
+  }
   if (portrait && hasAsset(portrait)) {
     return (
       <img

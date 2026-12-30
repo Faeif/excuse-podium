@@ -753,6 +753,38 @@
     "backdrop.cinema-screening": {
       "theme": "dreamy",
       "air": "room"
+    },
+    "backdrop.uw-donut-street": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.uw-backyard-fence": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.uw-bank-vault": {
+      "theme": "tense",
+      "air": "crowd"
+    },
+    "backdrop.uw-voxel-meadow": {
+      "theme": "epic",
+      "air": "crowd"
+    },
+    "backdrop.uw-toon-porch": {
+      "theme": "mystery",
+      "air": "crowd"
+    },
+    "backdrop.uw-pixel-dungeon": {
+      "theme": "epic",
+      "air": "crowd"
+    },
+    "backdrop.uw-cyber-alley": {
+      "theme": "action",
+      "air": "rain"
+    },
+    "backdrop.uw-courtroom": {
+      "theme": "tense",
+      "air": "crowd"
     }
   }
 }

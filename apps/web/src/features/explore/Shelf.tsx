@@ -26,7 +26,11 @@ export function Shelf({ title, hint, all, look = 'poster', children }: ShelfProp
   const id = useId()
   const row = useRef<HTMLUListElement>(null)
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
+    <section
+      aria-labelledby={id}
+      style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 380px' }}
+      className="flex min-w-0 flex-col gap-3"
+    >
       <header className="flex items-end justify-between gap-3">
         <div className="min-w-0">
           <h2

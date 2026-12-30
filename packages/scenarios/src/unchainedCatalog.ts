@@ -34,6 +34,24 @@ const clipText = (text: string, minLen: number, maxLen: number, fallback: string
   return clean.length <= maxLen ? clean : `${clean.slice(0, maxLen - 1).trimEnd()}…`
 }
 
+const PRESET_TO_PLATE: Record<string, string> = {
+  'donut-street': 'backdrop.uw-donut-street',
+  'backyard-fence': 'backdrop.uw-backyard-fence',
+  'bank-vault': 'backdrop.uw-bank-vault',
+  'voxel-meadow': 'backdrop.uw-voxel-meadow',
+  'toon-porch': 'backdrop.uw-toon-porch',
+  dungeon: 'backdrop.uw-pixel-dungeon',
+  'cyber-alley': 'backdrop.uw-cyber-alley',
+  courtroom: 'backdrop.uw-courtroom',
+  interrogation: 'backdrop.interrogation-room',
+  classroom: 'backdrop.classroom-r301',
+  rooftop: 'backdrop.rooftop-bar',
+  spaceship: 'backdrop.spaceship-bridge',
+  cafe: 'backdrop.rainy-cafe',
+  'stage-arena': 'backdrop.concert-stage',
+  'void-grid': 'backdrop.cyber-bangkok',
+}
+
 function entryToSummary(entry: UnchainedWorldEntry): CatalogSummaryItem {
   const th = entry.stories.th
   const en = entry.stories.en
@@ -78,7 +96,10 @@ function entryToSummary(entry: UnchainedWorldEntry): CatalogSummaryItem {
     mood: th.mood ?? 'wild',
     minutes: Math.max(1, Math.min(60, entry.minutes)),
     playModes: playModesOf(entry),
-    primaryBackdropId: firstSceneTh?.backdrop ?? 'backdrop.stage-podium',
+    primaryBackdropId:
+      (stagePreset && PRESET_TO_PLATE[stagePreset]) ??
+      firstSceneTh?.backdrop ??
+      'backdrop.stage-podium',
     leadNameTh: leadTh?.name ?? 'ตัวละครหลัก',
     leadNameEn: leadEn?.name ?? 'Lead',
     leadAssetId: leadTh?.portrait ?? 'cast.fantasy-throne.king.neutral',
@@ -151,6 +172,7 @@ export function getUnchainedPublicEpisode(id: string): PublicCatalogEpisode | nu
       titleTh: clipText(memberTh.about, 1, 60, memberTh.name),
       titleEn: clipText(memberEn.about, 1, 60, memberEn.name),
       assetId: memberTh.portrait,
+      ...(memberTh.visual && { visual: memberTh.visual }),
       personalityTh: clipText(memberTh.about, 4, 160, memberTh.name),
       personalityEn: clipText(memberEn.about, 4, 160, memberEn.name),
       speechStyleTh: clipText(
@@ -238,7 +260,7 @@ export function getUnchainedPublicEpisode(id: string): PublicCatalogEpisode | nu
     mood: summary.mood,
     minutes: summary.minutes,
     playModes: summary.playModes,
-    primaryBackdropId: firstSceneTh?.backdrop ?? 'backdrop.stage-podium',
+    primaryBackdropId: summary.primaryBackdropId,
     secondaryBackdropId:
       secondSceneTh?.backdrop ?? firstSceneTh?.backdrop ?? 'backdrop.stage-podium',
     bgmId: 'audio.bgm.main-show',

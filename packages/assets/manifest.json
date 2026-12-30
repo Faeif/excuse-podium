@@ -4904,5 +4904,77 @@
       "256": "files/vip/lv6-legend@256.webp",
       "512": "files/vip/lv6-legend@512.webp"
     }
+  },
+  "backdrop.uw-donut-street": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/uw-donut-street@768.webp",
+      "1536": "files/backdrop/uw-donut-street@1536.webp"
+    }
+  },
+  "backdrop.uw-backyard-fence": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/uw-backyard-fence@768.webp",
+      "1536": "files/backdrop/uw-backyard-fence@1536.webp"
+    }
+  },
+  "backdrop.uw-bank-vault": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/uw-bank-vault@768.webp",
+      "1536": "files/backdrop/uw-bank-vault@1536.webp"
+    }
+  },
+  "backdrop.uw-voxel-meadow": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/uw-voxel-meadow@768.webp",
+      "1536": "files/backdrop/uw-voxel-meadow@1536.webp"
+    }
+  },
+  "backdrop.uw-toon-porch": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/uw-toon-porch@768.webp",
+      "1536": "files/backdrop/uw-toon-porch@1536.webp"
+    }
+  },
+  "backdrop.uw-pixel-dungeon": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/uw-pixel-dungeon@768.webp",
+      "1536": "files/backdrop/uw-pixel-dungeon@1536.webp"
+    }
+  },
+  "backdrop.uw-cyber-alley": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/uw-cyber-alley@768.webp",
+      "1536": "files/backdrop/uw-cyber-alley@1536.webp"
+    }
+  },
+  "backdrop.uw-courtroom": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/uw-courtroom@768.webp",
+      "1536": "files/backdrop/uw-courtroom@1536.webp"
+    }
   }
 }

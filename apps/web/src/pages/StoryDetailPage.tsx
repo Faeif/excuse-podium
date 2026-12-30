@@ -1,3 +1,4 @@
+import { assetUrl, hasAsset } from '@ep/assets'
 import type { PublicCatalogEpisode } from '@ep/contracts'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -15,8 +16,8 @@ import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
 import { CastCard, StoryColumns, StoryCover } from '../features/story-page/StoryParts.tsx'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
-import { Pixel2DRenderer } from '../stage/renderers/Pixel2DRenderer.tsx'
-import { Stickman2DRenderer } from '../stage/renderers/Stickman2DRenderer.tsx'
+import { ActorAvatar } from '../stage/renderers/ActorAvatar.tsx'
+import { plateForStagePreset } from '../stage/renderers/stagePlates.ts'
 import { HeroBones } from '../ui/Bones.tsx'
 import { Button, buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
 
@@ -51,7 +52,7 @@ export function StoryDetailPage() {
 
   return (
     <StageFrame wide>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6 pt-2">
         <Link
           href="/episodes"
           className="inline-flex min-h-11 items-center text-label text-cream-dim underline"
@@ -79,33 +80,34 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
   const [save] = useState(() => readSoloSave(episode.id))
   const situations = i18n.language.startsWith('th') ? episode.situationsTh : episode.situationsEn
 
-  const cover =
-    episode.actorPreview?.kind === 'stickman-2d' ? (
-      <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden rounded-card border-2 border-marquee/40 bg-gradient-to-b from-logic/50 via-ink-soft to-ink p-4 shadow-stage">
-        <Stickman2DRenderer
-          config={episode.actorPreview}
-          castName={L(episode.titleTh, episode.titleEn)}
-          pose="neutral"
-          isSpeaking={false}
-          className="h-[88%] w-[88%]"
+  const plateId = plateForStagePreset(episode.stagePreset)
+  const coverBackdrop =
+    plateId ?? (hasAsset(episode.primaryBackdropId) ? episode.primaryBackdropId : undefined)
+  const hasCustomCover = Boolean(episode.actorPreview && episode.actorPreview.kind !== 'portrait')
+  const cover = hasCustomCover ? (
+    <div className="relative isolate flex aspect-[3/4] items-end justify-center overflow-hidden rounded-card border-3 border-marquee bg-ink-soft shadow-offset-onair max-lg:aspect-[16/10] lg:sticky lg:top-24 lg:-rotate-1">
+      {coverBackdrop && (
+        <img
+          src={assetUrl(coverBackdrop, 1024)}
+          alt=""
+          className="absolute inset-0 -z-10 size-full object-cover brightness-85"
         />
-      </div>
-    ) : episode.actorPreview?.kind === 'pixel-2d' ? (
-      <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden rounded-card border-2 border-marquee/40 bg-gradient-to-b from-drama/40 via-ink-soft to-ink p-4 shadow-stage">
-        <Pixel2DRenderer
-          config={episode.actorPreview}
-          castName={L(episode.titleTh, episode.titleEn)}
-          pose="neutral"
-          isSpeaking={false}
-          className="h-[82%] w-[82%]"
-        />
-      </div>
-    ) : (
-      <StoryCover
-        backdrop={episode.primaryBackdropId}
-        portrait={episode.cast[0]?.assetId ?? 'cast.fantasy-throne.king.neutral'}
+      )}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-5 h-1/2 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
+      <ActorAvatar
+        visual={episode.actorPreview}
+        portrait={episode.cast[0]?.assetId}
+        alt={L(episode.titleTh, episode.titleEn)}
+        pose="neutral"
+        className="h-[86%] w-[88%] object-contain object-bottom drop-shadow-lg"
       />
-    )
+    </div>
+  ) : (
+    <StoryCover
+      backdrop={episode.primaryBackdropId}
+      portrait={episode.cast[0]?.assetId ?? 'cast.fantasy-throne.king.neutral'}
+    />
+  )
 
   return (
     <>
@@ -144,6 +146,7 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
               <CastCard
                 key={member.id}
                 portrait={member.assetId}
+                visual={member.visual}
                 name={L(member.nameTh, member.nameEn)}
                 title={L(member.titleTh, member.titleEn)}
                 about={L(member.personalityTh, member.personalityEn)}

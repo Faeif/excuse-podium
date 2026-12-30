@@ -1,11 +1,12 @@
+import { assetUrl, hasAsset } from '@ep/assets'
 import { type CatalogSummaryItem, wordsOf } from '@ep/contracts'
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { prefetchRoute } from '../../app/prefetch.ts'
 import { EngagementPill } from '../../components/EngagementPill.tsx'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
-import { Pixel2DRenderer } from '../../stage/renderers/Pixel2DRenderer.tsx'
-import { Stickman2DRenderer } from '../../stage/renderers/Stickman2DRenderer.tsx'
+import { ActorAvatar } from '../../stage/renderers/ActorAvatar.tsx'
+import { plateForStagePreset } from '../../stage/renderers/stagePlates.ts'
 import { PosterLink } from '../../ui/PosterLink.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { CreatorFace } from '../creators/CreatorFace.tsx'
@@ -48,32 +49,33 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
   const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
   const posterGradient =
     (item.stagePreset && STAGE_POSTER_BG[item.stagePreset]) || 'from-logic/45 via-ink-soft to-ink'
-  const visualArt =
-    item.actorPreview?.kind === 'stickman-2d' ? (
-      <div
-        className={`absolute inset-0 flex items-end justify-center bg-gradient-to-b ${posterGradient} pt-10 transition-transform duration-200 group-hover:scale-105`}
-      >
-        <Stickman2DRenderer
-          config={item.actorPreview}
-          castName={title}
-          pose="neutral"
-          isSpeaking={false}
-          className="h-[88%] w-[88%]"
+  const plateId = plateForStagePreset(item.stagePreset)
+  const coverBackdrop =
+    plateId ?? (hasAsset(item.primaryBackdropId) ? item.primaryBackdropId : undefined)
+  const hasCustomVisual = Boolean(item.actorPreview && item.actorPreview.kind !== 'portrait')
+  const visualArt = hasCustomVisual ? (
+    <div
+      className={`absolute inset-0 flex items-end justify-center overflow-hidden bg-gradient-to-b ${posterGradient}`}
+    >
+      {coverBackdrop && (
+        <img
+          src={assetUrl(coverBackdrop, 512)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 size-full object-cover brightness-80 transition-transform duration-300 ease-out group-hover:scale-105"
         />
-      </div>
-    ) : item.actorPreview?.kind === 'pixel-2d' ? (
-      <div
-        className={`absolute inset-0 flex items-end justify-center bg-gradient-to-b ${posterGradient} pt-12 transition-transform duration-200 group-hover:scale-105`}
-      >
-        <Pixel2DRenderer
-          config={item.actorPreview}
-          castName={title}
-          pose="neutral"
-          isSpeaking={false}
-          className="h-[82%] w-[82%]"
-        />
-      </div>
-    ) : undefined
+      )}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
+      <ActorAvatar
+        visual={item.actorPreview}
+        portrait={item.leadAssetId}
+        alt={title}
+        pose="neutral"
+        className="relative z-1 h-[82%] w-[86%] object-contain object-bottom drop-shadow-md transition-transform duration-200 ease-out group-hover:scale-105"
+      />
+    </div>
+  ) : undefined
 
   const modePill = item.modeLabel ? t(`pages.explore.mode.${item.modeLabel}`) : null
   const stylePill =

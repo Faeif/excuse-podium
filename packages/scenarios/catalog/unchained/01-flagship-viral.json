@@ -87,7 +87,7 @@
           {
             "id": "s1",
             "name": "หน้าร้านโดนัทเที่ยงคืน",
-            "backdrop": "backdrop.convenience-store-2am",
+            "backdrop": "backdrop.uw-donut-street",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "donut-street",
@@ -99,12 +99,95 @@
               {
                 "who": "cop",
                 "say": "แค่ก! แค่ก! เฮ้ยไอ้หนู! ลื้อขึ้นมาสตาร์ตรถสายตรวจต่อหน้าต่อตาแบบนี้ได้ไง โดนัทอั๊วยังติดคออยู่เลย!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "cop",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "chase"
+                }
               },
               {
                 "who": "bandit",
                 "say": "อ้าว ก็นึกว่าจ่าจอดเสียบกุญแจไว้ให้ลองขับเทสต์ไดรฟ์ ไซเรนสีฟ้าสวยดีนะครับ!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "laugh",
+                      "at": 0.1
+                    },
+                    {
+                      "id": "pop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "bandit",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -147,7 +230,7 @@
           {
             "id": "s2-chase",
             "name": "ซิ่งไล่ล่ากลางซอย",
-            "backdrop": "backdrop.convenience-store-2am",
+            "backdrop": "backdrop.uw-donut-street",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "donut-street",
@@ -159,7 +242,47 @@
               {
                 "who": "cop",
                 "say": "จ่าป้อมกระโดดคว้าจักรยานแม่บ้านหน้าร้านโดนัทแล้วปั่นไล่สุดชีวิต — ต้องกะความเร็วดักหน้าปากซอย!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: ซิ่งไล่ล่ากลางซอย",
+                  "moves": [
+                    {
+                      "who": "cop",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "chase"
+                }
               }
             ],
             "after": {
@@ -221,7 +344,7 @@
           {
             "id": "s3-showdown",
             "name": "ซอยตันข้างตลาด",
-            "backdrop": "backdrop.convenience-store-2am",
+            "backdrop": "backdrop.uw-donut-street",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "donut-street",
@@ -233,7 +356,51 @@
               {
                 "who": "bandit",
                 "say": "ซวยแล้ว ซอยตัน! แต่ผมยังไม่คืนรถหรอกนะจ่า นอกจากจ่าจะมีข้อเสนอที่เจ๋งกว่าโดนจับเข้าคุก!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: ซอยตันข้างตลาด",
+                  "moves": [
+                    {
+                      "who": "bandit",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "chase"
+                }
               }
             ],
             "after": {
@@ -410,7 +577,7 @@
           {
             "id": "s1",
             "name": "Midnight Donut Shop",
-            "backdrop": "backdrop.convenience-store-2am",
+            "backdrop": "backdrop.uw-donut-street",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "donut-street",
@@ -422,12 +589,95 @@
               {
                 "who": "cop",
                 "say": "*Munch!* HEY! Get off my patrol motorcycle right now—I literally just took one bite of this donut!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "cop",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "chase"
+                }
               },
               {
                 "who": "bandit",
                 "say": "Relax, Officer! Keys were in the ignition—I thought it was a midnight test-drive promo!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "laugh",
+                      "at": 0.1
+                    },
+                    {
+                      "id": "pop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "bandit",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -470,7 +720,7 @@
           {
             "id": "s2-chase",
             "name": "Alleyway Granny-Bike Pursuit",
-            "backdrop": "backdrop.convenience-store-2am",
+            "backdrop": "backdrop.uw-donut-street",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "donut-street",
@@ -482,7 +732,47 @@
               {
                 "who": "cop",
                 "say": "Officer Pom commandeers a pink basket bicycle and pedals furiously to cut the bandit off at the corner!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Alleyway Granny-Bike Pursuit",
+                  "moves": [
+                    {
+                      "who": "cop",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "chase"
+                }
               }
             ],
             "after": {
@@ -544,7 +834,7 @@
           {
             "id": "s3-showdown",
             "name": "Dead-End Market Lane",
-            "backdrop": "backdrop.convenience-store-2am",
+            "backdrop": "backdrop.uw-donut-street",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "donut-street",
@@ -556,7 +846,51 @@
               {
                 "who": "bandit",
                 "say": "Crap, dead end! Still not handing over the keys unless you give me a deal sweeter than jail!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Dead-End Market Lane",
+                  "moves": [
+                    {
+                      "who": "bandit",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "chase"
+                }
               }
             ],
             "after": {
@@ -753,7 +1087,7 @@
           {
             "id": "day5-open",
             "name": "สนามหญ้าหลังบ้าน — วันที่ 5",
-            "backdrop": "backdrop.banana-grove",
+            "backdrop": "backdrop.uw-backyard-fence",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "backyard-fence",
@@ -765,12 +1099,87 @@
               {
                 "who": "polo",
                 "say": "อรุณสวัสดิ์ครับคุณโต้ง! ต้นถั่วฝั่งผมสูงเลยรั้วมา 3 เซนแล้วนะ ฝั่งโน้นยังแคระอยู่เลยเหรอ?",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "polo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "playful"
+                }
               },
               {
                 "who": "hoodie",
                 "say": "เฮ้อ... วันนี้ผมไม่ได้มาเล่นๆ นะลุง ในถังพ่นหลังผมคือสูตรเร่งโตเกรดเกษตรอวกาศ!",
-                "pose": "facepalm-done"
+                "pose": "facepalm-done",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "sweat",
+                      "at": 0.15
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "hoodie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -811,7 +1220,7 @@
           {
             "id": "day5-dose",
             "name": "ผสมสูตรปุ๋ยเร่งโต",
-            "backdrop": "backdrop.banana-grove",
+            "backdrop": "backdrop.uw-backyard-fence",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "backyard-fence",
@@ -823,7 +1232,47 @@
               {
                 "who": "hoodie",
                 "say": "ต้องตั้งปริมาณปุ๋ยให้พอดีเป๊ะ — น้อยไปแพ้ลุงเอก มากไปต้นถั่วจะกลายพันธุ์กินรั้วไม้!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: ผสมสูตรปุ๋ยเร่งโต",
+                  "moves": [
+                    {
+                      "who": "hoodie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "playful"
+                }
               }
             ],
             "after": {
@@ -885,7 +1334,7 @@
           {
             "id": "day5-truce",
             "name": "เจรจาสงบศึกข้ามรั้ว",
-            "backdrop": "backdrop.banana-grove",
+            "backdrop": "backdrop.uw-backyard-fence",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "backyard-fence",
@@ -897,7 +1346,47 @@
               {
                 "who": "polo",
                 "say": "ยอมรับก็ได้ว่าต้นไม้ฝั่งคุณโตเอาเรื่อง... แต่ถ้าไม่ยอมแบ่งสูตรมาให้ผมบ้าง พรุ่งนี้วันที่ 6 ผมจะเอาเครื่องตัดหญ้ามาเปิดตีห้า!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: เจรจาสงบศึกข้ามรั้ว",
+                  "moves": [
+                    {
+                      "who": "polo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "playful"
+                }
               }
             ],
             "after": {
@@ -1072,7 +1561,7 @@
           {
             "id": "day5-open",
             "name": "Backyard Lawn — Day 5",
-            "backdrop": "backdrop.banana-grove",
+            "backdrop": "backdrop.uw-backyard-fence",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "backyard-fence",
@@ -1084,12 +1573,87 @@
               {
                 "who": "polo",
                 "say": "Morning, Tong! My pea vines just cleared the fence by three inches. Yours still taking a nap?",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "polo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "playful"
+                }
               },
               {
                 "who": "hoodie",
                 "say": "Sigh... I brought the pressurized backpack tank today, Uncle. Game on.",
-                "pose": "facepalm-done"
+                "pose": "facepalm-done",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "sweat",
+                      "at": 0.15
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "hoodie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -1130,7 +1694,7 @@
           {
             "id": "day5-dose",
             "name": "Mixing the Secret Formula",
-            "backdrop": "backdrop.banana-grove",
+            "backdrop": "backdrop.uw-backyard-fence",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "backyard-fence",
@@ -1142,7 +1706,47 @@
               {
                 "who": "hoodie",
                 "say": "Get the dosage right—too weak and Uncle wins; too strong and the vines eat his lawn chair.",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Mixing the Secret Formula",
+                  "moves": [
+                    {
+                      "who": "hoodie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "playful"
+                }
               }
             ],
             "after": {
@@ -1204,7 +1808,7 @@
           {
             "id": "day5-truce",
             "name": "Sunset Fence Treaty",
-            "backdrop": "backdrop.banana-grove",
+            "backdrop": "backdrop.uw-backyard-fence",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "backyard-fence",
@@ -1216,7 +1820,47 @@
               {
                 "who": "polo",
                 "say": "Fine, your vines look unreal... Share the formula or I rev my leaf-blower at 5 AM on Day 6!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Sunset Fence Treaty",
+                  "moves": [
+                    {
+                      "who": "polo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "playful"
+                }
               }
             ],
             "after": {
@@ -1412,7 +2056,7 @@
           {
             "id": "v1-enter",
             "name": "หน้าตู้เซฟทองคำ — รอบที่ 7",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -1423,13 +2067,134 @@
             "lines": [
               {
                 "who": "robber",
-                "say": "ศุกร์สวัสดีครับพี่ชาย! วันนี้ขอเบิกแบบไม่ใช้สมุดบัญชีรอบที่ 7 นะครับ!",
-                "pose": "roast-laugh"
+                "say": "ศุกร์สวัสดิ์ครับพี่ชาย! รอบที่ 7 แล้วนะเนี่ย มีบัตรสะสมแต้มปล้นครบ 10 แถมฟรี 1 รอบยังครับ?",
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "robber",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "detective"
+                }
+              },
+              {
+                "who": "manager",
+                "say": "มิกซ์... พี่เพิ่งชงกาแฟแก้วแรกยังไม่ทันจิบเลยนะ รอบนี้จะเอาเท่าไรเขียนใบเบิกมาเลยเถอะ ขี้เกียจกดสัญญาณละ!",
+                "pose": "facepalm-done",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "sweat",
+                      "at": 0.15
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "manager",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "who": "manager",
                 "say": "มาอีกแล้วเหรอมิกซ์... รอบนี้เพิ่งเปลี่ยนรหัสผ่านตู้นิรภัยไปเมื่อเช้า คำใบ้คือ \"จำนวนรอบที่แกมาปล้นที่นี่\" คูณ 111!",
-                "pose": "facepalm-done"
+                "pose": "facepalm-done",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "coins",
+                      "at": 0.1
+                    },
+                    {
+                      "id": "lines",
+                      "at": 0.15
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "manager",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        },
+                        {
+                          "at": 0.5,
+                          "x": 10,
+                          "y": -4,
+                          "size": 106,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 1,
+                          "x": 14,
+                          "y": 0,
+                          "size": 102,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -1467,7 +2232,7 @@
           {
             "id": "v2-minigame",
             "name": "ไขสลักวงแหวนทองคำ",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -1479,7 +2244,47 @@
               {
                 "who": "robber",
                 "say": "ประตูนอกปลดแล้ว! เหลือแค่แตะจังหวะวงแหวนทองคำให้ตรง 3 ครั้งก่อนสัญญาณดัง!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: ไขสลักวงแหวนทองคำ",
+                  "moves": [
+                    {
+                      "who": "robber",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "detective"
+                }
               }
             ],
             "after": {
@@ -1527,7 +2332,7 @@
           {
             "id": "v3-exit",
             "name": "หน้าประตูทางออก",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -1539,7 +2344,47 @@
               {
                 "who": "manager",
                 "say": "ก่อนออกจากธนาคารช่วยตอบหน่อยเถอะมิกซ์... ทำไมแกถึงเจาะจงมาปล้นแต่สาขาพี่ทุกอาทิตย์?",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: หน้าประตูทางออก",
+                  "moves": [
+                    {
+                      "who": "manager",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "detective"
+                }
               }
             ],
             "after": {
@@ -1722,7 +2567,7 @@
           {
             "id": "v1-enter",
             "name": "Golden Vault Lobby — Heist #7",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -1733,13 +2578,134 @@
             "lines": [
               {
                 "who": "robber",
-                "say": "Happy Friday, boss! One cardless withdrawal for visit number seven, please!",
-                "pose": "roast-laugh"
+                "say": "Happy Friday, boss! Visit number seven—do I get a loyalty punch card yet, or is the tenth heist free?",
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "robber",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "detective"
+                }
+              },
+              {
+                "who": "manager",
+                "say": "Mix... I have not even taken one sip of my coffee. Just fill out a withdrawal slip, I am too tired to press the alarm.",
+                "pose": "facepalm-done",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "sweat",
+                      "at": 0.15
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "manager",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "who": "manager",
                 "say": "Again, Mix? Fine—IT changed the vault PIN this morning to your visit count times 111.",
-                "pose": "facepalm-done"
+                "pose": "facepalm-done",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "coins",
+                      "at": 0.1
+                    },
+                    {
+                      "id": "lines",
+                      "at": 0.15
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "manager",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        },
+                        {
+                          "at": 0.5,
+                          "x": 10,
+                          "y": -4,
+                          "size": 106,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 1,
+                          "x": 14,
+                          "y": 0,
+                          "size": 102,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -1777,7 +2743,7 @@
           {
             "id": "v2-minigame",
             "name": "Crack the Golden Ring",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -1789,7 +2755,47 @@
               {
                 "who": "robber",
                 "say": "Outer keypad down! Now tap the gold zone three times before the silent alarm trips!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Crack the Golden Ring",
+                  "moves": [
+                    {
+                      "who": "robber",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "detective"
+                }
               }
             ],
             "after": {
@@ -1837,7 +2843,7 @@
           {
             "id": "v3-exit",
             "name": "Lobby Exit",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -1849,7 +2855,47 @@
               {
                 "who": "manager",
                 "say": "Before you leave, honestly tell me—out of every bank in town, why always my branch?",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Lobby Exit",
+                  "moves": [
+                    {
+                      "who": "manager",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "detective"
+                }
               }
             ],
             "after": {
@@ -2054,7 +3100,7 @@
           {
             "id": "vx1-hatch",
             "name": "ทุ่งหญ้า Voxel — วินาทีไข่แตก",
-            "backdrop": "backdrop.campsite",
+            "backdrop": "backdrop.uw-voxel-meadow",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "voxel-meadow",
@@ -2088,12 +3134,91 @@
               {
                 "who": "steve",
                 "say": "แกร็ก! แกร็ก! เฮ้ยยย!! ไข่มังกรทั้งรังฟักพร้อมกัน 5 ตัวรวด แล้วแม่ไก่บนหัวชั้นก็ตกใจไข่แตกตามไปด้วย!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "steve",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               },
               {
                 "who": "mama",
                 "say": "ก๊าาาซ!! มนุษย์หมวกสีฟ้า! เหตุใดลูกข้าทั้งห้าจึงเกาะแข้งเกาะขาเจ้าแน่นปานนั้น?!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "mama",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -2134,7 +3259,7 @@
           {
             "id": "vx2-feed",
             "name": "จัดมื้อกลางวันให้ 5 แสบ",
-            "backdrop": "backdrop.campsite",
+            "backdrop": "backdrop.uw-voxel-meadow",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "voxel-meadow",
@@ -2146,7 +3271,47 @@
               {
                 "who": "steve",
                 "say": "ลูกมังกรเริ่มงอแงแล้ว! ในคู่มือบอกไว้ว่าต้องผสมสัดส่วนแอปเปิลทองคำให้พอดีเป๊ะ (ลองเช็กคู่มือในกระเป๋า!)",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: จัดมื้อกลางวันให้ 5 แสบ",
+                  "moves": [
+                    {
+                      "who": "steve",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -2208,7 +3373,7 @@
           {
             "id": "vx3-code",
             "name": "คำรหัสสงบศึกมังกร",
-            "backdrop": "backdrop.campsite",
+            "backdrop": "backdrop.uw-voxel-meadow",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "voxel-meadow",
@@ -2220,7 +3385,47 @@
               {
                 "who": "mama",
                 "say": "ถ้าเจ้าอยากเป็นพี่เลี้ยงอย่างเป็นทางการ จงเอ่ย \"คำรหัสโบราณของเผ่ามังกร\" จากหน้า 2 ของคู่มือมาซิ!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: คำรหัสสงบศึกมังกร",
+                  "moves": [
+                    {
+                      "who": "mama",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -2258,7 +3463,7 @@
           {
             "id": "vx4-evidence",
             "name": "บทพิสูจน์สุดท้ายก่อนค่ำ",
-            "backdrop": "backdrop.campsite",
+            "backdrop": "backdrop.uw-voxel-meadow",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "voxel-meadow",
@@ -2270,7 +3475,47 @@
               {
                 "who": "mama",
                 "say": "ยื่นของขวัญจากกระเป๋าที่พิสูจน์ว่าเจ้าดูแลลูกข้าได้จริงๆ มาให้ดูเดี๋ยวนี้!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "doors",
+                  "card": "ฉากที่ 4: บทพิสูจน์สุดท้ายก่อนค่ำ",
+                  "moves": [
+                    {
+                      "who": "mama",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -2484,7 +3729,7 @@
           {
             "id": "vx1-hatch",
             "name": "Voxel Meadow — Hatching Panic",
-            "backdrop": "backdrop.campsite",
+            "backdrop": "backdrop.uw-voxel-meadow",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "voxel-meadow",
@@ -2518,12 +3763,91 @@
               {
                 "who": "steve",
                 "say": "CRACK! CRACK! All five dragon eggs hatched at the exact same second—and the chicken on my head is freaking out!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "steve",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               },
               {
                 "who": "mama",
                 "say": "ROAAAR! Blue-helmet mortal! Why are my five hatchlings clinging to your sneakers?!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "mama",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -2564,7 +3888,7 @@
           {
             "id": "vx2-feed",
             "name": "Hatchling Snack Time",
-            "backdrop": "backdrop.campsite",
+            "backdrop": "backdrop.uw-voxel-meadow",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "voxel-meadow",
@@ -2576,7 +3900,47 @@
               {
                 "who": "steve",
                 "say": "The babies are chirping up a storm! Check the Dragon Manual in your bag for the exact Golden Apple mix!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Hatchling Snack Time",
+                  "moves": [
+                    {
+                      "who": "steve",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -2638,7 +4002,7 @@
           {
             "id": "vx3-code",
             "name": "The Ancient Truce Word",
-            "backdrop": "backdrop.campsite",
+            "backdrop": "backdrop.uw-voxel-meadow",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "voxel-meadow",
@@ -2650,7 +4014,47 @@
               {
                 "who": "mama",
                 "say": "To earn official babysitter rank, speak the sacred End word from Page 2 of the manual!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: The Ancient Truce Word",
+                  "moves": [
+                    {
+                      "who": "mama",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -2688,7 +4092,7 @@
           {
             "id": "vx4-evidence",
             "name": "Final Offering at Dusk",
-            "backdrop": "backdrop.campsite",
+            "backdrop": "backdrop.uw-voxel-meadow",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "voxel-meadow",
@@ -2700,7 +4104,47 @@
               {
                 "who": "mama",
                 "say": "Present the single item from your bag that proves you can raise dragons!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "doors",
+                  "card": "ACT 4: Final Offering at Dusk",
+                  "moves": [
+                    {
+                      "who": "mama",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -2938,7 +4382,7 @@
           {
             "id": "pp1-door",
             "name": "หน้าประตูบ้านไม้สีม่วง",
-            "backdrop": "backdrop.condo-elevator-lobby",
+            "backdrop": "backdrop.uw-toon-porch",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "toon-porch",
@@ -2972,12 +4416,87 @@
               {
                 "who": "auntie",
                 "say": "อ้าววว น้องบาส! ยินดีต้อนรับกลับบ้านจ้า ป้าจัดรองเท้าแตะสีม่วงวางเรียงหน้าประตูให้เรียบร้อยเลยนะลูก~",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "auntie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               },
               {
                 "who": "nephew",
                 "say": "เอ๊ะ... ป้ายิ้มหวานขนาดนี้แปลว่าป้ารู้ความลับอะไรแน่ๆ เลย!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "nephew",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -3018,7 +4537,7 @@
           {
             "id": "pp2-tuner",
             "name": "สืบความลับป้าบัว",
-            "backdrop": "backdrop.condo-elevator-lobby",
+            "backdrop": "backdrop.uw-toon-porch",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "toon-porch",
@@ -3030,7 +4549,47 @@
               {
                 "who": "nephew",
                 "say": "ลองเปิดกระเป๋า → เทปบันทึกเสียงหน้าซอย แล้วจูนไปที่ 94.5 MHz ดูซิว่าป้าบัวอยากได้อะไร!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: สืบความลับป้าบัว",
+                  "moves": [
+                    {
+                      "who": "nephew",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -3071,7 +4630,7 @@
           {
             "id": "pp3-offer",
             "name": "ยื่นของกำนัลปิดปาก",
-            "backdrop": "backdrop.condo-elevator-lobby",
+            "backdrop": "backdrop.uw-toon-porch",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "toon-porch",
@@ -3083,7 +4642,47 @@
               {
                 "who": "auntie",
                 "say": "ไหนเอาของในกระเป๋ามาง้อป้าดูซิ ถ้าถูกใจ ป้าจะลืมเรื่องตีสองให้หมดเลย!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: ยื่นของกำนัลปิดปาก",
+                  "moves": [
+                    {
+                      "who": "auntie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -3136,7 +4735,7 @@
           {
             "id": "pp4-final",
             "name": "คำสารภาพหน้าบันไดม่วง",
-            "backdrop": "backdrop.condo-elevator-lobby",
+            "backdrop": "backdrop.uw-toon-porch",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "toon-porch",
@@ -3148,7 +4747,47 @@
               {
                 "who": "auntie",
                 "say": "เอาล่ะ พูดมาคำเดียวแบบจริงใจ ทำไมเมื่อคืนถึงกลับตีสองแถมรองเท้าหาย?",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "doors",
+                  "card": "ฉากที่ 4: คำสารภาพหน้าบันไดม่วง",
+                  "moves": [
+                    {
+                      "who": "auntie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -3354,7 +4993,7 @@
           {
             "id": "pp1-door",
             "name": "Purple Wooden Porch",
-            "backdrop": "backdrop.condo-elevator-lobby",
+            "backdrop": "backdrop.uw-toon-porch",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "toon-porch",
@@ -3388,12 +5027,87 @@
               {
                 "who": "auntie",
                 "say": "Well hello, Bas! Look what I neatly lined up on the steps for you~",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "auntie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               },
               {
                 "who": "nephew",
                 "say": "Uh-oh... when Auntie smiles that brightly, she already has receipts.",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "nephew",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -3434,7 +5148,7 @@
           {
             "id": "pp2-tuner",
             "name": "Tuning Into Auntie Intel",
-            "backdrop": "backdrop.condo-elevator-lobby",
+            "backdrop": "backdrop.uw-toon-porch",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "toon-porch",
@@ -3446,7 +5160,47 @@
               {
                 "who": "nephew",
                 "say": "Open Bag → Alley Radio Recorder and tune to 94.5 MHz to find out what wins Auntie over!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Tuning Into Auntie Intel",
+                  "moves": [
+                    {
+                      "who": "nephew",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -3487,7 +5241,7 @@
           {
             "id": "pp3-offer",
             "name": "Peace Offering",
-            "backdrop": "backdrop.condo-elevator-lobby",
+            "backdrop": "backdrop.uw-toon-porch",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "toon-porch",
@@ -3499,7 +5253,47 @@
               {
                 "who": "auntie",
                 "say": "Show me what peace offering is in that bag before I hit dial!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Peace Offering",
+                  "moves": [
+                    {
+                      "who": "auntie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -3552,7 +5346,7 @@
           {
             "id": "pp4-final",
             "name": "Porch Step Verdict",
-            "backdrop": "backdrop.condo-elevator-lobby",
+            "backdrop": "backdrop.uw-toon-porch",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "toon-porch",
@@ -3564,7 +5358,47 @@
               {
                 "who": "auntie",
                 "say": "Alright, one straight answer: where were you at 2 AM without your slippers?",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "doors",
+                  "card": "ACT 4: Porch Step Verdict",
+                  "moves": [
+                    {
+                      "who": "auntie",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -3775,7 +5609,7 @@
           {
             "id": "px1-gate",
             "name": "โถงปราสาทลาวา",
-            "backdrop": "backdrop.ayutthaya-palace",
+            "backdrop": "backdrop.uw-pixel-dungeon",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "dungeon",
@@ -3799,12 +5633,87 @@
               {
                 "who": "demon",
                 "say": "ฮ่าๆๆ! ผู้กล้าหน้าไหนกล้าบุก—เดี๋ยวนะ ทำไมแกถือแฟ้มเอกสารสีฟ้าแทนดาบ?!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "demon",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               },
               {
                 "who": "auditor",
                 "say": "สวัสดีครับท่านจอมมาร กรมสรรพากรอาณาจักรขอตรวจงบดุลหีบสมบัติย้อนหลัง 500 ปีครับ!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "auditor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -3845,7 +5754,7 @@
           {
             "id": "px2-minigame",
             "name": "ตอกตราตรวจงบดุล 8-Bit",
-            "backdrop": "backdrop.ayutthaya-palace",
+            "backdrop": "backdrop.uw-pixel-dungeon",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "dungeon",
@@ -3857,7 +5766,47 @@
               {
                 "who": "auditor",
                 "say": "ใบเสร็จกอบลินปลิวว่อนเต็มห้อง! ตอกตราอนุมัติตอนแถบเหลืองทับโซนเขียวให้ครบ 3 ครั้ง!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: ตอกตราตรวจงบดุล 8-Bit",
+                  "moves": [
+                    {
+                      "who": "auditor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -3905,7 +5854,7 @@
           {
             "id": "px3-expose",
             "name": "จับโป๊ะเก้าอี้เกมมิ่ง RGB",
-            "backdrop": "backdrop.ayutthaya-palace",
+            "backdrop": "backdrop.uw-pixel-dungeon",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "dungeon",
@@ -3917,7 +5866,51 @@
               {
                 "who": "demon",
                 "say": "ข้าไม่ได้ยักยอกนะ! เงิน 8 ล้านนั่นข้าเอาไปซื้ออาหารสไลม์จริงๆ... ยื่นหลักฐานมาสิถ้าแน่จริง!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: จับโป๊ะเก้าอี้เกมมิ่ง RGB",
+                  "moves": [
+                    {
+                      "who": "demon",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -4089,7 +6082,7 @@
           {
             "id": "px1-gate",
             "name": "Lava Throne Room",
-            "backdrop": "backdrop.ayutthaya-palace",
+            "backdrop": "backdrop.uw-pixel-dungeon",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "dungeon",
@@ -4113,12 +6106,87 @@
               {
                 "who": "demon",
                 "say": "Bwahaha! Another fool—wait, why are you carrying a blue tax binder instead of a sword?!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "demon",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               },
               {
                 "who": "auditor",
                 "say": "Kingdom Revenue Service. We are auditing 500 years of undeclared treasure chests.",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "auditor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -4159,7 +6227,7 @@
           {
             "id": "px2-minigame",
             "name": "8-Bit Ledger Verification",
-            "backdrop": "backdrop.ayutthaya-palace",
+            "backdrop": "backdrop.uw-pixel-dungeon",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "dungeon",
@@ -4171,7 +6239,47 @@
               {
                 "who": "auditor",
                 "say": "Goblin receipts are flying everywhere—stamp the green verification zone 3 times!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: 8-Bit Ledger Verification",
+                  "moves": [
+                    {
+                      "who": "auditor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -4219,7 +6327,7 @@
           {
             "id": "px3-expose",
             "name": "The RGB Chair Bust",
-            "backdrop": "backdrop.ayutthaya-palace",
+            "backdrop": "backdrop.uw-pixel-dungeon",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "dungeon",
@@ -4231,7 +6339,51 @@
               {
                 "who": "demon",
                 "say": "Those 8 million gold pieces fed my starving slimes! Prove otherwise!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: The RGB Chair Bust",
+                  "moves": [
+                    {
+                      "who": "demon",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "epic"
+                }
               }
             ],
             "after": {
@@ -4437,7 +6589,7 @@
           {
             "id": "nb1-alley",
             "name": "ตรอกนีออนอโศก 2099",
-            "backdrop": "backdrop.cctv-room",
+            "backdrop": "backdrop.uw-cyber-alley",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cyber-alley",
@@ -4449,12 +6601,87 @@
               {
                 "who": "guard",
                 "say": "หยุดเดี๋ยวนี้! โซนลิฟต์หอคอยลอยฟ้าห้ามคนนอกเข้า ไหนคีย์การ์ดระดับ S ของนาย?",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "guard",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               },
               {
                 "who": "neo",
                 "say": "ถ้าผ่านด่านนี้ไปได้ เราจะปลดล็อกทางเข้าห้องนิรภัยลอยฟ้าในตอนที่ 2 ทันที!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "neo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -4495,7 +6722,7 @@
           {
             "id": "nb1-pin",
             "name": "แผงรหัสลิฟต์ลอยฟ้า",
-            "backdrop": "backdrop.cctv-room",
+            "backdrop": "backdrop.uw-cyber-alley",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cyber-alley",
@@ -4507,7 +6734,47 @@
               {
                 "who": "neo",
                 "say": "หน้าจอขึ้นคำใบ้: ปี พ.ศ. 2569 ผ่านไปจนถึงปี ค.ศ. ของเรื่องนี้ (4 หลัก)!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: แผงรหัสลิฟต์ลอยฟ้า",
+                  "moves": [
+                    {
+                      "who": "neo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               }
             ],
             "after": {
@@ -4545,7 +6812,7 @@
           {
             "id": "nb1-talk",
             "name": "หน้าประตูลิฟต์ด่วน",
-            "backdrop": "backdrop.cctv-room",
+            "backdrop": "backdrop.uw-cyber-alley",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cyber-alley",
@@ -4557,7 +6824,51 @@
               {
                 "who": "guard",
                 "say": "ก่อนประตูลิฟต์จะปิด ตอบมาให้ชัดว่านายขึ้นมาส่งอะไรให้ท่าน AI ผู้อำนวยการชั้น 99?",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: หน้าประตูลิฟต์ด่วน",
+                  "moves": [
+                    {
+                      "who": "guard",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               }
             ],
             "after": {
@@ -4728,7 +7039,7 @@
           {
             "id": "nb1-alley",
             "name": "Asoke Neon Alley 2099",
-            "backdrop": "backdrop.cctv-room",
+            "backdrop": "backdrop.uw-cyber-alley",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cyber-alley",
@@ -4740,12 +7051,87 @@
               {
                 "who": "guard",
                 "say": "Halt! Sky Lift is Class-S clearance only. Flash your badge, kid.",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "guard",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               },
               {
                 "who": "neo",
                 "say": "Clear this checkpoint cleanly and Episode 2’s Sky Vault opens on easy stealth.",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "neo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -4786,7 +7172,7 @@
           {
             "id": "nb1-pin",
             "name": "Sky Lift Keypad",
-            "backdrop": "backdrop.cctv-room",
+            "backdrop": "backdrop.uw-cyber-alley",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cyber-alley",
@@ -4798,7 +7184,47 @@
               {
                 "who": "neo",
                 "say": "Terminal prompt: Enter the current 4-digit year of Neon Bangkok!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Sky Lift Keypad",
+                  "moves": [
+                    {
+                      "who": "neo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               }
             ],
             "after": {
@@ -4836,7 +7262,7 @@
           {
             "id": "nb1-talk",
             "name": "Express Lift Doors",
-            "backdrop": "backdrop.cctv-room",
+            "backdrop": "backdrop.uw-cyber-alley",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cyber-alley",
@@ -4848,7 +7274,51 @@
               {
                 "who": "guard",
                 "say": "Before those doors close, state your business with Director AI on Floor 99!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Express Lift Doors",
+                  "moves": [
+                    {
+                      "who": "guard",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               }
             ],
             "after": {
@@ -5041,7 +7511,7 @@
           {
             "id": "nb2-laser",
             "name": "โถงเลเซอร์ชั้น 99",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -5053,7 +7523,45 @@
               {
                 "who": "director",
                 "say": "อยากได้ฮาร์ดดิสก์ความจริงเหรอ? งั้นลองเต้นหลบม่านเลเซอร์สีแดงของฉันให้รอด 3 รอบก่อน!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "director",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -5101,7 +7609,7 @@
           {
             "id": "nb2-firewall",
             "name": "จูนคลื่นไฟร์วอลล์",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -5113,7 +7621,47 @@
               {
                 "who": "neo",
                 "say": "หน้าจอเซิร์ฟเวอร์แจ้งคลื่นไฟร์วอลล์โอเวอร์โหลดที่ย่าน 60–75 GHz! ปรับให้ตรงเป๊ะ!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: จูนคลื่นไฟร์วอลล์",
+                  "moves": [
+                    {
+                      "who": "neo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -5175,7 +7723,7 @@
           {
             "id": "nb2-escape",
             "name": "ทางหนีสู่ห้องส่งอากาศ",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -5187,7 +7735,51 @@
               {
                 "who": "director",
                 "say": "หยุดนะ! แกเอาไดรฟ์ความจริงไปไม่ได้หรอก ลิฟต์ทุกตัวถูกล็อกหมดแล้ว!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: ทางหนีสู่ห้องส่งอากาศ",
+                  "moves": [
+                    {
+                      "who": "director",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -5377,7 +7969,7 @@
           {
             "id": "nb2-laser",
             "name": "Floor 99 Laser Corridor",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -5389,7 +7981,45 @@
               {
                 "who": "director",
                 "say": "Want the truth drive? Dance past three waves of my crimson laser grid first!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "director",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -5437,7 +8067,7 @@
           {
             "id": "nb2-firewall",
             "name": "Firewall Frequency Sync",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -5449,7 +8079,47 @@
               {
                 "who": "neo",
                 "say": "Console scan says the firewall shatters between 60 and 75 GHz!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Firewall Frequency Sync",
+                  "moves": [
+                    {
+                      "who": "neo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -5511,7 +8181,7 @@
           {
             "id": "nb2-escape",
             "name": "Rooftop Broadcast Escape",
-            "backdrop": "backdrop.bank-vault",
+            "backdrop": "backdrop.uw-bank-vault",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "bank-vault",
@@ -5523,7 +8193,51 @@
               {
                 "who": "director",
                 "say": "Every elevator is sealed! You cannot leave Floor 99 with that drive!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Rooftop Broadcast Escape",
+                  "moves": [
+                    {
+                      "who": "director",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -5730,11 +8444,8 @@
             "name": "สตูดิโอออกอากาศสดชั้น 100",
             "backdrop": "backdrop.concert-stage",
             "stageVisual": {
-              "kind": "stage-3d",
-              "preset": "stage-arena",
-              "fog": 0.1,
-              "camera": "orbit-slow",
-              "lighting": "neon"
+              "kind": "stage-2d",
+              "effectId": "neon-arena-stage"
             },
             "deals": [
               {
@@ -5752,12 +8463,87 @@
               {
                 "who": "holo",
                 "say": "อย่าตกใจนะคะผู้ชมทางบ้าน ชายใส่หูฟังคนนี้แค่สตั๊นต์แมนโปรโมตซีรีส์ค่ะ!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "holo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               },
               {
                 "who": "neo",
                 "say": "อย่าไปเชื่อภาพโฮโลแกรม! เรามีหลักฐานจากห้องนิรภัยชั้น 99 อยู่ในมือแล้ว!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "neo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -5810,7 +8596,47 @@
               {
                 "who": "holo",
                 "say": "ถ้ามีของจริงก็เสียบขึ้นจอใหญ่ตอนนี้เลย อย่าดีแต่พูด!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: เปิดโปงกลางอากาศ",
+                  "moves": [
+                    {
+                      "who": "holo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               }
             ],
             "after": {
@@ -5861,7 +8687,51 @@
               {
                 "who": "holo",
                 "say": "สัญญาณเหลือ 10 วิสุดท้าย! แกจะฝากคำพูดอะไรถึงชาวกรุงเทพ 2099?",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: สุนทรพจน์ปิดซีรีส์",
+                  "moves": [
+                    {
+                      "who": "holo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               }
             ],
             "after": {
@@ -5984,6 +8854,12 @@
             "name": "Holo AI Anchor Rig",
             "code": "function drawActor(ctx, state) {\n  const w = state.width, h = state.height, sec = state.ms / 1000;\n  const cx = w * 0.5, cy = h * 0.56;\n  const bob = Math.sin(sec * 3.2) * 8;\n  const talk = state.speaking ? 0.6 + Math.abs(Math.sin(sec * 14)) * 0.4 : 0.12;\n  ctx.save();\n  ctx.strokeStyle = '#22d3ee';\n  ctx.fillStyle = 'rgba(34,211,238,0.18)';\n  ctx.lineWidth = 4;\n  ctx.beginPath();\n  ctx.arc(cx, cy - 62 + bob, 56, 0, Math.PI * 2);\n  ctx.fill(); ctx.stroke();\n  ctx.beginPath();\n  ctx.moveTo(cx - 74, cy + 88 + bob);\n  ctx.quadraticCurveTo(cx, cy + 4 + bob, cx + 74, cy + 88 + bob);\n  ctx.closePath();\n  ctx.fill(); ctx.stroke();\n  ctx.fillStyle = '#facc15';\n  ctx.fillRect(cx - 28, cy - 74 + bob, 18, 10);\n  ctx.fillRect(cx + 10, cy - 74 + bob, 18, 10);\n  for (let i = -3; i <= 3; i++) {\n    const bh = 6 + Math.abs(Math.sin(sec * 16 + i)) * 22 * talk;\n    ctx.fillStyle = '#f43f5e';\n    ctx.fillRect(cx + i * 10 - 3, cy - 34 + bob - bh * 0.5, 6, bh);\n  }\n  ctx.fillStyle = 'rgba(255,255,255,0.14)';\n  for (let y = 40; y < h - 40; y += 12) ctx.fillRect(cx - 80, y + ((sec * 20) % 12), 160, 2);\n  ctx.restore();\n}",
             "knobs": []
+          },
+          {
+            "id": "neon-arena-stage",
+            "name": "เวทีถ่ายทอดสดนีออน (Code 2D)",
+            "code": "function drawActor(ctx, state) {\n  const w = state.width, h = state.height, sec = state.ms / 1000;\n  const grad = ctx.createLinearGradient(0, 0, 0, h);\n  grad.addColorStop(0, '#09061a');\n  grad.addColorStop(0.58, '#1e1042');\n  grad.addColorStop(1, '#0c0820');\n  ctx.fillStyle = grad;\n  ctx.fillRect(0, 0, w, h);\n\n  // Sweeping neon broadcast spotlight cones\n  for (let i = 0; i < 3; i++) {\n    const sx = w * (0.2 + i * 0.3) + Math.sin(sec * (0.9 + i * 0.3)) * 120;\n    ctx.fillStyle = i === 1 ? 'rgba(244,63,94,0.12)' : 'rgba(34,211,238,0.13)';\n    ctx.beginPath();\n    ctx.moveTo(sx, 0);\n    ctx.lineTo(sx - 180, h);\n    ctx.lineTo(sx + 180, h);\n    ctx.closePath();\n    ctx.fill();\n  }\n\n  // Animated cyberpunk horizon perspective grid\n  const horizon = h * 0.58;\n  ctx.strokeStyle = 'rgba(34,211,238,0.34)';\n  ctx.lineWidth = 2;\n  for (let row = 0; row < 10; row++) {\n    const prog = ((row + (sec * 1.4) % 1) / 10);\n    const y = horizon + prog * prog * (h - horizon);\n    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();\n  }\n  for (let col = -8; col <= 8; col++) {\n    ctx.beginPath();\n    ctx.moveTo(w * 0.5 + col * 36, horizon);\n    ctx.lineTo(w * 0.5 + col * 210, h);\n    ctx.stroke();\n  }\n\n  // Live reactive broadcast equalizer skyline\n  const bars = 26;\n  const bw = w / bars;\n  for (let i = 0; i < bars; i++) {\n    const amp = (state.speaking ? 1.35 : 0.7) * (24 + Math.abs(Math.sin(sec * 3.8 + i * 0.65)) * 76);\n    ctx.fillStyle = i % 2 === 0 ? 'rgba(34,211,238,0.32)' : 'rgba(244,63,94,0.28)';\n    ctx.fillRect(i * bw + 4, horizon - amp, bw - 8, amp);\n  }\n}",
+            "knobs": []
           }
         ],
         "words": {
@@ -6081,11 +8957,8 @@
             "name": "Studio 100 Live Broadcast",
             "backdrop": "backdrop.concert-stage",
             "stageVisual": {
-              "kind": "stage-3d",
-              "preset": "stage-arena",
-              "fog": 0.1,
-              "camera": "orbit-slow",
-              "lighting": "neon"
+              "kind": "stage-2d",
+              "effectId": "neon-arena-stage"
             },
             "deals": [
               {
@@ -6103,12 +8976,87 @@
               {
                 "who": "holo",
                 "say": "Do not panic, viewers—this guy in headphones is just a stunt promo for our fall drama!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "holo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               },
               {
                 "who": "neo",
                 "say": "Ignore the hologram spin! I just pulled the real ledger straight out of Floor 99!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "neo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -6161,7 +9109,47 @@
               {
                 "who": "holo",
                 "say": "Plug your proof into the jumbotron right now or get escorted off air!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Air the Receipts",
+                  "moves": [
+                    {
+                      "who": "holo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               }
             ],
             "after": {
@@ -6212,7 +9200,51 @@
               {
                 "who": "holo",
                 "say": "Ten seconds before the feed drops! What is your final message to Bangkok 2099?",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Final Broadcast Line",
+                  "moves": [
+                    {
+                      "who": "holo",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "action"
+                }
               }
             ],
             "after": {
@@ -6334,6 +9366,12 @@
             "id": "holo-anchor",
             "name": "Holo AI Anchor Rig",
             "code": "function drawActor(ctx, state) {\n  const w = state.width, h = state.height, sec = state.ms / 1000;\n  const cx = w * 0.5, cy = h * 0.56;\n  const bob = Math.sin(sec * 3.2) * 8;\n  const talk = state.speaking ? 0.6 + Math.abs(Math.sin(sec * 14)) * 0.4 : 0.12;\n  ctx.save();\n  ctx.strokeStyle = '#22d3ee';\n  ctx.fillStyle = 'rgba(34,211,238,0.18)';\n  ctx.lineWidth = 4;\n  ctx.beginPath();\n  ctx.arc(cx, cy - 62 + bob, 56, 0, Math.PI * 2);\n  ctx.fill(); ctx.stroke();\n  ctx.beginPath();\n  ctx.moveTo(cx - 74, cy + 88 + bob);\n  ctx.quadraticCurveTo(cx, cy + 4 + bob, cx + 74, cy + 88 + bob);\n  ctx.closePath();\n  ctx.fill(); ctx.stroke();\n  ctx.fillStyle = '#facc15';\n  ctx.fillRect(cx - 28, cy - 74 + bob, 18, 10);\n  ctx.fillRect(cx + 10, cy - 74 + bob, 18, 10);\n  for (let i = -3; i <= 3; i++) {\n    const bh = 6 + Math.abs(Math.sin(sec * 16 + i)) * 22 * talk;\n    ctx.fillStyle = '#f43f5e';\n    ctx.fillRect(cx + i * 10 - 3, cy - 34 + bob - bh * 0.5, 6, bh);\n  }\n  ctx.fillStyle = 'rgba(255,255,255,0.14)';\n  for (let y = 40; y < h - 40; y += 12) ctx.fillRect(cx - 80, y + ((sec * 20) % 12), 160, 2);\n  ctx.restore();\n}",
+            "knobs": []
+          },
+          {
+            "id": "neon-arena-stage",
+            "name": "Neon Broadcast Stage (Code 2D)",
+            "code": "function drawActor(ctx, state) {\n  const w = state.width, h = state.height, sec = state.ms / 1000;\n  const grad = ctx.createLinearGradient(0, 0, 0, h);\n  grad.addColorStop(0, '#09061a');\n  grad.addColorStop(0.58, '#1e1042');\n  grad.addColorStop(1, '#0c0820');\n  ctx.fillStyle = grad;\n  ctx.fillRect(0, 0, w, h);\n\n  // Sweeping neon broadcast spotlight cones\n  for (let i = 0; i < 3; i++) {\n    const sx = w * (0.2 + i * 0.3) + Math.sin(sec * (0.9 + i * 0.3)) * 120;\n    ctx.fillStyle = i === 1 ? 'rgba(244,63,94,0.12)' : 'rgba(34,211,238,0.13)';\n    ctx.beginPath();\n    ctx.moveTo(sx, 0);\n    ctx.lineTo(sx - 180, h);\n    ctx.lineTo(sx + 180, h);\n    ctx.closePath();\n    ctx.fill();\n  }\n\n  // Animated cyberpunk horizon perspective grid\n  const horizon = h * 0.58;\n  ctx.strokeStyle = 'rgba(34,211,238,0.34)';\n  ctx.lineWidth = 2;\n  for (let row = 0; row < 10; row++) {\n    const prog = ((row + (sec * 1.4) % 1) / 10);\n    const y = horizon + prog * prog * (h - horizon);\n    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();\n  }\n  for (let col = -8; col <= 8; col++) {\n    ctx.beginPath();\n    ctx.moveTo(w * 0.5 + col * 36, horizon);\n    ctx.lineTo(w * 0.5 + col * 210, h);\n    ctx.stroke();\n  }\n\n  // Live reactive broadcast equalizer skyline\n  const bars = 26;\n  const bw = w / bars;\n  for (let i = 0; i < bars; i++) {\n    const amp = (state.speaking ? 1.35 : 0.7) * (24 + Math.abs(Math.sin(sec * 3.8 + i * 0.65)) * 76);\n    ctx.fillStyle = i % 2 === 0 ? 'rgba(34,211,238,0.32)' : 'rgba(244,63,94,0.28)';\n    ctx.fillRect(i * bw + 4, horizon - amp, bw - 8, amp);\n  }\n}",
             "knobs": []
           }
         ],
@@ -6477,7 +9515,7 @@
           {
             "id": "bm1-open",
             "name": "โต๊ะกู้ระเบิด — เหลือ 60 วิ",
-            "backdrop": "backdrop.crime-scene-room",
+            "backdrop": "backdrop.interrogation-room",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "interrogation",
@@ -6501,12 +9539,91 @@
               {
                 "who": "cutter",
                 "say": "หัวหน้า!! ไฟสีฟ้ากระพริบถี่มาก มีสาย แดง ฟ้า เหลือง ผมจะตัดเส้นไหนก่อนดี?!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "cutter",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               },
               {
                 "who": "guide",
                 "say": "ใจเย็นตั้ม! เปิดคู่มือ (หรือถามเพื่อน Seat 2 ในโหมดห้อง) แล้วเช็กให้ชัวร์ก่อนตัด!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "guide",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -6547,7 +9664,7 @@
           {
             "id": "bm2-wire",
             "name": "ตัดสายเส้นแรก",
-            "backdrop": "backdrop.crime-scene-room",
+            "backdrop": "backdrop.interrogation-room",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "interrogation",
@@ -6559,7 +9676,51 @@
               {
                 "who": "cutter",
                 "say": "คีมจ่ออยู่แล้ว! พิมพ์สีสายไฟที่ต้องตัดเส้นแรกมาเลย (RED / BLUE / YELLOW)!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: ตัดสายเส้นแรก",
+                  "moves": [
+                    {
+                      "who": "cutter",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -6597,7 +9758,7 @@
           {
             "id": "bm3-volt",
             "name": "ปรับแรงดันปิดตัวจุดชนวน",
-            "backdrop": "backdrop.crime-scene-room",
+            "backdrop": "backdrop.interrogation-room",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "interrogation",
@@ -6609,7 +9770,47 @@
               {
                 "who": "guide",
                 "say": "ขั้นตอนสุดท้าย! หมุนวอลลุ่มปรับแรงดันไฟให้อยู่ในช่วงปลอดภัยตามคู่มือหน้า 2!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: ปรับแรงดันปิดตัวจุดชนวน",
+                  "moves": [
+                    {
+                      "who": "guide",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -6825,7 +10026,7 @@
           {
             "id": "bm1-open",
             "name": "Interrogation Table — 60s Left",
-            "backdrop": "backdrop.crime-scene-room",
+            "backdrop": "backdrop.interrogation-room",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "interrogation",
@@ -6849,12 +10050,91 @@
               {
                 "who": "cutter",
                 "say": "Commander!! The blue LED is flashing—I see RED, BLUE, and YELLOW wires! Which one?!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "cutter",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               },
               {
                 "who": "guide",
                 "say": "Breathe, Tum! Check the manual (or ask Seat 2 in Room Mode) before you snip!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "guide",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -6895,7 +10175,7 @@
           {
             "id": "bm2-wire",
             "name": "Snip Wire #1",
-            "backdrop": "backdrop.crime-scene-room",
+            "backdrop": "backdrop.interrogation-room",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "interrogation",
@@ -6907,7 +10187,51 @@
               {
                 "who": "cutter",
                 "say": "Pliers on the wire! Type which color to cut first (RED / BLUE / YELLOW)!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Snip Wire #1",
+                  "moves": [
+                    {
+                      "who": "cutter",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -6945,7 +10269,7 @@
           {
             "id": "bm3-volt",
             "name": "Final Voltage Trim",
-            "backdrop": "backdrop.crime-scene-room",
+            "backdrop": "backdrop.interrogation-room",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "interrogation",
@@ -6957,7 +10281,47 @@
               {
                 "who": "guide",
                 "say": "Final step! Dial the circuit voltage into the safe band from Page 2!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Final Voltage Trim",
+                  "moves": [
+                    {
+                      "who": "guide",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -7195,7 +10559,7 @@
           {
             "id": "ct1-open",
             "name": "บัลลังก์ศาลพรมแดง",
-            "backdrop": "backdrop.courtroom",
+            "backdrop": "backdrop.uw-courtroom",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "courtroom",
@@ -7219,12 +10583,87 @@
               {
                 "who": "prosecutor",
                 "say": "ท่านผู้พิพากษา! มีเศษหนังหมูกรอบตกบนปุ่ม Spacebar ของจำเลย คดีนี้ปิดได้เลย!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "prosecutor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               },
               {
                 "who": "lawyer",
                 "say": "คัดค้านครับ!! อย่าเพิ่งด่วนสรุปจนกว่าศาลจะได้เห็นเอกสารชิ้นนี้!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "lawyer",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -7265,7 +10704,7 @@
           {
             "id": "ct2-evidence",
             "name": "ช่วงยื่นหลักฐานหักล้าง",
-            "backdrop": "backdrop.courtroom",
+            "backdrop": "backdrop.uw-courtroom",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "courtroom",
@@ -7277,7 +10716,47 @@
               {
                 "who": "prosecutor",
                 "say": "ไหนล่ะเอกสารกฎหมายที่จะทำให้การขโมยหมูกรอบคำสุดท้ายไม่ผิด?! ชูขึ้นมาให้ศาลดูซิ!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: ช่วงยื่นหลักฐานหักล้าง",
+                  "moves": [
+                    {
+                      "who": "prosecutor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -7316,7 +10795,7 @@
           {
             "id": "ct3-verdict",
             "name": "คำแถลงปิดคดี",
-            "backdrop": "backdrop.courtroom",
+            "backdrop": "backdrop.uw-courtroom",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "courtroom",
@@ -7328,7 +10807,51 @@
               {
                 "who": "prosecutor",
                 "say": "ถึงกฎตู้เย็นจะเปิดช่องไว้ แต่หมูกรอบคำสุดท้ายมันคือเรื่องของศีลธรรมนะทนาย!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: คำแถลงปิดคดี",
+                  "moves": [
+                    {
+                      "who": "prosecutor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -7528,7 +11051,7 @@
           {
             "id": "ct1-open",
             "name": "Red-Carpet Courtroom",
-            "backdrop": "backdrop.courtroom",
+            "backdrop": "backdrop.uw-courtroom",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "courtroom",
@@ -7552,12 +11075,87 @@
               {
                 "who": "prosecutor",
                 "say": "Your Honor! Crispy pork crumbs were recovered from the defendant’s Spacebar. Case closed!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "prosecutor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               },
               {
                 "who": "lawyer",
                 "say": "OBJECTION!! Do not bang that gavel until the court sees this handbook!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "lunge",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["closer"],
+                  "moves": [
+                    {
+                      "who": "lawyer",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -7598,7 +11196,7 @@
           {
             "id": "ct2-evidence",
             "name": "Present the Counter-Evidence",
-            "backdrop": "backdrop.courtroom",
+            "backdrop": "backdrop.uw-courtroom",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "courtroom",
@@ -7610,7 +11208,47 @@
               {
                 "who": "prosecutor",
                 "say": "Show the court one shred of written proof that excuses snack theft!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Present the Counter-Evidence",
+                  "moves": [
+                    {
+                      "who": "prosecutor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -7649,7 +11287,7 @@
           {
             "id": "ct3-verdict",
             "name": "Closing Argument",
-            "backdrop": "backdrop.courtroom",
+            "backdrop": "backdrop.uw-courtroom",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "courtroom",
@@ -7661,7 +11299,51 @@
               {
                 "who": "prosecutor",
                 "say": "Even with a loophole, taking the LAST crispy bite violates sacred office morality!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Closing Argument",
+                  "moves": [
+                    {
+                      "who": "prosecutor",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "tense"
+                }
               }
             ],
             "after": {
@@ -7904,7 +11586,7 @@
           {
             "id": "sd1-cafe",
             "name": "คาเฟ่ 24 ชม. — เวลา 00:15 น.",
-            "backdrop": "backdrop.board-game-cafe",
+            "backdrop": "backdrop.rainy-cafe",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cafe",
@@ -7938,12 +11620,95 @@
               {
                 "who": "lead",
                 "say": "เฮ้ยทุกคน!! หน้าจอขึ้น 404 หมดเลย ใครแอบกดลบรีโปโปรเจกต์จบเมื่อกี้ตอน 00:14 น.?!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "lead",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               },
               {
                 "who": "intern",
                 "say": "ไม่ใช่ผมแน่นอนครับพี่! ผมเพิ่งเดินถือโกโก้กลับมาจากเคาน์เตอร์เองนะ!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "laugh",
+                      "at": 0.1
+                    },
+                    {
+                      "id": "pop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "intern",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -7984,7 +11749,7 @@
           {
             "id": "sd2-clue",
             "name": "ตรวจ Log เราเตอร์คาเฟ่",
-            "backdrop": "backdrop.board-game-cafe",
+            "backdrop": "backdrop.rainy-cafe",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cafe",
@@ -7996,7 +11761,47 @@
               {
                 "who": "lead",
                 "say": "เราเตอร์คาเฟ่คาย log ออกมาแล้ว! ตอน 00:14 น. มีคนต่อฮอตสปอตชื่อ \"CapBoy-iPhone\" แอบ force-push ทับ main!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ฉากที่ 2: ตรวจ Log เราเตอร์คาเฟ่",
+                  "moves": [
+                    {
+                      "who": "lead",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -8037,7 +11842,7 @@
           {
             "id": "sd3-vote",
             "name": "โหวตจับสายลับรอบสุดท้าย",
-            "backdrop": "backdrop.board-game-cafe",
+            "backdrop": "backdrop.rainy-cafe",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cafe",
@@ -8049,7 +11854,51 @@
               {
                 "who": "intern",
                 "say": "อย่ารุมโหวตผมสิ! ถ้ามีหลักฐานมัดตัวจริงๆ ก็เอาออกมาโชว์ทั้งโต๊ะเลย!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ฉากที่ 3: โหวตจับสายลับรอบสุดท้าย",
+                  "moves": [
+                    {
+                      "who": "intern",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -8279,7 +12128,7 @@
           {
             "id": "sd1-cafe",
             "name": "24/7 Cafe — 00:15 AM",
-            "backdrop": "backdrop.board-game-cafe",
+            "backdrop": "backdrop.rainy-cafe",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cafe",
@@ -8313,12 +12162,95 @@
               {
                 "who": "lead",
                 "say": "EVERYBODY FREEZE! Staging just returned 404—who wiped our capstone repo at 00:14 AM?!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["pan"],
+                  "moves": [
+                    {
+                      "who": "lead",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               },
               {
                 "who": "intern",
                 "say": "Not me, boss! I was literally at the counter picking up iced cocoa!",
-                "pose": "roast-laugh"
+                "pose": "roast-laugh",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "laugh",
+                      "at": 0.1
+                    },
+                    {
+                      "id": "pop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["sway"],
+                  "moves": [
+                    {
+                      "who": "intern",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": 42,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": 4
+                        },
+                        {
+                          "at": 0.6,
+                          "x": 14,
+                          "y": -4,
+                          "size": 104,
+                          "tilt": -2
+                        },
+                        {
+                          "at": 1,
+                          "x": 18,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ],
             "after": {
@@ -8359,7 +12291,7 @@
           {
             "id": "sd2-clue",
             "name": "Cafe Router Dump",
-            "backdrop": "backdrop.board-game-cafe",
+            "backdrop": "backdrop.rainy-cafe",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cafe",
@@ -8371,7 +12303,47 @@
               {
                 "who": "lead",
                 "say": "Got it! At 00:14 AM, a device tethered to \"BeanieBoy-iPhone\" force-pushed an empty commit!",
-                "pose": "neutral"
+                "pose": "neutral",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "hop",
+                      "at": 0.05
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "wipe",
+                  "card": "ACT 2: Cafe Router Dump",
+                  "moves": [
+                    {
+                      "who": "lead",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
@@ -8412,7 +12384,7 @@
           {
             "id": "sd3-vote",
             "name": "Final Table Vote",
-            "backdrop": "backdrop.board-game-cafe",
+            "backdrop": "backdrop.rainy-cafe",
             "stageVisual": {
               "kind": "stage-3d",
               "preset": "cafe",
@@ -8424,7 +12396,51 @@
               {
                 "who": "intern",
                 "say": "Do not eject me without hard proof! Put your evidence on the table!",
-                "pose": "shocked-rage"
+                "pose": "shocked-rage",
+                "stage": {
+                  "effects": [
+                    {
+                      "id": "bang",
+                      "at": 0.05
+                    },
+                    {
+                      "id": "shake",
+                      "at": 0.1
+                    }
+                  ],
+                  "shots": ["whip"],
+                  "cut": "iris",
+                  "card": "ACT 3: Final Table Vote",
+                  "moves": [
+                    {
+                      "who": "intern",
+                      "keys": [
+                        {
+                          "at": 0,
+                          "x": -38,
+                          "y": 0,
+                          "size": 96,
+                          "tilt": -3
+                        },
+                        {
+                          "at": 0.55,
+                          "x": -12,
+                          "y": -3,
+                          "size": 102,
+                          "tilt": 2
+                        },
+                        {
+                          "at": 1,
+                          "x": -16,
+                          "y": 0,
+                          "size": 100,
+                          "tilt": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "music": "mystery"
+                }
               }
             ],
             "after": {
