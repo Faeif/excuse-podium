@@ -1,5 +1,6 @@
 import type { ActorRig, ActorVisual, CastPose } from '@ep/contracts'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { memo } from 'react'
 import { blockScene } from './blocking.ts'
 import { CastRig } from './CastRig.tsx'
 import type { OnStage } from './standing.ts'
@@ -36,7 +37,7 @@ const CLOSE_UP_SCALE = 1.14
 /** Who listens is less lit, and who stands further back even less. */
 const SHADE = { near: 'z-10', front: 'z-1 brightness-60', back: 'brightness-40' } as const
 
-export function SceneCast({
+export const SceneCast = memo(function SceneCast({
   stageId,
   actors,
   speakerId,
@@ -106,4 +107,4 @@ export function SceneCast({
       </AnimatePresence>
     </div>
   )
-}
+})

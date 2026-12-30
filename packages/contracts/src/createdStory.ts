@@ -10,7 +10,7 @@ import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
 import { CatalogSeasonId } from './catalog.ts'
 import { INTERACTION_LIMITS, TALK_MODES } from './interaction.ts'
 import { ITEM_LIMITS, StoryItem } from './item.ts'
-import { StoryMood } from './mood.ts'
+import { StoryFormat, StoryMood } from './mood.ts'
 import { OLD_LIE_LIMITS, OldLieShape } from './oldLie.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
@@ -26,11 +26,11 @@ import { CastPose } from './turn.ts'
 export const FINISH = 'finish'
 
 export const CREATED_STORY_LIMITS = {
-  cast: 6,
-  meters: 3,
+  cast: 10,
+  meters: 5,
   scenes: 30,
-  endings: 8,
-  lines: 8,
+  endings: 12,
+  lines: 16,
   options: 4,
   words: 8,
   stake: 40,
@@ -44,6 +44,8 @@ export const CREATED_STORY_LIMITS = {
   say: 320,
   word: 32,
   parts: 12,
+  tags: 6,
+  tag: 24,
 } as const
 const LIMITS = CREATED_STORY_LIMITS
 
@@ -65,7 +67,7 @@ const StoryCondition = z
   .object({
     meters: z
       .array(z.object({ id: Id, min: Level.optional(), max: Level.optional() }).strict())
-      .max(3)
+      .max(LIMITS.meters)
       .default([]),
     picked: z.array(Id).max(3).default([]),
     /** Things the player has looked at closely or was given. */
@@ -330,6 +332,10 @@ export const CreatedStory = z
     /** What it is about, for somebody who is deciding whether to play. */
     synopsis: text(LIMITS.synopsis).optional(),
     mood: StoryMood.optional(),
+    /** High-level experience format (anime-vn, webtoon, chat-rp, viral-shorts, rpg-battle, learning-lab, etc.). */
+    format: StoryFormat.optional(),
+    /** Free-form discovery tags for filtering and personalization (up to 6). */
+    tags: z.array(cleanSingleLineText(1, LIMITS.tag)).max(LIMITS.tags).optional(),
     /** Optional UI skin (dialogue box style, typography, HUD style, palette). */
     theme: StoryTheme.optional(),
     /** Optional private role cards per seat for 2P Co-op / 1v1 Duel / Social Deduction rooms. */

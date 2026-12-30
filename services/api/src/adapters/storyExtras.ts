@@ -270,31 +270,136 @@ export function buildCharacterOpener(
   return `ทักมาจาก ${characterName} เรื่อง “${story.title}” หลังจบแบบ “${endingTitle}” เป็นไงบ้าง ยังจะยืนยันคำเดิมอยู่ไหม?`
 }
 
+/** Strips internal bracketed prefixes like `[Party 3-16P]` from display titles. */
+function cleanDisplayTitle(title: string): string {
+  return title.replace(/^\[[^\]]+\]\s*/, '').trim() || title
+}
+
+function buildDirectChatOpener(story: SoloStory, characterName: string, locale: Locale): string {
+  const firstSpoken = story.nodes
+    .flatMap((n) => (n.kind === 'scene' ? n.lines : []))
+    .find((b) => Boolean(b.who) && b.say.trim().length >= 8)?.say
+  const cleanTitle = cleanDisplayTitle(story.title)
+  if (firstSpoken) return firstSpoken.slice(0, 220)
+  if (locale === 'en') {
+    return `Hey, I'm ${characterName} from “${cleanTitle}”. What's on your mind?`
+  }
+  return `หวัดดี เรา ${characterName} จากเรื่อง “${cleanTitle}” ทักมามีอะไรอยากคุยหรืออยากลองของเหรอ?`
+}
+
+interface CharacterThreadRow {
+  story: string
+  character_id: string
+  started_at: Date
+  hidden_at: Date | null
+}
+
+async function loadCharacterThreadRows(pool: Pool, userId: string): Promise<CharacterThreadRow[]> {
+  try {
+    const res = await withUserScope(pool, userId, (db) =>
+      db.query<CharacterThreadRow>(
+        `SELECT story, character_id, started_at, hidden_at
+         FROM character_threads
+         WHERE user_id=$1
+         ORDER BY started_at DESC
+         LIMIT $2`,
+        [userId, MAX_INBOX_STORIES * 2],
+      ),
+    )
+    return res.rows
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === '42P01') return []
+    throw error
+  }
+}
+
+export async function startCharacterThread(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  characterId: string,
+): Promise<void> {
+  await withUserScope(pool, userId, (db) =>
+    db.query(
+      `INSERT INTO character_threads(user_id, story, character_id, started_at, hidden_at)
+       VALUES($1, $2, $3, now(), NULL)
+       ON CONFLICT (user_id, story)
+       DO UPDATE SET character_id = EXCLUDED.character_id, hidden_at = NULL, started_at = now()`,
+      [userId, storyId, characterId],
+    ),
+  )
+}
+
+export async function deleteCharacterThread(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  opts?: { resetOnly?: boolean | undefined },
+): Promise<void> {
+  await withUserScope(pool, userId, async (db) => {
+    await db.query(`DELETE FROM character_messages WHERE user_id=$1 AND story=$2`, [
+      userId,
+      storyId,
+    ])
+    if (!opts?.resetOnly) {
+      await db.query(
+        `INSERT INTO character_threads(user_id, story, character_id, started_at, hidden_at)
+         VALUES($1, $2, 'lead', now(), now())
+         ON CONFLICT (user_id, story)
+         DO UPDATE SET hidden_at = now()`,
+        [userId, storyId],
+      )
+    }
+  })
+}
+
 export async function loadCharacterInbox(
   pool: Pool,
   progress: StoryProgressStore,
   userId: string,
   locale: Locale,
 ): Promise<CharacterInboxResponse> {
-  const rows = await progress.detailed(userId, MAX_INBOX_STORIES)
-  if (rows.length === 0) return { threads: [] }
-
-  const stored = await withUserScope(pool, userId, (db) =>
-    db.query<{
-      id: string
-      story: string
-      character_id: string
-      sender: 'character' | 'player'
-      body: string
-      created_at: Date
-    }>(
-      `SELECT id, story, character_id, sender, body, created_at
-       FROM character_messages
-       WHERE user_id=$1
-       ORDER BY created_at ASC`,
-      [userId],
+  const [rows, threadRows, stored] = await Promise.all([
+    progress.detailed(userId, MAX_INBOX_STORIES),
+    loadCharacterThreadRows(pool, userId),
+    withUserScope(pool, userId, (db) =>
+      db.query<{
+        id: string
+        story: string
+        character_id: string
+        sender: 'character' | 'player'
+        body: string
+        created_at: Date
+      }>(
+        `SELECT id, story, character_id, sender, body, created_at
+         FROM character_messages
+         WHERE user_id=$1
+         ORDER BY created_at ASC`,
+        [userId],
+      ),
     ),
+  ])
+
+  const hiddenStories = new Set(threadRows.filter((t) => t.hidden_at !== null).map((t) => t.story))
+  const explicitByStory = new Map(
+    threadRows.filter((t) => t.hidden_at === null).map((t) => [t.story, t]),
   )
+  const progressByStory = new Map(rows.map((r) => [r.story, r]))
+
+  const storyIds: string[] = []
+  const seen = new Set<string>()
+  for (const row of threadRows) {
+    if (row.hidden_at !== null || seen.has(row.story)) continue
+    seen.add(row.story)
+    storyIds.push(row.story)
+  }
+  for (const row of rows) {
+    if (hiddenStories.has(row.story) || seen.has(row.story)) continue
+    seen.add(row.story)
+    storyIds.push(row.story)
+  }
+  const activeIds = storyIds.slice(0, MAX_INBOX_STORIES)
+  if (activeIds.length === 0) return { threads: [] }
 
   const byStory = new Map<string, CharacterMessageItem[]>()
   for (const msg of stored.rows) {
@@ -308,31 +413,51 @@ export async function loadCharacterInbox(
     byStory.set(msg.story, list)
   }
 
+  // Batch resolve stories in parallel to eliminate sequential N+1 round-trips.
+  const resolvedList = await Promise.all(
+    activeIds.map(async (id) => ({ id, resolved: await resolveStoryForExtras(pool, id, locale) })),
+  )
+
   const threads: CharacterThread[] = []
-  for (const row of rows) {
-    const resolved = await resolveStoryForExtras(pool, row.story, locale)
+  for (const { id: storyId, resolved } of resolvedList) {
     if (!resolved) continue
     const { story } = resolved
-    const char = pickInboxCharacter(story, row)
+    const progressRow = progressByStory.get(storyId)
+    const explicitRow = explicitByStory.get(storyId)
+    const char =
+      (explicitRow ? story.cast.find((c) => c.id === explicitRow.character_id) : undefined) ??
+      (progressRow ? pickInboxCharacter(story, progressRow) : story.cast[0])
     if (!char) continue
-    const backdrop = story.places[0]?.backdrop ?? 'backdrop.classroom-r301'
+
+    const firstPlace = story.places[0]
+    const backdrop = firstPlace?.backdrop ?? 'backdrop.classroom-r301'
+    const stagePreset =
+      firstPlace?.stageVisual?.kind === 'stage-3d' ? firstPlace.stageVisual.preset : undefined
+    const isDirectChat = !progressRow
+    const baseTimestamp =
+      progressRow?.updatedAt ?? explicitRow?.started_at.toISOString() ?? new Date().toISOString()
     const opener: CharacterMessageItem = {
-      id: `opener-${row.story}`,
+      id: `opener-${storyId}`,
       sender: 'character',
-      body: buildCharacterOpener(story, row, char.name, locale),
-      createdAt: row.updatedAt,
+      body: progressRow
+        ? buildCharacterOpener(story, progressRow, char.name, locale)
+        : buildDirectChatOpener(story, char.name, locale),
+      createdAt: baseTimestamp,
     }
-    const savedMessages = (byStory.get(row.story) ?? []).slice(-MAX_MESSAGES_PER_THREAD)
+    const savedMessages = (byStory.get(storyId) ?? []).slice(-MAX_MESSAGES_PER_THREAD)
     const messages = [opener, ...savedMessages]
-    const updatedAt = messages.at(-1)?.createdAt ?? row.updatedAt
+    const updatedAt = messages.at(-1)?.createdAt ?? baseTimestamp
     threads.push({
-      story: row.story,
-      storyTitle: story.title,
-      endingId: row.last.ending,
-      endingTitle: row.last.title,
+      story: storyId,
+      storyTitle: cleanDisplayTitle(story.title),
+      endingId: progressRow?.last.ending ?? 'direct-chat',
+      endingTitle: progressRow?.last.title ?? (locale === 'en' ? 'Direct chat' : 'แชตตรง'),
       characterId: char.id,
       characterName: char.name,
       portrait: char.portrait ?? 'avatar.f1-creator',
+      ...(char.visual ? { visual: char.visual } : {}),
+      ...(stagePreset ? { stagePreset } : {}),
+      ...(isDirectChat ? { isDirectChat: true } : {}),
       backdrop,
       updatedAt,
       messages,

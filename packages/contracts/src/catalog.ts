@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { ActorVisual, STAGE_3D_PRESETS } from './actorVisual.ts'
-import { StoryMood } from './mood.ts'
+import { StoryFormat, StoryMood } from './mood.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
 import { BOX_STYLES } from './storyTheme.ts'
@@ -184,10 +184,12 @@ const CatalogVisualExtras = {
     .enum(['solo-micro', 'solo-deep', 'saga', 'coop-2p', 'duel-1v1', 'party', 'social-deduction'])
     .optional(),
   boxStyle: z.enum(BOX_STYLES).optional(),
+  format: StoryFormat.optional(),
+  tags: z.array(cleanSingleLineText(1, 24)).max(6).optional(),
 }
 
 export const PublicCatalogEpisode = CatalogEpisodeBase.extend({
-  cast: z.array(CatalogCastMember).min(1).max(6),
+  cast: z.array(CatalogCastMember).min(1).max(10),
   chapters: z.array(CatalogChapter).min(1).max(12),
   situationsTh: z.array(cleanSingleLineText(4, 240)).min(1).max(10),
   situationsEn: z.array(cleanSingleLineText(4, 240)).min(1).max(10),
@@ -198,7 +200,7 @@ export const PublicCatalogEpisode = CatalogEpisodeBase.extend({
     })
     .strict(),
   part: CatalogPart.optional(),
-  endings: z.array(PublicEnding).min(3).max(8),
+  endings: z.array(PublicEnding).min(3).max(12),
   ...CatalogVisualExtras,
 }).strict()
 export type PublicCatalogEpisode = z.infer<typeof PublicCatalogEpisode>
@@ -237,7 +239,7 @@ export const CatalogSummaryItem = z
     /** What the main character says from the poster. */
     leadLineTh: cleanSingleLineText(1, 200),
     leadLineEn: cleanSingleLineText(1, 200),
-    endingCount: z.number().int().min(1).max(8),
+    endingCount: z.number().int().min(1).max(12),
     chapterCount: z.number().int().min(1).max(12),
     part: CatalogPart.optional(),
     /** True when the player can type or speak an excuse at the very first question. */

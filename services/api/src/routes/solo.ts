@@ -41,7 +41,8 @@ import {
 } from '../adapters/distributedLimits.ts'
 import { createFileStore } from '../adapters/fileStore.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
-import { COIN_COSTS, FREE_SOLO_AI_TURNS_PER_DAY, type WalletStore } from '../domain/billing.ts'
+import { consumeAiChatTurn } from '../domain/aiQuota.ts'
+import type { WalletStore } from '../domain/billing.ts'
 import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import { whisperTo } from '../domain/soloAside.ts'
 import { answerText } from '../domain/soloChat.ts'
@@ -307,26 +308,15 @@ export function registerSoloRoutes(
       )
       if (!total.allowed) return null
       if (isAuthenticated && walletStore && userQuotas) {
-        const wallet = await walletStore.getOrInitWallet(player)
-        const hasUnlimitedPass =
-          wallet.passActiveUntil !== null || wallet.creatorActiveUntil !== null
-        if (!hasUnlimitedPass) {
-          const freeSlot = await userQuotas.consumeFreeSlot(
-            player,
-            'solo_ai',
-            FREE_SOLO_AI_TURNS_PER_DAY,
-          )
-          if (!freeSlot) {
-            const spend = await walletStore.spendCoins({
-              userId: player,
-              amount: COIN_COSTS.soloAi,
-              reason: 'solo_ai',
-              idempotencyKey: `solo_ai:${player}:${requestId}`,
-              refId: story.id,
-            })
-            if (!spend.ok) return null
-          }
-        }
+        const billing = await consumeAiChatTurn({
+          userId: player,
+          requestId,
+          refId: story.id,
+          channel: 'solo_ai',
+          walletStore,
+          userQuotas,
+        })
+        if (!billing.allowed) return null
       }
       const onFailure = (reason: string) => logger?.warn({ requestId, reason }, 'solo_reply_failed')
       return askListener({ ...heard, story, locale, past }, { env, fetchFn, onFailure })

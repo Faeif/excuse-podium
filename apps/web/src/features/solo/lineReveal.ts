@@ -49,18 +49,35 @@ export const lineLength = (line: Pick<SoloBeat, 'say' | 'stage'> | undefined, is
 export const restTime = (text: string) =>
   Math.max(REST_AT_LEAST_MS, splitLetters(text).length * REST_LETTER_MS)
 
-/** Brings a line up letter by letter. `finish` shows the rest at once. */
+/** Brings a line up smoothly without churning React state 31x/sec (batched at ~20Hz via rAF). */
 export function useLineReveal(text: string, speed: TextSpeed, isVoiced: boolean) {
   const parts = useMemo(() => splitLetters(text), [text])
   const times = useMemo(() => letterTimes(text, speed, isVoiced), [text, speed, isVoiced])
   const [count, setCount] = useState(0)
   const isDone = speed === 'instant' || count >= times.length
   useEffect(() => {
-    if (isDone) return
-    const wait = (times[count] ?? 0) - (times[count - 1] ?? 0)
-    const timer = setTimeout(() => setCount(count + 1), wait)
-    return () => clearTimeout(timer)
-  }, [times, count, isDone])
+    if (isDone || times.length === 0) return
+    const start = performance.now()
+    let rafId = 0
+    let lastEmit = 0
+    const step = (now: number) => {
+      const elapsed = now - start
+      // Advance directly to whichever grapheme is due at `elapsed`, emitting React updates at most ~20Hz.
+      let next = 0
+      while (next < times.length && (times[next] ?? 0) <= elapsed) next += 1
+      if (next >= times.length) {
+        setCount(times.length)
+        return
+      }
+      if (now - lastEmit >= 50) {
+        lastEmit = now
+        setCount((prev) => Math.max(next, prev))
+      }
+      rafId = requestAnimationFrame(step)
+    }
+    rafId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(rafId)
+  }, [times, isDone])
   const finish = useCallback(() => setCount(times.length), [times])
   return { shown: isDone ? text : parts.slice(0, count).join(''), isDone, finish }
 }

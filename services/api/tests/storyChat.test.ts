@@ -407,7 +407,7 @@ describe('the story chat', () => {
     ])
     const { events } = await say()
     expect(events.at(-1)).toMatchObject({ why: 'done', coins: 26 })
-    expect(await coins()).toEqual({ trial: 0, paid: 1000 - (26 - AI_TRIAL_COINS), given: 100 })
+    expect(await coins()).toEqual({ trial: 0, paid: 1000 - (26 - AI_TRIAL_COINS), given: 30 })
     await say()
     expect(await coins()).toMatchObject({ trial: 0, paid: 1000 - 6 - 2 })
   })

@@ -1,15 +1,18 @@
 import { assetUrl, hasAsset } from '@ep/assets'
 import type { PublicCatalogEpisode } from '@ep/contracts'
+import { normalizeLocale } from '@ep/i18n'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'wouter'
+import { Link, useLocation, useParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { fetchCatalogEpisode } from '../features/catalog/catalogApi.ts'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { CatalogStandingBar } from '../features/creators/StandingBar.tsx'
+import { loginPath } from '../features/entry/returnPath.ts'
 import { genrePath } from '../features/explore/GenreRail.tsx'
 import { Shelf } from '../features/explore/Shelf.tsx'
 import { StoryCard } from '../features/explore/StoryCard.tsx'
+import { startInboxThread } from '../features/solo/extrasApi.ts'
 import { PartList } from '../features/solo/PartList.tsx'
 import { PlayerName } from '../features/solo/PlayerName.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
@@ -19,6 +22,7 @@ import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { ActorAvatar } from '../stage/renderers/ActorAvatar.tsx'
 import { plateForStagePreset } from '../stage/renderers/stagePlates.ts'
 import { HeroBones } from '../ui/Bones.tsx'
+import { IconChat } from '../ui/ExploreIcons.tsx'
 import { Button, buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
 
 type StoryState =
@@ -76,9 +80,12 @@ export function StoryDetailPage() {
 
 function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
   const { t, i18n } = useTranslation()
+  const isTh = i18n.language.startsWith('th')
   const L = (th: string, en: string) => keepThaiWords(pickLocale(i18n.language, th, en))
   const [save] = useState(() => readSoloSave(episode.id))
-  const situations = i18n.language.startsWith('th') ? episode.situationsTh : episode.situationsEn
+  const situations = isTh ? episode.situationsTh : episode.situationsEn
+  const openingChapter = episode.chapters[0]
+  const leadMember = episode.cast[0]
 
   const plateId = plateForStagePreset(episode.stagePreset)
   const coverBackdrop =
@@ -120,14 +127,48 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
             <Pill>{t(`mood.${episode.mood}`)}</Pill>
             <Pill>{t('pages.catalog.difficulty', { count: episode.difficulty })}</Pill>
             <Pill>{t('pages.explore.minutes', { count: episode.minutes })}</Pill>
+            {episode.visualStyle && episode.visualStyle !== 'portrait' && (
+              <Pill>{episode.visualStyle.toUpperCase()}</Pill>
+            )}
+            {episode.format && <Pill>{episode.format}</Pill>}
+            {(episode.tags ?? []).map((tag) => (
+              <Pill key={tag}>#{tag}</Pill>
+            ))}
           </div>
           <h1 className="font-display text-display font-bold text-balance text-cream italic">
             {L(episode.titleTh, episode.titleEn)}
           </h1>
           <p className="text-lead text-cream">{L(episode.hookTh, episode.hookEn)}</p>
+          {/* Role & Opening Scene Preview (minimine-inspired clarity) */}
+          <div className="flex flex-col gap-3 rounded-card border-2 border-cream/15 bg-ink-soft/80 p-4">
+            <div className="flex flex-col gap-1 border-l-3 border-marquee pl-3">
+              <span className="font-display text-caption font-bold text-marquee">
+                {t('pages.explore.yourRole')}
+              </span>
+              <p className="text-small text-cream">
+                {L(episode.relationship.initialStatusTh, episode.relationship.initialStatusEn)} —{' '}
+                {L(episode.tropeInspirationTh, episode.tropeInspirationEn)}
+              </p>
+            </div>
+            {openingChapter && (
+              <div className="flex flex-col gap-1.5 rounded-lg border border-cream/10 bg-ink/70 p-3">
+                <span className="font-mono text-caption text-cream-dim">
+                  {L(openingChapter.locationHeaderTh, openingChapter.locationHeaderEn)}
+                </span>
+                <p className="text-small text-cream-dim italic">
+                  {L(openingChapter.narrationTh, openingChapter.narrationEn)}
+                </p>
+                <p className="border-l-2 border-marquee pl-2.5 font-display text-body font-bold text-cream">
+                  {leadMember ? `${L(leadMember.nameTh, leadMember.nameEn)}: ` : ''}“
+                  {L(openingChapter.leadLineTh, openingChapter.leadLineEn)}”
+                </p>
+              </div>
+            )}
+          </div>
           <PartList storyId={episode.id} />
           <SoloEntry
             storyId={episode.id}
+            leadCharacterId={leadMember?.id}
             after={
               episode.part && {
                 id: episode.part.after,
@@ -200,9 +241,17 @@ function MoreLikeThis({ episode }: { episode: PublicCatalogEpisode }) {
   )
 }
 
-function SoloEntry({ storyId, after }: Parameters<typeof SoloPlayLinks>[0]) {
-  const { t } = useTranslation('solo')
+function SoloEntry({
+  storyId,
+  leadCharacterId,
+  after,
+}: Parameters<typeof SoloPlayLinks>[0] & { leadCharacterId?: string | undefined }) {
+  const { t, i18n } = useTranslation('solo')
+  const { t: tc } = useTranslation()
+  const locale = normalizeLocale(i18n.language)
+  const [, navigate] = useLocation()
   const [copied, setCopied] = useState(false)
+  const [startingChat, setStartingChat] = useState(false)
   const copyShare = () => {
     const url = `${window.location.origin}/stories/${storyId}/play`
     navigator.clipboard
@@ -212,6 +261,23 @@ function SoloEntry({ storyId, after }: Parameters<typeof SoloPlayLinks>[0]) {
         setTimeout(() => setCopied(false), 2500)
       })
       .catch(() => undefined)
+  }
+  const openDirectChat = async () => {
+    if (startingChat) return
+    setStartingChat(true)
+    try {
+      const res = await startInboxThread(storyId, {
+        locale,
+        ...(leadCharacterId ? { characterId: leadCharacterId } : {}),
+      })
+      if (res === 'signedOut') {
+        navigate(loginPath(`/stories/${storyId}`))
+        return
+      }
+      navigate(`/inbox?story=${encodeURIComponent(storyId)}`)
+    } finally {
+      setStartingChat(false)
+    }
   }
   return (
     <>
@@ -225,6 +291,15 @@ function SoloEntry({ storyId, after }: Parameters<typeof SoloPlayLinks>[0]) {
       </ol>
       <div className="flex flex-wrap gap-3">
         <SoloPlayLinks storyId={storyId} after={after} />
+        <Button
+          variant="secondary"
+          size="lg"
+          disabled={startingChat}
+          onClick={() => void openDirectChat()}
+        >
+          <IconChat size={17} />
+          {tc(startingChat ? 'pages.explore.openingChat' : 'pages.explore.chatNow')}
+        </Button>
         <Link href={`/room/new/setup?stage=${storyId}`} className={buttonClass('secondary', 'lg')}>
           {t('withFriends')}
         </Link>

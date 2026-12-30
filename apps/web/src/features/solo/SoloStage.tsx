@@ -43,6 +43,28 @@ function usePreloadCast(cast: Cast) {
   }, [cast])
 }
 
+/** Speculatively decodes upcoming scene backdrops in the current turn so transitions never hitch. */
+function usePreloadTurnBackdrops(beats: readonly SoloBeat[], currentIndex: number) {
+  useEffect(() => {
+    if (typeof Image === 'undefined') return
+    const upcoming = new Set<string>()
+    for (let i = currentIndex + 1; i < Math.min(beats.length, currentIndex + 5); i++) {
+      const b = beats[i]
+      if (!b) continue
+      const stage3d = b.place.stageVisual?.kind === 'stage-3d' ? b.place.stageVisual : undefined
+      const plate = stage3d ? plateForStagePreset(stage3d.preset) : undefined
+      const id = plate ?? (hasAsset(b.place.backdrop) ? (b.place.backdrop as AssetId) : undefined)
+      if (id) upcoming.add(id)
+    }
+    for (const id of upcoming) {
+      const img = new Image()
+      img.decoding = 'async'
+      img.src = assetUrl(id as AssetId, 1536)
+      img.decode?.().catch(() => {})
+    }
+  }, [beats, currentIndex])
+}
+
 /** Whoever spoke last keeps the spotlight while the narrator or the player talks. */
 export function spotlight(beats: readonly SoloBeat[], beat: number, cast: Cast): SoloBeat | null {
   const isCast = ({ who }: SoloBeat) => cast.some(({ id }) => id === who)
@@ -82,6 +104,7 @@ export function SoloStage({
   children: ReactNode
 }) {
   usePreloadCast(turn.cast)
+  usePreloadTurnBackdrops(turn.beats, beat)
   const stage = useRef<HTMLElement>(null)
   const { effects } = usePreferences()
   const strength = useEffectStrength()
@@ -120,7 +143,9 @@ export function SoloStage({
   const plateBackdrop = stage3d ? plateForStagePreset(stage3d.preset) : undefined
   const effectiveBackdrop =
     plateBackdrop ?? (hasAsset(place.backdrop) ? (place.backdrop as AssetId) : undefined)
-  const useFullThreeWorld = Boolean(stage3d && stage3d.camera === 'orbit-slow')
+  const useFullThreeWorld = Boolean(
+    stage3d && (stage3d.camera === 'orbit-slow' || Boolean(stage3d.sky) || Boolean(stage3d.floor)),
+  )
   const blockyActors = present.flatMap(({ id }, idx, arr) => {
     const member = turn.cast.find((one) => one.id === id)
     if (member?.visual?.kind !== 'blocky-3d') return []

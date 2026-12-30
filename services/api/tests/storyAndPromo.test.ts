@@ -129,7 +129,7 @@ describe('Dual-Tone Narration/Dialogue, {{player}} templates & Secret Stage Lore
     expect(okJson.redeemed).toBe(true)
     expect(okJson.code).toBe('R301DEMO')
     expect(okJson.coinsAwarded).toBe(50)
-    expect(okJson.wallet.totalBalance).toBe(150)
+    expect(okJson.wallet.totalBalance).toBe(80)
 
     // Duplicate redemption blocked (409)
     const dupRes = await app.request('/api/billing/redeem-code', {

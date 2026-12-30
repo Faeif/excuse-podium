@@ -242,7 +242,7 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
 }
 
 /** More would be hard to put right when one of them goes wrong. */
-const STEPS_AT_ONCE = 20
+const STEPS_AT_ONCE = 30
 
 const Steps = z
   .array(z.object({ tool: z.string(), input: z.record(z.string(), z.unknown()) }).strict())

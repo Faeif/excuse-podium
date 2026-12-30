@@ -11,8 +11,11 @@ describe('Wave 5 Eval Harness, Capabilities & Sandbox Budget Gates', () => {
       'utf8',
     )
     expect(html).toContain("default-src 'none'")
-    expect(html).toContain('const MAX_DIM = 720')
+    expect(html).toContain('const MAX_W = 1280')
+    expect(html).toContain('const MAX_H = 720')
     expect(html).toContain('const HANG_MS = 400')
+    expect(html).toContain("data.kind === 'keys'")
+    expect(html).toContain("data.kind === 'knobs'")
     expect(html).toContain("'OffscreenCanvas'")
     expect(html).toContain("'WebAssembly'")
     expect(html).toContain("'SharedArrayBuffer'")
@@ -33,11 +36,21 @@ describe('Wave 5 Eval Harness, Capabilities & Sandbox Budget Gates', () => {
     expect(block).toContain("frame-ancestors 'self'")
     expect(block).not.toContain('X-Frame-Options')
 
-    const stickman = readFileSync(
-      resolve(import.meta.dirname, '../../../apps/web/src/stage/renderers/Stickman2DRenderer.tsx'),
+    for (const file of [
+      '../../../apps/web/src/stage/renderers/Stickman2DRenderer.tsx',
+      '../../../apps/web/src/stage/renderers/Pixel2DRenderer.tsx',
+    ]) {
+      const src = readFileSync(resolve(import.meta.dirname, file), 'utf8')
+      expect(src, `${file} must not use ctx.shadowBlur`).not.toMatch(/ctx\.shadowBlur\s*=/)
+    }
+
+    const air = readFileSync(
+      resolve(import.meta.dirname, '../../../apps/web/src/stage/effects/Air.tsx'),
       'utf8',
     )
-    expect(stickman).not.toMatch(/ctx\.shadowBlur\s*=/)
+    expect(air, 'Air.tsx must use GPU layers instead of 36-node DOM loops').not.toMatch(
+      /Array\.from\(\s*\{\s*length:\s*36/,
+    )
   })
 
   it('extracts accurate zero-mock storyCapabilities badges from real schema fields', () => {
@@ -99,7 +112,7 @@ describe('Wave 5 Eval Harness, Capabilities & Sandbox Budget Gates', () => {
     expect(caps.interactionModes).toEqual(['minigame'])
   })
 
-  it('enforces put_actor_rig & put_widget totalStoryCodeBytes 96KB cap via STORY_TOOLS', () => {
+  it('enforces put_actor_rig & put_widget totalStoryCodeBytes 160KB cap via STORY_TOOLS', () => {
     let story = CreatedStory.parse({
       locale: 'en',
       title: 'Rig Budget Test',
@@ -126,7 +139,7 @@ describe('Wave 5 Eval Harness, Capabilities & Sandbox Budget Gates', () => {
     })
 
     const chunk = `function drawActor(ctx, a){/*${'x'.repeat(15_900)}*/}`
-    for (let i = 1; i <= 6; i++) {
+    for (let i = 1; i <= 10; i++) {
       const res = runStoryTool(
         story,
         'put_actor_rig',

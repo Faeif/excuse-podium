@@ -195,6 +195,8 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/challenges/:id', 'public_read'),
   policy('POST', '/api/challenges/:id/answer', 'expensive', { maxBodyBytes: 16 * 1024 }),
   policy('GET', '/api/inbox', 'auth_read'),
+  policy('POST', '/api/inbox/:storyId/start', 'write', { maxBodyBytes: 16 * 1024 }),
+  policy('DELETE', '/api/inbox/:storyId', 'write'),
   policy('POST', '/api/inbox/:storyId/reply', 'expensive', { maxBodyBytes: 16 * 1024 }),
   policy('GET', '/api/weekly-prompt', 'public_read'),
   policy('POST', '/api/watch', 'write', { maxBodyBytes: 16 * 1024 }),

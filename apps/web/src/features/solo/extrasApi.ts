@@ -2,9 +2,12 @@ import {
   type ChallengeReplyRequest,
   ChallengeView,
   CharacterInboxResponse,
+  type CharacterReplyBilling,
   type CharacterReplyRequest,
+  type CharacterStartRequest,
   type CharacterThread,
   type CreateChallengeRequest,
+  type InboxQuotaStatus,
   type Locale,
   SoloWatchHeckle,
   type SoloWatchHeckleRequest,
@@ -77,10 +80,51 @@ export async function fetchInbox(locale: Locale): Promise<CharacterInboxResponse
   return CharacterInboxResponse.parse(await readJson(res))
 }
 
+export class InboxReplyError extends Error {
+  constructor(
+    public readonly status: number,
+    message: string,
+  ) {
+    super(message)
+  }
+}
+
+export async function startInboxThread(
+  storyId: string,
+  body: CharacterStartRequest,
+): Promise<{ thread: CharacterThread; quota?: InboxQuotaStatus } | 'signedOut'> {
+  const res = await fetch(`/api/inbox/${encodeURIComponent(storyId)}/start`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
+  if (res.status === 401) return 'signedOut'
+  return readJson<{ thread: CharacterThread; quota?: InboxQuotaStatus }>(res)
+}
+
+export async function deleteInboxThread(
+  storyId: string,
+  opts?: { resetOnly?: boolean },
+): Promise<void> {
+  const suffix = opts?.resetOnly ? '?reset=1' : ''
+  const res = await fetch(`/api/inbox/${encodeURIComponent(storyId)}${suffix}`, {
+    method: 'DELETE',
+    credentials: 'include',
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+}
+
 export async function replyInbox(
   storyId: string,
   body: CharacterReplyRequest,
-): Promise<CharacterThread> {
+): Promise<{
+  thread: CharacterThread
+  billing?: CharacterReplyBilling
+  quota?: InboxQuotaStatus
+}> {
   const res = await fetch(`/api/inbox/${encodeURIComponent(storyId)}/reply`, {
     method: 'POST',
     credentials: 'include',
@@ -88,8 +132,12 @@ export async function replyInbox(
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
-  const data = await readJson<{ thread: CharacterThread }>(res)
-  return data.thread
+  if (!res.ok) throw new InboxReplyError(res.status, `HTTP ${res.status}`)
+  return (await res.json()) as {
+    thread: CharacterThread
+    billing?: CharacterReplyBilling
+    quota?: InboxQuotaStatus
+  }
 }
 
 export async function fetchWeeklyPrompt(locale: Locale): Promise<WeeklyPromptView> {

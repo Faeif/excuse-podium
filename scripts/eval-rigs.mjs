@@ -39,7 +39,8 @@ const sandboxPath = resolve(ROOT, 'packages/assets/public/sandbox-box.html')
 const sandboxHtml = readFileSync(sandboxPath, 'utf8')
 const REQUIRED_TOKENS = [
   "default-src 'none'",
-  'const MAX_DIM = 720',
+  'const MAX_W = 1280',
+  'const MAX_H = 720',
   'const HANG_MS = 400',
   "'OffscreenCanvas'",
   "'WebAssembly'",

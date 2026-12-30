@@ -4,6 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { computeMouthOpenness } from '../CastRig.tsx'
+import { subscribeStageFrame } from '../stageClock.ts'
 
 type BlockyConfig = Extract<ActorVisual, { kind: 'blocky-3d' }>
 type Stage3DConfig = Extract<StageVisual, { kind: 'stage-3d' }>
@@ -1699,7 +1700,6 @@ export default function ThreeStageCanvas({
         : null
     visObs?.observe(container)
 
-    let rafId = 0
     let lastDraw = 0
     let ewmaRenderMs = 4
     let slowStreak = 0
@@ -1707,13 +1707,11 @@ export default function ThreeStageCanvas({
     const start = performance.now()
 
     const renderFrame = (now: number) => {
-      if (!reducedMotion) rafId = requestAnimationFrame(renderFrame)
-      if (!visible || document.visibilityState === 'hidden') return
+      if (!visible) return
 
       const liveMap = liveActorStateRef.current
       const anySpeaking = rigs.some((r) => liveMap[r.id]?.isSpeaking)
       const isOrbiting = currentStage?.camera === 'orbit-slow'
-      // Adaptive FPS throttle: 60fps while speaking/orbiting, ~20fps calm idle (~65% less GPU burn!)
       const minInterval = anySpeaking || isOrbiting ? 16 : 48
       if (now - lastDraw < minInterval) return
       lastDraw = now
@@ -1777,9 +1775,12 @@ export default function ThreeStageCanvas({
     }
 
     renderFrame(start)
+    const unsubscribe = reducedMotion
+      ? () => {}
+      : subscribeStageFrame(renderFrame, { targetFps: 60 })
 
     return () => {
-      cancelAnimationFrame(rafId)
+      unsubscribe()
       resizeObs?.disconnect()
       visObs?.disconnect()
       scene.traverse((obj) => {

@@ -1,6 +1,7 @@
 import { z } from 'zod'
+import { ActorVisual, STAGE_3D_PRESETS } from './actorVisual.ts'
 import { CatalogSeasonId } from './catalog.ts'
-import { StoryMood } from './mood.ts'
+import { StoryFormat, StoryMood } from './mood.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 
@@ -121,19 +122,43 @@ export const CharacterThread = z
     characterId: Slug,
     characterName: z.string(),
     portrait: AssetId,
+    visual: ActorVisual.optional(),
+    stagePreset: z.enum(STAGE_3D_PRESETS).optional(),
+    format: StoryFormat.optional(),
     backdrop: AssetId,
+    isDirectChat: z.boolean().optional(),
     updatedAt: z.string(),
     messages: z.array(CharacterMessageItem),
   })
   .strict()
 export type CharacterThread = z.infer<typeof CharacterThread>
 
+export const InboxQuotaStatus = z
+  .object({
+    freeUsed: z.number().int().min(0),
+    freeLimit: z.number().int().min(0),
+    costPerTurn: z.number().int().min(0),
+    unlimited: z.boolean(),
+    balance: z.number().int().min(0),
+  })
+  .strict()
+export type InboxQuotaStatus = z.infer<typeof InboxQuotaStatus>
+
 export const CharacterInboxResponse = z
   .object({
     threads: z.array(CharacterThread),
+    quota: InboxQuotaStatus.optional(),
   })
   .strict()
 export type CharacterInboxResponse = z.infer<typeof CharacterInboxResponse>
+
+export const CharacterStartRequest = z
+  .object({
+    locale: Locale,
+    characterId: Slug.optional(),
+  })
+  .strict()
+export type CharacterStartRequest = z.infer<typeof CharacterStartRequest>
 
 export const CharacterReplyRequest = z
   .object({
@@ -143,6 +168,17 @@ export const CharacterReplyRequest = z
   })
   .strict()
 export type CharacterReplyRequest = z.infer<typeof CharacterReplyRequest>
+
+export const CharacterReplyBilling = z
+  .object({
+    usedFreeSlot: z.boolean(),
+    coinsSpent: z.number().int().min(0),
+    freeRemaining: z.number().int().min(0),
+    balance: z.number().int().min(0),
+    unlimited: z.boolean(),
+  })
+  .strict()
+export type CharacterReplyBilling = z.infer<typeof CharacterReplyBilling>
 
 /** Weekly writing prompt ranked strictly by real play counts. */
 export const WeeklyPromptEntry = z
@@ -197,7 +233,7 @@ export const SoloWatchSyncRequest = z
     speakerPortrait: AssetId.optional(),
     line: cleanSingleLineText(0, 320),
     prompt: cleanSingleLineText(0, 320).optional(),
-    meters: z.array(SoloWatchMeter).max(3).default([]),
+    meters: z.array(SoloWatchMeter).max(5).default([]),
     endingTitle: cleanSingleLineText(0, 100).optional(),
   })
   .strict()

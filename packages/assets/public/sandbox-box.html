@@ -13,7 +13,8 @@ canvas { display: block; width: 100%; height: 100% }
 <body>
 <canvas></canvas>
 <script>
-const MAX_DIM = 720
+const MAX_W = 1280
+const MAX_H = 720
 const HANG_MS = 400
 const FRAME_INTERVAL_MS = 16.6
 
@@ -94,6 +95,8 @@ const __epStart = (() => {
   const tell = self.postMessage.bind(self)
   const taps = []
   let pointer = { x: 0, y: 0, down: false }
+  let keys = {}
+  let knobs = {}
   let live = { mouth: 0, pose: 'neutral', speaking: false, prop: 'none', meters: {}, clues: [] }
   let paused = false
   let done = false
@@ -128,7 +131,8 @@ const __epStart = (() => {
       ms,
       t: length > 0 ? Math.min(1, ms / length) : (ms % 10000) / 10000,
       leftMs: length > 0 ? Math.max(0, length - ms) : 0,
-      knobs: cfg.knobs || {},
+      knobs,
+      keys,
       taps,
       pointer,
       ...live,
@@ -149,9 +153,18 @@ const __epStart = (() => {
   self.onmessage = ({ data }) => {
     if (data.kind === 'init') {
       cfg = data
+      knobs = { ...(data.knobs || {}) }
       ctx = data.canvas.getContext('2d')
       begin = performance.now()
       step()
+      return
+    }
+    if (data.kind === 'knobs') {
+      knobs = { ...knobs, ...(data.knobs || {}) }
+      return
+    }
+    if (data.kind === 'keys') {
+      keys = { ...(data.keys || {}) }
       return
     }
     if (data.kind === 'state') {
@@ -189,9 +202,9 @@ function stop(why) {
 function boot(msg) {
   const canvas = document.querySelector('canvas')
   if (worker || !canvas) return
-  const width = Math.max(64, Math.min(MAX_DIM, Math.round(msg.width || 360)))
-  const height = Math.max(64, Math.min(MAX_DIM, Math.round(msg.height || 420)))
-  const ratio = Math.min(window.devicePixelRatio || 1, 2, MAX_DIM / Math.max(width, height))
+  const width = Math.max(64, Math.min(MAX_W, Math.round(msg.width || 640)))
+  const height = Math.max(64, Math.min(MAX_H, Math.round(msg.height || 360)))
+  const ratio = Math.min(window.devicePixelRatio || 1, 2, MAX_W / width, MAX_H / height)
   canvas.width = Math.round(width * ratio)
   canvas.height = Math.round(height * ratio)
 
@@ -257,9 +270,29 @@ function boot(msg) {
     worker?.postMessage({ kind: 'pointer', x, y, down })
     if (down) worker?.postMessage({ kind: 'tap', x, y })
   }
-  canvas.addEventListener('pointerdown', (e) => sendPointer(e, true))
+  canvas.addEventListener('pointerdown', (e) => {
+    window.focus()
+    sendPointer(e, true)
+  })
   canvas.addEventListener('pointermove', (e) => sendPointer(e, e.buttons > 0))
   canvas.addEventListener('pointerup', (e) => sendPointer(e, false))
+
+  const pressedKeys = {}
+  const syncKeys = () => worker?.postMessage({ kind: 'keys', keys: { ...pressedKeys } })
+  window.addEventListener('keydown', (e) => {
+    pressedKeys[e.code] = true
+    if (e.key) pressedKeys[e.key.toLowerCase()] = true
+    syncKeys()
+  })
+  window.addEventListener('keyup', (e) => {
+    delete pressedKeys[e.code]
+    if (e.key) delete pressedKeys[e.key.toLowerCase()]
+    syncKeys()
+  })
+  window.addEventListener('blur', () => {
+    for (const k of Object.keys(pressedKeys)) delete pressedKeys[k]
+    syncKeys()
+  })
 
   addEventListener('message', ({ data, source }) => {
     if (source !== parent || source === self) return
@@ -268,6 +301,10 @@ function boot(msg) {
       worker?.postMessage({ kind: 'pause', paused })
     } else if (data?.kind === 'state') {
       worker?.postMessage({ kind: 'state', state: data.state })
+    } else if (data?.kind === 'knobs') {
+      worker?.postMessage({ kind: 'knobs', knobs: data.knobs })
+    } else if (data?.kind === 'keys') {
+      worker?.postMessage({ kind: 'keys', keys: data.keys })
     }
   })
 }

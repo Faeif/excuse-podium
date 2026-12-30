@@ -11,6 +11,7 @@ import { color } from '@ep/tokens'
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { computeMouthOpenness } from '../CastRig.tsx'
+import { subscribeStageFrame } from '../stageClock.ts'
 import { alphaHex, shadeHex, tintHex } from './colorMath.ts'
 import { lerp, type Vec2 } from './ik2d.ts'
 
@@ -1309,7 +1310,10 @@ export function Stickman2DRenderer({
   const reducedMotion = useReducedMotion()
   const rmsRef = useRef(getVoiceRmsLevel)
   rmsRef.current = getVoiceRmsLevel
+  const liveRef = useRef({ config, pose, isSpeaking })
+  liveRef.current = { config, pose, isSpeaking }
 
+  // Allocate canvas buffer ONCE per mount; pose/speaking changes update smoothly via liveRef on the shared StageClock!
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -1322,10 +1326,17 @@ export function Stickman2DRenderer({
     canvas.height = Math.round(logicalH * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-    if (reducedMotion) {
-      renderStickmanFrame(ctx, logicalW, logicalH, config, pose, isSpeaking ? 0.5 : 0, 0)
-      return
-    }
+    const initial = liveRef.current
+    renderStickmanFrame(
+      ctx,
+      logicalW,
+      logicalH,
+      initial.config,
+      initial.pose,
+      initial.isSpeaking ? 0.35 : 0,
+      0,
+    )
+    if (reducedMotion) return
 
     let visible = true
     const observer =
@@ -1336,34 +1347,41 @@ export function Stickman2DRenderer({
         : null
     observer?.observe(canvas)
 
-    let rafId = 0
-    let lastDraw = 0
     const start = performance.now()
-    renderStickmanFrame(ctx, logicalW, logicalH, config, pose, isSpeaking ? 0.25 : 0, 0)
-    const loop = (now: number) => {
-      rafId = requestAnimationFrame(loop)
-      if (!visible || document.visibilityState === 'hidden') return
-      // Adaptive FPS: 30fps while speaking/reacting, 12fps gentle breathing when idle (~75% less CPU!)
-      const minInterval = isSpeaking ? 33 : 84
-      if (now - lastDraw < minInterval) return
-      lastDraw = now
-      let level = 0
-      if (isSpeaking) {
-        try {
-          level = rmsRef.current?.() ?? 0.45
-        } catch {
-          level = 0.45
+    let lastIdleDraw = 0
+    const unsubscribe = subscribeStageFrame(
+      (now) => {
+        if (!visible) return
+        const { config: curConfig, pose: curPose, isSpeaking: speaking } = liveRef.current
+        // Full 60fps when speaking/reacting, calm 20fps breathing when idle (governed globally by StageClock EWMA).
+        if (!speaking && now - lastIdleDraw < 48) return
+        lastIdleDraw = now
+        let level = 0
+        if (speaking) {
+          try {
+            level = rmsRef.current?.() ?? 0.45
+          } catch {
+            level = 0.45
+          }
         }
-      }
-      const openness = isSpeaking ? Math.max(0.18, computeMouthOpenness(level)) : 0
-      renderStickmanFrame(ctx, logicalW, logicalH, config, pose, openness, (now - start) / 1000)
-    }
-    rafId = requestAnimationFrame(loop)
+        const openness = speaking ? Math.max(0.18, computeMouthOpenness(level)) : 0
+        renderStickmanFrame(
+          ctx,
+          logicalW,
+          logicalH,
+          curConfig,
+          curPose,
+          openness,
+          (now - start) / 1000,
+        )
+      },
+      { targetFps: 60 },
+    )
     return () => {
-      cancelAnimationFrame(rafId)
+      unsubscribe()
       observer?.disconnect()
     }
-  }, [config, pose, isSpeaking, reducedMotion])
+  }, [reducedMotion])
 
   return (
     <canvas

@@ -1,4 +1,9 @@
-import { type CatalogListResponse, StoryMood, UNCHAINED_SEASON_ID } from '@ep/contracts'
+import {
+  type CatalogListResponse,
+  type CatalogSummaryItem,
+  StoryMood,
+  UNCHAINED_SEASON_ID,
+} from '@ep/contracts'
 import { useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'wouter'
@@ -26,6 +31,7 @@ import { useKeepPlace } from '../features/explore/useGrowingList.ts'
 import { readSoloSave } from '../features/solo/soloSave.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { Bone, PosterBones } from '../ui/Bones.tsx'
+import { IconSearch, IconSpark } from '../ui/ExploreIcons.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
 const DAY_MS = 24 * 60 * 60_000
@@ -49,20 +55,11 @@ export function EpisodesPage() {
   return (
     <StageFrame wide>
       <h1 className="sr-only">{t('pages.episodes.heading')}</h1>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-7">
         <GenreRail catalog={catalog} chosen={wanted ? '' : genre} />
-        <div className="flex min-w-0 flex-col gap-9 max-sm:gap-7">
-          <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-8 max-sm:gap-6">
+          <div className="flex min-w-0 flex-col gap-3">
             <TopBar wanted={wanted} />
-            <MultiplayerQuickBar activeFriends={genre === WITH_FRIENDS && !wanted} />
-            <div className="flex flex-wrap gap-2 md:hidden">
-              <Link href="/trophies" className={buttonClass('secondary', 'sm')}>
-                {t('keepsake.nav', { ns: 'solo' })}
-              </Link>
-              <Link href="/inbox" className={buttonClass('secondary', 'sm')}>
-                {t('inbox.nav', { ns: 'solo' })}
-              </Link>
-            </div>
             {isFront && <MoodPicker chosen={mood} />}
           </div>
           {status === 'loading' && <ExploreBones />}
@@ -107,32 +104,30 @@ function TopBar({ wanted }: { wanted: string }) {
     })
   return (
     <div className="flex items-center gap-3">
-      <input
-        type="search"
-        value={wanted}
-        onChange={(event) => look(event.target.value)}
-        placeholder={t('pages.catalog.searchPlaceholder')}
-        aria-label={t('pages.catalog.searchPlaceholder')}
-        maxLength={80}
-        className="min-h-12 w-full min-w-0 rounded-pill border-2 border-cream/15 bg-ink-soft px-5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
-      />
-      <Link href="/swipe" className={`${buttonClass('secondary')} shrink-0 md:hidden`}>
-        {t('pages.explore.swipe.open')}
+      <div className="relative min-w-0 flex-1">
+        <IconSearch
+          size={18}
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-cream-dim"
+        />
+        <input
+          type="search"
+          value={wanted}
+          onChange={(event) => look(event.target.value)}
+          placeholder={t('pages.catalog.searchPlaceholder')}
+          aria-label={t('pages.catalog.searchPlaceholder')}
+          maxLength={80}
+          className="min-h-12 w-full min-w-0 rounded-pill border-2 border-cream/15 bg-ink-soft pr-5 pl-11 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+        />
+      </div>
+      <Link
+        href="/room/new/setup?preset=duo"
+        className={`${buttonClass('secondary', 'sm')} shrink-0 max-sm:hidden`}
+      >
+        {t('pages.explore.duoQuick')}
       </Link>
-      <Link href="/trophies" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
-        {t('keepsake.nav', { ns: 'solo' })}
-      </Link>
-      <Link href="/inbox" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
-        {t('inbox.nav', { ns: 'solo' })}
-      </Link>
-      <Link href="/episodes/mine" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
-        {t('mine.heading', { ns: 'create' })}
-      </Link>
-      <Link href="/docs" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
-        {t('pages.explore.docsGuide')}
-      </Link>
-      <Link href="/create" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
-        {t('pages.episodes.createNew')}
+      <Link href="/create" className={`${buttonClass('primary', 'sm')} shrink-0 gap-1.5 lg:hidden`}>
+        <IconSpark size={14} />
+        {t('pages.explore.createShort')}
       </Link>
     </div>
   )
@@ -204,26 +199,6 @@ function Stories({
   )
 }
 
-function MultiplayerQuickBar({ activeFriends }: { activeFriends: boolean }) {
-  const { t } = useTranslation()
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Link href="/room/new/setup?preset=duo" className={buttonClass('primary', 'sm')}>
-        {t('pages.explore.duoQuick')}
-      </Link>
-      <Link
-        href={genrePath(WITH_FRIENDS)}
-        className={buttonClass(activeFriends ? 'saved' : 'secondary', 'sm')}
-      >
-        {t('pages.explore.groupQuick')}
-      </Link>
-      <Link href="/rooms" className={buttonClass('secondary', 'sm')}>
-        {t('pages.explore.openRoomsQuick')}
-      </Link>
-    </div>
-  )
-}
-
 function FriendsShelf() {
   const { t } = useTranslation()
   return (
@@ -284,14 +259,33 @@ function ForYou({
         <StoryCard item={item} seasons={seasons} />
       </li>
     ))
-  const pickSeason = pick && seasonOf(pick.seasonId)
   const unchainedItems = catalog.items.filter((item) => item.seasonId === UNCHAINED_SEASON_ID)
+  const carouselPicks = useMemo(() => {
+    const curated: CatalogSummaryItem[] = []
+    const seen = new Set<string>()
+    const add = (candidate: CatalogSummaryItem | undefined) => {
+      if (!candidate || seen.has(candidate.id)) return
+      seen.add(candidate.id)
+      curated.push(candidate)
+    }
+    add(pick)
+    // Interleave flagship 2.5D/Pixel/3D Unchained Worlds with top classic episodes.
+    for (const uw of unchainedItems.slice(0, 3)) add(uw)
+    for (const top of forYou) {
+      if (curated.length >= 6) break
+      add(top)
+    }
+    return curated
+  }, [pick, unchainedItems, forYou])
   return (
     <>
-      {pick && pickSeason && (
+      {carouselPicks.length > 0 && (
         <TodaysPick
-          item={pick}
-          genre={say(pickSeason.titleTh, pickSeason.titleEn)}
+          items={carouselPicks}
+          genreOf={(seasonId) => {
+            const found = seasonOf(seasonId)
+            return found ? say(found.titleTh, found.titleEn) : ''
+          }}
           onShuffle={onShuffle}
         />
       )}
