@@ -48,9 +48,19 @@ describe('Unchained Worlds — 12 Handcrafted Viral Flagship Games & Anti-Slop G
     }
   })
 
-  it('covers stickman-2d, pixel-2d, blocky-3d, custom-2d, minigames, devices, and roleBriefs', () => {
+  it('covers AAA living-portrait & custom-2d rigs, multi-location backdrops, minigames, devices, and roleBriefs', () => {
     const actors = new Set(games.map((g) => g.actorKind))
-    expect(actors).toEqual(new Set(['stickman-2d', 'pixel-2d', 'blocky-3d', 'custom-2d']))
+    expect(actors.has('living-portrait')).toBe(true)
+    expect(actors.has('custom-2d')).toBe(true)
+    for (const entry of games) {
+      const th = entry.stories.th
+      expect(th.scenes.length, `${entry.id} scenes`).toBeGreaterThanOrEqual(3)
+      expect(th.endings.length, `${entry.id} endings`).toBeGreaterThanOrEqual(4)
+      expect(
+        new Set(th.scenes.map((s) => s.backdrop)).size,
+        `${entry.id} unique backdrops`,
+      ).toBeGreaterThanOrEqual(3)
+    }
     expect(games.some((g) => (g.stories.th.widgets?.length ?? 0) > 0)).toBe(true)
     expect(games.some((g) => (g.stories.th.rigs?.length ?? 0) > 0)).toBe(true)
     expect(games.some((g) => (g.stories.th.roleBriefs?.length ?? 0) >= 6)).toBe(true)

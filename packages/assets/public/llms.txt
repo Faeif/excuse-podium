@@ -30,7 +30,8 @@
 - **`hudStyle` (6):** `podium`, `rpg-bars`, `hearts`, `gauge`, `minimal`, `hidden`
 
 ### 2. Multi-Style Actors (`put_character.visual`)
-- **`stickman-2d` (Viral 2.5D Cel-Shaded):**
+- **`living-portrait` (Recommended AAA 60fps WebGL UV FaceMesh Warp):** drives natural eyelid blinking, 2.5D head breathing, and multi-language acoustic lip-sync on any transparent character portrait at `$0/turn` (`eyeY`, `mouthY`, `mouthWidth`, `blinkRate`, `breathAmp`, `lipSyncGain`).
+- **`stickman-2d` (Viral 2.5D Cel-Shaded, Story-Minute Ink & Face Atlas):** directional thick-to-thin ink outlines, lavender-cream cel shading, organic staggered double-blinks, expressive pose faces (gritted teeth, laugh tongue, crimson rage flush, dread forehead lines, floating anger veins & sweatdrops).
   - `outfit`: `hoodie`, `police`, `robber-stripes`, `polo-belt`, `tshirt-shorts`, `suit-tie`, `vest-sarong`, `lab-coat`, `streetwear`, `none`
   - `hair`: `none`, `spiky`, `curly`, `bob-flower`, `side-part`, `ponytail`, `beanie`, `cop-cap`, `bandit-mask`, `voxel-helmet`
   - `eyeStyle`: `cartoon`, `heavy-lidded`, `anime-spark`, `spiral-dizzy`, `classic-dot`
@@ -39,7 +40,6 @@
 - **`pixel-2d` (48×64 Outlined 16-bit Pixel Art):** `palette` (2–8 hex), `archetype` (`hero`, `mage`, `detective`, `office`, `cat`, `robot`, `ghost`, `villain`), `prop`
 - **`blocky-3d` (Roblox-R6 Toon 3D):** `colors` (`head`, `torso`, `arms`, `legs`), `face` (`classic`, `smug`, `anime`, `visor`, `pixel`, `blank`), `hat` (`none`, `tophat`, `cap`, `crown`, `helmet`, `horns`, `headphones`), `prop`
 - **`custom-2d`:** references a sandboxed rig ID created via `put_actor_rig` (`function drawActor(ctx, state)`)
-- **`living-portrait` (60fps WebGL UV FaceMesh Warp):** drives natural eyelid blinking, 2.5D head breathing, and multi-language acoustic lip-sync on any portrait photo at `$0/turn` (`eyeY`, `mouthY`, `mouthWidth`, `blinkRate`, `breathAmp`, `lipSyncGain`).
 - **`model-3d` (Production `.glb` / `.vrm` via CAS `sha256`):** references a self-contained binary glTF 2.0 / VRM 1.0 model uploaded to `POST /api/assets/upload` (`<= 15 MB`, `<= 50k tris`, zero external URIs, 1-year immutable caching at `/api/assets/cas.<kind>.<hash>`) with automatic VRM/ARKit morph-target lip-sync & blinking.
 - **`portrait`:** `motion` (`classic`, `pngtuber`, `cutout`), `bounce` (`0..2`)
 
