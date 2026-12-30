@@ -285,6 +285,7 @@ function Playing({
           <Bag
             turn={turn}
             onUse={search}
+            onActivate={(item) => act({ kind: 'use-item', item })}
             onShow={listener ? { to: listener, show } : undefined}
             onClose={onClose}
           />
@@ -355,6 +356,7 @@ function Playing({
                 answer={next}
                 sending={sending === 'yes'}
                 evidence={bagOf(turn)}
+                widgets={turn.widgets}
                 shown={held?.turn.state.nodeId === state.nodeId ? held.id : undefined}
                 onShow={show}
                 onSearch={() => search()}

@@ -39,6 +39,44 @@ export function GoalCard({ snapshot, playerId }: { snapshot: RoomSnapshot; playe
   )
 }
 
+/** Private asymmetric role card delivered per seat for 2P Co-op, 1v1 Duel, and Social Deduction rooms. */
+export function RoleBriefCard({ snapshot, seat }: { snapshot: RoomSnapshot; seat: number }) {
+  const { t } = useTranslation('lobby')
+  const [isShown, setShown] = useState(false)
+  const briefs = snapshot.customEpisode?.roleBriefs
+  if (!briefs || briefs.length === 0) return null
+  const brief = briefs.find((item) => item.seat === seat) ?? briefs[(seat - 1) % briefs.length]
+  if (!brief) return null
+  return (
+    <button
+      type="button"
+      data-role-brief
+      aria-expanded={isShown}
+      onClick={() => setShown(!isShown)}
+      className={`flex min-h-11 w-full cursor-pointer items-start gap-3 rounded-card border-2 px-4 py-2.5 text-left focus-visible:outline-3 focus-visible:outline-cream ${isShown ? 'border-ink bg-cream text-ink' : 'border-marquee bg-ink text-cream'}`}
+    >
+      <Sticker id="sticker.lock" size="sm" />
+      <span className="min-w-0 flex-1">
+        <span
+          className={`block font-display text-caption font-bold ${isShown ? 'text-muted-on-cream' : 'text-marquee'}`}
+        >
+          {isShown ? brief.title : t('goal.title')}
+        </span>
+        <span className="block text-label font-bold">
+          {isShown ? brief.secret : t('goal.peek')}
+        </span>
+        {isShown && brief.clues && brief.clues.length > 0 && (
+          <ul className="mt-1.5 flex flex-col gap-1 border-t border-ink/15 pt-1.5 text-caption font-medium text-ink/80">
+            {brief.clues.map((clue) => (
+              <li key={clue}>• {clue}</li>
+            ))}
+          </ul>
+        )}
+      </span>
+    </button>
+  )
+}
+
 /** What everybody was really after, once it no longer matters. */
 export function GoalReveal({ snapshot }: { snapshot: RoomSnapshot }) {
   const { t } = useTranslation('lobby')

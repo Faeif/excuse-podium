@@ -11,8 +11,11 @@ import {
   CATALOG_SEASON_METADATA,
   casePosters,
   getCatalogEpisodeById,
+  getUnchainedPublicEpisode,
   listCatalogSummaries,
+  listUnchainedCatalogSummaries,
   toPublicCatalogEpisode,
+  UNCHAINED_SEASON_META,
 } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import type { Pool } from 'pg'
@@ -72,7 +75,10 @@ export function registerCatalogRoutes<E extends { Variables: { requestId: string
   app: Hono<E>,
   deps: CatalogRouteDeps = {},
 ): void {
-  const allCatalogSlugs = listCatalogSummaries({}).map((item) => item.id)
+  const allCatalogSlugs = [
+    ...listCatalogSummaries({}).map((item) => item.id),
+    ...listUnchainedCatalogSummaries({}).map((item) => item.id),
+  ]
   let cachedTurns = new Map<string, number>()
   let cacheExpiresAt = 0
   let cacheVersion = 0
@@ -127,20 +133,29 @@ export function registerCatalogRoutes<E extends { Variables: { requestId: string
     ])
     let entry = serializedCache.get(cacheKey)
     if (!entry || entry.version !== cacheVersion) {
-      const baseItems = listCatalogSummaries({
-        seasonId: parsed.data.season,
-        q: parsed.data.q,
-        difficulty: parsed.data.difficulty,
-        mode: parsed.data.mode,
-        flagshipOnly: parsed.data.flagship,
-      })
+      const baseItems = [
+        ...listCatalogSummaries({
+          seasonId: parsed.data.season,
+          q: parsed.data.q,
+          difficulty: parsed.data.difficulty,
+          mode: parsed.data.mode,
+          flagshipOnly: parsed.data.flagship,
+        }),
+        ...listUnchainedCatalogSummaries({
+          seasonId: parsed.data.season,
+          q: parsed.data.q,
+          difficulty: parsed.data.difficulty,
+          mode: parsed.data.mode,
+          flagshipOnly: parsed.data.flagship,
+        }),
+      ]
       const items = baseItems.map((item) => ({
         ...item,
         turns: turnsBySlug.get(item.id) ?? 0,
       }))
       const validated = CatalogListResponse.parse({
         total: items.length,
-        seasons: [...CATALOG_SEASON_METADATA],
+        seasons: [UNCHAINED_SEASON_META, ...CATALOG_SEASON_METADATA],
         items,
       })
       const json = JSON.stringify(validated)
@@ -174,7 +189,9 @@ export function registerCatalogRoutes<E extends { Variables: { requestId: string
     const idParsed = Slug.safeParse(c.req.param('id'))
     if (!idParsed.success) throw new AppError(404, 'NOT_FOUND')
     const episode = getCatalogEpisodeById(idParsed.data)
-    if (!episode) throw new AppError(404, 'NOT_FOUND')
-    return c.json(PublicCatalogEpisode.parse(toPublicCatalogEpisode(episode)))
+    if (episode) return c.json(PublicCatalogEpisode.parse(toPublicCatalogEpisode(episode)))
+    const unchained = getUnchainedPublicEpisode(idParsed.data)
+    if (!unchained) throw new AppError(404, 'NOT_FOUND')
+    return c.json(unchained)
   })
 }

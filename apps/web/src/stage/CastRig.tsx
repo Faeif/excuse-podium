@@ -1,10 +1,11 @@
 import { type AssetId, assetSrcSet, assetUrl, hasAsset } from '@ep/assets'
-import type { ActorVisual, CastPose } from '@ep/contracts'
+import type { ActorRig, ActorVisual, CastPose } from '@ep/contracts'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pixel2DRenderer } from './renderers/Pixel2DRenderer.tsx'
 import { Stickman2DRenderer } from './renderers/Stickman2DRenderer.tsx'
+import { SandboxHost } from './SandboxHost.tsx'
 import { LazyThreeStage } from './three/LazyThreeStage.tsx'
 
 export type MouthFrame = 'closed' | 'half' | 'wide'
@@ -18,6 +19,8 @@ export interface CastRigProps {
   asset?: string
   /** Optional multi-style procedural / 3D / enhanced-motion visual config. */
   visual?: ActorVisual | undefined
+  /** Sandboxed custom-2d actor rig code (when `visual.kind === 'custom-2d'`). */
+  customRig?: ActorRig | undefined
   isSpeaking?: boolean
   /** Live RMS loudness callback (`0..1`) from `HostAudioMixer.getVoiceRmsLevel()`. */
   getVoiceRmsLevel?: () => number
@@ -118,6 +121,7 @@ export function CastRig({
   pose,
   asset,
   visual,
+  customRig,
   isSpeaking = false,
   getVoiceRmsLevel,
   size = 'md',
@@ -127,6 +131,7 @@ export function CastRig({
   const reducedMotion = useReducedMotion()
   const [mouthFrame, setMouthFrame] = useState<MouthFrame>('closed')
   const [brokenSrc, setBrokenSrc] = useState<string | null>(null)
+  const [rigFailed, setRigFailed] = useState(false)
 
   const rmsGetterRef = useRef(getVoiceRmsLevel)
   rmsGetterRef.current = getVoiceRmsLevel
@@ -268,6 +273,18 @@ export function CastRig({
               },
             ]}
             getVoiceRmsLevel={getVoiceRmsLevel}
+          />
+        ) : visual?.kind === 'custom-2d' && customRig && !rigFailed ? (
+          <SandboxHost
+            mode="actor"
+            title={castName}
+            code={customRig.code}
+            width={360}
+            height={420}
+            knobs={Object.fromEntries(customRig.knobs.map((k) => [k.id, k.value]))}
+            liveState={{ pose, speaking: isSpeaking, prop: visual.prop }}
+            onFallback={() => setRigFailed(true)}
+            className="h-full w-full"
           />
         ) : resolved && !imgBroken ? (
           <img

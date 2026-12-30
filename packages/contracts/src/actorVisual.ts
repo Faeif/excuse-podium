@@ -17,8 +17,50 @@ export const PROP_SLOTS = [
   'glasses',
   'crown',
   'sign',
+  'donut',
+  'watering-can',
+  'sprayer',
+  'briefcase',
+  'pickaxe',
 ] as const
 export type PropSlot = (typeof PROP_SLOTS)[number]
+
+export const STICKMAN_OUTFITS = [
+  'none',
+  'hoodie',
+  'police',
+  'robber-stripes',
+  'polo-belt',
+  'tshirt-shorts',
+  'suit-tie',
+  'vest-sarong',
+  'lab-coat',
+  'streetwear',
+] as const
+export type StickmanOutfit = (typeof STICKMAN_OUTFITS)[number]
+
+export const STICKMAN_HAIR = [
+  'none',
+  'spiky',
+  'curly',
+  'bob-flower',
+  'side-part',
+  'ponytail',
+  'beanie',
+  'cop-cap',
+  'bandit-mask',
+  'voxel-helmet',
+] as const
+export type StickmanHair = (typeof STICKMAN_HAIR)[number]
+
+export const STICKMAN_EYE_STYLES = [
+  'cartoon',
+  'heavy-lidded',
+  'anime-spark',
+  'spiral-dizzy',
+  'classic-dot',
+] as const
+export type StickmanEyeStyle = (typeof STICKMAN_EYE_STYLES)[number]
 
 export const STICKMAN_ACCESSORIES = [
   'none',
@@ -56,6 +98,11 @@ export const STAGE_3D_PRESETS = [
   'cafe',
   'stage-arena',
   'void-grid',
+  'backyard-fence',
+  'voxel-meadow',
+  'bank-vault',
+  'toon-porch',
+  'donut-street',
 ] as const
 export type Stage3DPreset = (typeof STAGE_3D_PRESETS)[number]
 
@@ -84,6 +131,11 @@ export const ActorVisual = z.discriminatedUnion('kind', [
       accessory: z.enum(STICKMAN_ACCESSORIES).default('none'),
       prop: z.enum(PROP_SLOTS).default('none'),
       style: z.enum(['clean', 'sketch', 'neon', 'chalk']).default('clean'),
+      outfit: z.enum(STICKMAN_OUTFITS).optional(),
+      outfitColor: HexColor.optional(),
+      pantsColor: HexColor.optional(),
+      hair: z.enum(STICKMAN_HAIR).optional(),
+      eyeStyle: z.enum(STICKMAN_EYE_STYLES).optional(),
     })
     .strict(),
   z

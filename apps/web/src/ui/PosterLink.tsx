@@ -15,6 +15,8 @@ interface PosterLinkProps {
   by?: string | null
   /** Their face, next to the name. */
   face?: ReactNode
+  /** Optional custom visual artwork layer (e.g. live 2.5D Stickman / Pixel cover preview). */
+  visualArt?: ReactNode
   /** Optional intent-based prefetch when user hovers or focuses the poster. */
   onIntent?: (() => void) | undefined
   /** What lies over the picture. */
@@ -31,6 +33,7 @@ export function PosterLink({
   line,
   by,
   face,
+  visualArt,
   onIntent,
   children,
 }: PosterLinkProps) {
@@ -42,23 +45,29 @@ export function PosterLink({
       className="group flex flex-col gap-2 rounded-card transition-transform duration-200 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream active:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="relative aspect-[3/4] overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors group-hover:border-marquee">
-        {hasAsset(backdrop) && (
-          <img
-            src={assetUrl(backdrop, 512)}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 size-full object-cover brightness-75"
-          />
-        )}
-        {hasAsset(portrait) && (
-          <img
-            src={assetUrl(portrait, 512)}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-x-0 bottom-0 mx-auto h-[88%] origin-bottom object-contain transition-transform duration-200 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"
-          />
+        {visualArt ? (
+          visualArt
+        ) : (
+          <>
+            {hasAsset(backdrop) && (
+              <img
+                src={assetUrl(backdrop, 512)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover brightness-75"
+              />
+            )}
+            {hasAsset(portrait) && (
+              <img
+                src={assetUrl(portrait, 512)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-x-0 bottom-0 mx-auto h-[88%] origin-bottom object-contain transition-transform duration-200 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"
+              />
+            )}
+          </>
         )}
         {line && (
           <span

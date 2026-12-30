@@ -4,9 +4,11 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play, playSound } from '../../sfx/sfx.ts'
+import { SandboxHost } from '../../stage/SandboxHost.tsx'
 import { ItemPicture } from '../../stage/ThingPicture.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Modal } from '../../ui/Modal.tsx'
+import { DeviceViewer } from './ChallengeControls.tsx'
 import { NoteCard } from './NoteCard.tsx'
 import { FoundPhone } from './phone/FoundPhone.tsx'
 import { PhoneOverlay } from './phone/PhoneFrame.tsx'
@@ -21,12 +23,15 @@ const slotsFor = (count: number) =>
 export function Bag({
   turn,
   onUse,
+  onActivate,
   onShow,
   onClose,
 }: {
   turn: SoloTurnResponse
   /** Looks around with this tool in hand. Missing where there is nothing to look at. */
   onUse?: ((tool: string) => void) | undefined
+  /** Triggers an active item action (`item.action`) on the server. */
+  onActivate?: ((item: string) => void) | undefined
   onShow?: { to: string; show: (item: string) => void } | undefined
   onClose: () => void
 }) {
@@ -34,7 +39,12 @@ export function Bag({
   useEffect(() => playSound({ id: 'zip', power: 'soft' }), [])
   const [open, setOpen] = useState<HeldItem | null>(null)
   const items = bagOf(turn)
-  const phone = open && turn.phones?.[open.id]
+  const device = open ? turn.devices?.[open.id] : undefined
+  const phone = open && (turn.phones?.[open.id] ?? (device?.kind === 'phone' ? device.data : null))
+  const customDeviceWidget =
+    device?.kind === 'custom'
+      ? turn.widgets?.find((widget) => widget.id === device.widgetId)
+      : undefined
   const leaveWith = (action: () => void) => {
     play('whoosh')
     onClose()
@@ -93,16 +103,60 @@ export function Bag({
           <FoundPhone phone={phone} isOpen onOpened={() => {}} />
         </PhoneOverlay>
       )}
-      {open && !phone && (
+      {open && !phone && device && device.kind === 'custom' && customDeviceWidget && (
+        <Modal open title={device.title} onClose={() => setOpen(null)}>
+          <div className="mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-md border-2 border-cream/20 bg-ink">
+            <SandboxHost
+              mode="device"
+              title={device.title}
+              code={customDeviceWidget.code}
+              width={440}
+              height={330}
+              knobs={Object.fromEntries(customDeviceWidget.knobs.map((k) => [k.id, k.value]))}
+              className="size-full"
+            />
+          </div>
+          {open.action && onActivate && (
+            <div className="mt-3 flex justify-end">
+              <Button onClick={() => leaveWith(() => onActivate(open.id))}>
+                {t('bag.activate')}
+              </Button>
+            </div>
+          )}
+        </Modal>
+      )}
+      {open && !phone && device && device.kind !== 'phone' && device.kind !== 'custom' && (
+        <DeviceViewer
+          device={device}
+          meterValue={turn.meters[0]?.value}
+          onActivate={
+            open.action && onActivate ? () => leaveWith(() => onActivate(open.id)) : undefined
+          }
+          onClose={() => setOpen(null)}
+        />
+      )}
+      {open && !phone && (!device || (device.kind === 'custom' && !customDeviceWidget)) && (
         <NoteCard thing={open} onClose={() => setOpen(null)}>
-          {(open.tool && onUse) || onShow ? (
+          {(open.tool && onUse) || (open.action && onActivate) || onShow ? (
             <div className="flex flex-wrap justify-center gap-2">
+              {open.action && onActivate && (
+                <Button onClick={() => leaveWith(() => onActivate(open.id))}>
+                  {t('bag.activate')}
+                </Button>
+              )}
               {open.tool && onUse && (
-                <Button onClick={() => leaveWith(() => onUse(open.id))}>{t('bag.use')}</Button>
+                <Button
+                  variant={open.action && onActivate ? 'secondary' : 'primary'}
+                  onClick={() => leaveWith(() => onUse(open.id))}
+                >
+                  {t('bag.use')}
+                </Button>
               )}
               {onShow && (
                 <Button
-                  variant={open.tool && onUse ? 'secondary' : 'primary'}
+                  variant={
+                    (open.tool && onUse) || (open.action && onActivate) ? 'secondary' : 'primary'
+                  }
                   onClick={() => leaveWith(() => onShow.show(open.id))}
                 >
                   {t('bag.show', { name: onShow.to })}

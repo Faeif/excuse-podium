@@ -17,6 +17,7 @@ import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { PAST_LIMITS } from './pastExcuse.ts'
 import { StoryPhone } from './phone.ts'
 import { cleanSingleLineText } from './player.ts'
+import { ActorRig, SANDBOX_LIMITS, SandboxWidget } from './sandboxWidget.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { AnswerTone, Staging, VoiceStaging } from './staging.ts'
 import { EndingKeepsake } from './storyExtras.ts'
@@ -39,7 +40,21 @@ const PrivateTalk = z
 
 /** What the cast answers in one catalogue episode when a single player walks through it. */
 /** What anybody may play without an account, to see what this is about. */
-export const GUEST_STORIES: readonly string[] = ['case-01-first-day']
+export const GUEST_STORIES: readonly string[] = [
+  'case-01-first-day',
+  'uw-01-donut-heist',
+  'uw-02-backyard-war',
+  'uw-03-same-bank-twice',
+  'uw-04-dragon-egg-hatch',
+  'uw-05-purple-porch-slippers',
+  'uw-06-pixel-dungeon-audit',
+  'uw-07-neon-heist-ep1',
+  'uw-08-neon-heist-ep2',
+  'uw-09-neon-heist-ep3',
+  'uw-10-bomb-manual-coop',
+  'uw-11-courtroom-duel',
+  'uw-12-skytrain-traitor',
+]
 
 export const SoloScript = z
   .object({
@@ -542,6 +557,10 @@ export const SoloTurnResponse = z
     without: z.array(z.enum(['witness', 'bets'])).optional(),
     /** The story's own effects that these beats play. */
     effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
+    /** Sandboxed Canvas 2D / Math actor rigs referenced by `visual.kind === 'custom-2d'`. */
+    rigs: z.array(ActorRig).max(SANDBOX_LIMITS.rigs).optional(),
+    /** Sandboxed interactive minigame / custom device widgets. */
+    widgets: z.array(SandboxWidget).max(SANDBOX_LIMITS.widgets).optional(),
     /** Set when a signed-out visitor is trying the first scene from a shareable link. */
     preview: z
       .object({

@@ -160,8 +160,20 @@ export function SoloStage({
           )
         )}
         {effects === 'full' && <Air place={sound} mood={mood} />}
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
-        <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent" />
+        <div
+          className={
+            needsThree
+              ? 'absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent'
+              : 'absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent'
+          }
+        />
+        <div
+          className={
+            needsThree
+              ? 'absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink/45 to-transparent'
+              : 'absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent'
+          }
+        />
         <MoodTint mood={mood} />
         {/* Under the words and the buttons, over everything else. */}
         <div
@@ -205,6 +217,11 @@ export function SoloStage({
                   const pose = poses[id] ?? poseIn(speaker, id, who)
                   const isPlaced = moves?.some((move) => move.who === id) ?? false
                   const asset = posed(member.portrait, pose)
+                  const visual = member.visual
+                  const customRig =
+                    visual?.kind === 'custom-2d'
+                      ? turn.rigs?.find((rig) => rig.id === visual.rigId)
+                      : undefined
                   return {
                     id,
                     name: member.name,
@@ -213,6 +230,7 @@ export function SoloStage({
                     spot,
                     asset,
                     ...(member.visual && { visual: member.visual }),
+                    ...(customRig && { customRig }),
                   }
                 })}
                 speakerId={speaker?.who ?? null}

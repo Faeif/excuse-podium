@@ -1,6 +1,7 @@
-import type { AnswerChallenge, HeldItem, StoryDevice } from '@ep/contracts'
+import type { AnswerChallenge, HeldItem, SandboxWidget, StoryDevice } from '@ep/contracts'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { SandboxHost } from '../../stage/SandboxHost.tsx'
 import { Button } from '../../ui/index.ts'
 
 interface CountdownBarProps {
@@ -64,6 +65,7 @@ export function CountdownBar({ seconds, paused, onExpire }: CountdownBarProps) {
 interface ChallengePanelProps {
   challenge: AnswerChallenge
   evidence: readonly HeldItem[]
+  widgets?: readonly SandboxWidget[] | undefined
   disabled: boolean
   onInput: (text: string, triesUsed: number) => void
   onSlider: (value: number) => void
@@ -71,18 +73,21 @@ interface ChallengePanelProps {
   onMinigame?: (outcome: 'great' | 'win' | 'lose', score?: number) => void
 }
 
-/** Renders the active non-choice challenge widget (`input`, `slider`, `evidence`, or `minigame` fallback). */
+/** Renders the active non-choice challenge widget (`input`, `slider`, `evidence`, or `minigame`). */
 export function ChallengePanel({
   challenge,
   evidence,
+  widgets,
   disabled,
   onInput,
   onSlider,
   onEvidence,
+  onMinigame,
 }: ChallengePanelProps) {
   const { t } = useTranslation('solo')
   const [text, setText] = useState('')
   const [tries, setTries] = useState(0)
+  const [sandboxFailed, setSandboxFailed] = useState(false)
   const [sliderVal, setSliderVal] = useState(() =>
     challenge.kind === 'slider' ? Math.round((challenge.min + challenge.max) / 2) : 0,
   )
@@ -180,17 +185,69 @@ export function ChallengePanel({
     )
   }
 
+  if (challenge.kind === 'minigame') {
+    const widget = widgets?.find((w) => w.id === challenge.widgetId)
+    const lengthMs = (challenge.timerSec ?? 15) * 1000
+    return (
+      <div className="flex flex-col gap-2.5 rounded-card border-2 border-marquee/60 bg-ink/90 p-3 shadow-stage">
+        <div className="flex items-center justify-between gap-2">
+          <strong className="font-display text-small font-black text-marquee">
+            {widget?.name ?? t('interact.minigameTitle')}
+          </strong>
+          {widget && !sandboxFailed && (
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={disabled}
+              onClick={() => onMinigame?.('lose', 0)}
+            >
+              {t('interact.minigameFallbackLose')}
+            </Button>
+          )}
+        </div>
+        {widget && !sandboxFailed ? (
+          <div className="mx-auto aspect-[16/10] w-full max-w-lg overflow-hidden rounded-md border-2 border-cream/20 bg-ink">
+            <SandboxHost
+              mode="minigame"
+              title={widget.name}
+              code={widget.code}
+              width={520}
+              height={325}
+              lengthMs={lengthMs}
+              knobs={Object.fromEntries(widget.knobs.map((k) => [k.id, k.value]))}
+              onFinish={(outcome, score) => {
+                if (!disabled) onMinigame?.(outcome, score)
+              }}
+              onFallback={() => setSandboxFailed(true)}
+              className="size-full"
+            />
+          </div>
+        ) : (
+          <div className="flex flex-wrap justify-center gap-2 py-2">
+            <Button disabled={disabled} onClick={() => onMinigame?.('win', 80)}>
+              {t('interact.minigameFallbackWin')}
+            </Button>
+            <Button variant="secondary" disabled={disabled} onClick={() => onMinigame?.('lose', 0)}>
+              {t('interact.minigameFallbackLose')}
+            </Button>
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return null
 }
 
 interface DeviceViewerProps {
   device: StoryDevice
   meterValue?: number | undefined
+  onActivate?: (() => void) | undefined
   onClose: () => void
 }
 
 /** Interactive viewer modal for built-in StoryDevice presets (`terminal`, `dossier`, `recorder`, `scanner`). */
-export function DeviceViewer({ device, meterValue = 50, onClose }: DeviceViewerProps) {
+export function DeviceViewer({ device, meterValue = 50, onActivate, onClose }: DeviceViewerProps) {
   const { t } = useTranslation('solo')
   const [pass, setPass] = useState('')
   const [unlocked, setUnlocked] = useState(device.kind !== 'terminal' || !device.lockCode)
@@ -345,6 +402,14 @@ export function DeviceViewer({ device, meterValue = 50, onClose }: DeviceViewerP
                   ? device.labels.mid
                   : device.labels.high}
             </strong>
+          </div>
+        )}
+
+        {onActivate && (
+          <div className="flex justify-end border-t border-cream/15 pt-2">
+            <Button size="sm" onClick={onActivate}>
+              {t('bag.activate')}
+            </Button>
           </div>
         )}
       </div>

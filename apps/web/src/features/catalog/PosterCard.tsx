@@ -4,12 +4,27 @@ import { useTranslation } from 'react-i18next'
 import { prefetchRoute } from '../../app/prefetch.ts'
 import { EngagementPill } from '../../components/EngagementPill.tsx'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
+import { Pixel2DRenderer } from '../../stage/renderers/Pixel2DRenderer.tsx'
+import { Stickman2DRenderer } from '../../stage/renderers/Stickman2DRenderer.tsx'
 import { PosterLink } from '../../ui/PosterLink.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { CreatorFace } from '../creators/CreatorFace.tsx'
 import { penNameOfStory, useByline } from '../creators/penNames.ts'
 import { readSoloSave } from '../solo/soloSave.ts'
 import { prefetchCatalogEpisode } from './catalogApi.ts'
+
+const STAGE_POSTER_BG: Record<string, string> = {
+  'backyard-fence': 'from-logic/55 via-saved/45 to-saved/80',
+  'voxel-meadow': 'from-logic/65 via-saved/50 to-saved/85',
+  'bank-vault': 'from-cream-dim/40 via-marquee/30 to-ink-soft',
+  'toon-porch': 'from-drama/55 via-drama/30 to-chaos/60',
+  'donut-street': 'from-ink via-logic/45 to-chaos/55',
+  'cyber-alley': 'from-ink via-drama/45 to-logic/55',
+  courtroom: 'from-ink-soft via-chaos/45 to-onair/45',
+  dungeon: 'from-ink via-onair/35 to-chaos/45',
+  'stage-arena': 'from-ink via-drama/45 to-marquee/40',
+  cafe: 'from-ink-soft via-chaos/45 to-marquee/35',
+}
 
 interface PosterCardProps {
   item: CatalogSummaryItem
@@ -30,14 +45,51 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
     prefetchCatalogEpisode(item.id)
   }, [item.id])
 
+  const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
+  const posterGradient =
+    (item.stagePreset && STAGE_POSTER_BG[item.stagePreset]) || 'from-logic/45 via-ink-soft to-ink'
+  const visualArt =
+    item.actorPreview?.kind === 'stickman-2d' ? (
+      <div
+        className={`absolute inset-0 flex items-end justify-center bg-gradient-to-b ${posterGradient} pt-10 transition-transform duration-200 group-hover:scale-105`}
+      >
+        <Stickman2DRenderer
+          config={item.actorPreview}
+          castName={title}
+          pose="neutral"
+          isSpeaking={false}
+          className="h-[88%] w-[88%]"
+        />
+      </div>
+    ) : item.actorPreview?.kind === 'pixel-2d' ? (
+      <div
+        className={`absolute inset-0 flex items-end justify-center bg-gradient-to-b ${posterGradient} pt-12 transition-transform duration-200 group-hover:scale-105`}
+      >
+        <Pixel2DRenderer
+          config={item.actorPreview}
+          castName={title}
+          pose="neutral"
+          isSpeaking={false}
+          className="h-[82%] w-[82%]"
+        />
+      </div>
+    ) : undefined
+
+  const modePill = item.modeLabel ? t(`pages.explore.mode.${item.modeLabel}`) : null
+  const stylePill =
+    item.visualStyle && item.visualStyle !== 'portrait'
+      ? t(`pages.explore.style.${item.visualStyle}`)
+      : null
+
   return (
     <PosterLink
       href={`/stories/${item.id}`}
       onIntent={onIntent}
-      title={pickLocale(i18n.language, item.titleTh, item.titleEn)}
+      title={title}
       hook={pickLocale(i18n.language, item.hookTh, item.hookEn)}
       backdrop={item.primaryBackdropId}
       portrait={item.leadAssetId}
+      visualArt={visualArt}
       line={wordsOf(pickLocale(i18n.language, item.leadLineTh, item.leadLineEn))}
       by={by}
       face={pen && <CreatorFace face={pen.face} className="size-6" />}
@@ -47,18 +99,29 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
           {rank}
         </span>
       )}
-      {/* Single flex overlay row guarantees season genre and part badge never collide at any width. */}
-      {hasTopBadges && (
-        <div className="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-1.5">
-          {seasonLabel ? (
-            <span
-              className={`min-w-0 truncate rounded-sm px-2 py-0.5 font-display text-caption font-extrabold max-sm:hidden ${accent}`}
-            >
-              {seasonLabel}
-            </span>
-          ) : (
-            <span />
-          )}
+      {/* Single flex overlay row guarantees mode/style/genre/part badges never collide at any width. */}
+      {(hasTopBadges || modePill || stylePill) && (
+        <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-wrap items-start justify-between gap-1">
+          <div className="flex min-w-0 flex-wrap gap-1">
+            {modePill ? (
+              <span className="rounded-sm bg-ink/85 px-2 py-0.5 font-display text-caption font-extrabold text-marquee ring-1 ring-marquee/50 backdrop-blur-xs">
+                {modePill}
+              </span>
+            ) : (
+              seasonLabel && (
+                <span
+                  className={`min-w-0 truncate rounded-sm px-2 py-0.5 font-display text-caption font-extrabold max-sm:hidden ${accent}`}
+                >
+                  {seasonLabel}
+                </span>
+              )
+            )}
+            {stylePill && (
+              <span className="rounded-sm bg-ink/80 px-1.5 py-0.5 font-display text-micro font-bold text-cream backdrop-blur-xs">
+                {stylePill}
+              </span>
+            )}
+          </div>
           {item.part && (
             <span className="ml-auto shrink-0 rounded-sm bg-onair px-2 py-0.5 font-display text-caption font-black whitespace-nowrap text-cream italic">
               {t('parts.number', { ns: 'solo', number: item.part.number })}

@@ -24,7 +24,9 @@ describe('catalog routes', () => {
   test('lists summaries with season metadata and filters by season', async () => {
     const all = CatalogListResponse.parse(await (await app.request('/api/catalog')).json())
     expect(all.total).toBe(all.items.length)
-    expect(all.seasons).toHaveLength(10)
+    expect(all.seasons).toHaveLength(11)
+    expect(all.seasons.some((s) => s.id === 's11-unchained-worlds')).toBe(true)
+    expect(all.items.some((i) => i.id === 'uw-01-donut-heist')).toBe(true)
 
     const season = all.items[0]?.seasonId
     expect(season).toBeDefined()

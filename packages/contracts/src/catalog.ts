@@ -1,7 +1,9 @@
 import { z } from 'zod'
+import { ActorVisual, STAGE_3D_PRESETS } from './actorVisual.ts'
 import { StoryMood } from './mood.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
+import { BOX_STYLES } from './storyTheme.ts'
 
 export const CATALOG_SEASONS = [
   's01-anime-isekai',
@@ -15,13 +17,14 @@ export const CATALOG_SEASONS = [
   's09-thailand-chaos',
   's10-slice-of-absurd',
 ] as const
-export const CatalogSeasonId = z.enum(CATALOG_SEASONS)
+export const UNCHAINED_SEASON_ID = 's11-unchained-worlds' as const
+export const CatalogSeasonId = z.enum([...CATALOG_SEASONS, UNCHAINED_SEASON_ID])
 export type CatalogSeasonId = z.infer<typeof CatalogSeasonId>
 
 export const CatalogSeasonMeta = z
   .object({
     id: CatalogSeasonId,
-    order: z.number().int().min(1).max(10),
+    order: z.number().int().min(1).max(12),
     titleTh: cleanSingleLineText(1, 60),
     titleEn: cleanSingleLineText(1, 60),
     taglineTh: cleanSingleLineText(1, 120),
@@ -120,7 +123,7 @@ export type CatalogRelationshipSpec = z.infer<typeof CatalogRelationshipSpec>
 
 const CatalogEpisodeBase = z.object({
   id: Slug,
-  episodeNumber: z.number().int().min(1).max(100),
+  episodeNumber: z.number().int().min(1).max(200),
   seasonId: CatalogSeasonId,
   flagship: z.boolean(),
   titleTh: cleanSingleLineText(4, 96),
@@ -172,9 +175,30 @@ const CatalogPart = z
   })
   .strict()
 
+const CatalogVisualExtras = {
+  visualStyle: z.enum(['portrait', 'stickman-2d', 'pixel-2d', 'blocky-3d', 'custom-2d']).optional(),
+  stagePreset: z.enum(STAGE_3D_PRESETS).optional(),
+  actorPreview: ActorVisual.optional(),
+  modeLabel: z
+    .enum(['solo-micro', 'solo-deep', 'saga', 'coop-2p', 'duel-1v1', 'party', 'social-deduction'])
+    .optional(),
+  boxStyle: z.enum(BOX_STYLES).optional(),
+}
+
 export const PublicCatalogEpisode = CatalogEpisodeBase.extend({
+  cast: z.array(CatalogCastMember).min(1).max(6),
+  chapters: z.array(CatalogChapter).min(1).max(12),
+  situationsTh: z.array(cleanSingleLineText(4, 240)).min(1).max(10),
+  situationsEn: z.array(cleanSingleLineText(4, 240)).min(1).max(10),
+  words: z
+    .object({
+      must: z.array(cleanSingleLineText(1, 32)).max(8),
+      banned: z.array(cleanSingleLineText(1, 32)).max(8),
+    })
+    .strict(),
   part: CatalogPart.optional(),
   endings: z.array(PublicEnding).min(3).max(8),
+  ...CatalogVisualExtras,
 }).strict()
 export type PublicCatalogEpisode = z.infer<typeof PublicCatalogEpisode>
 
@@ -187,7 +211,7 @@ export type CatalogEpisode = z.infer<typeof CatalogEpisode>
 export const CatalogSummaryItem = z
   .object({
     id: Slug,
-    episodeNumber: z.number().int().min(1).max(100),
+    episodeNumber: z.number().int().min(1).max(200),
     seasonId: CatalogSeasonId,
     flagship: z.boolean(),
     titleTh: cleanSingleLineText(4, 96),
@@ -213,12 +237,13 @@ export const CatalogSummaryItem = z
     leadLineTh: cleanSingleLineText(1, 200),
     leadLineEn: cleanSingleLineText(1, 200),
     endingCount: z.number().int().min(1).max(8),
-    chapterCount: z.number().int().min(1).max(6),
+    chapterCount: z.number().int().min(1).max(12),
     part: CatalogPart.optional(),
     /** True when the player can type or speak an excuse at the very first question. */
     speaksFirst: z.boolean().optional(),
     /** Total interactive turns/exchanges recorded in story_plays for social proof badges. */
     turns: z.number().int().nonnegative().optional(),
+    ...CatalogVisualExtras,
   })
   .strict()
 export type CatalogSummaryItem = z.infer<typeof CatalogSummaryItem>

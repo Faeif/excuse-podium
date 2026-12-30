@@ -210,6 +210,7 @@
     "got": "You got something!",
     "howTo": "How to use it",
     "use": "Use it around here",
+    "activate": "Activate item",
     "show": "Show {{name}}",
     "back": "Put it in the bag"
   },
@@ -221,7 +222,10 @@
     "emptyEvidence": "Your bag is empty — try searching the scene first",
     "staticSignal": "··· [Static — tune the frequency dial] ···",
     "unlock": "Unlock",
-    "enterPasscode": "Enter passcode"
+    "enterPasscode": "Enter passcode",
+    "minigameTitle": "Scene Minigame",
+    "minigameFallbackWin": "Quick clear",
+    "minigameFallbackLose": "Skip minigame"
   },
   "tool": {
     "belt": "Your tools",
