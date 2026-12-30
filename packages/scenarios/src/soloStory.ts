@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  type ActorRig,
   type CreatedStory,
   compileCreatedStory,
   type Locale,
   type OldLie,
   type OwnEffect,
+  type SandboxWidget,
   SoloRules,
   type StoryFollows,
   type StoryGraph,
@@ -24,6 +26,10 @@ export type SoloStory = StoryGraph & {
   rules?: StoryRules
   /** Written for this story; its lines name them. */
   effects?: readonly OwnEffect[]
+  /** Custom Canvas 2D / Math actor rigs referenced by `visual.kind === 'custom-2d'`. */
+  rigs?: readonly ActorRig[]
+  /** Interactive minigame and custom device sandbox widgets. */
+  widgets?: readonly SandboxWidget[]
   /** What the player may be asked before it begins. */
   oldLies?: readonly OldLie[]
   /** Whom a stuck player can call. */
@@ -85,7 +91,7 @@ function nextAfter(from: string, { leadsTo: { id, line } }: WrittenPlay, locale:
 }
 
 export function createdSoloStory(story: CreatedStory): SoloStory {
-  const { words, rules, effects, follows } = story
+  const { words, rules, effects, rigs, widgets, follows } = story
   const oldLies = story.oldLies
     ?.map((lie) => ({ ...lie, ideas: lie.ideas.filter(Boolean) }))
     .filter(({ ask, ideas }) => ask && ideas.length > 0)
@@ -95,6 +101,8 @@ export function createdSoloStory(story: CreatedStory): SoloStory {
     acts: 1,
     rules,
     ...(effects && { effects }),
+    ...(rigs && { rigs }),
+    ...(widgets && { widgets }),
     ...(oldLies?.length && { oldLies }),
     ...(story.helper && { helper: story.helper }),
     ...(follows && { follows }),

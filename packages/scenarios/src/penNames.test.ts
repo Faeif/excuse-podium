@@ -1,6 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { loadAllCatalogEpisodes, loadPenNames, loadScenarios } from './index.ts'
+import {
+  loadAllCatalogEpisodes,
+  loadPenNames,
+  loadScenarios,
+  loadUnchainedWorlds,
+} from './index.ts'
 
 const penNames = loadPenNames()
 const pictures = readFileSync(new URL('../../assets/manifest.json', import.meta.url), 'utf8')
@@ -8,7 +13,8 @@ const pictures = readFileSync(new URL('../../assets/manifest.json', import.meta.
 test('every story and stage is by exactly one pen name', () => {
   const written = penNames.flatMap(({ stories }) => stories)
   const stages = loadScenarios().stages.map(({ spec }) => spec)
-  const all = [...loadAllCatalogEpisodes(), ...stages].map(({ id }) => id)
+  const unchained = loadUnchainedWorlds()
+  const all = [...loadAllCatalogEpisodes(), ...stages, ...unchained].map(({ id }) => id)
   expect(written.toSorted()).toEqual(all.toSorted())
 })
 

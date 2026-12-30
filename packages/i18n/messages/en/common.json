@@ -464,6 +464,24 @@
       "genres": "Kinds of stories",
       "forYou": "For you",
       "forYouHint": "A new mix every day",
+      "unchained": "Unchained Worlds 2.5D & 3D (New)",
+      "unchainedHint": "Viral 2.5D Stickman, Voxel 3D worlds, 8-bit RPGs, 3-part sagas & 2P Co-op / Deduction",
+      "docsGuide": "Creator & MCP Docs",
+      "mode": {
+        "solo-micro": "Viral Short",
+        "solo-deep": "Deep Story",
+        "saga": "3-Part Saga",
+        "coop-2p": "2P Co-op",
+        "duel-1v1": "1v1 Duel",
+        "party": "Party 3–16",
+        "social-deduction": "Deduction"
+      },
+      "style": {
+        "stickman-2d": "2.5D Stickman",
+        "pixel-2d": "8-Bit Pixel",
+        "blocky-3d": "3D Blocky",
+        "custom-2d": "Custom Rig"
+      },
       "friends": "Play with friends",
       "friendsHint": "Play 2-player duo, online with friends, or gather around one big screen",
       "duoQuick": "2-Player Duo",

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Excuse Podium Automated Rig, Sandbox Security & Catalog Eval Harness (Wave 5).
+ * Excuse Podium Automated Rig, Sandbox Security & Anti-Slop Catalog Eval Harness.
  * Run: `node scripts/eval-rigs.mjs`
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -25,6 +25,8 @@ const report = {
   ikBenchmarkMsPer1000: 0,
   unchainedGamesAudited: 0,
   unchainedGamesPassed: 0,
+  antiSlopDuplicateEndings: 0,
+  antiSlopDuplicateChoices: 0,
 }
 
 /** @param {boolean} cond @param {string} msg */
@@ -60,7 +62,7 @@ const skills = loadSkills()
 report.skillsLoaded = Object.keys(skills).length
 assert(report.skillsLoaded >= 22, `expected >= 22 skills, got ${report.skillsLoaded}`)
 
-// 3. Analytical 2-bone IK frame budget benchmark (< 4ms budget for 1,000 solves)
+// 3. Analytical 2-bone IK frame budget benchmark (< 20ms budget for 1,000 solves)
 /**
  * @param {{ x: number, y: number }} root
  * @param {{ x: number, y: number }} target
@@ -84,7 +86,7 @@ for (let i = 0; i < 1000; i++) {
 report.ikBenchmarkMsPer1000 = Number((performance.now() - t0).toFixed(3))
 assert(report.ikBenchmarkMsPer1000 < 20, `IK benchmark too slow: ${report.ikBenchmarkMsPer1000}ms`)
 
-// 4. Audit Wave 6 Unchained Worlds 50-game showcase catalog if present
+// 4. Audit Unchained Worlds Flagship Catalog + Strict Anti-Slop Gate
 const catalogDir = resolve(ROOT, 'packages/scenarios/catalog/unchained')
 if (existsSync(catalogDir)) {
   const entries = readdirSync(catalogDir)
@@ -92,6 +94,9 @@ if (existsSync(catalogDir)) {
     .sort()
     .flatMap((file) => JSON.parse(readFileSync(resolve(catalogDir, file), 'utf8')))
   const ids = new Set()
+  const seenEndingTitles = new Map()
+  const seenChoiceLabels = new Map()
+
   for (const entry of entries) {
     report.unchainedGamesAudited += 1
     assert(!ids.has(entry.id), `duplicate unchained game id: ${entry.id}`)
@@ -112,6 +117,34 @@ if (existsSync(catalogDir)) {
       const unreached = unreachedEndings(story)
       if (unreached && unreached.length > 0) {
         failures.push(`${entry.id} (${locale}) unreached endings: ${unreached.join(', ')}`)
+      }
+      // Anti-Slop Gate: 0% duplicate ending titles across games
+      for (const ending of story.endings) {
+        const key = `${locale}:${ending.title.trim().toLowerCase()}`
+        const owner = seenEndingTitles.get(key)
+        if (owner && owner !== entry.id) {
+          report.antiSlopDuplicateEndings += 1
+          failures.push(
+            `anti-slop duplicate ending title (${locale}) "${ending.title}" in ${entry.id} & ${owner}`,
+          )
+        }
+        seenEndingTitles.set(key, entry.id)
+      }
+      // Anti-Slop Gate: 0% duplicate choice labels across games
+      for (const scene of story.scenes) {
+        if (scene.after.kind === 'ask') {
+          for (const opt of scene.after.options) {
+            const key = `${locale}:${opt.label.trim().toLowerCase()}`
+            const owner = seenChoiceLabels.get(key)
+            if (owner && owner !== entry.id) {
+              report.antiSlopDuplicateChoices += 1
+              failures.push(
+                `anti-slop duplicate choice (${locale}) "${opt.label}" in ${entry.id} & ${owner}`,
+              )
+            }
+            seenChoiceLabels.set(key, entry.id)
+          }
+        }
       }
       for (const eff of story.effects ?? []) {
         const err = codeError(eff.code)

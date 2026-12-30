@@ -26,6 +26,7 @@ import {
   type VerdictStampTone,
 } from '../ui/index.ts'
 import { SceneCast } from './SceneCast.tsx'
+import { LazyThreeStage } from './three/LazyThreeStage.tsx'
 
 export interface ShowtimeScoreChip {
   playerId: string
@@ -478,12 +479,18 @@ export function ShowtimeStage({
       transition={{ duration: 0.38 }}
       className="relative flex min-h-full w-full flex-col justify-between overflow-hidden bg-ink p-5 text-cream motion-reduce:transform-none"
     >
-      {stageBgUrl && (
-        <img
-          src={stageBgUrl}
-          alt={stageTitle}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
-        />
+      {createdEpisode?.stageVisual?.kind === 'stage-3d' ? (
+        <div className="pointer-events-none absolute inset-0">
+          <LazyThreeStage stageVisual={createdEpisode.stageVisual} />
+        </div>
+      ) : (
+        stageBgUrl && (
+          <img
+            src={stageBgUrl}
+            alt={stageTitle}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
+          />
+        )
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/25 to-ink/90" />
 

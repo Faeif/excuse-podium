@@ -9,6 +9,7 @@ export const BOX_STYLES = [
   'terminal',
   'cinema-sub',
   'courtroom',
+  'viral-shorts',
 ] as const
 export type BoxStyle = (typeof BOX_STYLES)[number]
 
@@ -60,6 +61,7 @@ const BOX_DEFAULTS: Record<BoxStyle, { accent: string; surface: string; ink: str
   terminal: { accent: '#22c55e', surface: '#050b07', ink: '#86efac' },
   'cinema-sub': { accent: '#fbbf24', surface: '#09090b', ink: '#fafafa' },
   courtroom: { accent: '#dc2626', surface: '#171326', ink: '#fef9c3' },
+  'viral-shorts': { accent: '#facc15', surface: '#0c0a09', ink: '#facc15' },
 }
 
 function channelLuminance(hexPair: string): number {

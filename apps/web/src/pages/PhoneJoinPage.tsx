@@ -8,7 +8,7 @@ import { gameDecks, situationText, stageSpecs, stageViewFor, twistText } from '.
 import { ApartFrame } from '../features/apart/ApartFrame.tsx'
 import { ApartLobby } from '../features/apart/ApartLobby.tsx'
 import { leave } from '../features/apart/roomActions.ts'
-import { GoalCard } from '../features/apart/SecretGoals.tsx'
+import { GoalCard, RoleBriefCard } from '../features/apart/SecretGoals.tsx'
 import { useApartRoom } from '../features/apart/useApartRoom.ts'
 import { CommentBar } from '../features/crowd/CommentBar.tsx'
 import { CommentFeed } from '../features/crowd/CommentFeed.tsx'
@@ -479,6 +479,13 @@ export function PhoneJoinPage() {
 
       {isApart && snapshot && joinedPlayer && GOAL_PHASES.has(activePhase) && (
         <GoalCard key={snapshot.situationId} snapshot={snapshot} playerId={joinedPlayer.id} />
+      )}
+      {snapshot && phonePlayer && (
+        <RoleBriefCard
+          key={`role-${phonePlayer.seat}`}
+          snapshot={snapshot}
+          seat={phonePlayer.seat}
+        />
       )}
 
       <div className={isWatching ? 'py-2' : 'my-auto py-4'}>

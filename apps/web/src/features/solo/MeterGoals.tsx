@@ -10,7 +10,7 @@ export function MeterGoals({ meters }: { meters: readonly ShownMeter[] }) {
     <section
       aria-label={t('meter.goals')}
       data-meter-goals
-      className="flex max-w-xl animate-pop-in flex-col gap-1 rounded-md border-2 border-marquee bg-ink/90 px-4 py-2"
+      className="pointer-events-none fixed top-16 left-3 z-20 flex max-w-xs animate-pop-in flex-col gap-0.5 rounded-md border-2 border-marquee/85 bg-ink/90 px-3 py-1.5 shadow-stage backdrop-blur-xs md:top-18 md:left-5"
     >
       <h2 className="font-display text-label font-bold text-marquee">{t('meter.goals')}</h2>
       {meters.map((meter) => (

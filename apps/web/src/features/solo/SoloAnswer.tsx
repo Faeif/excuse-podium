@@ -1,4 +1,4 @@
-import type { AnswerTone, HeldItem, SoloTurnResponse } from '@ep/contracts'
+import type { AnswerTone, HeldItem, SandboxWidget, SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -52,6 +52,8 @@ interface SoloAnswerProps {
   onMinigame?: (outcome: 'great' | 'win' | 'lose', score?: number) => void
   /** What the player has found so far. */
   evidence: readonly HeldItem[]
+  /** Sandboxed minigame/device widgets available in this story. */
+  widgets?: readonly SandboxWidget[] | undefined
   /** What they hold up while they talk. */
   shown: string | undefined
   onShow: (id: string | undefined) => void
@@ -77,6 +79,7 @@ export function SoloAnswer({
   onEvidence,
   onMinigame,
   evidence,
+  widgets,
   shown,
   onShow,
   onSearch,
@@ -145,6 +148,7 @@ export function SoloAnswer({
         <ChallengePanel
           challenge={challenge}
           evidence={evidence}
+          widgets={widgets}
           disabled={sending}
           onInput={(text, tries) => onInput?.(text, tries)}
           onSlider={(value) => onSlider?.(value)}

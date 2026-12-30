@@ -18,6 +18,7 @@ const BOX_CLASS: Record<BoxStyle, string> = {
   terminal: '[--ep-box-radius:0.25rem] [--ep-box-border:1px]',
   'cinema-sub': '[--ep-box-radius:0.5rem] [--ep-box-border:0px]',
   courtroom: '[--ep-box-radius:0.375rem] [--ep-box-border:2px]',
+  'viral-shorts': '[--ep-box-radius:0.75rem] [--ep-box-border:3px]',
 }
 
 interface StoryThemeProviderProps {

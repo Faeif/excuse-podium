@@ -1,5 +1,6 @@
-import type { Locale, SharedEpisode } from '@ep/contracts'
+import { type Locale, partyStory, type SharedEpisode } from '@ep/contracts'
 import { getCatalogEpisodeById } from './catalog.ts'
+import { getUnchainedWorld } from './unchainedWorlds.ts'
 
 export interface CatalogRoomEpisode {
   episode: SharedEpisode
@@ -7,10 +8,13 @@ export interface CatalogRoomEpisode {
   directorNotes: string
 }
 
-/** A catalogue story in the shape a room already knows how to play. */
+/** A catalogue or Unchained Worlds story in the shape a room already knows how to play. */
 export function catalogRoomEpisode(id: string, locale: Locale): CatalogRoomEpisode | null {
   const story = getCatalogEpisodeById(id)
-  if (!story) return null
+  if (!story) {
+    const unchained = getUnchainedWorld(id, locale)
+    return unchained ? partyStory(id, unchained) : null
+  }
   const L = <T>(th: T, en: T): T => (locale === 'th' ? th : en)
   const premise = L(story.hookTh, story.hookEn)
   return {

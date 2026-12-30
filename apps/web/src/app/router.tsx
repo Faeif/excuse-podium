@@ -77,6 +77,9 @@ export function AppRouter() {
           <Route path="/" component={HomePage} />
           {StagePreview && <Route path="/preview" component={StagePreview} />}
           <Route path="/login" component={LoginPage} />
+          <Route path="/explore">
+            <Redirect to="/episodes" replace />
+          </Route>
           <Route path="/episodes" component={EpisodesPage} />
           <Route path="/episodes/mine" component={MyEpisodesPage} />
           <Route path="/episodes/:id" component={EpisodeDetailPage} />
@@ -97,6 +100,9 @@ export function AppRouter() {
           <Route path="/library" component={LibraryPage} />
           <Route path="/create" component={CreatePage} />
           <Route path="/create/guide" component={CreatorGuidePage} />
+          <Route path="/create/guide/:section" component={CreatorGuidePage} />
+          <Route path="/docs" component={CreatorGuidePage} />
+          <Route path="/docs/:section" component={CreatorGuidePage} />
           {/* Group episodes had a creator of their own once. */}
           <Route path="/create/party">
             <Redirect to="/create" replace />

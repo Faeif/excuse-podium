@@ -464,6 +464,24 @@
       "genres": "หมวดเรื่อง",
       "forYou": "สำหรับคุณ",
       "forYouHint": "คละแนวให้ใหม่ทุกวัน",
+      "unchained": "โลกอิสระ 2.5D & 3D (ใหม่)",
+      "unchainedHint": "สติ๊กแมน 2.5D, โลก Voxel 3D, พิกเซล 8-Bit, ซีรีส์ 3 ตอน และห้อง 2P Co-op / สายลับ",
+      "docsGuide": "คู่มือสร้างเกม & MCP",
+      "mode": {
+        "solo-micro": "สั้นไวรัล",
+        "solo-deep": "เนื้อเรื่องลึก",
+        "saga": "ซีรีส์ 3 ตอน",
+        "coop-2p": "2P Co-op",
+        "duel-1v1": "1v1 ดวล",
+        "party": "ปาร์ตี้ 3–16",
+        "social-deduction": "จับสายลับ"
+      },
+      "style": {
+        "stickman-2d": "Stickman 2.5D",
+        "pixel-2d": "Pixel 8-Bit",
+        "blocky-3d": "3D Blocky",
+        "custom-2d": "Custom Rig"
+      },
       "friends": "เล่นกับเพื่อน",
       "friendsHint": "เล่นคู่ 2 คน ต่างคนต่างจอ หรือเปิดปาร์ตี้จอใหญ่ด้วยกัน",
       "duoQuick": "เล่นคู่ 2 คน",

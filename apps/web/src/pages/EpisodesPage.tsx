@@ -1,4 +1,4 @@
-import { type CatalogListResponse, StoryMood } from '@ep/contracts'
+import { type CatalogListResponse, StoryMood, UNCHAINED_SEASON_ID } from '@ep/contracts'
 import { useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'wouter'
@@ -127,6 +127,9 @@ function TopBar({ wanted }: { wanted: string }) {
       </Link>
       <Link href="/episodes/mine" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
         {t('mine.heading', { ns: 'create' })}
+      </Link>
+      <Link href="/docs" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
+        {t('pages.explore.docsGuide')}
       </Link>
       <Link href="/create" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
         {t('pages.episodes.createNew')}
@@ -282,6 +285,7 @@ function ForYou({
       </li>
     ))
   const pickSeason = pick && seasonOf(pick.seasonId)
+  const unchainedItems = catalog.items.filter((item) => item.seasonId === UNCHAINED_SEASON_ID)
   return (
     <>
       {pick && pickSeason && (
@@ -290,6 +294,15 @@ function ForYou({
           genre={say(pickSeason.titleTh, pickSeason.titleEn)}
           onShuffle={onShuffle}
         />
+      )}
+      {unchainedItems.length > 0 && (
+        <Shelf
+          title={t('pages.explore.unchained')}
+          hint={t('pages.explore.unchainedHint')}
+          all={{ href: genrePath(UNCHAINED_SEASON_ID), label: t('wall.all', { ns: 'create' }) }}
+        >
+          {cards(unchainedItems)}
+        </Shelf>
       )}
       {unfinished.length > 0 && <Shelf title={t('pages.explore.goOn')}>{cards(unfinished)}</Shelf>}
       <FriendsShelf />

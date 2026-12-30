@@ -516,5 +516,52 @@
       "s03-graduation-gown-mixup",
       "s05-hotel-lobby-pink-diamond"
     ]
+  },
+  {
+    "id": "b14a7c9e-2d11-4f88-9a30-7c1e5a2b0001",
+    "nameTh": "แล็บสติ๊กแมน 2.5D",
+    "nameEn": "Stickman 2.5D Lab",
+    "face": "avatar.f1-creator",
+    "home": "backdrop.bank-vault",
+    "greetingTh": "วาดหัวกลม ใส่ฮู้ดดี้ แล้วโยนลงฉาก 3D ให้คนดูขำตั้งแต่ 3 วิแรก",
+    "greetingEn": "Draw a round head, slap on a hoodie, drop them in a 3D world.",
+    "aboutTh": "สตูดิโอแอนิเมชันสติ๊กแมน 2.5D สายปั่น ทำคลิปสั้นไวรัลและเกมจบหลายแบบ",
+    "aboutEn": "Official 2.5D cel-shaded stickman animation lab crafting viral comedy shorts.",
+    "stories": [
+      "uw-01-donut-heist",
+      "uw-02-backyard-war",
+      "uw-03-same-bank-twice",
+      "uw-05-purple-porch-slippers"
+    ]
+  },
+  {
+    "id": "b14a7c9e-2d11-4f88-9a30-7c1e5a2b0002",
+    "nameTh": "สตูดิโอโลก Voxel & 3D",
+    "nameEn": "Voxel & 3D Studio",
+    "face": "avatar.u1-highschool",
+    "home": "backdrop.ayutthaya-palace",
+    "greetingTh": "จากทุ่งหญ้า Voxel ยันกรุงเทพ 2099 ทุกฉากมีอุปกรณ์ให้เปิดและมินิเกมให้ลุย",
+    "greetingEn": "From voxel meadows to Neon Bangkok 2099, every world hides interactive gadgets.",
+    "aboutTh": "ทีมสร้างโลก 3D Low-Poly, พิกเซล 8-Bit และซีรีส์ 3 ตอนที่ตอนจบเปลี่ยนอนาคต",
+    "aboutEn": "Builders of stylized voxel worlds, 8-bit RPG audits, and 3-part reactive sagas.",
+    "stories": [
+      "uw-04-dragon-egg-hatch",
+      "uw-06-pixel-dungeon-audit",
+      "uw-07-neon-heist-ep1",
+      "uw-08-neon-heist-ep2",
+      "uw-09-neon-heist-ep3"
+    ]
+  },
+  {
+    "id": "b14a7c9e-2d11-4f88-9a30-7c1e5a2b0003",
+    "nameTh": "ทีมปาร์ตี้ & สายลับ",
+    "nameEn": "Party & Spy Studio",
+    "face": "cast.case.inspector.neutral",
+    "home": "backdrop.abandoned-funfair",
+    "greetingTh": "กติกาเดียวของห้องนี้: ห้ามแอบดูจอมือถือเพื่อนข้างๆ เด็ดขาด",
+    "greetingEn": "Rule one in our rooms: never peek at your partner's phone screen.",
+    "aboutTh": "ผู้สร้างด่าน 2P Co-op จอแยก ดวลศาล 1v1 และปาร์ตี้จับสายลับ 3–16 คน",
+    "aboutEn": "Designers of asymmetric 2P co-op defusals, 1v1 courtroom duels, and traitor rooms.",
+    "stories": ["uw-10-bomb-manual-coop", "uw-11-courtroom-duel", "uw-12-skytrain-traitor"]
   }
 ]

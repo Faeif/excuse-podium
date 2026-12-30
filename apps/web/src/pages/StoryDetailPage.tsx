@@ -15,6 +15,8 @@ import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
 import { CastCard, StoryColumns, StoryCover } from '../features/story-page/StoryParts.tsx'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
+import { Pixel2DRenderer } from '../stage/renderers/Pixel2DRenderer.tsx'
+import { Stickman2DRenderer } from '../stage/renderers/Stickman2DRenderer.tsx'
 import { HeroBones } from '../ui/Bones.tsx'
 import { Button, buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
 
@@ -77,13 +79,37 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
   const [save] = useState(() => readSoloSave(episode.id))
   const situations = i18n.language.startsWith('th') ? episode.situationsTh : episode.situationsEn
 
+  const cover =
+    episode.actorPreview?.kind === 'stickman-2d' ? (
+      <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden rounded-card border-2 border-marquee/40 bg-gradient-to-b from-logic/50 via-ink-soft to-ink p-4 shadow-stage">
+        <Stickman2DRenderer
+          config={episode.actorPreview}
+          castName={L(episode.titleTh, episode.titleEn)}
+          pose="neutral"
+          isSpeaking={false}
+          className="h-[88%] w-[88%]"
+        />
+      </div>
+    ) : episode.actorPreview?.kind === 'pixel-2d' ? (
+      <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden rounded-card border-2 border-marquee/40 bg-gradient-to-b from-drama/40 via-ink-soft to-ink p-4 shadow-stage">
+        <Pixel2DRenderer
+          config={episode.actorPreview}
+          castName={L(episode.titleTh, episode.titleEn)}
+          pose="neutral"
+          isSpeaking={false}
+          className="h-[82%] w-[82%]"
+        />
+      </div>
+    ) : (
+      <StoryCover
+        backdrop={episode.primaryBackdropId}
+        portrait={episode.cast[0]?.assetId ?? 'cast.fantasy-throne.king.neutral'}
+      />
+    )
+
   return (
     <>
-      <StoryColumns
-        cover={
-          <StoryCover backdrop={episode.primaryBackdropId} portrait={episode.cast[0].assetId} />
-        }
-      >
+      <StoryColumns cover={cover}>
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
             <Pill tone="marquee">

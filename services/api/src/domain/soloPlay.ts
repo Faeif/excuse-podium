@@ -602,6 +602,8 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
     ...(devices.length > 0 && { devices: Object.fromEntries(devices) }),
     ...(noted && { noted }),
     ...(effects.length > 0 && { effects }),
+    ...(story.rigs && story.rigs.length > 0 && { rigs: [...story.rigs] }),
+    ...(story.widgets && story.widgets.length > 0 && { widgets: [...story.widgets] }),
     ...(without.length > 0 && { without }),
     ...(story.helper && { helper: story.helper }),
     next: describeNext(story, node, { state, usedWords, talk }, rules),

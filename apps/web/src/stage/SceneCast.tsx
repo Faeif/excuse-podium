@@ -1,4 +1,4 @@
-import type { ActorVisual, CastPose } from '@ep/contracts'
+import type { ActorRig, ActorVisual, CastPose } from '@ep/contracts'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { blockScene } from './blocking.ts'
 import { CastRig } from './CastRig.tsx'
@@ -12,6 +12,8 @@ export interface SceneActor {
   asset?: string
   /** Optional multi-style procedural / 3D / motion visual config. */
   visual?: ActorVisual | undefined
+  /** Optional custom-2d actor rig matching `visual.rigId`. */
+  customRig?: ActorRig | undefined
   /** Goes where its moves say, instead of where the stage would put it. */
   isPlaced?: boolean
   spot?: OnStage['spot']
@@ -92,6 +94,7 @@ export function SceneCast({
                   pose={actor.pose}
                   asset={actor.asset}
                   visual={actor.visual}
+                  customRig={actor.customRig}
                   isSpeaking={isSpeaking && mark.id === speakerId}
                   getVoiceRmsLevel={getVoiceRmsLevel}
                   size="scene"
