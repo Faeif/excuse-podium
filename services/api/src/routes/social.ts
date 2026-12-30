@@ -287,7 +287,7 @@ export function registerSocialRoutes<E extends { Variables: { requestId: string 
                 c.face AS author_face, c.avatar_asset_id AS author_avatar_asset_id, c.frame AS author_frame,
                 u.name AS account_name,
                 EXISTS(SELECT 1 FROM social_comment_hearts h WHERE h.comment_id=sc.id AND h.user_id=$3) AS is_hearted,
-                COALESCE((SELECT jsonb_array_length(sp.endings) FROM story_progress sp WHERE sp.user_id=sc.author_id AND sp.story=sc.target_id), 0)::int AS endings_found
+                COALESCE((SELECT cardinality(sp.endings) FROM story_progress sp WHERE sp.user_id=sc.author_id AND sp.story=sc.target_id), 0)::int AS endings_found
          FROM social_comments sc
          LEFT JOIN creators c ON c.user_id = sc.author_id
          LEFT JOIN "user" u ON u.id = sc.author_id
