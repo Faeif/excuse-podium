@@ -33,6 +33,8 @@ export function CastPanel() {
   const { story, edit, goTo } = studio
   const { t } = useTranslation('studio')
   const [picking, setPicking] = useState<'new' | 'swap' | null>(null)
+  const [uploading3d, setUploading3d] = useState(false)
+  const [upload3dError, setUpload3dError] = useState<string | null>(null)
   const { member } = chosen(studio)
   const patch = (field: 'name' | 'about' | 'secret', value: string) =>
     edit(patchCast(member.id, { [field]: value }), `${member.id}-${field}`)
@@ -205,6 +207,66 @@ export function CastPanel() {
           ) : (
             <p className="text-caption text-cream-dim">{t('visual.noRigs')}</p>
           ))}
+
+        {visual?.kind === 'model-3d' && (
+          <div className="flex flex-col gap-2">
+            <Labelled label={t('visual.model3dAsset')}>
+              <Input
+                value={visual.assetId}
+                maxLength={120}
+                placeholder="cas.glb.a1b2c3..."
+                onChange={(e) => setVisual({ ...visual, assetId: e.target.value })}
+              />
+            </Labelled>
+            <label className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-pill border-2 border-dashed border-marquee/60 bg-ink px-3 py-1.5 font-display text-caption font-bold text-marquee hover:border-marquee">
+              <input
+                type="file"
+                accept=".glb,.vrm,model/gltf-binary"
+                disabled={uploading3d}
+                className="sr-only"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0]
+                  if (!file) return
+                  setUploading3d(true)
+                  setUpload3dError(null)
+                  try {
+                    const ext = file.name.toLowerCase().endsWith('.vrm') ? 'vrm' : 'glb'
+                    const res = await fetch('/api/assets/upload', {
+                      method: 'POST',
+                      credentials: 'include',
+                      headers: { 'X-Asset-Kind': ext },
+                      body: await file.arrayBuffer(),
+                    })
+                    const json = (await res.json()) as {
+                      assetId?: string
+                      kind?: 'glb' | 'vrm'
+                      message?: string
+                    }
+                    if (!res.ok || !json.assetId) {
+                      setUpload3dError(json.message ?? `HTTP ${res.status}`)
+                      return
+                    }
+                    setVisual({
+                      ...visual,
+                      assetId: json.assetId,
+                      format: json.kind === 'vrm' ? 'vrm' : 'glb',
+                    })
+                  } catch {
+                    setUpload3dError('Upload failed')
+                  } finally {
+                    setUploading3d(false)
+                  }
+                }}
+              />
+              {uploading3d ? t('visual.model3dUploading') : t('visual.model3dUpload')}
+            </label>
+            {upload3dError && (
+              <p role="alert" className="text-caption text-onair">
+                {upload3dError}
+              </p>
+            )}
+          </div>
+        )}
       </section>
 
       <CastVoice key={member.id} />

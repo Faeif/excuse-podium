@@ -7,6 +7,7 @@ import { LivingPortraitRenderer } from './renderers/LivingPortraitRenderer.tsx'
 import { Pixel2DRenderer } from './renderers/Pixel2DRenderer.tsx'
 import { Stickman2DRenderer } from './renderers/Stickman2DRenderer.tsx'
 import { SandboxHost } from './SandboxHost.tsx'
+import { LazyModel3D } from './three/LazyModel3D.tsx'
 import { LazyThreeStage } from './three/LazyThreeStage.tsx'
 
 export type MouthFrame = 'closed' | 'half' | 'wide'
@@ -286,6 +287,14 @@ export function CastRig({
             liveState={{ pose, speaking: isSpeaking, prop: visual.prop }}
             onFallback={() => setRigFailed(true)}
             className="h-full w-full"
+          />
+        ) : visual?.kind === 'model-3d' && visual.assetId ? (
+          <LazyModel3D
+            config={visual}
+            castName={castName}
+            pose={pose}
+            isSpeaking={isSpeaking}
+            getVoiceRmsLevel={getVoiceRmsLevel}
           />
         ) : visual?.kind === 'living-portrait' && resolved && !imgBroken ? (
           <LivingPortraitRenderer
