@@ -480,6 +480,8 @@
       "unchained": "Unchained Worlds 2.5D & 3D (New)",
       "unchainedHint": "Viral 2.5D Stickman, Voxel 3D worlds, 8-bit RPGs, 3-part sagas & 2P Co-op / Deduction",
       "docsGuide": "Creator & MCP Docs",
+      "collapseSidebar": "Collapse sidebar",
+      "expandSidebar": "Expand sidebar",
       "mode": {
         "solo-micro": "Viral Short",
         "solo-deep": "Deep Story",

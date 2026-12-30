@@ -6,9 +6,10 @@ import { Bone } from '../../ui/Bones.tsx'
 import { isBack, useNear } from './useGrowingList.ts'
 
 const COLUMNS = {
-  poster: 'auto-cols-[42%] sm:auto-cols-[23%] lg:auto-cols-[18%] 2xl:auto-cols-[13.2%]',
-  face: 'auto-cols-[27%] sm:auto-cols-[15%] lg:auto-cols-[11%] 2xl:auto-cols-[8.2%]',
-  wide: 'auto-cols-[78%] sm:auto-cols-[44%] lg:auto-cols-[31%] 2xl:auto-cols-[23.5%]',
+  poster:
+    'auto-cols-[62%] sm:auto-cols-[35%] md:auto-cols-[27%] lg:auto-cols-[23%] 2xl:auto-cols-[18.5%]',
+  face: 'auto-cols-[28%] sm:auto-cols-[16%] lg:auto-cols-[12%] 2xl:auto-cols-[9%]',
+  wide: 'auto-cols-[82%] sm:auto-cols-[48%] lg:auto-cols-[34%] 2xl:auto-cols-[26%]',
 }
 const ROW = 'grid grid-flow-col gap-4 max-sm:gap-3'
 

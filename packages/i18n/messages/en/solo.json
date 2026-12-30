@@ -656,22 +656,33 @@
     "memoryNote": "Pinned Memory Note (AI always remembers)",
     "memoryNotePlaceholder": "e.g., I secretly trained my sword form for five years in the forbidden woods...",
     "savePersona": "Save & Continue",
-    "modelTitle": "Choose AI Director Tier",
+    "modelTitle": "Choose AI Director Model",
+    "recommended": "Recommended",
+    "voiceOn": "Voice: ON",
+    "voiceOff": "Voice: OFF",
+    "voiceToggleHint": "Per-character dialogue voice acting (+2 coins/turn when enabled)",
+    "writeNow": "Type now",
+    "fontSize": "Text Size",
+    "narrationTag": "Narration",
+    "thoughtTag": "Inner Thought",
     "tiers": {
       "spark": {
-        "name": "Spark · Fast",
+        "name": "GPT-6 Luna",
+        "provider": "OpenAI",
         "cost": "2 Coins/turn",
-        "desc": "Snappy pacing, ideal for rapid runs"
+        "desc": "Ultra-fast, snappy pacing & lightweight (free guest preview)"
       },
       "aurora": {
-        "name": "Aurora · Recommended",
+        "name": "Gemini 3.8 Flash",
+        "provider": "Google",
         "cost": "5 Coins/turn",
-        "desc": "Rich light-novel prose, sharp voice & memory"
+        "desc": "Recommended · Crisp light-novel prose & tight 60-node continuity"
       },
       "stella": {
-        "name": "Stella · Master Director",
-        "cost": "12 Coins/turn",
-        "desc": "Peak emotional nuance, subtext & plot twists"
+        "name": "Claude Sonnet 5.6",
+        "provider": "Anthropic",
+        "cost": "10 Coins/turn",
+        "desc": "Peak literary craft, emotional subtext & dramatic twists"
       }
     },
     "eventGraphTitle": "Full Event Graph",

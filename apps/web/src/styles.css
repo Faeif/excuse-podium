@@ -1,6 +1,23 @@
 @import "tailwindcss";
 @import "@ep/tokens/theme.css";
 
+.font-novel {
+  font-family: "IBM Plex Sans Thai", var(--font-body);
+}
+
+.saga-text-shadow {
+  text-shadow:
+    0 2px 14px var(--color-ink),
+    0 1px 3px var(--color-ink),
+    0 0 22px var(--color-ink);
+}
+
+.saga-dialogue-shadow {
+  text-shadow:
+    0 1px 8px var(--color-ink),
+    0 1px 2px var(--color-ink);
+}
+
 /* The in-app "reduce motion" setting must also stop CSS motion, not only motion/react. */
 @custom-variant motion-reduce {
   @media (prefers-reduced-motion: reduce) {

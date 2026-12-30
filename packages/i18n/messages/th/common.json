@@ -480,6 +480,8 @@
       "unchained": "โลกอิสระ 2.5D & 3D (ใหม่)",
       "unchainedHint": "สติ๊กแมน 2.5D, โลก Voxel 3D, พิกเซล 8-Bit, ซีรีส์ 3 ตอน และห้อง 2P Co-op / สายลับ",
       "docsGuide": "คู่มือสร้างเกม & MCP",
+      "collapseSidebar": "ย่อแถบข้าง",
+      "expandSidebar": "ขยายแถบข้าง",
       "mode": {
         "solo-micro": "สั้นไวรัล",
         "solo-deep": "เนื้อเรื่องลึก",

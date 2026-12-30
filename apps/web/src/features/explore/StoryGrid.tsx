@@ -7,7 +7,7 @@ import { StoryCard } from './StoryCard.tsx'
 import { useGrowingList } from './useGrowingList.ts'
 
 export const POSTER_GRID =
-  'grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-5 2xl:grid-cols-7'
+  'grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 2xl:grid-cols-5'
 const ORDERS = ['forYou', 'easy', 'hard'] as const
 type Order = (typeof ORDERS)[number]
 

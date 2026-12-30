@@ -59,6 +59,25 @@ export function EpisodesPage() {
   const filters = useMemo(() => readExploreFilters(params), [params])
   const activeFilterCount = countActiveFilters(filters)
   const [filtersOpen, setFiltersOpen] = useState(activeFilterCount > 0)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem('ep.explore.sidebarCollapsed') === '1'
+    } catch {
+      return false
+    }
+  })
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev
+      try {
+        window.localStorage.setItem('ep.explore.sidebarCollapsed', next ? '1' : '0')
+      } catch {
+        // ignore storage restrictions
+      }
+      return next
+    })
+  }
 
   // Defer heavy poster-grid swaps so clicking a genre pill or typing search responds in <16ms.
   const deferredGenre = useDeferredValue(genre)
@@ -93,8 +112,19 @@ export function EpisodesPage() {
   return (
     <StageFrame wide>
       <h1 className="sr-only">{t('pages.episodes.heading')}</h1>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-7">
-        <GenreRail catalog={catalog} chosen={wanted ? '' : genre} />
+      <div
+        className={`grid grid-cols-[minmax(0,1fr)] gap-4 transition-[grid-template-columns] duration-200 lg:gap-7 ${
+          sidebarCollapsed
+            ? 'lg:grid-cols-[4.25rem_minmax(0,1fr)]'
+            : 'lg:grid-cols-[15.5rem_minmax(0,1fr)]'
+        }`}
+      >
+        <GenreRail
+          catalog={catalog}
+          chosen={wanted ? '' : genre}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={toggleSidebar}
+        />
         <div className="flex min-w-0 flex-col gap-8 max-sm:gap-6">
           <div className="flex min-w-0 flex-col gap-3">
             <TopBar

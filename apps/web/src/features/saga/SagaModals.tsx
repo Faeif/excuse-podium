@@ -3,6 +3,7 @@ import {
   type FrameClipItem,
   type ResolvedSagaFrame,
   SAGA_LIMITS,
+  SAGA_MODEL_DISPLAY,
   SAGA_MODEL_TIERS,
   type SagaModelTier,
   type SagaPersona,
@@ -362,6 +363,7 @@ export function ModelTierModal({
       <div className="flex flex-col gap-2.5 pt-2">
         {SAGA_MODEL_TIERS.map((tier) => {
           const active = tier === currentTier
+          const meta = SAGA_MODEL_DISPLAY[tier]
           return (
             <button
               key={tier}
@@ -370,21 +372,33 @@ export function ModelTierModal({
                 onSelect(tier)
                 onClose()
               }}
-              className={`flex cursor-pointer flex-col gap-1 rounded-xl border-2 p-4 text-left transition-colors ${
+              className={`flex cursor-pointer flex-col gap-1.5 rounded-xl border-2 p-4 text-left transition-colors ${
                 active
                   ? 'border-marquee bg-marquee/15'
                   : 'border-cream/15 bg-ink hover:border-cream/40'
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <strong className="font-display text-lead font-black text-cream">
-                  {t(`saga.tiers.${tier}.name`)}
-                </strong>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-md border border-cream/20 bg-ink-soft px-2 py-0.5 font-mono text-micro font-bold text-cream-dim">
+                    {meta.provider}
+                  </span>
+                  <strong className="font-display text-lead font-black text-cream">
+                    {t(`saga.tiers.${tier}.name`)}
+                  </strong>
+                  {meta.recommended && (
+                    <span className="rounded-pill bg-saved/20 px-2 py-0.5 font-display text-micro font-black text-saved">
+                      {t('saga.recommended')}
+                    </span>
+                  )}
+                </div>
                 <span className="rounded-pill bg-marquee px-2.5 py-0.5 font-display text-micro font-black text-ink">
                   {t(`saga.tiers.${tier}.cost`)}
                 </span>
               </div>
-              <p className="text-caption text-cream-dim">{t(`saga.tiers.${tier}.desc`)}</p>
+              <p className="font-novel text-caption text-cream-dim">
+                {t(`saga.tiers.${tier}.desc`)}
+              </p>
             </button>
           )
         })}
