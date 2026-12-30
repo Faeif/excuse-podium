@@ -146,8 +146,18 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
                 {t('pages.explore.yourRole')}
               </span>
               <p className="text-small text-cream">
-                {L(episode.relationship.initialStatusTh, episode.relationship.initialStatusEn)} —{' '}
-                {L(episode.tropeInspirationTh, episode.tropeInspirationEn)}
+                {(() => {
+                  const status = L(
+                    episode.relationship.initialStatusTh,
+                    episode.relationship.initialStatusEn,
+                  )
+                  const trope = L(episode.tropeInspirationTh, episode.tropeInspirationEn)
+                  const prefix = status.slice(0, 18)
+                  if (!trope || trope.startsWith(prefix) || status.startsWith(trope.slice(0, 18))) {
+                    return trope.length >= status.length ? trope : status
+                  }
+                  return `${status} — ${trope}`
+                })()}
               </p>
             </div>
             {openingChapter && (

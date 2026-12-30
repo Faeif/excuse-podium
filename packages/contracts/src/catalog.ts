@@ -177,7 +177,17 @@ const CatalogPart = z
   .strict()
 
 const CatalogVisualExtras = {
-  visualStyle: z.enum(['portrait', 'stickman-2d', 'pixel-2d', 'blocky-3d', 'custom-2d']).optional(),
+  visualStyle: z
+    .enum([
+      'portrait',
+      'living-portrait',
+      'stickman-2d',
+      'pixel-2d',
+      'blocky-3d',
+      'custom-2d',
+      'model-3d',
+    ])
+    .optional(),
   stagePreset: z.enum(STAGE_3D_PRESETS).optional(),
   actorPreview: ActorVisual.optional(),
   modeLabel: z

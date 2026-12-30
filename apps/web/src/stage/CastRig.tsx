@@ -3,6 +3,7 @@ import type { ActorRig, ActorVisual, CastPose } from '@ep/contracts'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { LivingPortraitRenderer } from './renderers/LivingPortraitRenderer.tsx'
 import { Pixel2DRenderer } from './renderers/Pixel2DRenderer.tsx'
 import { Stickman2DRenderer } from './renderers/Stickman2DRenderer.tsx'
 import { SandboxHost } from './SandboxHost.tsx'
@@ -285,6 +286,15 @@ export function CastRig({
             liveState={{ pose, speaking: isSpeaking, prop: visual.prop }}
             onFallback={() => setRigFailed(true)}
             className="h-full w-full"
+          />
+        ) : visual?.kind === 'living-portrait' && resolved && !imgBroken ? (
+          <LivingPortraitRenderer
+            src={resolved.src}
+            alt={castName}
+            pose={pose}
+            config={visual}
+            isSpeaking={isSpeaking}
+            getVoiceRmsLevel={getVoiceRmsLevel}
           />
         ) : resolved && !imgBroken ? (
           <img

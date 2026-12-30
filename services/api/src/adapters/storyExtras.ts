@@ -2,6 +2,7 @@ import {
   type ChallengeReplyItem,
   type ChallengeView,
   type CharacterInboxResponse,
+  type CharacterMemoryItem,
   type CharacterMessageItem,
   type CharacterThread,
   type CreateChallengeRequest,
@@ -465,6 +466,79 @@ export async function loadCharacterInbox(
   }
   threads.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
   return { threads }
+}
+
+export async function loadCharacterMemories(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+): Promise<CharacterMemoryItem[]> {
+  try {
+    const res = await withUserScope(pool, userId, (db) =>
+      db.query<{ id: string; kind: 'memory' | 'pin'; content: string; created_at: Date }>(
+        `SELECT id, kind, content, created_at
+         FROM character_memories
+         WHERE user_id=$1 AND story=$2
+         ORDER BY created_at DESC
+         LIMIT 30`,
+        [userId, storyId],
+      ),
+    )
+    return res.rows.map((r) => ({
+      id: r.id,
+      kind: r.kind,
+      content: r.content,
+      createdAt: r.created_at.toISOString(),
+    }))
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === '42P01') return []
+    throw error
+  }
+}
+
+export async function addCharacterMemory(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  characterId: string,
+  kind: 'memory' | 'pin',
+  content: string,
+): Promise<CharacterMemoryItem> {
+  const res = await withUserScope(pool, userId, (db) =>
+    db.query<{ id: string; kind: 'memory' | 'pin'; content: string; created_at: Date }>(
+      `INSERT INTO character_memories(user_id, story, character_id, kind, content)
+       VALUES($1, $2, $3, $4, $5)
+       RETURNING id, kind, content, created_at`,
+      [userId, storyId, characterId, kind, content],
+    ),
+  )
+  const row = res.rows[0] as {
+    id: string
+    kind: 'memory' | 'pin'
+    content: string
+    created_at: Date
+  }
+  return {
+    id: row.id,
+    kind: row.kind,
+    content: row.content,
+    createdAt: row.created_at.toISOString(),
+  }
+}
+
+export async function deleteCharacterMemory(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  memoryId: string,
+): Promise<void> {
+  await withUserScope(pool, userId, (db) =>
+    db.query(`DELETE FROM character_memories WHERE user_id=$1 AND story=$2 AND id=$3`, [
+      userId,
+      storyId,
+      memoryId,
+    ]),
+  )
 }
 
 export async function appendCharacterExchange(

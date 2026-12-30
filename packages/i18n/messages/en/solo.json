@@ -537,7 +537,13 @@
     "addModalSub": "Pick any character across all worlds to chat right away.",
     "addModalSearch": "Search character or world...",
     "openExisting": "Open",
-    "startChatChip": "+ Chat"
+    "startChatChip": "+ Chat",
+    "memoriesHeading": "Memories & Pinned Lines",
+    "memoriesEmpty": "No saved memories yet — add a note or pin a reply so this character remembers it.",
+    "memoryPlaceholder": "e.g. Loves iced coffee, always late on Mondays...",
+    "memoryAdd": "Save",
+    "pinMessage": "Pin to memories",
+    "pinnedBadge": "Pin"
   },
   "weekly": {
     "badge": "Weekly writing prompt",
