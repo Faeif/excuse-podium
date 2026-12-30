@@ -60,6 +60,7 @@ import {
   findPublishedStory,
   registerCreatedStoryRoutes,
 } from './routes/createdStories.ts'
+import { registerCreatorAssetRoutes } from './routes/creatorAssets.ts'
 import { registerCreatorRoutes } from './routes/creators.ts'
 import { registerCustomCardRoutes } from './routes/customCards.ts'
 import { registerDrawRoutes } from './routes/draw.ts'
@@ -574,6 +575,13 @@ export function createApp(deps: AppDeps) {
       })
     }
   }
+  registerCreatorAssetRoutes(app, {
+    pool: deps.pool,
+    files,
+    getUserId,
+    rateLimiter,
+    publicReadBulkhead,
+  })
   registerEpisodeRoutes(app, {
     pool: deps.pool,
     getAuthUserId: deps.billing?.getAuthUserId,
