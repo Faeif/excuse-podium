@@ -2,7 +2,7 @@ import { type AssetId, assetUrl } from '@ep/assets'
 import type { CatalogListResponse, CatalogSummaryItem } from '@ep/contracts'
 import type { resources } from '@ep/i18n'
 import { motion } from 'motion/react'
-import { type FormEvent, useMemo, useState } from 'react'
+import { type FormEvent, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
@@ -13,7 +13,12 @@ import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
 import { ACCENT_TAG } from '../catalog/catalogApi.ts'
 import { PosterCard } from '../catalog/PosterCard.tsx'
-import { stockShelf } from '../catalog/recommend.ts'
+import {
+  nextSessionSeed,
+  readSessionSeen,
+  recordSessionSeen,
+  stockShelf,
+} from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
 import { usePlayModes } from '../room-setup/usePlayModes.ts'
 import { readSoloSave } from '../solo/soloSave.ts'
@@ -23,7 +28,6 @@ import { loginPath } from './returnPath.ts'
 type HomeCopy = typeof resources.th.entry.home
 
 const EPISODES_PATH = '/episodes'
-const DAY_MS = 24 * 60 * 60_000
 const SHELF_SIZE = 12
 const HERO_CAST = [
   { id: 'cast.classroom-r301.captain-joke.roast-laugh', className: 'w-2/5' },
@@ -41,11 +45,16 @@ export function HomePage() {
   const { modes } = usePlayModes()
   const copy = t('home', { returnObjects: true })
   const { catalog } = useCatalog()
-  const [seed, setSeed] = useState(() => Math.floor(Date.now() / DAY_MS))
+  const [seed, setSeed] = useState(nextSessionSeed)
+  const [seenIds] = useState<ReadonlySet<string>>(readSessionSeen)
   const { unfinished, fresh } = useMemo(
-    () => stockShelf(catalog?.items ?? [], readSoloSave, seed),
-    [catalog, seed],
+    () => stockShelf(catalog?.items ?? [], readSoloSave, seed, seenIds),
+    [catalog, seed, seenIds],
   )
+  useEffect(() => {
+    const shown = [...unfinished, ...fresh].slice(0, 6).map(({ id }) => id)
+    recordSessionSeen(shown)
+  }, [unfinished, fresh])
 
   return (
     <StageFrame hideNav fullBleed>

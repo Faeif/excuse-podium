@@ -45,3 +45,14 @@ test('a newcomer is usually offered an easy or flagship story first', () => {
   const friendly = firsts.filter((item) => item && (item.flagship || item.difficulty <= 2)).length
   expect(friendly).toBeGreaterThan(120)
 })
+
+test('seenIds rotates top picks forward on refresh instead of pinning identical cards', () => {
+  const firstRun = stockShelf(items, nothing, 11)
+    .fresh.slice(0, 6)
+    .map(({ id }) => id)
+  const secondRun = stockShelf(items, nothing, 12, new Set(firstRun))
+    .fresh.slice(0, 6)
+    .map(({ id }) => id)
+  expect(secondRun[0]).not.toBe(firstRun[0])
+  expect(secondRun.filter((id) => firstRun.includes(id)).length).toBe(0)
+})

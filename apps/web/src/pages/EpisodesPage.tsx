@@ -9,7 +9,11 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { CaseShelf } from '../features/cases/CaseShelf.tsx'
-import { readSessionSeen, recordSessionSeen } from '../features/catalog/recommend.ts'
+import {
+  nextSessionSeed,
+  readSessionSeen,
+  recordSessionSeen,
+} from '../features/catalog/recommend.ts'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { MadeShelf } from '../features/community/MadeShelf.tsx'
 import { FollowedShelf } from '../features/creators/FollowedShelf.tsx'
@@ -41,20 +45,6 @@ import { useSession } from '../lib/auth-client.ts'
 import { Bone, PosterBones } from '../ui/Bones.tsx'
 import { IconFilter, IconSearch, IconSpark } from '../ui/ExploreIcons.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
-
-const SESSION_SEED_KEY = 'ep:explore:seed'
-
-function nextSessionSeed(): number {
-  const fresh = Math.floor(Date.now() / 1000) ^ Math.floor(Math.random() * 0xffff)
-  try {
-    const prev = Number(sessionStorage.getItem(SESSION_SEED_KEY) ?? '0')
-    const seed = prev ? prev + 1 : fresh
-    sessionStorage.setItem(SESSION_SEED_KEY, String(seed))
-    return seed
-  } catch {
-    return fresh
-  }
-}
 
 /** Where somebody finds something to play. */
 export function EpisodesPage() {
@@ -254,12 +244,17 @@ function Stories({
   const activeFilters = countActiveFilters(filters)
 
   useEffect(() => {
+    const unchainedTop = shelves.all
+      .filter((item) => item.seasonId === UNCHAINED_SEASON_ID)
+      .slice(0, 3)
+      .map(({ id }) => id)
     const shownAtTop = [
       ...(shelves.pick ? [shelves.pick.id] : []),
+      ...unchainedTop,
       ...shelves.forYou.slice(0, 5).map(({ id }) => id),
     ]
     recordSessionSeen(shownAtTop)
-  }, [shelves.pick, shelves.forYou])
+  }, [shelves.pick, shelves.forYou, shelves.all])
 
   if (wanted || activeFilters > 0) {
     const needle = wanted.trim().toLowerCase()
@@ -386,7 +381,10 @@ function ForYou({
         <StoryCard item={item} seasons={seasons} />
       </li>
     ))
-  const unchainedItems = catalog.items.filter((item) => item.seasonId === UNCHAINED_SEASON_ID)
+  const unchainedItems = useMemo(
+    () => all.filter((item) => item.seasonId === UNCHAINED_SEASON_ID),
+    [all],
+  )
   const carouselPicks = useMemo(() => {
     const curated: CatalogSummaryItem[] = []
     const seen = new Set<string>()

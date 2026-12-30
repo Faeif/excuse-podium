@@ -6,7 +6,7 @@ import { loginPath } from '../entry/returnPath.ts'
 import { setFollowing } from './creatorsApi.ts'
 
 const PILL =
-  'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border-2 px-4 font-display text-label font-bold transition-[background-color,border-color,scale] active:scale-95 focus-visible:outline-3 focus-visible:outline-cream motion-reduce:transition-none'
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-pill border-2 px-4 font-display text-label font-bold transition-[background-color,border-color,scale] active:scale-95 focus-visible:outline-3 focus-visible:outline-cream motion-reduce:transition-none'
 
 /** Shows the new state at once and goes back when the server did not take it. */
 function useToggle(isOn: boolean, save: (isOn: boolean) => Promise<unknown>, here: string) {
@@ -76,7 +76,7 @@ export function FollowButton({
       type="button"
       aria-pressed={now}
       onClick={press}
-      className={`${PILL} ${now ? 'border-cream/30 text-cream-dim hover:border-cream' : 'border-cream bg-cream text-ink hover:border-marquee'}`}
+      className={`${PILL} ${now ? 'border-cream/30 bg-ink-soft text-cream-dim hover:border-cream hover:text-cream' : 'border-marquee bg-marquee font-black text-ink hover:border-cream hover:bg-cream'}`}
     >
       {t(now ? 'creator.following' : 'creator.follow')}
     </button>

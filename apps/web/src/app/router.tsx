@@ -103,7 +103,7 @@ export function AppRouter() {
           <Route path="/community" component={CommunityPage} />
           <Route path="/feed" component={FeedPage} />
           <Route path="/me" component={MyProfilePage} />
-          <Route path="/@:handle" component={HandleProfilePage} />
+          <Route path={/^\/@([a-z0-9._-]+)\/?$/i} component={HandleProfilePage} />
           <Route path="/c/:id" component={CreatorPage} />
           <Route path="/rooms" component={OpenRoomsPage} />
           <Route path="/swipe" component={SwipePage} />

@@ -162,88 +162,87 @@ export function CreatorPage({ handleParam }: { handleParam?: string | undefined 
         <ProfileHeader
           creator={creator}
           pen={Boolean(pen)}
+          penStoryCount={pen?.stories.length ?? 0}
           onChange={setCreator}
           onOpenEdit={() => setEditOpen(true)}
           onOpenLink={setExternalUrl}
         />
 
-        {pen ? (
-          <PenNameWorks pen={pen} />
-        ) : (
-          <>
-            <nav
-              aria-label={tc('social.profile.tabs.stories')}
-              className="grid grid-cols-5 border-b border-cream/15"
-            >
-              {TABS.map(({ id: tabId, label, icon: Icon }) => {
-                const active = tab === tabId
-                return (
-                  <button
-                    key={tabId}
-                    type="button"
-                    aria-label={label}
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => setTab(tabId)}
-                    className={`relative flex min-h-13 cursor-pointer flex-col items-center justify-center gap-0.5 transition-colors ${
-                      active ? 'text-marquee' : 'text-cream-dim hover:text-cream'
-                    }`}
-                  >
-                    <Icon size={20} />
-                    <span className="text-micro font-bold max-sm:hidden">{label}</span>
-                    {active && (
-                      <span className="absolute inset-x-4 bottom-0 h-0.5 rounded-pill bg-marquee" />
-                    )}
-                  </button>
-                )
-              })}
-            </nav>
+        <nav
+          aria-label={tc('social.profile.tabs.stories')}
+          className="grid grid-cols-5 border-b border-cream/15"
+        >
+          {TABS.map(({ id: tabId, label, icon: Icon }) => {
+            const active = tab === tabId
+            return (
+              <button
+                key={tabId}
+                type="button"
+                aria-label={label}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setTab(tabId)}
+                className={`relative flex min-h-13 cursor-pointer flex-col items-center justify-center gap-0.5 transition-colors ${
+                  active ? 'text-marquee' : 'text-cream-dim hover:text-cream'
+                }`}
+              >
+                <Icon size={20} />
+                <span className="text-micro font-bold max-sm:hidden">{label}</span>
+                {active && (
+                  <span className="absolute inset-x-4 bottom-0 h-0.5 rounded-pill bg-marquee" />
+                )}
+              </button>
+            )
+          })}
+        </nav>
 
-            {tab === 'home' && (
-              <HomeTab
-                creator={creator}
-                layout={layout}
-                posts={posts}
-                onOpenManageHome={() => setManageHomeOpen(true)}
-                onOpenAllPosts={() => setTab('posts')}
+        {tab === 'home' &&
+          (pen ? (
+            <PenNameWorks pen={pen} />
+          ) : (
+            <HomeTab
+              creator={creator}
+              layout={layout}
+              posts={posts}
+              onOpenManageHome={() => setManageHomeOpen(true)}
+              onOpenAllPosts={() => setTab('posts')}
+            />
+          ))}
+        {tab === 'stories' &&
+          (pen ? <PenNameWorks pen={pen} /> : <WorksTab creator={creator} onChange={setCreator} />)}
+        {tab === 'playlists' && <PlaylistsTab creator={creator} />}
+        {tab === 'posts' && (
+          <section className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+            {creator.isMine ? (
+              <PostComposer
+                ownStories={creator.stories}
+                onCreated={(post) => setPosts((prev) => [post, ...prev])}
               />
+            ) : (
+              <LetterBoxSection creator={creator} compact />
             )}
-            {tab === 'stories' && <WorksTab creator={creator} onChange={setCreator} />}
-            {tab === 'playlists' && <PlaylistsTab creator={creator} />}
-            {tab === 'posts' && (
-              <section className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-                {creator.isMine ? (
-                  <PostComposer
-                    ownStories={creator.stories}
-                    onCreated={(post) => setPosts((prev) => [post, ...prev])}
-                  />
-                ) : (
-                  <LetterBoxSection creator={creator} compact />
-                )}
-                {postsLoading ? (
-                  <p className="py-8 text-center text-caption text-cream-dim">
-                    {tc('pages.catalog.loading')}
-                  </p>
-                ) : posts.length === 0 ? (
-                  <p className="py-10 text-center text-lead text-cream-dim">
-                    {tc('social.feed.empty')}
-                  </p>
-                ) : (
-                  posts.map((post) => (
-                    <PostCard
-                      key={post.id}
-                      post={post}
-                      onDeleted={(pid) => setPosts((prev) => prev.filter((p) => p.id !== pid))}
-                      onUpdated={(next) =>
-                        setPosts((prev) => prev.map((p) => (p.id === next.id ? next : p)))
-                      }
-                    />
-                  ))
-                )}
-              </section>
+            {postsLoading ? (
+              <p className="py-8 text-center text-caption text-cream-dim">
+                {tc('pages.catalog.loading')}
+              </p>
+            ) : posts.length === 0 ? (
+              <p className="py-10 text-center text-lead text-cream-dim">
+                {tc('social.feed.empty')}
+              </p>
+            ) : (
+              posts.map((post) => (
+                <PostCard
+                  key={post.id}
+                  post={post}
+                  onDeleted={(pid) => setPosts((prev) => prev.filter((p) => p.id !== pid))}
+                  onUpdated={(next) =>
+                    setPosts((prev) => prev.map((p) => (p.id === next.id ? next : p)))
+                  }
+                />
+              ))
             )}
-            {tab === 'shorts' && <ShortsTab creator={creator} />}
-          </>
+          </section>
         )}
+        {tab === 'shorts' && <ShortsTab creator={creator} />}
       </div>
 
       {editOpen && (
@@ -298,12 +297,14 @@ export function CreatorPage({ handleParam }: { handleParam?: string | undefined 
 function ProfileHeader({
   creator,
   pen,
+  penStoryCount,
   onChange,
   onOpenEdit,
   onOpenLink,
 }: {
   creator: Creator
   pen: boolean
+  penStoryCount: number
   onChange: (next: Creator) => void
   onOpenEdit: () => void
   onOpenLink: (url: string) => void
@@ -328,6 +329,7 @@ function ProfileHeader({
       : assetUrl('avatar.f1-creator', 256)
 
   const here = creator.handle ? `/@${creator.handle}` : `/c/${creator.id}`
+  const totalStoryCount = creator.stories.length + penStoryCount
   const totalEngagement = creator.plays + creator.hearts
   const linkOrder = ['x', 'youtube', 'tiktok', 'discord', 'website', 'donate'] as const
   const linkEntries = linkOrder
@@ -362,12 +364,12 @@ function ProfileHeader({
           <div className="grid flex-1 grid-cols-3 gap-2 text-center">
             <div className="flex flex-col">
               <strong className="font-display text-title font-black text-cream tabular-nums">
-                {creator.isMine && creator.stories.length === 0
+                {creator.isMine && totalStoryCount === 0
                   ? (creator.following ?? 0)
-                  : creator.stories.length}
+                  : totalStoryCount}
               </strong>
               <span className="text-micro text-cream-dim">
-                {creator.isMine && creator.stories.length === 0
+                {creator.isMine && totalStoryCount === 0
                   ? tc('social.profile.stats.following')
                   : tc('social.profile.stats.stories')}
               </span>
@@ -454,7 +456,7 @@ function ProfileHeader({
               <IconTrophy size={12} />
               {creator.plays >= 100
                 ? tc('social.profile.badgePopular')
-                : creator.stories.length > 0
+                : totalStoryCount > 0
                   ? tc('social.profile.badgeTrailblazer')
                   : tc('social.profile.badgeCreator')}
             </span>
