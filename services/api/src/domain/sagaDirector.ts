@@ -26,7 +26,7 @@ function manifestAssetUrl(id: string, preferredWidth: number): string | undefine
   const entry = ASSET_ENTRIES[id]
   if (!entry) return undefined
   const exact = entry.src[String(preferredWidth)]
-  if (exact) return exact
+  if (exact) return exact.startsWith('/') ? exact : `/${exact}`
   const keys = Object.keys(entry.src)
     .map(Number)
     .filter(Number.isFinite)
@@ -630,8 +630,10 @@ export function buildFallbackDirectedTurn(params: {
 
 export interface StreamSagaTurnDeps {
   apiKey?: string | undefined
+  fallbackModel?: string | undefined
   fetchFn?: typeof fetch | undefined
   signal?: AbortSignal | undefined
+  logger?: { warn: (obj: Record<string, unknown>, msg: string) => void } | undefined
   onBeat: (frame: ResolvedSagaFrame) => void
 }
 
@@ -794,42 +796,57 @@ export async function runStreamingSagaTurn(
 
   if (deps.apiKey) {
     const fetchFn = deps.fetchFn ?? fetch
-    try {
-      const res = await fetchFn(OPENROUTER_CHAT_URL, {
-        method: 'POST',
-        signal: deps.signal,
-        headers: {
-          Authorization: `Bearer ${deps.apiKey}`,
-          'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://excusepodium.app',
-          'X-Title': 'Excuse Podium Saga Director',
-        },
-        body: JSON.stringify({
-          model: SAGA_TIER_MODELS[modelTier],
-          stream: true,
-          temperature: modelTier === 'stella' ? 0.85 : 0.8,
-          max_tokens: 1800,
-          messages: [
-            {
-              role: 'system',
-              content: [
-                {
-                  type: 'text',
-                  text: assembled.staticPrefix,
-                  cache_control: { type: 'ephemeral' },
-                },
-                {
-                  type: 'text',
-                  text: assembled.dynamicSuffix,
-                },
-              ],
-            },
-            { role: 'user', content: assembled.userContent },
-          ],
-        }),
-      })
+    const primaryModel = SAGA_TIER_MODELS[modelTier]
+    const modelsToTry = [
+      primaryModel,
+      ...(deps.fallbackModel && deps.fallbackModel !== primaryModel ? [deps.fallbackModel] : []),
+    ]
+    for (const model of modelsToTry) {
+      if (frames.length >= 2) break
+      const isAnthropic = model.startsWith('anthropic/')
+      const systemMessage = isAnthropic
+        ? {
+            role: 'system',
+            content: [
+              {
+                type: 'text',
+                text: assembled.staticPrefix,
+                cache_control: { type: 'ephemeral' },
+              },
+              {
+                type: 'text',
+                text: assembled.dynamicSuffix,
+              },
+            ],
+          }
+        : {
+            role: 'system',
+            content: `${assembled.staticPrefix}\n\n${assembled.dynamicSuffix}`,
+          }
+      try {
+        const res = await fetchFn(OPENROUTER_CHAT_URL, {
+          method: 'POST',
+          signal: deps.signal,
+          headers: {
+            Authorization: `Bearer ${deps.apiKey}`,
+            'Content-Type': 'application/json',
+            'HTTP-Referer': 'https://excusepodium.app',
+            'X-Title': 'Excuse Podium Saga Director',
+          },
+          body: JSON.stringify({
+            model,
+            stream: true,
+            temperature: modelTier === 'stella' ? 0.85 : 0.8,
+            max_tokens: 1800,
+            messages: [systemMessage, { role: 'user', content: assembled.userContent }],
+          }),
+        })
 
-      if (res.ok && res.body) {
+        if (!res.ok || !res.body) {
+          deps.logger?.warn({ status: res.status, model }, 'saga_openrouter_upstream_error')
+          continue
+        }
+
         const decoder = new TextDecoder()
         let sseBuf = ''
         let contentBuf = ''
@@ -860,9 +877,12 @@ export async function runStreamingSagaTurn(
           }
         }
         if (contentBuf.trim()) handleJsonLine(contentBuf)
+      } catch (err) {
+        deps.logger?.warn(
+          { model, reason: err instanceof Error ? err.message : 'unknown' },
+          'saga_openrouter_stream_failed',
+        )
       }
-    } catch {
-      // Fall through cleanly if <2 beats streamed
     }
   }
 
