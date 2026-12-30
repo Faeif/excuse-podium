@@ -129,6 +129,7 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/my-stories/:id', 'auth_read'),
   policy('GET', '/api/my-stories/:id/plays', 'auth_read'),
   policy('PUT', '/api/my-stories/:id', 'write', { maxBodyBytes: ONE_MB }),
+  policy('PATCH', '/api/my-stories/:id/canvas-layout', 'write', { maxBodyBytes: 64 * 1024 }),
   policy('DELETE', '/api/my-stories/:id', 'write'),
   policy('POST', '/api/my-stories/:id/publish', 'expensive'),
   policy('GET', '/api/my-stories/:id/listing', 'auth_read'),

@@ -414,6 +414,34 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
     c.header('ETag', revisionOf(row))
     return c.json(savedStory(row))
   })
+  app.patch('/api/my-stories/:id/canvas-layout', limitBody, async (c) => {
+    const id = uuid(c.req.param('id'))
+    const LayoutSchema = z
+      .object({
+        layout: z
+          .record(
+            z.string().min(1).max(80),
+            z.object({ x: z.number().finite(), y: z.number().finite() }).strict(),
+          )
+          .refine((v) => Object.keys(v).length <= 250),
+      })
+      .strict()
+    const parsed = LayoutSchema.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const row = await asCreator(c, async (db, user) => {
+      // Atomic JSONB patch on draft->canvasLayout ONLY so free-drag NEVER overwrites live MCP text edits!
+      const { rows } = await db.query(
+        `UPDATE created_stories
+         SET draft = jsonb_set(draft, '{canvasLayout}', $3::jsonb, true),
+             updated_at = now()
+         WHERE id = $1 AND author_id = $2
+         RETURNING id, rev`,
+        [id, user, JSON.stringify(parsed.data.layout)],
+      )
+      return found(rows[0])
+    })
+    return c.json({ ok: true, id: row.id as string, rev: row.rev as number })
+  })
   app.delete('/api/my-stories/:id', async (c) => {
     const id = uuid(c.req.param('id'))
     await asCreator(c, async (db, user) => {

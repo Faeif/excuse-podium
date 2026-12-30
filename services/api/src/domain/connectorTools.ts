@@ -396,7 +396,38 @@ function addMakingTools(
         `${id} (${name}${hasSound ? ', with sound' : ''}): ${coins}`,
     )
     .join('; ')
-  const costs = { draw_picture: pictures, draw_face: pictures, film_clip: clips }
+  const costs = {
+    draw_picture: pictures,
+    edit_picture: pictures,
+    draw_face: pictures,
+    film_clip: clips,
+  }
+  server.registerTool(
+    'list_media_models',
+    {
+      description:
+        'List all available image and video generation models with IDs, coin costs, max reference anchors, and sound capabilities before calling draw_picture, edit_picture, or film_clip.',
+      annotations: READS,
+    },
+    async () =>
+      say({
+        imageModels: drawRules.models.map((m) => ({
+          id: m.id,
+          name: m.name,
+          coins: m.coins,
+          coinsPerReference: m.coinsPerReference,
+          maxRefs: 4,
+          aspectRatios: ['1:1', '2:3', '3:4', '16:9', '9:16'],
+        })),
+        videoModels: clipRules.models.map((m) => ({
+          id: m.id,
+          name: m.name,
+          coins: m.coins,
+          hasSound: m.hasSound,
+          aspectRatios: ['16:9', '9:16', '1:1'],
+        })),
+      }),
+  )
   for (const name of Object.keys(MAKING_TOOLS) as MakingToolName[]) {
     const { description, input } = MAKING_TOOLS[name]
     server.registerTool(

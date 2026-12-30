@@ -23,6 +23,7 @@ import {
   buildLlmMarkdownSummary,
   DOCS_NAV_GROUPS,
   type DocsSectionId,
+  FEATURED_SAGA_SKILLS,
   MCP_TOOL_CATALOG,
   type McpClientId,
   mcpClientSnippet,
@@ -270,6 +271,7 @@ export function CreatorGuidePage() {
           )}
           {activeSection === 'visuals' && <VisualsSection onGo={goSection} />}
           {activeSection === 'mechanics' && <MechanicsSection />}
+          {activeSection === 'saga-canvas' && <SagaCanvasSection onGo={goSection} />}
           {activeSection === 'playground' && (
             <PlaygroundSection copiedId={copiedId} onCopy={copy} />
           )}
@@ -428,6 +430,12 @@ function getTocForSection(
         { id: 'box-themes', label: t('guide.docs.mechanicsThemesTitle') },
         { id: 'bag-devices', label: t('guide.docs.mechanicsDevicesTitle') },
         { id: 'role-briefs', label: t('guide.docs.mechanicsRolesTitle') },
+      ]
+    case 'saga-canvas':
+      return [
+        { id: 'canvas-board', label: t('guide.docs.sagaCanvasBoardTitle') },
+        { id: 'canvas-graph', label: t('guide.docs.sagaCanvasGraphTitle') },
+        { id: 'canvas-mcp', label: t('guide.docs.sagaCanvasMcpTitle') },
       ]
     case 'playground':
       return [
@@ -1107,6 +1115,8 @@ function McpToolsSection() {
         {(
           [
             ['all', t('guide.docs.toolsFilterAll')],
+            ['saga', t('guide.docs.toolsFilterSaga')],
+            ['media', t('guide.docs.toolsFilterMedia')],
             ['story', t('guide.docs.toolsFilterStory')],
             ['cast', t('guide.docs.toolsFilterCast')],
             ['scenes', t('guide.docs.toolsFilterScenes')],
@@ -1162,6 +1172,54 @@ function McpToolsSection() {
   )
 }
 
+function SagaCanvasSection({ onGo }: { onGo: (id: DocsSectionId) => void }) {
+  const { t } = useTranslation('studio')
+  return (
+    <>
+      <SectionHeading
+        tag={t('guide.docs.sagaCanvasTag')}
+        title={t('guide.docs.sagaCanvasTitle')}
+        lead={t('guide.docs.sagaCanvasLead')}
+      />
+      <section
+        id="canvas-board"
+        className="flex flex-col gap-2 rounded-card border border-cream/15 bg-ink-soft/60 p-5"
+      >
+        <h2 className="text-lead font-bold text-marquee">{t('guide.docs.sagaCanvasBoardTitle')}</h2>
+        <p className="text-small leading-relaxed text-cream-dim">
+          {t('guide.docs.sagaCanvasBoardBody')}
+        </p>
+      </section>
+      <section
+        id="canvas-graph"
+        className="flex flex-col gap-2 rounded-card border border-cream/15 bg-ink-soft/60 p-5"
+      >
+        <h2 className="text-lead font-bold text-saved">{t('guide.docs.sagaCanvasGraphTitle')}</h2>
+        <p className="text-small leading-relaxed text-cream-dim">
+          {t('guide.docs.sagaCanvasGraphBody')}
+        </p>
+      </section>
+      <section
+        id="canvas-mcp"
+        className="flex flex-col gap-3 rounded-card border border-marquee/35 bg-ink-soft/75 p-5"
+      >
+        <h2 className="text-lead font-bold text-cream">{t('guide.docs.sagaCanvasMcpTitle')}</h2>
+        <p className="text-small leading-relaxed text-cream-dim">
+          {t('guide.docs.sagaCanvasMcpBody')}
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
+          <Button size="sm" variant="primary" onClick={() => onGo('mcp-tools')}>
+            {t('guide.nav.mcpTools')} →
+          </Button>
+          <Button size="sm" variant="secondary" onClick={() => onGo('prompts')}>
+            {t('guide.nav.prompts')} →
+          </Button>
+        </div>
+      </section>
+    </>
+  )
+}
+
 function SkillsSection() {
   const { t } = useTranslation('studio')
   return (
@@ -1172,18 +1230,30 @@ function SkillsSection() {
         lead={t('guide.docs.skillsLead')}
       />
       <section id="skills-grid" className="grid gap-3 sm:grid-cols-2">
-        {ALL_SKILLS.map((skill) => (
-          <div
-            key={skill}
-            className="flex flex-col gap-1 rounded-card border border-cream/15 bg-ink-soft/60 p-3.5"
-          >
-            <code className="font-mono text-caption font-bold text-saved">{skill}</code>
-            <p className="text-small font-semibold text-cream">{t(`chat.skill.${skill}.name`)}</p>
-            <p className="text-caption leading-relaxed text-cream-dim">
-              {t(`chat.skill.${skill}.about`)}
-            </p>
-          </div>
-        ))}
+        {ALL_SKILLS.map((skill) => {
+          const isSaga = FEATURED_SAGA_SKILLS.has(skill)
+          return (
+            <div
+              key={skill}
+              className={`flex flex-col gap-1 rounded-card border p-3.5 ${
+                isSaga ? 'border-marquee/50 bg-marquee/10' : 'border-cream/15 bg-ink-soft/60'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <code className="font-mono text-caption font-bold text-saved">{skill}</code>
+                {isSaga && (
+                  <span className="rounded-pill bg-marquee px-2 py-0.5 font-display text-micro font-black text-ink">
+                    {t('guide.docs.skillsFeaturedSaga')}
+                  </span>
+                )}
+              </div>
+              <p className="text-small font-semibold text-cream">{t(`chat.skill.${skill}.name`)}</p>
+              <p className="text-caption leading-relaxed text-cream-dim">
+                {t(`chat.skill.${skill}.about`)}
+              </p>
+            </div>
+          )
+        })}
       </section>
     </>
   )
