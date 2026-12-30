@@ -373,6 +373,14 @@ export const CreatedStory = z
     promptWeek: PromptWeek.optional(),
     /** Optional interactive Saga spec (World Bible + Event-Graph DAG + Cast Voices + Lorebook + Action CGs). */
     saga: SagaSpec.optional(),
+    /** Optional 2D free-drag Studio Canvas node coordinates keyed by asset/node id (max 250). */
+    canvasLayout: z
+      .record(
+        z.string().min(1).max(80),
+        z.object({ x: z.number().finite(), y: z.number().finite() }).strict(),
+      )
+      .refine((v) => Object.keys(v).length <= 250, 'canvasLayout may contain at most 250 entries')
+      .optional(),
     /** The story this one was started from. */
     basedOn: z
       .object({ slug: Slug, title: z.string().max(LIMITS.title) })

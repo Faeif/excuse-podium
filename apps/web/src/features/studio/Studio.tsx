@@ -1,7 +1,7 @@
 import { type ConnectedApp, findStoryProblems } from '@ep/contracts'
 import { type CSSProperties, useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'wouter'
+import { Link, useLocation, useSearch } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Logo } from '../../ui/Logo.tsx'
 import { logoOfSite } from '../../ui/makers.ts'
@@ -15,6 +15,7 @@ import { PANEL, updatePreferences, usePreferences } from '../settings/preference
 import type { Idea } from '../story-chat/chatLog.ts'
 import { CastPanel } from './CastPanel.tsx'
 import { CoverPanel } from './CoverPanel.tsx'
+import { SagaBoardCanvas } from './canvas/SagaBoardCanvas.tsx'
 import { DirectPanel } from './DirectPanel.tsx'
 import { DockEdge } from './DockEdge.tsx'
 import { EndingsPanel } from './EndingsPanel.tsx'
@@ -73,6 +74,9 @@ interface StudioProps {
 export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const { t } = useTranslation('studio')
   const [, navigate] = useLocation()
+  const search = useSearch()
+  const initialCanvas = new URLSearchParams(search).get('mode') === 'canvas'
+  const [viewMode, setViewMode] = useState<'form' | 'canvas'>(initialCanvas ? 'canvas' : 'form')
   const { state: connections } = useConnections(signedIn)
   const isShared = typeof connections === 'object' && connections.apps.length > 0
   const studio = useStudio(opening, { signedIn, isShared, onAdded })
@@ -171,65 +175,84 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
           asPhone={spot.asPhone}
           onPhone={() => goTo({ asPhone: !spot.asPhone })}
           onHelp={() => setHelping(true)}
+          viewMode={viewMode}
+          onViewMode={setViewMode}
           apps={typeof connections === 'object' ? connections.apps : null}
         />
-        <main
-          style={{ '--dock': `${studioDock}px`, '--panel': `${studioPanel}px` } as CSSProperties}
-          className={`flex min-h-0 flex-1 flex-col lg:grid ${spot.isWide && isMoving ? 'lg:grid-cols-[5.5rem_minmax(0,1fr)]' : 'lg:grid-cols-[5.5rem_minmax(20rem,1fr)_auto_minmax(20rem,var(--panel))]'}`}
-        >
-          <TabRail
-            tab={spot.tab}
-            tabs={STUDIO_TABS.filter((tab) => tab !== 'chat' || offer)}
-            onPick={(tab) => goTo({ tab })}
+        {viewMode === 'canvas' ? (
+          <SagaBoardCanvas
+            story={story}
+            storyId={studio.saved?.id}
+            onEditStory={edit}
+            onAskAi={
+              askAi
+                ? (prompt) => {
+                    setViewMode('form')
+                    askAi(prompt)
+                  }
+                : null
+            }
+            onPlay={() => void play()}
           />
-          <div
-            className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${spot.isWide ? 'flex-1' : isChatting ? 'h-[26dvh]' : isMoving ? 'h-[58dvh]' : 'h-[42dvh]'}`}
+        ) : (
+          <main
+            style={{ '--dock': `${studioDock}px`, '--panel': `${studioPanel}px` } as CSSProperties}
+            className={`flex min-h-0 flex-1 flex-col lg:grid ${spot.isWide && isMoving ? 'lg:grid-cols-[5.5rem_minmax(0,1fr)]' : 'lg:grid-cols-[5.5rem_minmax(20rem,1fr)_auto_minmax(20rem,var(--panel))]'}`}
           >
-            <div className={spot.isWide && !isMoving ? 'hidden' : 'contents'}>
-              <StudioStage />
-            </div>
-            {!isMoving && (
-              <div className={isChatting || spot.directing ? 'max-lg:hidden' : 'contents'}>
-                {!spot.isWide && <DockEdge />}
-                <StoryMap problems={problems} />
-              </div>
-            )}
-          </div>
-          {!(spot.isWide && isMoving) && (
-            <Splitter
-              label={t('bar.panelWidth')}
-              axis="x"
-              value={studioPanel}
-              {...PANEL}
-              onChange={(next) => updatePreferences({ studioPanel: next })}
+            <TabRail
+              tab={spot.tab}
+              tabs={STUDIO_TABS.filter((tab) => tab !== 'chat' || offer)}
+              onPick={(tab) => goTo({ tab })}
             />
-          )}
-          <section
-            key={`${spot.tab}-${spot.directing !== null}`}
-            aria-labelledby="studio-panel"
-            className={`flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto border-cream/10 bg-ink p-4 max-lg:border-t-2 ${spot.isWide ? (isMoving ? 'hidden' : 'max-lg:hidden') : ''}`}
-          >
-            <div className={isChatting ? 'max-lg:sr-only' : 'contents'}>
-              <PanelHeading>
-                <span id="studio-panel">
-                  {t(spot.directing ? 'direct.heading' : `tab.${spot.tab}`)}
-                </span>
-              </PanelHeading>
+            <div
+              className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${spot.isWide ? 'flex-1' : isChatting ? 'h-[26dvh]' : isMoving ? 'h-[58dvh]' : 'h-[42dvh]'}`}
+            >
+              <div className={spot.isWide && !isMoving ? 'hidden' : 'contents'}>
+                <StudioStage />
+              </div>
+              {!isMoving && (
+                <div className={isChatting || spot.directing ? 'max-lg:hidden' : 'contents'}>
+                  {!spot.isWide && <DockEdge />}
+                  <StoryMap problems={problems} />
+                </div>
+              )}
             </div>
-            {isChatting ? (
-              <StudioChat
-                chat={chat}
-                offer={offer}
-                signIn={signedIn ? null : loginPath('/create/new')}
-                onPlay={() => void play()}
+            {!(spot.isWide && isMoving) && (
+              <Splitter
+                label={t('bar.panelWidth')}
+                axis="x"
+                value={studioPanel}
+                {...PANEL}
+                onChange={(next) => updatePreferences({ studioPanel: next })}
               />
-            ) : (
-              <fieldset disabled={isWorking} className="contents">
-                <Panel />
-              </fieldset>
             )}
-          </section>
-        </main>
+            <section
+              key={`${spot.tab}-${spot.directing !== null}`}
+              aria-labelledby="studio-panel"
+              className={`flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto border-cream/10 bg-ink p-4 max-lg:border-t-2 ${spot.isWide ? (isMoving ? 'hidden' : 'max-lg:hidden') : ''}`}
+            >
+              <div className={isChatting ? 'max-lg:sr-only' : 'contents'}>
+                <PanelHeading>
+                  <span id="studio-panel">
+                    {t(spot.directing ? 'direct.heading' : `tab.${spot.tab}`)}
+                  </span>
+                </PanelHeading>
+              </div>
+              {isChatting ? (
+                <StudioChat
+                  chat={chat}
+                  offer={offer}
+                  signIn={signedIn ? null : loginPath('/create/new')}
+                  onPlay={() => void play()}
+                />
+              ) : (
+                <fieldset disabled={isWorking} className="contents">
+                  <Panel />
+                </fieldset>
+              )}
+            </section>
+          </main>
+        )}
         {isHelping && <ShortcutsDialog onClose={() => setHelping(false)} />}
         {publishing && (
           <PublishDialog
@@ -256,6 +279,8 @@ interface StudioBarProps {
   asPhone: boolean
   onPhone: () => void
   onHelp: () => void
+  viewMode: 'form' | 'canvas'
+  onViewMode: (mode: 'form' | 'canvas') => void
   /** Nothing while it is not known, or without an account. */
   apps: ConnectedApp[] | null
 }
@@ -271,6 +296,8 @@ function StudioBar({
   asPhone,
   onPhone,
   onHelp,
+  viewMode,
+  onViewMode,
   apps,
 }: StudioBarProps) {
   const { t, i18n } = useTranslation('studio')
@@ -319,6 +346,26 @@ function StudioBar({
           {t('save.retry')}
         </Button>
       )}
+      <div className="flex items-center rounded-pill border border-cream/20 bg-ink-soft p-0.5">
+        <button
+          type="button"
+          onClick={() => onViewMode('form')}
+          className={`cursor-pointer rounded-pill px-2.5 py-1 font-display text-micro font-bold transition-colors ${
+            viewMode === 'form' ? 'bg-marquee text-ink' : 'text-cream-dim hover:text-cream'
+          }`}
+        >
+          {t('canvas.viewForm')}
+        </button>
+        <button
+          type="button"
+          onClick={() => onViewMode('canvas')}
+          className={`cursor-pointer rounded-pill px-2.5 py-1 font-display text-micro font-bold transition-colors ${
+            viewMode === 'canvas' ? 'bg-marquee text-ink' : 'text-cream-dim hover:text-cream'
+          }`}
+        >
+          {t('canvas.viewCanvas')}
+        </button>
+      </div>
       {apps && <AppChip apps={apps} story={studio.saved?.id} />}
       <IconButton label={t('bar.undo')} disabled={!undo} onClick={() => undo?.()}>
         ↶

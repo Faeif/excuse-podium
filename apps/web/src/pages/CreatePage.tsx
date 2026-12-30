@@ -41,24 +41,29 @@ export function CreatePage() {
         ) : (
           <IdeaStart offer={offer === 'loading' ? null : offer} signedIn={Boolean(session?.user)} />
         )}
-        <Door
-          href="/create/new"
-          title={t(left ? 'start.continue' : 'start.blank')}
-          hint={
-            left
-              ? t('start.continueHint', { title: left.title || t('empty.title') })
-              : t('start.blankHint')
-          }
-          tone={offer === 'off' ? LOUD : QUIET}
-        >
-          <Sticker id="sticker.clapper" size="lg" />
-        </Door>
-        <Door
-          href="/create/guide"
-          title={t('guide.doorTitle')}
-          hint={t('guide.doorHint')}
-          tone={QUIET}
-        >
+        <div className="grid gap-4 md:grid-cols-2">
+          <Door
+            href="/create/new"
+            title={t(left ? 'start.continue' : 'canvas.modeClassicTitle')}
+            hint={
+              left
+                ? t('start.continueHint', { title: left.title || t('empty.title') })
+                : t('canvas.modeClassicHint')
+            }
+            tone={offer === 'off' ? LOUD : QUIET}
+          >
+            <Sticker id="sticker.clapper" size="lg" />
+          </Door>
+          <Door
+            href="/create/new?mode=canvas"
+            title={t('canvas.modeSagaTitle')}
+            hint={t('canvas.modeSagaHint')}
+            tone={LOUD}
+          >
+            <Sticker id="sticker.sparkles" size="lg" />
+          </Door>
+        </div>
+        <Door href="/docs" title={t('guide.doorTitle')} hint={t('guide.doorHint')} tone={QUIET}>
           <Sticker id="sticker.masks" size="lg" />
         </Door>
         <WeeklyPromptBanner />

@@ -21,12 +21,15 @@ import { OLD_LIE_LIMITS } from './oldLie.ts'
 import { OwnEffect } from './ownEffect.ts'
 import { picturesOnPhone } from './phone.ts'
 import {
+  SafeSagaVideoUrl,
   SagaCastVoice,
   SagaCoverTypography,
   SagaEventCg,
   SagaEventEdge,
   SagaEventNode,
   SagaLoreEntry,
+  SagaOpeningRoute,
+  SagaSlashCommand,
   type SagaSpec,
   SagaWorldBible,
 } from './saga.ts'
@@ -178,6 +181,7 @@ export const STORY_TOOLS = {
         cover: shape.cover,
         words: StoryWords.optional(),
         rules: StoryRules.optional(),
+        remix: shape.remix.optional(),
         helper: shape.helper,
         promptWeek: shape.promptWeek,
       })
@@ -604,6 +608,81 @@ export const STORY_TOOLS = {
       ...story,
       saga: { ...ensureSaga(story), coverTypography },
     }),
+  }),
+  set_saga_openings: tool({
+    description:
+      'Configure up to 8 selectable Opening Routes for a Saga (title, subtitle, coverAssetId, startNodeId, optional zero-cost scriptedFrames & openingChoices).',
+    input: z.object({ openings: z.array(SagaOpeningRoute).max(8) }).strict(),
+    target: () => ({ part: 'saga', id: 'openings' }),
+    run: (story, { openings }) => {
+      const saga = ensureSaga(story)
+      return {
+        ...story,
+        saga: {
+          ...saga,
+          worldBible: { ...saga.worldBible, openings },
+        },
+      }
+    },
+  }),
+  upsert_saga_command: tool({
+    description:
+      'Add or update a creator-defined / slash command on the Saga (e.g. /ไดอารี่, /โรแมนซ์, /กระดานประกาศ) with a hidden director directive injected cleanly when invoked by players.',
+    input: SagaSlashCommand,
+    target: ({ command }) => ({ part: 'saga', id: `cmd:${command}` }),
+    run: (story, cmd) => {
+      const saga = ensureSaga(story)
+      const prev = saga.worldBible.commands ?? []
+      const filtered = prev.filter((c) => c.command.toLowerCase() !== cmd.command.toLowerCase())
+      return {
+        ...story,
+        saga: {
+          ...saga,
+          worldBible: {
+            ...saga.worldBible,
+            commands: [...filtered, cmd].slice(0, 16),
+          },
+        },
+      }
+    },
+  }),
+  set_node_video: tool({
+    description:
+      'Attach a validated cutscene video URL (own.clip.<id> or /files/video/*.mp4) to an existing Saga Event-Graph node.',
+    input: z
+      .object({
+        nodeId: SagaEventNode.shape.id,
+        videoUrl: SafeSagaVideoUrl.nullable(),
+      })
+      .strict(),
+    target: ({ nodeId }) => ({ part: 'saga', id: `video:${nodeId}` }),
+    refuse: (story, { nodeId }) => {
+      const saga = story.saga
+      if (!saga || saga.eventGraph.nodes.every((n) => n.id !== nodeId)) {
+        return `there is no event node "${nodeId}"`
+      }
+      return undefined
+    },
+    run: (story, { nodeId, videoUrl }) => {
+      const saga = ensureSaga(story)
+      return {
+        ...story,
+        saga: {
+          ...saga,
+          eventGraph: {
+            ...saga.eventGraph,
+            nodes: saga.eventGraph.nodes.map((n) => {
+              if (n.id !== nodeId) return n
+              if (!videoUrl) {
+                const { videoUrl: _drop, ...rest } = n
+                return rest
+              }
+              return { ...n, videoUrl }
+            }),
+          },
+        },
+      }
+    },
   }),
 } as const
 export type StoryToolName = keyof typeof STORY_TOOLS

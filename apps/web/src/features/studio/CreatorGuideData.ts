@@ -16,10 +16,225 @@ export type DocsSectionId =
   | 'connect-mcp'
   | 'visuals'
   | 'mechanics'
+  | 'saga-canvas'
   | 'playground'
   | 'mcp-tools'
   | 'skills'
   | 'prompts'
+
+export type ToolCategory = 'story' | 'saga' | 'media' | 'cast' | 'scenes' | 'items' | 'test'
+
+const TOOL_CATEGORY_MAP: Record<string, ToolCategory> = {
+  new_story: 'story',
+  list_stories: 'story',
+  open_story: 'story',
+  set_story: 'story',
+  set_theme: 'story',
+  set_follows: 'story',
+  set_openings: 'story',
+  set_old_lies: 'story',
+  set_map: 'story',
+  set_deals: 'story',
+  put_meter: 'story',
+  remove_meter: 'story',
+  set_world_bible: 'saga',
+  upsert_cast_voice: 'saga',
+  upsert_lore_entry: 'saga',
+  upsert_event_node: 'saga',
+  connect_event_edge: 'saga',
+  register_event_cg: 'saga',
+  set_manhwa_cover: 'saga',
+  set_saga_openings: 'saga',
+  upsert_saga_command: 'saga',
+  set_node_video: 'saga',
+  audit_saga_graph: 'saga',
+  put_character: 'cast',
+  remove_character: 'cast',
+  put_actor_rig: 'cast',
+  remove_actor_rig: 'cast',
+  put_scene: 'scenes',
+  remove_scene: 'scenes',
+  direct_line: 'scenes',
+  show_clip: 'scenes',
+  put_ending: 'scenes',
+  remove_ending: 'scenes',
+  put_effect: 'scenes',
+  remove_effect: 'scenes',
+  put_thing: 'items',
+  remove_thing: 'items',
+  put_item: 'items',
+  remove_item: 'items',
+  put_widget: 'items',
+  remove_widget: 'items',
+  list_media_models: 'media',
+  find_pictures: 'media',
+  draw_picture: 'media',
+  edit_picture: 'media',
+  draw_face: 'media',
+  film_clip: 'media',
+  check_order: 'media',
+  read_skill: 'test',
+  play_test: 'test',
+  change_many: 'test',
+}
+
+/** Strips raw markdown backticks & clips verbose LLM tool prompts into clean human-scannable docs summaries. */
+function cleanToolSummary(raw: string): string {
+  const firstSentence = raw.replaceAll('`', '').split(/\.(?:\s|$)/)[0] ?? raw
+  return firstSentence.length > 150 ? `${firstSentence.slice(0, 147)}…` : `${firstSentence}.`
+}
+
+/** Extracts top-level parameter names cleanly from a Zod object schema without dumping raw internals. */
+function extractParams(schema: unknown): { name: string; optional: boolean }[] {
+  const shape = (schema as { shape?: Record<string, { isOptional?: () => boolean }> })?.shape
+  if (!shape || typeof shape !== 'object') return []
+  return Object.entries(shape).map(([name, field]) => ({
+    name,
+    optional: typeof field?.isOptional === 'function' ? field.isOptional() : true,
+  }))
+}
+
+const EXTRA_MCP_TOOLS: readonly {
+  name: string
+  category: ToolCategory
+  summary: string
+  fullDescription: string
+  params: { name: string; optional: boolean }[]
+}[] = [
+  {
+    name: 'audit_saga_graph',
+    category: 'saga',
+    summary:
+      'Audit a Saga Event-Graph DAG for unreachable nodes, dead ends, opening routes, slash commands, and unknown CG/cast references.',
+    fullDescription:
+      'Audit a Saga Event-Graph DAG for unreachable nodes, dead ends, opening routes, slash commands, and unknown CG/cast references before publishing.',
+    params: [{ name: 'story_id', optional: false }],
+  },
+  {
+    name: 'list_media_models',
+    category: 'media',
+    summary:
+      'List all available image and video models with IDs, coin costs, max reference anchors (up to 4), and sound capabilities.',
+    fullDescription:
+      'List all available image and video models with IDs, coin costs, max reference anchors, and sound capabilities.',
+    params: [],
+  },
+  {
+    name: 'draw_picture',
+    category: 'media',
+    summary:
+      'Generate a character sheet, backdrop, or Event CG with up to 4 reference anchors (like), aspect_ratio, and transparent toggle.',
+    fullDescription:
+      'Generate a character sheet, backdrop, or Event CG with up to 4 reference anchors, aspect_ratio, model choice, and idempotency_key.',
+    params: [
+      { name: 'kind', optional: false },
+      { name: 'name', optional: false },
+      { name: 'wish', optional: false },
+      { name: 'like', optional: true },
+      { name: 'aspect_ratio', optional: true },
+      { name: 'transparent', optional: true },
+      { name: 'model', optional: true },
+    ],
+  },
+  {
+    name: 'edit_picture',
+    category: 'media',
+    summary:
+      'Iteratively refine an existing asset (source) with up to 3 extra reference anchors while preserving character identity.',
+    fullDescription:
+      'Iteratively refine an existing asset (source) with up to 3 extra reference anchors while preserving character identity.',
+    params: [
+      { name: 'source', optional: false },
+      { name: 'name', optional: false },
+      { name: 'wish', optional: false },
+      { name: 'extra_refs', optional: true },
+      { name: 'aspect_ratio', optional: true },
+      { name: 'model', optional: true },
+    ],
+  },
+  {
+    name: 'draw_face',
+    category: 'media',
+    summary:
+      'Generate an additional expression pose for an AI-drawn character while keeping hair and outfit geometry locked.',
+    fullDescription:
+      'Generate an additional expression pose for an AI-drawn character while keeping hair and outfit geometry locked.',
+    params: [
+      { name: 'portrait', optional: false },
+      { name: 'pose', optional: false },
+      { name: 'model', optional: true },
+    ],
+  },
+  {
+    name: 'film_clip',
+    category: 'media',
+    summary:
+      'Render a short animated video cutscene from a start frame (place) with optional end_frame, duration_sec, and aspect_ratio.',
+    fullDescription:
+      'Render a short animated video cutscene from a start frame (place) with optional end_frame, duration_sec, and aspect_ratio.',
+    params: [
+      { name: 'place', optional: false },
+      { name: 'name', optional: false },
+      { name: 'wish', optional: false },
+      { name: 'end_frame', optional: true },
+      { name: 'duration_sec', optional: true },
+      { name: 'aspect_ratio', optional: true },
+      { name: 'model', optional: true },
+    ],
+  },
+  {
+    name: 'change_many',
+    category: 'test',
+    summary: 'Batch up to 30 story or Saga edits in a single atomic MCP tool call.',
+    fullDescription: 'Batch up to 30 story or Saga edits in a single atomic MCP tool call.',
+    params: [
+      { name: 'story_id', optional: false },
+      { name: 'steps', optional: false },
+    ],
+  },
+  {
+    name: 'play_test',
+    category: 'test',
+    summary: 'Simulate hundreds of randomized playthroughs to verify every ending is reachable.',
+    fullDescription:
+      'Simulate hundreds of randomized playthroughs to verify every ending is reachable.',
+    params: [{ name: 'story_id', optional: false }],
+  },
+  {
+    name: 'read_skill',
+    category: 'test',
+    summary: 'Load progressive craft guidance on demand for any genre, Saga, or visual pipeline.',
+    fullDescription:
+      'Load progressive craft guidance on demand for any genre, Saga, or visual pipeline.',
+    params: [{ name: 'skill', optional: false }],
+  },
+]
+
+export const MCP_TOOL_CATALOG = [
+  ...Object.entries(STORY_TOOLS).map(([name, def]) => ({
+    name,
+    category: (TOOL_CATEGORY_MAP[name] ?? 'story') as ToolCategory,
+    summary: cleanToolSummary(def.description),
+    fullDescription: def.description.replaceAll('`', ''),
+    params: extractParams(def.input),
+  })),
+  ...EXTRA_MCP_TOOLS,
+]
+
+export const ALL_SKILLS = SKILL_IDS
+export const FEATURED_SAGA_SKILLS = new Set<string>([
+  'light-novel-director',
+  'saga-world-architect',
+  'visual-consistency-pipeline',
+])
+export const ALL_3D_PRESETS = STAGE_3D_PRESETS
+export const ALL_TALK_MODES = TALK_MODES
+export const ALL_BOX_STYLES = BOX_STYLES
+export const ALL_DEVICE_KINDS = DEVICE_KINDS
+export const ALL_STICKMAN_OUTFITS = STICKMAN_OUTFITS
+export const ALL_STICKMAN_HAIR = STICKMAN_HAIR
+export const ALL_STICKMAN_EYES = STICKMAN_EYE_STYLES
+export const ALL_PROPS = PROP_SLOTS
 
 export interface DocsNavGroup {
   id: string
@@ -35,6 +250,7 @@ export interface DocsNavGroup {
       | 'guide.nav.connectMcp'
       | 'guide.nav.visuals'
       | 'guide.nav.mechanics'
+      | 'guide.nav.sagaCanvas'
       | 'guide.nav.playground'
       | 'guide.nav.prompts'
       | 'guide.nav.mcpTools'
@@ -58,6 +274,7 @@ export const DOCS_NAV_GROUPS: readonly DocsNavGroup[] = [
     items: [
       { id: 'visuals', labelKey: 'guide.nav.visuals', badge: '2.5D/3D' },
       { id: 'mechanics', labelKey: 'guide.nav.mechanics' },
+      { id: 'saga-canvas', labelKey: 'guide.nav.sagaCanvas', badge: 'Saga' },
     ],
   },
   {
@@ -72,8 +289,8 @@ export const DOCS_NAV_GROUPS: readonly DocsNavGroup[] = [
     id: 'reference',
     labelKey: 'guide.nav.groupReference',
     items: [
-      { id: 'mcp-tools', labelKey: 'guide.nav.mcpTools', badge: '26' },
-      { id: 'skills', labelKey: 'guide.nav.skills', badge: '22' },
+      { id: 'mcp-tools', labelKey: 'guide.nav.mcpTools', badge: String(MCP_TOOL_CATALOG.length) },
+      { id: 'skills', labelKey: 'guide.nav.skills', badge: String(ALL_SKILLS.length) },
     ],
   },
 ] as const
@@ -81,71 +298,6 @@ export const DOCS_NAV_GROUPS: readonly DocsNavGroup[] = [
 export const VALID_DOCS_SECTIONS = new Set<DocsSectionId>(
   DOCS_NAV_GROUPS.flatMap((g) => g.items.map((item) => item.id)),
 )
-
-export type ToolCategory = 'story' | 'cast' | 'scenes' | 'items' | 'test'
-
-const TOOL_CATEGORY_MAP: Record<string, ToolCategory> = {
-  new_story: 'story',
-  list_stories: 'story',
-  read_story: 'story',
-  set_story: 'story',
-  set_theme: 'story',
-  set_follows: 'story',
-  put_meter: 'story',
-  remove_meter: 'story',
-  put_character: 'cast',
-  remove_character: 'cast',
-  put_actor_rig: 'cast',
-  remove_actor_rig: 'cast',
-  put_scene: 'scenes',
-  remove_scene: 'scenes',
-  put_ending: 'scenes',
-  remove_ending: 'scenes',
-  put_effect: 'scenes',
-  remove_effect: 'scenes',
-  put_thing: 'items',
-  remove_thing: 'items',
-  put_item: 'items',
-  remove_item: 'items',
-  put_widget: 'items',
-  remove_widget: 'items',
-  read_skill: 'test',
-  play_test: 'test',
-}
-
-/** Strips raw markdown backticks & clips verbose LLM tool prompts into clean human-scannable docs summaries. */
-function cleanToolSummary(raw: string): string {
-  const firstSentence = raw.replaceAll('`', '').split(/\.(?:\s|$)/)[0] ?? raw
-  return firstSentence.length > 150 ? `${firstSentence.slice(0, 147)}…` : `${firstSentence}.`
-}
-
-/** Extracts top-level parameter names cleanly from a Zod object schema without dumping raw internals. */
-function extractParams(schema: unknown): { name: string; optional: boolean }[] {
-  const shape = (schema as { shape?: Record<string, { isOptional?: () => boolean }> })?.shape
-  if (!shape || typeof shape !== 'object') return []
-  return Object.entries(shape).map(([name, field]) => ({
-    name,
-    optional: typeof field?.isOptional === 'function' ? field.isOptional() : true,
-  }))
-}
-
-export const MCP_TOOL_CATALOG = Object.entries(STORY_TOOLS).map(([name, def]) => ({
-  name,
-  category: (TOOL_CATEGORY_MAP[name] ?? 'story') as ToolCategory,
-  summary: cleanToolSummary(def.description),
-  fullDescription: def.description.replaceAll('`', ''),
-  params: extractParams(def.input),
-}))
-
-export const ALL_SKILLS = SKILL_IDS
-export const ALL_3D_PRESETS = STAGE_3D_PRESETS
-export const ALL_TALK_MODES = TALK_MODES
-export const ALL_BOX_STYLES = BOX_STYLES
-export const ALL_DEVICE_KINDS = DEVICE_KINDS
-export const ALL_STICKMAN_OUTFITS = STICKMAN_OUTFITS
-export const ALL_STICKMAN_HAIR = STICKMAN_HAIR
-export const ALL_STICKMAN_EYES = STICKMAN_EYE_STYLES
-export const ALL_PROPS = PROP_SLOTS
 
 export type McpClientId = 'claude' | 'cursor' | 'antigravity' | 'codex'
 
@@ -179,6 +331,12 @@ export function mcpClientSnippet(
 }
 
 export const STARTER_PROMPTS = [
+  {
+    id: 'saga60',
+    titleKey: 'guide.prompts.saga60',
+    bodyKey: 'guide.prompts.body.saga60',
+    badge: '60-Node Saga · MCP v2',
+  },
   {
     id: 'courtroom',
     titleKey: 'guide.prompts.courtroom',
@@ -220,20 +378,21 @@ export const STARTER_PROMPTS = [
 /** Generates a clean Markdown snapshot of the active docs view for Stripe-style "Copy for LLM". */
 export function buildLlmMarkdownSummary(origin: string): string {
   const toolLines = MCP_TOOL_CATALOG.map(
-    (t) => `- \`${t.name}\` (${t.params.map((p) => p.name).join(', ')}): ${t.summary}`,
+    (t) =>
+      `- \`${t.name}\` [${t.category}] (${t.params.map((p) => p.name).join(', ')}): ${t.summary}`,
   ).join('\n')
   return [
-    '# Excuse Podium — Open Game Engine & MCP Reference',
+    '# Excuse Podium — Open Game Engine, Saga Canvas & MCP v2 Reference',
     '',
     `MCP Endpoint: ${origin}/api/mcp`,
     `Full Machine Spec: ${origin}/llms.txt`,
     '',
     '## Quickstart Steps',
-    '1. Call `read_skill` (game-mechanics, visual-styles, human-dialogue, viral-hooks, game-feel).',
-    '2. Create story via `new_story` -> `set_story` (with `format`, `tags[]`, `mood`, `genre`) -> `set_theme`.',
-    '3. Batch up to 30 edits per call with `change_many` (cast<=10, lines<=16, meters<=5, endings<=12, rigs/widgets<=10, code<=160KB).',
-    '4. Add scenes with `stage-3d` presets, `stage-2d` coded worlds, and 16:9 1280x720 sandboxes (`taps`, `pointer`, `keys`, interactive `knobs[]`).',
-    '5. Run `play_test` before publishing.',
+    '1. Call `read_skill` (for Classic/Viral: game-mechanics, visual-styles, human-dialogue, viral-hooks; for Anime Sagas: saga-world-architect, light-novel-director, visual-consistency-pipeline).',
+    '2. Inspect `list_media_models` before generating reference-locked cast sheets (`draw_picture`, `edit_picture`, `draw_face`, `film_clip`).',
+    '3. Create story via `new_story` -> `set_story` (supports `remix` toggle) -> `set_world_bible` / `set_saga_openings` / `upsert_saga_command`.',
+    '4. Batch up to 30 edits per call with `change_many` (nodes<=90, edges<=240, CGs<=60, lore<=80, scenes<=25, rigs/widgets<=10).',
+    '5. Verify with `audit_saga_graph` (Sagas) or `play_test` (Classic) before publishing.',
     '',
     `## 3D Stages (${ALL_3D_PRESETS.length})`,
     ALL_3D_PRESETS.join(', '),
