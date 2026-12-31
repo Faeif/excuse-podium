@@ -112,6 +112,8 @@ describe('Creator Studio v4.0 Build Engine & Free Asset Catalog', () => {
     expect(previewBlock, 'Dockerfile must configure location = /studio-preview').toBeTruthy()
     expect(previewBlock?.[1]).toContain("frame-ancestors 'self'")
     expect(previewBlock?.[1]).toContain('X-Frame-Options "SAMEORIGIN"')
+    expect(previewBlock?.[1]).toContain('rewrite ^ /index.html break;')
+    expect(previewBlock?.[1]).not.toContain('try_files')
     expect(dockerfile).toContain('create/build-jobs')
     expect(dockerfile).toContain('create/analyze-reference')
   })

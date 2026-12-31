@@ -337,6 +337,8 @@ server {
   }
 
   # Same-origin WYSIWYG 1:1 Device Preview iframe for Creator Studio (iPhone 390x844 & Desktop 1280x720).
+  # IMPORTANT: Use `rewrite ^ /index.html break;` (NOT `try_files $uri /index.html`) so Nginx stays inside
+  # this location block instead of internally redirecting to `location /` (which sets X-Frame-Options: DENY).
   location = /studio-preview {
     add_header Cache-Control "no-cache, must-revalidate" always;
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
@@ -345,7 +347,7 @@ server {
     add_header X-Frame-Options "SAMEORIGIN" always;
     add_header Permissions-Policy "microphone=(self)" always;
     add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'self'" always;
-    try_files $uri /index.html;
+    rewrite ^ /index.html break;
   }
 
   # Never long-cache the Service Worker, manifest, or offline fallback so deployments take effect cleanly.
