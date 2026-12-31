@@ -18,11 +18,43 @@ import type { Workshop } from './making.ts'
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 const ARCHITECT_MODELS = [
-  'google/gemini-2.5-flash',
-  'openai/gpt-4o-mini',
+  'google/gemini-3.1-flash-lite',
   'google/gemini-3.8-flash',
-  'openai/gpt-6-luna',
+  'openai/gpt-4o-mini',
+  'anthropic/claude-haiku-5.5',
 ] as const
+
+const CONTROL_OR_INVISIBLE_RE = /[\p{Cc}\p{Cf}]/gu
+
+/**
+ * Normalizes any text into a clean single-line string compatible with
+ * `cleanSingleLineText` (zero newlines, tabs, control chars, or invisible formatters).
+ */
+export function cleanLine(raw: unknown, max: number, fallback = ''): string {
+  const str = typeof raw === 'string' ? raw : raw == null ? '' : String(raw)
+  const flattened = str
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(CONTROL_OR_INVISIBLE_RE, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+  const chosen = flattened || fallback
+  return [...chosen].slice(0, max).join('').trim()
+}
+
+function toSlugId(raw: unknown, fallback: string, max = 32): string {
+  const cleaned = String(raw ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, max)
+  return cleaned.length >= 1 ? cleaned : fallback
+}
+
+function toFiniteNumber(raw: unknown, fallback: number): number {
+  const n = typeof raw === 'number' ? raw : Number(raw)
+  return Number.isFinite(n) ? n : fallback
+}
 
 function clampMeterLevel(v: number): number {
   const scaled = Math.abs(v) > 10 ? Math.round(v / 10) : Math.round(v)
@@ -137,6 +169,257 @@ function extractJson(raw: string): unknown {
   } catch {
     return null
   }
+}
+
+/**
+ * Coerces messy LLM JSON (snake_case/uppercase IDs, multi-line strings, overlong copy,
+ * stringified numbers, 1-line ending nodes, or missing endings[]) into a strict GeneratedOutline.
+ */
+export function normalizeRawOutline(
+  raw: unknown,
+  req: StoryBuildJobRequest,
+): z.infer<typeof GeneratedOutline> | null {
+  if (!raw || typeof raw !== 'object') return null
+  const obj = raw as Record<string, unknown>
+  const isTh = req.locale === 'th'
+  const rawCast = Array.isArray(obj.cast) ? obj.cast : []
+  const rawNodes = Array.isArray(obj.nodes) ? obj.nodes : []
+  if (rawCast.length === 0 || rawNodes.length < 3) return null
+
+  const castIdMap = new Map<string, string>()
+  const usedCastIds = new Set<string>()
+  const cast = rawCast.slice(0, 6).map((entry, idx) => {
+    const c = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>
+    const origId = String(c.id ?? `cast-${idx + 1}`)
+    let slug = toSlugId(origId, `cast-${idx + 1}`, 30)
+    while (usedCastIds.has(slug)) slug = `${slug.slice(0, 26)}-${idx + 1}`
+    usedCastIds.add(slug)
+    castIdMap.set(origId, slug)
+    castIdMap.set(origId.toLowerCase(), slug)
+    const rawGender = String(c.voiceGender ?? 'female').toLowerCase()
+    const voiceGender =
+      rawGender === 'male' || rawGender === 'neutral' ? rawGender : ('female' as const)
+    const secret = cleanLine(c.secret, 190)
+    const visualWish = cleanLine(c.visualWish, 320)
+    return {
+      id: slug,
+      name: cleanLine(c.name, 38, isTh ? `ตัวละคร ${idx + 1}` : `Character ${idx + 1}`),
+      about: cleanLine(
+        c.about,
+        190,
+        isTh ? 'ตัวละครสำคัญที่มีบทบาทต่อเส้นทางเรื่องราวของคุณ' : 'A pivotal character in this story.',
+      ),
+      ...(secret ? { secret } : {}),
+      voiceGender,
+      ...(visualWish ? { visualWish } : {}),
+    }
+  })
+
+  const rawMeters = Array.isArray(obj.meters) ? obj.meters : []
+  const usedMeterIds = new Set<string>()
+  const meters = (
+    rawMeters.length > 0
+      ? rawMeters
+      : [{ id: 'bond', label: isTh ? 'ความผูกพัน' : 'Bond', start: 0, goal: 6 }]
+  )
+    .slice(0, 4)
+    .map((entry, idx) => {
+      const m = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>
+      let slug = toSlugId(m.id, idx === 0 ? 'bond' : `meter-${idx + 1}`, 30)
+      while (usedMeterIds.has(slug)) slug = `${slug.slice(0, 26)}-${idx + 1}`
+      usedMeterIds.add(slug)
+      return {
+        id: slug,
+        label: cleanLine(m.label, 38, isTh ? 'ความผูกพัน' : 'Bond'),
+        start: Math.max(-100, Math.min(100, toFiniteNumber(m.start, 0))),
+        goal: Math.max(-100, Math.min(100, toFiniteNumber(m.goal, 6))),
+      }
+    })
+
+  // First pass: assign normalized unique node IDs so choice references remap cleanly
+  const nodeIdMap = new Map<string, string>()
+  const usedNodeIds = new Set<string>()
+  const normalizedNodeIds = rawNodes.slice(0, 40).map((entry, idx) => {
+    const n = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>
+    const origId = String(n.id ?? `node-${idx + 1}`)
+    let slug = toSlugId(origId, `node-${idx + 1}`, 34)
+    while (usedNodeIds.has(slug)) slug = `${slug.slice(0, 29)}-${idx + 1}`
+    usedNodeIds.add(slug)
+    nodeIdMap.set(origId, slug)
+    nodeIdMap.set(origId.toLowerCase(), slug)
+    return slug
+  })
+
+  const nodes = rawNodes.slice(0, 40).map((entry, idx) => {
+    const n = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>
+    const slug = normalizedNodeIds[idx] ?? `node-${idx + 1}`
+    const rawKind = String(n.kind ?? (idx === 0 ? 'prologue' : 'main')).toLowerCase()
+    const kind =
+      rawKind === 'prologue' || rawKind === 'main' || rawKind === 'side' || rawKind === 'ending'
+        ? rawKind
+        : idx === 0
+          ? ('prologue' as const)
+          : ('main' as const)
+    const rawLines = Array.isArray(n.lines) ? n.lines : []
+    const lines = rawLines
+      .slice(0, 10)
+      .map((lineEntry) => {
+        const l = (lineEntry && typeof lineEntry === 'object' ? lineEntry : {}) as Record<
+          string,
+          unknown
+        >
+        const rawWho = typeof l.who === 'string' ? l.who.trim() : ''
+        const mappedWho = rawWho
+          ? (castIdMap.get(rawWho) ?? castIdMap.get(rawWho.toLowerCase()))
+          : undefined
+        const say = cleanLine(l.say, 300)
+        if (!say) return null
+        return { ...(mappedWho ? { who: mappedWho } : {}), say }
+      })
+      .filter((l): l is { who?: string; say: string } => l !== null)
+
+    // Ensure at least 2 valid lines so GeneratedOutline.min(2) never discards good LLM output
+    const summaryText = cleanLine(
+      n.summary,
+      180,
+      isTh ? 'เหตุการณ์สำคัญที่เปลี่ยนทิศทางของเรื่อง' : 'A pivotal moment in the story.',
+    )
+    if (lines.length === 0) {
+      lines.push({ say: summaryText })
+    }
+    if (lines.length === 1) {
+      lines.push({
+        who: cast[0]?.id,
+        say: cleanLine(
+          n.quest || n.trigger || summaryText,
+          300,
+          isTh ? 'ถึงเวลาที่คุณต้องตัดสินใจแล้ว' : 'It is time to make your move.',
+        ),
+      })
+    }
+
+    const rawChoices = Array.isArray(n.choices) ? n.choices : []
+    const usedChoiceIds = new Set<string>()
+    const choices =
+      kind === 'ending'
+        ? []
+        : rawChoices
+            .slice(0, 4)
+            .map((choiceEntry, cIdx) => {
+              const ch = (
+                choiceEntry && typeof choiceEntry === 'object' ? choiceEntry : {}
+              ) as Record<string, unknown>
+              const rawTarget = String(ch.nextNodeId ?? ch.next ?? '')
+              const mappedTarget =
+                nodeIdMap.get(rawTarget) ??
+                nodeIdMap.get(rawTarget.toLowerCase()) ??
+                normalizedNodeIds[idx + 1]
+              if (!mappedTarget || mappedTarget === slug) return null
+              let cSlug = toSlugId(ch.id, `c-${idx + 1}-${cIdx + 1}`, 30)
+              while (usedChoiceIds.has(cSlug)) cSlug = `${cSlug.slice(0, 26)}-${cIdx + 1}`
+              usedChoiceIds.add(cSlug)
+              const label = cleanLine(
+                ch.label,
+                85,
+                isTh ? `เลือกเส้นทางที่ ${cIdx + 1}` : `Take path ${cIdx + 1}`,
+              )
+              const reply = cleanLine(ch.reply, 260)
+              return {
+                id: cSlug,
+                label,
+                nextNodeId: mappedTarget,
+                meterDelta: Math.max(-100, Math.min(100, toFiniteNumber(ch.meterDelta, 2))),
+                ...(reply ? { reply } : {}),
+              }
+            })
+            .filter((ch): ch is NonNullable<typeof ch> => ch !== null)
+
+    const trigger = cleanLine(n.trigger, 180)
+    const quest = cleanLine(n.quest, 100)
+    return {
+      id: slug,
+      act: Math.max(0, Math.min(5, Math.round(toFiniteNumber(n.act, idx === 0 ? 0 : 1)))),
+      kind,
+      title: cleanLine(n.title, 60, isTh ? `เหตุการณ์ที่ ${idx + 1}` : `Event ${idx + 1}`),
+      summary: summaryText,
+      ...(trigger ? { trigger } : {}),
+      ...(quest ? { quest } : {}),
+      directorBrief: cleanLine(n.directorBrief, 700, summaryText),
+      backdropHint: cleanLine(n.backdropHint, 60, req.genre || 'campus'),
+      lines,
+      choices,
+    }
+  })
+
+  const rawEndings = Array.isArray(obj.endings) ? obj.endings : []
+  const usedEndingIds = new Set<string>()
+  const endings = rawEndings.slice(0, 6).map((entry, idx) => {
+    const e = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>
+    let slug = toSlugId(e.id, `end-${idx + 1}`, 30)
+    while (usedEndingIds.has(slug)) slug = `${slug.slice(0, 26)}-${idx + 1}`
+    usedEndingIds.add(slug)
+    const minMeter =
+      e.minMeter !== undefined && e.minMeter !== null
+        ? Math.max(-100, Math.min(100, toFiniteNumber(e.minMeter, 4)))
+        : undefined
+    return {
+      id: slug,
+      title: cleanLine(e.title, 60, isTh ? `ตอนจบที่ ${idx + 1}` : `Ending ${idx + 1}`),
+      epilogue: cleanLine(
+        e.epilogue,
+        300,
+        isTh ? 'บทสรุปที่เกิดจากทุกการตัดสินใจของคุณ' : 'The conclusion shaped by your choices.',
+      ),
+      ...(minMeter !== undefined ? { minMeter } : {}),
+    }
+  })
+
+  // Guarantee at least 2 endings from ending nodes or defaults
+  const endingNodes = nodes.filter((n) => n.kind === 'ending')
+  while (endings.length < 2) {
+    const src = endingNodes[endings.length]
+    const idx = endings.length + 1
+    let slug = toSlugId(src?.id, `end-auto-${idx}`, 30)
+    while (usedEndingIds.has(slug)) slug = `end-auto-${idx}-${usedEndingIds.size}`
+    usedEndingIds.add(slug)
+    endings.push({
+      id: slug,
+      title: cleanLine(src?.title, 60, isTh ? `ตอนจบที่ ${idx}` : `Ending ${idx}`),
+      epilogue: cleanLine(
+        src?.summary,
+        300,
+        isTh ? 'บทสรุปของเส้นทางที่คุณเลือกเดิน' : 'The finale of the path you chose.',
+      ),
+      ...(idx === 1 ? { minMeter: 4 } : {}),
+    })
+  }
+
+  const candidate = {
+    title: cleanLine(obj.title, 78, cleanLine(req.prompt, 46, isTh ? 'เรื่องราวบทใหม่' : 'New Story')),
+    tagline: cleanLine(
+      obj.tagline,
+      138,
+      isTh ? 'ทุกการตัดสินใจของคุณจะเปลี่ยนชะตากรรมของเรื่องนี้' : 'Every choice reshapes destiny.',
+    ),
+    synopsis: cleanLine(obj.synopsis, 580, cleanLine(req.prompt, 320, 'Interactive story')),
+    worldPremise: cleanLine(
+      obj.worldPremise,
+      1800,
+      cleanLine(req.prompt, 1200, 'Interactive world'),
+    ),
+    tone: cleanLine(obj.tone, 200, `${req.genre} · ${req.stylePreset}`),
+    openingHook: cleanLine(
+      obj.openingHook,
+      260,
+      isTh ? 'คืนนี้คุณจะเลือกเส้นทางไหน?' : 'Which path will you choose tonight?',
+    ),
+    cast,
+    meters,
+    nodes,
+    endings,
+  }
+  const parsed = GeneratedOutline.safeParse(candidate)
+  return parsed.success ? parsed.data : null
 }
 
 function initialTracks(): BuildTrackProgress[] {
@@ -260,7 +543,7 @@ async function callArchitectLlm(
       body: JSON.stringify({
         model,
         temperature: 0.72,
-        max_tokens: 7000,
+        max_tokens: 6000,
         response_format: { type: 'json_object' },
         provider: { data_collection: 'deny' },
         messages: [
@@ -268,30 +551,41 @@ async function callArchitectLlm(
           { role: 'user', content: userPrompt },
         ],
       }),
-      signal: AbortSignal.timeout(35_000),
+      signal: AbortSignal.timeout(28_000),
     }).catch(() => null)
     if (!res?.ok) continue
     const body = (await res.json().catch(() => null)) as {
       choices?: Array<{ message?: { content?: string } }>
     } | null
     const raw = body?.choices?.[0]?.message?.content ?? ''
-    const parsed = GeneratedOutline.safeParse(extractJson(raw))
-    if (parsed.success) return parsed.data
+    const normalized = normalizeRawOutline(extractJson(raw), req)
+    if (normalized) return normalized
   }
   return null
 }
 
 export function buildFallbackOutline(req: StoryBuildJobRequest): z.infer<typeof GeneratedOutline> {
   const isTh = req.locale === 'th'
-  const shortTitle = req.prompt.trim().slice(0, 46)
+  const cleanPrompt = cleanLine(req.prompt, 1200)
+  const shortTitle = cleanLine(req.prompt, 46)
   return {
     title: shortTitle || (isTh ? 'เรื่องราวบทใหม่ของคุณ' : 'Your Interactive World'),
     tagline: isTh
       ? 'ทุกการตัดสินใจของคุณจะเปลี่ยนชะตากรรมของเรื่องนี้'
       : 'Every choice reshapes the destiny of this world.',
-    synopsis: req.prompt.trim().slice(0, 320),
-    worldPremise: req.prompt.trim().slice(0, 1200),
-    tone: `${req.genre} · ${req.stylePreset}`,
+    synopsis: cleanLine(
+      cleanPrompt,
+      320,
+      isTh ? 'เรื่องราวแบบโต้ตอบที่คุณกำหนดตอนจบเองได้' : 'An interactive story shaped by your choices.',
+    ),
+    worldPremise: cleanLine(
+      cleanPrompt,
+      1200,
+      isTh
+        ? 'โลกเรื่องราวแบบโต้ตอบที่ตัวละครจดจำทุกการตัดสินใจของคุณ'
+        : 'An interactive world where every decision leaves a mark.',
+    ),
+    tone: cleanLine(`${req.genre} · ${req.stylePreset}`, 200),
     openingHook: isTh
       ? 'สายตาคู่นั้นหยุดลงตรงหน้าคุณ — คืนนี้คุณจะเลือกเส้นทางไหน?'
       : 'Their eyes lock onto yours — which path will you choose tonight?',
@@ -303,6 +597,7 @@ export function buildFallbackOutline(req: StoryBuildJobRequest): z.infer<typeof 
           ? 'ตัวละครหลักผู้กุมความลับสำคัญและเฝ้าจับตาดูทุกคำพูดของคุณ'
           : 'A charismatic lead holding a secret who watches your every move.',
         voiceGender: 'female',
+        visualWish: `Expressive lead character portrait for ${cleanLine(req.genre, 40)} story: ${cleanLine(cleanPrompt, 180)}`,
       },
       {
         id: 'lead-b',
@@ -322,7 +617,7 @@ export function buildFallbackOutline(req: StoryBuildJobRequest): z.infer<typeof 
         title: isTh ? 'บทนำ: จุดเริ่มต้นของโชคชะตา' : 'Prologue: First Encounter',
         summary: isTh ? 'การพบกันครั้งแรกที่จุดชนวนเรื่องราวทั้งหมด' : 'The fateful first meeting.',
         quest: isTh ? 'สร้างความประทับใจแรกและจับพิรุธอีกฝ่าย' : 'Make your first impression.',
-        directorBrief: req.prompt.slice(0, 500),
+        directorBrief: cleanLine(cleanPrompt, 500, 'Introduce the world and first turning point.'),
         backdropHint: req.genre,
         lines: [
           {
@@ -527,11 +822,11 @@ export function compileOutlineToStory(
     const safePortrait = portrait.startsWith('cas.') ? pickCuratedPortrait(styleKey, idx) : portrait
     return {
       id: c.id,
-      name: c.name,
+      name: cleanLine(c.name, 40, `Cast ${idx + 1}`),
       portrait: safePortrait as CreatedStory['cast'][number]['portrait'],
       voice: voiceForGender(c.voiceGender, idx) as CreatedStory['cast'][number]['voice'],
-      about: c.about,
-      ...(c.secret ? { secret: c.secret } : {}),
+      about: cleanLine(c.about, 200, 'Key story character'),
+      ...(c.secret ? { secret: cleanLine(c.secret, 200) } : {}),
       ...(useProcedural
         ? {
             visual: {
@@ -577,27 +872,27 @@ export function compileOutlineToStory(
     const isEndingNode = node.kind === 'ending' || (!nextNode && validChoices.length === 0)
     const lines = node.lines.map((l) => ({
       ...(l.who && castIds.has(l.who) ? { who: l.who } : {}),
-      say: l.say,
+      say: cleanLine(l.say, 320, '...'),
     }))
     const after: CreatedStory['scenes'][number]['after'] = isEndingNode
       ? { kind: 'go', next: 'finish' }
       : validChoices.length >= 2
         ? {
             kind: 'ask',
-            prompt: node.quest || node.summary,
+            prompt: cleanLine(node.quest || node.summary, 140, 'Choose your next move'),
             options: validChoices.slice(0, 4).map((ch) => ({
               id: ch.id,
-              label: ch.label,
+              label: cleanLine(ch.label, 90, 'Continue'),
               next: ch.nextNodeId,
               change: { [primaryMeterId]: clampMeterLevel(ch.meterDelta) },
-              ...(ch.reply ? { reply: { say: ch.reply } } : {}),
+              ...(ch.reply ? { reply: { say: cleanLine(ch.reply, 320) } } : {}),
             })),
           }
         : { kind: 'go', next: validChoices[0]?.nextNodeId ?? nextNode?.id ?? 'finish' }
 
     return {
       id: node.id,
-      name: node.title,
+      name: cleanLine(node.title, 64, `Scene ${idx + 1}`),
       backdrop: pickedBg.id as CreatedStory['scenes'][number]['backdrop'],
       lines,
       after,
@@ -679,9 +974,9 @@ export function compileOutlineToStory(
   const story: CreatedStory = {
     ...(baseStory ? { basedOn: baseStory.basedOn, follows: baseStory.follows } : {}),
     locale: req.locale,
-    title: outline.title,
-    tagline: outline.tagline,
-    synopsis: outline.synopsis,
+    title: cleanLine(outline.title, 80, 'Interactive Story'),
+    tagline: cleanLine(outline.tagline, 140, 'Every choice matters.'),
+    synopsis: cleanLine(outline.synopsis, 600, 'Your story begins now.'),
     format: req.isSoulOnly
       ? 'chat-rp'
       : req.viewMode === 'novel'
@@ -703,26 +998,29 @@ export function compileOutlineToStory(
     cast,
     meters: outline.meters.map((m) => ({
       id: m.id,
-      label: m.label,
+      label: cleanLine(m.label, 40, 'Bond'),
       start: clampMeterLevel(m.start),
       goal: clampMeterLevel(m.goal),
     })),
     scenes,
-    endings: outline.endings.map((e, idx) => ({
-      id: e.id,
-      title: e.title,
-      text: e.epilogue,
-      tone: (idx === 0 ? 'good' : 'secret') as 'good' | 'secret',
-      lines: [{ say: e.epilogue }],
-      ...(idx < outline.endings.length - 1 && typeof e.minMeter === 'number'
-        ? {
-            when: {
-              meters: [{ id: primaryMeterId, min: clampMeterLevel(e.minMeter) }],
-              picked: [],
-            },
-          }
-        : {}),
-    })),
+    endings: outline.endings.map((e, idx) => {
+      const cleanEpilogue = cleanLine(e.epilogue, 320, 'The finale of your journey.')
+      return {
+        id: e.id,
+        title: cleanLine(e.title, 80, `Ending ${idx + 1}`),
+        text: cleanEpilogue,
+        tone: (idx === 0 ? 'good' : 'secret') as 'good' | 'secret',
+        lines: [{ say: cleanEpilogue }],
+        ...(idx < outline.endings.length - 1 && typeof e.minMeter === 'number'
+          ? {
+              when: {
+                meters: [{ id: primaryMeterId, min: clampMeterLevel(e.minMeter) }],
+                picked: [],
+              },
+            }
+          : {}),
+      }
+    }),
     words: { must: [], banned: [] },
     rules: { judge: 'ai', rounds: 3, strictness: 'normal' },
     remix: false,
@@ -942,47 +1240,50 @@ export async function runStoryBuildPipeline({
         'High-craft Korean romance-fantasy webtoon manhwa illustration.'
       const defaultModelId = workshop.drawRules.models[0]?.id ?? 'bytedance-seed/seedream-5-5'
       const primaryCast = outline.cast[0]
-      if (primaryCast?.visualWish) {
+
+      // Render primary cast anchor + 3:4 key visual cover in parallel using valid UUID request_keys
+      const drawCastTask = async () => {
+        if (!primaryCast) return
+        const castWish = cleanLine(
+          `${stylePrompt} ${primaryCast.visualWish ?? `${primaryCast.name}, ${primaryCast.about}`}`,
+          390,
+        )
         const prepared = await workshop.drawer
-          .prepare(userId, `build:${jobId}:cast:${primaryCast.id}`, {
+          .prepare(userId, randomUUID(), {
             what: 'new',
             kind: 'character',
-            name: primaryCast.name.slice(0, 40),
-            wish: `${stylePrompt} ${primaryCast.visualWish}`.slice(0, 390),
+            name: cleanLine(primaryCast.name, 40, 'Lead'),
+            wish: castWish,
             model: defaultModelId,
             refs: [],
           })
           .catch(() => null)
-        if (prepared) {
-          if ('id' in prepared) {
-            drawnCastMap.set(primaryCast.id, `own.character.${prepared.id}`)
-          } else {
-            const outcome = await workshop.drawer.draw(prepared).catch(() => null)
-            if (outcome && 'id' in outcome.result) {
-              drawnCastMap.set(primaryCast.id, `own.character.${outcome.result.id}`)
-            }
+        if (!prepared) return
+        if ('id' in prepared) {
+          drawnCastMap.set(primaryCast.id, `own.character.${prepared.id}`)
+        } else {
+          const outcome = await workshop.drawer.draw(prepared).catch(() => null)
+          if (outcome && 'id' in outcome.result) {
+            drawnCastMap.set(primaryCast.id, `own.character.${outcome.result.id}`)
           }
         }
       }
-      mark(
-        'cast_anchors',
-        'done',
-        drawnCastMap.size > 0 ? 'Custom anchor locked' : 'Curated anchors ready',
-      )
-      mark('art_factory', 'running', 'Rendering 3:4 cover & matching backdrops')
-      await updateJob('running', 'art_factory')
 
-      const coverPrep = await workshop.drawer
-        .prepare(userId, `build:${jobId}:cover`, {
-          what: 'new',
-          kind: 'place',
-          name: `${outline.title.slice(0, 30)} Cover`,
-          wish: `${stylePrompt} Key visual cover scene for: ${outline.tagline}`.slice(0, 390),
-          model: defaultModelId,
-          refs: [],
-        })
-        .catch(() => null)
-      if (coverPrep) {
+      const drawCoverTask = async () => {
+        const coverPrep = await workshop.drawer
+          .prepare(userId, randomUUID(), {
+            what: 'new',
+            kind: 'place',
+            name: cleanLine(`${outline.title.slice(0, 28)} Cover`, 40, 'Story Cover'),
+            wish: cleanLine(
+              `${stylePrompt} Key visual cover scene for: ${outline.tagline} ${outline.synopsis.slice(0, 140)}`,
+              390,
+            ),
+            model: defaultModelId,
+            refs: [],
+          })
+          .catch(() => null)
+        if (!coverPrep) return
         if ('id' in coverPrep) {
           drawnCoverId = `own.place.${coverPrep.id}`
         } else {
@@ -992,6 +1293,16 @@ export async function runStoryBuildPipeline({
           }
         }
       }
+
+      mark('art_factory', 'running', 'Rendering custom cast anchor & 3:4 cover')
+      await updateJob('running', 'art_factory')
+      await Promise.all([drawCastTask(), drawCoverTask()])
+
+      mark(
+        'cast_anchors',
+        'done',
+        drawnCastMap.size > 0 ? 'Custom anchor locked' : 'Curated anchors ready',
+      )
       mark(
         'art_factory',
         'done',

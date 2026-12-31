@@ -197,7 +197,7 @@ server {
     return 429 '{"error":"RATE_LIMITED"}';
   }
 
-  location ~ ^/api/(rooms|watch)/[^/]+/stream$ {
+  location ~ ^/api/(rooms|watch|create/build-jobs)/[^/]+/stream$ {
     limit_req zone=ep_api_burst burst=40 nodelay;
     limit_conn ep_sse_conn ${MAX_SSE_PER_IP};
     client_max_body_size 64k;
@@ -219,7 +219,7 @@ server {
     proxy_send_timeout 3600s;
   }
 
-  location ~ ^/api/(voices/clone|library/pictures/[^/]+/(?!style$)[^/]+)$ {
+  location ~ ^/api/(voices/clone|create/analyze-reference|library/pictures/[^/]+/(?!style$)[^/]+)$ {
     limit_req zone=ep_api_burst burst=40 nodelay;
     # Allow up to 16 MB only on media upload routes (Soniox Voice Cloning max 15 MB, library pictures max 12 MB).
     client_max_body_size 16m;
@@ -334,6 +334,18 @@ server {
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "no-referrer" always;
     add_header Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; frame-ancestors 'self'" always;
+  }
+
+  # Same-origin WYSIWYG 1:1 Device Preview iframe for Creator Studio (iPhone 390x844 & Desktop 1280x720).
+  location = /studio-preview {
+    add_header Cache-Control "no-cache, must-revalidate" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Permissions-Policy "microphone=(self)" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'self'" always;
+    try_files $uri /index.html;
   }
 
   # Never long-cache the Service Worker, manifest, or offline fallback so deployments take effect cleanly.

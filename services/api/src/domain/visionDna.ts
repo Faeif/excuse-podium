@@ -3,9 +3,9 @@ import type { Pool } from 'pg'
 import { z } from 'zod'
 
 const VISION_MODELS = [
-  'google/gemini-2.5-flash',
-  'openai/gpt-4o-mini',
+  'google/gemini-3.1-flash-lite',
   'google/gemini-3.8-flash',
+  'openai/gpt-4o-mini',
 ] as const
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 
