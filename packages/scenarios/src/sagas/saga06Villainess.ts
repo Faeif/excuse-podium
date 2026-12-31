@@ -902,9 +902,9 @@ export const VILLAINESS_100_DAYS_SAGA = buildFlagshipSaga({
   titleTh: '100 วันเปลี่ยนบทนางร้ายให้ตกหลุมรัก',
   titleEn: '100 Days to Rewrite the Villainess',
   hookTh:
-    'ทะลุมิติเกมจีบ 55 เหตุการณ์ · ตื่นมาในร่างนางร้ายที่มีเวลา 100 วันก่อนจบเห่ แต่ดันทำให้องค์ชาย แม่ทัพแดนเหนือ และจอมเวทตกหลุมรักหมดทุกคน!',
+    'ทะลุมิติเกมจีบ 51 เหตุการณ์ · ตื่นมาในร่างนางร้ายที่มีเวลา 100 วันก่อนจบเห่ แต่ดันทำให้องค์ชาย แม่ทัพแดนเหนือ และจอมเวทตกหลุมรักหมดทุกคน!',
   hookEn:
-    '55-Node Otome Villainess Saga · Survive 100 days inside a deadly palace dating sim while accidentally stealing the hearts of the Crown Prince, Northern General, and Forbidden Mage.',
+    '51-Node Otome Villainess Saga · Survive 100 days inside a deadly palace dating sim while accidentally stealing the hearts of the Crown Prince, Northern General, and Forbidden Mage.',
   tropeTh: 'ต่างโลกนางร้าย / เอาตัวรอด 100 วัน · 8 ฉากจบ',
   tropeEn: 'Isekai Villainess · 100-Day Countdown · 8 Endings',
   difficulty: 2,
@@ -918,7 +918,7 @@ export const VILLAINESS_100_DAYS_SAGA = buildFlagshipSaga({
   coverPreset: 'manhwa-gold',
   coverKicker: '100 DAYS VILLAINESS',
   coverSubtitle: 'ฉีกบทตายแล้วเปลี่ยนทั้งจักรวรรดิให้รัก',
-  coverBadge: 'นางร้าย 55 เหตุการณ์',
+  coverBadge: 'นางร้าย 51 เหตุการณ์',
   premise:
     'คุณลืมตาตื่นขึ้นในร่างของดัชเชสออเรเลีย นางร้ายสุดเกลียดที่ต้องตายในตอนจบภายใน 100 วัน ด้วยไหวพริบและความรู้จากบทเกมเดิม คุณตัดสินใจฉีกทุกฉากร้ายทิ้ง—แต่ยิ่งหนีความตาย ตัวละครหลักทั้งองค์ชายลูเซียน แม่ทัพเคย์เดน และจอมเวทอีฟกลับยิ่งเข้าใกล้และหลงใหลคุณมากขึ้นเรื่อยๆ',
   rules: [
@@ -941,7 +941,7 @@ export const VILLAINESS_100_DAYS_SAGA = buildFlagshipSaga({
     'The original Aurelia saved the prince ten years ago, framed all along by the rebel chancellor.',
   itemTh: 'นาฬิกาทรายสีทอง & กุญแจไดอารี่',
   itemEn: 'Golden Hourglass & Diary Key',
-  tags: ['villainess', 'isekai', 'romance', 'manhwa', 'saga', '55-events'],
+  tags: ['villainess', 'isekai', 'romance', 'manhwa', 'saga', '51-events'],
   cast: [
     {
       id: 'lucien',
