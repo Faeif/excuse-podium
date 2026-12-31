@@ -978,6 +978,17 @@ export const RAIN_BUS_STOP_SAGA = buildFlagshipSaga({
   coverKicker: 'BUS STOP NO. 9',
   coverSubtitle: 'รักแรกในฤดูฝนก่อนคืนดอกไม้ไฟ',
   coverBadge: 'โรแมนซ์ 54 เหตุการณ์',
+  presentation: {
+    template: 'storybook',
+    progressionMode: 'meters',
+    relationshipMode: 'romance',
+    showClock: true,
+    showInputBar: true,
+    hudMeters: [
+      { id: 'film', labelTh: 'ความทรงจำ', labelEn: 'Memories', value: 30, max: 100, tone: 'logic' },
+      { id: 'warmth', labelTh: 'ไออุ่น', labelEn: 'Warmth', value: 45, max: 100, tone: 'drama' },
+    ],
+  },
   premise:
     'มิถุนายนปีสุดท้ายในมหาวิทยาลัย คุณติดฝนที่ป้ายรถเมล์สายเก้าและได้แบ่งร่มใสคันเดียวกับเมษา รุ่นน้องชมรมฟิล์มผู้เก็บความฝันไว้ในฟิล์มม้วนสุดท้าย ตลอดหกเดือนตั้งแต่สายฝนแรก ทะเลปลายฝน จนถึงคืนดอกไม้ไฟเดือนพฤศจิกายน คุณจะได้ค่อยๆ เรียนรู้หัวใจของเมษา พัดชา ไทม์ และข้าวปั้น',
   rules: [

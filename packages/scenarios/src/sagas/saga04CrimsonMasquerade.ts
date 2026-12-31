@@ -975,6 +975,20 @@ export const CRIMSON_MASQUERADE_SAGA = buildFlagshipSaga({
   coverKicker: 'CRIMSON MASQUERADE',
   coverSubtitle: 'เจ็ดคืนใต้จันทร์เลือดกับดยุคต้องคำสาป',
   coverBadge: 'ดาร์กโรแมนซ์ 54 เหตุการณ์',
+  presentation: {
+    template: 'cinema-vn',
+    progressionMode: 'countdown',
+    countdownLabelTh: 'คืนจันทร์เลือด',
+    countdownLabelEn: 'Blood Moon',
+    countdownStart: 7,
+    relationshipMode: 'suspicion',
+    showClock: true,
+    showInputBar: true,
+    hudMeters: [
+      { id: 'curse', labelTh: 'คำสาป', labelEn: 'Curse', value: 65, max: 100, tone: 'onair' },
+      { id: 'allies', labelTh: 'แรงดึงดูด', labelEn: 'Allure', value: 35, max: 100, tone: 'drama' },
+    ],
+  },
   premise:
     'เพื่อตามหาพี่สาวที่หายตัวไป คุณแฝงตัวเข้าสู่งานเต้นรำหน้ากากเจ็ดคืนในคฤหาสน์ของดยุคคาลิสต์ ขุนนางแวมไพร์ผู้เย็นชาและต้องคำสาปเลือด ทุกค่ำคืนที่ผ่านไปภายใต้แสงเทียนและเสียงวอลทซ์ เส้นแบ่งระหว่างอันตรายกับความหลงใหลยิ่งเลือนรางลง',
   rules: [

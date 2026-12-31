@@ -547,6 +547,31 @@ export const LOTUS_PALACE_SAGA = buildFlagshipSaga({
   coverKicker: 'LOTUS PAVILION',
   coverSubtitle: 'ชิงไหวชิงพริบและรักแท้กลางวังหลวง',
   coverBadge: 'พีเรียด 51 เหตุการณ์',
+  presentation: {
+    template: 'cinema-vn',
+    progressionMode: 'meters',
+    relationshipMode: 'suspicion',
+    showClock: false,
+    showInputBar: true,
+    hudMeters: [
+      {
+        id: 'court',
+        labelTh: 'บารมีวัง',
+        labelEn: 'Court Trust',
+        value: 40,
+        max: 100,
+        tone: 'marquee',
+      },
+      {
+        id: 'poison',
+        labelTh: 'ภัยลอบสังหาร',
+        labelEn: 'Danger',
+        value: 24,
+        max: 100,
+        tone: 'onair',
+      },
+    ],
+  },
   premise:
     'ในคืนที่เงาจันทร์ทาบทับตำหนักทองเหนือสระบัว คุณในฐานะหมอยาหญิงผู้เชี่ยวชาญสมุนไพรพิษถูกดึงเข้าสู่เกมชิงบัลลังก์ของราชสำนัก ท่ามกลางกลิ่นมะลิ ความลับขององค์ชายวรินทร์ แม่หญิงบุษบา ขุนศึกพยัคฆ์ และหมอหญิงจันทร์เจ้า',
   rules: [

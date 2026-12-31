@@ -752,6 +752,8 @@
       "flutter": "心動",
       "close": "特別羈絆",
       "devoted": "深情專屬"
-    }
+    },
+    "defaultPersona": "你",
+    "openingLangFallback": "開場序幕為泰文 · 做出第一個選擇後，AI 導演將以你的語言回覆"
   }
 }

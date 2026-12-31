@@ -1057,6 +1057,34 @@ export const VELVET_CONTRACT_SAGA = buildFlagshipSaga({
   coverKicker: 'VELVET CONTRACT',
   coverSubtitle: 'วิวาห์ 90 วันใต้แสงไฟกรุง',
   coverBadge: 'โรแมนซ์ 55 เหตุการณ์',
+  presentation: {
+    template: 'cinema-vn',
+    progressionMode: 'countdown',
+    countdownLabelTh: 'สัญญา',
+    countdownLabelEn: 'Contract',
+    countdownStart: 90,
+    relationshipMode: 'romance',
+    showClock: true,
+    showInputBar: true,
+    hudMeters: [
+      {
+        id: 'cover',
+        labelTh: 'ความแนบเนียน',
+        labelEn: 'Cover',
+        value: 55,
+        max: 100,
+        tone: 'marquee',
+      },
+      {
+        id: 'press',
+        labelTh: 'ข่าวนักข่าว',
+        labelEn: 'Press Risk',
+        value: 20,
+        max: 100,
+        tone: 'onair',
+      },
+    ],
+  },
   premise:
     'เพื่อกอบกู้บริษัทครอบครัวที่กำลังถูกยึด คุณยอมเซ็นสัญญาวิวาห์จำแลง 90 วันกับคิริน วรเมธ ทายาทอสังหาฯ ผู้เย็นชาที่ทั้งเมืองเกรงกลัว โดยมีข้อห้ามเดียวคือห้ามตกหลุมรักกันจริง—แต่เมื่อแฟนเก่าอย่างแพรวากลับมาปั่นกระแส ภีมเพื่อนสนิท 5 ปีสารภาพรัก และนลินเลขาฯ คนสนิทเปิดเผยความลับเบื้องหลังสัญญา กฎเหล็กก็เริ่มแตกสลายทีละข้อ',
   rules: [

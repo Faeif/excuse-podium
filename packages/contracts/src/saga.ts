@@ -290,6 +290,57 @@ export const SagaSlashCommand = z
   .strict()
 export type SagaSlashCommand = z.infer<typeof SagaSlashCommand>
 
+export const SAGA_TEMPLATES = ['cinema-vn', 'chat-drama', 'dossier', 'storybook'] as const
+export const SagaTemplate = z.enum(SAGA_TEMPLATES)
+export type SagaTemplate = z.infer<typeof SagaTemplate>
+
+export const SAGA_PROGRESSION_MODES = ['none', 'rank', 'countdown', 'meters'] as const
+export const SagaProgressionMode = z.enum(SAGA_PROGRESSION_MODES)
+export type SagaProgressionMode = z.infer<typeof SagaProgressionMode>
+
+export const SAGA_RELATIONSHIP_MODES = [
+  'romance',
+  'trust',
+  'rivalry',
+  'suspicion',
+  'custom',
+  'none',
+] as const
+export const SagaRelationshipMode = z.enum(SAGA_RELATIONSHIP_MODES)
+export type SagaRelationshipMode = z.infer<typeof SagaRelationshipMode>
+
+export const SagaAccentTone = z.enum(['marquee', 'onair', 'logic', 'drama', 'saved', 'chaos'])
+export type SagaAccentTone = z.infer<typeof SagaAccentTone>
+
+export const SagaHudMeter = z
+  .object({
+    id: Slug.max(32),
+    labelTh: cleanSingleLineText(1, 32),
+    labelEn: cleanSingleLineText(1, 32),
+    value: z.number().int().min(0).max(100),
+    max: z.number().int().min(1).max(999).default(100),
+    unit: cleanSingleLineText(1, 12).optional(),
+    tone: SagaAccentTone.default('marquee'),
+  })
+  .strict()
+export type SagaHudMeter = z.infer<typeof SagaHudMeter>
+
+export const SagaPresentation = z
+  .object({
+    template: SagaTemplate.default('cinema-vn'),
+    progressionMode: SagaProgressionMode.default('none'),
+    rankScale: z.array(cleanSingleLineText(1, 8)).min(2).max(10).optional(),
+    countdownLabelTh: cleanSingleLineText(1, 24).optional(),
+    countdownLabelEn: cleanSingleLineText(1, 24).optional(),
+    countdownStart: z.number().int().min(1).max(999).optional(),
+    relationshipMode: SagaRelationshipMode.default('romance'),
+    showClock: z.boolean().default(true),
+    showInputBar: z.boolean().default(true),
+    hudMeters: z.array(SagaHudMeter).max(3).default([]),
+  })
+  .strict()
+export type SagaPresentation = z.infer<typeof SagaPresentation>
+
 export const SagaWorldBible = z
   .object({
     premise: z.string().trim().min(20).max(1200),
@@ -312,8 +363,8 @@ export const SagaWorldBible = z
     personaConfig: z
       .object({
         enabled: z.boolean().default(true),
-        defaultName: cleanSingleLineText(1, 36).default('Kael'),
-        defaultRole: cleanSingleLineText(1, 140).default('Zero-Mana Swordsman'),
+        defaultName: cleanSingleLineText(1, 36).optional(),
+        defaultRole: cleanSingleLineText(1, 140).optional(),
         defaultPortrait: AssetId.optional(),
       })
       .strict()
@@ -334,6 +385,11 @@ export const SagaCastVoice = z
     expressionAssets: z.record(z.string().min(1).max(32), z.string().min(1).max(120)),
     /** Pixel-locked eyes-closed cutout for natural human blinking on lead heroines. */
     blinkAssetId: z.string().min(1).max(120).optional(),
+    /** Optional per-character TTS voice profile so routes never hardcode character names. */
+    voiceId: z.string().min(1).max(40).optional(),
+    voiceSpeed: z.number().min(0.75).max(1.4).optional(),
+    /** Optional dialogue badge accent token stored with the character instead of UI code. */
+    accentTone: SagaAccentTone.optional(),
   })
   .strict()
 export type SagaCastVoice = z.infer<typeof SagaCastVoice>
@@ -416,6 +472,7 @@ export const SagaSpec = z
       .strict(),
     eventCgs: z.array(SagaEventCg).max(SAGA_LIMITS.eventCgs).default([]),
     coverTypography: SagaCoverTypography.optional(),
+    presentation: SagaPresentation.optional(),
     romanceSubGenre: SagaRomanceSubGenre.optional(),
     sourceFormat: z
       .enum([

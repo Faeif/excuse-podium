@@ -136,6 +136,67 @@ export function EpisodesPage() {
               activeFilterCount={activeFilterCount}
               onToggleFilters={() => setFiltersOpen((open) => !open)}
             />
+            {activeFilterCount > 0 && !filtersOpen && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {filters.style !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => updateFilters({ style: 'all' })}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                  >
+                    <span>{t(`pages.explore.filter.style.${filters.style}`)}</span>
+                    <span aria-hidden="true">×</span>
+                  </button>
+                )}
+                {filters.format !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => updateFilters({ format: 'all' })}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                  >
+                    <span>{t(`pages.explore.filter.format.${filters.format}`)}</span>
+                    <span aria-hidden="true">×</span>
+                  </button>
+                )}
+                {filters.diff !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => updateFilters({ diff: 'all' })}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                  >
+                    <span>{t(`pages.explore.filter.diff.${filters.diff}`)}</span>
+                    <span aria-hidden="true">×</span>
+                  </button>
+                )}
+                {filters.len !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => updateFilters({ len: 'all' })}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                  >
+                    <span>{t(`pages.explore.filter.len.${filters.len}`)}</span>
+                    <span aria-hidden="true">×</span>
+                  </button>
+                )}
+                {filters.play !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => updateFilters({ play: 'all' })}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                  >
+                    <span>{t(`pages.explore.filter.play.${filters.play}`)}</span>
+                    <span aria-hidden="true">×</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="cursor-pointer px-2 font-display text-caption font-bold text-cream-dim hover:text-cream hover:underline"
+                >
+                  {t('pages.explore.filter.clear')}
+                </button>
+              </div>
+            )}
             {filtersOpen && (
               <FilterBar
                 filters={filters}
@@ -145,7 +206,6 @@ export function EpisodesPage() {
                 resultCount={filteredCount}
               />
             )}
-            {isFront && <MoodPicker chosen={mood} />}
           </div>
           {status === 'loading' && <ExploreBones />}
           {status === 'error' && (
@@ -431,12 +491,9 @@ function ForYou({
     [all],
   )
   const romanceItems = useMemo(() => {
-    const pool = all.filter(
-      (item) =>
-        Boolean(item.romanceSubGenre) ||
-        item.seasonId === 's02-romcom-love' ||
-        item.mood === 'heart',
-    )
+    const manhwaPool = all.filter((item) => Boolean(item.romanceSubGenre))
+    const pool =
+      manhwaPool.length > 0 ? manhwaPool : all.filter((item) => item.seasonId === 's02-romcom-love')
     const sorted = [...pool].sort((a, b) => {
       const aFlag = a.coverTypography ? 1 : 0
       const bFlag = b.coverTypography ? 1 : 0
@@ -444,7 +501,7 @@ function ForYou({
       return (b.eventNodeCount ?? 0) - (a.eventNodeCount ?? 0)
     })
     if (romanceFilter === 'all') return sorted.slice(0, 16)
-    return sorted.filter((item) => (item.romanceSubGenre ?? 'romcom') === romanceFilter)
+    return sorted.filter((item) => item.romanceSubGenre === romanceFilter)
   }, [all, romanceFilter])
   const availableRomanceSubs = useMemo(() => {
     const present = new Set<SagaRomanceSubGenre>()
@@ -482,6 +539,7 @@ function ForYou({
           onShuffle={onShuffle}
         />
       )}
+      <MoodPicker chosen={undefined} />
       {romanceItems.length > 0 && (
         <section aria-labelledby="romance-hub-heading" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-2">

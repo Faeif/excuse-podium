@@ -973,6 +973,31 @@ export const BACKSTAGE_IDOL_SAGA = buildFlagshipSaga({
   coverKicker: 'BACKSTAGE SECRET',
   coverSubtitle: 'ห้ามใครรู้ว่าหลังม่านนี้มีเราสองคน',
   coverBadge: 'ไอดอล 54 เหตุการณ์',
+  presentation: {
+    template: 'chat-drama',
+    progressionMode: 'meters',
+    relationshipMode: 'romance',
+    showClock: true,
+    showInputBar: true,
+    hudMeters: [
+      {
+        id: 'scandal',
+        labelTh: 'ปาปารัซซี่',
+        labelEn: 'Paparazzi',
+        value: 18,
+        max: 100,
+        tone: 'onair',
+      },
+      {
+        id: 'fandom',
+        labelTh: 'กระแสแฟนคลับ',
+        labelEn: 'Fandom',
+        value: 60,
+        max: 100,
+        tone: 'marquee',
+      },
+    ],
+  },
   premise:
     'เบื้องหน้าคือเสียงเชียร์สามหมื่นคนและแสงสปอตไลท์เจิดจ้า แต่หลังม่านกำมะหยี่คุณคือเมเนเจอร์คนเดียวที่รู้ว่าโซระกำลังร้องไห้ เรย์กำลังถูกสื่อรุมล้อม และทุกสัมผัสที่เผลอหลุดสายตากล้องอาจกลายเป็นข่าวฉาวอันดับหนึ่งได้ทุกวินาที',
   rules: [

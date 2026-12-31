@@ -202,6 +202,17 @@ const CatalogVisualExtras = {
   coverTypography: SagaCoverTypography.optional(),
   allowRemix: z.boolean().optional(),
   romanceSubGenre: SagaRomanceSubGenre.optional(),
+  /** Optional sparse per-locale metadata (title, hook, trope) for Wave 2/3 Flagship Sagas. */
+  localized: z
+    .record(
+      z.string(),
+      z.object({
+        title: z.string().max(120).optional(),
+        hook: z.string().max(260).optional(),
+        trope: z.string().max(140).optional(),
+      }),
+    )
+    .optional(),
 }
 
 export const PublicCatalogEpisode = CatalogEpisodeBase.extend({
@@ -262,17 +273,6 @@ export const CatalogSummaryItem = z
     speaksFirst: z.boolean().optional(),
     /** Total interactive turns/exchanges recorded in story_plays for social proof badges. */
     turns: z.number().int().nonnegative().optional(),
-    /** Optional sparse per-locale metadata (title, hook, trope) for Wave 2/3 Flagship Sagas. */
-    localized: z
-      .record(
-        z.string(),
-        z.object({
-          title: z.string().max(120).optional(),
-          hook: z.string().max(260).optional(),
-          trope: z.string().max(140).optional(),
-        }),
-      )
-      .optional(),
     ...CatalogVisualExtras,
   })
   .strict()

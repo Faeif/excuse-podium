@@ -772,6 +772,8 @@
       "flutter": "Mexido",
       "close": "Laço especial",
       "devoted": "Dedicado"
-    }
+    },
+    "defaultPersona": "Você",
+    "openingLangFallback": "A introdução está em tailandês · O Diretor IA responderá no seu idioma após sua primeira escolha"
   }
 }

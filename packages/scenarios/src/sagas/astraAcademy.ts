@@ -1587,6 +1587,9 @@ export const ASTRA_ACADEMY_SAGA: SagaSpec = SagaSpec.parse({
       expressionAssets: {
         neutral: 'cast.astra.kael.neutral',
       },
+      voiceId: 'Shane',
+      voiceSpeed: 1.0,
+      accentTone: 'marquee',
     },
     selena: {
       id: 'selena',
@@ -1607,6 +1610,9 @@ export const ASTRA_ACADEMY_SAGA: SagaSpec = SagaSpec.parse({
         closed: 'cast.astra.selena.blink',
       },
       blinkAssetId: 'cast.astra.selena.blink',
+      voiceId: 'Reyna',
+      voiceSpeed: 0.98,
+      accentTone: 'logic',
     },
     scarlet: {
       id: 'scarlet',
@@ -1627,6 +1633,9 @@ export const ASTRA_ACADEMY_SAGA: SagaSpec = SagaSpec.parse({
         closed: 'cast.astra.scarlet.blink',
       },
       blinkAssetId: 'cast.astra.scarlet.blink',
+      voiceId: 'Aoi',
+      voiceSpeed: 1.05,
+      accentTone: 'onair',
     },
     vivienne: {
       id: 'vivienne',
@@ -1646,6 +1655,9 @@ export const ASTRA_ACADEMY_SAGA: SagaSpec = SagaSpec.parse({
         closed: 'cast.astra.vivienne.blink',
       },
       blinkAssetId: 'cast.astra.vivienne.blink',
+      voiceId: 'Margo',
+      voiceSpeed: 0.96,
+      accentTone: 'drama',
     },
     mirelle: {
       id: 'mirelle',
@@ -1663,6 +1675,9 @@ export const ASTRA_ACADEMY_SAGA: SagaSpec = SagaSpec.parse({
         serious: 'cast.astra.mirelle.serious',
         angry: 'cast.astra.mirelle.serious',
       },
+      voiceId: 'Nina',
+      voiceSpeed: 1.0,
+      accentTone: 'saved',
     },
     caspian: {
       id: 'caspian',
@@ -1680,6 +1695,9 @@ export const ASTRA_ACADEMY_SAGA: SagaSpec = SagaSpec.parse({
         smirk: 'cast.astra.caspian.smirk',
         angry: 'cast.astra.caspian.smirk',
       },
+      voiceId: 'Hyunwoo',
+      voiceSpeed: 0.98,
+      accentTone: 'chaos',
     },
     luna: {
       id: 'luna',
@@ -1695,6 +1713,9 @@ export const ASTRA_ACADEMY_SAGA: SagaSpec = SagaSpec.parse({
       expressionAssets: {
         neutral: 'cast.astra.luna.neutral',
       },
+      voiceId: 'Rina',
+      voiceSpeed: 1.08,
+      accentTone: 'marquee',
     },
   },
   lorebook: LOREBOOK_SEEDS.map(([id, keywords, content, priority]) => ({
@@ -1787,6 +1808,17 @@ export const ASTRA_ACADEMY_SAGA: SagaSpec = SagaSpec.parse({
     kicker: 'ASTRA BLADE ACADEMY',
     subtitle: 'ดาบไร้พลังกับคำสาบานใต้สุริยุปราคา',
     badge: 'มหากาพย์ 60 เหตุการณ์',
+  },
+  presentation: {
+    template: 'cinema-vn',
+    progressionMode: 'rank',
+    rankScale: ['D', 'C', 'B', 'A', 'S', 'EX'],
+    relationshipMode: 'romance',
+    showClock: true,
+    showInputBar: true,
+    hudMeters: [
+      { id: 'renown', labelTh: 'ชื่อเสียง', labelEn: 'Renown', value: 10, max: 100, tone: 'marquee' },
+    ],
   },
 })
 

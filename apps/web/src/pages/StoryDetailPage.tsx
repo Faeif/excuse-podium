@@ -83,6 +83,11 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
   const { t, i18n } = useTranslation()
   const isTh = i18n.language.startsWith('th')
   const L = (th: string, en: string) => keepThaiWords(pickLocale(i18n.language, th, en))
+  const locEntry = episode.localized?.[i18n.language]
+  const displayTitle = locEntry?.title ?? L(episode.titleTh, episode.titleEn)
+  const displayHook = locEntry?.hook ?? L(episode.hookTh, episode.hookEn)
+  const displayTrope = locEntry?.trope ?? L(episode.tropeInspirationTh, episode.tropeInspirationEn)
+  const isFlagshipSaga = episode.id.startsWith('saga-')
   const [save] = useState(() => readSoloSave(episode.id))
   const situations = isTh ? episode.situationsTh : episode.situationsEn
   const openingChapter = episode.chapters[0]
@@ -108,7 +113,7 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
       <ActorAvatar
         visual={episode.actorPreview}
         portrait={episode.cast[0]?.assetId}
-        alt={L(episode.titleTh, episode.titleEn)}
+        alt={displayTitle}
         pose="neutral"
         className="h-[86%] w-[88%] object-contain object-bottom drop-shadow-lg"
       />
@@ -140,9 +145,9 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
             ))}
           </div>
           <h1 className="font-display text-display font-bold text-balance text-cream italic">
-            {L(episode.titleTh, episode.titleEn)}
+            {displayTitle}
           </h1>
-          <p className="text-lead text-cream">{L(episode.hookTh, episode.hookEn)}</p>
+          <p className="text-lead text-cream">{displayHook}</p>
           {/* Role & Opening Scene Preview (minimine-inspired clarity) */}
           <div className="flex flex-col gap-3 rounded-card border-2 border-cream/15 bg-ink-soft/80 p-4">
             <div className="flex flex-col gap-1 border-l-3 border-marquee pl-3">
@@ -155,7 +160,7 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
                     episode.relationship.initialStatusTh,
                     episode.relationship.initialStatusEn,
                   )
-                  const trope = L(episode.tropeInspirationTh, episode.tropeInspirationEn)
+                  const trope = displayTrope
                   const prefix = status.slice(0, 18)
                   if (!trope || trope.startsWith(prefix) || status.startsWith(trope.slice(0, 18))) {
                     return trope.length >= status.length ? trope : status
@@ -183,7 +188,7 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
           <SoloEntry
             storyId={episode.id}
             leadCharacterId={leadMember?.id}
-            hasSaga={Boolean(episode.hasSaga)}
+            hasSaga={isFlagshipSaga}
             eventNodeCount={episode.eventNodeCount}
             supportsMultiplayer={episode.playModes.some((m) => m === 'party' || m === 'online')}
             allowRemix={episode.allowRemix !== false}

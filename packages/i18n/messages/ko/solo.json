@@ -764,6 +764,8 @@
       "flutter": "설렘",
       "close": "특별한 인연",
       "devoted": "깊은 유대"
-    }
+    },
+    "defaultPersona": "당신",
+    "openingLangFallback": "오프닝 인트로는 태국어로 제공됩니다 · 첫 선택 이후 AI 디렉터가 한국어로 이어서 진행합니다"
   }
 }

@@ -768,6 +768,8 @@
       "flutter": "ときめき",
       "close": "特別な絆",
       "devoted": "深い愛情"
-    }
+    },
+    "defaultPersona": "あなた",
+    "openingLangFallback": "オープニングはタイ語です · 最初の選択後、AIディレクターが日本語で続きを描きます"
   }
 }

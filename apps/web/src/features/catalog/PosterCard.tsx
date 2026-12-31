@@ -89,7 +89,7 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
           portrait={item.leadAssetId}
           alt={title}
           pose="neutral"
-          className="relative z-0 mb-8 h-[62%] w-[70%] object-contain object-bottom drop-shadow-md transition-transform duration-200 ease-out group-hover:scale-105"
+          className="relative z-0 mb-3 h-[70%] w-[78%] object-contain object-bottom drop-shadow-md transition-transform duration-200 ease-out group-hover:scale-105"
         />
       </div>
     ) : undefined)

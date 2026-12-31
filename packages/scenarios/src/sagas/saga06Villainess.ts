@@ -919,6 +919,27 @@ export const VILLAINESS_100_DAYS_SAGA = buildFlagshipSaga({
   coverKicker: '100 DAYS VILLAINESS',
   coverSubtitle: 'ฉีกบทตายแล้วเปลี่ยนทั้งจักรวรรดิให้รัก',
   coverBadge: 'นางร้าย 51 เหตุการณ์',
+  presentation: {
+    template: 'cinema-vn',
+    progressionMode: 'countdown',
+    countdownLabelTh: 'ก่อนฉากจบ',
+    countdownLabelEn: 'Days Left',
+    countdownStart: 100,
+    relationshipMode: 'trust',
+    showClock: false,
+    showInputBar: true,
+    hudMeters: [
+      {
+        id: 'survival',
+        labelTh: 'โอกาสรอด',
+        labelEn: 'Survival',
+        value: 25,
+        max: 100,
+        tone: 'saved',
+      },
+      { id: 'infamy', labelTh: 'ชื่อเสีย', labelEn: 'Infamy', value: 78, max: 100, tone: 'onair' },
+    ],
+  },
   premise:
     'คุณลืมตาตื่นขึ้นในร่างของดัชเชสออเรเลีย นางร้ายสุดเกลียดที่ต้องตายในตอนจบภายใน 100 วัน ด้วยไหวพริบและความรู้จากบทเกมเดิม คุณตัดสินใจฉีกทุกฉากร้ายทิ้ง—แต่ยิ่งหนีความตาย ตัวละครหลักทั้งองค์ชายลูเซียน แม่ทัพเคย์เดน และจอมเวทอีฟกลับยิ่งเข้าใกล้และหลงใหลคุณมากขึ้นเรื่อยๆ',
   rules: [

@@ -620,6 +620,23 @@ export const MIDNIGHT_IZAKAYA_SAGA = buildFlagshipSaga({
   coverKicker: 'MIDNIGHT IZAKAYA',
   coverSubtitle: 'เก้าอี้ไม้แปดตัวเวลาตีสอง',
   coverBadge: 'อบอุ่น 54 เหตุการณ์',
+  presentation: {
+    template: 'storybook',
+    progressionMode: 'none',
+    relationshipMode: 'trust',
+    showClock: true,
+    showInputBar: true,
+    hudMeters: [
+      {
+        id: 'cozy',
+        labelTh: 'บรรยากาศร้าน',
+        labelEn: 'Warmth',
+        value: 70,
+        max: 100,
+        tone: 'marquee',
+      },
+    ],
+  },
   premise:
     'ในซอยแคบหลังไฟเมืองดับ มีอิซากายะแปดที่นั่งที่เปิดเฉพาะคืนฝนตกหรือคนที่ยังไม่อยากกลับบ้าน นี่คือเรื่องราวอบอุ่นละมุนและชวนใจสั่นของผู้ใหญ่สี่คนที่ค่อยๆ เยียวยาบาดแผลให้กันและตกหลุมรักอย่างไม่ทันตั้งตัว',
   rules: [
