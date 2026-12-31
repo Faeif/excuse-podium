@@ -1,108 +1,58 @@
-import { assetUrl, hasAsset } from '@ep/assets'
 import type { CreatedStory } from '@ep/contracts'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   IconCrosshair,
-  IconDesktopFrame,
-  IconPhoneFrame,
+  IconExpand,
+  IconMonitor,
   IconRefresh,
+  IconSmartphone,
+  IconX,
 } from '../../ui/StudioIcons.tsx'
 
+type DeviceMode = 'iphone' | 'desktop'
+
+const DEVICE_DIMS: Record<DeviceMode, { w: number; h: number; label: string }> = {
+  iphone: { w: 390, h: 844, label: 'iPhone 16 Pro · 390×844' },
+  desktop: { w: 1280, h: 720, label: 'Desktop 16:9 · 1280×720' },
+}
+
 /**
- * Persistent Live Playable Preview Pane (Lovable / Frontia right-side live simulator).
- * - Supports Mobile (9:16) and Desktop (16:9) viewports
- * - Supports Drama (VN), Novel (Webtoon scroll), Chat-RP (Soul), and Game-Stage views
- * - 0-coin instant scripted playback + Point-and-Edit element picking into AI Co-Director
+ * 1:1 True WYSIWYG Live Playable Preview:
+ * - Renders the REAL published player (`StoryTeller` + `SoloStage` + `SoloHud` + `SoloReader` + `SoloAnswer`)
+ *   inside a pixel-locked same-origin `/studio-preview` iframe at exact native dimensions
+ *   (iPhone 16 Pro `390×844` or Desktop `1280×720`) so all CSS @media queries, HUD bars, typography,
+ *   stage framing, and choices match live published play 100%.
+ * - Auto-scales smoothly via ResizeObserver + CSS transform without distorting layout.
+ * - Includes an interactive Fullscreen Expand theater mode (100% scale Desktop/iPhone).
  */
 export function LivePlayPreview({
   story,
   focusSceneId,
+  isDraggingPane = false,
   onPickTarget,
 }: {
   story: CreatedStory
   focusSceneId?: string | undefined
+  isDraggingPane?: boolean | undefined
   onPickTarget?: ((promptHint: string) => void) | undefined
 }) {
   const { t } = useTranslation('studio')
-  const [viewport, setViewport] = useState<'mobile' | 'desktop'>('mobile')
+  const [device, setDevice] = useState<DeviceMode>('iphone')
   const [pickMode, setPickMode] = useState(false)
-  const [sceneId, setSceneId] = useState(focusSceneId || story.scenes[0]?.id || '')
-  const [lineIdx, setLineIdx] = useState(0)
-  const [meterValues, setMeterValues] = useState<Record<string, number>>(() =>
-    Object.fromEntries(story.meters.map((m) => [m.id, m.start])),
-  )
-  const [chatReply, setChatReply] = useState('')
-  const [freeMessages, setFreeMessages] = useState<
-    Array<{ id: string; who: string; text: string }>
-  >([])
+  const [selectedSceneId, setSelectedSceneId] = useState(focusSceneId || story.scenes[0]?.id || '')
+  const [resetSeq, setResetSeq] = useState(0)
+  const [expanded, setExpanded] = useState(false)
 
   useEffect(() => {
     if (focusSceneId && story.scenes.some((s) => s.id === focusSceneId)) {
-      setSceneId(focusSceneId)
-      setLineIdx(0)
+      setSelectedSceneId(focusSceneId)
     }
   }, [focusSceneId, story.scenes])
 
-  const activeScene = useMemo(
-    () => story.scenes.find((s) => s.id === sceneId) ?? story.scenes[0],
-    [story.scenes, sceneId],
-  )
-  const viewMode = story.presentation?.viewMode ?? 'drama'
-  const showHud = story.presentation?.hudPreset !== 'clean' && story.meters.length > 0
-  const lines = activeScene?.lines ?? []
-  const currentLine = lines[Math.min(lineIdx, Math.max(0, lines.length - 1))]
-  const speakerCast = useMemo(
-    () => story.cast.find((c) => c.id === currentLine?.who) ?? story.cast[0],
-    [story.cast, currentLine?.who],
-  )
-  const bgUrl =
-    activeScene?.backdrop && hasAsset(activeScene.backdrop)
-      ? assetUrl(activeScene.backdrop, 1024)
-      : undefined
-  const portraitUrl =
-    speakerCast?.portrait && hasAsset(speakerCast.portrait)
-      ? assetUrl(speakerCast.portrait, 512)
-      : undefined
-
-  const resetPreview = () => {
-    setSceneId(story.scenes[0]?.id ?? '')
-    setLineIdx(0)
-    setMeterValues(Object.fromEntries(story.meters.map((m) => [m.id, m.start])))
-    setFreeMessages([])
-  }
-
-  const pickElement = (label: string) => {
-    if (!pickMode || !onPickTarget) return
-    onPickTarget(label)
-    setPickMode(false)
-  }
-
-  const handleChoice = (nextId: string, change?: Record<string, number>) => {
-    if (change) {
-      setMeterValues((prev) => {
-        const next = { ...prev }
-        for (const [k, delta] of Object.entries(change)) {
-          next[k] = (next[k] ?? 0) + delta
-        }
-        return next
-      })
-    }
-    if (nextId === 'finish') {
-      resetPreview()
-      return
-    }
-    if (story.scenes.some((s) => s.id === nextId)) {
-      setSceneId(nextId)
-      setLineIdx(0)
-    }
-  }
-
-  const options = activeScene?.after.kind === 'ask' ? activeScene.after.options : []
-
   return (
     <div className="flex h-full min-h-0 flex-col bg-ink">
-      {/* Compact Preview Toolbar */}
+      {/* Compact Device & Scene Toolbar */}
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-cream/[0.08] px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <span className="truncate text-caption font-semibold text-cream/85">
@@ -110,12 +60,9 @@ export function LivePlayPreview({
           </span>
           <select
             aria-label={t('v4.preview.jumpScene')}
-            value={activeScene?.id ?? ''}
-            onChange={(e) => {
-              setSceneId(e.target.value)
-              setLineIdx(0)
-            }}
-            className="max-w-36 truncate rounded-sm bg-cream/[0.06] px-2 py-1 text-micro text-cream/80 focus:outline-none"
+            value={selectedSceneId || story.scenes[0]?.id || ''}
+            onChange={(e) => setSelectedSceneId(e.target.value)}
+            className="max-w-32 truncate rounded-sm bg-cream/[0.06] px-2 py-1 text-micro text-cream/80 focus:outline-none"
           >
             {story.scenes.map((sc, i) => (
               <option key={sc.id} value={sc.id} className="bg-ink text-cream">
@@ -130,26 +77,28 @@ export function LivePlayPreview({
             <button
               type="button"
               aria-label={t('v4.preview.mobile')}
-              onClick={() => setViewport('mobile')}
+              title={DEVICE_DIMS.iphone.label}
+              onClick={() => setDevice('iphone')}
               className={`cursor-pointer rounded-tail p-1 transition-colors ${
-                viewport === 'mobile'
-                  ? 'bg-cream/[0.14] text-cream'
+                device === 'iphone'
+                  ? 'bg-cream/[0.16] text-cream'
                   : 'text-cream/45 hover:text-cream'
               }`}
             >
-              <IconPhoneFrame size={14} />
+              <IconSmartphone size={14} />
             </button>
             <button
               type="button"
               aria-label={t('v4.preview.desktop')}
-              onClick={() => setViewport('desktop')}
+              title={DEVICE_DIMS.desktop.label}
+              onClick={() => setDevice('desktop')}
               className={`cursor-pointer rounded-tail p-1 transition-colors ${
-                viewport === 'desktop'
-                  ? 'bg-cream/[0.14] text-cream'
+                device === 'desktop'
+                  ? 'bg-cream/[0.16] text-cream'
                   : 'text-cream/45 hover:text-cream'
               }`}
             >
-              <IconDesktopFrame size={14} />
+              <IconMonitor size={14} />
             </button>
           </div>
 
@@ -159,7 +108,9 @@ export function LivePlayPreview({
               onClick={() => setPickMode((v) => !v)}
               title={t('v4.preview.pointEditHint')}
               className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1 text-micro font-medium transition-colors ${
-                pickMode ? 'bg-marquee text-ink' : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                pickMode
+                  ? 'bg-marquee text-ink'
+                  : 'bg-cream/[0.06] text-cream/70 hover:bg-cream/[0.12] hover:text-cream'
               }`}
             >
               <IconCrosshair size={13} />
@@ -169,238 +120,318 @@ export function LivePlayPreview({
 
           <button
             type="button"
-            aria-label={t('v4.preview.reset')}
-            onClick={resetPreview}
-            className="cursor-pointer rounded-sm bg-cream/[0.06] p-1.5 text-cream/65 transition-colors hover:text-cream"
+            aria-label={t('v4.preview.expand')}
+            title={t('v4.preview.expand')}
+            onClick={() => setExpanded(true)}
+            className="cursor-pointer rounded-sm p-1 text-cream/55 transition-colors hover:bg-cream/[0.08] hover:text-cream"
           >
-            <IconRefresh size={13} />
+            <IconExpand size={14} />
+          </button>
+
+          <button
+            type="button"
+            aria-label={t('v4.preview.reset')}
+            title={t('v4.preview.reset')}
+            onClick={() => setResetSeq((n) => n + 1)}
+            className="cursor-pointer rounded-sm p-1 text-cream/55 transition-colors hover:bg-cream/[0.08] hover:text-cream"
+          >
+            <IconRefresh size={14} />
           </button>
         </div>
       </div>
 
-      {/* Interactive Preview Stage */}
-      <div className="flex flex-1 items-center justify-center overflow-auto p-3">
+      {/* Auto-Scaled Pixel-Locked Device Stage */}
+      <ScaledDeviceViewport
+        device={device}
+        story={story}
+        focusSceneId={selectedSceneId || story.scenes[0]?.id}
+        pickMode={pickMode}
+        resetSeq={resetSeq}
+        isDraggingPane={isDraggingPane}
+        onPicked={(prompt) => {
+          setPickMode(false)
+          onPickTarget?.(prompt)
+        }}
+      />
+
+      {/* Fullscreen Theater Expand Modal (True 100% / Full Viewport Preview) */}
+      {expanded && (
         <div
-          className={`relative flex flex-col overflow-hidden rounded-card border border-cream/[0.12] bg-ink-soft shadow-float transition-all ${
-            viewport === 'mobile'
-              ? 'aspect-[9/16] max-h-full w-full max-w-[320px]'
-              : 'aspect-[16/10] max-h-full w-full'
-          } ${pickMode ? 'ring-2 ring-marquee/80' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('v4.preview.title')}
+          className="fixed inset-0 z-50 flex flex-col bg-ink/95 backdrop-blur-md"
         >
-          {/* Background Layer */}
-          {bgUrl && viewMode !== 'chat-rp' && (
-            <button
-              type="button"
-              disabled={!pickMode}
-              onClick={() =>
-                pickElement(t('v4.preview.editBackdropPrompt', { scene: activeScene?.name ?? '' }))
-              }
-              className={`absolute inset-0 size-full ${pickMode ? 'cursor-crosshair' : 'pointer-events-none'}`}
-            >
-              <img
-                src={bgUrl}
-                alt=""
-                className={`size-full object-cover ${viewMode === 'novel' ? 'opacity-25 blur-sm' : 'opacity-75'}`}
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/20" />
-            </button>
-          )}
-
-          {/* Top HUD */}
-          <div className="relative z-10 flex items-center justify-between gap-2 px-3 py-2.5">
-            <span className="truncate rounded-pill bg-ink/70 px-2.5 py-0.5 text-micro font-medium text-cream/90 backdrop-blur-sm">
-              {activeScene?.name || story.title}
-            </span>
-            {showHud && (
-              <div className="flex items-center gap-1.5">
-                {story.meters.slice(0, 2).map((m) => (
-                  <span
-                    key={m.id}
-                    className="rounded-pill bg-ink/75 px-2 py-0.5 text-micro text-marquee backdrop-blur-sm tabular-nums"
-                  >
-                    {m.label} {meterValues[m.id] ?? m.start}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Mode: Novel (Webtoon vertical scroll) or Chat-RP (Soul 1:1) */}
-          {viewMode === 'novel' || viewMode === 'chat-rp' ? (
-            <div className="relative z-10 flex flex-1 flex-col gap-2.5 overflow-y-auto px-3 pb-3 [scrollbar-width:thin]">
-              {portraitUrl && (
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-cream/[0.1] px-5 py-3">
+            <div className="flex items-center gap-3">
+              <strong className="text-small font-semibold text-cream">
+                {t('v4.preview.title')} · {DEVICE_DIMS[device].label}
+              </strong>
+              <div className="inline-flex rounded-sm bg-cream/[0.06] p-0.5">
                 <button
                   type="button"
-                  disabled={!pickMode}
-                  onClick={() =>
-                    pickElement(t('v4.preview.editCastPrompt', { name: speakerCast?.name ?? '' }))
-                  }
-                  className="mx-auto my-1 h-40 w-32 overflow-hidden rounded-md border border-cream/15 bg-ink/50"
-                >
-                  <img src={portraitUrl} alt="" className="size-full object-cover object-top" />
-                </button>
-              )}
-              {lines.map((ln) => {
-                const who = story.cast.find((c) => c.id === ln.who)
-                return (
-                  <button
-                    key={`${activeScene?.id ?? 's'}-${ln.who ?? 'narrator'}-${ln.say}`}
-                    type="button"
-                    disabled={!pickMode}
-                    onClick={() =>
-                      pickElement(
-                        t('v4.preview.editLinePrompt', {
-                          scene: activeScene?.name ?? '',
-                          line: ln.say.slice(0, 40),
-                        }),
-                      )
-                    }
-                    className={`rounded-md px-3 py-2 text-left text-caption leading-relaxed ${
-                      who ? 'bg-ink/80 text-cream' : 'bg-transparent text-cream/70 italic'
-                    } ${pickMode ? 'cursor-crosshair ring-1 ring-marquee/50' : ''}`}
-                  >
-                    {who && (
-                      <span className="mb-0.5 block text-micro font-semibold text-marquee">
-                        {who.name}
-                      </span>
-                    )}
-                    {ln.say}
-                  </button>
-                )
-              })}
-              {freeMessages.map((m) => (
-                <div
-                  key={m.id}
-                  className={`max-w-[85%] rounded-md px-3 py-2 text-caption ${
-                    m.who === 'user'
-                      ? 'self-end bg-marquee text-ink'
-                      : 'self-start bg-cream/[0.08] text-cream'
+                  onClick={() => setDevice('iphone')}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-tail px-2.5 py-1 text-micro font-medium ${
+                    device === 'iphone' ? 'bg-cream text-ink' : 'text-cream/65 hover:text-cream'
                   }`}
                 >
-                  {m.text}
-                </div>
-              ))}
-            </div>
-          ) : (
-            /* Mode: Drama (Full-screen VN) / Game-Stage */
-            <div className="relative z-10 flex flex-1 flex-col justify-end p-3">
-              {portraitUrl && (
+                  <IconSmartphone size={13} />
+                  iPhone 390×844
+                </button>
                 <button
                   type="button"
-                  disabled={!pickMode}
-                  onClick={() =>
-                    pickElement(t('v4.preview.editCastPrompt', { name: speakerCast?.name ?? '' }))
-                  }
-                  className={`mx-auto mb-2 max-h-[56%] w-auto ${pickMode ? 'cursor-crosshair rounded-md ring-2 ring-marquee/60' : ''}`}
+                  onClick={() => setDevice('desktop')}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-tail px-2.5 py-1 text-micro font-medium ${
+                    device === 'desktop' ? 'bg-cream text-ink' : 'text-cream/65 hover:text-cream'
+                  }`}
                 >
-                  <img
-                    src={portraitUrl}
-                    alt=""
-                    className="mx-auto max-h-56 object-contain drop-shadow-lg"
-                  />
+                  <IconMonitor size={13} />
+                  Desktop 1280×720
                 </button>
-              )}
-
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => {
-                  if (pickMode) {
-                    pickElement(
-                      t('v4.preview.editLinePrompt', {
-                        scene: activeScene?.name ?? '',
-                        line: currentLine?.say.slice(0, 40) ?? '',
-                      }),
-                    )
-                    return
-                  }
-                  if (lineIdx < lines.length - 1) setLineIdx((i) => i + 1)
-                }}
-                className={`w-full cursor-pointer rounded-md border border-cream/[0.12] bg-ink/88 p-3 text-left backdrop-blur-md transition-colors ${
-                  pickMode ? 'ring-1 ring-marquee' : 'hover:border-cream/25'
-                }`}
+                onClick={() => setResetSeq((n) => n + 1)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-cream/[0.08] px-3 py-1.5 text-caption text-cream hover:bg-cream/[0.14]"
               >
-                {currentLine?.who && speakerCast && (
-                  <span className="mb-1 block text-micro font-semibold text-marquee">
-                    {speakerCast.name}
-                  </span>
-                )}
-                <p className="text-caption leading-relaxed text-cream">
-                  {currentLine?.say || story.tagline || t('v4.preview.emptyLine')}
-                </p>
-                {lineIdx < lines.length - 1 && (
-                  <span className="mt-1.5 block text-right text-micro text-cream/45">
-                    {lineIdx + 1}/{lines.length} →
-                  </span>
-                )}
+                <IconRefresh size={13} />
+                {t('v4.preview.reset')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setExpanded(false)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-cream px-3 py-1.5 text-caption font-semibold text-ink hover:opacity-90"
+              >
+                <IconX size={14} />
+                {t('close')}
               </button>
             </div>
-          )}
-
-          {/* Choices or Soul Chat Input Footer */}
-          <div className="relative z-10 flex shrink-0 flex-col gap-1.5 border-t border-cream/[0.08] bg-ink/90 p-2.5 backdrop-blur-md">
-            {viewMode === 'chat-rp' ? (
-              <form
-                className="flex gap-1.5"
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  if (!chatReply.trim()) return
-                  const msg = chatReply.trim()
-                  setChatReply('')
-                  const ts = Date.now().toString(36)
-                  setFreeMessages((prev) => [
-                    ...prev,
-                    { id: `u-${ts}`, who: 'user', text: msg },
-                    {
-                      id: `a-${ts}`,
-                      who: 'ai',
-                      text: speakerCast?.about
-                        ? `${speakerCast.name}: ...`
-                        : t('v4.preview.sampleReply'),
-                    },
-                  ])
-                }}
-              >
-                <input
-                  value={chatReply}
-                  onChange={(e) => setChatReply(e.target.value)}
-                  placeholder={t('v4.preview.chatPlaceholder')}
-                  className="h-9 flex-1 rounded-sm bg-cream/[0.06] px-2.5 text-caption text-cream placeholder:text-cream/40 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="cursor-pointer rounded-sm bg-marquee px-3 text-caption font-semibold text-ink"
-                >
-                  →
-                </button>
-              </form>
-            ) : options.length > 0 ? (
-              options.slice(0, 3).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => handleChoice(opt.next, opt.change)}
-                  className="w-full cursor-pointer rounded-sm border border-cream/[0.12] bg-cream/[0.05] px-2.5 py-1.5 text-left text-caption text-cream transition-colors hover:border-marquee/60 hover:bg-cream/[0.1]"
-                >
-                  {opt.label}
-                </button>
-              ))
-            ) : activeScene?.after.kind === 'go' && activeScene.after.next !== 'finish' ? (
-              <button
-                type="button"
-                onClick={() =>
-                  handleChoice(activeScene.after.kind === 'go' ? activeScene.after.next : 'finish')
-                }
-                className="w-full cursor-pointer rounded-sm bg-marquee py-1.5 text-center text-caption font-semibold text-ink"
-              >
-                {t('v4.preview.nextScene')} →
-              </button>
-            ) : (
-              <span className="text-center text-micro text-cream/45">
-                {t('v4.preview.freeSandboxBadge')}
-              </span>
-            )}
           </div>
+          <ScaledDeviceViewport
+            device={device}
+            story={story}
+            focusSceneId={selectedSceneId || story.scenes[0]?.id}
+            pickMode={false}
+            resetSeq={resetSeq}
+            isDraggingPane={false}
+            padding={24}
+          />
         </div>
+      )}
+    </div>
+  )
+}
+
+function ScaledDeviceViewport({
+  device,
+  story,
+  focusSceneId,
+  pickMode,
+  resetSeq,
+  isDraggingPane,
+  padding = 16,
+  onPicked,
+}: {
+  device: DeviceMode
+  story: CreatedStory
+  focusSceneId?: string | undefined
+  pickMode: boolean
+  resetSeq: number
+  isDraggingPane: boolean
+  padding?: number
+  onPicked?: ((prompt: string) => void) | undefined
+}) {
+  const { t } = useTranslation('studio')
+  const hostRef = useRef<HTMLDivElement>(null)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const [iframeReady, setIframeReady] = useState(false)
+  const [scale, setScale] = useState(0.5)
+
+  const dims = DEVICE_DIMS[device]
+  // Outer bezel frame dimensions around the exact logical screen
+  const framePadX = device === 'iphone' ? 24 : 4
+  const framePadTop = device === 'iphone' ? 14 : 36
+  const framePadBottom = device === 'iphone' ? 14 : 4
+  const outerW = dims.w + framePadX
+  const outerH = dims.h + framePadTop + framePadBottom
+
+  useEffect(() => {
+    const el = hostRef.current
+    if (!el) return
+    const update = () => {
+      const availW = Math.max(180, el.clientWidth - padding * 2)
+      const availH = Math.max(200, el.clientHeight - padding * 2 - 24)
+      const nextScale = Math.min(1, availW / outerW, availH / outerH)
+      setScale(Math.max(0.2, Number(nextScale.toFixed(4))))
+    }
+    update()
+    const obs = new ResizeObserver(update)
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [outerW, outerH, padding])
+
+  const syncToIframe = useCallback(() => {
+    const win = iframeRef.current?.contentWindow
+    if (!win) return
+    win.postMessage(
+      {
+        type: 'ep:preview:sync',
+        story,
+        focusSceneId,
+        pickMode,
+        resetSeq,
+      },
+      window.location.origin,
+    )
+  }, [story, focusSceneId, pickMode, resetSeq])
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return
+      if (event.source !== iframeRef.current?.contentWindow) return
+      const data = event.data as { type?: string; prompt?: string } | null
+      if (data?.type === 'ep:preview:ready') {
+        setIframeReady(true)
+        syncToIframe()
+      } else if (data?.type === 'ep:preview:pick' && data.prompt) {
+        onPicked?.(data.prompt)
+      }
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [syncToIframe, onPicked])
+
+  useEffect(() => {
+    if (iframeReady) syncToIframe()
+  }, [iframeReady, syncToIframe])
+
+  const scaledW = Math.round(outerW * scale)
+  const scaledH = Math.round(outerH * scale)
+  const pct = Math.round(scale * 100)
+
+  return (
+    <div
+      ref={hostRef}
+      className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-ink p-3"
+    >
+      {/* Scaled Wrapper matching exact visual footprint */}
+      <div className="relative shrink-0" style={{ width: scaledW, height: scaledH }}>
+        <div
+          style={{
+            width: outerW,
+            height: outerH,
+            transform: `scale(${scale})`,
+            transformOrigin: 'top left',
+          }}
+          className={
+            device === 'iphone'
+              ? 'relative flex flex-col items-center rounded-frame border-4 border-cream/20 bg-ink-soft shadow-stage ring-1 ring-cream/10'
+              : 'relative flex flex-col overflow-hidden rounded-card border border-cream/20 bg-ink-soft shadow-stage'
+          }
+        >
+          {/* Authentic Hardware Chrome */}
+          {device === 'iphone' ? (
+            <>
+              {/* Subtle Side Buttons */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-28 -left-1.5 h-8 w-1 rounded-l-sm bg-cream/20"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-40 -left-1.5 h-12 w-1 rounded-l-sm bg-cream/20"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-36 -right-1.5 h-16 w-1 rounded-r-sm bg-cream/20"
+              />
+              {/* Inner iPhone Screen (Exact 390×844) */}
+              <div
+                style={{ width: dims.w, height: dims.h, marginTop: 10 }}
+                className="relative flex flex-col overflow-hidden rounded-panel bg-ink ring-1 ring-cream/10"
+              >
+                {/* Realistic iOS Status Bar + Dynamic Island (True 44px Safe Area) */}
+                <div className="flex h-11 shrink-0 items-center justify-between bg-ink px-6 text-micro font-semibold text-cream">
+                  <span className="tabular-nums">9:41</span>
+                  <span className="h-6 w-28 rounded-pill bg-ink-soft ring-1 ring-cream/15" />
+                  <span className="flex items-center gap-1.5">
+                    <svg
+                      aria-hidden="true"
+                      width="14"
+                      height="10"
+                      viewBox="0 0 14 10"
+                      fill="currentColor"
+                    >
+                      <rect x="0" y="6" width="2.2" height="4" rx="0.6" />
+                      <rect x="3.5" y="4" width="2.2" height="6" rx="0.6" />
+                      <rect x="7" y="2" width="2.2" height="8" rx="0.6" />
+                      <rect x="10.5" y="0" width="2.2" height="10" rx="0.6" />
+                    </svg>
+                    <svg aria-hidden="true" width="18" height="10" viewBox="0 0 18 10" fill="none">
+                      <rect
+                        x="0.7"
+                        y="1"
+                        width="14"
+                        height="8"
+                        rx="2"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                      />
+                      <rect x="2.2" y="2.5" width="10.5" height="5" rx="1" fill="currentColor" />
+                      <rect x="15.5" y="3.5" width="1.6" height="3" rx="0.5" fill="currentColor" />
+                    </svg>
+                  </span>
+                </div>
+
+                <iframe
+                  ref={iframeRef}
+                  title={DEVICE_DIMS.iphone.label}
+                  src="/studio-preview"
+                  style={{ width: dims.w, height: dims.h - 44 }}
+                  className={`block border-0 bg-ink ${isDraggingPane ? 'pointer-events-none' : ''}`}
+                />
+
+                {/* iOS Home Indicator */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-1.5 z-40 flex justify-center">
+                  <span className="h-1 w-32 rounded-pill bg-cream/65" />
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Realistic macOS Browser Bar */}
+              <div className="flex h-9 shrink-0 items-center justify-between border-b border-cream/[0.08] bg-ink-soft px-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-pill bg-onair/70" />
+                  <span className="size-2.5 rounded-pill bg-marquee/70" />
+                  <span className="size-2.5 rounded-pill bg-saved/70" />
+                </div>
+                <span className="rounded-sm bg-ink/80 px-4 py-0.5 font-mono text-micro text-cream/55">
+                  excuse-podium / preview (1280×720)
+                </span>
+                <span className="w-10" />
+              </div>
+              <iframe
+                ref={iframeRef}
+                title={DEVICE_DIMS.desktop.label}
+                src="/studio-preview"
+                style={{ width: dims.w, height: dims.h }}
+                className={`block border-0 bg-ink ${isDraggingPane ? 'pointer-events-none' : ''}`}
+              />
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Live Scale & True-1:1 Indicator Footer */}
+      <div className="mt-2 flex shrink-0 items-center gap-2 text-micro text-cream/45 tabular-nums">
+        <span>{dims.label}</span>
+        <span>·</span>
+        <span>{pct}%</span>
+        <span>·</span>
+        <span>{t('v4.preview.freeSandboxBadge')}</span>
       </div>
     </div>
   )

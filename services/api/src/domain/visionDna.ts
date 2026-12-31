@@ -2,7 +2,11 @@ import { VisualDna } from '@ep/contracts'
 import type { Pool } from 'pg'
 import { z } from 'zod'
 
-const VISION_MODEL = 'google/gemini-3.8-flash'
+const VISION_MODELS = [
+  'google/gemini-2.5-flash',
+  'openai/gpt-4o-mini',
+  'google/gemini-3.8-flash',
+] as const
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 
 const VisionOutput = z.object({
@@ -76,41 +80,43 @@ export async function analyzeReferenceImage({
     sourceSha256: sha256,
   }
   let safetyVerdict: 'safe' | 'adult' | 'blocked' = 'safe'
+  let analyzedByVision = false
 
   if (apiKey) {
     const dataUrl = `data:image/webp;base64,${Buffer.from(bytes).toString('base64')}`
-    const res = await fetchFn(OPENROUTER_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://excuse-podium.app',
-        'X-Title': 'Excuse Podium Vision DNA',
-      },
-      body: JSON.stringify({
-        model: VISION_MODEL,
-        temperature: 0.2,
-        max_tokens: 400,
-        provider: { data_collection: 'deny' },
-        messages: [
-          {
-            role: 'system',
-            content:
-              'You are a visual art director analyzing a creator-uploaded reference image for an interactive fiction platform. Output STRICT JSON only with keys: artStyle (<=110 chars), lighting (<=75 chars), palette (3-5 hex #RRGGBB strings), atmosphere (<=95 chars), characterNotes (optional <=220 chars describing hair/eyes/outfit if a character is shown, never real celebrity names), safetyVerdict ("safe", "adult", or "blocked" if CSAM/gore/illegal).',
-          },
-          {
-            role: 'user',
-            content: [
-              { type: 'text', text: 'Analyze this reference image and output JSON only.' },
-              { type: 'image_url', image_url: { url: dataUrl } },
-            ],
-          },
-        ],
-      }),
-      signal: AbortSignal.timeout(18_000),
-    }).catch(() => null)
+    for (const model of VISION_MODELS) {
+      const res = await fetchFn(OPENROUTER_URL, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://excuse-podium.app',
+          'X-Title': 'Excuse Podium Vision DNA',
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.2,
+          max_tokens: 400,
+          provider: { data_collection: 'deny' },
+          messages: [
+            {
+              role: 'system',
+              content:
+                'You are a visual art director analyzing a creator-uploaded reference image for an interactive fiction platform. Output STRICT JSON only with keys: artStyle (<=110 chars), lighting (<=75 chars), palette (3-5 hex #RRGGBB strings), atmosphere (<=95 chars), characterNotes (optional <=220 chars describing hair/eyes/outfit if a character is shown, never real celebrity names), safetyVerdict ("safe", "adult", or "blocked" if CSAM/gore/illegal).',
+            },
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: 'Analyze this reference image and output JSON only.' },
+                { type: 'image_url', image_url: { url: dataUrl } },
+              ],
+            },
+          ],
+        }),
+        signal: AbortSignal.timeout(18_000),
+      }).catch(() => null)
 
-    if (res?.ok) {
+      if (!res?.ok) continue
       const body = (await res.json().catch(() => null)) as {
         choices?: Array<{ message?: { content?: string } }>
       } | null
@@ -126,11 +132,13 @@ export async function analyzeReferenceImage({
           ...(parsed.data.characterNotes ? { characterNotes: parsed.data.characterNotes } : {}),
           sourceSha256: sha256,
         })
+        analyzedByVision = true
+        break
       }
     }
   }
 
-  if (pool) {
+  if (pool && analyzedByVision) {
     await pool
       .query(
         `INSERT INTO vision_dna_cache(sha256, visual_dna, safety_verdict)

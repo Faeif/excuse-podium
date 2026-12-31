@@ -62,6 +62,10 @@ const HandleProfilePage = lazyPage(
   'HandleProfilePage',
   () => import('../pages/ProfileRedirectPage.tsx'),
 )
+const StudioPreviewSandboxPage = lazyPage(
+  'StudioPreviewSandboxPage',
+  () => import('../pages/StudioPreviewSandboxPage.tsx'),
+)
 
 const StagePreview = import.meta.env.DEV
   ? lazyPage('StagePreview', () => import('../stage/StagePreview.tsx'))
@@ -121,6 +125,7 @@ export function AppRouter() {
               <Redirect to="/?genre=friends" replace />
             </Route>
             {StagePreview && <Route path="/preview" component={StagePreview} />}
+            <Route path="/studio-preview" component={StudioPreviewSandboxPage} />
             <Route path="/login" component={LoginPage} />
             <Route path="/onboarding" component={OnboardingPage} />
             <Route path="/events" component={EventsPage} />

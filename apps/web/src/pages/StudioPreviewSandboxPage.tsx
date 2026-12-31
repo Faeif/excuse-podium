@@ -1,0 +1,229 @@
+import type { CreatedStory } from '@ep/contracts'
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
+import { SoloEnding } from '../features/solo/SoloEnding.tsx'
+import { StoryTeller } from '../features/solo/StoryTeller.tsx'
+import {
+  advancePreviewChoice,
+  buildLocalPreviewTurn,
+  initialPreviewState,
+  type LocalPreviewState,
+} from '../features/studio/previewRuntime.ts'
+
+interface PreviewSyncPayload {
+  type: 'ep:preview:sync'
+  story: CreatedStory
+  focusSceneId?: string | undefined
+  pickMode?: boolean | undefined
+  resetSeq?: number | undefined
+}
+
+/**
+ * Chromeless 1:1 WYSIWYG Player Sandbox mounted inside the Studio's pixel-locked
+ * iPhone (390x844) and Desktop (1280x720) device preview iframes.
+ * Renders the EXACT published `StoryTeller` + `SoloAnswer` + `SoloEnding` components
+ * so @media queries, typography, HUD, stage art, and choices match live published play 100%.
+ */
+export function StudioPreviewSandboxPage() {
+  const { t } = useTranslation('studio')
+  const [story, setStory] = useState<CreatedStory | null>(null)
+  const [focusSceneId, setFocusSceneId] = useState<string | undefined>(undefined)
+  const [pickMode, setPickMode] = useState(false)
+  const [resetSeq, setResetSeq] = useState(0)
+  const [sim, setSim] = useState<LocalPreviewState | null>(null)
+  const [beat, setBeat] = useState(0)
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return
+      const data = event.data as PreviewSyncPayload | null
+      if (data?.type !== 'ep:preview:sync' || !data.story) return
+      setStory(data.story)
+      setPickMode(Boolean(data.pickMode))
+      setFocusSceneId((prevFocus) => {
+        if (data.focusSceneId && data.focusSceneId !== prevFocus) {
+          setSim(initialPreviewState(data.story, data.focusSceneId))
+          setBeat(0)
+        }
+        return data.focusSceneId
+      })
+      if (typeof data.resetSeq === 'number') {
+        setResetSeq((prevSeq) => {
+          if (data.resetSeq !== prevSeq) {
+            setSim(initialPreviewState(data.story, data.focusSceneId))
+            setBeat(0)
+          }
+          return data.resetSeq ?? prevSeq
+        })
+      }
+      setSim((prev) => prev ?? initialPreviewState(data.story, data.focusSceneId))
+    }
+    window.addEventListener('message', onMessage)
+    window.parent?.postMessage({ type: 'ep:preview:ready' }, window.location.origin)
+    return () => window.removeEventListener('message', onMessage)
+  }, [])
+
+  const activeSim = useMemo(() => {
+    if (!story) return null
+    if (!sim) return initialPreviewState(story, focusSceneId)
+    if (!sim.endingId && !story.scenes.some((s) => s.id === sim.sceneId)) {
+      return initialPreviewState(story, focusSceneId)
+    }
+    return sim
+  }, [story, sim, focusSceneId])
+
+  const turn = useMemo(() => {
+    if (!story || !activeSim) return null
+    return buildLocalPreviewTurn(story, activeSim, t('v4.preview.emptyLine'))
+  }, [story, activeSim, t])
+
+  const clampedBeat = turn ? Math.min(beat, Math.max(0, turn.beats.length - 1)) : 0
+
+  const sendPick = (prompt: string) => {
+    window.parent?.postMessage({ type: 'ep:preview:pick', prompt }, window.location.origin)
+  }
+
+  if (!story || !turn || !activeSim) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-ink p-6 text-center font-sans text-caption text-cream/55">
+        {t('v4.preview.emptyLine')}
+      </div>
+    )
+  }
+
+  const currentBeat = turn.beats[clampedBeat]
+  const currentSceneName = currentBeat?.place.name ?? story.title
+  const currentCastName =
+    turn.cast.find((c) => c.id === currentBeat?.who)?.name ?? turn.cast[0]?.name ?? ''
+
+  const restart = () => {
+    setSim(initialPreviewState(story, focusSceneId))
+    setBeat(0)
+  }
+
+  return (
+    <div key={resetSeq} className="relative min-h-dvh w-full bg-ink">
+      <StoryTeller
+        turn={turn}
+        beat={clampedBeat}
+        past={[]}
+        onReadTo={(nextBeat) => {
+          if (nextBeat >= turn.beats.length) {
+            if (turn.next.kind === 'ending') {
+              setBeat(turn.beats.length)
+            }
+            return
+          }
+          setBeat(nextBeat)
+        }}
+        verdict={null}
+        ending={
+          turn.next.kind === 'ending' && (
+            <SoloEnding
+              storyId="preview"
+              storyTitle={turn.title}
+              backdrop={currentBeat?.place.backdrop}
+              home="/create"
+              isDraft
+              ending={turn.next}
+              isNew={false}
+              onRestart={restart}
+              cast={turn.cast}
+            />
+          )
+        }
+      >
+        {(voice) =>
+          turn.next.kind === 'answer' && turn.next.options.length > 0 ? (
+            <SoloAnswer
+              meters={turn.meters}
+              near={[]}
+              whispering={{
+                storyId: 'preview',
+                turn,
+                onPact: () => undefined,
+                onVoice: () => undefined,
+              }}
+              key={`${activeSim.sceneId}-${activeSim.step}`}
+              story={{ id: 'preview' }}
+              answer={turn.next}
+              sending={false}
+              handsFree={false}
+              onListening={() => undefined}
+              shown={undefined}
+              onShow={() => undefined}
+              onSearch={() => undefined}
+              canSearch={false}
+              onDeal={() => undefined}
+              onMap={() => undefined}
+              evidence={[]}
+              widgets={turn.widgets}
+              onPick={(optionIndex) => {
+                voice.hush()
+                setSim((prev) =>
+                  advancePreviewChoice(
+                    story,
+                    prev ?? initialPreviewState(story, focusSceneId),
+                    optionIndex,
+                  ),
+                )
+                setBeat(0)
+              }}
+              onInput={() => undefined}
+              onSlider={() => undefined}
+              onEvidence={() => undefined}
+              onMinigame={() => undefined}
+              onSay={() => undefined}
+            />
+          ) : null
+        }
+      </StoryTeller>
+
+      {/* Point-and-Edit Overlay: click backdrop, character, or dialogue to instruct AI Co-Director */}
+      {pickMode && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-between bg-ink/25 p-4 backdrop-blur-[1px]">
+          <div className="flex justify-center">
+            <span className="rounded-pill bg-marquee px-3 py-1 text-micro font-semibold text-ink shadow-float">
+              {t('v4.preview.pointEditHint')}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <button
+              type="button"
+              onClick={() =>
+                sendPick(t('v4.preview.editBackdropPrompt', { scene: currentSceneName }))
+              }
+              className="cursor-pointer rounded-card border border-marquee/70 bg-ink/85 p-3 text-left text-caption font-medium text-cream shadow-float hover:bg-marquee hover:text-ink"
+            >
+              {t('v4.preview.pickBackdrop')} · {currentSceneName}
+            </button>
+            {currentCastName && (
+              <button
+                type="button"
+                onClick={() => sendPick(t('v4.preview.editCastPrompt', { name: currentCastName }))}
+                className="cursor-pointer rounded-card border border-marquee/70 bg-ink/85 p-3 text-left text-caption font-medium text-cream shadow-float hover:bg-marquee hover:text-ink"
+              >
+                {t('v4.preview.pickCast')} · {currentCastName}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() =>
+                sendPick(
+                  t('v4.preview.editLinePrompt', {
+                    scene: currentSceneName,
+                    line: (currentBeat?.say ?? '').slice(0, 48),
+                  }),
+                )
+              }
+              className="cursor-pointer rounded-card border border-marquee/70 bg-ink/85 p-3 text-left text-caption font-medium text-cream shadow-float hover:bg-marquee hover:text-ink"
+            >
+              {t('v4.preview.pickDialogue')}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

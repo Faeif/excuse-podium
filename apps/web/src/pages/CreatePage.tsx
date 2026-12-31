@@ -1,5 +1,6 @@
 import { assetUrl, hasAsset } from '@ep/assets'
 import {
+  ADDON_COINS,
   BUILD_PACKAGES,
   type BuildPackageId,
   type DisplayViewMode,
@@ -8,7 +9,7 @@ import {
   type VisualDna,
 } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
-import { type ClipboardEvent, useRef, useState } from 'react'
+import { type ClipboardEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Redirect, useLocation, useSearch } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
@@ -31,7 +32,52 @@ import {
   IconPlus,
   IconSparkles,
   IconUpload,
+  IconX,
 } from '../ui/StudioIcons.tsx'
+
+const CREATE_DRAFT_KEY = 'ep:create-hub:draft:v1'
+const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000
+
+interface SavedCreateDraft {
+  kind: 'episode' | 'soul'
+  buildMode: 'instant' | 'plan'
+  genre: string
+  audience: 'female' | 'male' | 'all'
+  viewMode: DisplayViewMode
+  stylePreset: StylePresetId
+  packageId: BuildPackageId
+  prompt: string
+  extraCast: number
+  extraCgs: number
+  refs: Array<{ assetId: string; url: string }>
+  visualDna: VisualDna | null
+  importText: string
+  importPrologue: string
+  updatedAt: number
+}
+
+function loadSavedCreateDraft(): Partial<SavedCreateDraft> {
+  try {
+    const raw = window.localStorage.getItem(CREATE_DRAFT_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as Partial<SavedCreateDraft>
+    if (typeof parsed.updatedAt === 'number' && Date.now() - parsed.updatedAt > DRAFT_TTL_MS) {
+      window.localStorage.removeItem(CREATE_DRAFT_KEY)
+      return {}
+    }
+    return parsed
+  } catch {
+    return {}
+  }
+}
+
+function clearSavedCreateDraft(): void {
+  try {
+    window.localStorage.removeItem(CREATE_DRAFT_KEY)
+  } catch {
+    // ignore storage errors
+  }
+}
 
 const GENRE_PILLS = [
   'romance',
@@ -69,31 +115,102 @@ export function CreatePage() {
   const locale = normalizeLocale(i18n.language)
 
   const remixOf = new URLSearchParams(search).get('remixOf')
+  const [initialDraft] = useState<Partial<SavedCreateDraft>>(() => loadSavedCreateDraft())
 
-  const [kind, setKind] = useState<'episode' | 'soul'>('episode')
-  const [buildMode, setBuildMode] = useState<'instant' | 'plan'>('instant')
+  const [kind, setKind] = useState<'episode' | 'soul'>(initialDraft.kind ?? 'episode')
+  const [buildMode, setBuildMode] = useState<'instant' | 'plan'>(
+    initialDraft.buildMode ?? 'instant',
+  )
   const [mobileStep, setMobileStep] = useState<1 | 2>(1)
-  const [genre, setGenre] = useState<string>('romance')
-  const [audience, setAudience] = useState<'female' | 'male' | 'all'>('all')
-  const [viewMode, setViewMode] = useState<DisplayViewMode>('drama')
-  const [stylePreset, setStylePreset] = useState<StylePresetId>('webtoon-sharp')
-  const [packageId, setPackageId] = useState<BuildPackageId>('quick-2d')
-  const [prompt, setPrompt] = useState('')
-  const [extraCast, setExtraCast] = useState(0)
-  const [extraCgs, setExtraCgs] = useState(0)
+  const [genre, setGenre] = useState<string>(initialDraft.genre ?? 'romance')
+  const [audience, setAudience] = useState<'female' | 'male' | 'all'>(
+    initialDraft.audience ?? 'all',
+  )
+  const [viewMode, setViewMode] = useState<DisplayViewMode>(initialDraft.viewMode ?? 'drama')
+  const [stylePreset, setStylePreset] = useState<StylePresetId>(
+    initialDraft.stylePreset ?? 'webtoon-sharp',
+  )
+  const [packageId, setPackageId] = useState<BuildPackageId>(initialDraft.packageId ?? 'quick-2d')
+  const [prompt, setPrompt] = useState(initialDraft.prompt ?? '')
+  const [extraCast, setExtraCast] = useState(initialDraft.extraCast ?? 0)
+  const [extraCgs, setExtraCgs] = useState(initialDraft.extraCgs ?? 0)
 
-  const [refs, setRefs] = useState<Array<{ assetId: string; url: string }>>([])
-  const [visualDna, setVisualDna] = useState<VisualDna | null>(null)
+  const [refs, setRefs] = useState<Array<{ assetId: string; url: string; localUrl?: string }>>(
+    initialDraft.refs ?? [],
+  )
+  const [visualDna, setVisualDna] = useState<VisualDna | null>(initialDraft.visualDna ?? null)
   const [analyzingRef, setAnalyzingRef] = useState(false)
 
   const [showImport, setShowImport] = useState(false)
-  const [importText, setImportText] = useState('')
-  const [importPrologue, setImportPrologue] = useState('')
+  const [importText, setImportText] = useState(initialDraft.importText ?? '')
+  const [importPrologue, setImportPrologue] = useState(initialDraft.importPrologue ?? '')
 
   const [bottomTab, setBottomTab] = useState<'mine' | 'reference'>('mine')
   const [submitting, setSubmitting] = useState(false)
   const [errMsg, setErrMsg] = useState<string | null>(null)
   const refInput = useRef<HTMLInputElement>(null)
+
+  // Zero-loss client-side draft persistence across route navigation, tab switches, and reloads
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const hasContent =
+          prompt.trim().length > 0 || refs.length > 0 || importText.trim().length > 0
+        if (!hasContent) {
+          window.localStorage.removeItem(CREATE_DRAFT_KEY)
+          return
+        }
+        const payload: SavedCreateDraft = {
+          kind,
+          buildMode,
+          genre,
+          audience,
+          viewMode,
+          stylePreset,
+          packageId,
+          prompt,
+          extraCast,
+          extraCgs,
+          refs: refs.map(({ assetId, url }) => ({ assetId, url })),
+          visualDna,
+          importText,
+          importPrologue,
+          updatedAt: Date.now(),
+        }
+        window.localStorage.setItem(CREATE_DRAFT_KEY, JSON.stringify(payload))
+      } catch {
+        // ignore storage quota errors
+      }
+    }, 200)
+    return () => window.clearTimeout(timer)
+  }, [
+    kind,
+    buildMode,
+    genre,
+    audience,
+    viewMode,
+    stylePreset,
+    packageId,
+    prompt,
+    extraCast,
+    extraCgs,
+    refs,
+    visualDna,
+    importText,
+    importPrologue,
+  ])
+
+  const resetDraft = () => {
+    clearSavedCreateDraft()
+    setPrompt('')
+    setRefs([])
+    setVisualDna(null)
+    setExtraCast(0)
+    setExtraCgs(0)
+    setImportText('')
+    setImportPrologue('')
+    setErrMsg(null)
+  }
 
   const quotedCoins = quoteBuildCoins({
     packageId,
@@ -113,15 +230,20 @@ export function CreatePage() {
       navigate(loginPath('/create'))
       return
     }
+    const localUrl = URL.createObjectURL(file)
     setAnalyzingRef(true)
     setErrMsg(null)
     try {
       const analyzed = await analyzeReferenceFile(file)
-      setRefs((prev) => [...prev.slice(-3), { assetId: analyzed.assetId, url: analyzed.url }])
+      setRefs((prev) => [
+        ...prev.filter((x) => x.assetId !== analyzed.assetId).slice(-3),
+        { assetId: analyzed.assetId, url: analyzed.url, localUrl },
+      ])
       setVisualDna(analyzed.visualDna)
       setStylePreset('custom-ref')
       if (packageId === 'quick-2d') setPackageId('custom-ref')
     } catch {
+      URL.revokeObjectURL(localUrl)
       setErrMsg(t('v4.launcher.refError'))
     } finally {
       setAnalyzingRef(false)
@@ -186,6 +308,7 @@ export function CreatePage() {
         )
         return
       }
+      clearSavedCreateDraft()
       navigate(`/create/${res.job.storyId}?job=${encodeURIComponent(res.job.id)}`)
     } finally {
       setSubmitting(false)
@@ -223,6 +346,7 @@ export function CreatePage() {
         setErrMsg(t('v4.launcher.startFailed'))
         return
       }
+      clearSavedCreateDraft()
       navigate(`/create/${res.job.storyId}?job=${encodeURIComponent(res.job.id)}`)
     } finally {
       setSubmitting(false)
@@ -428,6 +552,15 @@ export function CreatePage() {
                   <FieldHelpTip text={t('v4.launcher.promptHelp')} />
                 </span>
                 <div className="flex items-center gap-2">
+                  {(prompt.trim().length > 0 || refs.length > 0) && (
+                    <button
+                      type="button"
+                      onClick={resetDraft}
+                      className="cursor-pointer rounded-pill bg-cream/[0.04] px-2.5 py-1 text-micro text-cream/55 hover:bg-cream/[0.1] hover:text-cream"
+                    >
+                      {t('v4.launcher.resetDraft')}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => refInput.current?.click()}
@@ -452,26 +585,42 @@ export function CreatePage() {
                 onChange={(e) => void handleUploadRef(e.target.files?.[0])}
                 className="hidden"
               />
-              <textarea
-                rows={3}
-                value={prompt}
-                maxLength={1250}
-                onPaste={handlePaste}
-                onChange={(e) => setPrompt(e.target.value)}
-                placeholder={t('v4.launcher.promptPlaceholder')}
-                className="w-full rounded-md bg-ink/85 p-3.5 text-body leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
-              />
+              <div className="relative">
+                <textarea
+                  rows={5}
+                  value={prompt}
+                  maxLength={2500}
+                  onPaste={handlePaste}
+                  onChange={(e) => setPrompt(e.target.value)}
+                  placeholder={t('v4.launcher.promptPlaceholder')}
+                  className="w-full rounded-md bg-ink/85 p-3.5 pb-7 text-body leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
+                />
+                <span className="pointer-events-none absolute right-3 bottom-2 font-mono text-micro text-cream/40 tabular-nums">
+                  {prompt.length} / 2,500
+                </span>
+              </div>
 
-              {/* Extracted VisualDNA Preview Strip */}
+              {/* Extracted VisualDNA & Instant Preview Strip */}
               {(refs.length > 0 || visualDna) && (
-                <div className="flex flex-wrap items-center gap-3 rounded-md bg-ink/70 p-2.5">
+                <div className="flex flex-wrap items-center gap-3 rounded-md border border-cream/[0.08] bg-ink/70 p-2.5">
                   {refs.map((r) => (
-                    <img
-                      key={r.assetId}
-                      src={r.url}
-                      alt=""
-                      className="size-12 rounded-sm object-cover ring-1 ring-marquee/60"
-                    />
+                    <div key={r.assetId} className="group relative size-14 shrink-0">
+                      <img
+                        src={r.localUrl ?? r.url}
+                        alt=""
+                        className="size-full rounded-sm object-cover object-top ring-1 ring-marquee/60"
+                      />
+                      <button
+                        type="button"
+                        aria-label={t('close')}
+                        onClick={() =>
+                          setRefs((prev) => prev.filter((item) => item.assetId !== r.assetId))
+                        }
+                        className="absolute -top-1.5 -right-1.5 flex size-4 cursor-pointer items-center justify-center rounded-pill bg-ink text-cream ring-1 ring-cream/30 hover:bg-onair"
+                      >
+                        <IconX size={10} />
+                      </button>
+                    </div>
                   ))}
                   {visualDna && (
                     <div className="min-w-0 flex-1">
@@ -569,9 +718,50 @@ export function CreatePage() {
               </div>
             </div>
 
-            {/* Package Tier & Transparent Dynamic Quote */}
+            {/* Frontia/Purist-Style Portrait Reference Upload Card (shown prominently for Cinematic Real or Custom Ref) */}
+            {(stylePreset === 'cinematic-real' ||
+              stylePreset === 'custom-ref' ||
+              packageId === 'custom-ref') && (
+              <div className="flex flex-col gap-2 rounded-md border border-cream/[0.08] bg-ink/70 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-caption font-medium text-cream">
+                      {t('v4.launcher.refCardTitle')}
+                    </p>
+                    <p className="text-micro text-cream/55">{t('v4.launcher.refCardHint')}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {refs.map((r) => (
+                    <div
+                      key={r.assetId}
+                      className="relative aspect-[3/4] w-20 overflow-hidden rounded-md ring-1 ring-marquee/60"
+                    >
+                      <img
+                        src={r.localUrl ?? r.url}
+                        alt=""
+                        className="size-full object-cover object-top"
+                      />
+                    </div>
+                  ))}
+                  {refs.length < 4 && (
+                    <button
+                      type="button"
+                      disabled={analyzingRef}
+                      onClick={() => refInput.current?.click()}
+                      className="flex aspect-[3/4] w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed border-cream/25 bg-cream/[0.03] text-micro text-cream/65 transition-colors hover:border-marquee hover:text-cream"
+                    >
+                      <IconPlus size={16} />
+                      <span>{analyzingRef ? '...' : t('v4.launcher.uploadRef')}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Package Tier & Transparent Dynamic Quote with Explicit Included Breakdown */}
             {buildMode === 'instant' && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-ink/70 p-3">
+              <div className="flex flex-col gap-3 rounded-md bg-ink/70 p-3.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(['procedural', 'quick-2d', 'custom-ref', 'epic-saga'] as const).map((pkg) => (
                     <button
@@ -588,35 +778,56 @@ export function CreatePage() {
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center gap-3 text-micro text-cream/65">
-                  <label className="flex items-center gap-1.5">
-                    <span>{t('v4.launcher.extraCast')}</span>
-                    <select
-                      value={extraCast}
-                      onChange={(e) => setExtraCast(Number(e.target.value))}
-                      className="rounded-sm bg-cream/[0.08] px-1.5 py-0.5 text-cream"
-                    >
-                      {[0, 1, 2, 3].map((n) => (
-                        <option key={n} value={n} className="bg-ink">
-                          +{n}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="flex items-center gap-1.5">
-                    <span>{t('v4.launcher.extraCg')}</span>
-                    <select
-                      value={extraCgs}
-                      onChange={(e) => setExtraCgs(Number(e.target.value))}
-                      className="rounded-sm bg-cream/[0.08] px-1.5 py-0.5 text-cream"
-                    >
-                      {[0, 1, 2, 3].map((n) => (
-                        <option key={n} value={n} className="bg-ink">
-                          +{n}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+
+                {/* Crystal-clear summary of what is ALREADY included in this package */}
+                <p className="text-caption text-cream/85">
+                  {t('v4.launcher.packageIncludes', {
+                    nodes: BUILD_PACKAGES[packageId].targetNodes,
+                    cast: BUILD_PACKAGES[packageId].includedCast + extraCast,
+                    cgs: BUILD_PACKAGES[packageId].includedCgs + extraCgs,
+                  })}
+                </p>
+
+                {/* Clearly labeled OPTIONAL extras beyond what the package already includes */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream/[0.07] pt-2.5 text-micro text-cream/60">
+                  <span className="inline-flex items-center gap-1">
+                    {t('v4.launcher.optionalAddons')}
+                    <FieldHelpTip text={t('v4.launcher.addonsHelp')} />
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="flex items-center gap-1.5">
+                      <span>
+                        {t('v4.launcher.extraCast')} (+{ADDON_COINS.extraCast})
+                      </span>
+                      <select
+                        value={extraCast}
+                        onChange={(e) => setExtraCast(Number(e.target.value))}
+                        className="rounded-sm bg-cream/[0.08] px-2 py-0.5 text-cream"
+                      >
+                        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+                          <option key={n} value={n} className="bg-ink">
+                            +{n}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="flex items-center gap-1.5">
+                      <span>
+                        {t('v4.launcher.extraCg')} (+{ADDON_COINS.extraCg})
+                      </span>
+                      <select
+                        value={extraCgs}
+                        onChange={(e) => setExtraCgs(Number(e.target.value))}
+                        className="rounded-sm bg-cream/[0.08] px-2 py-0.5 text-cream"
+                      >
+                        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+                          <option key={n} value={n} className="bg-ink">
+                            +{n}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
                 </div>
               </div>
             )}

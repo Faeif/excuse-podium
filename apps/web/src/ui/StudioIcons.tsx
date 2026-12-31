@@ -294,3 +294,37 @@ export function IconPanelRight({ size = 16, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function IconExpand({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </svg>
+  )
+}
+
+export function IconX({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M18 6L6 18M6 6l12 12" />
+    </svg>
+  )
+}
+
+export function IconSmartphone({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+      <path d="M10.5 18.5h3" />
+    </svg>
+  )
+}
+
+export function IconMonitor({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <rect x="2.5" y="4" width="19" height="13" rx="2" />
+      <path d="M8.5 20.5h7M12 17v3.5" />
+    </svg>
+  )
+}

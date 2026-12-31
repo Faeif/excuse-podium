@@ -42,7 +42,8 @@ export function hasShellNav(location: string): boolean {
     location === '/party' ||
     location === '/connect' ||
     location === '/swipe' ||
-    location === '/preview'
+    location === '/preview' ||
+    location === '/studio-preview'
   ) {
     return false
   }
@@ -109,6 +110,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       location === '/onboarding' ||
       location === '/login' ||
       location === '/connect' ||
+      location === '/studio-preview' ||
       location === '/terms' ||
       location === '/community-guidelines' ||
       location.startsWith('/privacy') ||

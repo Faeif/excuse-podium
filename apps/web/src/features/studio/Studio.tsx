@@ -3,7 +3,7 @@ import {
   findStoryProblems,
   type StoryBuildJobSnapshot,
 } from '@ep/contracts'
-import { type CSSProperties, useCallback, useEffect, useMemo, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
 import { Button } from '../../ui/Button.tsx'
@@ -113,6 +113,23 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   )
   const [showAiRail, setShowAiRail] = useState(Boolean(idea) || query.get('mode') === 'plan')
   const [showPreview, setShowPreview] = useState(true)
+  const [aiWidth, setAiWidth] = useState<number>(() => {
+    try {
+      const saved = Number(window.localStorage.getItem('ep:studio:aiWidth'))
+      return Number.isFinite(saved) && saved >= 260 && saved <= 540 ? saved : 340
+    } catch {
+      return 340
+    }
+  })
+  const [previewWidth, setPreviewWidth] = useState<number>(() => {
+    try {
+      const saved = Number(window.localStorage.getItem('ep:studio:previewWidth'))
+      return Number.isFinite(saved) && saved >= 300 && saved <= 780 ? saved : 420
+    } catch {
+      return 420
+    }
+  })
+  const [draggingPane, setDraggingPane] = useState<'ai' | 'preview' | null>(null)
   const [mobilePane, setMobilePane] = useState<'ai' | 'flow' | 'media' | 'preview'>(
     idea ? 'ai' : 'flow',
   )
@@ -535,26 +552,49 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             </section>
           </main>
         ) : (
-          /* Unified v4.2 Split Workspace: Left AI Co-Director | Center Active Tab | Right Persistent Live Preview */
+          /* Unified v4.2 Split Workspace: Resizable Left AI | Center Active Tab | Resizable Right 1:1 Device Preview */
           <main className="flex min-h-0 flex-1 flex-col lg:flex-row">
-            {/* Collapsible Left AI Co-Director Rail */}
+            {/* Collapsible & Resizable Left AI Co-Director Rail */}
             {offer && (showAiRail || mobilePane === 'ai') && (
-              <aside
-                className={`flex min-h-0 flex-col border-r border-cream/[0.08] bg-ink p-3 lg:w-[370px] lg:shrink-0 ${
-                  mobilePane === 'ai' ? 'flex-1 lg:flex-none' : 'hidden lg:flex'
-                }`}
-              >
-                <StudioChat
-                  chat={chat}
-                  offer={offer}
-                  signIn={signedIn ? null : loginPath('/create/new')}
-                  onPlay={() => setShowPreview(true)}
-                  onPublishNow={() => {
-                    setPrimaryTab('settings')
-                    setMobilePane('flow')
+              <>
+                <aside
+                  style={{ '--ai-w': `${aiWidth}px` } as CSSProperties}
+                  className={`flex min-h-0 flex-col border-r border-cream/[0.08] bg-ink p-3 lg:w-[var(--ai-w)] lg:shrink-0 ${
+                    mobilePane === 'ai' ? 'flex-1 lg:flex-none' : 'hidden lg:flex'
+                  }`}
+                >
+                  <StudioChat
+                    chat={chat}
+                    offer={offer}
+                    signIn={signedIn ? null : loginPath('/create/new')}
+                    onPlay={() => setShowPreview(true)}
+                    onPublishNow={() => {
+                      setPrimaryTab('settings')
+                      setMobilePane('flow')
+                    }}
+                  />
+                </aside>
+                <PaneDragDivider
+                  label={t('v4.bar.resizeAi')}
+                  side="left"
+                  onDragState={(active) => setDraggingPane(active ? 'ai' : null)}
+                  onDelta={(dx) => {
+                    setAiWidth((w) => {
+                      const next = Math.max(260, Math.min(540, Math.round(w + dx)))
+                      try {
+                        window.localStorage.setItem('ep:studio:aiWidth', String(next))
+                      } catch {}
+                      return next
+                    })
+                  }}
+                  onReset={() => {
+                    setAiWidth(340)
+                    try {
+                      window.localStorage.removeItem('ep:studio:aiWidth')
+                    } catch {}
                   }}
                 />
-              </aside>
+              </>
             )}
 
             {/* Center Workspace (3 Zero-Overlap Tabs) */}
@@ -592,19 +632,43 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
               )}
             </section>
 
-            {/* Persistent Dockable Right Live Playable Preview */}
+            {/* Persistent Dockable & Resizable Right 1:1 WYSIWYG Preview */}
             {(showPreview || mobilePane === 'preview') && (
-              <aside
-                className={`min-h-0 border-l border-cream/[0.08] lg:w-[360px] lg:shrink-0 xl:w-[400px] ${
-                  mobilePane === 'preview' ? 'flex-1 lg:flex-none' : 'hidden lg:block'
-                }`}
-              >
-                <LivePlayPreview
-                  story={story}
-                  focusSceneId={selectedNodeId}
-                  onPickTarget={askAi ?? undefined}
+              <>
+                <PaneDragDivider
+                  label={t('v4.bar.resizePreview')}
+                  side="right"
+                  onDragState={(active) => setDraggingPane(active ? 'preview' : null)}
+                  onDelta={(dx) => {
+                    setPreviewWidth((w) => {
+                      const next = Math.max(300, Math.min(780, Math.round(w - dx)))
+                      try {
+                        window.localStorage.setItem('ep:studio:previewWidth', String(next))
+                      } catch {}
+                      return next
+                    })
+                  }}
+                  onReset={() => {
+                    setPreviewWidth(420)
+                    try {
+                      window.localStorage.removeItem('ep:studio:previewWidth')
+                    } catch {}
+                  }}
                 />
-              </aside>
+                <aside
+                  style={{ '--pv-w': `${previewWidth}px` } as CSSProperties}
+                  className={`min-h-0 border-l border-cream/[0.08] lg:w-[var(--pv-w)] lg:shrink-0 ${
+                    mobilePane === 'preview' ? 'flex-1 lg:flex-none' : 'hidden lg:block'
+                  }`}
+                >
+                  <LivePlayPreview
+                    story={story}
+                    focusSceneId={selectedNodeId}
+                    isDraggingPane={draggingPane !== null}
+                    onPickTarget={askAi ?? undefined}
+                  />
+                </aside>
+              </>
             )}
           </main>
         )}
@@ -651,6 +715,69 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
         )}
       </div>
     </StudioContext>
+  )
+}
+
+function PaneDragDivider({
+  label,
+  side,
+  onDelta,
+  onReset,
+  onDragState,
+}: {
+  label: string
+  side: 'left' | 'right'
+  onDelta: (dx: number) => void
+  onReset: () => void
+  onDragState: (dragging: boolean) => void
+}) {
+  const [dragging, setDragging] = useState(false)
+  const lastX = useRef(0)
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      data-resize-side={side}
+      onDoubleClick={onReset}
+      onPointerDown={(e) => {
+        e.preventDefault()
+        lastX.current = e.clientX
+        setDragging(true)
+        onDragState(true)
+        e.currentTarget.setPointerCapture(e.pointerId)
+      }}
+      onPointerMove={(e) => {
+        if (!dragging) return
+        const dx = e.clientX - lastX.current
+        if (dx !== 0) {
+          lastX.current = e.clientX
+          onDelta(dx)
+        }
+      }}
+      onPointerUp={(e) => {
+        if (!dragging) return
+        setDragging(false)
+        onDragState(false)
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId)
+        }
+      }}
+      onPointerCancel={() => {
+        setDragging(false)
+        onDragState(false)
+      }}
+      className={`group relative hidden w-1.5 shrink-0 cursor-col-resize items-center justify-center transition-colors lg:flex ${
+        dragging ? 'bg-marquee/60' : 'bg-transparent hover:bg-marquee/35'
+      }`}
+    >
+      <span
+        className={`h-8 w-0.5 rounded-pill transition-colors ${
+          dragging ? 'bg-marquee' : 'bg-cream/20 group-hover:bg-marquee'
+        }`}
+      />
+    </button>
   )
 }
 

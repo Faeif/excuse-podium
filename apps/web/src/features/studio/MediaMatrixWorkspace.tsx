@@ -1,5 +1,11 @@
 import { assetUrl, audioAssetUrl, hasAsset, hasAudioAsset } from '@ep/assets'
-import { type CreatedStory, MATRIX_EMOTION_IDS, type StoryMediaAsset } from '@ep/contracts'
+import {
+  type CreatedStory,
+  MATRIX_EMOTION_IDS,
+  type MatrixEmotionId,
+  readOwnAsset,
+  type StoryMediaAsset,
+} from '@ep/contracts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FieldHelpTip } from '../../ui/FieldHelpTip.tsx'
@@ -10,18 +16,52 @@ import {
   IconPlus,
   IconSparkles,
   IconUpload,
+  IconWand,
 } from '../../ui/StudioIcons.tsx'
 import {
   bulkUploadCreatorAssets,
   type FreeCatalogItem,
   fetchFreeAssetCatalog,
 } from '../create/buildApi.ts'
+import { AssetGenModal, type AssetGenTarget } from './AssetGenModal.tsx'
 
 function resolveAssetSrc(assetId: string | undefined): string | undefined {
   if (!assetId) return undefined
   if (assetId.startsWith('cas.')) return `/api/assets/${assetId}`
   if (assetId.startsWith('/')) return assetId
+  const own = readOwnAsset(assetId)
+  if (own) return `/api/pictures/${own.id}/neutral.webp`
   return hasAsset(assetId) ? assetUrl(assetId, 256) : undefined
+}
+
+/**
+ * Automatically maps all built-in poses from catalog-meta.json (e.g. Astra Vivienne, Selena, Ajarn Pae)
+ * into the 8-Emotion Matrix slots so picking a character gives ALL its existing expressions instantly.
+ */
+function mapCatalogPosesToMatrix(
+  primaryId: string,
+  poses?: Record<string, string>,
+): Record<string, string[]> {
+  const row: Record<string, string[]> = { neutral: [primaryId] }
+  if (!poses) return row
+  const assign = (slot: MatrixEmotionId, assetId: string | undefined) => {
+    if (!assetId) return
+    const cur = row[slot] ?? []
+    if (!cur.includes(assetId)) row[slot] = [...cur, assetId]
+  }
+  for (const [poseKey, assetId] of Object.entries(poses)) {
+    const k = poseKey.toLowerCase()
+    if (k === 'neutral' || k === 'blink' || k === 'speaking') assign('neutral', assetId)
+    else if (k === 'happy' || k === 'teasing' || k === 'roast-laugh' || k === 'smile')
+      assign('happy', assetId)
+    else if (k === 'blush' || k === 'shy') assign('blush', assetId)
+    else if (k === 'thinking' || k === 'serious') assign('thinking', assetId)
+    else if (k === 'sad' || k === 'facepalm-done') assign('sad', assetId)
+    else if (k === 'angry') assign('angry', assetId)
+    else if (k === 'shocked' || k === 'shocked-rage') assign('shocked', assetId)
+    else if (k === 'smirk') assign('smirk', assetId)
+  }
+  return row
 }
 
 function guessEmotionFromFilename(filename: string): string {
@@ -60,6 +100,7 @@ export function MediaMatrixWorkspace({
   const [catalogStyle, setCatalogStyle] = useState('all')
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogItems, setCatalogItems] = useState<FreeCatalogItem[]>([])
+  const [genTarget, setGenTarget] = useState<AssetGenTarget | null>(null)
   const bulkInputRef = useRef<HTMLInputElement>(null)
   const bulkModeRef = useRef<'cast' | 'backdrop' | 'cg'>('backdrop')
 
@@ -149,6 +190,7 @@ export function MediaMatrixWorkspace({
   const addCatalogItem = (item: FreeCatalogItem) => {
     if (catalogDrawer === 'character') {
       const id = `cast-${story.cast.length + 1}`
+      const defaultRow = mapCatalogPosesToMatrix(item.id, item.poses)
       onEdit((draft) => ({
         ...draft,
         cast: [
@@ -158,6 +200,7 @@ export function MediaMatrixWorkspace({
             name: (isTh ? item.labelTh : item.labelEn).slice(0, 36),
             portrait: item.id as CreatedStory['cast'][number]['portrait'],
             about: '',
+            outfitSprites: { default: defaultRow },
           },
         ],
       }))
@@ -434,7 +477,25 @@ export function MediaMatrixWorkspace({
                               <td key={em} className="p-1">
                                 <button
                                   type="button"
-                                  onClick={() => triggerBulkUpload('cast')}
+                                  onClick={() =>
+                                    setGenTarget({
+                                      kind: 'character',
+                                      slotLabel: `${activeCast.name} · ${t(`v4.emotions.${em}`)}`,
+                                      defaultName: `${activeCast.name} (${em})`.slice(0, 40),
+                                      defaultWish:
+                                        `${activeCast.name}, ${em} facial expression, ${outfit === 'default' ? 'main outfit' : outfit}. ${activeCast.about}`.slice(
+                                          0,
+                                          360,
+                                        ),
+                                      initialRefs: [
+                                        activeCast.portrait,
+                                        ...(story.styleBible?.referenceAssetIds ?? []),
+                                      ].filter(Boolean),
+                                      castId: activeCast.id,
+                                      outfitKey: outfit,
+                                      emotion: em,
+                                    })
+                                  }
                                   className="group relative flex aspect-[3/4] w-full cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-cream/[0.08] bg-ink-soft transition-colors hover:border-marquee/60"
                                 >
                                   {primarySrc ? (
@@ -478,6 +539,23 @@ export function MediaMatrixWorkspace({
           <div className="flex flex-col gap-3 overflow-y-auto p-4 [scrollbar-width:thin]">
             {/* Frontia 10_editor_bg_assets.png Top Toolbar */}
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setGenTarget({
+                    kind: 'place',
+                    slotLabel: t('v4.media.bgTab'),
+                    defaultName: `${story.title || 'Scene'} BG`.slice(0, 40),
+                    defaultWish: `Atmospheric background illustration matching ${story.title || 'this world'}`,
+                    initialRefs: [...(story.styleBible?.referenceAssetIds ?? [])],
+                    bucket: 'backdrop',
+                  })
+                }
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-marquee px-3 py-1.5 text-caption font-semibold text-ink hover:opacity-90"
+              >
+                <IconWand size={14} />
+                {t('v4.assetGen.generateBtn')} (Ref)
+              </button>
               <button
                 type="button"
                 onClick={() => triggerBulkUpload('backdrop')}
@@ -788,6 +866,7 @@ export function MediaMatrixWorkspace({
           <div className="grid flex-1 grid-cols-2 gap-3 overflow-y-auto p-4 sm:grid-cols-4 md:grid-cols-5 [scrollbar-width:thin]">
             {catalogItems.map((item) => {
               const src = item.bucket === 'bgm' ? undefined : resolveAssetSrc(item.id)
+              const poseCount = item.poses ? Object.keys(item.poses).length : 0
               return (
                 <button
                   key={item.id}
@@ -795,11 +874,21 @@ export function MediaMatrixWorkspace({
                   onClick={() => addCatalogItem(item)}
                   className="flex cursor-pointer flex-col gap-1.5 rounded-md bg-cream/[0.03] p-2 text-left transition-colors hover:bg-cream/[0.09]"
                 >
-                  <span className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-sm bg-ink-soft">
+                  <span className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-sm bg-ink-soft">
                     {src ? (
-                      <img src={src} alt="" loading="lazy" className="size-full object-cover" />
+                      <img
+                        src={src}
+                        alt=""
+                        loading="lazy"
+                        className="size-full object-cover object-top"
+                      />
                     ) : (
                       <IconMusic size={22} className="text-marquee" />
+                    )}
+                    {poseCount > 1 && (
+                      <span className="absolute right-1 bottom-1 rounded-pill bg-ink/85 px-1.5 py-0.5 text-micro font-medium text-marquee">
+                        {t('v4.media.posesBadge', { count: poseCount })}
+                      </span>
                     )}
                   </span>
                   <span className="truncate text-caption text-cream">
@@ -810,6 +899,69 @@ export function MediaMatrixWorkspace({
             })}
           </div>
         </div>
+      )}
+
+      {/* Purist-Style Reference-Locked AI Asset Generator + Upload Modal */}
+      {genTarget && (
+        <AssetGenModal
+          story={story}
+          target={genTarget}
+          onOpenFreeLibrary={() =>
+            setCatalogDrawer(genTarget.kind === 'character' ? 'character' : 'backdrop')
+          }
+          onApplyAsset={(assetId, label) => {
+            if (genTarget.castId && genTarget.outfitKey && genTarget.emotion) {
+              const targetCastId = genTarget.castId
+              const targetOutfit = genTarget.outfitKey
+              const targetEmotion = genTarget.emotion
+              onEdit((draft) => ({
+                ...draft,
+                cast: draft.cast.map((member) => {
+                  if (member.id !== targetCastId) return member
+                  const nextMatrix = { ...(member.outfitSprites ?? {}) }
+                  const row = { ...(nextMatrix[targetOutfit] ?? {}) }
+                  row[targetEmotion] = [
+                    assetId,
+                    ...(row[targetEmotion] ?? []).filter((x) => x !== assetId),
+                  ].slice(0, 6)
+                  nextMatrix[targetOutfit] = row
+                  return {
+                    ...member,
+                    ...(targetOutfit === 'default' && targetEmotion === 'neutral'
+                      ? { portrait: assetId as CreatedStory['cast'][number]['portrait'] }
+                      : {}),
+                    outfitSprites: nextMatrix,
+                  }
+                }),
+              }))
+            } else if (genTarget.bucket === 'cover') {
+              onEdit((draft) => ({
+                ...draft,
+                cover: {
+                  ...(draft.cover ?? {}),
+                  backdrop: assetId as CreatedStory['scenes'][number]['backdrop'],
+                },
+                galleryCovers: [assetId, ...(draft.galleryCovers ?? [])].slice(0, 5),
+              }))
+            } else {
+              const bucket = genTarget.bucket ?? 'backdrop'
+              onEdit((draft) => ({
+                ...draft,
+                mediaAssets: [
+                  ...(draft.mediaAssets ?? []),
+                  {
+                    id: `${bucket === 'situation_cg' ? 'cg' : 'bg'}-${Date.now().toString(36)}`,
+                    name: label.slice(0, 60),
+                    bucket,
+                    assetId,
+                    aiVisible: true,
+                  },
+                ].slice(0, 150),
+              }))
+            }
+          }}
+          onClose={() => setGenTarget(null)}
+        />
       )}
     </div>
   )

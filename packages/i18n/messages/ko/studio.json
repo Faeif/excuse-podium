@@ -1917,14 +1917,21 @@
       "uploadRef": "Reference image",
       "analyzingRef": "Analyzing style...",
       "refError": "Could not analyze this reference image. Try another PNG/JPG/WebP.",
-      "randomSample": "Random idea",
+      "randomSample": "Random long blueprint",
+      "resetDraft": "Clear draft",
+      "draftSavedBadge": "Draft auto-saved",
+      "packageIncludes": "Included in this tier: {{nodes}} events · {{cast}} cast · {{cgs}} CGs · Voices & BGM",
+      "optionalAddons": "Optional extras",
+      "addonsHelp": "Every tier already includes cast, scenes, CGs, and voices. Leave at +0 unless you want extra characters (+25 coins) or extra Event CGs (+15 coins) beyond the package.",
+      "refCardTitle": "Character / Style Reference Image",
+      "refCardHint": "Upload or paste (Ctrl+V) a reference image to lock art style and character look.",
       "samples": [
-        "My first love who vanished three years ago just became my new team director.",
-        "A zero-mana commoner wielding a wooden blade in a royal academy during an eclipse.",
-        "Caught in midnight campus rain sharing one umbrella with the coldest senior.",
-        "A 2AM convenience store clerk whose regular customer casts no shadow."
+        "Setting: Rain-drenched glass architectural studio overlooking Bangkok at midnight, where a 2-billion-baht skyline bid is due at dawn.\nMain Cast: (1) Rin, your first love who vanished 3 years ago without goodbye and just arrived as the new Chief Architect holding a sealed blueprint; (2) Tavin, the charming rival partner secretly leaking bids.\nConflict & Multi-Act Arc:\n- Act 1: Trapped together during a power outage on floor 42; an old unsent letter falls out of her folder.\n- Act 2: Uncover who framed you 3 years ago while racing the sunrise deadline and managing unspoken tension.\n- Act 3: Choose between exposing the corporate conspiracy, protecting Rin’s career, or winning both together.\nEndings: 3 branching endings (True Reconciliation under Dawn Rain, Corporate Coup, Bittersweet Solo Victory).",
+        "Setting: Astra Royal Sword Academy floating above a sea of clouds on the night of a Blood Eclipse.\nMain Cast: (1) Crown Princess Seraphina, frost-sword prodigy bound by a secret political engagement; (2) Vice-Captain Darius, brilliant strategist who suspects the protagonist’s wooden blade hides an ancient seal.\nConflict & Multi-Act Arc:\n- Act 1: You enter the aristocratic duel tournament with zero mana and only a cracked cedar training blade.\n- Act 2: Secret rooftop alliances, forbidden library clues, and a sabotage plot before the finals.\n- Act 3: Shatter the eclipse seal at the Grand Arena and decide the fate of the academy’s caste system.\nEndings: 3 distinct paths (Eclipse Sovereign, Secret Vow with Seraphina, Exile Rebel).",
+        "Setting: A 24-hour riverside convenience store in old-town Bangkok where the clock freezes at 02:14 AM every rainy Tuesday.\nMain Cast: (1) Namo, the mysterious regular in a vintage student uniform who casts no shadow on the tile floor; (2) Officer Krit, a night detective investigating a 10-year-old cold case tied to this exact block.\nConflict & Multi-Act Arc:\n- Act 1: Weird items begin appearing on the register receipt with timestamps from 10 years ago.\n- Act 2: Piece together CCTV fragments and witness contradictions across three midnight shifts.\n- Act 3: Decide whether to break the time loop before sunrise or trade one memory to save Namo.\nEndings: 3 endings (Dawn Beyond the Loop, Keeper of 02:14 AM, Cold Case Solved).",
+        "Setting: A cursed Demon Spire rebuilt from scratch after the Demon King regressed 5 years before the heroes’ raid.\nMain Cast: (1) Demon Lord Verge, a stubborn perfectionist abandoning textbook dungeon manuals for psychological mind-games; (2) Saintess Iris, the seemingly pure hero vanguard hiding her own agenda against the Empire.\nConflict & Multi-Act Arc:\n- Act 1: Redesign floor traps into diplomatic ambushes that turn invading hero squads against each other.\n- Act 2: Negotiate an unlikely nighttime truce with Iris inside the Spire’s obsidian observatory.\n- Act 3: Face the Empire’s Grand Crusade in a multi-front siege of wit, loyalty, and betrayal.\nEndings: 3 endings (Twin Sovereigns of Dawn, Iron Spire Supremacy, Velvet Truce)."
       ],
-      "promptPlaceholder": "e.g. My first love who vanished three years ago just became my new team director...",
+      "promptPlaceholder": "Describe setting, main characters & secrets, Act 1–3 arc, and endings...",
       "viewLabel": "Presentation",
       "styleLabel": "Visual style",
       "styleHelp": "Locks consistent art direction across covers, characters, and event CGs.",
@@ -2024,7 +2031,9 @@
     },
     "bar": {
       "aiRail": "AI 디렉터",
-      "preview": "실시간 미리보기"
+      "preview": "실시간 미리보기",
+      "resizeAi": "Drag to resize AI panel (double-click to reset)",
+      "resizePreview": "Drag to resize Preview panel (double-click to reset)"
     },
     "job": {
       "runningTitle": "AI Studio is building your world",
@@ -2039,10 +2048,14 @@
     "preview": {
       "title": "Live Preview",
       "jumpScene": "Jump to scene",
-      "mobile": "Mobile 9:16",
-      "desktop": "Desktop 16:9",
+      "mobile": "iPhone (390×844)",
+      "desktop": "Desktop (1280×720)",
+      "expand": "Fullscreen preview",
       "pointEdit": "Pick to Edit",
       "pointEditHint": "Click any character, backdrop, or line to send it to AI Co-Director",
+      "pickBackdrop": "Edit backdrop",
+      "pickCast": "Edit character",
+      "pickDialogue": "Rewrite current line",
       "reset": "Restart preview",
       "editBackdropPrompt": "Update the backdrop mood for scene \"{{scene}}\"",
       "editCastPrompt": "Adjust character \"{{name}}\" appearance or voice",
@@ -2128,7 +2141,24 @@
       "mainCover": "Main Cover",
       "pickCover": "Pick from Library",
       "freeDrawerTitle": "Curated Free Library",
-      "searchCatalog": "Search scenes, moods..."
+      "searchCatalog": "Search scenes, moods...",
+      "posesBadge": "{{count}} expressions"
+    },
+    "assetGen": {
+      "heading": "Visual Asset Studio",
+      "subtitle": "Generate consistent art locked to Reference images, upload, or pick from Free Library.",
+      "tabAi": "Generate AI (Ref)",
+      "tabUpload": "Upload File",
+      "tabFree": "Free Library (535+)",
+      "refsLabel": "Reference Anchors",
+      "addRef": "Add Ref",
+      "modelLabel": "Image Model",
+      "promptLabel": "Asset Name & Visual Prompt",
+      "promptPlaceholder": "Describe expression, outfit, lighting, or paste (Ctrl+V) a reference image...",
+      "generateBtn": "Generate Image",
+      "generating": "Rendering...",
+      "drawFailed": "Could not generate image right now. Try adjusting your prompt or model.",
+      "uploadDrop": "Click to select an image for this slot"
     },
     "settings": {
       "directionTitle": "Presentation & Display Mode",
