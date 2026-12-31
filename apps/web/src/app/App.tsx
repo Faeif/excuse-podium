@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
+import { VersionDriftToast } from '../components/VersionDriftToast.tsx'
 import { usePreferences } from '../features/settings/preferencesStore.ts'
 import { useSyncedEndings } from '../features/solo/useSyncedEndings.ts'
 import { ErrorBoundary } from '../ui/ErrorBoundary.tsx'
@@ -19,6 +20,7 @@ export function App() {
     <ErrorBoundary>
       <MotionConfig reducedMotion={prefs.reducedMotion ? 'always' : 'user'}>
         <AppRouter />
+        <VersionDriftToast />
       </MotionConfig>
     </ErrorBoundary>
   )

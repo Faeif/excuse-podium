@@ -44,10 +44,12 @@ export function SoloPlayPage() {
     { status: 'checking' } | { status: 'saga'; saga: PublicSagaSpec } | { status: 'classic' }
   >({ status: 'checking' })
 
+  const locale = i18n.language.startsWith('en') ? 'en' : 'th'
+
   useEffect(() => {
     let active = true
     setSagaState({ status: 'checking' })
-    fetchSagaSpec(id)
+    fetchSagaSpec(id, locale)
       .then((res) => {
         if (!active) return
         if (res?.saga) setSagaState({ status: 'saga', saga: res.saga })
@@ -57,7 +59,7 @@ export function SoloPlayPage() {
     return () => {
       active = false
     }
-  }, [id])
+  }, [id, locale])
 
   if (sagaState.status === 'checking') {
     return <Curtain label="" isOpen={false} />

@@ -5,6 +5,14 @@ import {
   ASTRA_ACADEMY_SAGA,
   ASTRA_ACADEMY_SUMMARY,
 } from './astraAcademy.ts'
+import { VELVET_CONTRACT_SAGA } from './saga02VelvetContract.ts'
+import { RAIN_BUS_STOP_SAGA } from './saga03RainBusStop.ts'
+import { CRIMSON_MASQUERADE_SAGA } from './saga04CrimsonMasquerade.ts'
+import { BACKSTAGE_IDOL_SAGA } from './saga05BackstageIdol.ts'
+import { VILLAINESS_100_DAYS_SAGA } from './saga06Villainess.ts'
+import { MIDNIGHT_IZAKAYA_SAGA } from './saga07MidnightIzakaya.ts'
+import { NEON_BANGKOK_SAGA } from './saga08NeonBangkok.ts'
+import { LOTUS_PALACE_SAGA } from './saga09LotusPalace.ts'
 
 export * from './astraAcademy.ts'
 
@@ -25,6 +33,14 @@ const CATALOG_SAGAS = new Map<string, RegisteredCatalogSaga>([
       episode: ASTRA_ACADEMY_PUBLIC_EPISODE,
     },
   ],
+  [VELVET_CONTRACT_SAGA.id, VELVET_CONTRACT_SAGA],
+  [RAIN_BUS_STOP_SAGA.id, RAIN_BUS_STOP_SAGA],
+  [CRIMSON_MASQUERADE_SAGA.id, CRIMSON_MASQUERADE_SAGA],
+  [BACKSTAGE_IDOL_SAGA.id, BACKSTAGE_IDOL_SAGA],
+  [VILLAINESS_100_DAYS_SAGA.id, VILLAINESS_100_DAYS_SAGA],
+  [MIDNIGHT_IZAKAYA_SAGA.id, MIDNIGHT_IZAKAYA_SAGA],
+  [NEON_BANGKOK_SAGA.id, NEON_BANGKOK_SAGA],
+  [LOTUS_PALACE_SAGA.id, LOTUS_PALACE_SAGA],
 ])
 
 export function registerCatalogSaga(entry: RegisteredCatalogSaga): void {

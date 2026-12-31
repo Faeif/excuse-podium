@@ -17,6 +17,25 @@ const MOOD_AUDIO_URL: Record<SagaBgmMood, string> = {
   tension: '/audio/saga/bgm-tension.m4a',
   romance: '/audio/saga/bgm-romance.m4a',
   victory: '/audio/saga/bgm-victory.m4a',
+  'cozy-cafe': '/audio/saga/bgm-cozy-cafe.m4a',
+  'gothic-waltz': '/audio/saga/bgm-gothic-waltz.m4a',
+  'cyber-synth': '/audio/saga/bgm-cyber-synth.m4a',
+  'palace-flute': '/audio/saga/bgm-palace-flute.m4a',
+}
+
+type AmbientBedKind = 'none' | 'rain' | 'wind' | 'hum'
+
+const MOOD_AMBIENCE: Record<SagaBgmMood, AmbientBedKind> = {
+  academy: 'wind',
+  midnight: 'rain',
+  duel: 'wind',
+  tension: 'hum',
+  romance: 'none',
+  victory: 'wind',
+  'cozy-cafe': 'rain',
+  'gothic-waltz': 'wind',
+  'cyber-synth': 'rain',
+  'palace-flute': 'wind',
 }
 
 const MAX_DECODED_BUFFERS = 3
@@ -44,6 +63,8 @@ class SagaAudioEngine {
   private ducked = false
   private ttsAudio: HTMLAudioElement | null = null
   private voiceSpeed = 1.0
+  private ambientKind: AmbientBedKind = 'none'
+  private ambientNode: { src: AudioBufferSourceNode; gain: GainNode } | null = null
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null
@@ -140,11 +161,71 @@ class SagaAudioEngine {
     return job
   }
 
+  private setAmbientBed(kind: AmbientBedKind): void {
+    if (kind === this.ambientKind) return
+    this.ambientKind = kind
+    const ctx = this.ctx
+    const out = this.sfxMaster
+    if (!ctx || !out) return
+    const now = ctx.currentTime
+    if (this.ambientNode) {
+      try {
+        this.ambientNode.gain.gain.cancelScheduledValues(now)
+        this.ambientNode.gain.gain.setTargetAtTime(0.0001, now, 0.35)
+        this.ambientNode.src.stop(now + 1.1)
+      } catch {
+        // ignore stopped buffer
+      }
+      this.ambientNode = null
+    }
+    if (kind === 'none') return
+
+    const len = ctx.sampleRate * 3
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+    const data = buf.getChannelData(0)
+    let last = 0
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1
+      // Pink/brown filtered warmth so ambience feels natural and never harsh hiss
+      last = (last + 0.04 * white) / 1.04
+      data[i] = kind === 'rain' ? last * 2.1 + white * 0.14 : last * 2.8
+    }
+
+    const src = ctx.createBufferSource()
+    src.buffer = buf
+    src.loop = true
+
+    const filter = ctx.createBiquadFilter()
+    if (kind === 'rain') {
+      filter.type = 'bandpass'
+      filter.frequency.value = 1150
+      filter.Q.value = 0.65
+    } else if (kind === 'wind') {
+      filter.type = 'lowpass'
+      filter.frequency.value = 340
+    } else {
+      filter.type = 'lowpass'
+      filter.frequency.value = 160
+    }
+
+    const gain = ctx.createGain()
+    const targetLevel = kind === 'rain' ? 0.055 : kind === 'wind' ? 0.042 : 0.032
+    gain.gain.setValueAtTime(0.0001, now)
+    gain.gain.setTargetAtTime(targetLevel, now, 0.5)
+
+    src.connect(filter)
+    filter.connect(gain)
+    gain.connect(out)
+    src.start(now)
+    this.ambientNode = { src, gain }
+  }
+
   setMood(mood: SagaBgmMood): void {
     if (this.targetMood === mood && this.activeTrack?.mood === mood) return
     this.targetMood = mood
     const ctx = this.ensureContext()
     if (!ctx || !this.bgmMaster) return
+    this.setAmbientBed(MOOD_AMBIENCE[mood])
     const seq = ++this.loadSeq
 
     void this.loadMoodBuffer(ctx, mood).then((buffer) => {
@@ -182,6 +263,7 @@ class SagaAudioEngine {
   stop(): void {
     this.loadSeq += 1
     this.targetMood = null
+    this.setAmbientBed('none')
     if (this.activeTrack && this.ctx) {
       try {
         this.activeTrack.source.stop()
@@ -349,6 +431,88 @@ class SagaAudioEngine {
           osc.start(now + offset)
           osc.stop(now + offset + 0.21)
         }
+        break
+      }
+      case 'rain_drop': {
+        const osc = ctx.createOscillator()
+        const g = ctx.createGain()
+        osc.type = 'sine'
+        osc.frequency.setValueAtTime(980, now)
+        osc.frequency.exponentialRampToValueAtTime(1680, now + 0.08)
+        g.gain.setValueAtTime(0.0001, now)
+        g.gain.linearRampToValueAtTime(0.09, now + 0.012)
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.14)
+        osc.connect(g)
+        g.connect(out)
+        osc.start(now)
+        osc.stop(now + 0.16)
+        break
+      }
+      case 'page_turn': {
+        burstNoise(0.22, 'bandpass', 1800, 1.3, 0.18)
+        break
+      }
+      case 'door_slide': {
+        burstNoise(0.38, 'bandpass', 360, 1.8, 0.2)
+        break
+      }
+      case 'chime_love': {
+        for (const [idx, freq] of [784, 987.77, 1318.51].entries()) {
+          const osc = ctx.createOscillator()
+          const g = ctx.createGain()
+          osc.type = 'sine'
+          osc.frequency.value = freq
+          const t0 = now + idx * 0.075
+          g.gain.setValueAtTime(0.0001, t0)
+          g.gain.linearRampToValueAtTime(0.11, t0 + 0.02)
+          g.gain.exponentialRampToValueAtTime(0.0006, t0 + 0.72)
+          osc.connect(g)
+          g.connect(out)
+          osc.start(t0)
+          osc.stop(t0 + 0.75)
+        }
+        break
+      }
+      case 'glass_clink': {
+        for (const freq of [2420, 3190]) {
+          const osc = ctx.createOscillator()
+          const g = ctx.createGain()
+          osc.type = 'sine'
+          osc.frequency.value = freq
+          g.gain.setValueAtTime(0.08, now)
+          g.gain.exponentialRampToValueAtTime(0.0006, now + 0.45)
+          osc.connect(g)
+          g.connect(out)
+          osc.start(now)
+          osc.stop(now + 0.48)
+        }
+        break
+      }
+      case 'phone_vibe': {
+        for (const offset of [0, 0.16]) {
+          const osc = ctx.createOscillator()
+          const g = ctx.createGain()
+          osc.type = 'sawtooth'
+          osc.frequency.value = 115
+          const flt = ctx.createBiquadFilter()
+          flt.type = 'lowpass'
+          flt.frequency.value = 280
+          g.gain.setValueAtTime(0.09, now + offset)
+          g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.12)
+          osc.connect(flt)
+          flt.connect(g)
+          g.connect(out)
+          osc.start(now + offset)
+          osc.stop(now + offset + 0.13)
+        }
+        break
+      }
+      case 'thunder_soft': {
+        burstNoise(1.4, 'lowpass', 180, 0.8, 0.24)
+        break
+      }
+      case 'crowd_cheer': {
+        burstNoise(0.95, 'bandpass', 920, 0.7, 0.2)
         break
       }
     }

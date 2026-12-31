@@ -8,9 +8,32 @@ export const SAGA_WRITING_STYLES = [
   'anime-thriller',
   'romcom-drama',
   'dark-fantasy',
+  'romance-slowburn',
+  'romance-dark',
+  'romance-idol',
+  'romance-historical',
+  'comedy-viral',
+  'mystery-noir',
+  'horror-thai',
+  'scifi-cyber',
+  'stem-mission',
 ] as const
 export const SagaWritingStyle = z.enum(SAGA_WRITING_STYLES)
 export type SagaWritingStyle = z.infer<typeof SagaWritingStyle>
+
+export const SAGA_ROMANCE_SUBGENRES = [
+  'ceo-contract',
+  'campus-firstlove',
+  'dark-gothic',
+  'idol-secret',
+  'villainess-isekai',
+  'cozy-midnight',
+  'cyber-romance',
+  'historical-palace',
+  'romcom',
+] as const
+export const SagaRomanceSubGenre = z.enum(SAGA_ROMANCE_SUBGENRES)
+export type SagaRomanceSubGenre = z.infer<typeof SagaRomanceSubGenre>
 
 export const SAGA_BGM_MOODS = [
   'academy',
@@ -19,9 +42,74 @@ export const SAGA_BGM_MOODS = [
   'tension',
   'romance',
   'victory',
+  'cozy-cafe',
+  'gothic-waltz',
+  'cyber-synth',
+  'palace-flute',
 ] as const
 export const SagaBgmMood = z.enum(SAGA_BGM_MOODS)
 export type SagaBgmMood = z.infer<typeof SagaBgmMood>
+
+export interface AffinityTierInfo {
+  tier: 1 | 2 | 3 | 4 | 5
+  id: 'stranger' | 'curious' | 'flutter' | 'close' | 'devoted'
+  labelTh: string
+  labelEn: string
+  min: number
+  max: number
+}
+
+export function affinityTierFor(score: number): AffinityTierInfo {
+  const s = Math.max(0, Math.min(100, Math.round(score)))
+  if (s >= 85) {
+    return {
+      tier: 5,
+      id: 'devoted',
+      labelTh: 'ผูกพันแท้',
+      labelEn: 'Devoted',
+      min: 85,
+      max: 100,
+    }
+  }
+  if (s >= 65) {
+    return {
+      tier: 4,
+      id: 'close',
+      labelTh: 'ใกล้ชิดพิเศษ',
+      labelEn: 'Special Bond',
+      min: 65,
+      max: 84,
+    }
+  }
+  if (s >= 40) {
+    return {
+      tier: 3,
+      id: 'flutter',
+      labelTh: 'หวั่นไหว',
+      labelEn: 'Fluttering',
+      min: 40,
+      max: 64,
+    }
+  }
+  if (s >= 20) {
+    return {
+      tier: 2,
+      id: 'curious',
+      labelTh: 'เริ่มสนใจ',
+      labelEn: 'Curious',
+      min: 20,
+      max: 39,
+    }
+  }
+  return {
+    tier: 1,
+    id: 'stranger',
+    labelTh: 'คนแปลกหน้า',
+    labelEn: 'Guarded',
+    min: 0,
+    max: 19,
+  }
+}
 
 export const SAGA_TIMES_OF_DAY = ['morning', 'noon', 'sunset', 'midnight'] as const
 export const SagaTimeOfDay = z.enum(SAGA_TIMES_OF_DAY)
@@ -83,6 +171,12 @@ export const SAGA_CAMERA_MOVES = [
   'shake',
   'flash',
   'slow_zoom',
+  'dutch_left',
+  'dutch_right',
+  'push_in_dramatic',
+  'pull_back_wide',
+  'whip_pan',
+  'over_shoulder',
 ] as const
 export const SagaCameraMove = z.enum(SAGA_CAMERA_MOVES)
 export type SagaCameraMove = z.infer<typeof SagaCameraMove>
@@ -97,6 +191,14 @@ export const SAGA_SFX_TAGS = [
   'crowd_murmur',
   'magic_pulse',
   'heartbeat',
+  'rain_drop',
+  'page_turn',
+  'door_slide',
+  'chime_love',
+  'glass_clink',
+  'phone_vibe',
+  'thunder_soft',
+  'crowd_cheer',
 ] as const
 export const SagaSfxTag = z.enum(SAGA_SFX_TAGS)
 export type SagaSfxTag = z.infer<typeof SagaSfxTag>
@@ -313,6 +415,19 @@ export const SagaSpec = z
       .strict(),
     eventCgs: z.array(SagaEventCg).max(SAGA_LIMITS.eventCgs).default([]),
     coverTypography: SagaCoverTypography.optional(),
+    romanceSubGenre: SagaRomanceSubGenre.optional(),
+    sourceFormat: z
+      .enum([
+        'anime-vn',
+        'webtoon',
+        'chat-rp',
+        'viral-shorts',
+        'rpg-battle',
+        'learning-lab',
+        'mystery-escape',
+        'party-social',
+      ])
+      .optional(),
   })
   .strict()
 export type SagaSpec = z.infer<typeof SagaSpec>

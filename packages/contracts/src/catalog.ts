@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { ActorVisual, STAGE_3D_PRESETS } from './actorVisual.ts'
 import { StoryFormat, StoryMood } from './mood.ts'
 import { cleanSingleLineText } from './player.ts'
-import { SagaCoverTypography } from './saga.ts'
+import { SagaCoverTypography, SagaRomanceSubGenre } from './saga.ts'
 import { AssetId, Slug } from './scenario.ts'
 import { BOX_STYLES } from './storyTheme.ts'
 
@@ -201,6 +201,7 @@ const CatalogVisualExtras = {
   eventNodeCount: z.number().int().min(1).max(90).optional(),
   coverTypography: SagaCoverTypography.optional(),
   allowRemix: z.boolean().optional(),
+  romanceSubGenre: SagaRomanceSubGenre.optional(),
 }
 
 export const PublicCatalogEpisode = CatalogEpisodeBase.extend({

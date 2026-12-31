@@ -118,6 +118,9 @@ function entryToSummary(entry: UnchainedWorldEntry): CatalogSummaryItem {
     ...(th.theme?.boxStyle && { boxStyle: th.theme.boxStyle }),
     ...(th.format && { format: th.format }),
     ...(th.tags && th.tags.length > 0 && { tags: th.tags }),
+    hasSaga: true,
+    eventNodeCount: th.scenes.length + th.endings.length,
+    ...(th.mood === 'heart' && { romanceSubGenre: 'romcom' as const }),
   }
 }
 
