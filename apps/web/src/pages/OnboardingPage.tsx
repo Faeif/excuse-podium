@@ -598,7 +598,7 @@ export function OnboardingPage() {
                   size="lg"
                   disabled={!consentReady || submitting}
                   onClick={() => void submitConsent()}
-                  className="w-full disabled:bg-cream/15 disabled:text-cream/45"
+                  className="w-full disabled:bg-cream/12 disabled:text-cream/70 disabled:opacity-100"
                 >
                   {t('growth.onb.s1Cta')}
                 </Button>

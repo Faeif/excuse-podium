@@ -47,7 +47,7 @@ export function SubprocessorsPage() {
                   <td className="py-3.5 pr-4">{vendor.dataProcessed}</td>
                   <td className="py-3.5 pr-4">{vendor.purpose}</td>
                   <td className="py-3.5">
-                    <span className="rounded-pill bg-saved/20 px-2.5 py-0.5 font-mono text-micro font-bold text-saved">
+                    <span className="inline-flex items-center whitespace-nowrap rounded-pill bg-saved/20 px-2.5 py-0.5 font-mono text-micro font-bold text-saved">
                       {vendor.zeroTraining ? '✓ YES' : 'NO'}
                     </span>
                   </td>
