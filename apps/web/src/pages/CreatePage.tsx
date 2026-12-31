@@ -5,6 +5,7 @@ import {
   type BuildPackageId,
   type DisplayViewMode,
   quoteBuildCoins,
+  type StoryBuildJobSnapshot,
   type StylePresetId,
   type VisualDna,
 } from '@ep/contracts'
@@ -14,9 +15,10 @@ import { useTranslation } from 'react-i18next'
 import { Link, Redirect, useLocation, useSearch } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
-import { analyzeReferenceFile, startBuildJob } from '../features/create/buildApi.ts'
+import { analyzeReferenceFile, listBuildJobs, startBuildJob } from '../features/create/buildApi.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { keepIdea } from '../features/story-chat/chatLog.ts'
+import { computeBuildPercent } from '../features/studio/BuildProgressTheater.tsx'
 import { MyStories } from '../features/studio/MyStories.tsx'
 import { useSession } from '../lib/auth-client.ts'
 import { FieldHelpTip } from '../ui/FieldHelpTip.tsx'
@@ -146,9 +148,31 @@ export function CreatePage() {
   const [importPrologue, setImportPrologue] = useState(initialDraft.importPrologue ?? '')
 
   const [bottomTab, setBottomTab] = useState<'mine' | 'reference'>('mine')
+  const [activeJobs, setActiveJobs] = useState<StoryBuildJobSnapshot[]>([])
   const [submitting, setSubmitting] = useState(false)
   const [errMsg, setErrMsg] = useState<string | null>(null)
   const refInput = useRef<HTMLInputElement>(null)
+
+  // Surface any in-progress AI build jobs right on /create so nothing ever vanishes if user navigates away
+  useEffect(() => {
+    if (!session?.user) {
+      setActiveJobs([])
+      return
+    }
+    let alive = true
+    const refresh = () => {
+      void listBuildJobs().then((jobs) => {
+        if (!alive) return
+        setActiveJobs(jobs.filter((j) => j.status === 'queued' || j.status === 'running'))
+      })
+    }
+    refresh()
+    const timer = window.setInterval(refresh, 4000)
+    return () => {
+      alive = false
+      window.clearInterval(timer)
+    }
+  }, [session?.user])
 
   // Zero-loss client-side draft persistence across route navigation, tab switches, and reloads
   useEffect(() => {
@@ -884,6 +908,48 @@ export function CreatePage() {
             </div>
           </div>
         </section>
+
+        {/* Active In-Progress AI Builds Card (visible even if creator navigated away mid-build) */}
+        {activeJobs.length > 0 && (
+          <section className="flex flex-col gap-2.5 rounded-panel border border-marquee/35 bg-marquee/[0.06] p-4">
+            <div className="flex items-center gap-2 text-small font-semibold text-marquee">
+              <IconSparkles size={16} className="animate-pulse" />
+              <span>{t('v4.job.activeBuildsHeading')}</span>
+            </div>
+            <div className="flex flex-col gap-2">
+              {activeJobs.map((job) => {
+                const pct = computeBuildPercent(job)
+                return (
+                  <Link
+                    key={job.id}
+                    href={`/create/${job.storyId}?job=${encodeURIComponent(job.id)}`}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-ink/80 p-3 transition-colors hover:bg-ink"
+                  >
+                    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                      <div className="flex items-center justify-between gap-2 text-caption">
+                        <span className="font-medium text-cream">
+                          {t(`v4.packages.${job.packageId}`)} · {t(`v4.job.stage_${job.stage}`)}
+                        </span>
+                        <span className="font-mono text-micro text-marquee tabular-nums">
+                          {pct}%
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-pill bg-cream/[0.1]">
+                        <div
+                          style={{ width: `${pct}%` }}
+                          className="h-full rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee transition-[width] duration-500"
+                        />
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-pill bg-marquee px-3 py-1 text-micro font-semibold text-ink">
+                      {t('v4.job.viewProgress')} →
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Bottom Clean Shelf: My Projects | Reference Masterclasses */}
         <section className="flex flex-col gap-4">

@@ -16,17 +16,17 @@ import {
   IconPanelRight,
   IconRedo,
   IconSliders,
-  IconSparkles,
   IconUndo,
 } from '../../ui/StudioIcons.tsx'
 import { Dot } from '../connections/AppStatus.tsx'
 import { useConnections } from '../connections/connectionsApi.ts'
-import { pollBuildJob, startBuildJob } from '../create/buildApi.ts'
+import { listBuildJobs, startBuildJob, streamBuildJob } from '../create/buildApi.ts'
 import { fetchMyStory } from '../create/madeStories.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import { useLibrary } from '../library/libraryApi.ts'
 import { PANEL, updatePreferences, usePreferences } from '../settings/preferencesStore.ts'
 import type { Idea } from '../story-chat/chatLog.ts'
+import { BuildProgressTheater } from './BuildProgressTheater.tsx'
 import { CastPanel } from './CastPanel.tsx'
 import { CoverPanel } from './CoverPanel.tsx'
 import { SagaBoardCanvas } from './canvas/SagaBoardCanvas.tsx'
@@ -173,31 +173,55 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const { chat, offer } = useStudioChat({ studio, idea, goTo, onDrawn })
   const { isWorking } = chat
 
-  // Poll live 6-stage Autonomous Build Job progress & hot-reload draft when completed
+  // Auto-detect an active build job even when navigating back to /create/:id without ?job=
+  const savedStoryId = studio.saved?.id
+  useEffect(() => {
+    if (!signedIn || !savedStoryId || activeJobId) return
+    let alive = true
+    void listBuildJobs(savedStoryId).then((jobs) => {
+      if (!alive) return
+      const live = jobs.find((j) => j.status === 'queued' || j.status === 'running')
+      if (live) {
+        setBuildJob(live)
+        setActiveJobId(live.id)
+      }
+    })
+    return () => {
+      alive = false
+    }
+  }, [signedIn, savedStoryId, activeJobId])
+
+  // Stream live 6-stage Autonomous Build Job over SSE (keeps Cloud Run at 100% unthrottled CPU!)
   useEffect(() => {
     if (!activeJobId) return
     let alive = true
-    const tick = async () => {
-      const snap = await pollBuildJob(activeJobId)
-      if (!alive || !snap) return
+    const stop = streamBuildJob(activeJobId, (snap) => {
+      if (!alive) return
       setBuildJob(snap)
       if (snap.status === 'completed') {
-        const fresh = await fetchMyStory(snap.storyId).catch(() => null)
-        if (alive && fresh) {
-          edit(() => fresh.draft)
-          setSaved(fresh)
-          setShowPreview(true)
-        }
-        setActiveJobId(null)
+        void fetchMyStory(snap.storyId)
+          .catch(() => null)
+          .then((fresh) => {
+            if (alive && fresh) {
+              edit(() => fresh.draft)
+              setSaved(fresh)
+              setShowPreview(true)
+            }
+            // Brief 100% celebration before seamlessly opening the populated Studio
+            window.setTimeout(() => {
+              if (alive) {
+                setActiveJobId(null)
+                setBuildJob(null)
+              }
+            }, 800)
+          })
       } else if (snap.status === 'failed' || snap.status === 'cancelled') {
         setActiveJobId(null)
       }
-    }
-    void tick()
-    const timer = window.setInterval(() => void tick(), 1500)
+    })
     return () => {
       alive = false
-      window.clearInterval(timer)
+      stop()
     }
   }, [activeJobId, edit, setSaved])
 
@@ -453,35 +477,21 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
           </div>
         </header>
 
-        {/* Live 6-Stage Autonomous Build Job Progress Strip */}
-        {buildJob && (buildJob.status === 'queued' || buildJob.status === 'running') && (
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-marquee/25 bg-marquee/[0.07] px-4 py-2">
-            <div className="flex items-center gap-2 text-caption font-medium text-marquee">
-              <IconSparkles size={15} className="animate-pulse" />
-              <span>{t('v4.job.runningTitle')}</span>
-              <span className="text-cream/65">({t(`v4.job.stage_${buildJob.stage}`)})</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {buildJob.tracks.map((tr) => (
-                <span
-                  key={tr.stage}
-                  className={`rounded-pill px-2 py-0.5 text-micro ${
-                    tr.status === 'done'
-                      ? 'bg-saved/20 text-saved'
-                      : tr.status === 'running'
-                        ? 'bg-marquee/25 text-marquee'
-                        : 'bg-cream/[0.06] text-cream/40'
-                  }`}
-                >
-                  {t(`v4.job.stage_${tr.stage}`)}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Workspace Body */}
-        {proMode === 'canvas' ? (
+        {/* Full-Screen Animated Build Progress Theater while AI generates a new episode */}
+        {buildJob &&
+        buildJob.mode !== 'expand_arc' &&
+        (buildJob.status === 'queued' ||
+          buildJob.status === 'running' ||
+          buildJob.status === 'completed' ||
+          buildJob.status === 'failed') ? (
+          <BuildProgressTheater
+            job={buildJob}
+            onEnterStudio={() => {
+              setBuildJob(null)
+              setActiveJobId(null)
+            }}
+          />
+        ) : proMode === 'canvas' ? (
           <SagaBoardCanvas
             story={story}
             storyId={studio.saved?.id}

@@ -18,10 +18,10 @@ import type { Workshop } from './making.ts'
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 const ARCHITECT_MODELS = [
-  'google/gemini-3.8-flash',
-  'openai/gpt-6-luna',
   'google/gemini-2.5-flash',
   'openai/gpt-4o-mini',
+  'google/gemini-3.8-flash',
+  'openai/gpt-6-luna',
 ] as const
 
 function clampMeterLevel(v: number): number {
@@ -261,13 +261,14 @@ async function callArchitectLlm(
         model,
         temperature: 0.72,
         max_tokens: 7000,
+        response_format: { type: 'json_object' },
         provider: { data_collection: 'deny' },
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
       }),
-      signal: AbortSignal.timeout(90_000),
+      signal: AbortSignal.timeout(35_000),
     }).catch(() => null)
     if (!res?.ok) continue
     const body = (await res.json().catch(() => null)) as {
@@ -833,6 +834,7 @@ export async function runStoryBuildPipeline({
   walletStore,
   workshop,
   fetchFn = fetch,
+  onProgress,
 }: {
   jobId: string
   storyId: string
@@ -845,6 +847,7 @@ export async function runStoryBuildPipeline({
   walletStore?: Pick<WalletStore, 'settleAiCoins'> | undefined
   workshop?: Workshop | undefined
   fetchFn?: typeof fetch
+  onProgress?: ((snapshot: StoryBuildJobSnapshot) => void) | undefined
 }): Promise<void> {
   const tracks = initialTracks()
   const updateJob = async (
@@ -852,6 +855,23 @@ export async function runStoryBuildPipeline({
     stage: BuildJobStage,
     extra?: { productionScore?: number; settledCoins?: number; errorCode?: string | null },
   ) => {
+    const snap: StoryBuildJobSnapshot = {
+      id: jobId,
+      storyId,
+      mode: request.mode,
+      packageId: request.packageId,
+      status,
+      stage,
+      quotedCoins,
+      settledCoins: extra?.settledCoins ?? 0,
+      tracks: tracks.map((t) => ({ ...t })),
+      ...(typeof extra?.productionScore === 'number'
+        ? { productionScore: extra.productionScore }
+        : {}),
+      errorCode: extra?.errorCode ?? null,
+      updatedAt: new Date().toISOString(),
+    }
+    onProgress?.(snap)
     await withUserScope(pool, userId, (db) =>
       db.query(
         `UPDATE story_build_jobs

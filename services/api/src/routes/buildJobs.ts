@@ -135,12 +135,36 @@ export function registerBuildJobRoutes<E extends { Variables: { requestId: strin
     })
   })
 
-  // 3. Start Fixed-Price Autonomous Build Job (returns 202 immediately; worker loop runs in background)
+  const STALE_JOB_MINUTES = 4
+
+  // Automatically refund and fail any orphaned job stuck >4 minutes (e.g. Cloud Run instance rollover)
+  async function reapStaleJobs(user: string): Promise<void> {
+    if (!pool) return
+    const { rows } = await withUserScope(pool, user, (db) =>
+      db.query<{ id: string; coin_hold_key: string | null }>(
+        `UPDATE story_build_jobs
+         SET status='failed', error_code='TIMED_OUT_REFUNDED', settled_coins=0, updated_at=now()
+         WHERE author_id=$1
+           AND status IN ('queued', 'running')
+           AND updated_at < now() - ($2 * interval '1 minute')
+         RETURNING id, coin_hold_key`,
+        [user, STALE_JOB_MINUTES],
+      ),
+    ).catch(() => ({ rows: [] as Array<{ id: string; coin_hold_key: string | null }> }))
+    for (const stale of rows) {
+      if (stale.coin_hold_key && walletStore) {
+        await walletStore.settleAiCoins(user, stale.coin_hold_key, 0).catch(() => undefined)
+      }
+    }
+  }
+
+  // 3. Create Fixed-Price Autonomous Build Job (returns 202 queued; execution runs unthrottled on /stream SSE)
   app.post('/api/create/build-jobs', async (c) => {
     const user = await getAuthUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
     if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
     await enforceLimit(rateLimiter, 'build-jobs', user, 15, HOUR_MS)
+    await reapStaleJobs(user)
 
     const parsed = StoryBuildJobRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
@@ -172,7 +196,7 @@ export function registerBuildJobRoutes<E extends { Variables: { requestId: strin
       targetStoryId = created.id
     }
 
-    // Hold fixed coin package upfront
+    // Hold fixed coin package upfront (100% refunded automatically if build fails)
     const coinHoldKey = quotedCoins > 0 ? `build-job:${randomUUID()}` : null
     if (quotedCoins > 0 && coinHoldKey && walletStore) {
       const held = await walletStore.holdAiCoins(user, coinHoldKey, quotedCoins)
@@ -187,8 +211,8 @@ export function registerBuildJobRoutes<E extends { Variables: { requestId: strin
       db.query<Record<string, unknown>>(
         `INSERT INTO story_build_jobs (
            id, story_id, author_id, idempotency_key, mode, package_id,
-           status, stage, quoted_coins, settled_coins, coin_hold_key, progress_json
-         ) VALUES ($1,$2,$3,$4,$5,$6,'queued','outline',$7,0,$8,'[]'::jsonb)
+           status, stage, quoted_coins, settled_coins, coin_hold_key, progress_json, checkpoint_json
+         ) VALUES ($1,$2,$3,$4,$5,$6,'queued','outline',$7,0,$8,'[]'::jsonb,$9::jsonb)
          RETURNING *`,
         [
           jobId,
@@ -199,28 +223,41 @@ export function registerBuildJobRoutes<E extends { Variables: { requestId: strin
           req.packageId,
           quotedCoins,
           coinHoldKey,
+          JSON.stringify({ request: req }),
         ],
       ),
     )
 
-    // Launch non-blocking 6-stage pipeline with checkpointing
-    void runStoryBuildPipeline({
-      jobId,
-      storyId: targetStoryId,
-      userId: user,
-      request: req,
-      quotedCoins,
-      coinHoldKey,
-      pool,
-      apiKey: chatKey(env),
-      walletStore,
-      workshop,
-      fetchFn,
-    })
-
     const jobRow = inserted.rows[0]
     if (!jobRow) throw new AppError(500, 'INTERNAL_ERROR')
     return c.json(rowToSnapshot(jobRow), 202)
+  })
+
+  // 3b. List Active & Recent Build Jobs for the Logged-In Creator (never lose track of a build!)
+  app.get('/api/create/build-jobs', async (c) => {
+    const user = await getAuthUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    await reapStaleJobs(user)
+
+    const storyIdParam = c.req.query('storyId')
+    const storyFilter = storyIdParam ? z.uuid().safeParse(storyIdParam) : null
+    const { rows } = await withUserScope(pool, user, (db) =>
+      storyFilter?.success
+        ? db.query<Record<string, unknown>>(
+            `SELECT * FROM story_build_jobs
+             WHERE author_id=$1 AND story_id=$2
+             ORDER BY created_at DESC LIMIT 10`,
+            [user, storyFilter.data],
+          )
+        : db.query<Record<string, unknown>>(
+            `SELECT * FROM story_build_jobs
+             WHERE author_id=$1
+             ORDER BY created_at DESC LIMIT 12`,
+            [user],
+          ),
+    )
+    return c.json({ jobs: rows.map(rowToSnapshot) })
   })
 
   // 4. Poll Live Progress of a Build Job
@@ -230,6 +267,8 @@ export function registerBuildJobRoutes<E extends { Variables: { requestId: strin
     if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
     const jobId = z.uuid().safeParse(c.req.param('jobId'))
     if (!jobId.success) throw new AppError(400, 'BAD_REQUEST')
+    await reapStaleJobs(user)
+
     const { rows } = await withUserScope(pool, user, (db) =>
       db.query<Record<string, unknown>>(
         'SELECT * FROM story_build_jobs WHERE id=$1 AND author_id=$2',
@@ -238,6 +277,147 @@ export function registerBuildJobRoutes<E extends { Variables: { requestId: strin
     )
     if (!rows[0]) throw new AppError(404, 'NOT_FOUND')
     return c.json(rowToSnapshot(rows[0]))
+  })
+
+  // 4b. Live SSE Execution & Progress Stream (holds HTTP request open so Cloud Run keeps 100% unthrottled CPU!)
+  app.get('/api/create/build-jobs/:jobId/stream', async (c) => {
+    const user = await getAuthUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const jobId = z.uuid().safeParse(c.req.param('jobId'))
+    if (!jobId.success) throw new AppError(400, 'BAD_REQUEST')
+    await reapStaleJobs(user)
+
+    // Verify ownership first
+    const check = await withUserScope(pool, user, (db) =>
+      db.query<Record<string, unknown>>(
+        'SELECT * FROM story_build_jobs WHERE id=$1 AND author_id=$2',
+        [jobId.data, user],
+      ),
+    )
+    const initialRow = check.rows[0]
+    if (!initialRow) throw new AppError(404, 'NOT_FOUND')
+
+    const encoder = new TextEncoder()
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        let closed = false
+        const emit = (eventName: string, payload: unknown) => {
+          if (closed) return
+          try {
+            controller.enqueue(
+              encoder.encode(`event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`),
+            )
+          } catch {
+            closed = true
+          }
+        }
+        const heartbeat = setInterval(() => {
+          if (!closed) {
+            try {
+              controller.enqueue(encoder.encode(': keepalive\n\n'))
+            } catch {
+              closed = true
+            }
+          }
+        }, 5000)
+
+        try {
+          emit('progress', rowToSnapshot(initialRow))
+
+          // Atomically claim queued job so ONLY one stream executes the pipeline at 100% CPU
+          const claimed = await withUserScope(pool, user, (db) =>
+            db.query<Record<string, unknown>>(
+              `UPDATE story_build_jobs
+               SET status='running', updated_at=now()
+               WHERE id=$1 AND author_id=$2 AND status='queued'
+               RETURNING *`,
+              [jobId.data, user],
+            ),
+          )
+          const claimedRow = claimed.rows[0]
+          if (claimedRow) {
+            const checkpoint = claimedRow.checkpoint_json as { request?: unknown } | null
+            const parsedReq = StoryBuildJobRequest.safeParse(checkpoint?.request)
+            if (parsedReq.success) {
+              await runStoryBuildPipeline({
+                jobId: jobId.data,
+                storyId: claimedRow.story_id as string,
+                userId: user,
+                request: parsedReq.data,
+                quotedCoins: Number(claimedRow.quoted_coins ?? 0),
+                coinHoldKey: (claimedRow.coin_hold_key as string | null) ?? null,
+                pool,
+                apiKey: chatKey(env),
+                walletStore,
+                workshop,
+                fetchFn,
+                onProgress: (snap) => emit('progress', snap),
+              })
+            } else {
+              if (claimedRow.coin_hold_key && walletStore) {
+                await walletStore
+                  .settleAiCoins(user, claimedRow.coin_hold_key as string, 0)
+                  .catch(() => undefined)
+              }
+              await withUserScope(pool, user, (db) =>
+                db.query(
+                  `UPDATE story_build_jobs SET status='failed', error_code='INVALID_CHECKPOINT', updated_at=now() WHERE id=$1 AND author_id=$2`,
+                  [jobId.data, user],
+                ),
+              )
+            }
+            const finalRes = await withUserScope(pool, user, (db) =>
+              db.query<Record<string, unknown>>(
+                'SELECT * FROM story_build_jobs WHERE id=$1 AND author_id=$2',
+                [jobId.data, user],
+              ),
+            )
+            if (finalRes.rows[0]) emit('progress', rowToSnapshot(finalRes.rows[0]))
+          } else {
+            // Already running on another connection or already completed — tail DB snapshots cleanly
+            for (let i = 0; i < 180 && !closed; i++) {
+              const latest = await withUserScope(pool, user, (db) =>
+                db.query<Record<string, unknown>>(
+                  'SELECT * FROM story_build_jobs WHERE id=$1 AND author_id=$2',
+                  [jobId.data, user],
+                ),
+              )
+              const row = latest.rows[0]
+              if (!row) break
+              const snap = rowToSnapshot(row)
+              emit('progress', snap)
+              if (
+                snap.status === 'completed' ||
+                snap.status === 'failed' ||
+                snap.status === 'cancelled'
+              ) {
+                break
+              }
+              await new Promise((r) => setTimeout(r, 1200))
+            }
+          }
+        } finally {
+          clearInterval(heartbeat)
+          if (!closed) {
+            closed = true
+            try {
+              controller.close()
+            } catch {}
+          }
+        }
+      },
+    })
+
+    return new Response(stream, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        Connection: 'keep-alive',
+        'X-Accel-Buffering': 'no',
+      },
+    })
   })
 
   // 5. Automated Production Quality Audit + Simulated Playtest (unlocks 1-click publish!)

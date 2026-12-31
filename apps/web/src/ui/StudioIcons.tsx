@@ -328,3 +328,11 @@ export function IconMonitor({ size = 16, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function IconCheck({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  )
+}

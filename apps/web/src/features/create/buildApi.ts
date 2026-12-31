@@ -132,6 +132,69 @@ export async function pollBuildJob(jobId: string): Promise<StoryBuildJobSnapshot
   return (await res.json()) as StoryBuildJobSnapshot
 }
 
+export async function listBuildJobs(storyId?: string): Promise<StoryBuildJobSnapshot[]> {
+  const qs = storyId ? `?storyId=${encodeURIComponent(storyId)}` : ''
+  const res = await fetch(`/api/create/build-jobs${qs}`, { credentials: 'include' })
+  if (!res.ok) return []
+  const body = (await res.json().catch(() => ({}))) as { jobs?: StoryBuildJobSnapshot[] }
+  return body.jobs ?? []
+}
+
+/**
+ * Opens an SSE stream to `/api/create/build-jobs/:jobId/stream` which executes & streams the
+ * 6-stage build pipeline with 100% unthrottled Cloud Run CPU, falling back cleanly to polling on drop.
+ */
+export function streamBuildJob(
+  jobId: string,
+  onSnapshot: (snap: StoryBuildJobSnapshot) => void,
+): () => void {
+  let closed = false
+  let pollTimer: number | null = null
+  const url = `/api/create/build-jobs/${encodeURIComponent(jobId)}/stream`
+  const es = new EventSource(url, { withCredentials: true })
+
+  const startFallbackPoll = () => {
+    if (closed || pollTimer !== null) return
+    pollTimer = window.setInterval(() => {
+      void pollBuildJob(jobId).then((snap) => {
+        if (closed || !snap) return
+        onSnapshot(snap)
+        if (
+          snap.status === 'completed' ||
+          snap.status === 'failed' ||
+          snap.status === 'cancelled'
+        ) {
+          if (pollTimer !== null) window.clearInterval(pollTimer)
+        }
+      })
+    }, 2000)
+  }
+
+  es.addEventListener('progress', (event) => {
+    if (closed) return
+    try {
+      const snap = JSON.parse((event as MessageEvent).data) as StoryBuildJobSnapshot
+      onSnapshot(snap)
+      if (snap.status === 'completed' || snap.status === 'failed' || snap.status === 'cancelled') {
+        es.close()
+      }
+    } catch {
+      // ignore malformed keepalive
+    }
+  })
+
+  es.onerror = () => {
+    es.close()
+    startFallbackPoll()
+  }
+
+  return () => {
+    closed = true
+    es.close()
+    if (pollTimer !== null) window.clearInterval(pollTimer)
+  }
+}
+
 export async function runStoryAudit(storyId: string): Promise<{
   storyId: string
   slug: string
