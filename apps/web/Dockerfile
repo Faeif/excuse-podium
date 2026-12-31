@@ -172,6 +172,8 @@ server {
   server_name _;
   root /usr/share/nginx/html;
   index index.html;
+  absolute_redirect off;
+  port_in_redirect off;
 
   gzip on;
   gzip_vary on;
@@ -313,6 +315,13 @@ server {
     try_files $uri =404;
   }
 
+  location ~ ^/onboarding/.+\.(jpg|jpeg|webp|png)$ {
+    expires 30d;
+    add_header Cache-Control "public, max-age=2592000, stale-while-revalidate=86400" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    try_files $uri =404;
+  }
+
   # Runs code that players wrote, so it is shut in: only our own pages may show it, and it reaches nothing.
   location = /effect-box.html {
     add_header X-Content-Type-Options "nosniff" always;
@@ -369,7 +378,7 @@ server {
     add_header X-Frame-Options "DENY" always;
     add_header Permissions-Policy "microphone=(self)" always;
     add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
-    try_files $uri $uri/ /index.html;
+    try_files $uri /index.html;
   }
 
   location @og_prefixed_rewrite {
@@ -397,7 +406,7 @@ server {
     add_header X-Frame-Options "DENY" always;
     add_header Permissions-Policy "microphone=(self)" always;
     add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
-    try_files $uri $uri/ /index.html;
+    try_files $uri /index.html;
   }
 }
 EOF
