@@ -67,6 +67,7 @@ import { registerDrawRoutes } from './routes/draw.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { registerLibraryRoutes } from './routes/library.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
+import { registerOgRoutes } from './routes/og.ts'
 import { createTill } from './routes/paidOrder.ts'
 import { registerPlanRoutes } from './routes/plan.ts'
 import { registerPushRoutes } from './routes/push.ts'
@@ -426,7 +427,8 @@ export function createApp(deps: AppDeps) {
     rateLimiter,
     ...deps.billing,
   })
-  registerCatalogRoutes(app, { pool: deps.pool })
+  registerCatalogRoutes(app, { pool: deps.pool, ipOptions })
+  registerOgRoutes(app)
   const plans = loadPlans()
   const limitsOf = async (user: string) =>
     plans[walletStore ? planOf(await walletStore.getOrInitWallet(user)) : 'free']

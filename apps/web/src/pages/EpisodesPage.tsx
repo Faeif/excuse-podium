@@ -34,6 +34,7 @@ import {
   readExploreFilters,
 } from '../features/explore/FilterBar.tsx'
 import { FOR_YOU, GenreRail, genrePath, WITH_FRIENDS } from '../features/explore/GenreRail.tsx'
+import { GlobalBlendShelf } from '../features/explore/GlobalBlendShelf.tsx'
 import { CreatorsShelf, PopularShelf } from '../features/explore/PeopleShelves.tsx'
 import { LaterShelf, Shelf } from '../features/explore/Shelf.tsx'
 import { StageCards } from '../features/explore/StageCards.tsx'
@@ -350,7 +351,12 @@ function Stories({
     )
   }
   return (
-    <ForYou catalog={catalog} shelves={shelves} onShuffle={() => setSeed((value) => value + 1)} />
+    <ForYou
+      catalog={catalog}
+      shelves={shelves}
+      seed={seed}
+      onShuffle={() => setSeed((value) => value + 1)}
+    />
   )
 }
 
@@ -396,10 +402,12 @@ function FriendsHub({ catalog }: { catalog: CatalogListResponse | null }) {
 function ForYou({
   catalog,
   shelves,
+  seed,
   onShuffle,
 }: {
   catalog: CatalogListResponse
   shelves: Shelves
+  seed: number
   onShuffle: () => void
 }) {
   const { t, i18n } = useTranslation()
@@ -523,6 +531,7 @@ function ForYou({
         </Shelf>
       )}
       <FrameClipsStrip />
+      <GlobalBlendShelf seasons={seasons} refreshKey={seed} />
       {unfinished.length > 0 && <Shelf title={t('pages.explore.goOn')}>{cards(unfinished)}</Shelf>}
       <FriendsShelf />
       <CaseShelf />

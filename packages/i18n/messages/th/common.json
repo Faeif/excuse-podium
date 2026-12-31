@@ -477,6 +477,10 @@
       "genres": "หมวดเรื่อง",
       "forYou": "สำหรับคุณ",
       "forYouHint": "คละแนวให้ใหม่ทุกวัน",
+      "globalBlendTitle": "ยอดฮิตในพื้นที่ & มาแรงทั่วโลก",
+      "globalBlendHint": "จัดอันดับตามความนิยมในภาษาของคุณผสมเรื่องฮิตข้ามประเทศ",
+      "globalBlendHintCounts": "ท้องถิ่น {{local}} · ข้ามประเทศ {{global}}",
+      "globalBlendBadge": "GLOBAL",
       "romanceHub": "โรแมนซ์ & จีบตัวละคร",
       "romanceHubHint": "มหากาพย์แนวจีบหลากสไตล์ · ค่าความผูกพัน 5 ระดับ · หลายฉากจบ",
       "romanceSub": {

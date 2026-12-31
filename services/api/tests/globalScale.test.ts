@@ -1,10 +1,17 @@
 import {
   ALL_LOCALE_PROFILES,
+  CONTENT_LOCALES,
+  formatCompactNumber,
+  formatRelativeTime,
   LOCALE_REGISTRY,
+  normalizeContentLocale,
+  resolveBcp47,
   resolveFallbackChain,
   resolveLocalizedText,
+  resolveStoryLanguageSupport,
   sttHintForLocale,
 } from '@ep/contracts'
+import { Hono } from 'hono'
 import { describe, expect, it } from 'vitest'
 import { extractClientRegion } from '../src/domain/clientIp.ts'
 import { clampMcpText, MAX_MCP_TOOL_OUTPUT_BYTES } from '../src/domain/connectorTools.ts'
@@ -14,6 +21,9 @@ import {
   resolveDefaultCurrencyForRegion,
   resolvePricingTier,
 } from '../src/domain/pppPricing.ts'
+import { CONTENT_LOCALE_DIRECTIVES, paginateBeatText } from '../src/domain/sagaDirector.ts'
+import { registerCatalogRoutes } from '../src/routes/catalog.ts'
+import { registerOgRoutes } from '../src/routes/og.ts'
 
 describe('LOCALE_REGISTRY & sparse multi-language resolution', () => {
   it('resolves fallback chains cleanly for Wave 1/2/3 locales (th, en, vi, id, zh, ja, ko)', () => {
@@ -26,6 +36,66 @@ describe('LOCALE_REGISTRY & sparse multi-language resolution', () => {
     expect(resolveLocalizedText({ en: 'Late Boss', th: 'บอสมาสาย' }, 'zh')).toBe('Late Boss')
     expect(resolveLocalizedText({ zh: '迟到老板', en: 'Late Boss' }, 'zh')).toBe('迟到老板')
     expect(resolveLocalizedText({ th: 'บอสมาสาย' }, 'ja')).toBe('บอสมาสาย')
+  })
+
+  it('keeps Traditional Chinese (zh-TW) distinct from Simplified (zh) and formats compact numbers natively', () => {
+    expect(normalizeContentLocale('zh-Hant')).toBe('zh-TW')
+    expect(normalizeContentLocale('zh-HK')).toBe('zh-TW')
+    expect(normalizeContentLocale('zh-TW')).toBe('zh-TW')
+    expect(normalizeContentLocale('zh-Hans')).toBe('zh')
+    expect(normalizeContentLocale('zh-CN')).toBe('zh')
+    expect(normalizeContentLocale('pt-br')).toBe('pt-BR')
+    expect(normalizeContentLocale('es-MX')).toBe('es')
+    expect(resolveFallbackChain('zh-TW')).toEqual(['zh-TW', 'zh', 'en', 'th'])
+    expect(resolveBcp47('zh-TW')).toBe('zh-TW')
+    expect(resolveStoryLanguageSupport('th').ttsVerified).toBe(true)
+    expect(resolveStoryLanguageSupport('en').ttsVerified).toBe(true)
+    expect(resolveStoryLanguageSupport('ko').ttsVerified).toBe(false)
+    expect(resolveStoryLanguageSupport('ko').fontFamily).toBe('Noto Sans KR')
+    expect(resolveStoryLanguageSupport('id').fontFamily).toBeNull()
+
+    expect(formatCompactNumber(12000, 'ja')).toContain('万')
+    expect(formatCompactNumber(12000, 'ko')).toContain('만')
+    expect(formatRelativeTime(Date.now() - 2 * 86_400_000, 'en')).toContain('2')
+  })
+
+  it('provides AI Director directives for every ContentLocale and splits CJK prose cleanly', () => {
+    for (const loc of CONTENT_LOCALES) {
+      const dir = CONTENT_LOCALE_DIRECTIVES[loc]
+      expect(dir?.label.length).toBeGreaterThan(3)
+      expect(dir?.rules.length).toBeGreaterThan(20)
+      expect(dir?.openingPrompt.length).toBeGreaterThan(1)
+    }
+    const jaLong =
+      '雨が降る夜、渋谷の交差点で傘を差し出した。'.repeat(6) +
+      '彼の声は静かだったが、胸の奥が熱くなるのを止められなかった。'.repeat(4)
+    const parts = paginateBeatText(jaLong, 'ja')
+    expect(parts.length).toBeGreaterThan(1)
+    expect(parts.join('')).toBe(jaLong)
+  })
+
+  it('serves localized OG + hreflang HTML for crawlers and ranked 75/25 feed JSON', async () => {
+    const app = new Hono<{ Variables: { requestId: string } }>()
+    registerOgRoutes(app)
+    registerCatalogRoutes(app)
+
+    const ogRes = await app.request('http://localhost/api/og/ko/stories/saga-02-velvet-contract')
+    expect(ogRes.status).toBe(200)
+    const html = await ogRes.text()
+    expect(html).toContain('lang="ko-KR"')
+    expect(html).toContain('hreflang="zh-TW"')
+    expect(html).toContain('hreflang="x-default"')
+    expect(html).toContain('og:image')
+
+    const rankedRes = await app.request('http://localhost/api/catalog/ranked?locale=ko&limit=12')
+    expect(rankedRes.status).toBe(200)
+    const ranked = (await rankedRes.json()) as {
+      viewerLocale: string
+      items: Array<{ id: string; isCrossBorder: boolean }>
+    }
+    expect(ranked.viewerLocale).toBe('ko')
+    expect(ranked.items.length).toBeGreaterThan(0)
+    expect(ranked.items.every((i) => typeof i.isCrossBorder === 'boolean')).toBe(true)
   })
 })
 

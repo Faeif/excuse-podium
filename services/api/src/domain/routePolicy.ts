@@ -79,6 +79,9 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
 
   // Catalog & static stage info
   policy('GET', '/api/catalog', 'public_read'),
+  policy('GET', '/api/catalog/ranked', 'public_read'),
+  policy('GET', '/api/og/:locale/episodes', 'public_read'),
+  policy('GET', '/api/og/:locale/stories/:id', 'public_read'),
   policy('GET', '/api/cases', 'public_read'),
   policy('GET', '/api/catalog/:id', 'public_read'),
   policy('GET', '/api/catalog/:id/standing', 'public_read'),

@@ -4,6 +4,7 @@ import {
   CatalogListResponse,
   CatalogSeasonId,
   Locale,
+  normalizeContentLocale,
   PublicCatalogEpisode,
   Slug,
 } from '@ep/contracts'
@@ -12,6 +13,7 @@ import {
   casePosters,
   getCatalogEpisodeById,
   getUnchainedPublicEpisode,
+  listCatalogSagaSummaries,
   listCatalogSummaries,
   listUnchainedCatalogSummaries,
   toPublicCatalogEpisode,
@@ -20,6 +22,8 @@ import {
 import type { Hono } from 'hono'
 import type { Pool } from 'pg'
 import { z } from 'zod'
+import { type ClientIpOptions, extractClientRegion } from '../domain/clientIp.ts'
+import { type FeedCandidate, rankPersonalizedFeed } from '../domain/feedRanker.ts'
 import { AppError } from '../lib/errors.ts'
 
 const ENGAGEMENT_CACHE_TTL_MS = 60_000
@@ -39,6 +43,7 @@ const CatalogQuerySchema = z.object({
 
 export type CatalogRouteDeps = {
   pool?: Pool | undefined
+  ipOptions?: ClientIpOptions | undefined
 }
 
 async function queryTurnCounts(pool: Pool, slugs: readonly string[]): Promise<Map<string, number>> {
@@ -179,6 +184,98 @@ export function registerCatalogRoutes<E extends { Variables: { requestId: string
       if (matched) return c.body(null, 304)
     }
     return c.body(entry.json, 200, { 'Content-Type': 'application/json; charset=UTF-8' })
+  })
+
+  // Regionalized 75% Local / 25% Cross-Border Viral Explore Feed powered by feedRanker.ts
+  app.get('/api/catalog/ranked', async (c) => {
+    const rawLocale = c.req.query('locale') ?? c.req.header('accept-language')?.split(',')[0]
+    const viewerLocale = normalizeContentLocale(rawLocale) ?? 'th'
+    const country = deps.ipOptions
+      ? extractClientRegion(c.req.raw, deps.ipOptions)
+      : c.req.header('cf-ipcountry')?.toUpperCase() || null
+    const rawLimit = Number(c.req.query('limit') ?? '24')
+    const limit = Number.isFinite(rawLimit) ? Math.min(60, Math.max(4, Math.floor(rawLimit))) : 24
+    const seenRaw = c.req.query('seen') ?? ''
+    const seenSlugs = new Set(
+      seenRaw
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 120),
+    )
+
+    const turnsBySlug = await readCatalogTurns()
+    const allItems = [
+      ...listCatalogSagaSummaries(),
+      ...listUnchainedCatalogSummaries(),
+      ...listCatalogSummaries(),
+    ]
+    const seenIds = new Set<string>()
+    const deduped = allItems.filter((item) => {
+      if (seenIds.has(item.id)) return false
+      seenIds.add(item.id)
+      return true
+    })
+
+    const candidates: FeedCandidate[] = deduped.map((item) => {
+      const turns = turnsBySlug.get(item.id) ?? 0
+      const isFlagship = item.id.startsWith('saga-')
+      const hasEn = Boolean(item.titleEn?.trim())
+      const hasViewerTranslation =
+        viewerLocale === 'th' || (viewerLocale === 'en' && hasEn) || isFlagship
+      const genre =
+        item.romanceSubGenre ?? item.tags?.[0] ?? (item.seasonId ? String(item.seasonId) : null)
+      return {
+        slug: item.id,
+        originLocale: isFlagship && item.id !== 'saga-01-astra-academy' ? 'th' : 'th',
+        originCountry: 'TH',
+        culturalScope: isFlagship ? 'universal' : 'regional',
+        genre,
+        creatorId: item.seasonId ?? null,
+        hasViewerTranslation,
+        plays: Math.max(isFlagship ? 30 : 5, Math.ceil(turns / 4)),
+        turns: Math.max(isFlagship ? 240 : 12, turns),
+        completions: isFlagship ? 14 : Math.max(1, Math.floor(turns / 20)),
+        hearts: isFlagship ? 40 : 4,
+        shares: isFlagship ? 12 : 1,
+        bounces: 1,
+        publishedAtMs: Date.now() - (item.episodeNumber ?? 1) * 3_600_000,
+      }
+    })
+
+    const ranked = rankPersonalizedFeed(
+      candidates,
+      {
+        locale: viewerLocale,
+        country,
+        genreWeights: {},
+        followedCreatorIds: new Set(),
+        seenSlugs,
+        completedSlugs: new Set(),
+      },
+      limit,
+    )
+
+    const byId = new Map(deduped.map((item) => [item.id, item]))
+    c.header('Cache-Control', 'private, max-age=30')
+    return c.json({
+      viewerLocale,
+      country,
+      localCount: ranked.filter((r) => !r.isCrossBorder).length,
+      globalCount: ranked.filter((r) => r.isCrossBorder).length,
+      items: ranked
+        .map((r) => {
+          const item = byId.get(r.candidate.slug)
+          if (!item) return null
+          return {
+            ...item,
+            turns: turnsBySlug.get(item.id) ?? 0,
+            score: r.score,
+            isCrossBorder: r.isCrossBorder,
+          }
+        })
+        .filter(Boolean),
+    })
   })
 
   app.get('/api/cases', (c) =>

@@ -477,6 +477,10 @@
       "genres": "Kinds of stories",
       "forYou": "For you",
       "forYouHint": "A new mix every day",
+      "globalBlendTitle": "Popular Locally & Trending Worldwide",
+      "globalBlendHint": "Ranked for your locale with curated cross-border hits",
+      "globalBlendHintCounts": "{{local}} local · {{global}} global",
+      "globalBlendBadge": "GLOBAL",
       "romanceHub": "Romance & Dating Sagas",
       "romanceHubHint": "Multi-route romance sagas with 5-tier bond progression & multiple endings",
       "romanceSub": {

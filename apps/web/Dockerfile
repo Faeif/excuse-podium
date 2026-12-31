@@ -154,6 +154,12 @@ map $http_x_client_ip $ep_visitor_ip {
   ""      $ep_xff_last_hop;
 }
 
+# Social/search preview crawlers receive server-rendered OG + hreflang HTML from ep-api.
+map $http_user_agent $ep_is_og_bot {
+  default 0;
+  ~*(kakaotalk-scrap|linespider|facebookexternalhit|twitterbot|discordbot|slackbot|telegrambot|whatsapp|linkedinbot|yeti|googlebot|bingbot) 1;
+}
+
 # Edge burst protection at Nginx before requests hit Node.js (classroom/event NAT-safe: 150 req/s + 300 burst per IP;
 # per-actor abuse protection is enforced downstream in Redis by ep-api).
 limit_req_zone $ep_visitor_ip zone=ep_api_burst:10m rate=150r/s;
@@ -179,7 +185,7 @@ server {
   add_header Referrer-Policy "strict-origin-when-cross-origin" always;
   add_header X-Frame-Options "DENY" always;
   add_header Permissions-Policy "microphone=(self)" always;
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
 
   error_page 429 = @rate_limited;
 
@@ -348,6 +354,38 @@ server {
     try_files $uri =404;
   }
 
+  location ~ ^/(th|en|id|vi|es|pt-br|zh-tw|ko|ja)/(stories/[a-z0-9-]+|episodes)/?$ {
+    error_page 418 = @og_prefixed_rewrite;
+    if ($ep_is_og_bot = 1) {
+      return 418;
+    }
+    if ($ep_needs_canonical_redirect = 1) {
+      return 301 https://${CANONICAL_HOST}$request_uri;
+    }
+    add_header Cache-Control "no-cache, must-revalidate" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Permissions-Policy "microphone=(self)" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
+    try_files $uri $uri/ /index.html;
+  }
+
+  location @og_prefixed_rewrite {
+    rewrite ^/([^/]+)/(.+?)/?$ /api/og/$1/$2 break;
+    proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_ssl_server_name on;
+    proxy_ssl_name ${API_UPSTREAM_SNI};
+    proxy_ssl_session_reuse on;
+    proxy_set_header Host ${API_UPSTREAM_SNI};
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $ep_forwarded_proto;
+    proxy_set_header X-EP-Proxy-Secret "${INTERNAL_PROXY_SECRET}";
+  }
+
   location / {
     if ($ep_needs_canonical_redirect = 1) {
       return 301 https://${CANONICAL_HOST}$request_uri;
@@ -358,7 +396,7 @@ server {
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header X-Frame-Options "DENY" always;
     add_header Permissions-Policy "microphone=(self)" always;
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
     try_files $uri $uri/ /index.html;
   }
 }
