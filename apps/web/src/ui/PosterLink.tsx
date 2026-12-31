@@ -19,6 +19,8 @@ interface PosterLinkProps {
   visualArt?: ReactNode
   /** Optional intent-based prefetch when user hovers or focuses the poster. */
   onIntent?: (() => void) | undefined
+  /** Optional quick-view intercept on plain left-click (preserves Cmd/Ctrl+click new tab). */
+  onOpen?: (() => void) | undefined
   /** What lies over the picture. */
   children?: ReactNode
 }
@@ -35,6 +37,7 @@ export function PosterLink({
   face,
   visualArt,
   onIntent,
+  onOpen,
   children,
 }: PosterLinkProps) {
   return (
@@ -42,6 +45,11 @@ export function PosterLink({
       href={href}
       onPointerEnter={onIntent}
       onFocus={onIntent}
+      onClick={(e) => {
+        if (!onOpen || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+        e.preventDefault()
+        onOpen()
+      }}
       className="group flex flex-col gap-2 rounded-card transition-transform duration-200 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream active:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="relative aspect-[3/4] overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors group-hover:border-marquee">

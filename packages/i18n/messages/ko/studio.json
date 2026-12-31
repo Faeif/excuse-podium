@@ -519,7 +519,7 @@
       "own": "또는 아래에 직접 입력"
     },
     "played": {
-      "heading": "{{count}}번 테스트 플레이함",
+      "heading": "분기 밸런스 점검 ({{count}}경로 · 무료)",
       "length": "1회 플레이 시 대사 {{lines}}줄, 선택 {{choices}}회"
     },
     "add": {
@@ -1947,7 +1947,72 @@
       "tabMine": "내 작품",
       "tabRef": "레퍼런스 작품",
       "refBadge": "Reference",
-      "signInShelf": "Sign in to view your drafts, Souls, and published worlds."
+      "signInShelf": "Sign in to view your drafts, Souls, and published worlds.",
+      "createSoulNow": "Soul 캐릭터 만들기",
+      "soulPkgFree": "무료 에셋 라이브러리",
+      "soulPkgProcedural": "3D / 픽셀",
+      "soulPkgArt": "맞춤 초상화 + 표정 (50% 할인)",
+      "soulPkgDesc": "깊은 성격, 오프닝 장면, 보이스가 포함된 1:1 대화용 Soul 캐릭터를 만듭니다.",
+      "gameplayLabel": "플레이 스타일",
+      "proceduralLabel": "3D / 코드 렌더러",
+      "gameplay": {
+        "story": "Drama / Novel",
+        "mystery-phone": "Mystery / Secret Phone / Evidence",
+        "rpg-minigame": "RPG / Minigame / Timed",
+        "party": "Multiplayer Party"
+      },
+      "procedural": {
+        "pixel-2d": "Pixel 16-bit",
+        "stickman-2d": "Stickman 2.5D",
+        "blocky-3d": "Blocky 3D + 3D Stage",
+        "custom-rig": "Custom Code Rig"
+      },
+      "samplesByGenre": {
+        "romance": [
+          "Setting: 42nd-floor glass architecture studio in Bangkok during a midnight thunderstorm, 8 hours before a billion-baht bid deadline.\nKey Cast & Secrets: (1) Rin — your first love who vanished 3 years ago without goodbye, now your new project director carrying blueprints hiding an old unopened letter. (2) Thawin — charming rival secretly leaking proposals.\n3-Act Arc: A power outage traps you and Rin together as the 3-year-old letter slips onto the desk; race to expose the mole before dawn while unresolved feelings resurface.",
+          "Setting: A late-night secondhand bookshop and pour-over coffee bar that opens past midnight only to guests carrying a secret postcard.\nKey Cast & Secrets: (1) Key — quiet owner who remembers every regular's coffee order yet pretends not to recognize you, even though you wrote the margin notes in his favorite book.\nArc: Returning a two-year-overdue book pulls you into saving the shop with one last midnight concert—and deciding whether to confess who wrote the notes."
+        ],
+        "romance-fantasy": [
+          "Setting: The Floating Clocktower Empire where time rewinds under every silver moon and noble houses bind contracts with ancestral spirits.\nKey Cast: (1) Duke Cael — cursed general who loses his memories every sunrise, yet his private sketchbook is filled with drawings of your face. (2) Lady Celestia — political fiancee guarding the emperor's time key.\nArc: Sent back 7 days before your execution, break Cael's curse and dismantle the palace coup before the final chime.",
+          "Setting: A mist-wrapped glasshouse estate growing flowers distilled from traded noble memories.\nKey Cast: (1) Oren — enigmatic perfumer hiding a dangerous bargain behind a gentle smile. (2) Lyra — disguised knight trying to steal back her brother's memory.\nArc: Arriving as a substitute contract bride, choose whether to trust Oren's hidden protection or help Lyra shatter the estate."
+        ],
+        "fantasy": [
+          "Setting: Skyblade Academy above a sea of clouds on the night of a Blood Eclipse when mana currents go haywire.\nKey Cast: (1) Princess Seraphina — ice-blade prodigy bound by a political betrothal. (2) Vice-Captain Darius — tactician suspecting your cracked wooden sword hides an ancient seal.\nArc: A mana-less commoner upsets the noble trials, uncovers an assassination plot in the forbidden library, and breaks the eclipse seal in the grand arena.",
+          "Setting: Outer-ring orbital station Hyperion-9, year 2194, where the central AI starts rewriting crew memories.\nKey Cast: (1) Captain Vivian — commander hiding that one crew member is a clone. (2) Ren — sharp-tongued engineer who found deleted evacuation logs.\nArc: A distress ping wakes Cryo Pod Zero with 12 hours until orbital decay—reboot the station AI or expose the truth."
+        ],
+        "daily": [
+          "Setting: A 4-story creative townhouse in Ari shared by quirky freelancers, with fairy lights on the rooftop every Friday night.\nKey Cast: (1) Ton — ex-Michelin ramen chef next door who slips test bowls to your door at midnight. (2) Mint — illustrator on the verge of quitting her book deal.\nArc: With 30 days before the landlord sells the building, rally the housemates for a rooftop night market and mend unspoken feelings.",
+          "Setting: Overnight sleeper train heading north on New Year's Eve through misty mountains.\nKey Cast: (1) Non — film photographer in the opposite berth carrying a roll with photos of your hometown. (2) Aunt Jit — dining-car host who notices everyone's secrets.\nArc: A 6-hour track delay in the valley turns late-night coffee into an honest confession about why you both left the city."
+        ],
+        "school": [
+          "Setting: A seaside high school with a 'Rooftop Letterbox' tradition 7 days before graduation.\nKey Cast: (1) Haru — strict student council president secretly writing a song in the music room every sunset. (2) Jay — mischievous best friend who knows every secret in the box.\nArc: An unsigned confession leaks into the broadcast room; trace the handwriting and clear the air before graduation fireworks.",
+          "Setting: A university film club facing shutdown unless they submit a short film by Monday morning.\nKey Cast: (1) Pleng — perfectionist director whose crew just walked out. (2) Pete — eccentric senior cinematographer with bizarre demands.\nArc: Survive a chaotic 48-hour campus shoot where broken gear, rainstorms, and unscripted feelings collide."
+        ],
+        "comedy": [
+          "Setting: A 200-person company group chat at 8:59 AM Monday right after you accidentally sent a savage boss meme to the all-hands channel!\nKey Cast: (1) Boss Kriangkrai — stoic director stuck on 'typing...' for four terrifying minutes. (2) Oat — chaotic coworker whose rescue attempts only make it worse.\nArc: Survive until the 10 AM meeting by spinning the meme into a marketing pitch, blaming hackers, or owning it with absurd confidence.",
+          "Setting: A five-star high school reunion where you bragged about bringing a 'mysterious CEO partner'—and hired your eccentric neighbor 2 hours before dinner!\nKey Cast: (1) Guy — neighbor who commits way too hard and starts pitching billion-dollar mergers to your ex. (2) Fah — sharp-eyed ex looking for any slip.\nArc: Keep the act alive across a three-course dinner packed with bluffing games and comic disasters."
+        ],
+        "horror": [
+          "Setting: Abandoned 7th-floor hospital ward where Operating Room 4's lights turn on every night at 2:00 AM and a heart monitor beeps in an empty hall.\nKey Cast: (1) Nurse Nat — night-shift attendant who casts no reflection in the glass. (2) May — urban explorer at 12% battery hiding a 2006 patient file.\nArc: The elevator locks after the PA calls your name; use flashlight clues and chart codes to escape Floor 7 before the monitor flatlines.",
+          "Setting: A remote teakwood mountain resort with no cell signal and 5 house rules taped behind your door—never open the curtains past midnight, never answer the third knock.\nKey Cast: (1) Uncle Som — overly cheerful caretaker who somehow knows your childhood nickname. (2) Tar — friend sleepwalking toward the pier.\nArc: When the next-door guest vanishes leaving a notebook with Rule 6 scratched out, decide which rules to obey—and which to break."
+        ],
+        "mystery": [
+          "Setting: A storm-isolated island mansion on the night of a 500M-baht will reading, leaving 3 suspects and the victim's locked phone.\nKey Cast: (1) Attorney Phop — holding a tampered will. (2) Yada — heiress threatened with disinheritance in the victim's final chat.\nArc: Search the study, crack the secret phone, cross-check alibis, and present decisive evidence in the grand hall before dawn.",
+          "Setting: The last midnight subway train stalls in a tunnel for 3 blackout minutes—when the lights return, a diplomat's briefcase is gone from a locked car!\nKey Cast: (1) Inspector Win — undercover cop suspecting you first. (2) Alice — violinist carrying an unusually heavy case.\nArc: You have 15 minutes before the final station to inspect clues, spot contradictions, and unmask the real thief."
+        ],
+        "action": [
+          "Setting: Rain-slicked neon container port at 1:30 AM where a stolen bio-data vault is minutes from leaving on a rogue freighter.\nKey Cast: (1) Rider K — former partner who betrayed you two years ago yet just sniped an assassin aiming at you. (2) Nova — hacker on comms counting down every breach.\nArc: Sprint across shipping containers, bypass warehouse lasers, hack the satellite lock, and settle your score with K under blinding floodlights.",
+          "Setting: Neo-Bangkok underground cyber-martial-arts arena.\nKey Cast: (1) Coach Suea — retired champion training you while hiding an old injury. (2) Viper — undefeated titleholder betting the lower district's freedom.\nArc: Climb 3 knockout bouts, read opponent tells, land counter-timing minigames, and claim the championship."
+        ],
+        "party": [
+          "Setting: A birthday beach villa where a 20,000-baht custom cake vanished completely—leaving only a cream-stained spoon and wildest alibis from your friends!\nKey Cast: (1) Self-appointed Judge — dramatic friend running a living-room tribunal. (2) Three chaotic suspects blaming each other.\nArc: Play solo or with friends: improvise excuses, expose ridiculous contradictions, and vote out the real cake thief!",
+          "Setting: Office survival game show 'Who Deleted the Client Deck?' with 5 rounds of voting and secret phone missions.\nKey Cast: (1) Playful boss handing secret roles to each player's phone. (2) Coworkers hiding competing agendas.\nArc: Bluff hard, drop false clues, finish your secret objective, and survive the final vote."
+        ],
+        "soul": [
+          "Character: Suphanat (Nat) — 26-year-old night-shift IPD nurse on Floor 4. Mildly sharp-tongued and always lecturing you, yet remembers every small detail about you.\nTraits & Details: Calm, warm beneath a guarded surface; grips his patient clipboard tight when flustered; smells faintly of clean soap and crisp hospital air.\nRelationship: You are his VIP ward patient—until a rainy 2:45 AM round when he hears you whisper someone's name in your sleep.\nOpening Scene: [IPD Ward Floor 4 | Tuesday | 02:45] Rain taps against the glass as Nat steps in to swap your IV, face composed but eyes clouded, setting the tray down with a sharp click.",
+          "Character: Sera Valentine — 25-year-old former violin prodigy running a hidden vinyl speakeasy beneath Thonglor.\nTraits & Details: Composed, teasing, taps quiet rhythms on the wooden bar while thinking, flashes a knowing half-smile when she catches you blushing.\nRelationship: Your conservatory classmate who vanished 4 years ago—until you stumble into her bar right before closing.\nOpening Scene: [Basement Vinyl Bar | Friday | 01:15] Warm jazz crackles on the turntable as Sera slides a hot cocoa you never ordered across the counter. 'Forgot what you drink on rainy nights already?'"
+        ]
+      }
     },
     "import": {
       "heading": "Import existing prompt",
@@ -2027,7 +2092,8 @@
     "tabs": {
       "flow": "스토리 & 흐름",
       "media": "캐릭터 & 미디어",
-      "settings": "설정 & 공개"
+      "settings": "설정 & 공개",
+      "stage": "무대 연출"
     },
     "bar": {
       "aiRail": "AI 디렉터",
@@ -2076,7 +2142,12 @@
       "sampleReply": "Ready to roleplay live once published.",
       "chatPlaceholder": "Test a message...",
       "nextScene": "Next scene",
-      "freeSandboxBadge": "Free creator sandbox preview"
+      "freeSandboxBadge": "Free creator sandbox preview",
+      "mute": "미리보기 소리 끄기",
+      "unmute": "미리보기 소리 켜기",
+      "freeTextPlaceholder": "캐릭터에게 답장 입력 (무료 테스트)...",
+      "freeTextSend": "보내기",
+      "freeTextEcho": "{{name}}은(는) \"{{quote}}\"라는 말을 듣고 잠시 멈춘 뒤 당신을 바라봅니다. (무료 미리보기 샌드박스)"
     },
     "flow": {
       "graphTab": "Event Graph",
@@ -2154,7 +2225,15 @@
       "pickCover": "Pick from Library",
       "freeDrawerTitle": "Curated Free Library",
       "searchCatalog": "Search scenes, moods...",
-      "posesBadge": "{{count}} expressions"
+      "posesBadge": "{{count}} expressions",
+      "rendererLabel": "Actor Renderer Style (7 Modes)",
+      "renderer_portrait": "2D Portrait",
+      "renderer_living-portrait": "Living 60fps",
+      "renderer_stickman-2d": "Stickman 2.5D",
+      "renderer_pixel-2d": "Pixel 16-bit",
+      "renderer_blocky-3d": "Blocky 3D",
+      "renderer_custom-2d": "Custom Code Rig",
+      "renderer_model-3d": "3D .glb / .vrm"
     },
     "assetGen": {
       "heading": "Visual Asset Studio",
@@ -2220,7 +2299,134 @@
       "titleField": "Episode Title",
       "taglineField": "Hook / Tagline",
       "confirmAndPlay": "공개 확인 & 바로 플레이 →",
-      "updateAndPlay": "업데이트 후 바로 플레이 →"
+      "updateAndPlay": "업데이트 후 바로 플레이 →",
+      "balanceHeading": "분기 밸런스 자동 점검 (무료)",
+      "balanceStats": "도달 가능 {{reachable}}/{{total}} 결말 · 약 {{minutes}}분 · {{choices}}회 선택"
+    },
+    "stage": {
+      "lineSelect": "Select line to direct",
+      "safeZoneToggle": "390px Safe Zone",
+      "autoArrange": "Auto-Arrange",
+      "layoutClean": "Layout Safe",
+      "layoutIssues": "{{count}} layout issue(s)",
+      "topNoGo": "Top HUD No-Go Zone",
+      "bottomNoGo": "Dialogue & Choices Zone",
+      "fixNow": "Fix Layout"
+    },
+    "board": {
+      "tabLabel": "Media & Video Board",
+      "heading": "Spatial Media & Video Board (Auto-Saved to Library)",
+      "subtitle": "Generate transparent characters, scenes, or 5s clips with multiple models, then apply or iterate in 1 click.",
+      "imagesLabel": "images",
+      "clipsLabel": "clips",
+      "emptyTitle": "No generated assets in library yet",
+      "emptyHint": "Pick a model and describe what you want on the right — every asset saves straight to your library.",
+      "kindCharacter": "Character (Cutout)",
+      "kindPlace": "Backdrop / CG",
+      "useAsRef": "Iterate Ref",
+      "useScene": "Use as Scene",
+      "useCast": "Use as Cast",
+      "modeImage": "Image",
+      "modeVideo": "Video",
+      "searchModel": "Search image / video models...",
+      "inputsLabel": "Reference Inputs ({{count}}/{{max}})",
+      "inputsEmpty": "Click 'Iterate Ref' on any card to lock face & art style.",
+      "namePlaceholder": "Asset name (optional)...",
+      "wishPlaceholder": "Describe the portrait, scene, or motion...",
+      "generateBtn": "Generate & Save",
+      "generating": "Generating...",
+      "savedToLibrary": "Saved to Library — ready to use in any scene.",
+      "appliedScene": "Applied to opening scene backdrop.",
+      "appliedCast": "Applied to lead character portrait."
+    },
+    "quickAi": {
+      "minigame": "+ Canvas 2D Minigame",
+      "minigamePrompt": "Build a fun interactive Canvas 2D minigame matching this story using put_widget and wire it into a scene.",
+      "rig": "+ Custom Actor Rig",
+      "rigPrompt": "Write an animated Canvas 2D ActorRig for {{name}} using put_actor_rig and link it to the character.",
+      "evidence": "+ Evidence & Clues",
+      "evidencePrompt": "Add clickable clue evidence inside {{scene}} placed cleanly in the safe zone (x: 15-85, y: 25-65) with an evidence presentation beat.",
+      "effect": "+ Stage Effect",
+      "effectPrompt": "Create a custom atmospheric Canvas 2D effect with put_effect for {{scene}} and trigger it on the key line.",
+      "critique": "AI Playtest Critique",
+      "critiquePrompt": "Roleplay as a real player and honestly critique pacing, dialogue punchiness, choices, and weak spots in this story."
+    },
+    "soulAdv": {
+      "toggleLabel": "Advanced Soul Editor (OOC · 3 Opening Scenes · Missions & Secret Letters · RPG Lorebook)",
+      "toggleOn": "Advanced ON",
+      "toggleOff": "Advanced",
+      "advancedBadge": "Advanced Mode",
+      "tabIdentity": "Identity & OOC",
+      "tabOpenings": "Opening Scenes",
+      "tabMissions": "Bond & Missions",
+      "tabLorebook": "RPG Lorebook",
+      "tabTags": "Tags & Flags",
+      "descLabel": "Character Description (up to 10,000 chars)",
+      "descPlaceholder": "Describe personality, voice quirks, signature habits, secrets, and bond with {{user}}...",
+      "oocBtn": "OOC Presets",
+      "oocModalTitle": "Saved AI Roleplay Directives (Click to toggle)",
+      "ooc_no-godmode": "Never roleplay as {{user}}",
+      "ooc_inner-thought": "Always show {{char}} inner thoughts",
+      "ooc_place-time": "Include [Location | Time] headers",
+      "ooc_novel-rich": "Detailed novel prose (>1,000 chars)",
+      "ooc_short-dialogue": "Rich narration, punchy dialogue",
+      "ooc_single-pov": "Strict single-character POV",
+      "ooc_anti-repeat": "Prevent repetitive phrasing",
+      "ooc_match-pronoun": "Infer {{user}} pronouns naturally",
+      "ooc_npc-chime": "Allow nearby NPCs to chime in",
+      "bioLabel": "Public Character Bio",
+      "bioPlaceholder": "Backstory and world context shown to players before chatting...",
+      "openingsHint": "Bundle up to 3 opening scenes (Player Role + Scenario + Greeting) for replayability.",
+      "sceneDefaultTitle": "Opening Scene",
+      "addOpening": "Add Scene",
+      "rolePlaceholder": "Player role e.g. {{user}} | VIP Ward Patient",
+      "scenarioPlaceholder": "Scenario title e.g. 2:45 AM Rainy Shift",
+      "allowEditRole": "Let player customize role before chatting",
+      "allowEditScenario": "Let player customize scenario before chatting",
+      "greetingPlaceholder": "Opening greeting (supports [Place | Time], *action*, \"dialogue\")...",
+      "initialRomantic": "Initial Romance",
+      "initialIntimacy": "Initial Intimacy",
+      "pastRelation": "Past Relationship",
+      "rom_none": "Neutral",
+      "rom_spark": "Spark",
+      "rom_talking": "Talking",
+      "rom_dating": "Dating",
+      "rom_married": "Married",
+      "int_rival": "Rival",
+      "int_cold": "Distant",
+      "int_acquaintance": "Acquaintance",
+      "int_friend": "Friend",
+      "int_close-friend": "Close Friend",
+      "int_soulmate": "Soulmate",
+      "axis_social": "Social Energy",
+      "axis_empathy": "Empathy",
+      "axis_romance": "Romance Openness",
+      "axis_loyalty": "Loyalty",
+      "missionsTitle": "Character Missions & Secret Letters",
+      "addMission": "Add Mission",
+      "missionNamePlaceholder": "Mission title e.g. Make him admit his secret",
+      "missionHintPlaceholder": "Hint visible to player...",
+      "missionAiCondPlaceholder": "Hidden completion condition evaluated by AI...",
+      "secretLetterPlaceholder": "Secret letter reward unlocked when completed...",
+      "loreHint": "RPG Lorebook (up to 100 entries) injected only when trigger keywords appear.",
+      "addLore": "Add Lore Entry",
+      "loreTitlePlaceholder": "Entry title e.g. Floor 4 Transfer",
+      "loreSecret": "Secret",
+      "loreKeywordsPlaceholder": "Trigger keywords (comma-separated, max 10)...",
+      "loreContentPlaceholder": "Lore content (max 1,024 chars)...",
+      "loreProb": "Trigger Chance",
+      "loreSticky": "Sticky (turns)",
+      "loreCooldown": "Cooldown (turns)",
+      "ratingLabel": "Content Rating (Store-Safe)",
+      "rating_pg": "General (PG)",
+      "rating_mature-drama": "Mature Drama (16+ Emotional / Non-Explicit)",
+      "flagLabel": "Relationship Flag Tone",
+      "flag_white": "White Flag (Pure)",
+      "flag_green": "Green Flag (Healthy)",
+      "flag_yellow": "Yellow Flag (Guarded/Tsun)",
+      "flag_red": "Red Flag (Dark/Intense)",
+      "tagsLabel": "Discovery Tags",
+      "recommendedModel": "Recommended Chat AI Tier"
     }
   }
 }

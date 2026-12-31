@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto'
 import {
   type ChatMode,
   type CreatedStory,
+  findStageLayoutIssues,
   findStoryProblems,
   SKILL_IDS,
   type SkillId,
@@ -59,9 +60,36 @@ function systemText(prompt: AiPrompt, skills: StoryChatDeps['skills']): string {
   ].join('\n\n')
 }
 
-const showStory = (story: CreatedStory) => {
+const COMPACT_STORY_CHARS = 18_000
+
+const showStory = (story: CreatedStory, focus?: StoryChatRequest['only']) => {
   const mark = `STORY_${randomBytes(6).toString('hex')}`
-  return `<${mark}>${JSON.stringify(story)}</${mark}>`
+  const raw = JSON.stringify(story)
+  if (raw.length <= COMPACT_STORY_CHARS) {
+    return `<${mark}>${raw}</${mark}>`
+  }
+  // Auto-compact large 16-36 event sagas so input tokens stay lean while keeping full active detail.
+  const focusedSceneId = focus?.part === 'scene' ? focus.id : undefined
+  const keepSceneIds = new Set<string>([
+    ...(focusedSceneId ? [focusedSceneId] : []),
+    ...story.scenes.slice(0, 1).map((s) => s.id),
+    ...story.scenes.slice(-2).map((s) => s.id),
+  ])
+  const compact = {
+    ...story,
+    scenes: story.scenes.map((sc) =>
+      keepSceneIds.has(sc.id)
+        ? sc
+        : {
+            id: sc.id,
+            name: sc.name,
+            backdrop: sc.backdrop,
+            lineCount: sc.lines.length,
+            afterKind: sc.after.kind,
+          },
+    ),
+  }
+  return `<${mark}>${JSON.stringify(compact)}</${mark}>`
 }
 
 function firstMessages(
@@ -93,7 +121,7 @@ function firstMessages(
     {
       role: 'user',
       content: [
-        `The story as it is now: ${showStory(story)}`,
+        `The story as it is now: ${showStory(story, only)}`,
         ...(only ? [`Change nothing but the ${only.part} "${only.id}".`] : []),
         text,
       ].join('\n\n'),
@@ -118,6 +146,7 @@ const isBlank = ({ title, scenes }: CreatedStory) =>
 function whatIsLeft(story: CreatedStory, isFresh: boolean): string[] {
   const problems = [
     ...findStoryProblems(story).map(({ code, at }) => `${at}: ${code}`),
+    ...findStageLayoutIssues(story).map(({ at, detail }) => `${at}: layout: ${detail}`),
     // A next part begins with everybody from the one before, whether they come again or not.
     ...(isFresh && !story.follows ? idleParts(story) : []),
   ]

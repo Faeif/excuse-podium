@@ -1,6 +1,8 @@
 import { assetUrl, audioAssetUrl, hasAsset, hasAudioAsset } from '@ep/assets'
 import {
+  type ActorVisual,
   type CreatedStory,
+  DEFAULT_ACTOR_VISUALS,
   MATRIX_EMOTION_IDS,
   type MatrixEmotionId,
   type StoryMediaAsset,
@@ -23,6 +25,19 @@ import {
   fetchFreeAssetCatalog,
 } from '../create/buildApi.ts'
 import { AssetGenModal, type AssetGenTarget } from './AssetGenModal.tsx'
+import { CastVoice } from './CastVoice.tsx'
+import { PuristMediaBoard } from './PuristMediaBoard.tsx'
+import { useStudioContext } from './studioContext.ts'
+
+const ACTOR_RENDERER_KINDS: readonly ActorVisual['kind'][] = [
+  'portrait',
+  'living-portrait',
+  'stickman-2d',
+  'pixel-2d',
+  'blocky-3d',
+  'custom-2d',
+  'model-3d',
+]
 
 function resolveAssetSrc(assetId: string | undefined): string | undefined {
   if (!assetId) return undefined
@@ -88,8 +103,9 @@ export function MediaMatrixWorkspace({
   onAskAi?: ((prompt: string) => void) | null | undefined
 }) {
   const { t, i18n } = useTranslation('studio')
+  const { goTo } = useStudioContext()
   const isTh = i18n.language.startsWith('th')
-  const [subTab, setSubTab] = useState<'cast' | 'backdrop' | 'cg' | 'cover'>('cast')
+  const [subTab, setSubTab] = useState<'cast' | 'board' | 'backdrop' | 'cg' | 'cover'>('cast')
   const [selectedCastId, setSelectedCastId] = useState(story.cast[0]?.id ?? '')
   const [selectedMediaId, setSelectedMediaId] = useState<string | null>(null)
   const [uploadingStatus, setUploadingStatus] = useState<string | null>(null)
@@ -259,10 +275,11 @@ export function MediaMatrixWorkspace({
 
       {/* Sub-Nav Bar */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-cream/[0.08] px-4 py-2">
-        <div className="inline-flex rounded-md bg-cream/[0.05] p-0.5">
+        <div className="inline-flex flex-wrap rounded-md bg-cream/[0.05] p-0.5">
           {(
             [
               ['cast', `${t('v4.media.castTab')} (${story.cast.length})`],
+              ['board', t('v4.board.tabLabel')],
               ['backdrop', `${t('v4.media.bgTab')} (${backdropAssets.length})`],
               ['cg', `${t('v4.media.cgTab')} (${cgAssets.length})`],
               ['cover', t('v4.media.coverTab')],
@@ -294,6 +311,9 @@ export function MediaMatrixWorkspace({
         </div>
       </div>
 
+      {/* Sub-Tab: Purist Spatial Media & Video Studio Board */}
+      {subTab === 'board' && <PuristMediaBoard onEdit={onEdit} />}
+
       {/* Sub-Tab 1: 2D Character Expression Matrix */}
       {subTab === 'cast' && (
         <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[210px_1fr]">
@@ -320,7 +340,10 @@ export function MediaMatrixWorkspace({
                   <button
                     key={member.id}
                     type="button"
-                    onClick={() => setSelectedCastId(member.id)}
+                    onClick={() => {
+                      setSelectedCastId(member.id)
+                      goTo({ cast: member.id })
+                    }}
                     className={`flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors ${
                       active
                         ? 'bg-cream/[0.1] text-cream'
@@ -409,6 +432,51 @@ export function MediaMatrixWorkspace({
                   placeholder={t('v4.media.profilePlaceholder')}
                   className="w-full rounded-md bg-cream/[0.05] p-3 text-small text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
                 />
+              </div>
+
+              {/* 7 Flexible Actor Renderers + Voice Picker (including Soniox Cloned Voices & Audio Preview) */}
+              <div className="grid gap-3 rounded-md border border-cream/[0.08] bg-cream/[0.02] p-3.5 lg:grid-cols-[1.2fr_1fr]">
+                <div className="flex flex-col gap-2">
+                  <span className="text-caption font-medium text-cream/75">
+                    {t('v4.media.rendererLabel')}
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {ACTOR_RENDERER_KINDS.map((kind) => {
+                      const activeKind = activeCast.visual?.kind ?? 'portrait'
+                      const selected = activeKind === kind
+                      return (
+                        <button
+                          key={kind}
+                          type="button"
+                          onClick={() => {
+                            const nextVisual =
+                              kind === 'portrait'
+                                ? undefined
+                                : DEFAULT_ACTOR_VISUALS[kind](story.rigs?.[0]?.id)
+                            onEdit((draft) => ({
+                              ...draft,
+                              cast: draft.cast.map((c) => {
+                                if (c.id !== activeCast.id) return c
+                                const { visual: _drop, ...rest } = c
+                                return nextVisual ? { ...rest, visual: nextVisual } : rest
+                              }),
+                            }))
+                          }}
+                          className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                            selected
+                              ? 'bg-marquee text-ink'
+                              : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                          }`}
+                        >
+                          {t(`v4.media.renderer_${kind}`)}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+                <div className="border-t border-cream/[0.08] pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-3.5">
+                  <CastVoice />
+                </div>
               </div>
 
               {/* 2D Outfit x 8 Emotions Matrix Table */}
@@ -827,7 +895,7 @@ export function MediaMatrixWorkspace({
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-cream/[0.08] px-4 py-3">
             <div className="flex flex-wrap items-center gap-2">
               <strong className="text-small font-semibold text-cream">
-                {t('v4.media.freeDrawerTitle')} (0)
+                {t('v4.media.freeDrawerTitle')} ({catalogItems.length})
               </strong>
               <input
                 value={catalogQuery}

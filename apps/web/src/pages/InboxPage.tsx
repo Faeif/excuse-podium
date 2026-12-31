@@ -1,12 +1,15 @@
 import { assetUrl, hasAsset } from '@ep/assets'
-import type {
-  CatalogSummaryItem,
-  CharacterMemoryItem,
-  CharacterMessageItem,
-  CharacterThread,
-  InboxQuotaStatus,
+import {
+  type CatalogSummaryItem,
+  CHAT_MODEL_TIERS,
+  type CharacterMemoryItem,
+  type CharacterMessageItem,
+  type CharacterThread,
+  type ChatModelTier,
+  type ChatThreadKind,
+  type InboxQuotaStatus,
+  resolveBcp47,
 } from '@ep/contracts'
-import { resolveBcp47 } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
@@ -22,6 +25,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
+import { RichRoleplayText } from '../features/chat/RichRoleplayText.tsx'
 import { loginPath } from '../features/entry/returnPath.ts'
 import {
   addInboxMemory,
@@ -61,7 +65,40 @@ import {
 } from '../ui/ExploreIcons.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
+import { IconFlame, IconHeart, IconPin, IconRefresh, IconSparkles } from '../ui/StudioIcons.tsx'
 import { noteCoinsSpent } from '../voice/useCoinWallet.ts'
+
+type InboxFilterTab = 'primary' | 'episode_dm' | 'soul_rp' | 'unread'
+
+const PINNED_THREADS_KEY = 'ep:chat:pinned:v1'
+const RP_ROOMS_KEY = 'ep:chat:rp-rooms:v1'
+const MODEL_TIER_KEY = 'ep:chat:model-tier:v1'
+
+function readStringList(key: string): string[] {
+  try {
+    const raw = localStorage.getItem(key)
+    const arr = raw ? (JSON.parse(raw) as unknown) : []
+    return Array.isArray(arr) ? arr.map(String) : []
+  } catch {
+    return []
+  }
+}
+
+function writeStringList(key: string, items: string[]) {
+  try {
+    localStorage.setItem(key, JSON.stringify(items))
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function readModelTier(): ChatModelTier {
+  try {
+    const v = localStorage.getItem(MODEL_TIER_KEY)
+    if (v === 'economy' || v === 'balanced' || v === 'deep' || v === 'master') return v
+  } catch {}
+  return 'balanced'
+}
 
 type InboxState =
   | { status: 'loading' }
@@ -138,6 +175,51 @@ export function InboxPage() {
   const [personaSaved, setPersonaSaved] = useState(false)
   const [showScrollDown, setShowScrollDown] = useState(false)
   const [activeBubbleMenu, setActiveBubbleMenu] = useState<string | null>(null)
+  const [filterTab, setFilterTab] = useState<InboxFilterTab>('primary')
+  const [pinnedIds, setPinnedIds] = useState<string[]>(() => readStringList(PINNED_THREADS_KEY))
+  const [rpRoomIds, setRpRoomIds] = useState<string[]>(() => readStringList(RP_ROOMS_KEY))
+  const [modelTier, setModelTier] = useState<ChatModelTier>(() => readModelTier())
+  const [latestMeta, setLatestMeta] = useState<{
+    mood?: string
+    heart?: number
+    trust?: number
+    choices?: string[]
+  } | null>(null)
+
+  const togglePinThread = (storyId: string) => {
+    setPinnedIds((prev) => {
+      const next = prev.includes(storyId)
+        ? prev.filter((id) => id !== storyId)
+        : [storyId, ...prev].slice(0, 5)
+      writeStringList(PINNED_THREADS_KEY, next)
+      return next
+    })
+  }
+
+  const setThreadRoomKind = (storyId: string, kind: ChatThreadKind) => {
+    setRpRoomIds((prev) => {
+      const next =
+        kind === 'soul_rp' ? [...new Set([storyId, ...prev])] : prev.filter((id) => id !== storyId)
+      writeStringList(RP_ROOMS_KEY, next)
+      return next
+    })
+  }
+
+  const pickModelTier = (tier: ChatModelTier) => {
+    setModelTier(tier)
+    try {
+      localStorage.setItem(MODEL_TIER_KEY, tier)
+    } catch {}
+  }
+
+  const getThreadKind = useCallback(
+    (th: CharacterThread): ChatThreadKind => {
+      if (th.threadKind) return th.threadKind
+      if (th.format === 'chat-rp' || rpRoomIds.includes(th.story)) return 'soul_rp'
+      return 'episode_dm'
+    },
+    [rpRoomIds],
+  )
 
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
@@ -273,14 +355,31 @@ export function InboxPage() {
 
   const filteredThreads = useMemo(() => {
     const q = search.trim().toLowerCase()
-    if (!q) return threads
-    return threads.filter(
-      (th) =>
+    const base = threads.filter((th) => {
+      const kind = getThreadKind(th)
+      if (filterTab === 'episode_dm' && kind !== 'episode_dm') return false
+      if (filterTab === 'soul_rp' && kind !== 'soul_rp') return false
+      if (filterTab === 'unread') {
+        const last = th.messages.at(-1)
+        if (last?.sender !== 'character') return false
+      }
+      if (!q) return true
+      return (
         th.characterName.toLowerCase().includes(q) ||
         th.storyTitle.toLowerCase().includes(q) ||
-        th.messages.some((m) => m.body.toLowerCase().includes(q)),
-    )
-  }, [threads, search])
+        th.messages.some((m) => m.body.toLowerCase().includes(q))
+      )
+    })
+    return [...base].sort((a, b) => {
+      const aPin = pinnedIds.includes(a.story) ? 1 : 0
+      const bPin = pinnedIds.includes(b.story) ? 1 : 0
+      if (aPin !== bPin) return bPin - aPin
+      return b.updatedAt.localeCompare(a.updatedAt)
+    })
+  }, [threads, search, filterTab, pinnedIds, getThreadKind])
+
+  const selectedThreadKind: ChatThreadKind = selected ? getThreadKind(selected) : 'episode_dm'
+  const isSoulRp = selectedThreadKind === 'soul_rp'
 
   const todayThreads = filteredThreads.filter((th) => isToday(th.updatedAt))
   const olderThreads = filteredThreads.filter((th) => !isToday(th.updatedAt))
@@ -292,24 +391,39 @@ export function InboxPage() {
     setMenuStoryId(null)
     setSendError(null)
     setActiveBubbleMenu(null)
+    setLatestMeta(null)
     setParams({ story: storyId }, { replace: true })
   }
 
-  async function sendText(rawText: string) {
-    const text = rawText.trim()
+  async function sendText(rawText: string, action: 'send' | 'continue' | 'regenerate' = 'send') {
+    const text = action === 'continue' ? rawText.trim() || '...' : rawText.trim()
     if (!selected || !text || sending) return
     setSending(true)
     setSendError(null)
-    setOptimisticText(text)
-    setDraft('')
+    setOptimisticText(action === 'send' ? text : null)
+    if (action === 'send') setDraft('')
     try {
       const playerName = readSavedPlayerName()
       const res = await replyInbox(selected.story, {
         locale,
         text,
         channel: 'dm',
+        threadKind: selectedThreadKind,
+        modelTier,
+        action,
         ...(playerName && { playerName }),
       })
+      const lastCharMsg = [...(res.newMessages ?? [])]
+        .reverse()
+        .find((m) => m.sender === 'character')
+      if (lastCharMsg) {
+        setLatestMeta({
+          ...(lastCharMsg.mood ? { mood: lastCharMsg.mood } : {}),
+          ...(lastCharMsg.heartDelta !== undefined ? { heart: lastCharMsg.heartDelta } : {}),
+          ...(lastCharMsg.trustDelta !== undefined ? { trust: lastCharMsg.trustDelta } : {}),
+          ...(lastCharMsg.starterChoices?.length ? { choices: lastCharMsg.starterChoices } : {}),
+        })
+      }
       setState((prev) =>
         prev.status !== 'ready'
           ? prev
@@ -402,12 +516,13 @@ export function InboxPage() {
 
   const quickReplies = useMemo(() => {
     if (!selected) return []
+    if (latestMeta?.choices && latestMeta.choices.length > 0) return latestMeta.choices
     const lastChar = [...selected.messages].reverse().find((m) => m.sender === 'character')
     const isQuestion = Boolean(lastChar?.body.includes('?') || lastChar?.body.includes('？'))
     return isQuestion
       ? [t('inbox.quickQuestion1'), t('inbox.quickQuestion2'), t('inbox.quickQuestion3')]
       : [t('inbox.quickDefault1'), t('inbox.quickDefault2'), t('inbox.quickDefault3')]
-  }, [selected, t])
+  }, [selected, latestMeta, t])
 
   const bondLevel = selected ? Math.min(10, 1 + Math.floor(selected.messages.length / 4)) : 1
   const bondProgress = selected ? ((selected.messages.length % 4) / 4) * 100 : 0
@@ -499,7 +614,7 @@ export function InboxPage() {
           </Button>
         </div>
 
-        <div className="px-3 py-2.5">
+        <div className="flex flex-col gap-2 px-3 py-2.5">
           <div className="relative">
             <IconSearch
               size={15}
@@ -511,10 +626,89 @@ export function InboxPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t('inbox.searchPlaceholder')}
               aria-label={t('inbox.searchPlaceholder')}
-              className="min-h-10 w-full rounded-pill border border-cream/15 bg-ink pr-3 pl-9 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+              className="min-h-9 w-full rounded-pill border border-cream/15 bg-ink pr-3 pl-9 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
             />
           </div>
+
+          {/* IG-Style Scalable 4 Filter Tabs (หลัก / จากด่าน / สวมบทบาท / ยังไม่อ่าน) */}
+          <div className="grid grid-cols-4 gap-1 rounded-md bg-ink p-0.5">
+            {(
+              [
+                ['primary', t('inbox.tabPrimary')],
+                ['episode_dm', t('inbox.tabEpisodeDm')],
+                ['soul_rp', t('inbox.tabSoulRp')],
+                ['unread', t('inbox.tabUnread')],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setFilterTab(id)}
+                className={`cursor-pointer truncate rounded-sm py-1 text-center text-micro font-semibold transition-colors ${
+                  filterTab === id
+                    ? 'bg-cream/[0.14] text-cream'
+                    : 'text-cream-dim hover:text-cream'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* Quick Discovery & Soul Creation Shortcuts */}
+          <div className="flex items-center gap-1.5">
+            <Link
+              href="/swipe"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-pill border border-cream/12 bg-ink px-2.5 py-1 text-micro font-medium text-cream/80 hover:border-marquee hover:text-cream"
+            >
+              <IconSparkles size={12} className="text-marquee" />
+              <span className="truncate">{t('inbox.discoverSwipe')}</span>
+            </Link>
+            <Link
+              href="/create"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-pill border border-marquee/35 bg-marquee/10 px-2.5 py-1 text-micro font-medium text-marquee hover:bg-marquee hover:text-ink"
+            >
+              <IconPlus size={12} />
+              <span className="truncate">{t('inbox.createSoulBtn')}</span>
+            </Link>
+          </div>
         </div>
+
+        {/* Frontia / IG Notes Style "New Friends" Circular Carousel */}
+        {catalog && catalog.items.length > 0 && (
+          <div className="flex flex-col gap-1.5 border-b border-cream/[0.08] px-3 pb-2.5">
+            <span className="text-micro font-semibold text-cream/55">
+              {t('inbox.newFriendsStrip')}
+            </span>
+            <div className="flex gap-2.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
+              {catalog.items.slice(0, 8).map((item) => {
+                const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => void onStartDirectChat(item)}
+                    className="group flex w-13 shrink-0 cursor-pointer flex-col items-center gap-1"
+                  >
+                    <span className="relative size-11 overflow-hidden rounded-pill bg-ink ring-2 ring-marquee/55 transition-transform group-hover:scale-105">
+                      {hasAsset(item.leadAssetId) && (
+                        <img
+                          src={assetUrl(item.leadAssetId, 160)}
+                          alt={title}
+                          loading="lazy"
+                          className="size-full object-cover object-top"
+                        />
+                      )}
+                    </span>
+                    <span className="w-full truncate text-center text-micro text-cream/75 group-hover:text-cream">
+                      {title}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
 
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-2 pb-4 [scrollbar-width:thin]">
           {filteredThreads.length === 0 ? (
@@ -607,6 +801,36 @@ export function InboxPage() {
               </div>
 
               <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => togglePinThread(selected.story)}
+                  aria-label={t('inbox.pinThread')}
+                  aria-pressed={pinnedIds.includes(selected.story)}
+                  title={t('inbox.pinThread')}
+                  className={`flex size-9 cursor-pointer items-center justify-center rounded-pill border transition-colors ${
+                    pinnedIds.includes(selected.story)
+                      ? 'border-marquee bg-marquee/15 text-marquee'
+                      : 'border-cream/15 text-cream-dim hover:border-marquee hover:text-cream'
+                  }`}
+                >
+                  <IconPin size={14} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setThreadRoomKind(selected.story, isSoulRp ? 'episode_dm' : 'soul_rp')
+                  }
+                  className={`inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-pill border px-2.5 text-micro font-semibold transition-colors ${
+                    isSoulRp
+                      ? 'border-marquee bg-marquee text-ink'
+                      : 'border-cream/15 bg-ink-soft text-cream/80 hover:border-marquee hover:text-cream'
+                  }`}
+                >
+                  <IconSparkles size={12} />
+                  <span className="max-sm:hidden">
+                    {isSoulRp ? t('inbox.modeSoulRp') : t('inbox.switchToSoulRp')}
+                  </span>
+                </button>
                 <Link
                   href={`/inbox/${encodeURIComponent(selected.story)}/scene`}
                   className="inline-flex min-h-9 items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 font-display text-caption font-black text-marquee transition-colors hover:bg-marquee hover:text-ink focus-visible:outline-2 focus-visible:outline-cream"
@@ -710,9 +934,56 @@ export function InboxPage() {
                                 onClick={() =>
                                   setActiveBubbleMenu((cur) => (cur === msg.id ? null : msg.id))
                                 }
-                                className="block w-full cursor-pointer text-left whitespace-pre-wrap focus-visible:outline-none"
+                                className="flex w-full cursor-pointer flex-col gap-2 text-left focus-visible:outline-none"
                               >
-                                {keepThaiWords(msg.body)}
+                                {isSoulRp ? (
+                                  <RichRoleplayText text={msg.body} />
+                                ) : (
+                                  <span className="whitespace-pre-wrap">
+                                    {keepThaiWords(msg.body)}
+                                  </span>
+                                )}
+                                {/* Inline Character Expression Photo Sticker (Khui AI style) on latest mood beat in Soul RP */}
+                                {isSoulRp &&
+                                  msg.id === displayMessages.at(-1)?.id &&
+                                  latestMeta?.mood &&
+                                  hasAsset(selected.portrait) && (
+                                    <div className="mt-1 flex items-center gap-2.5 self-start rounded-card border border-cream/15 bg-ink/70 p-2 backdrop-blur-sm">
+                                      <img
+                                        src={assetUrl(selected.portrait, 256)}
+                                        alt={selected.characterName}
+                                        className="size-20 rounded-md object-cover object-top"
+                                      />
+                                      <div className="flex flex-col gap-1 pr-1">
+                                        <span className="text-micro font-semibold text-marquee uppercase">
+                                          {latestMeta.mood}
+                                        </span>
+                                        {(latestMeta.heart !== undefined ||
+                                          latestMeta.trust !== undefined) && (
+                                          <div className="flex items-center gap-2 font-mono text-micro tabular-nums">
+                                            {latestMeta.heart !== undefined &&
+                                              latestMeta.heart !== 0 && (
+                                                <span className="inline-flex items-center gap-0.5 text-onair">
+                                                  <IconHeart size={11} />
+                                                  {latestMeta.heart > 0
+                                                    ? `+${latestMeta.heart}`
+                                                    : latestMeta.heart}
+                                                </span>
+                                              )}
+                                            {latestMeta.trust !== undefined &&
+                                              latestMeta.trust !== 0 && (
+                                                <span className="inline-flex items-center gap-0.5 text-saved">
+                                                  <IconFlame size={11} />
+                                                  {latestMeta.trust > 0
+                                                    ? `+${latestMeta.trust}`
+                                                    : latestMeta.trust}
+                                                </span>
+                                              )}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                  )}
                               </button>
                             )}
 
@@ -901,7 +1172,7 @@ export function InboxPage() {
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={onComposerKeyDown}
                     placeholder={t('inbox.replyPlaceholder', { name: selected.characterName })}
-                    maxLength={240}
+                    maxLength={isSoulRp ? 1000 : 240}
                     disabled={sending}
                     className="min-h-11 max-h-30 flex-1 resize-none rounded-2xl border border-cream/15 bg-ink-soft px-4 py-2.5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
                   />
@@ -916,6 +1187,69 @@ export function InboxPage() {
                     <span className="max-sm:hidden">{t('inbox.send')}</span>
                   </Button>
                 </form>
+
+                {/* Row 2 Roleplay Power Toolbar (strictly shown ONLY in soul_rp rooms — keeps episode_dm clean!) */}
+                {isSoulRp && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setDraft((d) => `${d}*  *`)}
+                        className="cursor-pointer rounded-sm bg-ink-soft px-2 py-1 font-mono text-micro text-cream/80 ring-1 ring-cream/12 hover:text-marquee"
+                      >
+                        * *
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDraft((d) => `${d}" "`)}
+                        className="cursor-pointer rounded-sm bg-ink-soft px-2 py-1 font-mono text-micro text-cream/80 ring-1 ring-cream/12 hover:text-marquee"
+                      >
+                        " "
+                      </button>
+                      <button
+                        type="button"
+                        disabled={sending}
+                        onClick={() => void sendText('...', 'continue')}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-sm bg-ink-soft px-2.5 py-1 text-micro font-medium text-marquee ring-1 ring-marquee/35 hover:bg-marquee hover:text-ink disabled:opacity-40"
+                      >
+                        <IconSparkles size={11} />
+                        {t('inbox.aiContinue')}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={sending || selected.messages.length === 0}
+                        onClick={() => {
+                          const lastPlayer = [...selected.messages]
+                            .reverse()
+                            .find((m) => m.sender === 'player')
+                          void sendText(lastPlayer?.body ?? '...', 'regenerate')
+                        }}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-sm bg-ink-soft px-2 py-1 text-micro text-cream/75 ring-1 ring-cream/12 hover:text-cream disabled:opacity-40"
+                      >
+                        <IconRefresh size={11} />
+                        {t('inbox.regenerate')}
+                      </button>
+                    </div>
+
+                    {/* 4-Tier Human-Friendly OpenRouter AI Model Picker */}
+                    <div className="flex items-center gap-1">
+                      {(['economy', 'balanced', 'deep', 'master'] as const).map((tier) => (
+                        <button
+                          key={tier}
+                          type="button"
+                          onClick={() => pickModelTier(tier)}
+                          className={`cursor-pointer rounded-pill px-2 py-0.5 text-micro font-medium tabular-nums transition-colors ${
+                            modelTier === tier
+                              ? 'bg-marquee text-ink'
+                              : 'bg-ink-soft text-cream/65 ring-1 ring-cream/12 hover:text-cream'
+                          }`}
+                        >
+                          {t(`inbox.tier_${tier}`)} · {CHAT_MODEL_TIERS[tier].coins}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex items-center justify-between text-micro text-cream-dim/70">
                   <span>{t('inbox.fictionalNotice')}</span>

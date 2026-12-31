@@ -1,15 +1,18 @@
 import type { CreatedStory } from '@ep/contracts'
-import { useEffect, useMemo, useState } from 'react'
+import { type CSSProperties, type FormEvent, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { StoryTeller } from '../features/solo/StoryTeller.tsx'
 import {
   advancePreviewChoice,
+  advancePreviewFreeText,
+  advancePreviewMechanic,
   buildLocalPreviewTurn,
   initialPreviewState,
   type LocalPreviewState,
 } from '../features/studio/previewRuntime.ts'
+import { IconSend } from '../ui/StudioIcons.tsx'
 
 interface PreviewSyncPayload {
   type: 'ep:preview:sync'
@@ -17,22 +20,27 @@ interface PreviewSyncPayload {
   focusSceneId?: string | undefined
   pickMode?: boolean | undefined
   resetSeq?: number | undefined
+  muted?: boolean | undefined
+  frameMode?: 'iphone' | 'desktop' | undefined
 }
 
 /**
  * Chromeless 1:1 WYSIWYG Player Sandbox mounted inside the Studio's pixel-locked
  * iPhone (390x844) and Desktop (1280x720) device preview iframes.
  * Renders the EXACT published `StoryTeller` + `SoloAnswer` + `SoloEnding` components
- * so @media queries, typography, HUD, stage art, and choices match live published play 100%.
+ * with safe-area padding, external mute control, and interactive 0-coin free-text reply.
  */
 export function StudioPreviewSandboxPage() {
   const { t } = useTranslation('studio')
   const [story, setStory] = useState<CreatedStory | null>(null)
   const [focusSceneId, setFocusSceneId] = useState<string | undefined>(undefined)
   const [pickMode, setPickMode] = useState(false)
+  const [muted, setMuted] = useState(false)
+  const [frameMode, setFrameMode] = useState<'iphone' | 'desktop'>('iphone')
   const [resetSeq, setResetSeq] = useState(0)
   const [sim, setSim] = useState<LocalPreviewState | null>(null)
   const [beat, setBeat] = useState(0)
+  const [freeText, setFreeText] = useState('')
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -41,6 +49,10 @@ export function StudioPreviewSandboxPage() {
       if (data?.type !== 'ep:preview:sync' || !data.story) return
       setStory(data.story)
       setPickMode(Boolean(data.pickMode))
+      if (typeof data.muted === 'boolean') setMuted(data.muted)
+      if (data.frameMode === 'iphone' || data.frameMode === 'desktop') {
+        setFrameMode(data.frameMode)
+      }
       setFocusSceneId((prevFocus) => {
         if (data.focusSceneId && data.focusSceneId !== prevFocus) {
           setSim(initialPreviewState(data.story, data.focusSceneId))
@@ -53,6 +65,7 @@ export function StudioPreviewSandboxPage() {
           if (data.resetSeq !== prevSeq) {
             setSim(initialPreviewState(data.story, data.focusSceneId))
             setBeat(0)
+            setFreeText('')
           }
           return data.resetSeq ?? prevSeq
         })
@@ -84,9 +97,17 @@ export function StudioPreviewSandboxPage() {
     window.parent?.postMessage({ type: 'ep:preview:pick', prompt }, window.location.origin)
   }
 
+  const safeStyle = {
+    '--ep-safe-top': frameMode === 'iphone' ? '44px' : '0px',
+    '--ep-safe-bottom': frameMode === 'iphone' ? '18px' : '0px',
+  } as CSSProperties
+
   if (!story || !turn || !activeSim) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-ink p-6 text-center font-sans text-caption text-cream/55">
+      <div
+        style={safeStyle}
+        className="flex min-h-dvh items-center justify-center bg-ink p-6 text-center font-sans text-caption text-cream/55"
+      >
         {t('v4.preview.emptyLine')}
       </div>
     )
@@ -100,14 +121,33 @@ export function StudioPreviewSandboxPage() {
   const restart = () => {
     setSim(initialPreviewState(story, focusSceneId))
     setBeat(0)
+    setFreeText('')
+  }
+
+  const handleFreeTextSubmit = (e: FormEvent, hush: () => void) => {
+    e.preventDefault()
+    if (!freeText.trim()) return
+    hush()
+    const nextSim = advancePreviewFreeText(story, activeSim, freeText, (name, quote) =>
+      t('v4.preview.freeTextEcho', { name, quote }),
+    )
+    setSim(nextSim)
+    const nextTurn = buildLocalPreviewTurn(story, nextSim, t('v4.preview.emptyLine'))
+    setBeat(Math.max(0, nextTurn.beats.length - 1))
+    setFreeText('')
   }
 
   return (
-    <div key={resetSeq} className="relative min-h-dvh w-full bg-ink">
+    <div
+      key={resetSeq}
+      style={safeStyle}
+      className="relative min-h-dvh w-full bg-ink pb-[var(--ep-safe-bottom,0px)]"
+    >
       <StoryTeller
         turn={turn}
         beat={clampedBeat}
         past={[]}
+        forceMuted={muted}
         onReadTo={(nextBeat) => {
           if (nextBeat >= turn.beats.length) {
             if (turn.next.kind === 'ending') {
@@ -135,47 +175,128 @@ export function StudioPreviewSandboxPage() {
         }
       >
         {(voice) =>
-          turn.next.kind === 'answer' && turn.next.options.length > 0 ? (
-            <SoloAnswer
-              meters={turn.meters}
-              near={[]}
-              whispering={{
-                storyId: 'preview',
-                turn,
-                onPact: () => undefined,
-                onVoice: () => undefined,
-              }}
-              key={`${activeSim.sceneId}-${activeSim.step}`}
-              story={{ id: 'preview' }}
-              answer={turn.next}
-              sending={false}
-              handsFree={false}
-              onListening={() => undefined}
-              shown={undefined}
-              onShow={() => undefined}
-              onSearch={() => undefined}
-              canSearch={false}
-              onDeal={() => undefined}
-              onMap={() => undefined}
-              evidence={[]}
-              widgets={turn.widgets}
-              onPick={(optionIndex) => {
-                voice.hush()
-                setSim((prev) =>
-                  advancePreviewChoice(
-                    story,
-                    prev ?? initialPreviewState(story, focusSceneId),
-                    optionIndex,
-                  ),
-                )
-                setBeat(0)
-              }}
-              onInput={() => undefined}
-              onSlider={() => undefined}
-              onEvidence={() => undefined}
-              onMinigame={() => undefined}
-              onSay={() => undefined}
-            />
+          turn.next.kind === 'answer' ? (
+            <div className="flex w-full max-w-3xl flex-col gap-2.5">
+              {turn.next.options.length > 0 && (
+                <SoloAnswer
+                  meters={turn.meters}
+                  near={[]}
+                  whispering={{
+                    storyId: 'preview',
+                    turn,
+                    onPact: () => undefined,
+                    onVoice: () => undefined,
+                  }}
+                  key={`${activeSim.sceneId}-${activeSim.step}`}
+                  story={{ id: 'preview' }}
+                  answer={turn.next}
+                  sending={false}
+                  handsFree={false}
+                  onListening={() => undefined}
+                  shown={undefined}
+                  onShow={() => undefined}
+                  onSearch={() => undefined}
+                  canSearch={false}
+                  onDeal={() => undefined}
+                  onMap={() => undefined}
+                  evidence={[]}
+                  widgets={turn.widgets}
+                  onPick={(optionIndex) => {
+                    voice.hush()
+                    setSim((prev) =>
+                      advancePreviewChoice(
+                        story,
+                        prev ?? initialPreviewState(story, focusSceneId),
+                        optionIndex,
+                      ),
+                    )
+                    setBeat(0)
+                  }}
+                  onInput={() => {
+                    voice.hush()
+                    setSim((prev) =>
+                      advancePreviewMechanic(
+                        story,
+                        prev ?? initialPreviewState(story, focusSceneId),
+                        true,
+                      ),
+                    )
+                    setBeat(0)
+                  }}
+                  onSlider={() => {
+                    voice.hush()
+                    setSim((prev) =>
+                      advancePreviewMechanic(
+                        story,
+                        prev ?? initialPreviewState(story, focusSceneId),
+                        true,
+                      ),
+                    )
+                    setBeat(0)
+                  }}
+                  onEvidence={() => {
+                    voice.hush()
+                    setSim((prev) =>
+                      advancePreviewMechanic(
+                        story,
+                        prev ?? initialPreviewState(story, focusSceneId),
+                        true,
+                      ),
+                    )
+                    setBeat(0)
+                  }}
+                  onMinigame={(won) => {
+                    voice.hush()
+                    setSim((prev) =>
+                      advancePreviewMechanic(
+                        story,
+                        prev ?? initialPreviewState(story, focusSceneId),
+                        Boolean(won),
+                      ),
+                    )
+                    setBeat(0)
+                  }}
+                  onSay={(spoken) => {
+                    voice.hush()
+                    const nextSim = advancePreviewFreeText(
+                      story,
+                      activeSim,
+                      spoken,
+                      (name, quote) => t('v4.preview.freeTextEcho', { name, quote }),
+                    )
+                    setSim(nextSim)
+                    const nextTurn = buildLocalPreviewTurn(
+                      story,
+                      nextSim,
+                      t('v4.preview.emptyLine'),
+                    )
+                    setBeat(Math.max(0, nextTurn.beats.length - 1))
+                  }}
+                />
+              )}
+
+              {/* Always-available 0-coin Interactive Player Free-Text Reply Bar */}
+              <form
+                onSubmit={(e) => handleFreeTextSubmit(e, voice.hush)}
+                className="flex items-center gap-1.5 rounded-pill border border-cream/[0.14] bg-ink/85 px-2.5 py-1.5 backdrop-blur-md"
+              >
+                <input
+                  value={freeText}
+                  onChange={(e) => setFreeText(e.target.value)}
+                  maxLength={240}
+                  placeholder={t('v4.preview.freeTextPlaceholder')}
+                  className="min-w-0 flex-1 bg-transparent px-1.5 text-caption text-cream placeholder:text-cream/45 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={!freeText.trim()}
+                  aria-label={t('v4.preview.freeTextSend')}
+                  className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-marquee text-ink transition-opacity hover:opacity-90 disabled:opacity-35"
+                >
+                  <IconSend size={14} />
+                </button>
+              </form>
+            </div>
           ) : null
         }
       </StoryTeller>

@@ -14,6 +14,8 @@ interface HowHeard {
   overlapMs: number
   /** What will be heard after this line, to have it ready. */
   upNext: string | undefined
+  /** External mute lock (e.g., Studio preview audio mute toggle). */
+  forceMuted?: boolean | undefined
 }
 
 /** Answers that come at once need no thinking. */
@@ -23,7 +25,8 @@ const THINK_AFTER_MS = 350
 export function useSoloVoice(beat: SoloBeat | undefined, how: HowHeard) {
   const [mixer] = useState(() => new HostAudioMixer())
   const [holder] = useState(createLineHolder)
-  const [soundOn, setSoundOn] = useState(() => !isMuted())
+  const [localSoundOn, setLocalSoundOn] = useState(() => !isMuted())
+  const soundOn = how.forceMuted ? false : localSoundOn
   const [finished, setFinished] = useState<{ beat: SoloBeat; heardAll: boolean }>()
   const isVoiced = soundOn && beat?.voice !== undefined
   const isSpeaking = isVoiced && finished?.beat !== beat
@@ -33,6 +36,15 @@ export function useSoloVoice(beat: SoloBeat | undefined, how: HowHeard) {
   useEffect(() => {
     latest.current = how
   })
+
+  useEffect(() => {
+    if (how.forceMuted) {
+      mixer.setMuted(true)
+      mixer.stopVoice()
+    } else {
+      mixer.setMuted(!localSoundOn)
+    }
+  }, [how.forceMuted, localSoundOn, mixer])
 
   const {
     voiceVolume: loud,
@@ -93,7 +105,7 @@ export function useSoloVoice(beat: SoloBeat | undefined, how: HowHeard) {
     },
     [mixer, holder, soundOn],
   )
-  const toggleSound = () => setSoundOn(!mixer.toggleMute())
+  const toggleSound = () => setLocalSoundOn(!mixer.toggleMute())
   const getVoiceRmsLevel = useCallback(() => mixer.getVoiceRmsLevel(), [mixer])
   const hush = useCallback(() => mixer.stopVoice(), [mixer])
   const setListening = useCallback(

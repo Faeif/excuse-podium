@@ -17,6 +17,7 @@ import { cleanSingleLineText } from './player.ts'
 import { SagaSpec } from './saga.ts'
 import { ActorRig, SANDBOX_LIMITS, SandboxWidget } from './sandboxWidget.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
+import { SoulConfig } from './soulConfig.ts'
 import { AnswerTone, Staging } from './staging.ts'
 import { EndingKeepsake, PromptWeek } from './storyExtras.ts'
 import { StoryTheme } from './storyTheme.ts'
@@ -495,6 +496,8 @@ export const CreatedStory = z
     styleBible: StoryStyleBible.optional(),
     /** Optional Frontia-grade presentation, HUD preset, AI tier, and storytelling rules. */
     presentation: StoryPresentation.optional(),
+    /** Optional Khui-AI-grade Soul Creator configuration (OOC directives, 1-3 opening scenes, missions + secret letters, RPG lorebook, 4-color flags). */
+    soulConfig: SoulConfig.optional(),
     /** Optional Story-scoped media assets (Background+BGM bundles, Event CGs, Videos) capped at 150 for AI context. */
     mediaAssets: z.array(StoryMediaAsset).max(150).optional(),
     /** Optional dynamic numeric/text status variables (Location, Target, Time, Bond). */

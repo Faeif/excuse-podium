@@ -59,7 +59,8 @@
     "episodes": "Episodes",
     "create": "Create",
     "settings": "Settings",
-    "vipBadge": "Club"
+    "vipBadge": "Club",
+    "chat": "Chat"
   },
   "terms": {
     "back": "← Back to settings",

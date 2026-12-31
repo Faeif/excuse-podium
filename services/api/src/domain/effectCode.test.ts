@@ -23,6 +23,10 @@ test('rigCodeError & widgetCodeError enforce entrypoints, size cap, and security
   expect(
     widgetCodeError('function drawGame(ctx, g) { g.finish("win", 10) }', 'minigame'),
   ).toBeUndefined()
+  expect(
+    widgetCodeError('function drawGame(ctx, g) { ctx.fillRect(0,0,10,10) }', 'minigame'),
+  ).toContain('finish')
+  expect(rigCodeError('function drawActor(ctx) { window.alert(1) }')).toContain('DOM globals')
   expect(widgetCodeError('function drawDevice(ctx, d) {}', 'device')).toBeUndefined()
   expect(widgetCodeError('function drawGame() {}', 'device')).toContain(
     'needs a function drawDevice',

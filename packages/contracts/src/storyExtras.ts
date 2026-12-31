@@ -106,6 +106,40 @@ export type ChallengeView = z.infer<typeof ChallengeView>
 export const ChatChannel = z.enum(['dm', 'scene'])
 export type ChatChannel = z.infer<typeof ChatChannel>
 
+/** Strict separation between clean Frontia-style Episode DMs and Khui-style Soul Roleplay rooms. */
+export const ChatThreadKind = z.enum(['episode_dm', 'soul_rp'])
+export type ChatThreadKind = z.infer<typeof ChatThreadKind>
+
+/** Player-facing chat AI quality tiers mapped to live OpenRouter models. */
+export const ChatModelTier = z.enum(['economy', 'balanced', 'deep', 'master'])
+export type ChatModelTier = z.infer<typeof ChatModelTier>
+
+export const CHAT_MODEL_TIERS: Record<
+  ChatModelTier,
+  { coins: number; primary: string; fallback: string }
+> = {
+  economy: {
+    coins: 2,
+    primary: 'deepseek/deepseek-v4.1-flash',
+    fallback: 'qwen/qwen3.8-flash',
+  },
+  balanced: {
+    coins: 5,
+    primary: 'anthropic/claude-haiku-5.5',
+    fallback: 'google/gemini-3.1-flash-lite',
+  },
+  deep: {
+    coins: 10,
+    primary: 'google/gemini-3.8-flash',
+    fallback: 'openai/gpt-5.6-luna',
+  },
+  master: {
+    coins: 10,
+    primary: 'anthropic/claude-sonnet-5.6',
+    fallback: 'google/gemini-3.8-flash',
+  },
+}
+
 export const SpeakerKind = z.enum(['player', 'character', 'director'])
 export type SpeakerKind = z.infer<typeof SpeakerKind>
 
@@ -122,6 +156,10 @@ export const CharacterMessageItem = z
     speakerId: z.string().optional(),
     speakerName: z.string().optional(),
     speakerKind: SpeakerKind.optional(),
+    mood: z.string().optional(),
+    heartDelta: z.number().int().optional(),
+    trustDelta: z.number().int().optional(),
+    starterChoices: z.array(z.string()).max(4).optional(),
   })
   .strict()
 export type CharacterMessageItem = z.infer<typeof CharacterMessageItem>
@@ -151,6 +189,7 @@ export const CharacterThread = z
     format: StoryFormat.optional(),
     backdrop: AssetId,
     isDirectChat: z.boolean().optional(),
+    threadKind: ChatThreadKind.optional(),
     playerPersona: z.string().nullable().optional(),
     summary: z.string().nullable().optional(),
     cast: z.array(ThreadCastMember).optional(),
@@ -208,11 +247,14 @@ export type CharacterPersonaUpdateRequest = z.infer<typeof CharacterPersonaUpdat
 export const CharacterReplyRequest = z
   .object({
     locale: Locale,
-    text: cleanSingleLineText(1, 240),
+    text: cleanSingleLineText(1, 1000),
     playerName: cleanSingleLineText(1, 24).optional(),
     channel: ChatChannel.optional(),
     pacing: ScenePacingAction.optional(),
     targetCharacterId: Slug.optional(),
+    threadKind: ChatThreadKind.optional(),
+    modelTier: ChatModelTier.optional(),
+    action: z.enum(['send', 'continue', 'regenerate']).optional(),
   })
   .strict()
 export type CharacterReplyRequest = z.infer<typeof CharacterReplyRequest>

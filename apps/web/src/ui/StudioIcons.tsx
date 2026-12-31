@@ -336,3 +336,77 @@ export function IconCheck({ size = 16, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function IconVolumeOn({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M11 5L6 9H3v6h3l5 4V5z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+      <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+    </svg>
+  )
+}
+
+export function IconVolumeOff({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M11 5L6 9H3v6h3l5 4V5z" />
+      <path d="M22 9l-6 6M16 9l6 6" />
+    </svg>
+  )
+}
+
+export function IconSend({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M22 2L11 13" />
+      <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+    </svg>
+  )
+}
+
+export function IconFlag({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M5 3v18" />
+      <path d="M5 4h11l-2.5 4.5L16 13H5" />
+    </svg>
+  )
+}
+
+export function IconPin({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M12 17v5" />
+      <path d="M9 11V4h6v7l2.5 3.5H6.5L9 11z" />
+    </svg>
+  )
+}
+
+export function IconHeart({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.7 1.4-1.6 3-2.7 5-2.7 3.4 0 5.4 3.5 4.2 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+    </svg>
+  )
+}
+
+export function IconFlame({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M12 3c.5 3-2 4.5-2 7.5a3 3 0 0 0 6 0c0-1.5-.8-3-1.5-4 2.5 1 4.5 3.8 4.5 7a7 7 0 1 1-14 0c0-4.2 3.2-7.5 7-10.5z" />
+    </svg>
+  )
+}
+
+export function IconStage({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <rect x="2.5" y="4" width="19" height="13" rx="2" />
+      <circle cx="9" cy="10" r="2" />
+      <circle cx="15.5" cy="9.5" r="1.75" />
+      <path d="M6 17l1.5-2.5h3L12 17M13 17l1.2-2h2.6L18 17" />
+      <path d="M6 20h12" />
+    </svg>
+  )
+}

@@ -569,7 +569,23 @@
     "scenePlaceholder": "Di o haz algo en la escena...",
     "sceneSubtitle": "Escena grupal en vivo · Separada del DM, unida por recuerdos",
     "addTensionPrompt": "(La tensión sube de golpe) Espera — ¡¿qué acaba de pasar?!",
-    "nextBeatPrompt": "(El tiempo avanza al siguiente momento) ¡Sigamos!"
+    "nextBeatPrompt": "(El tiempo avanza al siguiente momento) ¡Sigamos!",
+    "tabPrimary": "Primary",
+    "tabEpisodeDm": "Episodes",
+    "tabSoulRp": "Roleplay",
+    "tabUnread": "Unread",
+    "discoverSwipe": "Discover Cast",
+    "createSoulBtn": "New Soul",
+    "newFriendsStrip": "New Friends",
+    "pinThread": "Pin to Primary",
+    "modeSoulRp": "Roleplay Room",
+    "switchToSoulRp": "Roleplay Mode",
+    "aiContinue": "AI Continue",
+    "regenerate": "Regenerate",
+    "tier_economy": "Economy",
+    "tier_balanced": "Balanced",
+    "tier_deep": "Deep",
+    "tier_master": "Novel"
   },
   "weekly": {
     "badge": "Tema semanal",
@@ -775,5 +791,6 @@
     },
     "defaultPersona": "Tú",
     "openingLangFallback": "La introducción está en tailandés · El Director IA responderá en tu idioma tras tu primera elección"
-  }
+  },
+  "continueChatWith": "Seguir chateando con {{name}} tras este final"
 }

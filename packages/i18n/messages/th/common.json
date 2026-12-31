@@ -9,7 +9,8 @@
     "settings": "ตั้งค่า",
     "joinRoom": "เข้าห้อง",
     "hostProfileAlt": "โปรไฟล์โฮสต์",
-    "primaryLabel": "แถบนำทางหลัก"
+    "primaryLabel": "แถบนำทางหลัก",
+    "chat": "แชตตัวละคร"
   },
   "joinModal": {
     "title": "เข้าห้องเล่นกับเพื่อน",
@@ -646,6 +647,18 @@
           "multi": "เล่นกับเพื่อนได้"
         }
       }
+    },
+    "quickView": {
+      "playNow": "เล่นเลย",
+      "fullPage": "ดูหน้าเต็ม",
+      "castHeading": "ตัวละครที่ปรากฏ {{count}}",
+      "castHint": "แตะเพื่อดูประวัติและทักแชต",
+      "chatCharacter": "ทักแชตตัวละครนี้",
+      "previewGallery": "ดูตัวอย่าง {{count}}",
+      "viewAll": "ดูทั้งหมด",
+      "cgModalTitle": "คอลเลกชันภาพ CG ({{unlocked}}/{{total}})",
+      "lockedHint": "เล่นต่อเพื่อปลดล็อก",
+      "eventsModalTitle": "แผนผังเหตุการณ์และฉากจบ ({{unlocked}}/{{total}})"
     }
   },
   "story": {

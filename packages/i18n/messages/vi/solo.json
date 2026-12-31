@@ -573,7 +573,23 @@
     "scenePlaceholder": "Nói hoặc làm gì đó trong cảnh...",
     "sceneSubtitle": "Cảnh nhóm trực tiếp · Tách khỏi nhắn riêng, liên kết bằng ký ức",
     "addTensionPrompt": "(Bầu không khí bỗng căng như dây đàn) Khoan đã — chuyện gì vừa xảy ra vậy?!",
-    "nextBeatPrompt": "(Thời gian chuyển sang khoảnh khắc tiếp theo) Đi tiếp thôi!"
+    "nextBeatPrompt": "(Thời gian chuyển sang khoảnh khắc tiếp theo) Đi tiếp thôi!",
+    "tabPrimary": "Primary",
+    "tabEpisodeDm": "Episodes",
+    "tabSoulRp": "Roleplay",
+    "tabUnread": "Unread",
+    "discoverSwipe": "Discover Cast",
+    "createSoulBtn": "New Soul",
+    "newFriendsStrip": "New Friends",
+    "pinThread": "Pin to Primary",
+    "modeSoulRp": "Roleplay Room",
+    "switchToSoulRp": "Roleplay Mode",
+    "aiContinue": "AI Continue",
+    "regenerate": "Regenerate",
+    "tier_economy": "Economy",
+    "tier_balanced": "Balanced",
+    "tier_deep": "Deep",
+    "tier_master": "Novel"
   },
   "weekly": {
     "badge": "Đề bài sáng tác tuần",
@@ -779,5 +795,6 @@
     },
     "defaultPersona": "Bạn",
     "openingLangFallback": "Đoạn mở đầu bằng tiếng Thái · AI Director sẽ trả lời bằng ngôn ngữ của bạn sau lựa chọn đầu tiên"
-  }
+  },
+  "continueChatWith": "Tiếp tục nhắn tin với {{name}} sau kết thúc này"
 }

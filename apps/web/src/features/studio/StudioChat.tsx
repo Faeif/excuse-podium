@@ -98,6 +98,7 @@ interface StudioChatProps {
 
 export function StudioChat(props: StudioChatProps) {
   const studio = useStudioContext()
+  const { t } = useTranslation('studio')
   const { signIn, chat } = props
   const [, navigate] = useLocation()
   const billing = useChatWallet(signIn === null, chat.isWorking)
@@ -108,22 +109,47 @@ export function StudioChat(props: StudioChatProps) {
     endings: { only: { part: 'ending', id: ending.id }, name: ending.title },
     scene: { only: { part: 'scene', id: scene.id }, name: scene.name },
   } as const
+  const quickChips = [
+    ['minigame', t('v4.quickAi.minigame'), t('v4.quickAi.minigamePrompt')],
+    ['rig', t('v4.quickAi.rig'), t('v4.quickAi.rigPrompt', { name: member.name })],
+    ['evidence', t('v4.quickAi.evidence'), t('v4.quickAi.evidencePrompt', { scene: scene.name })],
+    ['effect', t('v4.quickAi.effect'), t('v4.quickAi.effectPrompt', { scene: scene.name })],
+    ['critique', t('v4.quickAi.critique'), t('v4.quickAi.critiquePrompt')],
+  ] as const
   return (
-    <>
-      <ChatPanel
-        {...props}
-        coins={billing.wallet && billing.wallet.aiTrialBalance + billing.wallet.paidBalance}
-        playBonusCoins={billing.wallet?.promoBalance ?? 0}
-        onTopUp={billing.openCoinShop}
-        target={
-          spot.hand === 'cast' || spot.hand === 'endings' ? targets[spot.hand] : targets.scene
-        }
-        isLatest={({ after }) => after === story}
-        pictureOf={(change) => pictureOf(story, change)}
-        onUndo={({ before }) => before && edit(() => before)}
-        onShow={(change) => goTo({ tab: TAB_OF[change.part], ...placeOf(change) })}
-      />
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      {/* 1-Click Harness & Code-Gen Quick-Action Chips */}
+      <div className="flex shrink-0 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
+        {quickChips.map(([id, label, prompt]) => (
+          <button
+            key={id}
+            type="button"
+            disabled={chat.isWorking || signIn !== null}
+            onClick={() =>
+              void chat.send({ text: prompt, mode: id === 'critique' ? 'think' : 'auto' })
+            }
+            className="shrink-0 cursor-pointer rounded-pill bg-cream/[0.06] px-2.5 py-1 text-micro font-medium text-cream/80 transition-colors hover:bg-marquee hover:text-ink disabled:opacity-40"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col">
+        <ChatPanel
+          {...props}
+          coins={billing.wallet && billing.wallet.aiTrialBalance + billing.wallet.paidBalance}
+          playBonusCoins={billing.wallet?.promoBalance ?? 0}
+          onTopUp={billing.openCoinShop}
+          target={
+            spot.hand === 'cast' || spot.hand === 'endings' ? targets[spot.hand] : targets.scene
+          }
+          isLatest={({ after }) => after === story}
+          pictureOf={(change) => pictureOf(story, change)}
+          onUndo={({ before }) => before && edit(() => before)}
+          onShow={(change) => goTo({ tab: TAB_OF[change.part], ...placeOf(change) })}
+        />
+      </div>
       {signIn === null && <BillingModals billing={billing} onSignIn={() => navigate('/login')} />}
-    </>
+    </div>
   )
 }

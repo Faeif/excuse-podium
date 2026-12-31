@@ -131,25 +131,26 @@ function ReaderTools({
   const [shared, setShared] = useState<SharedLine | null>(null)
   return (
     <>
-      {/* No height of its own, so the tools float over the stage instead of pushing it up. */}
-      <div className="relative z-20 h-0 w-full max-w-3xl">
-        {search && (
-          <Button
-            size="sm"
-            onClick={search.open}
-            variant={search.unseen > 0 ? 'primary' : 'secondary'}
-            // A phone has no room for it beside the reading tools, and nobody looks around in mid-sentence.
-            className={`absolute bottom-0 left-0 ${onSkip ? 'max-sm:hidden' : ''}`}
-          >
-            <Sticker id="sticker.search" size="xs" />
-            {search.unseen === 0
-              ? t('search.again')
-              : search.act
-                ? `${t(`verb.${search.act}`)} (${search.unseen})`
-                : t('search.open', { count: search.unseen })}
-          </Button>
-        )}
-        <div className="absolute right-0 bottom-0 flex gap-2">
+      {/* In-flow reading toolbar directly above the dialogue card so it never collides with speaker avatars on 390px viewports. */}
+      <div className="relative z-20 flex w-full max-w-3xl items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          {search && (
+            <Button
+              size="sm"
+              onClick={search.open}
+              variant={search.unseen > 0 ? 'primary' : 'secondary'}
+              className={onSkip ? 'max-sm:hidden' : ''}
+            >
+              <Sticker id="sticker.search" size="xs" />
+              {search.unseen === 0
+                ? t('search.again')
+                : search.act
+                  ? `${t(`verb.${search.act}`)} (${search.unseen})`
+                  : t('search.open', { count: search.unseen })}
+            </Button>
+          )}
+        </div>
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <Button variant="secondary" size="sm" onClick={() => onOpen(true)}>
             {t('pace.back')}
           </Button>

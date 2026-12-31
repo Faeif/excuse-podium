@@ -73,7 +73,10 @@ export function SoloHud({
   const { now, total } = turn.act
   const [isTuning, setTuning] = useState(false)
   return (
-    <header className="relative z-20 flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between md:p-5">
+    <header
+      style={{ paddingTop: 'calc(0.75rem + var(--ep-safe-top, 0px))' }}
+      className="relative z-20 flex flex-col gap-2 px-3 pb-3 md:flex-row md:items-start md:justify-between md:px-5 md:pb-5"
+    >
       <div className="flex items-center justify-between gap-2 md:order-2">
         {total > 1 && <Pill tone="marquee">{t('act', { now, total })}</Pill>}
         <h1 className="min-w-0 flex-1 truncate font-display text-label font-bold text-cream md:max-w-sm">

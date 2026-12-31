@@ -9,7 +9,8 @@
     "settings": "設定",
     "joinRoom": "加入房間",
     "hostProfileAlt": "房主個人資料",
-    "primaryLabel": "主要導覽"
+    "primaryLabel": "主要導覽",
+    "chat": "角色聊天"
   },
   "joinModal": {
     "title": "加入朋友的房間",
@@ -646,6 +647,18 @@
           "multi": "多人"
         }
       }
+    },
+    "quickView": {
+      "playNow": "Play Now",
+      "fullPage": "Full Page",
+      "castHeading": "Featured Cast ({{count}})",
+      "castHint": "Tap a character to view bio & chat",
+      "chatCharacter": "Chat with this character",
+      "previewGallery": "Preview Gallery ({{count}})",
+      "viewAll": "View all",
+      "cgModalTitle": "CG & Illustration Collection ({{unlocked}}/{{total}})",
+      "lockedHint": "Play to unlock",
+      "eventsModalTitle": "Events & Endings Progress ({{unlocked}}/{{total}})"
     }
   },
   "story": {

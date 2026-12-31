@@ -9,7 +9,8 @@
     "settings": "Ajustes",
     "joinRoom": "Unirse",
     "hostProfileAlt": "Perfil del anfitrión",
-    "primaryLabel": "Navegación principal"
+    "primaryLabel": "Navegación principal",
+    "chat": "Chat"
   },
   "joinModal": {
     "title": "Únete a la sala de un amigo",
@@ -646,6 +647,18 @@
           "multi": "Multijugador"
         }
       }
+    },
+    "quickView": {
+      "playNow": "Play Now",
+      "fullPage": "Full Page",
+      "castHeading": "Featured Cast ({{count}})",
+      "castHint": "Tap a character to view bio & chat",
+      "chatCharacter": "Chat with this character",
+      "previewGallery": "Preview Gallery ({{count}})",
+      "viewAll": "View all",
+      "cgModalTitle": "CG & Illustration Collection ({{unlocked}}/{{total}})",
+      "lockedHint": "Play to unlock",
+      "eventsModalTitle": "Events & Endings Progress ({{unlocked}}/{{total}})"
     }
   },
   "story": {

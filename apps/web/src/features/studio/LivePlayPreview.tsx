@@ -7,10 +7,22 @@ import {
   IconMonitor,
   IconRefresh,
   IconSmartphone,
+  IconVolumeOff,
+  IconVolumeOn,
   IconX,
 } from '../../ui/StudioIcons.tsx'
 
 type DeviceMode = 'iphone' | 'desktop'
+
+const PREVIEW_MUTE_KEY = 'ep:studio-preview:muted:v1'
+
+function loadPreviewMuted(): boolean {
+  try {
+    return window.localStorage.getItem(PREVIEW_MUTE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 const DEVICE_DIMS: Record<DeviceMode, { w: number; h: number; label: string }> = {
   iphone: { w: 390, h: 844, label: 'iPhone 16 Pro · 390×844' },
@@ -40,9 +52,22 @@ export function LivePlayPreview({
   const { t } = useTranslation('studio')
   const [device, setDevice] = useState<DeviceMode>('iphone')
   const [pickMode, setPickMode] = useState(false)
+  const [muted, setMuted] = useState<boolean>(() => loadPreviewMuted())
   const [selectedSceneId, setSelectedSceneId] = useState(focusSceneId || story.scenes[0]?.id || '')
   const [resetSeq, setResetSeq] = useState(0)
   const [expanded, setExpanded] = useState(false)
+
+  const toggleMuted = () => {
+    setMuted((prev) => {
+      const next = !prev
+      try {
+        window.localStorage.setItem(PREVIEW_MUTE_KEY, next ? '1' : '0')
+      } catch {
+        // ignore storage errors
+      }
+      return next
+    })
+  }
 
   useEffect(() => {
     if (focusSceneId && story.scenes.some((s) => s.id === focusSceneId)) {
@@ -120,6 +145,21 @@ export function LivePlayPreview({
 
           <button
             type="button"
+            aria-label={t(muted ? 'v4.preview.unmute' : 'v4.preview.mute')}
+            title={t(muted ? 'v4.preview.unmute' : 'v4.preview.mute')}
+            aria-pressed={muted}
+            onClick={toggleMuted}
+            className={`cursor-pointer rounded-sm p-1 transition-colors ${
+              muted
+                ? 'bg-onair/20 text-onair hover:bg-onair/30'
+                : 'text-cream/60 hover:bg-cream/[0.08] hover:text-cream'
+            }`}
+          >
+            {muted ? <IconVolumeOff size={14} /> : <IconVolumeOn size={14} />}
+          </button>
+
+          <button
+            type="button"
             aria-label={t('v4.preview.expand')}
             title={t('v4.preview.expand')}
             onClick={() => setExpanded(true)}
@@ -146,6 +186,7 @@ export function LivePlayPreview({
         story={story}
         focusSceneId={selectedSceneId || story.scenes[0]?.id}
         pickMode={pickMode}
+        muted={muted}
         resetSeq={resetSeq}
         isDraggingPane={isDraggingPane}
         onPicked={(prompt) => {
@@ -193,6 +234,19 @@ export function LivePlayPreview({
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                aria-pressed={muted}
+                onClick={toggleMuted}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-caption transition-colors ${
+                  muted
+                    ? 'bg-onair/20 text-onair hover:bg-onair/30'
+                    : 'bg-cream/[0.08] text-cream hover:bg-cream/[0.14]'
+                }`}
+              >
+                {muted ? <IconVolumeOff size={13} /> : <IconVolumeOn size={13} />}
+                {t(muted ? 'v4.preview.unmute' : 'v4.preview.mute')}
+              </button>
+              <button
+                type="button"
                 onClick={() => setResetSeq((n) => n + 1)}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-cream/[0.08] px-3 py-1.5 text-caption text-cream hover:bg-cream/[0.14]"
               >
@@ -214,6 +268,7 @@ export function LivePlayPreview({
             story={story}
             focusSceneId={selectedSceneId || story.scenes[0]?.id}
             pickMode={false}
+            muted={muted}
             resetSeq={resetSeq}
             isDraggingPane={false}
             padding={24}
@@ -229,6 +284,7 @@ function ScaledDeviceViewport({
   story,
   focusSceneId,
   pickMode,
+  muted,
   resetSeq,
   isDraggingPane,
   padding = 16,
@@ -238,6 +294,7 @@ function ScaledDeviceViewport({
   story: CreatedStory
   focusSceneId?: string | undefined
   pickMode: boolean
+  muted: boolean
   resetSeq: number
   isDraggingPane: boolean
   padding?: number
@@ -250,10 +307,10 @@ function ScaledDeviceViewport({
   const [scale, setScale] = useState(0.5)
 
   const dims = DEVICE_DIMS[device]
-  // Outer bezel frame dimensions around the exact logical screen
+  // Outer bezel frame dimensions around the exact full-bleed logical screen
   const framePadX = device === 'iphone' ? 24 : 4
-  const framePadTop = device === 'iphone' ? 14 : 36
-  const framePadBottom = device === 'iphone' ? 14 : 4
+  const framePadTop = device === 'iphone' ? 12 : 36
+  const framePadBottom = device === 'iphone' ? 12 : 4
   const outerW = dims.w + framePadX
   const outerH = dims.h + framePadTop + framePadBottom
 
@@ -281,11 +338,13 @@ function ScaledDeviceViewport({
         story,
         focusSceneId,
         pickMode,
+        muted,
+        frameMode: device,
         resetSeq,
       },
       window.location.origin,
     )
-  }, [story, focusSceneId, pickMode, resetSeq])
+  }, [story, focusSceneId, pickMode, muted, device, resetSeq])
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -304,7 +363,9 @@ function ScaledDeviceViewport({
   }, [syncToIframe, onPicked])
 
   useEffect(() => {
-    if (iframeReady) syncToIframe()
+    if (!iframeReady) return
+    const timer = window.setTimeout(syncToIframe, 100)
+    return () => window.clearTimeout(timer)
   }, [iframeReady, syncToIframe])
 
   const scaledW = Math.round(outerW * scale)
@@ -324,39 +385,54 @@ function ScaledDeviceViewport({
             height: outerH,
             transform: `scale(${scale})`,
             transformOrigin: 'top left',
+            ...(device === 'iphone' ? { borderRadius: 54 } : {}),
           }}
           className={
             device === 'iphone'
-              ? 'relative flex flex-col items-center rounded-frame border-4 border-cream/20 bg-ink-soft shadow-stage ring-1 ring-cream/10'
+              ? 'relative flex flex-col items-center justify-center border-4 border-cream/25 bg-ink-soft shadow-stage ring-1 ring-cream/10'
               : 'relative flex flex-col overflow-hidden rounded-card border border-cream/20 bg-ink-soft shadow-stage'
           }
         >
           {/* Authentic Hardware Chrome */}
           {device === 'iphone' ? (
             <>
-              {/* Subtle Side Buttons */}
+              {/* Titanium Side Action, Volume & Power Buttons */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-28 -left-1.5 h-8 w-1 rounded-l-sm bg-cream/20"
+                className="pointer-events-none absolute top-28 -left-1.5 h-7 w-1 rounded-l-sm bg-cream/25"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-40 -left-1.5 h-12 w-1 rounded-l-sm bg-cream/20"
+                className="pointer-events-none absolute top-40 -left-1.5 h-12 w-1 rounded-l-sm bg-cream/25"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-36 -right-1.5 h-16 w-1 rounded-r-sm bg-cream/20"
+                className="pointer-events-none absolute top-56 -left-1.5 h-12 w-1 rounded-l-sm bg-cream/25"
               />
-              {/* Inner iPhone Screen (Exact 390×844) */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-44 -right-1.5 h-16 w-1 rounded-r-sm bg-cream/25"
+              />
+              {/* Inner iPhone Screen: Full-Bleed Edge-to-Edge 390×844 (NO opaque black top strip!) */}
               <div
-                style={{ width: dims.w, height: dims.h, marginTop: 10 }}
-                className="relative flex flex-col overflow-hidden rounded-panel bg-ink ring-1 ring-cream/10"
+                style={{ width: dims.w, height: dims.h, borderRadius: 44 }}
+                className="relative overflow-hidden bg-ink ring-1 ring-cream/10"
               >
-                {/* Realistic iOS Status Bar + Dynamic Island (True 44px Safe Area) */}
-                <div className="flex h-11 shrink-0 items-center justify-between bg-ink px-6 text-micro font-semibold text-cream">
-                  <span className="tabular-nums">9:41</span>
-                  <span className="h-6 w-28 rounded-pill bg-ink-soft ring-1 ring-cream/15" />
-                  <span className="flex items-center gap-1.5">
+                <iframe
+                  ref={iframeRef}
+                  title={DEVICE_DIMS.iphone.label}
+                  src="/studio-preview"
+                  style={{ width: dims.w, height: dims.h }}
+                  className={`block border-0 bg-ink ${isDraggingPane ? 'pointer-events-none' : ''}`}
+                />
+
+                {/* Floating Translucent iOS Status Bar + Dynamic Island directly over full-bleed stage */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex h-12 items-center justify-between bg-gradient-to-b from-ink/55 via-ink/20 to-transparent px-7 pt-1 text-micro font-semibold text-cream">
+                  <span className="tabular-nums drop-shadow">9:41</span>
+                  <span className="flex h-7 w-[114px] items-center justify-end rounded-pill bg-ink pr-2.5 ring-1 ring-cream/10">
+                    <span className="size-2.5 rounded-pill bg-ink-soft ring-1 ring-cream/15" />
+                  </span>
+                  <span className="flex items-center gap-1.5 drop-shadow">
                     <svg
                       aria-hidden="true"
                       width="14"
@@ -385,17 +461,9 @@ function ScaledDeviceViewport({
                   </span>
                 </div>
 
-                <iframe
-                  ref={iframeRef}
-                  title={DEVICE_DIMS.iphone.label}
-                  src="/studio-preview"
-                  style={{ width: dims.w, height: dims.h - 44 }}
-                  className={`block border-0 bg-ink ${isDraggingPane ? 'pointer-events-none' : ''}`}
-                />
-
                 {/* iOS Home Indicator */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-1.5 z-40 flex justify-center">
-                  <span className="h-1 w-32 rounded-pill bg-cream/65" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-2 z-40 flex justify-center">
+                  <span className="h-1 w-32 rounded-pill bg-cream/70 drop-shadow" />
                 </div>
               </div>
             </>

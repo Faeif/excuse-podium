@@ -13,6 +13,8 @@ export interface LocalPreviewState {
   deltas: Record<string, number>
   picks: string[]
   step: number
+  /** Last free-text exchange typed in preview sandbox (0-coin interactive test). */
+  sandboxExchange?: { playerText: string; replyText: string; speakerId?: string | undefined } | null
 }
 
 function toMeterPercent(level: number): number {
@@ -101,6 +103,98 @@ export function advancePreviewChoice(
     deltas,
     picks: nextPicks,
     step: prev.step + 1,
+    sandboxExchange: null,
+  }
+}
+
+/**
+ * 0-coin interactive free-text sandbox reply inside Studio Preview:
+ * lets the creator type freely to the active character, ticks the primary meter,
+ * and shows an immediate contextual preview reaction without spending credits.
+ */
+export function advancePreviewFreeText(
+  story: CreatedStory,
+  prev: LocalPreviewState,
+  playerText: string,
+  replyTemplate: (name: string, quote: string) => string,
+): LocalPreviewState {
+  const cleaned = playerText.trim().slice(0, 240)
+  if (!cleaned) return prev
+  const scene = story.scenes.find((s) => s.id === prev.sceneId) ?? story.scenes[0]
+  const lastSpeakerId =
+    [...(scene?.lines ?? [])].reverse().find((l) => l.who)?.who ?? story.cast[0]?.id
+  const speaker = story.cast.find((c) => c.id === lastSpeakerId) ?? story.cast[0]
+  const nextMeters = { ...prev.meters }
+  const deltas: Record<string, number> = {}
+  const primary = story.meters[0]
+  if (primary) {
+    nextMeters[primary.id] = Math.max(
+      -BOND_LIMIT,
+      Math.min(BOND_LIMIT, (nextMeters[primary.id] ?? primary.start) + 1),
+    )
+    deltas[primary.id] = 1
+  }
+  const shortQuote = cleaned.length > 64 ? `${cleaned.slice(0, 64)}...` : cleaned
+  return {
+    ...prev,
+    meters: nextMeters,
+    deltas,
+    step: prev.step + 1,
+    sandboxExchange: {
+      playerText: cleaned,
+      replyText: replyTemplate(speaker?.name ?? story.title, shortQuote),
+      speakerId: speaker?.id,
+    },
+  }
+}
+
+/** Advances non-choice mechanics (input, slider, evidence, minigame, say) cleanly inside preview. */
+export function advancePreviewMechanic(
+  story: CreatedStory,
+  prev: LocalPreviewState,
+  succeeded = true,
+): LocalPreviewState {
+  const scene = story.scenes.find((s) => s.id === prev.sceneId) ?? story.scenes[0]
+  if (!scene) return prev
+  let target = FINISH
+  switch (scene.after.kind) {
+    case 'go':
+      target = scene.after.next
+      break
+    case 'ask':
+      target = scene.after.options[0]?.next ?? FINISH
+      break
+    case 'input':
+      target = succeeded ? scene.after.correct.next : scene.after.wrong.next
+      break
+    case 'evidence':
+      target = succeeded
+        ? (scene.after.matches[0]?.outcome.next ?? scene.after.wrong.next)
+        : scene.after.wrong.next
+      break
+    case 'slider':
+      target =
+        (succeeded ? scene.after.ranges[0] : scene.after.ranges.at(-1))?.outcome.next ?? FINISH
+      break
+    case 'minigame':
+      target = succeeded ? scene.after.outcomes.win.next : scene.after.outcomes.lose.next
+      break
+  }
+  if (target === FINISH || !story.scenes.some((s) => s.id === target)) {
+    const matched = pickMatchingEnding(story, prev)
+    return {
+      ...prev,
+      endingId: matched?.id ?? null,
+      step: prev.step + 1,
+      sandboxExchange: null,
+    }
+  }
+  return {
+    ...prev,
+    sceneId: target,
+    endingId: null,
+    step: prev.step + 1,
+    sandboxExchange: null,
   }
 }
 
@@ -131,7 +225,8 @@ export function buildLocalPreviewTurn(
     ...(scene?.stageVisual ? { stageVisual: scene.stageVisual } : {}),
   }
 
-  const showMeters = story.presentation?.hudPreset !== 'clean'
+  const showMeters =
+    story.presentation?.hudPreset !== 'clean' && story.presentation?.viewMode !== 'chat-rp'
   const meters: SoloTurnResponse['meters'] = showMeters
     ? story.meters.map((m) => {
         const cur = state.meters[m.id] ?? m.start
@@ -178,6 +273,13 @@ export function buildLocalPreviewTurn(
     ...(ln.stage ? { stage: ln.stage } : {}),
     place,
   }))
+  if (!ending && state.sandboxExchange) {
+    beats.push({
+      ...(state.sandboxExchange.speakerId ? { who: state.sandboxExchange.speakerId } : {}),
+      say: state.sandboxExchange.replyText.slice(0, 320),
+      place,
+    })
+  }
 
   const next: SoloTurnResponse['next'] = ending
     ? {

@@ -577,7 +577,23 @@
     "scenePlaceholder": "Ucapkan atau lakukan sesuatu di adegan ini...",
     "sceneSubtitle": "Adegan grup langsung · Terpisah dari DM, terhubung lewat ingatan",
     "addTensionPrompt": "(Suasana tiba-tiba menegang) Tunggu — barusan apa yang terjadi?!",
-    "nextBeatPrompt": "(Waktu bergeser ke momen berikutnya) Ayo kita lanjut!"
+    "nextBeatPrompt": "(Waktu bergeser ke momen berikutnya) Ayo kita lanjut!",
+    "tabPrimary": "Primary",
+    "tabEpisodeDm": "Episodes",
+    "tabSoulRp": "Roleplay",
+    "tabUnread": "Unread",
+    "discoverSwipe": "Discover Cast",
+    "createSoulBtn": "New Soul",
+    "newFriendsStrip": "New Friends",
+    "pinThread": "Pin to Primary",
+    "modeSoulRp": "Roleplay Room",
+    "switchToSoulRp": "Roleplay Mode",
+    "aiContinue": "AI Continue",
+    "regenerate": "Regenerate",
+    "tier_economy": "Economy",
+    "tier_balanced": "Balanced",
+    "tier_deep": "Deep",
+    "tier_master": "Novel"
   },
   "weekly": {
     "badge": "Tema menulis mingguan",
@@ -783,5 +799,6 @@
     },
     "defaultPersona": "Kamu",
     "openingLangFallback": "Intro pembuka berbahasa Thailand · AI Director akan membalas dalam bahasamu setelah pilihan pertama"
-  }
+  },
+  "continueChatWith": "Lanjut mengobrol dengan {{name}} setelah akhir ini"
 }

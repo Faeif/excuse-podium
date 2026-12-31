@@ -27,6 +27,10 @@ import {
   useCharacterName,
 } from '../features/explore/choices.tsx'
 import {
+  EpisodeQuickViewModal,
+  QuickViewProvider,
+} from '../features/explore/EpisodeQuickViewModal.tsx'
+import {
   applyExploreFilters,
   countActiveFilters,
   type ExploreFilters,
@@ -113,133 +117,158 @@ export function EpisodesPage() {
     return applyExploreFilters(catalog.items, filters).length
   }, [catalog, filters])
 
+  const quickViewId = params.get('view')
+  const quickViewItem = useMemo(
+    () => (quickViewId ? catalog?.items.find((it) => it.id === quickViewId) : undefined),
+    [catalog, quickViewId],
+  )
+  const openQuickView = (id: string) => {
+    const next = new URLSearchParams(params)
+    next.set('view', id)
+    setParams(next)
+  }
+  const closeQuickView = () => {
+    const next = new URLSearchParams(params)
+    next.delete('view')
+    setParams(next, { replace: true })
+  }
+
   return (
-    <StageFrame wide>
-      <h1 className="sr-only">{t('pages.episodes.heading')}</h1>
-      <div
-        className={`grid grid-cols-[minmax(0,1fr)] gap-4 transition-[grid-template-columns] duration-200 lg:gap-7 ${
-          sidebarCollapsed
-            ? 'lg:grid-cols-[4.25rem_minmax(0,1fr)]'
-            : 'lg:grid-cols-[15.5rem_minmax(0,1fr)]'
-        }`}
-      >
-        <GenreRail
-          catalog={catalog}
-          chosen={wanted ? '' : genre}
-          collapsed={sidebarCollapsed}
-          onToggleCollapse={toggleSidebar}
-        />
-        <div className="flex min-w-0 flex-col gap-8 max-sm:gap-6">
-          <div className="flex min-w-0 flex-col gap-3">
-            <TopBar
-              wanted={wanted}
-              filtersOpen={filtersOpen}
-              activeFilterCount={activeFilterCount}
-              onToggleFilters={() => setFiltersOpen((open) => !open)}
-            />
-            {activeFilterCount > 0 && !filtersOpen && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                {filters.style !== 'all' && (
+    <QuickViewProvider value={openQuickView}>
+      <StageFrame wide>
+        <h1 className="sr-only">{t('pages.episodes.heading')}</h1>
+        <div
+          className={`grid grid-cols-[minmax(0,1fr)] gap-4 transition-[grid-template-columns] duration-200 lg:gap-7 ${
+            sidebarCollapsed
+              ? 'lg:grid-cols-[4.25rem_minmax(0,1fr)]'
+              : 'lg:grid-cols-[15.5rem_minmax(0,1fr)]'
+          }`}
+        >
+          <GenreRail
+            catalog={catalog}
+            chosen={wanted ? '' : genre}
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={toggleSidebar}
+          />
+          <div className="flex min-w-0 flex-col gap-8 max-sm:gap-6">
+            <div className="flex min-w-0 flex-col gap-3">
+              <TopBar
+                wanted={wanted}
+                filtersOpen={filtersOpen}
+                activeFilterCount={activeFilterCount}
+                onToggleFilters={() => setFiltersOpen((open) => !open)}
+              />
+              {activeFilterCount > 0 && !filtersOpen && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {filters.style !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => updateFilters({ style: 'all' })}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                    >
+                      <span>{t(`pages.explore.filter.style.${filters.style}`)}</span>
+                      <span aria-hidden="true">×</span>
+                    </button>
+                  )}
+                  {filters.format !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => updateFilters({ format: 'all' })}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                    >
+                      <span>{t(`pages.explore.filter.format.${filters.format}`)}</span>
+                      <span aria-hidden="true">×</span>
+                    </button>
+                  )}
+                  {filters.diff !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => updateFilters({ diff: 'all' })}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                    >
+                      <span>{t(`pages.explore.filter.diff.${filters.diff}`)}</span>
+                      <span aria-hidden="true">×</span>
+                    </button>
+                  )}
+                  {filters.len !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => updateFilters({ len: 'all' })}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                    >
+                      <span>{t(`pages.explore.filter.len.${filters.len}`)}</span>
+                      <span aria-hidden="true">×</span>
+                    </button>
+                  )}
+                  {filters.play !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => updateFilters({ play: 'all' })}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                    >
+                      <span>{t(`pages.explore.filter.play.${filters.play}`)}</span>
+                      <span aria-hidden="true">×</span>
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={() => updateFilters({ style: 'all' })}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
+                    onClick={clearFilters}
+                    className="cursor-pointer px-2 font-display text-caption font-bold text-cream-dim hover:text-cream hover:underline"
                   >
-                    <span>{t(`pages.explore.filter.style.${filters.style}`)}</span>
-                    <span aria-hidden="true">×</span>
+                    {t('pages.explore.filter.clear')}
                   </button>
-                )}
-                {filters.format !== 'all' && (
-                  <button
-                    type="button"
-                    onClick={() => updateFilters({ format: 'all' })}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
-                  >
-                    <span>{t(`pages.explore.filter.format.${filters.format}`)}</span>
-                    <span aria-hidden="true">×</span>
-                  </button>
-                )}
-                {filters.diff !== 'all' && (
-                  <button
-                    type="button"
-                    onClick={() => updateFilters({ diff: 'all' })}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
-                  >
-                    <span>{t(`pages.explore.filter.diff.${filters.diff}`)}</span>
-                    <span aria-hidden="true">×</span>
-                  </button>
-                )}
-                {filters.len !== 'all' && (
-                  <button
-                    type="button"
-                    onClick={() => updateFilters({ len: 'all' })}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
-                  >
-                    <span>{t(`pages.explore.filter.len.${filters.len}`)}</span>
-                    <span aria-hidden="true">×</span>
-                  </button>
-                )}
-                {filters.play !== 'all' && (
-                  <button
-                    type="button"
-                    onClick={() => updateFilters({ play: 'all' })}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 py-1 font-display text-caption font-bold text-marquee hover:bg-marquee/25"
-                  >
-                    <span>{t(`pages.explore.filter.play.${filters.play}`)}</span>
-                    <span aria-hidden="true">×</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="cursor-pointer px-2 font-display text-caption font-bold text-cream-dim hover:text-cream hover:underline"
-                >
-                  {t('pages.explore.filter.clear')}
-                </button>
+                </div>
+              )}
+              {filtersOpen && (
+                <FilterBar
+                  filters={filters}
+                  items={catalog?.items}
+                  onChange={updateFilters}
+                  onClear={clearFilters}
+                  resultCount={filteredCount}
+                />
+              )}
+            </div>
+            {status === 'loading' && <ExploreBones />}
+            {status === 'error' && (
+              <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">
+                <p className="text-lead text-cream">{t('pages.catalog.error')}</p>
+                <Button onClick={retry}>{t('retry', { ns: 'solo' })}</Button>
               </div>
             )}
-            {filtersOpen && (
-              <FilterBar
-                filters={filters}
-                items={catalog?.items}
-                onChange={updateFilters}
-                onClear={clearFilters}
-                resultCount={filteredCount}
-              />
+            {deferredGenre === WITH_FRIENDS && !deferredWanted && !hasFilters ? (
+              <FriendsHub catalog={catalog} />
+            ) : (
+              catalog && (
+                <Stories
+                  catalog={catalog}
+                  genre={deferredGenre}
+                  wanted={deferredWanted}
+                  mood={deferredMood}
+                  face={deferredFace}
+                  filters={deferredFilters}
+                  onClearFilters={clearFilters}
+                />
+              )
+            )}
+            {/* These come from elsewhere, so they are there without the catalogue too. */}
+            {!catalog && isFront && (
+              <>
+                <FriendsShelf />
+                <MadeShelf />
+              </>
             )}
           </div>
-          {status === 'loading' && <ExploreBones />}
-          {status === 'error' && (
-            <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">
-              <p className="text-lead text-cream">{t('pages.catalog.error')}</p>
-              <Button onClick={retry}>{t('retry', { ns: 'solo' })}</Button>
-            </div>
-          )}
-          {deferredGenre === WITH_FRIENDS && !deferredWanted && !hasFilters ? (
-            <FriendsHub catalog={catalog} />
-          ) : (
-            catalog && (
-              <Stories
-                catalog={catalog}
-                genre={deferredGenre}
-                wanted={deferredWanted}
-                mood={deferredMood}
-                face={deferredFace}
-                filters={deferredFilters}
-                onClearFilters={clearFilters}
-              />
-            )
-          )}
-          {/* These come from elsewhere, so they are there without the catalogue too. */}
-          {!catalog && isFront && (
-            <>
-              <FriendsShelf />
-              <MadeShelf />
-            </>
-          )}
         </div>
-      </div>
-    </StageFrame>
+        {quickViewId && (
+          <EpisodeQuickViewModal
+            episodeId={quickViewId}
+            turns={quickViewItem?.turns}
+            onClose={closeQuickView}
+          />
+        )}
+      </StageFrame>
+    </QuickViewProvider>
   )
 }
 

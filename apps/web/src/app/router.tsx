@@ -18,7 +18,6 @@ import {
   CreatePage,
   CreatorPage,
   DraftPlayPage,
-  EpisodeDetailPage,
   EpisodesPage,
   HostRoomPage,
   InboxPage,
@@ -56,7 +55,6 @@ const CommunityGuidelinesPage = lazyPage(
   () => import('../pages/CommunityGuidelinesPage.tsx'),
 )
 const InboxScenePage = lazyPage('InboxScenePage', () => import('../pages/InboxScenePage.tsx'))
-const FeedPage = lazyPage('FeedPage', () => import('../pages/FeedPage.tsx'))
 const MyProfilePage = lazyPage('MyProfilePage', () => import('../pages/ProfileRedirectPage.tsx'))
 const HandleProfilePage = lazyPage(
   'HandleProfilePage',
@@ -135,11 +133,14 @@ export function AppRouter() {
             </Route>
             <Route path="/episodes" component={EpisodesPage} />
             <Route path="/episodes/mine" component={MyEpisodesPage} />
-            <Route path="/episodes/:id" component={EpisodeDetailPage} />
+            <Route path="/episodes/:id">
+              {(params) => <Redirect to={`/stories/${params.id}`} replace />}
+            </Route>
             <Route path="/stories/:id" component={StoryDetailPage} />
             <Route path="/cases/:id" component={CasePage} />
             <Route path="/stories/:id/play" component={SoloPlayPage} />
             <Route path="/trophies" component={TrophiesPage} />
+            <Route path="/chat" component={InboxPage} />
             <Route path="/inbox" component={InboxPage} />
             <Route path="/inbox/:storyId/scene" component={InboxScenePage} />
             <Route path="/challenge/:id" component={ChallengePage} />
@@ -147,7 +148,9 @@ export function AppRouter() {
             <Route path="/shared/:slug" component={SharedEpisodePage} />
             <Route path="/s/:slug" component={MadeStoryPage} />
             <Route path="/community" component={CommunityPage} />
-            <Route path="/feed" component={FeedPage} />
+            <Route path="/feed">
+              <Redirect to="/community" replace />
+            </Route>
             <Route path="/me" component={MyProfilePage} />
             <Route path={/^\/@([a-z0-9._-]+)\/?$/i} component={HandleProfilePage} />
             <Route path="/c/:id" component={CreatorPage} />

@@ -11,6 +11,7 @@ import { PosterLink } from '../../ui/PosterLink.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { CreatorFace } from '../creators/CreatorFace.tsx'
 import { penNameOfStory, useByline } from '../creators/penNames.ts'
+import { useQuickView } from '../explore/EpisodeQuickViewModal.tsx'
 import { readSoloSave } from '../solo/soloSave.ts'
 import { prefetchCatalogEpisode } from './catalogApi.ts'
 
@@ -37,6 +38,7 @@ interface PosterCardProps {
 
 export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps) {
   const { t, i18n } = useTranslation()
+  const openQuickView = useQuickView()
   const by = useByline(item.id)
   const pen = penNameOfStory(item.id)
   const [found] = useState(() => readSoloSave(item.id).endings.length)
@@ -104,6 +106,7 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
     <PosterLink
       href={`/stories/${item.id}`}
       onIntent={onIntent}
+      onOpen={openQuickView ? () => openQuickView(item.id) : undefined}
       title={title}
       hook={locEntry?.hook ?? pickLocale(i18n.language, item.hookTh, item.hookEn)}
       backdrop={item.primaryBackdropId}

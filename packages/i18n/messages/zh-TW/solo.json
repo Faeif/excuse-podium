@@ -549,7 +549,23 @@
     "scenePlaceholder": "在場景裡說點什麼或採取行動…",
     "sceneSubtitle": "即時多人小劇場 · 與私訊分開但記憶互通",
     "addTensionPrompt": "（氣氛瞬間緊繃起來）等等 — 剛剛到底發生了什麼事？！",
-    "nextBeatPrompt": "（時間推進到下一刻）我們繼續往下走吧！"
+    "nextBeatPrompt": "（時間推進到下一刻）我們繼續往下走吧！",
+    "tabPrimary": "Primary",
+    "tabEpisodeDm": "Episodes",
+    "tabSoulRp": "Roleplay",
+    "tabUnread": "Unread",
+    "discoverSwipe": "Discover Cast",
+    "createSoulBtn": "New Soul",
+    "newFriendsStrip": "New Friends",
+    "pinThread": "Pin to Primary",
+    "modeSoulRp": "Roleplay Room",
+    "switchToSoulRp": "Roleplay Mode",
+    "aiContinue": "AI Continue",
+    "regenerate": "Regenerate",
+    "tier_economy": "Economy",
+    "tier_balanced": "Balanced",
+    "tier_deep": "Deep",
+    "tier_master": "Novel"
   },
   "weekly": {
     "badge": "每週創作徵稿",
@@ -755,5 +771,6 @@
     },
     "defaultPersona": "你",
     "openingLangFallback": "開場序幕為泰文 · 做出第一個選擇後，AI 導演將以你的語言回覆"
-  }
+  },
+  "continueChatWith": "在這個結局後繼續與 {{name}} 聊天"
 }

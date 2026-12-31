@@ -561,7 +561,23 @@
     "scenePlaceholder": "장면에서 말하거나 행동해 보세요...",
     "sceneSubtitle": "실시간 그룹 장면 · DM과 분리, 기억으로 연결",
     "addTensionPrompt": "(갑자기 긴장감이 확 올라간다) 잠깐 — 방금 무슨 일 난 거죠?!",
-    "nextBeatPrompt": "(시간이 다음 순간으로 흐른다) 계속 진행해 보자!"
+    "nextBeatPrompt": "(시간이 다음 순간으로 흐른다) 계속 진행해 보자!",
+    "tabPrimary": "Primary",
+    "tabEpisodeDm": "Episodes",
+    "tabSoulRp": "Roleplay",
+    "tabUnread": "Unread",
+    "discoverSwipe": "Discover Cast",
+    "createSoulBtn": "New Soul",
+    "newFriendsStrip": "New Friends",
+    "pinThread": "Pin to Primary",
+    "modeSoulRp": "Roleplay Room",
+    "switchToSoulRp": "Roleplay Mode",
+    "aiContinue": "AI Continue",
+    "regenerate": "Regenerate",
+    "tier_economy": "Economy",
+    "tier_balanced": "Balanced",
+    "tier_deep": "Deep",
+    "tier_master": "Novel"
   },
   "weekly": {
     "badge": "주간 글쓰기 주제",
@@ -767,5 +783,6 @@
     },
     "defaultPersona": "당신",
     "openingLangFallback": "오프닝 인트로는 태국어로 제공됩니다 · 첫 선택 이후 AI 디렉터가 한국어로 이어서 진행합니다"
-  }
+  },
+  "continueChatWith": "이 결말 이후 {{name}}와 계속 대화하기"
 }

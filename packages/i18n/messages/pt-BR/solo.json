@@ -569,7 +569,23 @@
     "scenePlaceholder": "Diga ou faça algo na cena...",
     "sceneSubtitle": "Cena em grupo ao vivo · Separada da DM, ligada pela memória",
     "addTensionPrompt": "(O clima pesa de repente) Espera — o que acabou de acontecer?!",
-    "nextBeatPrompt": "(O tempo avança para o próximo momento) Vamos seguir em frente!"
+    "nextBeatPrompt": "(O tempo avança para o próximo momento) Vamos seguir em frente!",
+    "tabPrimary": "Primary",
+    "tabEpisodeDm": "Episodes",
+    "tabSoulRp": "Roleplay",
+    "tabUnread": "Unread",
+    "discoverSwipe": "Discover Cast",
+    "createSoulBtn": "New Soul",
+    "newFriendsStrip": "New Friends",
+    "pinThread": "Pin to Primary",
+    "modeSoulRp": "Roleplay Room",
+    "switchToSoulRp": "Roleplay Mode",
+    "aiContinue": "AI Continue",
+    "regenerate": "Regenerate",
+    "tier_economy": "Economy",
+    "tier_balanced": "Balanced",
+    "tier_deep": "Deep",
+    "tier_master": "Novel"
   },
   "weekly": {
     "badge": "Tema semanal de escrita",
@@ -775,5 +791,6 @@
     },
     "defaultPersona": "Você",
     "openingLangFallback": "A introdução está em tailandês · O Diretor IA responderá no seu idioma após sua primeira escolha"
-  }
+  },
+  "continueChatWith": "Continuar conversando com {{name}} após este final"
 }

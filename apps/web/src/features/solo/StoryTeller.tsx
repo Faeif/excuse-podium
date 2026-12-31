@@ -51,6 +51,8 @@ interface StoryTellerProps {
   hudExtra?: ReactNode
   /** Overlay elements rendered above the stage (such as live friend heckles). */
   overlay?: ReactNode
+  /** External mute lock (e.g., Studio preview mute toggle). */
+  forceMuted?: boolean | undefined
 }
 
 /** Plays the lines of one turn on stage, with everything that goes with them. */
@@ -70,6 +72,7 @@ export function StoryTeller({
   news,
   hudExtra,
   overlay,
+  forceMuted,
 }: StoryTellerProps) {
   const { next, beats, state } = turn
   const line = beats[beat]
@@ -83,6 +86,7 @@ export function StoryTeller({
     ...heardFrom(present, line),
     overlapMs: line && beats[beat + 1] ? overlapOf(line) : 0,
     upNext: beats[beat + 1] ? beats[beat + 1]?.voice : thinkingIn(turn),
+    forceMuted,
   })
   const { music, mood } = useHeld(turn, beat)
   const here = (line ?? beats.at(-1))?.place

@@ -22,6 +22,7 @@ import { IconBell } from './ExploreIcons.tsx'
 import { JoinRoomModal } from './JoinRoomModal.tsx'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 import { Sticker } from './Sticker.tsx'
+import { IconSend } from './StudioIcons.tsx'
 
 export const InsideAppShell = createContext(false)
 
@@ -72,7 +73,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [unreadCount, setUnreadCount] = useState(0)
   const [avatarFailed, setAvatarFailed] = useState(false)
   const showNav = hasShellNav(location)
-  const isMobileFullscreenInbox = location === '/inbox'
+  const isMobileFullscreenInbox = location === '/inbox' || location === '/chat'
 
   useEffect(() => {
     if (!showNav || !session?.user) {
@@ -259,6 +260,19 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <LanguageSwitcher compact />
               </div>
               <div className="relative flex min-w-11 shrink-0 items-center justify-end gap-1.5">
+                {/* IG / Frontia-style Paper-Plane Direct Message Entry */}
+                <Link
+                  href="/chat"
+                  aria-label={t('nav.chat', { defaultValue: 'Chat' })}
+                  title={t('nav.chat', { defaultValue: 'Chat' })}
+                  className={`relative flex size-10 items-center justify-center rounded-pill border-2 transition-colors focus-visible:outline-3 focus-visible:outline-cream ${
+                    location === '/chat' || location === '/inbox'
+                      ? 'border-marquee bg-marquee text-ink'
+                      : 'border-ink-soft bg-ink-soft text-cream-dim hover:border-marquee hover:text-cream'
+                  }`}
+                >
+                  <IconSend size={16} />
+                </Link>
                 {session?.user && (
                   <div className="relative">
                     <button
@@ -398,7 +412,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {showNav && !isMobileFullscreenInbox && <PhoneBottomNav />}
         {showNav && <BillingModals billing={billing} onSignIn={() => navigate(signInPath)} />}
         {showNav && <JoinRoomModal open={joinOpen} onClose={() => setJoinOpen(false)} />}
-        <PwaBanners />
+        {location !== '/studio-preview' && <PwaBanners />}
       </div>
     </InsideAppShell.Provider>
   )

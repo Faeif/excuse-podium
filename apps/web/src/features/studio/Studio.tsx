@@ -6,9 +6,6 @@ import {
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
-import { Button } from '../../ui/Button.tsx'
-import { Splitter } from '../../ui/Splitter.tsx'
-import { Sticker } from '../../ui/Sticker.tsx'
 import {
   IconMapBranch,
   IconPalette,
@@ -16,6 +13,7 @@ import {
   IconPanelRight,
   IconRedo,
   IconSliders,
+  IconStage,
   IconUndo,
 } from '../../ui/StudioIcons.tsx'
 import { Dot } from '../connections/AppStatus.tsx'
@@ -24,63 +22,22 @@ import { listBuildJobs, startBuildJob, streamBuildJob } from '../create/buildApi
 import { fetchMyStory } from '../create/madeStories.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import { useLibrary } from '../library/libraryApi.ts'
-import { PANEL, updatePreferences, usePreferences } from '../settings/preferencesStore.ts'
 import type { Idea } from '../story-chat/chatLog.ts'
 import { BuildProgressTheater } from './BuildProgressTheater.tsx'
-import { CastPanel } from './CastPanel.tsx'
-import { CoverPanel } from './CoverPanel.tsx'
-import { SagaBoardCanvas } from './canvas/SagaBoardCanvas.tsx'
-import { DirectPanel } from './DirectPanel.tsx'
-import { DockEdge } from './DockEdge.tsx'
-import { EndingsPanel } from './EndingsPanel.tsx'
-import { ItemsPanel } from './ItemsPanel.tsx'
-import { PanelHeading } from './Labelled.tsx'
 import { LivePlayPreview } from './LivePlayPreview.tsx'
 import { MediaMatrixWorkspace } from './MediaMatrixWorkspace.tsx'
-import { MetersPanel } from './MetersPanel.tsx'
 import { PublishDialog } from './PublishDialog.tsx'
-import { RulesPanel } from './RulesPanel.tsx'
-import { ScenePanel } from './ScenePanel.tsx'
 import { SettingsPublishWorkspace } from './SettingsPublishWorkspace.tsx'
 import { ShortcutsDialog } from './ShortcutsDialog.tsx'
+import { StageDirectorWorkspace } from './StageDirectorWorkspace.tsx'
 import { StoryFlowWorkspace } from './StoryFlowWorkspace.tsx'
-import { StoryMap } from './StoryMap.tsx'
 import { StudioChat, useStudioChat } from './StudioChat.tsx'
-import { StudioStage } from './StudioStage.tsx'
-import {
-  chosenLine,
-  moveTo,
-  type Spot,
-  STUDIO_TABS,
-  StudioContext,
-  type StudioTab,
-} from './studioContext.ts'
+import { chosenLine, moveTo, type Spot, StudioContext } from './studioContext.ts'
 import { useLineTools } from './useLineTools.ts'
 import { useShortcuts } from './useShortcuts.ts'
 import { type Opening, useStudio } from './useStudio.ts'
 
-const PANELS = {
-  scenes: ScenePanel,
-  cast: CastPanel,
-  items: ItemsPanel,
-  meters: MetersPanel,
-  endings: EndingsPanel,
-  rules: RulesPanel,
-  cover: CoverPanel,
-} as const
-
-const TAB_STICKER = {
-  chat: 'sticker.sparkles',
-  scenes: 'sticker.clapper',
-  cast: 'sticker.masks',
-  items: 'sticker.tools',
-  meters: 'sticker.heart',
-  endings: 'sticker.trophy',
-  rules: 'sticker.gear',
-  cover: 'sticker.star',
-} as const
-
-type PrimaryWorkspaceTab = 'flow' | 'media' | 'settings'
+type PrimaryWorkspaceTab = 'flow' | 'stage' | 'media' | 'settings'
 
 interface StudioProps {
   opening: Opening
@@ -90,11 +47,10 @@ interface StudioProps {
 }
 
 /**
- * Unified Base44/Lovable × Frontia Co-Director Studio:
- * - Zero-overlap 3 primary tabs (`Story & Flow` | `Cast & Media` | `Settings & Publish`)
- * - Collapsible Left AI Co-Director Rail (chat + inline Plan/Progress/Publish cards)
- * - Persistent Right Live Playable Preview Pane (9:16 mobile / 16:9 desktop + Point-and-Edit)
- * - Opt-in `Pro` mode preserving classic 8-panel editor + 120fps SagaBoardCanvas + MCP sync
+ * Unified Excuse Podium Studio v5:
+ * - Zero split-brain: 4 unified obsidian tabs (`Story & Flow` | `Stage Director` | `Cast & Media` | `Settings & Publish`)
+ * - Inactive tabs strictly unmount to keep client RAM & GPU light.
+ * - Collapsible & resizable Left AI Co-Director Rail + Persistent Right 1:1 iPhone/Desktop Preview Pane.
  */
 export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const { t, i18n } = useTranslation('studio')
@@ -103,13 +59,9 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const query = new URLSearchParams(search)
   const initialJobId = query.get('job')
   const wantsPublishTab = query.get('publish') === '1'
-  const wantsLegacyCanvas = query.get('mode') === 'canvas'
 
   const [primaryTab, setPrimaryTab] = useState<PrimaryWorkspaceTab>(
     wantsPublishTab ? 'settings' : 'flow',
-  )
-  const [proMode, setProMode] = useState<'off' | 'classic' | 'canvas'>(
-    wantsLegacyCanvas ? 'canvas' : 'off',
   )
   const [showAiRail, setShowAiRail] = useState(Boolean(idea) || query.get('mode') === 'plan')
   const [showPreview, setShowPreview] = useState(true)
@@ -130,7 +82,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     }
   })
   const [draggingPane, setDraggingPane] = useState<'ai' | 'preview' | null>(null)
-  const [mobilePane, setMobilePane] = useState<'ai' | 'flow' | 'media' | 'preview'>(
+  const [mobilePane, setMobilePane] = useState<'ai' | 'flow' | 'stage' | 'media' | 'preview'>(
     idea ? 'ai' : 'flow',
   )
   const [selectedNodeId, setSelectedNodeId] = useState<string>('')
@@ -262,7 +214,6 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const play = async (after?: string) => {
     if (problems.length > 0 || !signedIn) {
       setPrimaryTab('settings')
-      setProMode('off')
       return
     }
     const saved = await persist()
@@ -333,17 +284,13 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     help: () => setHelping(true),
   })
 
-  const Panel = spot.directing ? DirectPanel : PANELS[spot.hand]
-  const isChatting = spot.tab === 'chat' && offer !== null
-  const isMoving = spot.directing === 'moves'
-  const { studioDock, studioPanel } = usePreferences()
   const apps = typeof connections === 'object' ? connections.apps : null
   const time = savedAt?.toLocaleTimeString(i18n.language, { timeStyle: 'short' })
 
   return (
     <StudioContext value={context}>
       <div className="flex h-dvh flex-col overflow-hidden bg-ink font-sans text-cream">
-        {/* Clean 52px Unified Studio Top Bar (Zero Overlap) */}
+        {/* Clean 52px Unified Studio Top Bar (4 Unified Obsidian Tabs, Zero Split-Brain) */}
         <header className="flex h-13 shrink-0 items-center justify-between gap-2 border-b border-cream/[0.08] bg-ink px-3">
           <div className="flex min-w-0 items-center gap-2">
             <Link
@@ -370,24 +317,22 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             </span>
           </div>
 
-          {/* Center: 3 Zero-Overlap Primary Workspace Tabs */}
+          {/* Center: 4 Zero-Overlap Unified Obsidian Workspace Tabs */}
           <nav className="hidden items-center rounded-md bg-cream/[0.05] p-0.5 lg:flex">
             {(
               [
                 ['flow', IconMapBranch, t('v4.tabs.flow')],
+                ['stage', IconStage, t('v4.tabs.stage')],
                 ['media', IconPalette, t('v4.tabs.media')],
                 ['settings', IconSliders, t('v4.tabs.settings')],
               ] as const
             ).map(([id, Icon, label]) => {
-              const active = proMode === 'off' && primaryTab === id
+              const active = primaryTab === id
               return (
                 <button
                   key={id}
                   type="button"
-                  onClick={() => {
-                    setProMode('off')
-                    setPrimaryTab(id)
-                  }}
+                  onClick={() => setPrimaryTab(id)}
                   className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3 py-1 text-caption font-medium transition-colors ${
                     active ? 'bg-cream/[0.14] text-cream' : 'text-cream/60 hover:text-cream'
                   }`}
@@ -399,7 +344,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             })}
           </nav>
 
-          {/* Right Controls: Undo/Redo, AI Rail, Preview Pane, Pro Toggle, MCP dot, Publish */}
+          {/* Right Controls: Undo/Redo, AI Rail, Preview Pane, MCP dot, Publish */}
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
@@ -448,20 +393,6 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
               {t('v4.bar.preview')}
             </button>
 
-            <button
-              type="button"
-              onClick={() =>
-                setProMode((m) => (m === 'off' ? 'classic' : m === 'classic' ? 'canvas' : 'off'))
-              }
-              className={`hidden h-8 cursor-pointer items-center gap-1 rounded-sm px-2.5 text-micro font-medium transition-colors sm:inline-flex ${
-                proMode !== 'off'
-                  ? 'bg-logic/25 text-cream'
-                  : 'bg-cream/[0.05] text-cream/55 hover:text-cream'
-              }`}
-            >
-              {proMode === 'off' ? 'Pro' : proMode === 'classic' ? 'Pro · Form' : 'Pro · Canvas'}
-            </button>
-
             {apps && apps.length > 0 && (
               <Link
                 href="/settings?tab=agents"
@@ -477,10 +408,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
 
             <button
               type="button"
-              onClick={() => {
-                setProMode('off')
-                setPrimaryTab('settings')
-              }}
+              onClick={() => setPrimaryTab('settings')}
               className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-3.5 text-caption font-semibold text-ink transition-opacity hover:opacity-95"
             >
               <span>{t('bar.publish')}</span>
@@ -518,78 +446,8 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
               setActiveJobId(null)
             }}
           />
-        ) : proMode === 'canvas' ? (
-          <SagaBoardCanvas
-            story={story}
-            storyId={studio.saved?.id}
-            onEditStory={edit}
-            onAskAi={askAi}
-            onPlay={() => void play()}
-          />
-        ) : proMode === 'classic' ? (
-          <main
-            style={{ '--dock': `${studioDock}px`, '--panel': `${studioPanel}px` } as CSSProperties}
-            className={`flex min-h-0 flex-1 flex-col lg:grid ${spot.isWide && isMoving ? 'lg:grid-cols-[5.5rem_minmax(0,1fr)]' : 'lg:grid-cols-[5.5rem_minmax(20rem,1fr)_auto_minmax(20rem,var(--panel))]'}`}
-          >
-            <TabRail
-              tab={spot.tab}
-              tabs={STUDIO_TABS.filter((tab) => tab !== 'chat' || offer)}
-              onPick={(tab) => goTo({ tab })}
-            />
-            <div
-              className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${spot.isWide ? 'flex-1' : isChatting ? 'h-[26dvh]' : isMoving ? 'h-[58dvh]' : 'h-[42dvh]'}`}
-            >
-              <div className={spot.isWide && !isMoving ? 'hidden' : 'contents'}>
-                <StudioStage />
-              </div>
-              {!isMoving && (
-                <div className={isChatting || spot.directing ? 'max-lg:hidden' : 'contents'}>
-                  {!spot.isWide && <DockEdge />}
-                  <StoryMap problems={problems} />
-                </div>
-              )}
-            </div>
-            {!(spot.isWide && isMoving) && (
-              <Splitter
-                label={t('bar.panelWidth')}
-                axis="x"
-                value={studioPanel}
-                {...PANEL}
-                onChange={(next) => updatePreferences({ studioPanel: next })}
-              />
-            )}
-            <section
-              key={`${spot.tab}-${spot.directing !== null}`}
-              aria-labelledby="studio-panel"
-              className={`flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto border-cream/10 bg-ink p-4 max-lg:border-t-2 ${spot.isWide ? (isMoving ? 'hidden' : 'max-lg:hidden') : ''}`}
-            >
-              <div className={isChatting ? 'max-lg:sr-only' : 'contents'}>
-                <PanelHeading>
-                  <span id="studio-panel">
-                    {t(spot.directing ? 'direct.heading' : `tab.${spot.tab}`)}
-                  </span>
-                </PanelHeading>
-              </div>
-              {isChatting ? (
-                <StudioChat
-                  chat={chat}
-                  offer={offer}
-                  signIn={signedIn ? null : loginPath('/create/new')}
-                  onPlay={() => void play()}
-                  onPublishNow={() => {
-                    setProMode('off')
-                    setPrimaryTab('settings')
-                  }}
-                />
-              ) : (
-                <fieldset disabled={isWorking} className="contents">
-                  <Panel />
-                </fieldset>
-              )}
-            </section>
-          </main>
         ) : (
-          /* Unified v4.2 Split Workspace: Resizable Left AI | Center Active Tab | Resizable Right 1:1 Device Preview */
+          /* Unified v5 Split Workspace: Resizable Left AI | Center Active Tab (Strictly Unmounted When Inactive) | Resizable Right 1:1 Device Preview */
           <main className="flex min-h-0 flex-1 flex-col lg:flex-row">
             {/* Collapsible & Resizable Left AI Co-Director Rail */}
             {offer && (showAiRail || mobilePane === 'ai') && (
@@ -634,7 +492,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
               </>
             )}
 
-            {/* Center Workspace (3 Zero-Overlap Tabs) */}
+            {/* Center Workspace (4 Zero-Overlap Unified Obsidian Tabs — Inactive Tabs Unmounted for Low RAM) */}
             <section
               className={`min-h-0 min-w-0 flex-1 ${
                 mobilePane === 'ai' || mobilePane === 'preview' ? 'hidden lg:block' : 'block'
@@ -648,6 +506,12 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                   onEdit={isWorking ? () => {} : edit}
                   onExpandArc={signedIn ? (fromId) => void handleExpandArc(fromId) : undefined}
                   onAskAi={askAi}
+                />
+              )}
+              {primaryTab === 'stage' && (
+                <StageDirectorWorkspace
+                  selectedSceneId={selectedNodeId}
+                  onSelectScene={setSelectedNodeId}
                 />
               )}
               {primaryTab === 'media' && (
@@ -711,32 +575,31 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
         )}
 
         {/* Mobile Bottom Switcher (< 1024px) */}
-        {proMode === 'off' && (
-          <nav className="grid shrink-0 grid-cols-4 border-t border-cream/[0.08] bg-ink p-1 lg:hidden">
-            {(
-              [
-                ['ai', t('v4.bar.aiRail')],
-                ['flow', t('v4.tabs.flow')],
-                ['media', t('v4.tabs.media')],
-                ['preview', t('v4.bar.preview')],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => {
-                  setMobilePane(id)
-                  if (id === 'flow' || id === 'media') setPrimaryTab(id)
-                }}
-                className={`cursor-pointer rounded-sm py-2 text-center text-micro font-medium ${
-                  mobilePane === id ? 'bg-cream/[0.12] text-cream' : 'text-cream/55'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
-        )}
+        <nav className="grid shrink-0 grid-cols-5 border-t border-cream/[0.08] bg-ink p-1 lg:hidden">
+          {(
+            [
+              ['ai', t('v4.bar.aiRail')],
+              ['flow', t('v4.tabs.flow')],
+              ['stage', t('v4.tabs.stage')],
+              ['media', t('v4.tabs.media')],
+              ['preview', t('v4.bar.preview')],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => {
+                setMobilePane(id)
+                if (id === 'flow' || id === 'stage' || id === 'media') setPrimaryTab(id)
+              }}
+              className={`cursor-pointer truncate rounded-sm py-2 text-center text-micro font-medium ${
+                mobilePane === id ? 'bg-cream/[0.12] text-cream' : 'text-cream/55'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
 
         {isHelping && <ShortcutsDialog onClose={() => setHelping(false)} />}
         {publishingModal && (
@@ -815,39 +678,5 @@ function PaneDragDivider({
         }`}
       />
     </button>
-  )
-}
-
-function TabRail({
-  tab,
-  tabs,
-  onPick,
-}: {
-  tab: StudioTab
-  tabs: readonly StudioTab[]
-  onPick: (tab: StudioTab) => void
-}) {
-  const { t } = useTranslation('studio')
-  return (
-    <nav
-      aria-label={t('bar.tabs')}
-      className="flex gap-1 overflow-x-auto border-b border-cream/10 bg-ink-soft/60 p-1.5 lg:flex-col lg:border-r lg:border-b-0"
-    >
-      {tabs.map((id) => {
-        const active = id === tab
-        return (
-          <Button
-            key={id}
-            size="sm"
-            variant={active ? 'primary' : 'ghost'}
-            onClick={() => onPick(id)}
-            className="flex shrink-0 flex-col gap-0.5 px-2 py-1.5 text-micro"
-          >
-            <Sticker id={TAB_STICKER[id]} size="sm" />
-            <span>{t(`tab.${id}`)}</span>
-          </Button>
-        )
-      })}
-    </nav>
   )
 }

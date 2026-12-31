@@ -61,6 +61,7 @@ import { formatMemoryPrefixLines, rankMemoriesForPrompt } from '../domain/memory
 import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { judgeExcuse } from '../domain/soloPlay.ts'
+import { generateSoulChatReply, type SoulMetaTrailer } from '../domain/soulChatEngine.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
 import type { Bulkhead } from '../lib/bulkhead.ts'
 import type { ApiEnv } from '../lib/env.ts'
@@ -431,6 +432,9 @@ export function registerStoryExtrasRoutes(
       channel = 'dm',
       pacing = 'normal',
       targetCharacterId,
+      threadKind = 'episode_dm',
+      modelTier = 'balanced',
+      action = 'send',
     } = parsed.data
     if (checkSafeText(`${playerName ?? ''}\n${text}`)) throw new AppError(422, 'CONTENT_REFUSED')
 
@@ -471,6 +475,7 @@ export function registerStoryExtrasRoutes(
         body: renderFallback(inboxCopy.inboxReply, { title: thread.storyTitle }),
       },
     ]
+    let replyMeta: SoulMetaTrailer = {}
     const newMemories: CharacterMemoryItem[] = []
 
     if (resolved) {
@@ -534,87 +539,139 @@ export function registerStoryExtrasRoutes(
         })),
       ]
 
-      const aiReply = await answerText(
-        {
-          story,
-          locale,
-          to: activeCharId,
-          text,
-          name: playerName,
-          thread: recent,
-          state: {
-            nodeId: endNode?.id ?? story.start,
-            bonds: { ...bonds },
-            clues: [],
-            flags: [],
-            usedWords: [],
-          },
-        },
-        {
-          env,
-          fetchFn,
-          onFailure: (reason) =>
-            logger?.warn({ requestId: c.get('requestId'), reason }, 'inbox_reply_failed'),
-        },
-      )
+      const activeMember = story.cast.find((m) => m.id === activeCharId) ?? story.cast[0]
+      const soulReply =
+        channel === 'dm' && env.OPENROUTER_API_KEY
+          ? await generateSoulChatReply(
+              {
+                locale,
+                threadKind,
+                modelTier,
+                characterName: activeMember?.name ?? thread.characterName,
+                characterBio:
+                  [activeMember?.relation, activeMember?.want, activeMember?.secret]
+                    .filter(Boolean)
+                    .join(' · ') || thread.storyTitle,
+                storyTitle: thread.storyTitle,
+                playerName: playerName ?? (locale === 'th' ? 'คุณ' : 'You'),
+                playerPersona: thread.playerPersona,
+                memoryLines: memoryPrefix.map((m) => m.text),
+                history: channelHistory.map((msg) => ({
+                  sender: msg.sender,
+                  body: msg.body,
+                })),
+                playerText: text,
+                action,
+              },
+              { apiKey: env.OPENROUTER_API_KEY, fetchFn },
+            )
+          : null
 
-      if (aiReply.bubbles.length > 0) {
-        if (channel === 'dm') {
-          // Multi-bubble real messenger feel (up to 2 short bubbles, like Hiyam frame 018).
-          replyBeats = aiReply.bubbles.slice(0, 2).map((b) => ({
-            speakerId: activeCharId,
-            speakerKind: 'character' as const,
-            body: b,
-          }))
-        } else {
-          // Multi-character + Director beats in 1 single LLM call!
-          const otherCast = story.cast.filter((m) => m.id !== activeCharId)
-          replyBeats = aiReply.bubbles.slice(0, 3).map((b, idx) => {
-            const trimmed = b.trim()
-            const looksDirector =
-              (pacing !== 'normal' && idx === 0) ||
-              (trimmed.startsWith('(') && trimmed.endsWith(')') && !trimmed.includes('"'))
-            if (looksDirector) {
-              return { speakerId: 'director', speakerKind: 'director' as const, body: trimmed }
-            }
-            // If there is a 2nd/3rd character bubble in a multi-cast scene, let a co-star chime in cleanly.
-            if (idx >= 1 && otherCast.length > 0) {
-              const mentioned = otherCast.find((m) => trimmed.startsWith(`${m.name}:`))
-              if (mentioned) {
-                return {
-                  speakerId: mentioned.id,
-                  speakerKind: 'character' as const,
-                  body: trimmed.slice(mentioned.name.length + 1).trim(),
-                }
+      if (soulReply && soulReply.bubbles.length > 0) {
+        replyMeta = soulReply.meta
+        replyBeats = soulReply.bubbles.map((b) => ({
+          speakerId: activeCharId,
+          speakerKind: 'character' as const,
+          body: b,
+        }))
+        if (soulReply.meta.memoryFact) {
+          const savedAuto = await applyAutoMemoryFact(
+            pool,
+            user,
+            slug.data,
+            activeCharId,
+            soulReply.meta.memoryFact,
+            'private',
+            allStoredMemories,
+          ).catch(() => null)
+          if (savedAuto) newMemories.push(savedAuto)
+        }
+      } else {
+        const aiReply = await answerText(
+          {
+            story,
+            locale,
+            to: activeCharId,
+            text,
+            name: playerName,
+            thread: recent,
+            state: {
+              nodeId: endNode?.id ?? story.start,
+              bonds: { ...bonds },
+              clues: [],
+              flags: [],
+              usedWords: [],
+            },
+          },
+          {
+            env,
+            fetchFn,
+            onFailure: (reason) =>
+              logger?.warn({ requestId: c.get('requestId'), reason }, 'inbox_reply_failed'),
+          },
+        )
+
+        if (aiReply.bubbles.length > 0) {
+          if (channel === 'dm') {
+            // Multi-bubble real messenger feel (up to 2 short bubbles, like Hiyam frame 018).
+            replyBeats = aiReply.bubbles.slice(0, 2).map((b) => ({
+              speakerId: activeCharId,
+              speakerKind: 'character' as const,
+              body: b,
+            }))
+          } else {
+            // Multi-character + Director beats in 1 single LLM call!
+            const otherCast = story.cast.filter((m) => m.id !== activeCharId)
+            replyBeats = aiReply.bubbles.slice(0, 3).map((b, idx) => {
+              const trimmed = b.trim()
+              const looksDirector =
+                (pacing !== 'normal' && idx === 0) ||
+                (trimmed.startsWith('(') && trimmed.endsWith(')') && !trimmed.includes('"'))
+              if (looksDirector) {
+                return { speakerId: 'director', speakerKind: 'director' as const, body: trimmed }
               }
-              if (idx === 2 || (idx === 1 && pacing === 'normal' && aiReply.bubbles.length >= 2)) {
-                const coStar = otherCast[(channelHistory.length + idx) % otherCast.length]
-                if (coStar) {
+              // If there is a 2nd/3rd character bubble in a multi-cast scene, let a co-star chime in cleanly.
+              if (idx >= 1 && otherCast.length > 0) {
+                const mentioned = otherCast.find((m) => trimmed.startsWith(`${m.name}:`))
+                if (mentioned) {
                   return {
-                    speakerId: coStar.id,
+                    speakerId: mentioned.id,
                     speakerKind: 'character' as const,
-                    body: trimmed,
+                    body: trimmed.slice(mentioned.name.length + 1).trim(),
+                  }
+                }
+                if (
+                  idx === 2 ||
+                  (idx === 1 && pacing === 'normal' && aiReply.bubbles.length >= 2)
+                ) {
+                  const coStar = otherCast[(channelHistory.length + idx) % otherCast.length]
+                  if (coStar) {
+                    return {
+                      speakerId: coStar.id,
+                      speakerKind: 'character' as const,
+                      body: trimmed,
+                    }
                   }
                 }
               }
-            }
-            return { speakerId: activeCharId, speakerKind: 'character' as const, body: trimmed }
-          })
+              return { speakerId: activeCharId, speakerKind: 'character' as const, body: trimmed }
+            })
+          }
         }
-      }
 
-      // $0 extra-call Auto-Memory extraction with Mem0 dedup + supersede!
-      if (aiReply.noted?.fact) {
-        const savedAuto = await applyAutoMemoryFact(
-          pool,
-          user,
-          slug.data,
-          activeCharId,
-          aiReply.noted.fact,
-          channel === 'scene' ? 'shared' : 'private',
-          allStoredMemories,
-        ).catch(() => null)
-        if (savedAuto) newMemories.push(savedAuto)
+        // $0 extra-call Auto-Memory extraction with Mem0 dedup + supersede!
+        if (aiReply.noted?.fact) {
+          const savedAuto = await applyAutoMemoryFact(
+            pool,
+            user,
+            slug.data,
+            activeCharId,
+            aiReply.noted.fact,
+            channel === 'scene' ? 'shared' : 'private',
+            allStoredMemories,
+          ).catch(() => null)
+          if (savedAuto) newMemories.push(savedAuto)
+        }
       }
     }
 
@@ -650,10 +707,22 @@ export function registerStoryExtrasRoutes(
       readAiChatQuota({ userId: user, walletStore, userQuotas }),
     ])
     const updated = refreshed.threads.find((t) => t.story === slug.data) ?? thread
+    const enrichedNewMessages = newMessages.map((m, idx) =>
+      m.sender === 'character' && idx === newMessages.length - 1
+        ? {
+            ...m,
+            ...(replyMeta.mood ? { mood: replyMeta.mood } : {}),
+            ...(replyMeta.heart !== undefined ? { heartDelta: replyMeta.heart } : {}),
+            ...(replyMeta.trust !== undefined ? { trustDelta: replyMeta.trust } : {}),
+            ...(replyMeta.choices?.length ? { starterChoices: replyMeta.choices } : {}),
+          }
+        : m,
+    )
     return c.json({
       thread: updated,
-      newMessages,
+      newMessages: enrichedNewMessages,
       newMemories,
+      meta: replyMeta,
       billing: {
         usedFreeSlot: billing.usedFreeSlot,
         coinsSpent: billing.coinsSpent,

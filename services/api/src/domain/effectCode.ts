@@ -9,6 +9,10 @@ const DISALLOWED_PATTERNS: readonly { pattern: RegExp; why: string }[] = [
     pattern: /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\b/,
     why: 'network APIs are blocked in the sandbox',
   },
+  {
+    pattern: /\b(?:window|document|localStorage|sessionStorage)\s*\./,
+    why: 'DOM globals (window/document/storage) do not exist inside the closed Worker sandbox; draw using ctx and state only',
+  },
   { pattern: /\bwhile\s*\(\s*true\s*\)/, why: 'unbounded while(true) loops trip the watchdog' },
 ]
 
@@ -51,10 +55,15 @@ export function rigCodeError(code: string): string | undefined {
 }
 
 export function widgetCodeError(code: string, kind: 'minigame' | 'device'): string | undefined {
-  return validateSandboxCode(
+  const base = validateSandboxCode(
     code,
     kind === 'minigame' ? 'drawGame' : 'drawDevice',
     'widget.js',
     SANDBOX_LIMITS.code,
   )
+  if (base) return base
+  if (kind === 'minigame' && !/\.finish\s*\(/.test(code)) {
+    return 'minigame code must call state.finish("win" | "lose" | "great", score) so the player can complete it'
+  }
+  return undefined
 }

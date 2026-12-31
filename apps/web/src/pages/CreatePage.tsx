@@ -4,7 +4,9 @@ import {
   BUILD_PACKAGES,
   type BuildPackageId,
   type DisplayViewMode,
+  defaultSoulConfig,
   quoteBuildCoins,
+  type SoulConfig,
   type StoryBuildJobSnapshot,
   type StylePresetId,
   type VisualDna,
@@ -20,6 +22,7 @@ import { loginPath } from '../features/entry/returnPath.ts'
 import { keepIdea } from '../features/story-chat/chatLog.ts'
 import { computeBuildPercent } from '../features/studio/BuildProgressTheater.tsx'
 import { MyStories } from '../features/studio/MyStories.tsx'
+import { SoulAdvancedEditor } from '../features/studio/SoulAdvancedEditor.tsx'
 import { useSession } from '../lib/auth-client.ts'
 import { FieldHelpTip } from '../ui/FieldHelpTip.tsx'
 import {
@@ -40,12 +43,17 @@ import {
 const CREATE_DRAFT_KEY = 'ep:create-hub:draft:v1'
 const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
+type GameplayStyle = 'story' | 'mystery-phone' | 'rpg-minigame' | 'party'
+type ProceduralSubStyle = 'pixel-2d' | 'stickman-2d' | 'blocky-3d' | 'custom-rig'
+
 interface SavedCreateDraft {
   kind: 'episode' | 'soul'
   buildMode: 'instant' | 'plan'
   genre: string
   audience: 'female' | 'male' | 'all'
   viewMode: DisplayViewMode
+  gameplayStyle?: GameplayStyle
+  proceduralSubStyle?: ProceduralSubStyle
   stylePreset: StylePresetId
   packageId: BuildPackageId
   prompt: string
@@ -129,11 +137,19 @@ export function CreatePage() {
     initialDraft.audience ?? 'all',
   )
   const [viewMode, setViewMode] = useState<DisplayViewMode>(initialDraft.viewMode ?? 'drama')
+  const [gameplayStyle, setGameplayStyle] = useState<GameplayStyle>(
+    initialDraft.gameplayStyle ?? 'story',
+  )
+  const [proceduralSubStyle, setProceduralSubStyle] = useState<ProceduralSubStyle>(
+    initialDraft.proceduralSubStyle ?? 'pixel-2d',
+  )
   const [stylePreset, setStylePreset] = useState<StylePresetId>(
     initialDraft.stylePreset ?? 'webtoon-sharp',
   )
   const [packageId, setPackageId] = useState<BuildPackageId>(initialDraft.packageId ?? 'quick-2d')
   const [prompt, setPrompt] = useState(initialDraft.prompt ?? '')
+  const [soulAdvanced, setSoulAdvanced] = useState(false)
+  const [soulConfig, setSoulConfig] = useState<SoulConfig>(() => defaultSoulConfig())
   const [extraCast, setExtraCast] = useState(initialDraft.extraCast ?? 0)
   const [extraCgs, setExtraCgs] = useState(initialDraft.extraCgs ?? 0)
 
@@ -190,6 +206,8 @@ export function CreatePage() {
           genre,
           audience,
           viewMode,
+          gameplayStyle,
+          proceduralSubStyle,
           stylePreset,
           packageId,
           prompt,
@@ -213,6 +231,8 @@ export function CreatePage() {
     genre,
     audience,
     viewMode,
+    gameplayStyle,
+    proceduralSubStyle,
     stylePreset,
     packageId,
     prompt,
@@ -236,10 +256,15 @@ export function CreatePage() {
     setErrMsg(null)
   }
 
+  const effectivePackageId: BuildPackageId =
+    kind === 'soul' && (packageId === 'custom-ref' || packageId === 'epic-saga')
+      ? 'quick-2d'
+      : packageId
+
   const quotedCoins = quoteBuildCoins({
-    packageId,
-    extraCast,
-    extraCgs,
+    packageId: effectivePackageId,
+    extraCast: kind === 'soul' ? 0 : extraCast,
+    extraCgs: kind === 'soul' ? 0 : extraCgs,
     customBackdrops: 0,
     includeCutscene: false,
     mode: buildMode === 'instant' ? 'instant' : 'planned',
@@ -283,8 +308,18 @@ export function CreatePage() {
   }
 
   const pickRandomPrompt = () => {
-    const rawPool = t('v4.launcher.samples', { returnObjects: true })
-    const pool = Array.isArray(rawPool) ? rawPool.map(String) : []
+    const bucket = kind === 'soul' ? 'soul' : genre
+    const rawMap = t('v4.launcher.samplesByGenre', { returnObjects: true })
+    const rawGenrePool =
+      rawMap && typeof rawMap === 'object' && !Array.isArray(rawMap)
+        ? (rawMap as Record<string, unknown>)[bucket]
+        : undefined
+    const genrePool = Array.isArray(rawGenrePool)
+      ? rawGenrePool.map(String).filter((s) => s.length > 20)
+      : []
+    const rawFallback = t('v4.launcher.samples', { returnObjects: true })
+    const pool =
+      genrePool.length > 0 ? genrePool : Array.isArray(rawFallback) ? rawFallback.map(String) : []
     const others = pool.filter((p) => p !== prompt)
     setPrompt(others[Math.floor(Math.random() * others.length)] ?? pool[0] ?? '')
   }
@@ -309,18 +344,22 @@ export function CreatePage() {
       const res = await startBuildJob({
         idempotencyKey: `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         mode: 'instant',
-        packageId,
+        packageId: effectivePackageId,
         isSoulOnly: kind === 'soul',
         locale,
         genre,
         audience,
         viewMode: kind === 'soul' ? 'chat-rp' : viewMode,
+        ...(kind === 'episode' ? { gameplayStyle } : {}),
+        ...(stylePreset === 'procedural-3d' || effectivePackageId === 'procedural'
+          ? { proceduralSubStyle }
+          : {}),
         stylePreset,
         prompt: prompt.trim(),
         referenceAssetIds: refs.map((r) => r.assetId),
         ...(visualDna ? { visualDna } : {}),
-        extraCast,
-        extraCgs,
+        extraCast: kind === 'soul' ? 0 : extraCast,
+        extraCgs: kind === 'soul' ? 0 : extraCgs,
         customBackdrops: 0,
         includeCutscene: false,
       })
@@ -674,31 +713,52 @@ export function CreatePage() {
           <div
             className={`flex flex-col gap-4 border-t border-cream/[0.08] pt-4 ${mobileStep === 1 ? 'hidden sm:flex' : 'flex'}`}
           >
-            {/* View Mode Toggle */}
+            {/* View Mode + Gameplay Focus (Episode only) */}
             {kind === 'episode' && (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-caption text-cream/65">{t('v4.launcher.viewLabel')}</span>
-                {(
-                  [
-                    ['drama', IconFilm],
-                    ['novel', IconBookOpen],
-                    ['game-stage', IconCube],
-                  ] as const
-                ).map(([vm, Icon]) => (
-                  <button
-                    key={vm}
-                    type="button"
-                    onClick={() => setViewMode(vm)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3 py-1.5 text-caption font-medium transition-colors ${
-                      viewMode === vm
-                        ? 'bg-cream text-ink'
-                        : 'bg-cream/[0.05] text-cream/70 hover:text-cream'
-                    }`}
-                  >
-                    <Icon size={14} />
-                    {t(`v4.modes.${vm}.title`)}
-                  </button>
-                ))}
+              <div className="flex flex-col gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-caption text-cream/65">{t('v4.launcher.viewLabel')}</span>
+                  {(
+                    [
+                      ['drama', IconFilm],
+                      ['novel', IconBookOpen],
+                      ['game-stage', IconCube],
+                    ] as const
+                  ).map(([vm, Icon]) => (
+                    <button
+                      key={vm}
+                      type="button"
+                      onClick={() => setViewMode(vm)}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3 py-1.5 text-caption font-medium transition-colors ${
+                        viewMode === vm
+                          ? 'bg-cream text-ink'
+                          : 'bg-cream/[0.05] text-cream/70 hover:text-cream'
+                      }`}
+                    >
+                      <Icon size={14} />
+                      {t(`v4.modes.${vm}.title`)}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-caption text-cream/60">
+                    {t('v4.launcher.gameplayLabel')}
+                  </span>
+                  {(['story', 'mystery-phone', 'rpg-minigame', 'party'] as const).map((gs) => (
+                    <button
+                      key={gs}
+                      type="button"
+                      onClick={() => setGameplayStyle(gs)}
+                      className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                        gameplayStyle === gs
+                          ? 'bg-cream/[0.16] text-cream ring-1 ring-cream/40'
+                          : 'bg-cream/[0.04] text-cream/55 hover:text-cream'
+                      }`}
+                    >
+                      {t(`v4.launcher.gameplay.${gs}`)}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -783,78 +843,149 @@ export function CreatePage() {
               </div>
             )}
 
-            {/* Package Tier & Transparent Dynamic Quote with Explicit Included Breakdown */}
-            {buildMode === 'instant' && (
-              <div className="flex flex-col gap-3 rounded-md bg-ink/70 p-3.5">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {(['procedural', 'quick-2d', 'custom-ref', 'epic-saga'] as const).map((pkg) => (
-                    <button
-                      key={pkg}
-                      type="button"
-                      onClick={() => setPackageId(pkg)}
-                      className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
-                        packageId === pkg
-                          ? 'bg-marquee text-ink'
-                          : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
-                      }`}
-                    >
-                      {t(`v4.packages.${pkg}`)} · {BUILD_PACKAGES[pkg].baseCoins}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Crystal-clear summary of what is ALREADY included in this package */}
-                <p className="text-caption text-cream/85">
-                  {t('v4.launcher.packageIncludes', {
-                    nodes: BUILD_PACKAGES[packageId].targetNodes,
-                    cast: BUILD_PACKAGES[packageId].includedCast + extraCast,
-                    cgs: BUILD_PACKAGES[packageId].includedCgs + extraCgs,
-                  })}
-                </p>
-
-                {/* Clearly labeled OPTIONAL extras beyond what the package already includes */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream/[0.07] pt-2.5 text-micro text-cream/60">
-                  <span className="inline-flex items-center gap-1">
-                    {t('v4.launcher.optionalAddons')}
-                    <FieldHelpTip text={t('v4.launcher.addonsHelp')} />
-                  </span>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <label className="flex items-center gap-1.5">
-                      <span>
-                        {t('v4.launcher.extraCast')} (+{ADDON_COINS.extraCast})
-                      </span>
-                      <select
-                        value={extraCast}
-                        onChange={(e) => setExtraCast(Number(e.target.value))}
-                        className="rounded-sm bg-cream/[0.08] px-2 py-0.5 text-cream"
-                      >
-                        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-                          <option key={n} value={n} className="bg-ink">
-                            +{n}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="flex items-center gap-1.5">
-                      <span>
-                        {t('v4.launcher.extraCg')} (+{ADDON_COINS.extraCg})
-                      </span>
-                      <select
-                        value={extraCgs}
-                        onChange={(e) => setExtraCgs(Number(e.target.value))}
-                        className="rounded-sm bg-cream/[0.08] px-2 py-0.5 text-cream"
-                      >
-                        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-                          <option key={n} value={n} className="bg-ink">
-                            +{n}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-                </div>
+            {/* Procedural Sub-Style Picker (shown when 3D & Pixel style is active) */}
+            {(stylePreset === 'procedural-3d' || effectivePackageId === 'procedural') && (
+              <div className="flex flex-wrap items-center gap-1.5 rounded-md bg-ink/60 px-3 py-2">
+                <span className="text-caption text-cream/65">
+                  {t('v4.launcher.proceduralLabel')}
+                </span>
+                {(['pixel-2d', 'stickman-2d', 'blocky-3d', 'custom-rig'] as const).map((sub) => (
+                  <button
+                    key={sub}
+                    type="button"
+                    onClick={() => setProceduralSubStyle(sub)}
+                    className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                      proceduralSubStyle === sub
+                        ? 'bg-marquee text-ink'
+                        : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                    }`}
+                  >
+                    {t(`v4.launcher.procedural.${sub}`)}
+                  </button>
+                ))}
               </div>
             )}
+
+            {/* Package Tier & Transparent Dynamic Quote — strictly separated for Episode vs Soul */}
+            {buildMode === 'instant' &&
+              (kind === 'soul' ? (
+                <div className="flex flex-col gap-2.5 rounded-md bg-ink/70 p-3.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(
+                      [
+                        ['manual', 'v4.launcher.soulPkgFree', 0],
+                        ['procedural', 'v4.launcher.soulPkgProcedural', 30],
+                        ['quick-2d', 'v4.launcher.soulPkgArt', 50],
+                      ] as const
+                    ).map(([pkg, labelKey, coins]) => (
+                      <button
+                        key={pkg}
+                        type="button"
+                        onClick={() => setPackageId(pkg)}
+                        className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
+                          effectivePackageId === pkg
+                            ? 'bg-marquee text-ink'
+                            : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                        }`}
+                      >
+                        {t(labelKey)} · {coins}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-caption text-cream/80">{t('v4.launcher.soulPkgDesc')}</p>
+                  <div className="flex items-center justify-between border-t border-cream/[0.08] pt-2.5">
+                    <span className="text-caption font-medium text-cream/85">
+                      {t('v4.soulAdv.toggleLabel')}
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={soulAdvanced}
+                      onClick={() => setSoulAdvanced((v) => !v)}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3 py-1 text-micro font-semibold transition-colors ${
+                        soulAdvanced
+                          ? 'bg-marquee text-ink'
+                          : 'bg-cream/[0.08] text-cream/75 hover:text-cream'
+                      }`}
+                    >
+                      {soulAdvanced ? t('v4.soulAdv.toggleOn') : t('v4.soulAdv.toggleOff')}
+                    </button>
+                  </div>
+                  {soulAdvanced && (
+                    <SoulAdvancedEditor value={soulConfig} onChange={setSoulConfig} />
+                  )}
+                </div>
+              ) : (
+                <div className="flex flex-col gap-3 rounded-md bg-ink/70 p-3.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(['procedural', 'quick-2d', 'custom-ref', 'epic-saga'] as const).map((pkg) => (
+                      <button
+                        key={pkg}
+                        type="button"
+                        onClick={() => setPackageId(pkg)}
+                        className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
+                          effectivePackageId === pkg
+                            ? 'bg-marquee text-ink'
+                            : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                        }`}
+                      >
+                        {t(`v4.packages.${pkg}`)} · {BUILD_PACKAGES[pkg].baseCoins}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Crystal-clear summary of what is ALREADY included in this package */}
+                  <p className="text-caption text-cream/85">
+                    {t('v4.launcher.packageIncludes', {
+                      nodes: BUILD_PACKAGES[effectivePackageId].targetNodes,
+                      cast: BUILD_PACKAGES[effectivePackageId].includedCast + extraCast,
+                      cgs: BUILD_PACKAGES[effectivePackageId].includedCgs + extraCgs,
+                    })}
+                  </p>
+
+                  {/* Clearly labeled OPTIONAL extras beyond what the package already includes */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream/[0.07] pt-2.5 text-micro text-cream/60">
+                    <span className="inline-flex items-center gap-1">
+                      {t('v4.launcher.optionalAddons')}
+                      <FieldHelpTip text={t('v4.launcher.addonsHelp')} />
+                    </span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <label className="flex items-center gap-1.5">
+                        <span>
+                          {t('v4.launcher.extraCast')} (+{ADDON_COINS.extraCast})
+                        </span>
+                        <select
+                          value={extraCast}
+                          onChange={(e) => setExtraCast(Number(e.target.value))}
+                          className="rounded-sm bg-cream/[0.08] px-2 py-0.5 text-cream"
+                        >
+                          {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+                            <option key={n} value={n} className="bg-ink">
+                              +{n}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="flex items-center gap-1.5">
+                        <span>
+                          {t('v4.launcher.extraCg')} (+{ADDON_COINS.extraCg})
+                        </span>
+                        <select
+                          value={extraCgs}
+                          onChange={(e) => setExtraCgs(Number(e.target.value))}
+                          className="rounded-sm bg-cream/[0.08] px-2 py-0.5 text-cream"
+                        >
+                          {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+                            <option key={n} value={n} className="bg-ink">
+                              +{n}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              ))}
           </div>
 
           {errMsg && <p className="text-caption text-onair">{errMsg}</p>}
@@ -896,7 +1027,9 @@ export function CreatePage() {
                     ? t('v4.launcher.creating')
                     : buildMode === 'plan'
                       ? t('v4.launcher.startPlan')
-                      : t('v4.launcher.createNow')}
+                      : kind === 'soul'
+                        ? t('v4.launcher.createSoulNow')
+                        : t('v4.launcher.createNow')}
                 </span>
                 {buildMode === 'instant' && (
                   <span className="inline-flex items-center gap-1 rounded-pill bg-ink/15 px-2.5 py-0.5 font-mono text-caption font-bold tabular-nums">

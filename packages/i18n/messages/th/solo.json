@@ -545,7 +545,23 @@
     "scenePlaceholder": "พิมพ์คำพูดหรือแอคชันในฉาก...",
     "sceneSubtitle": "ฉากกลุ่มสด · แยกประวัติจาก DM แต่เชื่อมความจำ",
     "addTensionPrompt": "(บรรยากาศตึงเครียดขึ้นทันตา) มีอะไรเกิดขึ้นต่อ?!",
-    "nextBeatPrompt": "(เวลาขยับไปจังหวะถัดไป) ไปกันต่อเลย!"
+    "nextBeatPrompt": "(เวลาขยับไปจังหวะถัดไป) ไปกันต่อเลย!",
+    "tabPrimary": "หลัก",
+    "tabEpisodeDm": "จากด่าน",
+    "tabSoulRp": "สวมบทบาท",
+    "tabUnread": "ยังไม่อ่าน",
+    "discoverSwipe": "ปัดสุ่มตัวละคร",
+    "createSoulBtn": "สร้าง Soul",
+    "newFriendsStrip": "เพื่อนใหม่พร้อมคุย",
+    "pinThread": "ปักหมุดขึ้นหลัก",
+    "modeSoulRp": "ห้องสวมบทบาท",
+    "switchToSoulRp": "เปิดสวมบทบาท",
+    "aiContinue": "ให้ AI เล่าต่อ",
+    "regenerate": "สุ่มตอบใหม่",
+    "tier_economy": "ประหยัด",
+    "tier_balanced": "คุยลื่น",
+    "tier_deep": "ดราม่าลึก",
+    "tier_master": "นิยาย"
   },
   "weekly": {
     "badge": "โจทย์แต่งเรื่องประจำสัปดาห์",
@@ -751,5 +767,6 @@
     },
     "defaultPersona": "คุณ",
     "openingLangFallback": "บทนำสคริปต์เป็นภาษาไทย · AI Director จะตอบกลับเป็นภาษาของคุณหลังตัวเลือกแรก"
-  }
+  },
+  "continueChatWith": "คุยต่อกับ {{name}} หลังจบตอนนี้"
 }

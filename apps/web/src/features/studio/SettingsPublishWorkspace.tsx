@@ -2,12 +2,15 @@ import {
   type CreatedStory,
   DISPLAY_VIEW_MODES,
   type DisplayViewMode,
+  defaultSoulConfig,
   evaluateProductionQuality,
   HUD_PRESETS,
   type HudPreset,
   type ProductionAuditReport,
+  playTest,
   type SavedStory,
   type StoryPresentation,
+  unreachedEndings,
 } from '@ep/contracts'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -23,6 +26,7 @@ import {
 } from '../../ui/StudioIcons.tsx'
 import { runStoryAudit } from '../create/buildApi.ts'
 import { publishMyStory } from '../create/madeStories.ts'
+import { SoulAdvancedEditor } from './SoulAdvancedEditor.tsx'
 
 const MODE_ICON = {
   drama: IconFilm,
@@ -61,6 +65,21 @@ export function SettingsPublishWorkspace({
     () => auditReport ?? evaluateProductionQuality(story),
     [auditReport, story],
   )
+
+  const balanceSummary = useMemo(() => {
+    try {
+      const sim = playTest(story, 400)
+      const unreachable = unreachedEndings(story) ?? []
+      return {
+        sim,
+        reachableCount: Math.max(0, story.endings.length - unreachable.length),
+        totalEndings: story.endings.length,
+        estMinutes: Math.max(1, Math.round(sim.lines / 9)),
+      }
+    } catch {
+      return null
+    }
+  }, [story])
 
   const pres: StoryPresentation = story.presentation ?? {
     viewMode: 'drama',
@@ -212,6 +231,15 @@ export function SettingsPublishWorkspace({
             </label>
           </div>
         </div>
+        {/* Khui-AI-Grade Soul Advanced Editor (shown automatically for Soul / chat-rp worlds) */}
+        {(pres.isSoulOnly || pres.viewMode === 'chat-rp' || story.format === 'chat-rp') && (
+          <div className="pt-2">
+            <SoulAdvancedEditor
+              value={story.soulConfig ?? defaultSoulConfig()}
+              onChange={(soulConfig) => onEdit((draft) => ({ ...draft, soulConfig }))}
+            />
+          </div>
+        )}
       </section>
 
       {/* 2. AI Storytelling Tier & Rules (No ugly raw model IDs!) */}
@@ -266,6 +294,63 @@ export function SettingsPublishWorkspace({
               onChange={(e) => updatePres({ enableDice: e.target.checked })}
               className="accent-marquee"
             />
+          </label>
+        </div>
+
+        {/* Classic Rules & Judging Controls (absorbed from retired Pro RulesPanel) */}
+        <div className="grid gap-2.5 rounded-md bg-cream/[0.03] p-3.5 sm:grid-cols-3">
+          <label className="flex flex-col gap-1 text-micro text-cream/70">
+            <span>{t('rules.judge')}</span>
+            <select
+              value={story.rules.judge}
+              onChange={(e) => {
+                const judge = e.target.value as 'ai' | 'words'
+                onEdit((draft) => ({ ...draft, rules: { ...draft.rules, judge } }))
+              }}
+              className="h-9 rounded-sm bg-ink/80 px-2.5 text-caption text-cream focus:outline-none"
+            >
+              <option value="ai" className="bg-ink">
+                AI
+              </option>
+              <option value="words" className="bg-ink">
+                {t('rules.judges.words')}
+              </option>
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-micro text-cream/70">
+            <span>{t('rules.rounds')}</span>
+            <input
+              type="number"
+              min={1}
+              max={6}
+              value={story.rules.rounds}
+              onChange={(e) => {
+                const rounds = Math.max(1, Math.min(6, Number(e.target.value) || 1))
+                onEdit((draft) => ({ ...draft, rules: { ...draft.rules, rounds } }))
+              }}
+              className="h-9 rounded-sm bg-ink/80 px-2.5 text-caption text-cream focus:outline-none"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-micro text-cream/70">
+            <span>{t('rules.strictness')}</span>
+            <select
+              value={story.rules.strictness}
+              onChange={(e) => {
+                const strictness = e.target.value as 'easy' | 'normal' | 'strict'
+                onEdit((draft) => ({ ...draft, rules: { ...draft.rules, strictness } }))
+              }}
+              className="h-9 rounded-sm bg-ink/80 px-2.5 text-caption text-cream focus:outline-none"
+            >
+              <option value="easy" className="bg-ink">
+                {t('rules.strict.easy')}
+              </option>
+              <option value="normal" className="bg-ink">
+                {t('rules.strict.normal')}
+              </option>
+              <option value="strict" className="bg-ink">
+                {t('rules.strict.strict')}
+              </option>
+            </select>
           </label>
         </div>
       </section>
@@ -398,6 +483,35 @@ export function SettingsPublishWorkspace({
             </div>
           ))}
         </div>
+
+        {/* Automatic Zero-Coin Branch Balance Readout (Replaces "ทดสอบ 400 รอบ" jargon) */}
+        {balanceSummary && (
+          <div className="flex flex-col gap-2 rounded-md bg-ink/70 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-caption">
+              <span className="font-medium text-cream/85">{t('v4.publish.balanceHeading')}</span>
+              <span className="font-mono text-micro text-cream/65 tabular-nums">
+                {t('v4.publish.balanceStats', {
+                  reachable: balanceSummary.reachableCount,
+                  total: balanceSummary.totalEndings,
+                  minutes: balanceSummary.estMinutes,
+                  choices: balanceSummary.sim.choices,
+                })}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {balanceSummary.sim.endings.map((ed) => (
+                <span
+                  key={ed.id}
+                  className={`rounded-pill px-2.5 py-0.5 text-micro tabular-nums ${
+                    ed.share > 0 ? 'bg-saved/15 text-saved' : 'bg-onair/15 text-onair'
+                  }`}
+                >
+                  {ed.title} · {ed.share}%
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Description + Synopsis */}
         <div className="grid gap-3 sm:grid-cols-2">

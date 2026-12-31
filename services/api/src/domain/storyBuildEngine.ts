@@ -1,14 +1,18 @@
 import { randomUUID } from 'node:crypto'
 import {
+  autoArrangeSceneThings,
   BUILD_PACKAGES,
   type BuildJobStage,
   type BuildTrackProgress,
   CreatedStory,
+  DEFAULT_ACTOR_VISUALS,
   evaluateProductionQuality,
   ownAsset,
+  STARTER_SANDBOX_RIG_CODE,
   type StoryBuildJobRequest,
   type StoryBuildJobSnapshot,
   type StoryMediaAsset,
+  type StoryTheme,
 } from '@ep/contracts'
 import type { Pool } from 'pg'
 import { z } from 'zod'
@@ -514,7 +518,7 @@ async function callArchitectLlm(
     'You are an award-winning interactive visual novel & manhwa saga director for Excuse Podium.',
     'Produce STRICT VALID JSON matching the exact requested structure. No markdown fences, no commentary.',
     `Write ALL dialogue, titles, synopses, quests, triggers, and choices in natural, vivid language for locale="${req.locale}".`,
-    `Style preset: "${req.stylePreset}", Display mode: "${req.viewMode}", Genre: "${req.genre}", Audience: "${req.audience}".`,
+    `Style preset: "${req.stylePreset}", Display mode: "${req.viewMode}", Genre: "${req.genre}", Audience: "${req.audience}"${req.gameplayStyle ? `, Gameplay focus: "${req.gameplayStyle}"` : ''}${req.proceduralSubStyle ? `, Procedural renderer: "${req.proceduralSubStyle}"` : ''}.`,
     req.visualDna
       ? `Creator uploaded a Visual Reference DNA: artStyle="${req.visualDna.artStyle}", lighting="${req.visualDna.lighting}", atmosphere="${req.visualDna.atmosphere}", characterNotes="${req.visualDna.characterNotes ?? ''}". Integrate this aesthetic organically.`
       : '',
@@ -807,6 +811,42 @@ export function buildFallbackOutline(req: StoryBuildJobRequest): z.infer<typeof 
   }
 }
 
+const STARTER_TIMING_MINIGAME_CODE = `function drawGame(ctx, g) {
+  const w = g.width || 400, h = g.height || 300;
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+  const t = (g.ms || 0) * 0.0028;
+  const cursor = 0.5 + 0.42 * Math.sin(t);
+  const barX = w * 0.12, barY = h * 0.52, barW = w * 0.76, barH = 26;
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(barX, barY, barW, barH);
+  ctx.fillStyle = '#22c55e'; ctx.fillRect(barX + barW * 0.38, barY, barW * 0.24, barH);
+  ctx.fillStyle = '#facc15'; ctx.fillRect(barX + barW * cursor - 5, barY - 8, 10, barH + 16);
+  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('TAP IN GREEN ZONE', w * 0.5, h * 0.32);
+  if (g.pointer && g.pointer.justDown) {
+    const hit = cursor >= 0.38 && cursor <= 0.62;
+    g.finish(hit ? 'win' : 'lose', hit ? 100 : 20);
+  }
+}`
+
+function themeForRequest(req: StoryBuildJobRequest, useProcedural: boolean): StoryTheme {
+  if (req.isSoulOnly || req.viewMode === 'chat-rp') {
+    return { boxStyle: 'chat-phone', font: 'display', hudStyle: 'hidden' }
+  }
+  if (req.gameplayStyle === 'rpg-minigame' || req.proceduralSubStyle === 'pixel-2d') {
+    return { boxStyle: 'retro-rpg', font: 'pixel', hudStyle: 'rpg-bars' }
+  }
+  if (req.gameplayStyle === 'mystery-phone' || req.genre === 'mystery') {
+    return { boxStyle: 'courtroom', font: 'serif', hudStyle: 'gauge' }
+  }
+  if (req.genre === 'horror') {
+    return { boxStyle: 'terminal', font: 'mono', hudStyle: 'minimal' }
+  }
+  if (useProcedural) {
+    return { boxStyle: 'comic-bubble', font: 'comic', hudStyle: 'podium' }
+  }
+  return { boxStyle: 'vn-classic', font: 'display', hudStyle: 'hearts' }
+}
+
 export function compileOutlineToStory(
   outline: z.infer<typeof GeneratedOutline>,
   req: StoryBuildJobRequest,
@@ -817,10 +857,72 @@ export function compileOutlineToStory(
   const styleKey = styleBucketHint(req.stylePreset)
   const useProcedural =
     BUILD_PACKAGES[req.packageId].usesProcedural || req.stylePreset === 'procedural-3d'
+  const procSub = req.proceduralSubStyle ?? 'blocky-3d'
+  const generatedRigs: NonNullable<CreatedStory['rigs']> = []
+  const generatedWidgets: NonNullable<CreatedStory['widgets']> = []
+
+  if (useProcedural && procSub === 'custom-rig') {
+    generatedRigs.push({
+      id: 'rig-lead',
+      name: cleanLine(outline.cast[0]?.name ?? 'Lead Rig', 40, 'Lead Rig'),
+      code: STARTER_SANDBOX_RIG_CODE,
+      knobs: [],
+    })
+  }
+  if (req.gameplayStyle === 'rpg-minigame') {
+    generatedWidgets.push({
+      id: 'timing-duel',
+      name: req.locale === 'th' ? 'ดวลจับจังหวะ' : 'Timing Challenge',
+      kind: 'minigame',
+      code: STARTER_TIMING_MINIGAME_CODE,
+      knobs: [],
+    })
+  }
+
   const cast = outline.cast.map((c, idx) => {
     const portrait =
       drawnCastMap.get(c.id) ?? req.referenceAssetIds[idx] ?? pickCuratedPortrait(styleKey, idx)
     const safePortrait = portrait.startsWith('cas.') ? pickCuratedPortrait(styleKey, idx) : portrait
+    let visual: CreatedStory['cast'][number]['visual']
+    if (useProcedural) {
+      if (procSub === 'pixel-2d') {
+        visual = {
+          kind: 'pixel-2d' as const,
+          palette: ['#1e1b4b', '#facc15', '#38bdf8', '#f8fafc'],
+          archetype: idx === 0 ? 'hero' : 'detective',
+          prop: idx === 0 ? 'sword' : 'flashlight',
+        }
+      } else if (procSub === 'stickman-2d') {
+        visual = {
+          kind: 'stickman-2d' as const,
+          ink: '#111827',
+          accent: idx === 0 ? '#f5b82e' : '#38bdf8',
+          lineWidth: 5,
+          headShape: 'circle',
+          accessory: 'none',
+          prop: 'none',
+          style: 'clean',
+          outfit: idx === 0 ? 'hoodie' : 'suit-tie',
+          hair: 'spiky',
+          eyeStyle: 'cartoon',
+        }
+      } else if (procSub === 'custom-rig') {
+        visual = DEFAULT_ACTOR_VISUALS['custom-2d']('rig-lead')
+      } else {
+        visual = {
+          kind: 'blocky-3d' as const,
+          colors: {
+            head: '#FFE7C2',
+            torso: idx === 0 ? '#FFD23F' : '#4C7BF3',
+            arms: '#2A2420',
+            legs: '#14110F',
+          },
+          face: 'anime' as const,
+          hat: 'none' as const,
+          prop: idx === 0 ? ('sword' as const) : ('none' as const),
+        }
+      }
+    }
     return {
       id: c.id,
       name: cleanLine(c.name, 40, `Cast ${idx + 1}`),
@@ -828,22 +930,7 @@ export function compileOutlineToStory(
       voice: voiceForGender(c.voiceGender, idx) as CreatedStory['cast'][number]['voice'],
       about: cleanLine(c.about, 200, 'Key story character'),
       ...(c.secret ? { secret: cleanLine(c.secret, 200) } : {}),
-      ...(useProcedural
-        ? {
-            visual: {
-              kind: 'blocky-3d' as const,
-              colors: {
-                head: '#FFE7C2',
-                torso: idx === 0 ? '#FFD23F' : '#4C7BF3',
-                arms: '#2A2420',
-                legs: '#14110F',
-              },
-              face: 'anime' as const,
-              hat: 'none' as const,
-              prop: idx === 0 ? ('sword' as const) : ('none' as const),
-            },
-          }
-        : {}),
+      ...(visual ? { visual } : {}),
     }
   })
 
@@ -875,26 +962,88 @@ export function compileOutlineToStory(
       ...(l.who && castIds.has(l.who) ? { who: l.who } : {}),
       say: cleanLine(l.say, 320, '...'),
     }))
+    const nextIdForMechanic = validChoices[0]?.nextNodeId ?? nextNode?.id ?? 'finish'
+    const wantMinigameHere =
+      req.gameplayStyle === 'rpg-minigame' &&
+      !isEndingNode &&
+      idx === Math.min(1, outline.nodes.length - 2) &&
+      generatedWidgets.length > 0
     const after: CreatedStory['scenes'][number]['after'] = isEndingNode
       ? { kind: 'go', next: 'finish' }
-      : validChoices.length >= 2
+      : wantMinigameHere
         ? {
-            kind: 'ask',
-            prompt: cleanLine(node.quest || node.summary, 140, 'Choose your next move'),
-            options: validChoices.slice(0, 4).map((ch) => ({
-              id: ch.id,
-              label: cleanLine(ch.label, 90, 'Continue'),
-              next: ch.nextNodeId,
-              change: { [primaryMeterId]: clampMeterLevel(ch.meterDelta) },
-              ...(ch.reply ? { reply: { say: cleanLine(ch.reply, 320) } } : {}),
-            })),
+            kind: 'minigame',
+            prompt: cleanLine(
+              node.quest || node.summary,
+              140,
+              req.locale === 'th' ? 'กดให้ตรงจังหวะสีเขียว!' : 'Hit the green zone!',
+            ),
+            widgetId: 'timing-duel',
+            timerSec: 15,
+            outcomes: {
+              win: { next: nextIdForMechanic, change: { [primaryMeterId]: 2 } },
+              lose: { next: nextIdForMechanic, change: { [primaryMeterId]: -1 } },
+            },
           }
-        : { kind: 'go', next: validChoices[0]?.nextNodeId ?? nextNode?.id ?? 'finish' }
+        : validChoices.length >= 2
+          ? {
+              kind: 'ask',
+              prompt: cleanLine(node.quest || node.summary, 140, 'Choose your next move'),
+              options: validChoices.slice(0, 4).map((ch) => ({
+                id: ch.id,
+                label: cleanLine(ch.label, 90, 'Continue'),
+                next: ch.nextNodeId,
+                change: { [primaryMeterId]: clampMeterLevel(ch.meterDelta) },
+                ...(ch.reply ? { reply: { say: cleanLine(ch.reply, 320) } } : {}),
+              })),
+            }
+          : { kind: 'go', next: nextIdForMechanic }
+
+    const stageVisual: CreatedStory['scenes'][number]['stageVisual'] =
+      useProcedural && procSub === 'blocky-3d'
+        ? {
+            kind: 'stage-3d',
+            preset: req.genre.includes('mystery')
+              ? 'courtroom'
+              : req.genre.includes('school')
+                ? 'classroom'
+                : req.genre.includes('fantasy')
+                  ? 'dungeon'
+                  : 'rooftop',
+            fog: 0.18,
+            camera: 'wide',
+            lighting: req.genre.includes('horror') ? 'noir' : 'day',
+          }
+        : undefined
+
+    const clueThings: CreatedStory['scenes'][number]['things'] =
+      req.gameplayStyle === 'mystery-phone' && idx === 0
+        ? autoArrangeSceneThings([
+            {
+              id: 'clue-file',
+              name: req.locale === 'th' ? 'แฟ้มหลักฐานลับ' : 'Hidden Case File',
+              asset: 'backdrop.classroom-r301',
+              note: cleanLine(
+                outline.openingHook,
+                200,
+                req.locale === 'th'
+                  ? 'เอกสารที่มีลายมือแก้ไขซ่อนอยู่'
+                  : 'A tampered document with hidden handwriting.',
+              ),
+              x: 28,
+              y: 54,
+              size: 18,
+              act: 'look',
+            },
+          ])
+        : undefined
 
     return {
       id: node.id,
       name: cleanLine(node.title, 64, `Scene ${idx + 1}`),
       backdrop: pickedBg.id as CreatedStory['scenes'][number]['backdrop'],
+      ...(stageVisual ? { stageVisual } : {}),
+      ...(clueThings ? { things: clueThings } : {}),
       lines,
       after,
     }
@@ -980,11 +1129,20 @@ export function compileOutlineToStory(
     synopsis: cleanLine(outline.synopsis, 600, 'Your story begins now.'),
     format: req.isSoulOnly
       ? 'chat-rp'
-      : req.viewMode === 'novel'
-        ? 'webtoon'
-        : useProcedural
-          ? 'viral-shorts'
-          : 'anime-vn',
+      : req.gameplayStyle === 'party'
+        ? 'party-social'
+        : req.gameplayStyle === 'mystery-phone'
+          ? 'mystery-escape'
+          : req.gameplayStyle === 'rpg-minigame'
+            ? 'rpg-battle'
+            : req.viewMode === 'novel'
+              ? 'webtoon'
+              : useProcedural
+                ? 'viral-shorts'
+                : 'anime-vn',
+    theme: themeForRequest(req, useProcedural),
+    ...(generatedRigs.length > 0 ? { rigs: generatedRigs } : {}),
+    ...(generatedWidgets.length > 0 ? { widgets: generatedWidgets } : {}),
     mood: req.genre.includes('horror')
       ? 'spooky'
       : req.genre.includes('comedy')

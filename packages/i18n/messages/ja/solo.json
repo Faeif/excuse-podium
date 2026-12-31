@@ -565,7 +565,23 @@
     "scenePlaceholder": "このシーンでの発言や行動を入力…",
     "sceneSubtitle": "ライブ・グループシーン · DMとは別空間ですが記憶は共有",
     "addTensionPrompt": "（急に空気が張り詰める）待って、今何が起きた？！",
-    "nextBeatPrompt": "（時間が少し進んで次の場面へ）よし、続けよう！"
+    "nextBeatPrompt": "（時間が少し進んで次の場面へ）よし、続けよう！",
+    "tabPrimary": "Primary",
+    "tabEpisodeDm": "Episodes",
+    "tabSoulRp": "Roleplay",
+    "tabUnread": "Unread",
+    "discoverSwipe": "Discover Cast",
+    "createSoulBtn": "New Soul",
+    "newFriendsStrip": "New Friends",
+    "pinThread": "Pin to Primary",
+    "modeSoulRp": "Roleplay Room",
+    "switchToSoulRp": "Roleplay Mode",
+    "aiContinue": "AI Continue",
+    "regenerate": "Regenerate",
+    "tier_economy": "Economy",
+    "tier_balanced": "Balanced",
+    "tier_deep": "Deep",
+    "tier_master": "Novel"
   },
   "weekly": {
     "badge": "今週のお題",
@@ -771,5 +787,6 @@
     },
     "defaultPersona": "あなた",
     "openingLangFallback": "オープニングはタイ語です · 最初の選択後、AIディレクターが日本語で続きを描きます"
-  }
+  },
+  "continueChatWith": "この結末のあと{{name}}とチャットを続ける"
 }

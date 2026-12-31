@@ -98,6 +98,10 @@ export const StoryBuildJobRequest = z
     extraCgs: z.number().int().min(0).max(6).default(0),
     customBackdrops: z.number().int().min(0).max(10).default(0),
     includeCutscene: z.boolean().default(false),
+    /** Optional gameplay mechanic focus (story VN, mystery w/ phone+evidence, RPG+minigame, party). */
+    gameplayStyle: z.enum(['story', 'mystery-phone', 'rpg-minigame', 'party']).optional(),
+    /** Optional procedural renderer preference when using procedural-3d style or procedural package. */
+    proceduralSubStyle: z.enum(['pixel-2d', 'stickman-2d', 'blocky-3d', 'custom-rig']).optional(),
     /** For expand_arc mode: leaf node id to branch from. */
     fromNodeId: z.string().max(64).optional(),
   })

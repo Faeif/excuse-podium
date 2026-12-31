@@ -4,7 +4,7 @@ import { normalizeLocale } from '@ep/i18n'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'wouter'
+import { Link, useLocation } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
 import { readSavedPlayerName } from '../../lib/storyFormat.ts'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
@@ -12,11 +12,13 @@ import { useMoment } from '../../stage/effects/moments.ts'
 import { posed } from '../../stage/posed.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { IconMessageCircle } from '../../ui/StudioIcons.tsx'
 import { stockShelf } from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
 import { CatalogStandingBar, StandingBar } from '../creators/StandingBar.tsx'
+import { loginPath } from '../entry/returnPath.ts'
 import { CommentSection } from '../social/CommentSection.tsx'
-import { createChallenge } from './extrasApi.ts'
+import { createChallenge, startInboxThread } from './extrasApi.ts'
 import { Face } from './phone/PhoneApps.tsx'
 import { ShareDialog } from './ShareDialog.tsx'
 import type { SharedLine } from './shareCard.ts'
@@ -63,6 +65,8 @@ export function SoloEnding({
   cast,
 }: SoloEndingProps) {
   const [isSharing, setSharing] = useState(false)
+  const [openingChat, setOpeningChat] = useState(false)
+  const [, navigate] = useLocation()
   const [challengeStatus, setChallengeStatus] = useState<
     | { kind: 'idle' }
     | { kind: 'creating' }
@@ -148,6 +152,34 @@ export function SoloEnding({
         </div>
       )}
       <CurtainCall cast={cast} tone={ending.tone} />
+      {!isDraft && cast[0] && (
+        <button
+          type="button"
+          disabled={openingChat}
+          onClick={async () => {
+            const lead = cast[0]
+            if (!lead || openingChat) return
+            setOpeningChat(true)
+            try {
+              const res = await startInboxThread(storyId, {
+                locale,
+                characterId: lead.id,
+              })
+              if (res === 'signedOut') {
+                navigate(loginPath(home))
+                return
+              }
+              navigate(`/chat?story=${encodeURIComponent(storyId)}`)
+            } finally {
+              setOpeningChat(false)
+            }
+          }}
+          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-pill border border-marquee/55 bg-marquee/15 px-5 font-display text-small font-bold text-marquee transition-colors hover:bg-marquee hover:text-ink disabled:opacity-50"
+        >
+          <IconMessageCircle size={16} />
+          <span>{t('continueChatWith', { name: cast[0].name })}</span>
+        </button>
+      )}
       <p className="flex flex-wrap items-center justify-center gap-2">
         {isNew && <Pill tone="marquee">{t('newEnding')}</Pill>}
         {!isDraft && <Pill>{t('found', { found, total: ending.total ?? SOLO_ENDINGS })}</Pill>}
