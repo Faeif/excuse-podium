@@ -6,11 +6,13 @@ import type {
   SagaCoverTypography,
   SagaEventCg,
   SagaEventEdge,
+  SagaRomanceSubGenre,
   SagaSessionState,
   SagaTtsStyle,
   SagaTurnRequest,
   SagaTurnStreamEvent,
   SagaWorldBible,
+  StoryFormat,
 } from '@ep/contracts'
 
 export interface PublicSagaOpeningRoute {
@@ -40,7 +42,17 @@ export interface PublicSagaNode {
   summary?: string
   defaultBackdrop: string
   timeOfDay: 'morning' | 'noon' | 'sunset' | 'midnight'
-  defaultBgmMood: 'academy' | 'midnight' | 'duel' | 'tension' | 'romance' | 'victory'
+  defaultBgmMood:
+    | 'academy'
+    | 'midnight'
+    | 'duel'
+    | 'tension'
+    | 'romance'
+    | 'victory'
+    | 'cozy-cafe'
+    | 'gothic-waltz'
+    | 'cyber-synth'
+    | 'palace-flute'
   featuredCastIds: string[]
   videoUrl?: string
   endingTone?: string
@@ -68,6 +80,8 @@ export interface PublicSagaSpec {
   }
   eventCgs: SagaEventCg[]
   coverTypography?: SagaCoverTypography
+  romanceSubGenre?: SagaRomanceSubGenre
+  sourceFormat?: StoryFormat
   totalMediaCount: number
 }
 
@@ -84,10 +98,16 @@ export interface SagaSessionResponse {
   unlockedMedia: Array<{ assetId: string; category: 'character' | 'situation' | 'backdrop' }>
 }
 
-export async function fetchSagaSpec(storyId: string): Promise<SagaSpecResponse | null> {
-  const res = await fetch(`/api/solo/${encodeURIComponent(storyId)}/saga-spec`, {
-    credentials: 'include',
-  })
+export async function fetchSagaSpec(
+  storyId: string,
+  locale: 'th' | 'en' = 'th',
+): Promise<SagaSpecResponse | null> {
+  const res = await fetch(
+    `/api/solo/${encodeURIComponent(storyId)}/saga-spec?locale=${encodeURIComponent(locale)}`,
+    {
+      credentials: 'include',
+    },
+  )
   if (res.status === 404) return null
   if (!res.ok) throw new Error(`saga-spec ${res.status}`)
   return (await res.json()) as SagaSpecResponse

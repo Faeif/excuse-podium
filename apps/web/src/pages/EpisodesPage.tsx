@@ -1,6 +1,8 @@
 import {
   type CatalogListResponse,
   type CatalogSummaryItem,
+  SAGA_ROMANCE_SUBGENRES,
+  type SagaRomanceSubGenre,
   StoryMood,
   UNCHAINED_SEASON_ID,
 } from '@ep/contracts'
@@ -405,6 +407,7 @@ function ForYou({
   const { seasons } = catalog
   const say = (th: string, en: string) => pickLocale(i18n.language, th, en)
   const { pick, unfinished, forYou, because, easy, genres, all } = shelves
+  const [romanceFilter, setRomanceFilter] = useState<'all' | SagaRomanceSubGenre>('all')
   const seasonOf = (id: string) => seasons.find((season) => season.id === id)
   const cards = (items: Shelves['all']) =>
     items.map((item) => (
@@ -412,6 +415,36 @@ function ForYou({
         <StoryCard item={item} seasons={seasons} />
       </li>
     ))
+  const flagshipSagas = useMemo(
+    () =>
+      all
+        .filter((item) => Boolean(item.coverTypography))
+        .sort((a, b) => (b.eventNodeCount ?? 0) - (a.eventNodeCount ?? 0)),
+    [all],
+  )
+  const romanceItems = useMemo(() => {
+    const pool = all.filter(
+      (item) =>
+        Boolean(item.romanceSubGenre) ||
+        item.seasonId === 's02-romcom-love' ||
+        item.mood === 'heart',
+    )
+    const sorted = [...pool].sort((a, b) => {
+      const aFlag = a.coverTypography ? 1 : 0
+      const bFlag = b.coverTypography ? 1 : 0
+      if (aFlag !== bFlag) return bFlag - aFlag
+      return (b.eventNodeCount ?? 0) - (a.eventNodeCount ?? 0)
+    })
+    if (romanceFilter === 'all') return sorted.slice(0, 16)
+    return sorted.filter((item) => (item.romanceSubGenre ?? 'romcom') === romanceFilter)
+  }, [all, romanceFilter])
+  const availableRomanceSubs = useMemo(() => {
+    const present = new Set<SagaRomanceSubGenre>()
+    for (const item of all) {
+      if (item.romanceSubGenre) present.add(item.romanceSubGenre)
+    }
+    return SAGA_ROMANCE_SUBGENRES.filter((s) => present.has(s))
+  }, [all])
   const unchainedItems = useMemo(
     () => all.filter((item) => item.seasonId === UNCHAINED_SEASON_ID),
     [all],
@@ -424,15 +457,11 @@ function ForYou({
       seen.add(candidate.id)
       curated.push(candidate)
     }
+    for (const saga of flagshipSagas.slice(0, 6)) add(saga)
     add(pick)
-    // Interleave flagship 2.5D/Pixel/3D Unchained Worlds with top classic episodes.
-    for (const uw of unchainedItems.slice(0, 3)) add(uw)
-    for (const top of forYou) {
-      if (curated.length >= 6) break
-      add(top)
-    }
-    return curated
-  }, [pick, unchainedItems, forYou])
+    for (const uw of unchainedItems.slice(0, 2)) add(uw)
+    return curated.slice(0, 9)
+  }, [flagshipSagas, pick, unchainedItems])
   return (
     <>
       {carouselPicks.length > 0 && (
@@ -444,6 +473,45 @@ function ForYou({
           }}
           onShuffle={onShuffle}
         />
+      )}
+      {romanceItems.length > 0 && (
+        <section aria-labelledby="romance-hub-heading" className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2
+                id="romance-hub-heading"
+                className="font-display text-heading font-black text-cream italic"
+              >
+                {t('pages.explore.romanceHub')}
+              </h2>
+              <p className="text-small text-cream-dim">{t('pages.explore.romanceHubHint')}</p>
+            </div>
+          </div>
+          {availableRomanceSubs.length > 1 && (
+            <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
+              {(['all', ...availableRomanceSubs] as const).map((sub) => {
+                const active = romanceFilter === sub
+                return (
+                  <button
+                    key={sub}
+                    type="button"
+                    onClick={() => setRomanceFilter(sub)}
+                    className={`shrink-0 cursor-pointer rounded-pill border px-3 py-1.5 font-display text-caption font-bold transition-colors ${
+                      active
+                        ? 'border-drama bg-drama text-cream'
+                        : 'border-cream/15 bg-ink-soft text-cream-dim hover:border-drama/60 hover:text-cream'
+                    }`}
+                  >
+                    {t(`pages.explore.romanceSub.${sub}`)}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+          <Shelf title="" hint="">
+            {cards(romanceItems)}
+          </Shelf>
+        </section>
       )}
       {unchainedItems.length > 0 && (
         <Shelf

@@ -285,6 +285,9 @@ export function toCatalogSummary(ep: CatalogEpisode): CatalogSummaryItem {
     endingCount: endingsOf(ep).length,
     chapterCount: ep.chapters.length,
     format: inferClassicFormat(ep),
+    hasSaga: true,
+    eventNodeCount: (play?.th.story.scenes.length ?? ep.chapters.length) + endingsOf(ep).length,
+    ...(ep.seasonId === 's02-romcom-love' && { romanceSubGenre: 'romcom' as const }),
   }
 }
 

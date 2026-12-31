@@ -1,4 +1,5 @@
 import {
+  affinityTierFor,
   type ResolvedSagaFrame,
   SAGA_MODEL_DISPLAY,
   SAGA_TTS_STYLES,
@@ -75,7 +76,22 @@ const CAMERA_CLASS: Record<SagaCameraMove, string> = {
   pan_right: 'saga-cam-pan-right',
   shake: 'saga-cam-shake',
   flash: 'saga-cam-normal',
+  dutch_left: 'saga-cam-dutch-left',
+  dutch_right: 'saga-cam-dutch-right',
+  push_in_dramatic: 'saga-cam-push-in',
+  pull_back_wide: 'saga-cam-pull-back',
+  whip_pan: 'saga-cam-whip-pan',
+  over_shoulder: 'saga-cam-over-shoulder',
 }
+
+const ATMOSPHERE_DOTS = [
+  { id: 'd1', left: '12%', delay: '0s', dur: '10s' },
+  { id: 'd2', left: '26%', delay: '2.4s', dur: '12s' },
+  { id: 'd3', left: '44%', delay: '1.1s', dur: '9.5s' },
+  { id: 'd4', left: '63%', delay: '3.6s', dur: '11.5s' },
+  { id: 'd5', left: '78%', delay: '0.8s', dur: '10.8s' },
+  { id: 'd6', left: '91%', delay: '4.1s', dur: '13s' },
+] as const
 
 const AUTO_SPEEDS = [0, 1, 1.5, 2] as const
 const VOICE_SPEEDS = [0.85, 1, 1.15, 1.3] as const
@@ -155,6 +171,7 @@ function LivingCharacterSprite({
   focused,
   side,
   closeUp,
+  expression,
 }: {
   src: string
   blinkSrc?: string | undefined
@@ -162,6 +179,7 @@ function LivingCharacterSprite({
   focused: boolean
   side: 'center' | 'left' | 'right'
   closeUp: boolean
+  expression?: string | undefined
 }) {
   const blinking = useHumanBlink(Boolean(blinkSrc))
   const posClass =
@@ -171,7 +189,12 @@ function LivingCharacterSprite({
         ? 'left-[4%] sm:left-[12%] md:left-[16%]'
         : 'right-[4%] sm:right-[12%] md:right-[16%]'
 
-  const targetScale = focused ? (closeUp ? 1.11 : 1.03) : 0.93
+  const targetScale = focused ? (closeUp ? 1.13 : 1.03) : 0.93
+  const expr = (expression ?? '').toLowerCase()
+  const isBlush = /(blush|shy|sweet|whisper)/.test(expr)
+  const isShock = /(shock|surprised|angry)/.test(expr)
+  const yAnim = isShock ? [0, -10, 0] : isBlush ? [0, -3, 0, -2, 0] : [0, -4, 0]
+  const rotateAnim = isBlush ? [0, -0.8, 0.8, 0] : [0]
 
   return (
     <motion.div
@@ -179,18 +202,34 @@ function LivingCharacterSprite({
       initial={{ opacity: 0, y: 18, scale: focused ? 0.98 : 0.92 }}
       animate={{
         opacity: focused ? 1 : 0.72,
-        y: [0, -4, 0],
+        y: yAnim,
+        rotate: rotateAnim,
         scale: targetScale,
         filter: focused ? 'brightness(1)' : 'brightness(0.66)',
       }}
       exit={{ opacity: 0, y: 12 }}
       transition={{
-        opacity: { duration: 0.22 },
-        scale: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
-        y: { duration: 4.4, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' },
+        opacity: { duration: 0.24 },
+        scale: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+        y: {
+          duration: isShock ? 0.36 : 4.4,
+          repeat: isShock ? 0 : Number.POSITIVE_INFINITY,
+          ease: 'easeInOut',
+        },
+        rotate: {
+          duration: 3.6,
+          repeat: isBlush ? Number.POSITIVE_INFINITY : 0,
+          ease: 'easeInOut',
+        },
       }}
       className={`pointer-events-none absolute bottom-0 ${posClass} ${focused ? 'z-20' : 'z-10'} flex h-[68dvh] max-h-[820px] w-[72vw] max-w-[460px] items-end justify-center sm:h-[74dvh]`}
     >
+      {isBlush && focused && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 bottom-1/3 h-40 rounded-full bg-drama/20 blur-3xl"
+        />
+      )}
       <div className="relative flex size-full items-end justify-center">
         <img
           src={src}
@@ -616,24 +655,69 @@ export function SagaPlayStage({
   const cameraMove: SagaCameraMove = currentFrame?.beat.camera ?? 'normal'
   const cameraClass = CAMERA_CLASS[cameraMove] ?? 'saga-cam-normal'
   const isFlashBeat = cameraMove === 'flash'
-  const isCloseUp = cameraMove === 'close_up'
+  const isCloseUp = cameraMove === 'close_up' || cameraMove === 'push_in_dramatic'
+  const activeMood = currentFrame?.beat.bgmMood ?? 'academy'
+  const showRainLayer =
+    activeMood === 'midnight' || activeMood === 'cozy-cafe' || activeMood === 'cyber-synth'
+  const showFloatingMotes =
+    activeMood === 'romance' ||
+    activeMood === 'gothic-waltz' ||
+    activeMood === 'palace-flute' ||
+    activeMood === 'academy'
   const displayedText = isRevealing ? fullBeatText.slice(0, revealedChars) : fullBeatText
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-ink text-cream select-none">
-      {/* LAYER 1: Responsive Full-Bleed Backdrop + GPU Cinema Camera Choreography */}
+      {/* LAYER 1: Responsive Full-Bleed Backdrop + GPU Cinema Camera Choreography + Rack Focus DOF */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {currentFrame?.media.backdropUrl && (
           <img
             key={`bg-${currentFrame.frameIndex}-${cameraMove}`}
             src={currentFrame.media.backdropUrl}
             alt=""
-            className={`size-full object-cover object-center will-change-transform ${cameraClass}`}
+            className={`size-full object-cover object-center transition-[filter] duration-500 will-change-transform ${cameraClass} ${
+              isCloseUp && !isCgFrame ? 'blur-[2px] brightness-85' : ''
+            }`}
           />
         )}
         <div
           className={`absolute inset-0 bg-gradient-to-b ${timeTint} transition-colors duration-700`}
         />
+        {mode === 'drama' && showRainLayer && (
+          <div
+            aria-hidden="true"
+            className="saga-ambient-rain pointer-events-none absolute inset-0 opacity-20 motion-reduce:hidden"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(104deg, transparent 0 36px, var(--color-cream-dim) 36px 37px)',
+            }}
+          />
+        )}
+        {mode === 'drama' && showFloatingMotes && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden"
+          >
+            {ATMOSPHERE_DOTS.map((dot) => (
+              <span
+                key={dot.id}
+                style={{
+                  left: dot.left,
+                  bottom: '-6%',
+                  animationDelay: dot.delay,
+                  animationDuration: dot.dur,
+                }}
+                className={`saga-ambient-float absolute size-1.5 rounded-full blur-[0.5px] ${
+                  activeMood === 'romance'
+                    ? 'bg-drama/60'
+                    : activeMood === 'gothic-waltz'
+                      ? 'bg-onair/55'
+                      : 'bg-marquee/55'
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* LAYER 2: Living 2-Character Focus/Dim Compositor with Real Eye-Blink */}
@@ -649,6 +733,7 @@ export function SagaPlayStage({
                 focused={false}
                 side="right"
                 closeUp={false}
+                expression={currentFrame.beat.secondaryExpression}
               />
             )}
             {currentFrame.media.speakerUrl && (
@@ -660,6 +745,7 @@ export function SagaPlayStage({
                 focused={true}
                 side={hasSecondary ? 'left' : 'center'}
                 closeUp={isCloseUp}
+                expression={currentFrame.beat.expression}
               />
             )}
           </AnimatePresence>
@@ -1154,6 +1240,41 @@ export function SagaPlayStage({
                   </span>
                 </button>
               </div>
+
+              {/* Character Bond / Romance Affinity Section */}
+              {Object.keys(saga.castVoices).length > 0 && (
+                <section className="flex flex-col gap-2 rounded-xl border border-drama/30 bg-ink/70 p-3.5">
+                  <span className="font-display text-caption font-black text-cream">
+                    {t('saga.characterBonds')}
+                  </span>
+                  <div className="flex flex-col gap-2">
+                    {Object.values(saga.castVoices)
+                      .slice(0, 6)
+                      .map((cast) => {
+                        const score = Math.max(0, Math.min(100, session?.affinities[cast.id] ?? 0))
+                        const tier = affinityTierFor(score)
+                        return (
+                          <div key={cast.id} className="flex flex-col gap-1">
+                            <div className="flex items-center justify-between gap-2 text-micro">
+                              <span className="truncate font-display font-bold text-cream">
+                                {cast.name}
+                              </span>
+                              <span className="shrink-0 font-mono text-drama tabular-nums">
+                                {locale === 'th' ? tier.labelTh : tier.labelEn} · {score}
+                              </span>
+                            </div>
+                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-cream/10">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-drama to-marquee transition-[width] duration-500"
+                                style={{ width: `${Math.max(4, score)}%` }}
+                              />
+                            </div>
+                          </div>
+                        )
+                      })}
+                  </div>
+                </section>
+              )}
 
               {/* Neural Voice Acting Section (Speed + Style) */}
               <section className="flex flex-col gap-3 rounded-xl border border-cream/10 bg-ink/70 p-3.5">

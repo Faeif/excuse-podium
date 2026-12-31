@@ -166,5 +166,37 @@
     "lufsTarget": -16,
     "license": "CC0-1.0",
     "source": "opengameart-cc0-orchestral"
+  },
+  "audio.bgm.saga-cozy-cafe": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-cozy-cafe.m4a",
+    "durationMs": 50000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-chill-lofi"
+  },
+  "audio.bgm.saga-gothic-waltz": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-gothic-waltz.m4a",
+    "durationMs": 38000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-gothic-waltz"
+  },
+  "audio.bgm.saga-cyber-synth": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-cyber-synth.m4a",
+    "durationMs": 50000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-cyberpunk-synth"
+  },
+  "audio.bgm.saga-palace-flute": {
+    "kind": "bgm",
+    "path": "audio/saga/bgm-palace-flute.m4a",
+    "durationMs": 50000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "opengameart-cc0-flute-orchestral"
   }
 }

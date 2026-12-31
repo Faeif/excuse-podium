@@ -12,7 +12,7 @@ import {
   type SagaTurnStreamEvent,
   Slug,
 } from '@ep/contracts'
-import { getCatalogSagaById } from '@ep/scenarios'
+import { getAnyCatalogSagaSpec } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import { stream } from 'hono/streaming'
 import type { Pool } from 'pg'
@@ -57,8 +57,9 @@ async function resolveSagaSpec(
   req: Request,
   storyId: string,
   created?: CreatedStorySource,
+  locale: 'th' | 'en' = 'th',
 ): Promise<{ storyKind: 'catalog' | 'story'; spec: SagaSpec } | null> {
-  const catalogSpec = getCatalogSagaById(storyId)
+  const catalogSpec = getAnyCatalogSagaSpec(storyId, locale)
   if (catalogSpec) return { storyKind: 'catalog', spec: catalogSpec }
   if (created?.find) {
     const made = await created.find(req, storyId).catch(() => null)
@@ -147,6 +148,8 @@ function toPublicSagaSpec(spec: SagaSpec) {
     },
     eventCgs: spec.eventCgs,
     coverTypography: spec.coverTypography,
+    romanceSubGenre: spec.romanceSubGenre,
+    sourceFormat: spec.sourceFormat,
     totalMediaCount:
       spec.eventCgs.length +
       Object.values(spec.castVoices).reduce(
@@ -215,11 +218,12 @@ export function registerSagaRoutes(
   const ttsInFlight = new Map<string, Promise<Uint8Array | null>>()
   const ttsDailyUsage = new Map<string, number>()
 
-  // 1. Public Saga Spec (world bible, cast, 60-node Event-Graph skeleton, collectible media catalog)
+  // 1. Public Saga Spec (world bible, cast, Event-Graph skeleton, collectible media catalog)
   app.get('/api/solo/:id/saga-spec', async (c) => {
     const idParsed = Slug.safeParse(c.req.param('id'))
     if (!idParsed.success) throw new AppError(400, 'BAD_REQUEST')
-    const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created)
+    const locale = c.req.query('locale') === 'en' ? 'en' : 'th'
+    const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created, locale)
     if (!found) throw new AppError(404, 'NOT_FOUND')
     return c.json({
       storyId: idParsed.data,
@@ -232,7 +236,8 @@ export function registerSagaRoutes(
   app.get('/api/solo/:id/saga-session', async (c) => {
     const idParsed = Slug.safeParse(c.req.param('id'))
     if (!idParsed.success) throw new AppError(400, 'BAD_REQUEST')
-    const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created)
+    const locale = c.req.query('locale') === 'en' ? 'en' : 'th'
+    const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created, locale)
     if (!found) throw new AppError(404, 'NOT_FOUND')
 
     const userId = (await deps.getUserId?.(c.req.raw)) ?? null
@@ -258,12 +263,11 @@ export function registerSagaRoutes(
   app.post('/api/solo/:id/saga-turn', async (c) => {
     const idParsed = Slug.safeParse(c.req.param('id'))
     if (!idParsed.success) throw new AppError(400, 'BAD_REQUEST')
-    const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created)
-    if (!found) throw new AppError(404, 'NOT_FOUND')
-
     const body = SagaTurnRequest.safeParse(await c.req.json().catch(() => null))
     if (!body.success) throw new AppError(400, 'BAD_REQUEST')
     const req = body.data
+    const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created, req.locale)
+    if (!found) throw new AppError(404, 'NOT_FOUND')
 
     const authUserId = (await deps.getUserId?.(c.req.raw)) ?? null
     if (!authUserId) throw new AppError(401, 'UNAUTHORIZED')

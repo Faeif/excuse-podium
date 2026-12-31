@@ -5463,5 +5463,365 @@
       "256": "files/vip/lv6-legend@256.webp",
       "512": "files/vip/lv6-legend@512.webp"
     }
+  },
+  "poster.saga-02-velvet-contract-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1365,
+    "src": {
+      "512": "files/poster/saga-02-velvet-contract-cover@512.webp",
+      "1024": "files/poster/saga-02-velvet-contract-cover@1024.webp"
+    }
+  },
+  "poster.saga-03-rain-bus-stop-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1365,
+    "src": {
+      "512": "files/poster/saga-03-rain-bus-stop-cover@512.webp",
+      "1024": "files/poster/saga-03-rain-bus-stop-cover@1024.webp"
+    }
+  },
+  "poster.saga-04-crimson-masquerade-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1365,
+    "src": {
+      "512": "files/poster/saga-04-crimson-masquerade-cover@512.webp",
+      "1024": "files/poster/saga-04-crimson-masquerade-cover@1024.webp"
+    }
+  },
+  "poster.saga-05-backstage-idol-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1365,
+    "src": {
+      "512": "files/poster/saga-05-backstage-idol-cover@512.webp",
+      "1024": "files/poster/saga-05-backstage-idol-cover@1024.webp"
+    }
+  },
+  "poster.saga-06-villainess-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1365,
+    "src": {
+      "512": "files/poster/saga-06-villainess-cover@512.webp",
+      "1024": "files/poster/saga-06-villainess-cover@1024.webp"
+    }
+  },
+  "poster.saga-07-midnight-izakaya-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1365,
+    "src": {
+      "512": "files/poster/saga-07-midnight-izakaya-cover@512.webp",
+      "1024": "files/poster/saga-07-midnight-izakaya-cover@1024.webp"
+    }
+  },
+  "poster.saga-08-neon-bangkok-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1365,
+    "src": {
+      "512": "files/poster/saga-08-neon-bangkok-cover@512.webp",
+      "1024": "files/poster/saga-08-neon-bangkok-cover@1024.webp"
+    }
+  },
+  "poster.saga-09-lotus-palace-cover": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1365,
+    "src": {
+      "512": "files/poster/saga-09-lotus-palace-cover@512.webp",
+      "1024": "files/poster/saga-09-lotus-palace-cover@1024.webp"
+    }
+  },
+  "cast.saga02.kirin.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga02.kirin.neutral@512.webp",
+      "1024": "files/cast/saga02.kirin.neutral@1024.webp"
+    }
+  },
+  "cast.saga02.praewa.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga02.praewa.neutral@512.webp",
+      "1024": "files/cast/saga02.praewa.neutral@1024.webp"
+    }
+  },
+  "cast.saga02.nalin.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga02.nalin.neutral@512.webp",
+      "1024": "files/cast/saga02.nalin.neutral@1024.webp"
+    }
+  },
+  "cast.saga02.peem.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga02.peem.neutral@512.webp",
+      "1024": "files/cast/saga02.peem.neutral@1024.webp"
+    }
+  },
+  "cast.saga03.mesa.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga03.mesa.neutral@512.webp",
+      "1024": "files/cast/saga03.mesa.neutral@1024.webp"
+    }
+  },
+  "cast.saga03.patcha.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga03.patcha.neutral@512.webp",
+      "1024": "files/cast/saga03.patcha.neutral@1024.webp"
+    }
+  },
+  "cast.saga03.time.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga03.time.neutral@512.webp",
+      "1024": "files/cast/saga03.time.neutral@1024.webp"
+    }
+  },
+  "cast.saga03.khaopan.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga03.khaopan.neutral@512.webp",
+      "1024": "files/cast/saga03.khaopan.neutral@1024.webp"
+    }
+  },
+  "cast.saga04.calix.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga04.calix.neutral@512.webp",
+      "1024": "files/cast/saga04.calix.neutral@1024.webp"
+    }
+  },
+  "cast.saga04.rosalin.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga04.rosalin.neutral@512.webp",
+      "1024": "files/cast/saga04.rosalin.neutral@1024.webp"
+    }
+  },
+  "cast.saga04.sebastian.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga04.sebastian.neutral@512.webp",
+      "1024": "files/cast/saga04.sebastian.neutral@1024.webp"
+    }
+  },
+  "cast.saga04.vela.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga04.vela.neutral@512.webp",
+      "1024": "files/cast/saga04.vela.neutral@1024.webp"
+    }
+  },
+  "cast.saga05.sora.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga05.sora.neutral@512.webp",
+      "1024": "files/cast/saga05.sora.neutral@1024.webp"
+    }
+  },
+  "cast.saga05.ray.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga05.ray.neutral@512.webp",
+      "1024": "files/cast/saga05.ray.neutral@1024.webp"
+    }
+  },
+  "cast.saga05.minji.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga05.minji.neutral@512.webp",
+      "1024": "files/cast/saga05.minji.neutral@1024.webp"
+    }
+  },
+  "cast.saga05.peach.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga05.peach.neutral@512.webp",
+      "1024": "files/cast/saga05.peach.neutral@1024.webp"
+    }
+  },
+  "cast.saga06.lucien.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga06.lucien.neutral@512.webp",
+      "1024": "files/cast/saga06.lucien.neutral@1024.webp"
+    }
+  },
+  "cast.saga06.kaiden.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga06.kaiden.neutral@512.webp",
+      "1024": "files/cast/saga06.kaiden.neutral@1024.webp"
+    }
+  },
+  "cast.saga06.eve.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga06.eve.neutral@512.webp",
+      "1024": "files/cast/saga06.eve.neutral@1024.webp"
+    }
+  },
+  "cast.saga06.aurelia.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga06.aurelia.neutral@512.webp",
+      "1024": "files/cast/saga06.aurelia.neutral@1024.webp"
+    }
+  },
+  "cast.saga07.rin.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga07.rin.neutral@512.webp",
+      "1024": "files/cast/saga07.rin.neutral@1024.webp"
+    }
+  },
+  "cast.saga07.shun.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga07.shun.neutral@512.webp",
+      "1024": "files/cast/saga07.shun.neutral@1024.webp"
+    }
+  },
+  "cast.saga07.alice.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga07.alice.neutral@512.webp",
+      "1024": "files/cast/saga07.alice.neutral@1024.webp"
+    }
+  },
+  "cast.saga07.tanwa.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga07.tanwa.neutral@512.webp",
+      "1024": "files/cast/saga07.tanwa.neutral@1024.webp"
+    }
+  },
+  "cast.saga08.nova.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga08.nova.neutral@512.webp",
+      "1024": "files/cast/saga08.nova.neutral@1024.webp"
+    }
+  },
+  "cast.saga08.kram.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga08.kram.neutral@512.webp",
+      "1024": "files/cast/saga08.kram.neutral@1024.webp"
+    }
+  },
+  "cast.saga08.vee.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga08.vee.neutral@512.webp",
+      "1024": "files/cast/saga08.vee.neutral@1024.webp"
+    }
+  },
+  "cast.saga08.zero.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga08.zero.neutral@512.webp",
+      "1024": "files/cast/saga08.zero.neutral@1024.webp"
+    }
+  },
+  "cast.saga09.varin.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga09.varin.neutral@512.webp",
+      "1024": "files/cast/saga09.varin.neutral@1024.webp"
+    }
+  },
+  "cast.saga09.bussaba.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga09.bussaba.neutral@512.webp",
+      "1024": "files/cast/saga09.bussaba.neutral@1024.webp"
+    }
+  },
+  "cast.saga09.payak.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga09.payak.neutral@512.webp",
+      "1024": "files/cast/saga09.payak.neutral@1024.webp"
+    }
+  },
+  "cast.saga09.chanjao.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/saga09.chanjao.neutral@512.webp",
+      "1024": "files/cast/saga09.chanjao.neutral@1024.webp"
+    }
   }
 }

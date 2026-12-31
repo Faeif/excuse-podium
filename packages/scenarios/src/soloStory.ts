@@ -95,52 +95,63 @@ function getSagaSoloStory(id: string, locale: Locale): SoloStory | null {
     CreatedStory.parse({
       locale,
       title: isTh ? ep.titleTh : ep.titleEn,
-      tagline: isTh ? ep.hookTh : ep.hookEn,
-      synopsis: isTh ? ep.tropeInspirationTh : ep.tropeInspirationEn,
+      tagline: (isTh ? ep.hookTh : ep.hookEn).slice(0, 140),
+      synopsis: (isTh ? ep.tropeInspirationTh : ep.tropeInspirationEn).slice(0, 200),
       mood: ep.mood,
-      backdrop: place,
-      bgm: ep.bgmId,
       cast: ep.cast.map((member) => ({
         id: member.id,
         name: isTh ? member.nameTh : member.nameEn,
-        relation: isTh ? member.titleTh : member.titleEn,
-        want: isTh ? member.personalityTh : member.personalityEn,
-        secret: isTh ? member.secretTipTh : member.secretTipEn,
-        bond: 40,
         portrait: member.assetId,
         ...(member.visual ? { visual: member.visual } : {}),
-        voice: isTh ? member.speechStyleTh : member.speechStyleEn,
+        about: isTh
+          ? `${member.titleTh} — ${member.personalityTh}`
+          : `${member.titleEn} — ${member.personalityEn}`,
+        secret: isTh ? member.secretTipTh : member.secretTipEn,
+        speechExamples: [isTh ? member.catchphraseTh : member.catchphraseEn],
       })),
       meters: [
         {
           id: 'bond',
           label: isTh ? ep.relationship.secondaryLabelTh : ep.relationship.secondaryLabelEn,
-          start: ep.relationship.startSecondary,
-          goal: 100,
+          start: 2,
+          goal: 10,
+          look: 'heart',
         },
       ],
       items: [],
       words: { must: [], banned: [] },
-      startNodeId: 'saga-dm-root',
-      nodes: [
+      scenes: [
         {
           id: 'saga-dm-root',
-          kind: 'scene',
-          place,
+          name: isTh
+            ? (firstChapter?.locationHeaderTh ?? ep.titleTh)
+            : (firstChapter?.locationHeaderEn ?? ep.titleEn),
+          backdrop: place,
           lines: [
             {
               who: lead.id,
               say: isTh ? lead.catchphraseTh : lead.catchphraseEn,
             },
           ],
-          next: FINISH,
+          after: {
+            kind: 'ask',
+            prompt: isTh ? lead.catchphraseTh : lead.catchphraseEn,
+            options: [
+              {
+                id: 'opt-reply',
+                label: isTh ? 'ตอบกลับอย่างจริงใจ' : 'Reply warmly',
+                next: FINISH,
+                change: { bond: 1 },
+              },
+            ],
+          },
         },
       ],
       endings: ep.endings.slice(0, 3).map((e) => ({
         id: e.id,
         title: isTh ? e.titleTh : e.titleEn,
         text: isTh ? e.epilogueTh : e.epilogueEn,
-        tone: 'good',
+        tone: e.secret ? 'secret' : 'good',
         when: {},
       })),
     }),

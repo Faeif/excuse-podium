@@ -4,7 +4,7 @@
     "number": 29,
     "category": "solo-micro",
     "difficulty": 2,
-    "minutes": 4,
+    "minutes": 9,
     "boxStyle": "chat-phone",
     "actorKind": "portrait",
     "challengeKind": "ask",
@@ -175,7 +175,7 @@
                     "job": 3,
                     "laughs": 3
                   },
-                  "next": "s3-meeting",
+                  "next": "arc-1",
                   "id": "gc-opt-campaign",
                   "label": "เสนอแคมเปญ \"Self-Roast Brand\" เจาะตลาด Gen Z ให้ CEO เป็นพรีเซนเตอร์!",
                   "tone": "bold"
@@ -185,7 +185,7 @@
                     "job": 2,
                     "laughs": 1
                   },
-                  "next": "s3-meeting",
+                  "next": "arc-1",
                   "id": "gc-opt-honest-ceo",
                   "label": "สารภาพตรงๆ ว่ากดส่งผิดจริง แต่พร้อมปรับปรุงการประชุมให้กระชับขึ้น",
                   "tone": "honest"
@@ -210,6 +210,201 @@
                   "next": "s3-meeting"
                 }
               }
+            }
+          },
+          {
+            "id": "arc-1",
+            "name": "จุดหักมุมกลางทาง: ความลับของพี่นุช HR (อ่านแล้ว 240)",
+            "backdrop": "backdrop.ceo-office",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"ส่งมีมนินทาหัวหน้าผิดกลุ่มไลน์บริษัท!\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "hr",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "ceo",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง เผลอส่งมีมล้อ CEO ลงกลุ่ม All-Hands 240 คน — ปุ่ม Unsend เหลือเวลาแค"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของพี่นุช HR (อ่านแล้ว 240) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "ท้าชนกับพี่นุช HR (อ่านแล้ว 240)ด้วยข้อมูลที่เก็บได้ตรงๆ (ส่งมีมนินทาห)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (ส่งมีมนินทาห)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด",
+            "backdrop": "backdrop.company-meeting-room",
+            "lines": [
+              {
+                "say": "นาฬิกากำลังเดินเร็วขึ้น สายตาทุกคู่เริ่มหันมาจับจ้องความเคลื่อนไหวของคุณแบบไม่กะพริบ"
+              },
+              {
+                "who": "ceo",
+                "say": "ถ้าพลาดจังหวะนี้ ทุกอย่างที่เรารักษาไว้ตั้งแต่ต้นเรื่องจะพลิกกลับหมดเลยนะ!"
+              },
+              {
+                "who": "hr",
+                "say": "ฉันให้เวลาตัดสินใจแค่เสี้ยววินาที — จะถอยตอนนี้ หรือลุยต่อให้สุด?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "ยกระดับแผนให้เหนือความคาดหมายทั้งฉาก (ส่งมีมนินทาห)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "ดึงท่านประธานวิชัยมาสลับจังหวะหลอกอีกฝ่าย (ส่งมีมนินทาห)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น",
+            "backdrop": "backdrop.office-meeting",
+            "lines": [
+              {
+                "say": "คุณพบร่องรอยสำคัญที่เชื่อมโยงทุกเหตุการณ์ก่อนหน้าเข้าด้วยกันอย่างลงตัว ไม่ใช่แค่เรื่องบังเอิญอีกต่อไป"
+              },
+              {
+                "who": "hr",
+                "say": "…ไม่คิดเลยว่าคุณจะตามมาเจอถึงตรงนี้ได้จริงๆ"
+              },
+              {
+                "say": "บรรยากาศเปลี่ยนเป็นตึงเครียดแต่เต็มไปด้วยพลัง เมื่อคุณเริ่มถือไพ่เหนือกว่า"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "เก็บไพ่ตายไว้ปล่อยกลางจังหวะตัดสิน (ส่งมีมนินทาห)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "ยื่นข้อตกลงลับแบบใจถึงใจ (ส่งมีมนินทาห)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์",
+            "backdrop": "backdrop.ceo-office",
+            "lines": [
+              {
+                "say": "ทุกคำพูดและทุกการกระทำที่ผ่านมาเริ่มส่งผลกลับมาพร้อมกันในฉากนี้"
+              },
+              {
+                "who": "ceo",
+                "say": "เราเดินมาไกลเกินกว่าจะยอมแพ้ตรงนี้แล้ว! ปิดเกมให้สวยเลย!"
+              },
+              {
+                "who": "hr",
+                "say": "ดีมาก… งั้นมาดูกันว่าใครจะยืนหยัดเป็นคนสุดท้าย!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "เปิดฉากโต้กลับเต็มกำลังเพื่อปิดเส้นทางจริง (ส่งมีมนินทาห)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "พลิกสถานการณ์ด้วยมุกหรือไหวพริบสุดคาดคิด (ส่งมีมนินทาห)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง",
+            "backdrop": "backdrop.company-meeting-room",
+            "lines": [
+              {
+                "say": "แสงไฟและเสียงหัวใจเต้นสอดประสานกันในวินาทีตัดสินชะตาของ \"ส่งมีมนินทาหัวหน้าผิดกลุ่มไลน์บริษัท!\""
+              },
+              {
+                "who": "hr",
+                "say": "คำตอบสุดท้ายของคุณจะตัดสินทั้งความสัมพันธ์และตอนจบทั้งหมด"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "s3-meeting",
+                  "id": "opt-5-1",
+                  "label": "ก้าวไปข้างหน้าอย่างมั่นใจและตัดสินชะตาเรื่องนี้ (ส่งมีมนินทาห)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "s3-meeting",
+                  "id": "opt-5-2",
+                  "label": "เลือกเส้นทางลับที่ซ่อนอยู่เบื้องหลังเหตุการณ์ทั้งหมด (ส่งมีมนินทาห)"
+                }
+              ]
             }
           },
           {
@@ -245,6 +440,47 @@
                   "id": "gc-opt-boba",
                   "label": "หิ้วชานมไข่มุก 20 แก้วเดินแจกรอบโต๊ะประชุม",
                   "tone": "sweet"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "story-phone",
+            "name": "มือถือประจำภารกิจ",
+            "asset": "prop.phone",
+            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+            "as": "phone",
+            "phone": {
+              "owner": "พี่นุช HR (อ่านแล้ว 240)",
+              "chats": [
+                {
+                  "with": "ท่านประธานวิชัย",
+                  "messages": [
+                    {
+                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"กลุ่ม LINE บริษัท (240 คน): อ่านแล้ว 87!\" — เช็กเบาะแสก่อนตอบนะ!",
+                      "at": "23:41"
+                    },
+                    {
+                      "text": "จุดอ่อนของพี่นุช HR (อ่านแล้ว 240)คือ: หัวหน้า HR ที่พิมพ์ \"ขออนุญาตเชิญคุยห้องกระจก 10 นาทีค่ะ\" ได้เร็วกว่าความเร็วแสง",
+                      "at": "23:42"
+                    }
+                  ]
+                }
+              ],
+              "photos": [],
+              "calls": [
+                {
+                  "with": "พี่นุช HR (อ่านแล้ว 240)",
+                  "at": "23:39",
+                  "kind": "missed"
+                }
+              ],
+              "notes": [
+                {
+                  "title": "บันทึกเตือนความจำ",
+                  "text": "เป้าหมายจริง: เผลอส่งมีมล้อ CEO ลงกลุ่ม All-Hands 240 คน — ปุ่ม Unsend เหลือเวลาแค่ 15 วินาที!"
                 }
               ]
             }
@@ -324,6 +560,17 @@
             "keepsake": {
               "asset": "prop.contract",
               "name": "ใบประกาศคอร์สแชตปลอดภัย"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "ฉากจบลับ: ส่งมีมนินทาหัวหน้าผิดก",
+            "text": "คุณใช้เบาะแสและเครื่องมือในด่านเปิดโปงความลับที่แท้จริงของพี่นุช HR (อ่านแล้ว 240)จนทุกคนในฉากอึ้งไปทั้งห้อง — กลายเป็นตำนานบทใหม่ที่เล่าขานกันไม่จบ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],
@@ -493,7 +740,7 @@
                     "job": 3,
                     "laughs": 3
                   },
-                  "next": "s3-meeting",
+                  "next": "arc-1",
                   "id": "gc-opt-campaign",
                   "label": "Pitch a bold \"Self-Roast Brand\" Gen-Z campaign starring the CEO!",
                   "tone": "bold"
@@ -503,7 +750,7 @@
                     "job": 2,
                     "laughs": 1
                   },
-                  "next": "s3-meeting",
+                  "next": "arc-1",
                   "id": "gc-opt-honest-ceo",
                   "label": "Admit the wrong-chat slip honestly and offer tighter meeting notes",
                   "tone": "honest"
@@ -528,6 +775,201 @@
                   "next": "s3-meeting"
                 }
               }
+            }
+          },
+          {
+            "id": "arc-1",
+            "name": "Mid-Story Twist: HR Nuch (Read by 240)'s Hidden Angle",
+            "backdrop": "backdrop.ceo-office",
+            "lines": [
+              {
+                "say": "The stakes inside \"Sent a Boss Meme to the 240-Person Company Chat!\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "hr",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "ceo",
+                "say": "Watch closely — the real crack lies right in Read by 87 coworkers already—and the Unsend timer expires in 15 seco."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: HR Nuch (Read by 240)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "Confront HR Nuch (Read by 240) straight on with what you discovered (Sent a Boss)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "Check your in-world device clues before firing back (Sent a Boss)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "Second Wave Pressure: Clock Running Out",
+            "backdrop": "backdrop.company-meeting-room",
+            "lines": [
+              {
+                "say": "Every second tightens the room while every gaze locks onto your next move."
+              },
+              {
+                "who": "ceo",
+                "say": "Slip up here and everything we built from scene one collapses!"
+              },
+              {
+                "who": "hr",
+                "say": "One heartbeat left — retreat now, or push all in?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Second Wave Pressure: Clock Running Out — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "Escalate with a bold move nobody expects (Sent a Boss)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "Coordinate a clever feint with CEO Wichai (Sent a Boss)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "Behind the Curtain: The Missing Trace",
+            "backdrop": "backdrop.office-meeting",
+            "lines": [
+              {
+                "say": "You uncover a detail tying every earlier beat together — none of this was an accident."
+              },
+              {
+                "who": "hr",
+                "say": "...I didn't think you'd actually track it all the way here."
+              },
+              {
+                "say": "The balance shifts as you finally hold the upper hand."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Behind the Curtain: The Missing Trace — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "Hold your trump card for the decisive climax (Sent a Boss)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "Offer a daring secret pact face to face (Sent a Boss)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "Razor Edge Before the Climax",
+            "backdrop": "backdrop.ceo-office",
+            "lines": [
+              {
+                "say": "Every earlier choice echoes into this exact confrontation."
+              },
+              {
+                "who": "ceo",
+                "say": "We came way too far to fold now — finish this cleanly!"
+              },
+              {
+                "who": "hr",
+                "say": "Fine then... let's see who stands last."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Razor Edge Before the Climax — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "Launch a full counterplay for the true breakthrough (Sent a Boss)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "Flip the whole room with sharp wit and nerve (Sent a Boss)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "Final Verdict: All Eyes on You",
+            "backdrop": "backdrop.company-meeting-room",
+            "lines": [
+              {
+                "say": "Pulse and spotlight converge on the final turning point of \"Sent a Boss Meme to the 240-Person Company Chat!\"."
+              },
+              {
+                "who": "hr",
+                "say": "Your last answer settles every debt and every ending."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final Verdict: All Eyes on You — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "job": 1
+                  },
+                  "next": "s3-meeting",
+                  "id": "opt-5-1",
+                  "label": "Step forward decisively and claim your ending (Sent a Boss)"
+                },
+                {
+                  "change": {
+                    "job": 0
+                  },
+                  "next": "s3-meeting",
+                  "id": "opt-5-2",
+                  "label": "Reach for the hidden route buried beneath the story (Sent a Boss)"
+                }
+              ]
             }
           },
           {
@@ -563,6 +1005,47 @@
                   "id": "gc-opt-boba",
                   "label": "Twenty cups of iced milk tea for every chair at the table",
                   "tone": "sweet"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "story-phone",
+            "name": "Mission Phone",
+            "asset": "prop.phone",
+            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+            "as": "phone",
+            "phone": {
+              "owner": "HR Nuch (Read by 240)",
+              "chats": [
+                {
+                  "with": "CEO Wichai",
+                  "messages": [
+                    {
+                      "text": "Don't trust what you first see at \"All-Hands Chat (240 Members): Read by 87!\" — check the clue first!",
+                      "at": "23:41"
+                    },
+                    {
+                      "text": "Key leverage on HR Nuch (Read by 240): Types \"Please join me in the glass room\" faster than light.",
+                      "at": "23:42"
+                    }
+                  ]
+                }
+              ],
+              "photos": [],
+              "calls": [
+                {
+                  "with": "HR Nuch (Read by 240)",
+                  "at": "23:39",
+                  "kind": "missed"
+                }
+              ],
+              "notes": [
+                {
+                  "title": "Field Note",
+                  "text": "Real objective: Read by 87 coworkers already—and the Unsend timer expires in 15 seconds!"
                 }
               ]
             }
@@ -643,6 +1126,17 @@
               "asset": "prop.contract",
               "name": "Safe-Chat Certificate"
             }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "Secret Twist: Sent a Boss Meme to th",
+            "text": "You combined every in-world tool and clue to reveal the true twist behind HR Nuch (Read by 240), turning the finale into an unforgettable legend.",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
+            }
           }
         ],
         "words": {
@@ -663,7 +1157,7 @@
     "number": 30,
     "category": "solo-deep",
     "difficulty": 3,
-    "minutes": 8,
+    "minutes": 14,
     "boxStyle": "chat-phone",
     "actorKind": "living-portrait",
     "challengeKind": "ask",
@@ -879,6 +1373,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "จุดหักมุมกลางทาง: ความลับของเมย์ (แชต SOS ตี 2)",
+            "backdrop": "backdrop.rainy-bus-stop",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"มือถือตกบนแท็กซี่ตี 2: ข้อความจากเจ้าของที่ยังไม่ถึงบ้าน\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "may",
+                "say": "ใครเก็บเครื่องนี้ได้ช่วยตอบหน่อย! รถคันนั้นยังวนหาฉันอยู่เลย!"
+              },
+              {
+                "who": "may",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง แรงบันดาลใจ Sara Is Missing × Lifeline: คุ้ยแชต/โน้ตลับ ถอด PIN Clou"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของเมย์ (แชต SOS ตี 2) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "ท้าชนกับเมย์ (แชต SOS ตี 2)ด้วยข้อมูลที่เก็บได้ตรงๆ (มือถือตกบนแท)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (มือถือตกบนแท)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด",
+            "backdrop": "backdrop.convenience-store-2am",
+            "lines": [
+              {
+                "say": "นาฬิกากำลังเดินเร็วขึ้น สายตาทุกคู่เริ่มหันมาจับจ้องความเคลื่อนไหวของคุณแบบไม่กะพริบ"
+              },
+              {
+                "who": "may",
+                "say": "ถ้าพลาดจังหวะนี้ ทุกอย่างที่เรารักษาไว้ตั้งแต่ต้นเรื่องจะพลิกกลับหมดเลยนะ!"
+              },
+              {
+                "who": "may",
+                "say": "ฉันให้เวลาตัดสินใจแค่เสี้ยววินาที — จะถอยตอนนี้ หรือลุยต่อให้สุด?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "ยกระดับแผนให้เหนือความคาดหมายทั้งฉาก (มือถือตกบนแท)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "ดึงเมย์ (แชต SOS ตี 2)มาสลับจังหวะหลอกอีกฝ่าย (มือถือตกบนแท)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น",
+            "backdrop": "backdrop.khaosan-night",
+            "lines": [
+              {
+                "say": "คุณพบร่องรอยสำคัญที่เชื่อมโยงทุกเหตุการณ์ก่อนหน้าเข้าด้วยกันอย่างลงตัว ไม่ใช่แค่เรื่องบังเอิญอีกต่อไป"
+              },
+              {
+                "who": "may",
+                "say": "…ไม่คิดเลยว่าคุณจะตามมาเจอถึงตรงนี้ได้จริงๆ"
+              },
+              {
+                "say": "บรรยากาศเปลี่ยนเป็นตึงเครียดแต่เต็มไปด้วยพลัง เมื่อคุณเริ่มถือไพ่เหนือกว่า"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "เก็บไพ่ตายไว้ปล่อยกลางจังหวะตัดสิน (มือถือตกบนแท)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "ยื่นข้อตกลงลับแบบใจถึงใจ (มือถือตกบนแท)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์",
+            "backdrop": "backdrop.rainy-bus-stop",
+            "lines": [
+              {
+                "say": "ทุกคำพูดและทุกการกระทำที่ผ่านมาเริ่มส่งผลกลับมาพร้อมกันในฉากนี้"
+              },
+              {
+                "who": "may",
+                "say": "เราเดินมาไกลเกินกว่าจะยอมแพ้ตรงนี้แล้ว! ปิดเกมให้สวยเลย!"
+              },
+              {
+                "who": "may",
+                "say": "ดีมาก… งั้นมาดูกันว่าใครจะยืนหยัดเป็นคนสุดท้าย!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "เปิดฉากโต้กลับเต็มกำลังเพื่อปิดเส้นทางจริง (มือถือตกบนแท)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "พลิกสถานการณ์ด้วยมุกหรือไหวพริบสุดคาดคิด (มือถือตกบนแท)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง",
+            "backdrop": "backdrop.convenience-store-2am",
+            "lines": [
+              {
+                "say": "แสงไฟและเสียงหัวใจเต้นสอดประสานกันในวินาทีตัดสินชะตาของ \"มือถือตกบนแท็กซี่ตี 2: ข้อความจากเจ้าของที่ยังไม่ถึงบ้าน\""
+              },
+              {
+                "who": "may",
+                "say": "คำตอบสุดท้ายของคุณจะตัดสินทั้งความสัมพันธ์และตอนจบทั้งหมด"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "ก้าวไปข้างหน้าอย่างมั่นใจและตัดสินชะตาเรื่องนี้ (มือถือตกบนแท)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "เลือกเส้นทางลับที่ซ่อนอยู่เบื้องหลังเหตุการณ์ทั้งหมด (มือถือตกบนแท)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "เสียงสะท้อนหลังจุดเปลี่ยน",
+            "backdrop": "backdrop.khaosan-night",
+            "lines": [
+              {
+                "say": "ฝุ่นควันจางลงแล้ว ความจริงถูกวางลงบนโต๊ะตรงหน้าทุกคนอย่างชัดเจน"
+              },
+              {
+                "who": "may",
+                "say": "จบสวยหรือไม่สวย อยู่ที่ประโยคสุดท้ายที่คุณจะพูดตอนนี้แหละ!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เสียงสะท้อนหลังจุดเปลี่ยน — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "สรุปบทจบอย่างตราตรึงใจ (มือถือตกบนแท)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "ทิ้งท้ายด้วยรอยยิ้มที่ไม่มีใครลืมลง (มือถือตกบนแท)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "จุดหักมุมกลางทาง: ความลับของเมย์ (แชต SOS ตี 2)",
+            "backdrop": "backdrop.rainy-bus-stop",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"มือถือตกบนแท็กซี่ตี 2: ข้อความจากเจ้าของที่ยังไม่ถึงบ้าน\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "may",
+                "say": "ใครเก็บเครื่องนี้ได้ช่วยตอบหน่อย! รถคันนั้นยังวนหาฉันอยู่เลย!"
+              },
+              {
+                "who": "may",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง แรงบันดาลใจ Sara Is Missing × Lifeline: คุ้ยแชต/โน้ตลับ ถอด PIN Clou"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของเมย์ (แชต SOS ตี 2) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "s3-rescue",
+                  "id": "opt-7-1",
+                  "label": "ท้าชนกับเมย์ (แชต SOS ตี 2)ด้วยข้อมูลที่เก็บได้ตรงๆ (มือถือตกบนแท) #1"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "s3-rescue",
+                  "id": "opt-7-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (มือถือตกบนแท) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-rescue",
             "name": "หน้าเซเว่นตี 2 ครึ่ง: นัดคืนเครื่องและส่งตำรวจ",
             "backdrop": "backdrop.convenience-store-2am",
@@ -931,6 +1696,47 @@
                   "next": "finish"
                 }
               }
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "story-phone",
+            "name": "มือถือประจำภารกิจ",
+            "asset": "prop.phone",
+            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+            "as": "phone",
+            "phone": {
+              "owner": "เมย์ (แชต SOS ตี 2)",
+              "chats": [
+                {
+                  "with": "เมย์ (แชต SOS ตี 2)",
+                  "messages": [
+                    {
+                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"เบาะหลังแท็กซี่ตี 2: แชต SOS เด้งรัว!\" — เช็กเบาะแสก่อนตอบนะ!",
+                      "at": "23:41"
+                    },
+                    {
+                      "text": "จุดอ่อนของเมย์ (แชต SOS ตี 2)คือ: นักศึกษาที่ทำมือถือหลักตกไว้บนแท็กซี่และกำลังส่งข้อความขอความช่วยเหลือจากมือถือสำรอง",
+                      "at": "23:42"
+                    }
+                  ]
+                }
+              ],
+              "photos": [],
+              "calls": [
+                {
+                  "with": "เมย์ (แชต SOS ตี 2)",
+                  "at": "23:39",
+                  "kind": "missed"
+                }
+              ],
+              "notes": [
+                {
+                  "title": "บันทึกเตือนความจำ",
+                  "text": "เป้าหมายจริง: แรงบันดาลใจ Sara Is Missing × Lifeline: คุ้ยแชต/โน้ตลับ ถอด PIN Cloud แล้วพาเธอรอดคืนนี้!"
+                }
+              ]
             }
           }
         ],
@@ -1003,6 +1809,17 @@
             "keepsake": {
               "asset": "prop.cctv-monitor",
               "name": "ภาพวงจรปิดหน้าเซเว่น"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "ฉากจบลับ: มือถือตกบนแท็กซี่ตี 2:",
+            "text": "คุณใช้เบาะแสและเครื่องมือในด่านเปิดโปงความลับที่แท้จริงของเมย์ (แชต SOS ตี 2)จนทุกคนในฉากอึ้งไปทั้งห้อง — กลายเป็นตำนานบทใหม่ที่เล่าขานกันไม่จบ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],
@@ -1213,6 +2030,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "Mid-Story Twist: May (2 AM SOS)'s Hidden Angle",
+            "backdrop": "backdrop.rainy-bus-stop",
+            "lines": [
+              {
+                "say": "The stakes inside \"Found Phone in a 2 AM Taxi: SOS from the Owner\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "may",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "may",
+                "say": "Watch closely — the real crack lies right in Sara Is Missing × Lifeline: Dig through chats & notes, crack the Clo."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: May (2 AM SOS)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "Confront May (2 AM SOS) straight on with what you discovered (Found Phone)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "Check your in-world device clues before firing back (Found Phone)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "Second Wave Pressure: Clock Running Out",
+            "backdrop": "backdrop.convenience-store-2am",
+            "lines": [
+              {
+                "say": "Every second tightens the room while every gaze locks onto your next move."
+              },
+              {
+                "who": "may",
+                "say": "Slip up here and everything we built from scene one collapses!"
+              },
+              {
+                "who": "may",
+                "say": "One heartbeat left — retreat now, or push all in?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Second Wave Pressure: Clock Running Out — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "Escalate with a bold move nobody expects (Found Phone)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "Coordinate a clever feint with May (2 AM SOS) (Found Phone)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "Behind the Curtain: The Missing Trace",
+            "backdrop": "backdrop.khaosan-night",
+            "lines": [
+              {
+                "say": "You uncover a detail tying every earlier beat together — none of this was an accident."
+              },
+              {
+                "who": "may",
+                "say": "...I didn't think you'd actually track it all the way here."
+              },
+              {
+                "say": "The balance shifts as you finally hold the upper hand."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Behind the Curtain: The Missing Trace — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "Hold your trump card for the decisive climax (Found Phone)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "Offer a daring secret pact face to face (Found Phone)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "Razor Edge Before the Climax",
+            "backdrop": "backdrop.rainy-bus-stop",
+            "lines": [
+              {
+                "say": "Every earlier choice echoes into this exact confrontation."
+              },
+              {
+                "who": "may",
+                "say": "We came way too far to fold now — finish this cleanly!"
+              },
+              {
+                "who": "may",
+                "say": "Fine then... let's see who stands last."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Razor Edge Before the Climax — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "Launch a full counterplay for the true breakthrough (Found Phone)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "Flip the whole room with sharp wit and nerve (Found Phone)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "Final Verdict: All Eyes on You",
+            "backdrop": "backdrop.convenience-store-2am",
+            "lines": [
+              {
+                "say": "Pulse and spotlight converge on the final turning point of \"Found Phone in a 2 AM Taxi: SOS from the Owner\"."
+              },
+              {
+                "who": "may",
+                "say": "Your last answer settles every debt and every ending."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final Verdict: All Eyes on You — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "Step forward decisively and claim your ending (Found Phone)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "Reach for the hidden route buried beneath the story (Found Phone)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "Afterglow of the Turning Point",
+            "backdrop": "backdrop.khaosan-night",
+            "lines": [
+              {
+                "say": "The dust settles and every card sits face-up between you."
+              },
+              {
+                "who": "may",
+                "say": "How this goes down in history comes down to your final line!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Afterglow of the Turning Point — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "Close the arc on an unforgettable note (Found Phone)"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "Leave them with a smirk nobody forgets (Found Phone)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "Mid-Story Twist: May (2 AM SOS)'s Hidden Angle",
+            "backdrop": "backdrop.rainy-bus-stop",
+            "lines": [
+              {
+                "say": "The stakes inside \"Found Phone in a 2 AM Taxi: SOS from the Owner\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "may",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "may",
+                "say": "Watch closely — the real crack lies right in Sara Is Missing × Lifeline: Dig through chats & notes, crack the Clo."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: May (2 AM SOS)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "safety": 1
+                  },
+                  "next": "s3-rescue",
+                  "id": "opt-7-1",
+                  "label": "Confront May (2 AM SOS) straight on with what you discovered (Found Phone) #1"
+                },
+                {
+                  "change": {
+                    "safety": 0
+                  },
+                  "next": "s3-rescue",
+                  "id": "opt-7-2",
+                  "label": "Check your in-world device clues before firing back (Found Phone) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-rescue",
             "name": "2:30 AM Bright Storefront: Safe Handoff",
             "backdrop": "backdrop.convenience-store-2am",
@@ -1265,6 +2353,47 @@
                   "next": "finish"
                 }
               }
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "story-phone",
+            "name": "Mission Phone",
+            "asset": "prop.phone",
+            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+            "as": "phone",
+            "phone": {
+              "owner": "May (2 AM SOS)",
+              "chats": [
+                {
+                  "with": "May (2 AM SOS)",
+                  "messages": [
+                    {
+                      "text": "Don't trust what you first see at \"2 AM Taxi Backseat: Rapid SOS Texts!\" — check the clue first!",
+                      "at": "23:41"
+                    },
+                    {
+                      "text": "Key leverage on May (2 AM SOS): College student texting urgently from a spare burner while hiding in a rainy alley.",
+                      "at": "23:42"
+                    }
+                  ]
+                }
+              ],
+              "photos": [],
+              "calls": [
+                {
+                  "with": "May (2 AM SOS)",
+                  "at": "23:39",
+                  "kind": "missed"
+                }
+              ],
+              "notes": [
+                {
+                  "title": "Field Note",
+                  "text": "Real objective: Sara Is Missing × Lifeline: Dig through chats & notes, crack the Cloud PIN, and guide her to safety!"
+                }
+              ]
             }
           }
         ],
@@ -1338,6 +2467,17 @@
               "asset": "prop.cctv-monitor",
               "name": "Corner CCTV Clip"
             }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "Secret Twist: Found Phone in a 2 AM",
+            "text": "You combined every in-world tool and clue to reveal the true twist behind May (2 AM SOS), turning the finale into an unforgettable legend.",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
+            }
           }
         ],
         "words": {
@@ -1358,7 +2498,7 @@
     "number": 31,
     "category": "solo-deep",
     "difficulty": 4,
-    "minutes": 9,
+    "minutes": 14,
     "boxStyle": "comic-bubble",
     "actorKind": "living-portrait",
     "challengeKind": "ask",
@@ -1569,6 +2709,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "จุดหักมุมกลางทาง: ความลับของคิม (แรงก์ F ผู้ตื่นรู้)",
+            "backdrop": "backdrop.uw-pixel-dungeon",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"เว็บตูน: พนักงานแรงก์ F กับหน้าต่างระบบที่เห็นคนเดียว\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "jin",
+                "say": "หน้าต่างสีฟ้านี่... มีแค่ฉันที่มองเห็นงั้นเหรอ?"
+              },
+              {
+                "who": "guild",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของคิม (แรงก์ F ผู้ตื่นรู้) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "ท้าชนกับคิม (แรงก์ F ผู้ตื่นรู้)ด้วยข้อมูลที่เก็บได้ตรงๆ (เว็บตูน: พนั)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (เว็บตูน: พนั)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "นาฬิกากำลังเดินเร็วขึ้น สายตาทุกคู่เริ่มหันมาจับจ้องความเคลื่อนไหวของคุณแบบไม่กะพริบ"
+              },
+              {
+                "who": "guild",
+                "say": "ถ้าพลาดจังหวะนี้ ทุกอย่างที่เรารักษาไว้ตั้งแต่ต้นเรื่องจะพลิกกลับหมดเลยนะ!"
+              },
+              {
+                "who": "jin",
+                "say": "ฉันให้เวลาตัดสินใจแค่เสี้ยววินาที — จะถอยตอนนี้ หรือลุยต่อให้สุด?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "ยกระดับแผนให้เหนือความคาดหมายทั้งฉาก (เว็บตูน: พนั)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "ดึงหัวหน้ากิลด์แรงก์ Sมาสลับจังหวะหลอกอีกฝ่าย (เว็บตูน: พนั)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น",
+            "backdrop": "backdrop.uw-cyber-alley",
+            "lines": [
+              {
+                "say": "คุณพบร่องรอยสำคัญที่เชื่อมโยงทุกเหตุการณ์ก่อนหน้าเข้าด้วยกันอย่างลงตัว ไม่ใช่แค่เรื่องบังเอิญอีกต่อไป"
+              },
+              {
+                "who": "jin",
+                "say": "…ไม่คิดเลยว่าคุณจะตามมาเจอถึงตรงนี้ได้จริงๆ"
+              },
+              {
+                "say": "บรรยากาศเปลี่ยนเป็นตึงเครียดแต่เต็มไปด้วยพลัง เมื่อคุณเริ่มถือไพ่เหนือกว่า"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "เก็บไพ่ตายไว้ปล่อยกลางจังหวะตัดสิน (เว็บตูน: พนั)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "ยื่นข้อตกลงลับแบบใจถึงใจ (เว็บตูน: พนั)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์",
+            "backdrop": "backdrop.uw-pixel-dungeon",
+            "lines": [
+              {
+                "say": "ทุกคำพูดและทุกการกระทำที่ผ่านมาเริ่มส่งผลกลับมาพร้อมกันในฉากนี้"
+              },
+              {
+                "who": "guild",
+                "say": "เราเดินมาไกลเกินกว่าจะยอมแพ้ตรงนี้แล้ว! ปิดเกมให้สวยเลย!"
+              },
+              {
+                "who": "jin",
+                "say": "ดีมาก… งั้นมาดูกันว่าใครจะยืนหยัดเป็นคนสุดท้าย!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "เปิดฉากโต้กลับเต็มกำลังเพื่อปิดเส้นทางจริง (เว็บตูน: พนั)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "พลิกสถานการณ์ด้วยมุกหรือไหวพริบสุดคาดคิด (เว็บตูน: พนั)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "แสงไฟและเสียงหัวใจเต้นสอดประสานกันในวินาทีตัดสินชะตาของ \"เว็บตูน: พนักงานแรงก์ F กับหน้าต่างระบบที่เห็นคนเดียว\""
+              },
+              {
+                "who": "jin",
+                "say": "คำตอบสุดท้ายของคุณจะตัดสินทั้งความสัมพันธ์และตอนจบทั้งหมด"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "ก้าวไปข้างหน้าอย่างมั่นใจและตัดสินชะตาเรื่องนี้ (เว็บตูน: พนั)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "เลือกเส้นทางลับที่ซ่อนอยู่เบื้องหลังเหตุการณ์ทั้งหมด (เว็บตูน: พนั)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "เสียงสะท้อนหลังจุดเปลี่ยน",
+            "backdrop": "backdrop.uw-cyber-alley",
+            "lines": [
+              {
+                "say": "ฝุ่นควันจางลงแล้ว ความจริงถูกวางลงบนโต๊ะตรงหน้าทุกคนอย่างชัดเจน"
+              },
+              {
+                "who": "guild",
+                "say": "จบสวยหรือไม่สวย อยู่ที่ประโยคสุดท้ายที่คุณจะพูดตอนนี้แหละ!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เสียงสะท้อนหลังจุดเปลี่ยน — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "สรุปบทจบอย่างตราตรึงใจ (เว็บตูน: พนั)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "ทิ้งท้ายด้วยรอยยิ้มที่ไม่มีใครลืมลง (เว็บตูน: พนั)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "จุดหักมุมกลางทาง: ความลับของคิม (แรงก์ F ผู้ตื่นรู้)",
+            "backdrop": "backdrop.uw-pixel-dungeon",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"เว็บตูน: พนักงานแรงก์ F กับหน้าต่างระบบที่เห็นคนเดียว\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "jin",
+                "say": "หน้าต่างสีฟ้านี่... มีแค่ฉันที่มองเห็นงั้นเหรอ?"
+              },
+              {
+                "who": "guild",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของคิม (แรงก์ F ผู้ตื่นรู้) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "s3-return",
+                  "id": "opt-7-1",
+                  "label": "ท้าชนกับคิม (แรงก์ F ผู้ตื่นรู้)ด้วยข้อมูลที่เก็บได้ตรงๆ (เว็บตูน: พนั) #1"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "s3-return",
+                  "id": "opt-7-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (เว็บตูน: พนั) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-return",
             "name": "ตอนที่ 3: เดินออกจากเกตต่อหน้าหัวหน้ากิลด์ที่ช็อกตาค้าง!",
             "backdrop": "backdrop.uw-cyber-server-core",
@@ -1615,6 +3026,28 @@
                   "id": "wt-opt-monarch",
                   "label": "เรียกเงาอัศวินแดงออกมาข่มจนทั้งกิลด์คุกเข่าทันที!",
                   "tone": "risky"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "เทอร์มินัลวิเคราะห์สด",
+            "asset": "prop.phone",
+            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+            "device": {
+              "kind": "terminal",
+              "title": "ล็อกระบบ · เว็บตูน: พนักงานแรงก์ F กับ",
+              "files": [
+                {
+                  "name": "บันทึกภารกิจ",
+                  "body": "เป้าหมาย: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว้ในเกตสีแดง หน้าต่าง [SYSTEM] ก็เด้งขึ้น! | เบาะแสสำคัญ: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว้ในเกตสีแดง หน้าต่าง [SYSTEM] ก็เด้งขึ้น!"
+                },
+                {
+                  "name": "คำใบ้ลับ",
+                  "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ท"
                 }
               ]
             }
@@ -1689,6 +3122,17 @@
             "keepsake": {
               "asset": "prop.dumbbell",
               "name": "ดัมเบลเควสต์ประจำวัน"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "ฉากจบลับ: เว็บตูน: พนักงานแรงก์",
+            "text": "คุณใช้เบาะแสและเครื่องมือในด่านเปิดโปงความลับที่แท้จริงของคิม (แรงก์ F ผู้ตื่นรู้)จนทุกคนในฉากอึ้งไปทั้งห้อง — กลายเป็นตำนานบทใหม่ที่เล่าขานกันไม่จบ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],
@@ -1897,6 +3341,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "Mid-Story Twist: Kim (Awakened Rank-F)'s Hidden Angle",
+            "backdrop": "backdrop.uw-pixel-dungeon",
+            "lines": [
+              {
+                "say": "The stakes inside \"Webtoon: Rank-F Clerk & the Secret System Window\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "jin",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "guild",
+                "say": "Watch closely — the real crack lies right in Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYS."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Kim (Awakened Rank-F)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "Confront Kim (Awakened Rank-F) straight on with what you discovered (Webtoon: Ran)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "Check your in-world device clues before firing back (Webtoon: Ran)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "Second Wave Pressure: Clock Running Out",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "Every second tightens the room while every gaze locks onto your next move."
+              },
+              {
+                "who": "guild",
+                "say": "Slip up here and everything we built from scene one collapses!"
+              },
+              {
+                "who": "jin",
+                "say": "One heartbeat left — retreat now, or push all in?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Second Wave Pressure: Clock Running Out — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "Escalate with a bold move nobody expects (Webtoon: Ran)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "Coordinate a clever feint with S-Rank Guild Master (Webtoon: Ran)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "Behind the Curtain: The Missing Trace",
+            "backdrop": "backdrop.uw-cyber-alley",
+            "lines": [
+              {
+                "say": "You uncover a detail tying every earlier beat together — none of this was an accident."
+              },
+              {
+                "who": "jin",
+                "say": "...I didn't think you'd actually track it all the way here."
+              },
+              {
+                "say": "The balance shifts as you finally hold the upper hand."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Behind the Curtain: The Missing Trace — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "Hold your trump card for the decisive climax (Webtoon: Ran)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "Offer a daring secret pact face to face (Webtoon: Ran)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "Razor Edge Before the Climax",
+            "backdrop": "backdrop.uw-pixel-dungeon",
+            "lines": [
+              {
+                "say": "Every earlier choice echoes into this exact confrontation."
+              },
+              {
+                "who": "guild",
+                "say": "We came way too far to fold now — finish this cleanly!"
+              },
+              {
+                "who": "jin",
+                "say": "Fine then... let's see who stands last."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Razor Edge Before the Climax — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "Launch a full counterplay for the true breakthrough (Webtoon: Ran)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "Flip the whole room with sharp wit and nerve (Webtoon: Ran)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "Final Verdict: All Eyes on You",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "Pulse and spotlight converge on the final turning point of \"Webtoon: Rank-F Clerk & the Secret System Window\"."
+              },
+              {
+                "who": "jin",
+                "say": "Your last answer settles every debt and every ending."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final Verdict: All Eyes on You — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "Step forward decisively and claim your ending (Webtoon: Ran)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "Reach for the hidden route buried beneath the story (Webtoon: Ran)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "Afterglow of the Turning Point",
+            "backdrop": "backdrop.uw-cyber-alley",
+            "lines": [
+              {
+                "say": "The dust settles and every card sits face-up between you."
+              },
+              {
+                "who": "guild",
+                "say": "How this goes down in history comes down to your final line!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Afterglow of the Turning Point — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "Close the arc on an unforgettable note (Webtoon: Ran)"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "Leave them with a smirk nobody forgets (Webtoon: Ran)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "Mid-Story Twist: Kim (Awakened Rank-F)'s Hidden Angle",
+            "backdrop": "backdrop.uw-pixel-dungeon",
+            "lines": [
+              {
+                "say": "The stakes inside \"Webtoon: Rank-F Clerk & the Secret System Window\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "jin",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "guild",
+                "say": "Watch closely — the real crack lies right in Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYS."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Kim (Awakened Rank-F)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "level": 1
+                  },
+                  "next": "s3-return",
+                  "id": "opt-7-1",
+                  "label": "Confront Kim (Awakened Rank-F) straight on with what you discovered (Webtoon: Ran) #1"
+                },
+                {
+                  "change": {
+                    "level": 0
+                  },
+                  "next": "s3-return",
+                  "id": "opt-7-2",
+                  "label": "Check your in-world device clues before firing back (Webtoon: Ran) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-return",
             "name": "Ep. 3: Stepping Out Before the Shocked Guild!",
             "backdrop": "backdrop.uw-cyber-server-core",
@@ -1943,6 +3658,28 @@
                   "id": "wt-opt-monarch",
                   "label": "Summon the Crimson Knight’s shadow until the whole guild kneels!",
                   "tone": "risky"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "Field Diagnostic Terminal",
+            "asset": "prop.phone",
+            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+            "device": {
+              "kind": "terminal",
+              "title": "SYS LOG · Webtoon: Rank-F Clerk & the",
+              "files": [
+                {
+                  "name": "mission.log",
+                  "body": "Objective: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYSTEM] window opens only for you! | Key intel: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYSTEM] window opens only for you!"
+                },
+                {
+                  "name": "hint.txt",
+                  "body": "Watch keywords: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glow"
                 }
               ]
             }
@@ -2018,6 +3755,17 @@
               "asset": "prop.dumbbell",
               "name": "Daily Quest Dumbbell"
             }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "Secret Twist: Webtoon: Rank-F Clerk",
+            "text": "You combined every in-world tool and clue to reveal the true twist behind Kim (Awakened Rank-F), turning the finale into an unforgettable legend.",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
+            }
           }
         ],
         "words": {
@@ -2038,7 +3786,7 @@
     "number": 32,
     "category": "solo-deep",
     "difficulty": 3,
-    "minutes": 7,
+    "minutes": 14,
     "boxStyle": "comic-bubble",
     "actorKind": "portrait",
     "challengeKind": "ask",
@@ -2250,6 +3998,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "จุดหักมุมกลางทาง: ความลับของป้าพร นิติคอนโด",
+            "backdrop": "backdrop.rainy-dorm-corridor",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"เว็บตูนหลอนปนฮา: เพื่อนบ้านห้อง 1309 ไม่เคยเดินลงลิฟต์\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "landlady",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "ghost",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง ลิฟต์จอดชั้น 13 เองตอนตีหนึ่ง แถมกล่องพัสดุห้อง 1309 มาวางหน้าห้องคุ"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของป้าพร นิติคอนโด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "ท้าชนกับป้าพร นิติคอนโดด้วยข้อมูลที่เก็บได้ตรงๆ (เว็บตูนหลอนป)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (เว็บตูนหลอนป)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด",
+            "backdrop": "backdrop.stairwell-night",
+            "lines": [
+              {
+                "say": "นาฬิกากำลังเดินเร็วขึ้น สายตาทุกคู่เริ่มหันมาจับจ้องความเคลื่อนไหวของคุณแบบไม่กะพริบ"
+              },
+              {
+                "who": "ghost",
+                "say": "ถ้าพลาดจังหวะนี้ ทุกอย่างที่เรารักษาไว้ตั้งแต่ต้นเรื่องจะพลิกกลับหมดเลยนะ!"
+              },
+              {
+                "who": "landlady",
+                "say": "ฉันให้เวลาตัดสินใจแค่เสี้ยววินาที — จะถอยตอนนี้ หรือลุยต่อให้สุด?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "ยกระดับแผนให้เหนือความคาดหมายทั้งฉาก (เว็บตูนหลอนป)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "ดึงคุณนิรนามห้อง 1309มาสลับจังหวะหลอกอีกฝ่าย (เว็บตูนหลอนป)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น",
+            "backdrop": "backdrop.condo-elevator-lobby",
+            "lines": [
+              {
+                "say": "คุณพบร่องรอยสำคัญที่เชื่อมโยงทุกเหตุการณ์ก่อนหน้าเข้าด้วยกันอย่างลงตัว ไม่ใช่แค่เรื่องบังเอิญอีกต่อไป"
+              },
+              {
+                "who": "landlady",
+                "say": "…ไม่คิดเลยว่าคุณจะตามมาเจอถึงตรงนี้ได้จริงๆ"
+              },
+              {
+                "say": "บรรยากาศเปลี่ยนเป็นตึงเครียดแต่เต็มไปด้วยพลัง เมื่อคุณเริ่มถือไพ่เหนือกว่า"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "เก็บไพ่ตายไว้ปล่อยกลางจังหวะตัดสิน (เว็บตูนหลอนป)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "ยื่นข้อตกลงลับแบบใจถึงใจ (เว็บตูนหลอนป)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์",
+            "backdrop": "backdrop.rainy-dorm-corridor",
+            "lines": [
+              {
+                "say": "ทุกคำพูดและทุกการกระทำที่ผ่านมาเริ่มส่งผลกลับมาพร้อมกันในฉากนี้"
+              },
+              {
+                "who": "ghost",
+                "say": "เราเดินมาไกลเกินกว่าจะยอมแพ้ตรงนี้แล้ว! ปิดเกมให้สวยเลย!"
+              },
+              {
+                "who": "landlady",
+                "say": "ดีมาก… งั้นมาดูกันว่าใครจะยืนหยัดเป็นคนสุดท้าย!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "เปิดฉากโต้กลับเต็มกำลังเพื่อปิดเส้นทางจริง (เว็บตูนหลอนป)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "พลิกสถานการณ์ด้วยมุกหรือไหวพริบสุดคาดคิด (เว็บตูนหลอนป)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง",
+            "backdrop": "backdrop.stairwell-night",
+            "lines": [
+              {
+                "say": "แสงไฟและเสียงหัวใจเต้นสอดประสานกันในวินาทีตัดสินชะตาของ \"เว็บตูนหลอนปนฮา: เพื่อนบ้านห้อง 1309 ไม่เคยเดินลงลิฟต์\""
+              },
+              {
+                "who": "landlady",
+                "say": "คำตอบสุดท้ายของคุณจะตัดสินทั้งความสัมพันธ์และตอนจบทั้งหมด"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "ก้าวไปข้างหน้าอย่างมั่นใจและตัดสินชะตาเรื่องนี้ (เว็บตูนหลอนป)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "เลือกเส้นทางลับที่ซ่อนอยู่เบื้องหลังเหตุการณ์ทั้งหมด (เว็บตูนหลอนป)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "เสียงสะท้อนหลังจุดเปลี่ยน",
+            "backdrop": "backdrop.condo-elevator-lobby",
+            "lines": [
+              {
+                "say": "ฝุ่นควันจางลงแล้ว ความจริงถูกวางลงบนโต๊ะตรงหน้าทุกคนอย่างชัดเจน"
+              },
+              {
+                "who": "ghost",
+                "say": "จบสวยหรือไม่สวย อยู่ที่ประโยคสุดท้ายที่คุณจะพูดตอนนี้แหละ!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เสียงสะท้อนหลังจุดเปลี่ยน — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "สรุปบทจบอย่างตราตรึงใจ (เว็บตูนหลอนป)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "ทิ้งท้ายด้วยรอยยิ้มที่ไม่มีใครลืมลง (เว็บตูนหลอนป)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "จุดหักมุมกลางทาง: ความลับของป้าพร นิติคอนโด",
+            "backdrop": "backdrop.rainy-dorm-corridor",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"เว็บตูนหลอนปนฮา: เพื่อนบ้านห้อง 1309 ไม่เคยเดินลงลิฟต์\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "landlady",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "ghost",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง ลิฟต์จอดชั้น 13 เองตอนตีหนึ่ง แถมกล่องพัสดุห้อง 1309 มาวางหน้าห้องคุ"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของป้าพร นิติคอนโด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "s3-reveal",
+                  "id": "opt-7-1",
+                  "label": "ท้าชนกับป้าพร นิติคอนโดด้วยข้อมูลที่เก็บได้ตรงๆ (เว็บตูนหลอนป) #1"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "s3-reveal",
+                  "id": "opt-7-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (เว็บตูนหลอนป) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-reveal",
             "name": "บันไดหนีไฟ: บทสรุปเพื่อนบ้านชั้น 13",
             "backdrop": "backdrop.stairwell-night",
@@ -2282,6 +4301,24 @@
                   "id": "c13-opt-prank",
                   "label": "ร่วมมือแกล้งทำเสียงหลอนให้ป้าพรนิติตกใจเล่นแก้เผ็ด!",
                   "tone": "sneaky"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "case-dossier",
+            "name": "แฟ้มหลักฐานคดี",
+            "asset": "prop.phone",
+            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+            "device": {
+              "kind": "dossier",
+              "title": "แฟ้มลับ · เว็บตูนหลอนปนฮา: เพื่อนบ้านห",
+              "pages": [
+                {
+                  "heading": "สรุปผู้ต้องสงสัย",
+                  "body": "ผู้เกี่ยวข้องหลัก: ป้าพร นิติคอนโด — ลิฟต์จอดชั้น 13 เองตอนตีหนึ่ง แถมกล่องพัสดุห้อง 1309 มาวางหน้าห้องคุณทุกคืน!"
                 }
               ]
             }
@@ -2357,6 +4394,17 @@
             "keepsake": {
               "asset": "prop.amulet",
               "name": "พระเครื่องกันนักวาด"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "ฉากจบลับ: เว็บตูนหลอนปนฮา: เพื่อ",
+            "text": "คุณใช้เบาะแสและเครื่องมือในด่านเปิดโปงความลับที่แท้จริงของป้าพร นิติคอนโดจนทุกคนในฉากอึ้งไปทั้งห้อง — กลายเป็นตำนานบทใหม่ที่เล่าขานกันไม่จบ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],
@@ -2567,6 +4615,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "Mid-Story Twist: Auntie Porn (Manager)'s Hidden Angle",
+            "backdrop": "backdrop.rainy-dorm-corridor",
+            "lines": [
+              {
+                "say": "The stakes inside \"Webtoon Horror-Comedy: Room 1309 Never Takes the Elevator\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "landlady",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "ghost",
+                "say": "Watch closely — the real crack lies right in The elevator stops on Floor 13 by itself at 1 AM—and Room 1309 parce."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Auntie Porn (Manager)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "Confront Auntie Porn (Manager) straight on with what you discovered (Webtoon Horr)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "Check your in-world device clues before firing back (Webtoon Horr)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "Second Wave Pressure: Clock Running Out",
+            "backdrop": "backdrop.stairwell-night",
+            "lines": [
+              {
+                "say": "Every second tightens the room while every gaze locks onto your next move."
+              },
+              {
+                "who": "ghost",
+                "say": "Slip up here and everything we built from scene one collapses!"
+              },
+              {
+                "who": "landlady",
+                "say": "One heartbeat left — retreat now, or push all in?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Second Wave Pressure: Clock Running Out — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "Escalate with a bold move nobody expects (Webtoon Horr)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "Coordinate a clever feint with Room 1309 Resident (Webtoon Horr)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "Behind the Curtain: The Missing Trace",
+            "backdrop": "backdrop.condo-elevator-lobby",
+            "lines": [
+              {
+                "say": "You uncover a detail tying every earlier beat together — none of this was an accident."
+              },
+              {
+                "who": "landlady",
+                "say": "...I didn't think you'd actually track it all the way here."
+              },
+              {
+                "say": "The balance shifts as you finally hold the upper hand."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Behind the Curtain: The Missing Trace — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "Hold your trump card for the decisive climax (Webtoon Horr)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "Offer a daring secret pact face to face (Webtoon Horr)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "Razor Edge Before the Climax",
+            "backdrop": "backdrop.rainy-dorm-corridor",
+            "lines": [
+              {
+                "say": "Every earlier choice echoes into this exact confrontation."
+              },
+              {
+                "who": "ghost",
+                "say": "We came way too far to fold now — finish this cleanly!"
+              },
+              {
+                "who": "landlady",
+                "say": "Fine then... let's see who stands last."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Razor Edge Before the Climax — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "Launch a full counterplay for the true breakthrough (Webtoon Horr)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "Flip the whole room with sharp wit and nerve (Webtoon Horr)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "Final Verdict: All Eyes on You",
+            "backdrop": "backdrop.stairwell-night",
+            "lines": [
+              {
+                "say": "Pulse and spotlight converge on the final turning point of \"Webtoon Horror-Comedy: Room 1309 Never Takes the Elevator\"."
+              },
+              {
+                "who": "landlady",
+                "say": "Your last answer settles every debt and every ending."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final Verdict: All Eyes on You — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "Step forward decisively and claim your ending (Webtoon Horr)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "Reach for the hidden route buried beneath the story (Webtoon Horr)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "Afterglow of the Turning Point",
+            "backdrop": "backdrop.condo-elevator-lobby",
+            "lines": [
+              {
+                "say": "The dust settles and every card sits face-up between you."
+              },
+              {
+                "who": "ghost",
+                "say": "How this goes down in history comes down to your final line!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Afterglow of the Turning Point — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "Close the arc on an unforgettable note (Webtoon Horr)"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "Leave them with a smirk nobody forgets (Webtoon Horr)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "Mid-Story Twist: Auntie Porn (Manager)'s Hidden Angle",
+            "backdrop": "backdrop.rainy-dorm-corridor",
+            "lines": [
+              {
+                "say": "The stakes inside \"Webtoon Horror-Comedy: Room 1309 Never Takes the Elevator\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "landlady",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "ghost",
+                "say": "Watch closely — the real crack lies right in The elevator stops on Floor 13 by itself at 1 AM—and Room 1309 parce."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Auntie Porn (Manager)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "courage": 1
+                  },
+                  "next": "s3-reveal",
+                  "id": "opt-7-1",
+                  "label": "Confront Auntie Porn (Manager) straight on with what you discovered (Webtoon Horr) #1"
+                },
+                {
+                  "change": {
+                    "courage": 0
+                  },
+                  "next": "s3-reveal",
+                  "id": "opt-7-2",
+                  "label": "Check your in-world device clues before firing back (Webtoon Horr) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-reveal",
             "name": "Floor 13 Landing: Neighbor’s Offer",
             "backdrop": "backdrop.stairwell-night",
@@ -2599,6 +4918,24 @@
                   "id": "c13-opt-prank",
                   "label": "Team up to fake one spooky whisper to prank Auntie Porn back!",
                   "tone": "sneaky"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "case-dossier",
+            "name": "Case Evidence Dossier",
+            "asset": "prop.phone",
+            "note": "Read witness notes and contradictions buried in this case.",
+            "device": {
+              "kind": "dossier",
+              "title": "DOSSIER · Webtoon Horror-Comedy: Room",
+              "pages": [
+                {
+                  "heading": "Key Subject",
+                  "body": "Primary figure: Auntie Porn (Manager) — The elevator stops on Floor 13 by itself at 1 AM—and Room 1309 parcels pile outside your door!"
                 }
               ]
             }
@@ -2675,6 +5012,17 @@
               "asset": "prop.amulet",
               "name": "Anti-Artist Charm"
             }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "Secret Twist: Webtoon Horror-Comedy:",
+            "text": "You combined every in-world tool and clue to reveal the true twist behind Auntie Porn (Manager), turning the finale into an unforgettable legend.",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
+            }
           }
         ],
         "words": {
@@ -2695,7 +5043,7 @@
     "number": 33,
     "category": "solo-deep",
     "difficulty": 2,
-    "minutes": 6,
+    "minutes": 14,
     "boxStyle": "viral-shorts",
     "actorKind": "stickman-2d",
     "challengeKind": "ask",
@@ -2868,6 +5216,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "จุดหักมุมกลางทาง: ความลับของอาจารย์นิวตัน (สายทดลอง)",
+            "backdrop": "backdrop.flooded-street",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"แล็บฟิสิกส์: ยิงเสบียงข้ามแม่น้ำเจ้าพระยา\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "newton",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "newton",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บ"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของอาจารย์นิวตัน (สายทดลอง) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "ท้าชนกับอาจารย์นิวตัน (สายทดลอง)ด้วยข้อมูลที่เก็บได้ตรงๆ (แล็บฟิสิกส์:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (แล็บฟิสิกส์:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด",
+            "backdrop": "backdrop.rooftop-building-5",
+            "lines": [
+              {
+                "say": "นาฬิกากำลังเดินเร็วขึ้น สายตาทุกคู่เริ่มหันมาจับจ้องความเคลื่อนไหวของคุณแบบไม่กะพริบ"
+              },
+              {
+                "who": "newton",
+                "say": "ถ้าพลาดจังหวะนี้ ทุกอย่างที่เรารักษาไว้ตั้งแต่ต้นเรื่องจะพลิกกลับหมดเลยนะ!"
+              },
+              {
+                "who": "newton",
+                "say": "ฉันให้เวลาตัดสินใจแค่เสี้ยววินาที — จะถอยตอนนี้ หรือลุยต่อให้สุด?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "ยกระดับแผนให้เหนือความคาดหมายทั้งฉาก (แล็บฟิสิกส์:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "ดึงอาจารย์นิวตัน (สายทดลอง)มาสลับจังหวะหลอกอีกฝ่าย (แล็บฟิสิกส์:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น",
+            "backdrop": "backdrop.loy-krathong-river",
+            "lines": [
+              {
+                "say": "คุณพบร่องรอยสำคัญที่เชื่อมโยงทุกเหตุการณ์ก่อนหน้าเข้าด้วยกันอย่างลงตัว ไม่ใช่แค่เรื่องบังเอิญอีกต่อไป"
+              },
+              {
+                "who": "newton",
+                "say": "…ไม่คิดเลยว่าคุณจะตามมาเจอถึงตรงนี้ได้จริงๆ"
+              },
+              {
+                "say": "บรรยากาศเปลี่ยนเป็นตึงเครียดแต่เต็มไปด้วยพลัง เมื่อคุณเริ่มถือไพ่เหนือกว่า"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "เก็บไพ่ตายไว้ปล่อยกลางจังหวะตัดสิน (แล็บฟิสิกส์:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "ยื่นข้อตกลงลับแบบใจถึงใจ (แล็บฟิสิกส์:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์",
+            "backdrop": "backdrop.flooded-street",
+            "lines": [
+              {
+                "say": "ทุกคำพูดและทุกการกระทำที่ผ่านมาเริ่มส่งผลกลับมาพร้อมกันในฉากนี้"
+              },
+              {
+                "who": "newton",
+                "say": "เราเดินมาไกลเกินกว่าจะยอมแพ้ตรงนี้แล้ว! ปิดเกมให้สวยเลย!"
+              },
+              {
+                "who": "newton",
+                "say": "ดีมาก… งั้นมาดูกันว่าใครจะยืนหยัดเป็นคนสุดท้าย!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "เปิดฉากโต้กลับเต็มกำลังเพื่อปิดเส้นทางจริง (แล็บฟิสิกส์:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "พลิกสถานการณ์ด้วยมุกหรือไหวพริบสุดคาดคิด (แล็บฟิสิกส์:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง",
+            "backdrop": "backdrop.rooftop-building-5",
+            "lines": [
+              {
+                "say": "แสงไฟและเสียงหัวใจเต้นสอดประสานกันในวินาทีตัดสินชะตาของ \"แล็บฟิสิกส์: ยิงเสบียงข้ามแม่น้ำเจ้าพระยา\""
+              },
+              {
+                "who": "newton",
+                "say": "คำตอบสุดท้ายของคุณจะตัดสินทั้งความสัมพันธ์และตอนจบทั้งหมด"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "ก้าวไปข้างหน้าอย่างมั่นใจและตัดสินชะตาเรื่องนี้ (แล็บฟิสิกส์:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "เลือกเส้นทางลับที่ซ่อนอยู่เบื้องหลังเหตุการณ์ทั้งหมด (แล็บฟิสิกส์:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "เสียงสะท้อนหลังจุดเปลี่ยน",
+            "backdrop": "backdrop.loy-krathong-river",
+            "lines": [
+              {
+                "say": "ฝุ่นควันจางลงแล้ว ความจริงถูกวางลงบนโต๊ะตรงหน้าทุกคนอย่างชัดเจน"
+              },
+              {
+                "who": "newton",
+                "say": "จบสวยหรือไม่สวย อยู่ที่ประโยคสุดท้ายที่คุณจะพูดตอนนี้แหละ!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เสียงสะท้อนหลังจุดเปลี่ยน — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "สรุปบทจบอย่างตราตรึงใจ (แล็บฟิสิกส์:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "ทิ้งท้ายด้วยรอยยิ้มที่ไม่มีใครลืมลง (แล็บฟิสิกส์:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "จุดหักมุมกลางทาง: ความลับของอาจารย์นิวตัน (สายทดลอง)",
+            "backdrop": "backdrop.flooded-street",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"แล็บฟิสิกส์: ยิงเสบียงข้ามแม่น้ำเจ้าพระยา\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "newton",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "newton",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บ"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของอาจารย์นิวตัน (สายทดลอง) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "s3-wrap",
+                  "id": "opt-7-1",
+                  "label": "ท้าชนกับอาจารย์นิวตัน (สายทดลอง)ด้วยข้อมูลที่เก็บได้ตรงๆ (แล็บฟิสิกส์:) #1"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "s3-wrap",
+                  "id": "opt-7-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (แล็บฟิสิกส์:) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-wrap",
             "name": "ดาดฟ้าหอพัก: สรุปสูตรแบบเห็นภาพ",
             "backdrop": "backdrop.rooftop-building-5",
@@ -2900,6 +5519,28 @@
                   "id": "ph-opt-high",
                   "label": "ยิงขึ้นฟ้า 89° ให้ลมช่วยพัดกลับเข้าหาฝั่งเดิม",
                   "tone": "playful"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "เทอร์มินัลวิเคราะห์สด",
+            "asset": "prop.phone",
+            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+            "device": {
+              "kind": "terminal",
+              "title": "ล็อกระบบ · แล็บฟิสิกส์: ยิงเสบียงข้ามแ",
+              "files": [
+                {
+                  "name": "บันทึกภารกิจ",
+                  "body": "เป้าหมาย: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บนกราฟฟิสิกส์จริง (g = 9.81 m/s² + แรงลม)! | เบาะแสสำคัญ: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บนกราฟฟิสิกส์จริง (g = 9.81 m/s² + แรงลม)!"
+                },
+                {
+                  "name": "คำใบ้ลับ",
+                  "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็ว"
                 }
               ]
             }
@@ -2975,6 +5616,17 @@
             "keepsake": {
               "asset": "prop.calculator",
               "name": "เครื่องคิดเลขฟิสิกส์"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "ฉากจบลับ: แล็บฟิสิกส์: ยิงเสบียง",
+            "text": "คุณใช้เบาะแสและเครื่องมือในด่านเปิดโปงความลับที่แท้จริงของอาจารย์นิวตัน (สายทดลอง)จนทุกคนในฉากอึ้งไปทั้งห้อง — กลายเป็นตำนานบทใหม่ที่เล่าขานกันไม่จบ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],
@@ -3170,6 +5822,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "Mid-Story Twist: Prof. Newton (Lab Coach)'s Hidden Angle",
+            "backdrop": "backdrop.flooded-street",
+            "lines": [
+              {
+                "say": "The stakes inside \"Physics Lab: Chao Phraya Supply Cannon\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "newton",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "newton",
+                "say": "Watch closely — the real crack lies right in Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.8."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Prof. Newton (Lab Coach)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "Confront Prof. Newton (Lab Coach) straight on with what you discovered (Physics Lab:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "Check your in-world device clues before firing back (Physics Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "Second Wave Pressure: Clock Running Out",
+            "backdrop": "backdrop.rooftop-building-5",
+            "lines": [
+              {
+                "say": "Every second tightens the room while every gaze locks onto your next move."
+              },
+              {
+                "who": "newton",
+                "say": "Slip up here and everything we built from scene one collapses!"
+              },
+              {
+                "who": "newton",
+                "say": "One heartbeat left — retreat now, or push all in?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Second Wave Pressure: Clock Running Out — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "Escalate with a bold move nobody expects (Physics Lab:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "Coordinate a clever feint with Prof. Newton (Lab Coach) (Physics Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "Behind the Curtain: The Missing Trace",
+            "backdrop": "backdrop.loy-krathong-river",
+            "lines": [
+              {
+                "say": "You uncover a detail tying every earlier beat together — none of this was an accident."
+              },
+              {
+                "who": "newton",
+                "say": "...I didn't think you'd actually track it all the way here."
+              },
+              {
+                "say": "The balance shifts as you finally hold the upper hand."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Behind the Curtain: The Missing Trace — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "Hold your trump card for the decisive climax (Physics Lab:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "Offer a daring secret pact face to face (Physics Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "Razor Edge Before the Climax",
+            "backdrop": "backdrop.flooded-street",
+            "lines": [
+              {
+                "say": "Every earlier choice echoes into this exact confrontation."
+              },
+              {
+                "who": "newton",
+                "say": "We came way too far to fold now — finish this cleanly!"
+              },
+              {
+                "who": "newton",
+                "say": "Fine then... let's see who stands last."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Razor Edge Before the Climax — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "Launch a full counterplay for the true breakthrough (Physics Lab:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "Flip the whole room with sharp wit and nerve (Physics Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "Final Verdict: All Eyes on You",
+            "backdrop": "backdrop.rooftop-building-5",
+            "lines": [
+              {
+                "say": "Pulse and spotlight converge on the final turning point of \"Physics Lab: Chao Phraya Supply Cannon\"."
+              },
+              {
+                "who": "newton",
+                "say": "Your last answer settles every debt and every ending."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final Verdict: All Eyes on You — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "Step forward decisively and claim your ending (Physics Lab:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "Reach for the hidden route buried beneath the story (Physics Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "Afterglow of the Turning Point",
+            "backdrop": "backdrop.loy-krathong-river",
+            "lines": [
+              {
+                "say": "The dust settles and every card sits face-up between you."
+              },
+              {
+                "who": "newton",
+                "say": "How this goes down in history comes down to your final line!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Afterglow of the Turning Point — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "Close the arc on an unforgettable note (Physics Lab:)"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "Leave them with a smirk nobody forgets (Physics Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "Mid-Story Twist: Prof. Newton (Lab Coach)'s Hidden Angle",
+            "backdrop": "backdrop.flooded-street",
+            "lines": [
+              {
+                "say": "The stakes inside \"Physics Lab: Chao Phraya Supply Cannon\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "newton",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "newton",
+                "say": "Watch closely — the real crack lies right in Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.8."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Prof. Newton (Lab Coach)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "accuracy": 1
+                  },
+                  "next": "s3-wrap",
+                  "id": "opt-7-1",
+                  "label": "Confront Prof. Newton (Lab Coach) straight on with what you discovered (Physics Lab:) #1"
+                },
+                {
+                  "change": {
+                    "accuracy": 0
+                  },
+                  "next": "s3-wrap",
+                  "id": "opt-7-2",
+                  "label": "Check your in-world device clues before firing back (Physics Lab:) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-wrap",
             "name": "Dorm Roof: Visual Recap",
             "backdrop": "backdrop.rooftop-building-5",
@@ -3202,6 +6125,28 @@
                   "id": "ph-opt-high",
                   "label": "Aim 89° straight up and let wind blow it backward",
                   "tone": "playful"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "Field Diagnostic Terminal",
+            "asset": "prop.phone",
+            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+            "device": {
+              "kind": "terminal",
+              "title": "SYS LOG · Physics Lab: Chao Phraya Sup",
+              "files": [
+                {
+                  "name": "mission.log",
+                  "body": "Objective: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.81 m/s² + wind simulator! | Key intel: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.81 m/s² + wind simulator!"
+                },
+                {
+                  "name": "hint.txt",
+                  "body": "Watch keywords: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a re"
                 }
               ]
             }
@@ -3278,6 +6223,17 @@
               "asset": "prop.calculator",
               "name": "Physics Calculator"
             }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "Secret Twist: Physics Lab: Chao Phra",
+            "text": "You combined every in-world tool and clue to reveal the true twist behind Prof. Newton (Lab Coach), turning the finale into an unforgettable legend.",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
+            }
           }
         ],
         "widgets": [
@@ -3322,7 +6278,7 @@
     "number": 34,
     "category": "solo-deep",
     "difficulty": 3,
-    "minutes": 6,
+    "minutes": 14,
     "boxStyle": "retro-rpg",
     "actorKind": "pixel-2d",
     "challengeKind": "minigame",
@@ -3484,6 +6440,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "จุดหักมุมกลางทาง: ความลับของช่างไฟพิกเซล (สปาร์ก)",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"แล็บวงจรไฟฟ้า: กู้ไฟคอนเสิร์ตด้วยกฎของโอห์ม\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "sparky",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "sparky",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I ="
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของช่างไฟพิกเซล (สปาร์ก) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "ท้าชนกับช่างไฟพิกเซล (สปาร์ก)ด้วยข้อมูลที่เก็บได้ตรงๆ (แล็บวงจรไฟฟ้)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (แล็บวงจรไฟฟ้)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด",
+            "backdrop": "backdrop.talk-show-set",
+            "lines": [
+              {
+                "say": "นาฬิกากำลังเดินเร็วขึ้น สายตาทุกคู่เริ่มหันมาจับจ้องความเคลื่อนไหวของคุณแบบไม่กะพริบ"
+              },
+              {
+                "who": "sparky",
+                "say": "ถ้าพลาดจังหวะนี้ ทุกอย่างที่เรารักษาไว้ตั้งแต่ต้นเรื่องจะพลิกกลับหมดเลยนะ!"
+              },
+              {
+                "who": "sparky",
+                "say": "ฉันให้เวลาตัดสินใจแค่เสี้ยววินาที — จะถอยตอนนี้ หรือลุยต่อให้สุด?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "ยกระดับแผนให้เหนือความคาดหมายทั้งฉาก (แล็บวงจรไฟฟ้)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "ดึงช่างไฟพิกเซล (สปาร์ก)มาสลับจังหวะหลอกอีกฝ่าย (แล็บวงจรไฟฟ้)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น",
+            "backdrop": "backdrop.concert-stage",
+            "lines": [
+              {
+                "say": "คุณพบร่องรอยสำคัญที่เชื่อมโยงทุกเหตุการณ์ก่อนหน้าเข้าด้วยกันอย่างลงตัว ไม่ใช่แค่เรื่องบังเอิญอีกต่อไป"
+              },
+              {
+                "who": "sparky",
+                "say": "…ไม่คิดเลยว่าคุณจะตามมาเจอถึงตรงนี้ได้จริงๆ"
+              },
+              {
+                "say": "บรรยากาศเปลี่ยนเป็นตึงเครียดแต่เต็มไปด้วยพลัง เมื่อคุณเริ่มถือไพ่เหนือกว่า"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "เก็บไพ่ตายไว้ปล่อยกลางจังหวะตัดสิน (แล็บวงจรไฟฟ้)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "ยื่นข้อตกลงลับแบบใจถึงใจ (แล็บวงจรไฟฟ้)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "ทุกคำพูดและทุกการกระทำที่ผ่านมาเริ่มส่งผลกลับมาพร้อมกันในฉากนี้"
+              },
+              {
+                "who": "sparky",
+                "say": "เราเดินมาไกลเกินกว่าจะยอมแพ้ตรงนี้แล้ว! ปิดเกมให้สวยเลย!"
+              },
+              {
+                "who": "sparky",
+                "say": "ดีมาก… งั้นมาดูกันว่าใครจะยืนหยัดเป็นคนสุดท้าย!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "เปิดฉากโต้กลับเต็มกำลังเพื่อปิดเส้นทางจริง (แล็บวงจรไฟฟ้)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "พลิกสถานการณ์ด้วยมุกหรือไหวพริบสุดคาดคิด (แล็บวงจรไฟฟ้)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง",
+            "backdrop": "backdrop.talk-show-set",
+            "lines": [
+              {
+                "say": "แสงไฟและเสียงหัวใจเต้นสอดประสานกันในวินาทีตัดสินชะตาของ \"แล็บวงจรไฟฟ้า: กู้ไฟคอนเสิร์ตด้วยกฎของโอห์ม\""
+              },
+              {
+                "who": "sparky",
+                "say": "คำตอบสุดท้ายของคุณจะตัดสินทั้งความสัมพันธ์และตอนจบทั้งหมด"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "ก้าวไปข้างหน้าอย่างมั่นใจและตัดสินชะตาเรื่องนี้ (แล็บวงจรไฟฟ้)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "เลือกเส้นทางลับที่ซ่อนอยู่เบื้องหลังเหตุการณ์ทั้งหมด (แล็บวงจรไฟฟ้)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "เสียงสะท้อนหลังจุดเปลี่ยน",
+            "backdrop": "backdrop.concert-stage",
+            "lines": [
+              {
+                "say": "ฝุ่นควันจางลงแล้ว ความจริงถูกวางลงบนโต๊ะตรงหน้าทุกคนอย่างชัดเจน"
+              },
+              {
+                "who": "sparky",
+                "say": "จบสวยหรือไม่สวย อยู่ที่ประโยคสุดท้ายที่คุณจะพูดตอนนี้แหละ!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เสียงสะท้อนหลังจุดเปลี่ยน — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "สรุปบทจบอย่างตราตรึงใจ (แล็บวงจรไฟฟ้)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "ทิ้งท้ายด้วยรอยยิ้มที่ไม่มีใครลืมลง (แล็บวงจรไฟฟ้)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "จุดหักมุมกลางทาง: ความลับของช่างไฟพิกเซล (สปาร์ก)",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"แล็บวงจรไฟฟ้า: กู้ไฟคอนเสิร์ตด้วยกฎของโอห์ม\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "sparky",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "sparky",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I ="
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของช่างไฟพิกเซล (สปาร์ก) — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "s3-encore",
+                  "id": "opt-7-1",
+                  "label": "ท้าชนกับช่างไฟพิกเซล (สปาร์ก)ด้วยข้อมูลที่เก็บได้ตรงๆ (แล็บวงจรไฟฟ้) #1"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "s3-encore",
+                  "id": "opt-7-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (แล็บวงจรไฟฟ้) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-encore",
             "name": "เสียงกรี๊ดลั่นฮอลล์: บทสรุปคอนเสิร์ต",
             "backdrop": "backdrop.talk-show-set",
@@ -3516,6 +6743,28 @@
                   "id": "ohm-opt-rock",
                   "label": "ปล่อยเอฟเฟกต์ควันกับไฟสโตรบเต็มสตรีม!",
                   "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "เทอร์มินัลวิเคราะห์สด",
+            "asset": "prop.phone",
+            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+            "device": {
+              "kind": "terminal",
+              "title": "ล็อกระบบ · แล็บวงจรไฟฟ้า: กู้ไฟคอนเสิร",
+              "files": [
+                {
+                  "name": "บันทึกภารกิจ",
+                  "body": "เป้าหมาย: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I = V/R ไม่ให้ฟิวส์ 5A ขาด! | เบาะแสสำคัญ: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I = V/R ไม่ให้ฟิวส์ 5A ขาด!"
+                },
+                {
+                  "name": "คำใบ้ลับ",
+                  "body": "คีย์เวิร์ดที่น่าจับตา: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมก"
                 }
               ]
             }
@@ -3591,6 +6840,17 @@
             "keepsake": {
               "asset": "prop.calculator",
               "name": "มิเตอร์วัดโอห์ม"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "ฉากจบลับ: แล็บวงจรไฟฟ้า: กู้ไฟคอ",
+            "text": "คุณใช้เบาะแสและเครื่องมือในด่านเปิดโปงความลับที่แท้จริงของช่างไฟพิกเซล (สปาร์ก)จนทุกคนในฉากอึ้งไปทั้งห้อง — กลายเป็นตำนานบทใหม่ที่เล่าขานกันไม่จบ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],
@@ -3782,6 +7042,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "Mid-Story Twist: Pixel Tech Spark's Hidden Angle",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "The stakes inside \"Circuit Lab: Save the Concert with Ohm’s Law\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "sparky",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "sparky",
+                "say": "Watch closely — the real crack lies right in Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Pixel Tech Spark's Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "Confront Pixel Tech Spark straight on with what you discovered (Circuit Lab:)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "Check your in-world device clues before firing back (Circuit Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "Second Wave Pressure: Clock Running Out",
+            "backdrop": "backdrop.talk-show-set",
+            "lines": [
+              {
+                "say": "Every second tightens the room while every gaze locks onto your next move."
+              },
+              {
+                "who": "sparky",
+                "say": "Slip up here and everything we built from scene one collapses!"
+              },
+              {
+                "who": "sparky",
+                "say": "One heartbeat left — retreat now, or push all in?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Second Wave Pressure: Clock Running Out — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "Escalate with a bold move nobody expects (Circuit Lab:)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "Coordinate a clever feint with Pixel Tech Spark (Circuit Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "Behind the Curtain: The Missing Trace",
+            "backdrop": "backdrop.concert-stage",
+            "lines": [
+              {
+                "say": "You uncover a detail tying every earlier beat together — none of this was an accident."
+              },
+              {
+                "who": "sparky",
+                "say": "...I didn't think you'd actually track it all the way here."
+              },
+              {
+                "say": "The balance shifts as you finally hold the upper hand."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Behind the Curtain: The Missing Trace — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "Hold your trump card for the decisive climax (Circuit Lab:)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "Offer a daring secret pact face to face (Circuit Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "Razor Edge Before the Climax",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "Every earlier choice echoes into this exact confrontation."
+              },
+              {
+                "who": "sparky",
+                "say": "We came way too far to fold now — finish this cleanly!"
+              },
+              {
+                "who": "sparky",
+                "say": "Fine then... let's see who stands last."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Razor Edge Before the Climax — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "Launch a full counterplay for the true breakthrough (Circuit Lab:)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "Flip the whole room with sharp wit and nerve (Circuit Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "Final Verdict: All Eyes on You",
+            "backdrop": "backdrop.talk-show-set",
+            "lines": [
+              {
+                "say": "Pulse and spotlight converge on the final turning point of \"Circuit Lab: Save the Concert with Ohm’s Law\"."
+              },
+              {
+                "who": "sparky",
+                "say": "Your last answer settles every debt and every ending."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final Verdict: All Eyes on You — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "Step forward decisively and claim your ending (Circuit Lab:)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "Reach for the hidden route buried beneath the story (Circuit Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "Afterglow of the Turning Point",
+            "backdrop": "backdrop.concert-stage",
+            "lines": [
+              {
+                "say": "The dust settles and every card sits face-up between you."
+              },
+              {
+                "who": "sparky",
+                "say": "How this goes down in history comes down to your final line!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Afterglow of the Turning Point — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "Close the arc on an unforgettable note (Circuit Lab:)"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "Leave them with a smirk nobody forgets (Circuit Lab:)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "Mid-Story Twist: Pixel Tech Spark's Hidden Angle",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "The stakes inside \"Circuit Lab: Save the Concert with Ohm’s Law\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "sparky",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "sparky",
+                "say": "Watch closely — the real crack lies right in Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Pixel Tech Spark's Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "mastery": 1
+                  },
+                  "next": "s3-encore",
+                  "id": "opt-7-1",
+                  "label": "Confront Pixel Tech Spark straight on with what you discovered (Circuit Lab:) #1"
+                },
+                {
+                  "change": {
+                    "mastery": 0
+                  },
+                  "next": "s3-encore",
+                  "id": "opt-7-2",
+                  "label": "Check your in-world device clues before firing back (Circuit Lab:) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-encore",
             "name": "Arena Roar: Encore Lighting",
             "backdrop": "backdrop.talk-show-set",
@@ -3814,6 +7345,28 @@
                   "id": "ohm-opt-rock",
                   "label": "Unleash fog machines and full strobe choreography!",
                   "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "Field Diagnostic Terminal",
+            "asset": "prop.phone",
+            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+            "device": {
+              "kind": "terminal",
+              "title": "SYS LOG · Circuit Lab: Save the Concer",
+              "files": [
+                {
+                  "name": "mission.log",
+                  "body": "Objective: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep I = V/R below the 5A fuse! | Key intel: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep I = V/R below the 5A fuse!"
+                },
+                {
+                  "name": "hint.txt",
+                  "body": "Watch keywords: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow"
                 }
               ]
             }
@@ -3890,6 +7443,17 @@
               "asset": "prop.calculator",
               "name": "Ohm Multimeter"
             }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "Secret Twist: Circuit Lab: Save the",
+            "text": "You combined every in-world tool and clue to reveal the true twist behind Pixel Tech Spark, turning the finale into an unforgettable legend.",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
+            }
           }
         ],
         "widgets": [
@@ -3941,7 +7505,7 @@
     "number": 35,
     "category": "solo-deep",
     "difficulty": 4,
-    "minutes": 7,
+    "minutes": 14,
     "boxStyle": "terminal",
     "actorKind": "blocky-3d",
     "challengeKind": "minigame",
@@ -4116,6 +7680,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "จุดหักมุมกลางทาง: ความลับของแฮ็กเกอร์ไซเฟอร์ 3D",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"แล็บคณิตศาสตร์: แฮ็กประตูเลเซอร์ด้วยพาราโบลา & เลขฐานสอง\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "cipher",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "cipher",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด +"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของแฮ็กเกอร์ไซเฟอร์ 3D — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "ท้าชนกับแฮ็กเกอร์ไซเฟอร์ 3Dด้วยข้อมูลที่เก็บได้ตรงๆ (แล็บคณิตศาสต)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (แล็บคณิตศาสต)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด",
+            "backdrop": "backdrop.uw-bank-vault",
+            "lines": [
+              {
+                "say": "นาฬิกากำลังเดินเร็วขึ้น สายตาทุกคู่เริ่มหันมาจับจ้องความเคลื่อนไหวของคุณแบบไม่กะพริบ"
+              },
+              {
+                "who": "cipher",
+                "say": "ถ้าพลาดจังหวะนี้ ทุกอย่างที่เรารักษาไว้ตั้งแต่ต้นเรื่องจะพลิกกลับหมดเลยนะ!"
+              },
+              {
+                "who": "cipher",
+                "say": "ฉันให้เวลาตัดสินใจแค่เสี้ยววินาที — จะถอยตอนนี้ หรือลุยต่อให้สุด?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "ยกระดับแผนให้เหนือความคาดหมายทั้งฉาก (แล็บคณิตศาสต)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "ดึงแฮ็กเกอร์ไซเฟอร์ 3Dมาสลับจังหวะหลอกอีกฝ่าย (แล็บคณิตศาสต)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น",
+            "backdrop": "backdrop.cyber-bangkok",
+            "lines": [
+              {
+                "say": "คุณพบร่องรอยสำคัญที่เชื่อมโยงทุกเหตุการณ์ก่อนหน้าเข้าด้วยกันอย่างลงตัว ไม่ใช่แค่เรื่องบังเอิญอีกต่อไป"
+              },
+              {
+                "who": "cipher",
+                "say": "…ไม่คิดเลยว่าคุณจะตามมาเจอถึงตรงนี้ได้จริงๆ"
+              },
+              {
+                "say": "บรรยากาศเปลี่ยนเป็นตึงเครียดแต่เต็มไปด้วยพลัง เมื่อคุณเริ่มถือไพ่เหนือกว่า"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "เก็บไพ่ตายไว้ปล่อยกลางจังหวะตัดสิน (แล็บคณิตศาสต)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "ยื่นข้อตกลงลับแบบใจถึงใจ (แล็บคณิตศาสต)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "ทุกคำพูดและทุกการกระทำที่ผ่านมาเริ่มส่งผลกลับมาพร้อมกันในฉากนี้"
+              },
+              {
+                "who": "cipher",
+                "say": "เราเดินมาไกลเกินกว่าจะยอมแพ้ตรงนี้แล้ว! ปิดเกมให้สวยเลย!"
+              },
+              {
+                "who": "cipher",
+                "say": "ดีมาก… งั้นมาดูกันว่าใครจะยืนหยัดเป็นคนสุดท้าย!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "เปิดฉากโต้กลับเต็มกำลังเพื่อปิดเส้นทางจริง (แล็บคณิตศาสต)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "พลิกสถานการณ์ด้วยมุกหรือไหวพริบสุดคาดคิด (แล็บคณิตศาสต)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง",
+            "backdrop": "backdrop.uw-bank-vault",
+            "lines": [
+              {
+                "say": "แสงไฟและเสียงหัวใจเต้นสอดประสานกันในวินาทีตัดสินชะตาของ \"แล็บคณิตศาสตร์: แฮ็กประตูเลเซอร์ด้วยพาราโบลา & เลขฐานสอง\""
+              },
+              {
+                "who": "cipher",
+                "say": "คำตอบสุดท้ายของคุณจะตัดสินทั้งความสัมพันธ์และตอนจบทั้งหมด"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "ก้าวไปข้างหน้าอย่างมั่นใจและตัดสินชะตาเรื่องนี้ (แล็บคณิตศาสต)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "เลือกเส้นทางลับที่ซ่อนอยู่เบื้องหลังเหตุการณ์ทั้งหมด (แล็บคณิตศาสต)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "เสียงสะท้อนหลังจุดเปลี่ยน",
+            "backdrop": "backdrop.cyber-bangkok",
+            "lines": [
+              {
+                "say": "ฝุ่นควันจางลงแล้ว ความจริงถูกวางลงบนโต๊ะตรงหน้าทุกคนอย่างชัดเจน"
+              },
+              {
+                "who": "cipher",
+                "say": "จบสวยหรือไม่สวย อยู่ที่ประโยคสุดท้ายที่คุณจะพูดตอนนี้แหละ!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เสียงสะท้อนหลังจุดเปลี่ยน — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "สรุปบทจบอย่างตราตรึงใจ (แล็บคณิตศาสต)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "ทิ้งท้ายด้วยรอยยิ้มที่ไม่มีใครลืมลง (แล็บคณิตศาสต)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "จุดหักมุมกลางทาง: ความลับของแฮ็กเกอร์ไซเฟอร์ 3D",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"แล็บคณิตศาสตร์: แฮ็กประตูเลเซอร์ด้วยพาราโบลา & เลขฐานสอง\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "cipher",
+                "say": "เดี๋ยวก่อน… แน่ใจเหรอว่าข้อมูลที่คุณถืออยู่มันเป็นเรื่องจริงทั้งหมด?"
+              },
+              {
+                "who": "cipher",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด +"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของแฮ็กเกอร์ไซเฟอร์ 3D — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "s3-vault",
+                  "id": "opt-7-1",
+                  "label": "ท้าชนกับแฮ็กเกอร์ไซเฟอร์ 3Dด้วยข้อมูลที่เก็บได้ตรงๆ (แล็บคณิตศาสต) #1"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "s3-vault",
+                  "id": "opt-7-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (แล็บคณิตศาสต) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-vault",
             "name": "ห้องนิรภัย 42: ข้อความลับกลางเซิร์ฟเวอร์",
             "backdrop": "backdrop.uw-bank-vault",
@@ -4148,6 +7983,28 @@
                   "id": "mh-opt-art",
                   "label": "ทิ้งกราฟพาราโบลารูปหน้ายิ้มไว้บนหน้าจอแล้วชิ่ง!",
                   "tone": "playful"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "เทอร์มินัลวิเคราะห์สด",
+            "asset": "prop.phone",
+            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+            "device": {
+              "kind": "terminal",
+              "title": "ล็อกระบบ · แล็บคณิตศาสตร์: แฮ็กประตูเล",
+              "files": [
+                {
+                  "name": "บันทึกภารกิจ",
+                  "body": "เป้าหมาย: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด + ถอดรหัส Binary 8-Bit! | เบาะแสสำคัญ: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด + ถอดรหัส Binary 8-Bit!"
+                },
+                {
+                  "name": "คำใบ้ลับ",
+                  "body": "คีย์เวิร์ดที่น่าจับตา: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์"
                 }
               ]
             }
@@ -4218,6 +8075,17 @@
             "keepsake": {
               "asset": "prop.old-key",
               "name": "คีย์ฐานสอง 00101010"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "ฉากจบลับ: แล็บคณิตศาสตร์: แฮ็กปร",
+            "text": "คุณใช้เบาะแสและเครื่องมือในด่านเปิดโปงความลับที่แท้จริงของแฮ็กเกอร์ไซเฟอร์ 3Dจนทุกคนในฉากอึ้งไปทั้งห้อง — กลายเป็นตำนานบทใหม่ที่เล่าขานกันไม่จบ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],
@@ -4422,6 +8290,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "Mid-Story Twist: Cipher 3D's Hidden Angle",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "The stakes inside \"Math Hacker Lab: Parabola Lasers & Binary Vault\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "cipher",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "cipher",
+                "say": "Watch closely — the real crack lies right in Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Bin."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Cipher 3D's Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "Confront Cipher 3D straight on with what you discovered (Math Hacker)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "Check your in-world device clues before firing back (Math Hacker)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "Second Wave Pressure: Clock Running Out",
+            "backdrop": "backdrop.uw-bank-vault",
+            "lines": [
+              {
+                "say": "Every second tightens the room while every gaze locks onto your next move."
+              },
+              {
+                "who": "cipher",
+                "say": "Slip up here and everything we built from scene one collapses!"
+              },
+              {
+                "who": "cipher",
+                "say": "One heartbeat left — retreat now, or push all in?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Second Wave Pressure: Clock Running Out — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "Escalate with a bold move nobody expects (Math Hacker)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "Coordinate a clever feint with Cipher 3D (Math Hacker)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "Behind the Curtain: The Missing Trace",
+            "backdrop": "backdrop.cyber-bangkok",
+            "lines": [
+              {
+                "say": "You uncover a detail tying every earlier beat together — none of this was an accident."
+              },
+              {
+                "who": "cipher",
+                "say": "...I didn't think you'd actually track it all the way here."
+              },
+              {
+                "say": "The balance shifts as you finally hold the upper hand."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Behind the Curtain: The Missing Trace — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "Hold your trump card for the decisive climax (Math Hacker)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "Offer a daring secret pact face to face (Math Hacker)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "Razor Edge Before the Climax",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "Every earlier choice echoes into this exact confrontation."
+              },
+              {
+                "who": "cipher",
+                "say": "We came way too far to fold now — finish this cleanly!"
+              },
+              {
+                "who": "cipher",
+                "say": "Fine then... let's see who stands last."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Razor Edge Before the Climax — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "Launch a full counterplay for the true breakthrough (Math Hacker)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "Flip the whole room with sharp wit and nerve (Math Hacker)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "Final Verdict: All Eyes on You",
+            "backdrop": "backdrop.uw-bank-vault",
+            "lines": [
+              {
+                "say": "Pulse and spotlight converge on the final turning point of \"Math Hacker Lab: Parabola Lasers & Binary Vault\"."
+              },
+              {
+                "who": "cipher",
+                "say": "Your last answer settles every debt and every ending."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final Verdict: All Eyes on You — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "Step forward decisively and claim your ending (Math Hacker)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "Reach for the hidden route buried beneath the story (Math Hacker)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "Afterglow of the Turning Point",
+            "backdrop": "backdrop.cyber-bangkok",
+            "lines": [
+              {
+                "say": "The dust settles and every card sits face-up between you."
+              },
+              {
+                "who": "cipher",
+                "say": "How this goes down in history comes down to your final line!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Afterglow of the Turning Point — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "Close the arc on an unforgettable note (Math Hacker)"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "Leave them with a smirk nobody forgets (Math Hacker)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "Mid-Story Twist: Cipher 3D's Hidden Angle",
+            "backdrop": "backdrop.uw-cyber-server-core",
+            "lines": [
+              {
+                "say": "The stakes inside \"Math Hacker Lab: Parabola Lasers & Binary Vault\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "cipher",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "cipher",
+                "say": "Watch closely — the real crack lies right in Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Bin."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Cipher 3D's Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "math": 1
+                  },
+                  "next": "s3-vault",
+                  "id": "opt-7-1",
+                  "label": "Confront Cipher 3D straight on with what you discovered (Math Hacker) #1"
+                },
+                {
+                  "change": {
+                    "math": 0
+                  },
+                  "next": "s3-vault",
+                  "id": "opt-7-2",
+                  "label": "Check your in-world device clues before firing back (Math Hacker) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-vault",
             "name": "Vault 42: Core Server",
             "backdrop": "backdrop.uw-bank-vault",
@@ -4454,6 +8593,28 @@
                   "id": "mh-opt-art",
                   "label": "Leave a smiling quadratic curve on the monitor and vanish!",
                   "tone": "playful"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "Field Diagnostic Terminal",
+            "asset": "prop.phone",
+            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+            "device": {
+              "kind": "terminal",
+              "title": "SYS LOG · Math Hacker Lab: Parabola La",
+              "files": [
+                {
+                  "name": "mission.log",
+                  "body": "Objective: Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Binary 00101010! | Key intel: Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Binary 00101010!"
+                },
+                {
+                  "name": "hint.txt",
+                  "body": "Watch keywords: Bend y = a(x-h)² + k through 3 live laser gates and decode 8"
                 }
               ]
             }
@@ -4525,6 +8686,17 @@
               "asset": "prop.old-key",
               "name": "Binary Key 00101010"
             }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "Secret Twist: Math Hacker Lab: Parab",
+            "text": "You combined every in-world tool and clue to reveal the true twist behind Cipher 3D, turning the finale into an unforgettable legend.",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
+            }
           }
         ],
         "widgets": [
@@ -4576,7 +8748,7 @@
     "number": 36,
     "category": "solo-deep",
     "difficulty": 3,
-    "minutes": 6,
+    "minutes": 14,
     "boxStyle": "showtime",
     "actorKind": "living-portrait",
     "challengeKind": "ask",
@@ -4748,6 +8920,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "จุดหักมุมกลางทาง: ความลับของโค้ชเคมีเอกภพ",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"แล็บเคมี: ปรุงน้ำยาปรับค่า pH กู้สระว่ายน้ำก่อนแข่ง\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "coach-chem",
+                "say": "สีแดงคือกรดจัด สีม่วงคือเบสจัด เป้าเราคือสีเขียวมรกต pH 7.0–7.4!"
+              },
+              {
+                "who": "coach-chem",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงก"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของโค้ชเคมีเอกภพ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "ท้าชนกับโค้ชเคมีเอกภพด้วยข้อมูลที่เก็บได้ตรงๆ (แล็บเคมี: ปร)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (แล็บเคมี: ปร)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด",
+            "backdrop": "backdrop.pharmacy",
+            "lines": [
+              {
+                "say": "นาฬิกากำลังเดินเร็วขึ้น สายตาทุกคู่เริ่มหันมาจับจ้องความเคลื่อนไหวของคุณแบบไม่กะพริบ"
+              },
+              {
+                "who": "coach-chem",
+                "say": "ถ้าพลาดจังหวะนี้ ทุกอย่างที่เรารักษาไว้ตั้งแต่ต้นเรื่องจะพลิกกลับหมดเลยนะ!"
+              },
+              {
+                "who": "coach-chem",
+                "say": "ฉันให้เวลาตัดสินใจแค่เสี้ยววินาที — จะถอยตอนนี้ หรือลุยต่อให้สุด?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "แรงกดดันระลอกสอง: เวลาเหลือน้อยกว่าที่คิด — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "ยกระดับแผนให้เหนือความคาดหมายทั้งฉาก (แล็บเคมี: ปร)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "ดึงโค้ชเคมีเอกภพมาสลับจังหวะหลอกอีกฝ่าย (แล็บเคมี: ปร)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น",
+            "backdrop": "backdrop.swimming-pool-night",
+            "lines": [
+              {
+                "say": "คุณพบร่องรอยสำคัญที่เชื่อมโยงทุกเหตุการณ์ก่อนหน้าเข้าด้วยกันอย่างลงตัว ไม่ใช่แค่เรื่องบังเอิญอีกต่อไป"
+              },
+              {
+                "who": "coach-chem",
+                "say": "…ไม่คิดเลยว่าคุณจะตามมาเจอถึงตรงนี้ได้จริงๆ"
+              },
+              {
+                "say": "บรรยากาศเปลี่ยนเป็นตึงเครียดแต่เต็มไปด้วยพลัง เมื่อคุณเริ่มถือไพ่เหนือกว่า"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "ห้องลับเบื้องหลัง: ร่องรอยที่ไม่เคยเห็น — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "เก็บไพ่ตายไว้ปล่อยกลางจังหวะตัดสิน (แล็บเคมี: ปร)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "ยื่นข้อตกลงลับแบบใจถึงใจ (แล็บเคมี: ปร)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "ทุกคำพูดและทุกการกระทำที่ผ่านมาเริ่มส่งผลกลับมาพร้อมกันในฉากนี้"
+              },
+              {
+                "who": "coach-chem",
+                "say": "เราเดินมาไกลเกินกว่าจะยอมแพ้ตรงนี้แล้ว! ปิดเกมให้สวยเลย!"
+              },
+              {
+                "who": "coach-chem",
+                "say": "ดีมาก… งั้นมาดูกันว่าใครจะยืนหยัดเป็นคนสุดท้าย!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จังหวะเฉือนคมก่อนถึงจุดไคลแมกซ์ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "เปิดฉากโต้กลับเต็มกำลังเพื่อปิดเส้นทางจริง (แล็บเคมี: ปร)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "พลิกสถานการณ์ด้วยมุกหรือไหวพริบสุดคาดคิด (แล็บเคมี: ปร)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง",
+            "backdrop": "backdrop.pharmacy",
+            "lines": [
+              {
+                "say": "แสงไฟและเสียงหัวใจเต้นสอดประสานกันในวินาทีตัดสินชะตาของ \"แล็บเคมี: ปรุงน้ำยาปรับค่า pH กู้สระว่ายน้ำก่อนแข่ง\""
+              },
+              {
+                "who": "coach-chem",
+                "say": "คำตอบสุดท้ายของคุณจะตัดสินทั้งความสัมพันธ์และตอนจบทั้งหมด"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "บทพิสูจน์สุดท้าย: ทุกสายตาจับจ้อง — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "ก้าวไปข้างหน้าอย่างมั่นใจและตัดสินชะตาเรื่องนี้ (แล็บเคมี: ปร)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "เลือกเส้นทางลับที่ซ่อนอยู่เบื้องหลังเหตุการณ์ทั้งหมด (แล็บเคมี: ปร)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "เสียงสะท้อนหลังจุดเปลี่ยน",
+            "backdrop": "backdrop.swimming-pool-night",
+            "lines": [
+              {
+                "say": "ฝุ่นควันจางลงแล้ว ความจริงถูกวางลงบนโต๊ะตรงหน้าทุกคนอย่างชัดเจน"
+              },
+              {
+                "who": "coach-chem",
+                "say": "จบสวยหรือไม่สวย อยู่ที่ประโยคสุดท้ายที่คุณจะพูดตอนนี้แหละ!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "เสียงสะท้อนหลังจุดเปลี่ยน — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "สรุปบทจบอย่างตราตรึงใจ (แล็บเคมี: ปร)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "ทิ้งท้ายด้วยรอยยิ้มที่ไม่มีใครลืมลง (แล็บเคมี: ปร)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "จุดหักมุมกลางทาง: ความลับของโค้ชเคมีเอกภพ",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "สถานการณ์ใน \"แล็บเคมี: ปรุงน้ำยาปรับค่า pH กู้สระว่ายน้ำก่อนแข่ง\" เริ่มบานปลายเกินที่วางแผนไว้ เสียงรอบข้างเงียบลงฉับพลันก่อนความจริงชิ้นใหม่จะโผล่ขึ้นมา"
+              },
+              {
+                "who": "coach-chem",
+                "say": "สีแดงคือกรดจัด สีม่วงคือเบสจัด เป้าเราคือสีเขียวมรกต pH 7.0–7.4!"
+              },
+              {
+                "who": "coach-chem",
+                "say": "สังเกตให้ดีนะ จุดอ่อนซ่อนอยู่ตรง ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงก"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "จุดหักมุมกลางทาง: ความลับของโค้ชเคมีเอกภพ — คุณจะเลือกทางไหน?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "s3-race",
+                  "id": "opt-7-1",
+                  "label": "ท้าชนกับโค้ชเคมีเอกภพด้วยข้อมูลที่เก็บได้ตรงๆ (แล็บเคมี: ปร) #1"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "s3-race",
+                  "id": "opt-7-2",
+                  "label": "เปิดเครื่องมือ/มือถือเช็กหลักฐานลับให้ชัวร์ก่อนสวนกลับ (แล็บเคมี: ปร) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-race",
             "name": "เสียงนกหวีดเปิดสนาม: ผลการทดสอบรอบสุดท้าย",
             "backdrop": "backdrop.pharmacy",
@@ -4780,6 +9223,28 @@
                   "id": "ch-opt-splash",
                   "label": "กระโดดลงสระพิสูจน์เองว่าน้ำใสกริบไม่แสบตา!",
                   "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "เทอร์มินัลวิเคราะห์สด",
+            "asset": "prop.phone",
+            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+            "device": {
+              "kind": "terminal",
+              "title": "ล็อกระบบ · แล็บเคมี: ปรุงน้ำยาปรับค่า",
+              "files": [
+                {
+                  "name": "บันทึกภารกิจ",
+                  "body": "เป้าหมาย: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงกรด → เขียวกลาง (pH 7.0–7.4)! | เบาะแสสำคัญ: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงกรด → เขียวกลาง (pH 7.0–7.4)!"
+                },
+                {
+                  "name": "คำใบ้ลับ",
+                  "body": "คีย์เวิร์ดที่น่าจับตา: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ย"
                 }
               ]
             }
@@ -4855,6 +9320,17 @@
             "keepsake": {
               "asset": "prop.clipboard",
               "name": "ตารางสเกล pH 0–14"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "ฉากจบลับ: แล็บเคมี: ปรุงน้ำยาปรั",
+            "text": "คุณใช้เบาะแสและเครื่องมือในด่านเปิดโปงความลับที่แท้จริงของโค้ชเคมีเอกภพจนทุกคนในฉากอึ้งไปทั้งห้อง — กลายเป็นตำนานบทใหม่ที่เล่าขานกันไม่จบ!",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],
@@ -5045,6 +9521,277 @@
             }
           },
           {
+            "id": "arc-1",
+            "name": "Mid-Story Twist: Coach Ekkapop (Chem Lab)'s Hidden Angle",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "The stakes inside \"Chemistry Lab: Titrate the Pool pH Before Finals\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "coach-chem",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "coach-chem",
+                "say": "Watch closely — the real crack lies right in Live animated titration beaker! Shift Universal Indicator from Acid ."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Coach Ekkapop (Chem Lab)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-1",
+                  "label": "Confront Coach Ekkapop (Chem Lab) straight on with what you discovered (Chemistry La)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-2",
+                  "id": "opt-1-2",
+                  "label": "Check your in-world device clues before firing back (Chemistry La)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-2",
+            "name": "Second Wave Pressure: Clock Running Out",
+            "backdrop": "backdrop.pharmacy",
+            "lines": [
+              {
+                "say": "Every second tightens the room while every gaze locks onto your next move."
+              },
+              {
+                "who": "coach-chem",
+                "say": "Slip up here and everything we built from scene one collapses!"
+              },
+              {
+                "who": "coach-chem",
+                "say": "One heartbeat left — retreat now, or push all in?"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Second Wave Pressure: Clock Running Out — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-1",
+                  "label": "Escalate with a bold move nobody expects (Chemistry La)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-3",
+                  "id": "opt-2-2",
+                  "label": "Coordinate a clever feint with Coach Ekkapop (Chem Lab) (Chemistry La)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-3",
+            "name": "Behind the Curtain: The Missing Trace",
+            "backdrop": "backdrop.swimming-pool-night",
+            "lines": [
+              {
+                "say": "You uncover a detail tying every earlier beat together — none of this was an accident."
+              },
+              {
+                "who": "coach-chem",
+                "say": "...I didn't think you'd actually track it all the way here."
+              },
+              {
+                "say": "The balance shifts as you finally hold the upper hand."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Behind the Curtain: The Missing Trace — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-1",
+                  "label": "Hold your trump card for the decisive climax (Chemistry La)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-4",
+                  "id": "opt-3-2",
+                  "label": "Offer a daring secret pact face to face (Chemistry La)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-4",
+            "name": "Razor Edge Before the Climax",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "Every earlier choice echoes into this exact confrontation."
+              },
+              {
+                "who": "coach-chem",
+                "say": "We came way too far to fold now — finish this cleanly!"
+              },
+              {
+                "who": "coach-chem",
+                "say": "Fine then... let's see who stands last."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Razor Edge Before the Climax — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-1",
+                  "label": "Launch a full counterplay for the true breakthrough (Chemistry La)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-5",
+                  "id": "opt-4-2",
+                  "label": "Flip the whole room with sharp wit and nerve (Chemistry La)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-5",
+            "name": "Final Verdict: All Eyes on You",
+            "backdrop": "backdrop.pharmacy",
+            "lines": [
+              {
+                "say": "Pulse and spotlight converge on the final turning point of \"Chemistry Lab: Titrate the Pool pH Before Finals\"."
+              },
+              {
+                "who": "coach-chem",
+                "say": "Your last answer settles every debt and every ending."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Final Verdict: All Eyes on You — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-1",
+                  "label": "Step forward decisively and claim your ending (Chemistry La)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-6",
+                  "id": "opt-5-2",
+                  "label": "Reach for the hidden route buried beneath the story (Chemistry La)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-6",
+            "name": "Afterglow of the Turning Point",
+            "backdrop": "backdrop.swimming-pool-night",
+            "lines": [
+              {
+                "say": "The dust settles and every card sits face-up between you."
+              },
+              {
+                "who": "coach-chem",
+                "say": "How this goes down in history comes down to your final line!"
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Afterglow of the Turning Point — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-1",
+                  "label": "Close the arc on an unforgettable note (Chemistry La)"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "arc-7",
+                  "id": "opt-6-2",
+                  "label": "Leave them with a smirk nobody forgets (Chemistry La)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "arc-7",
+            "name": "Mid-Story Twist: Coach Ekkapop (Chem Lab)'s Hidden Angle",
+            "backdrop": "backdrop.science-lab",
+            "lines": [
+              {
+                "say": "The stakes inside \"Chemistry Lab: Titrate the Pool pH Before Finals\" suddenly spiral far beyond the original plan as an unexpected truth surfaces."
+              },
+              {
+                "who": "coach-chem",
+                "say": "Hold on... are you sure everything you've been told is actually true?"
+              },
+              {
+                "who": "coach-chem",
+                "say": "Watch closely — the real crack lies right in Live animated titration beaker! Shift Universal Indicator from Acid ."
+              }
+            ],
+            "after": {
+              "kind": "ask",
+              "prompt": "Mid-Story Twist: Coach Ekkapop (Chem Lab)'s Hidden Angle — what is your move?",
+              "options": [
+                {
+                  "change": {
+                    "chem": 1
+                  },
+                  "next": "s3-race",
+                  "id": "opt-7-1",
+                  "label": "Confront Coach Ekkapop (Chem Lab) straight on with what you discovered (Chemistry La) #1"
+                },
+                {
+                  "change": {
+                    "chem": 0
+                  },
+                  "next": "s3-race",
+                  "id": "opt-7-2",
+                  "label": "Check your in-world device clues before firing back (Chemistry La) #2"
+                }
+              ]
+            }
+          },
+          {
             "id": "s3-race",
             "name": "Opening Whistle: Final Check",
             "backdrop": "backdrop.pharmacy",
@@ -5077,6 +9824,28 @@
                   "id": "ch-opt-splash",
                   "label": "Cannonball straight in to prove the water is silky smooth!",
                   "tone": "bold"
+                }
+              ]
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "mission-term",
+            "name": "Field Diagnostic Terminal",
+            "asset": "prop.phone",
+            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+            "device": {
+              "kind": "terminal",
+              "title": "SYS LOG · Chemistry Lab: Titrate the P",
+              "files": [
+                {
+                  "name": "mission.log",
+                  "body": "Objective: Live animated titration beaker! Shift Universal Indicator from Acid Red to Neutral Emerald (pH 7.0–7.4)! | Key intel: Live animated titration beaker! Shift Universal Indicator from Acid Red to Neutral Emerald (pH 7.0–7.4)!"
+                },
+                {
+                  "name": "hint.txt",
+                  "body": "Watch keywords: Live animated titration beaker! Shift Universal Indicator fr"
                 }
               ]
             }
@@ -5152,6 +9921,17 @@
             "keepsake": {
               "asset": "prop.clipboard",
               "name": "pH 0–14 Scale Chart"
+            }
+          },
+          {
+            "id": "end-secret-twist",
+            "title": "Secret Twist: Chemistry Lab: Titrate",
+            "text": "You combined every in-world tool and clue to reveal the true twist behind Coach Ekkapop (Chem Lab), turning the finale into an unforgettable legend.",
+            "tone": "secret",
+            "lines": [],
+            "when": {
+              "meters": [],
+              "picked": []
             }
           }
         ],

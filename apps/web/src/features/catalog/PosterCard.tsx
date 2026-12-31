@@ -53,7 +53,7 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
   const coverBackdrop =
     plateId ?? (hasAsset(item.primaryBackdropId) ? item.primaryBackdropId : undefined)
   const hasCustomVisual = Boolean(item.actorPreview && item.actorPreview.kind !== 'portrait')
-  const isManhwaCover = Boolean(item.hasSaga || item.coverTypography)
+  const isManhwaCover = Boolean(item.coverTypography)
   const manhwaArt = isManhwaCover ? (
     <div className="absolute inset-0 overflow-hidden bg-ink">
       {hasAsset(item.primaryBackdropId) && (

@@ -273,8 +273,9 @@ export function createApp(deps: AppDeps) {
   app.use('/api/*', perimeterGuard)
   app.use('/.well-known/*', perimeterGuard)
 
-  app.get('/healthz', (c) => c.json({ ok: true, ts: new Date().toISOString() }))
-  app.get('/api/healthz', (c) => c.json({ ok: true, ts: new Date().toISOString() }))
+  const buildId = process.env.EP_BUILD_SHA || process.env.K_REVISION || 'dev'
+  app.get('/healthz', (c) => c.json({ ok: true, buildId, ts: new Date().toISOString() }))
+  app.get('/api/healthz', (c) => c.json({ ok: true, buildId, ts: new Date().toISOString() }))
 
   type ReadinessReport = ReturnType<typeof buildReadinessReport>
   let readyCached: { expiresAt: number; report: ReadinessReport } | null = null
