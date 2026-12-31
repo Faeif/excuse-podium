@@ -1,5 +1,6 @@
 import { assetUrl, hasAsset } from '@ep/assets'
 import type { WeeklyPromptView } from '@ep/contracts'
+import { resolveBcp47 } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -26,7 +27,7 @@ export function WeeklyPromptBanner() {
   }, [locale])
 
   if (!prompt) return null
-  const endsDate = new Date(prompt.endsAt).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-GB', {
+  const endsDate = new Date(prompt.endsAt).toLocaleDateString(resolveBcp47(i18n.language), {
     day: 'numeric',
     month: 'short',
   })

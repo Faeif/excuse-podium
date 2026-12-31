@@ -1,0 +1,102 @@
+{
+  "push": {
+    "challenge_reply": {
+      "title": "{{responderName}} が挑戦状に回答しました",
+      "body": "タップして、審査員が信じたかどうか見てみましょう。"
+    },
+    "voice_ready": {
+      "title": "ボイス「{{voiceName}}」が完成しました",
+      "body": "タップして新しい声を試聴できます。"
+    },
+    "story_review_approved": {
+      "title": "「{{storyTitle}}」が公開されました",
+      "body": "審査を通過し、みんなの作品ページに掲載されました。"
+    },
+    "story_review_changes": {
+      "title": "「{{storyTitle}}」の審査結果が届きました",
+      "body": "作品を開いてフィードバックを確認し、再申請してください。"
+    },
+    "story_milestone": {
+      "title": "「{{storyTitle}}」が {{playCount}} プレイ達成！",
+      "body": "プレイヤーの反応をチェックしましょう。"
+    },
+    "inbox_message": {
+      "title": "{{characterName}} から新着メッセージ",
+      "body": "チャットを開いて内容を読んでみましょう。"
+    },
+    "daily_reminder": {
+      "title": "今日のログインボーナスを受け取ろう",
+      "body": "連続記録をキープして、今週のお題もチェックしましょう。"
+    }
+  },
+  "install": {
+    "heading": "ホーム画面に追加",
+    "desc": "ブラウザのバーなしで、ホーム画面から直接フルスクリーンで起動できます。",
+    "button": "アプリを追加",
+    "installedBadge": "アプリモードで実行中",
+    "iosTitle": "iPhone / iPad での追加方法",
+    "iosStep1": "1. ブラウザ下部の共有ボタンをタップします。",
+    "iosStep2": "2. スクロールして「ホーム画面に追加」を選びます。",
+    "unsupportedHint": "ブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」を選択してください。"
+  },
+  "update": {
+    "ready": "新しいバージョンがあります",
+    "action": "今すぐ更新",
+    "dismiss": "あとで"
+  },
+  "settings": {
+    "heading": "通知",
+    "desc": "挑戦への返信、クローンボイスの完成、作品審査の結果を通知します。プレイ中は自動でサイレントになります。",
+    "signInHint": "サインインすると、この端末の通知を管理できます。",
+    "notConfigured": "現在、端末通知は無効になっています。",
+    "unsupported": "このブラウザは端末通知に対応していません。",
+    "iosInstallRequired": "iPhone / iPad では、ホーム画面に追加してそこからアプリを開くと通知を有効にできます。",
+    "permissionDenied": "ブラウザで通知がブロックされています。サイト設定から通知を許可してください。",
+    "masterTitle": "この端末で通知を受け取る",
+    "masterDesc": "{{count}} 台の端末で有効",
+    "masterDescOff": "オフ · タップして通知を受け取る",
+    "enabling": "有効にしています…",
+    "disabling": "オフにしています…",
+    "quietHoursTitle": "おやすみモード (22:00–08:00)",
+    "quietHoursDesc": "夜間は急ぎでない通知を控え、ボイスクローン完了のみそのままお届けします。",
+    "categoriesHeading": "受け取る通知の種類",
+    "categories": {
+      "challenge_reply": {
+        "title": "挑戦状への返信",
+        "desc": "シェアした挑戦リンクに友達が答えたとき。"
+      },
+      "voice_ready": {
+        "title": "クローンボイス完成",
+        "desc": "自分のボイスの作成が完了したとき。"
+      },
+      "story_review": {
+        "title": "作品審査の更新",
+        "desc": "申請した作品が承認されたとき、または修正連絡があるとき。"
+      },
+      "story_milestone": {
+        "title": "プレイ数マイルストーン",
+        "desc": "自分の作品が節目のプレイ数を達成したとき。"
+      },
+      "inbox_message": {
+        "title": "キャラからのメッセージ",
+        "desc": "クリア後にキャラクターからフォローの連絡が届いたとき。"
+      },
+      "daily_reminder": {
+        "title": "毎日のチェックイン＆今週のお題",
+        "desc": "未チェックインの日に1日1回だけそっとお知らせします。"
+      }
+    },
+    "errorSave": "通知設定を保存できませんでした。もう一度お試しください。"
+  },
+  "prompt": {
+    "voice": "クローンボイスが完成したら通知しますか？",
+    "challenge": "友達が挑戦状に答えたら通知しますか？",
+    "review": "作品の審査結果が出たら通知しますか？",
+    "enable": "オンにする",
+    "later": "今はしない"
+  },
+  "toast": {
+    "open": "開く",
+    "close": "閉じる"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "Duel Penentu 2 Besar!",
+    "subtitle": "Skor mepet banget — satu ruangan yang menentukan siapa paling jago ngeles.",
+    "vs": "VS",
+    "toResultsCta": "Umumkan Podium Akhir",
+    "voteHint": "Vote di ponselmu sekarang. Penonton yang memutuskan.",
+    "totalScore": "Skor {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "Podium Akhir!",
+    "championTag": "Juara Ronde",
+    "rankLabel": "Peringkat #{{rank}}",
+    "notScored": "Juri nggak menilaimu ronde ini",
+    "waitForHost": "Menunggu host memulai ronde baru",
+    "wonRunoff": "Menang duel dengan {{votes}} vote",
+    "scorePoints": "{{score}} poin",
+    "aiSplit": "Ronde {{ai}} + Vote penonton +{{crowd}} (dari {{max}})",
+    "emptyScores": "Ronde selesai! Mulai ronde lagi atau pilih episode baru.",
+    "playAgain": "Main lagi",
+    "changeStage": "Ganti episode",
+    "closeRoom": "Tutup ruang",
+    "closing": "Menutup…",
+    "championTitle": "Raja Ngeles",
+    "awardsHeading": "Penghargaan ronde ini",
+    "awards": {
+      "troublemaker": "Biang kerok",
+      "sniper": "Sniper kata",
+      "daredevil": "Nekat abis"
+    },
+    "mustHit": "Kata wajib",
+    "bannedHit": "Kata terlarang",
+    "challengeBonus": "Tantangan",
+    "aiOnly": "Semua dari juri, nggak ada yang vote",
+    "marks": {
+      "believable": "Masuk akal",
+      "funny": "Lucu",
+      "creative": "Kreatif",
+      "inCharacter": "Menjiwai"
+    }
+  },
+  "panel": {
+    "toggleButton": "Kontrol Host",
+    "title": "Panel Kontrol Host (Tersembunyi dari Panggung)",
+    "close": "Tutup",
+    "healthHeading": "Kesiapan Pra-Acara",
+    "healthReady": "Siap",
+    "healthDegraded": "Mengecek",
+    "healthApi": "Layanan Inti",
+    "healthDb": "Penyimpanan",
+    "healthRealtime": "Sinkron Langsung",
+    "hotkeysHeading": "Pintasan Panggung",
+    "actionUnlock": "Aktifkan Audio (U)",
+    "actionLockStart": "Kunci & Mulai (L)",
+    "actionAdvance": "Lanjut Babak (Space)",
+    "actionPause": "Jeda Timer (P)",
+    "actionExtend": "Tambah +15d",
+    "actionMute": "Bisukan / Nyalakan (M)",
+    "actionReplay": "Putar Ulang Klip (R)",
+    "actionSample": "Muat Klip Cadangan (S)",
+    "actionSkip": "Lewati Giliran (K)",
+    "actionClose": "Tutup Ruang",
+    "toastUnlocked": "Audio panggung aktif",
+    "toastMuted": "Audio panggung dibisukan",
+    "toastUnmuted": "Audio panggung dinyalakan",
+    "toastAdvanced": "Lanjut ke babak berikutnya",
+    "toastPaused": "Timer babak dijeda",
+    "toastExtended": "Timer ditambah 15 detik",
+    "toastReplay": "Memutar ulang segmen ini",
+    "toastSample": "Klip latihan cadangan dimuat",
+    "toastClosed": "Ruang ditutup",
+    "toastError": "Tindakan gagal dilakukan",
+    "playersHeading": "Daftar Pemain",
+    "kickPlayer": "Keluarkan",
+    "kickedToast": "Pemain dikeluarkan dari ruang"
+  },
+  "closed": {
+    "title": "Acara selesai. Makasih sudah main!",
+    "subtitle": "Ruang ini sudah ditutup. Pilih episode lain dan ajak semua kumpul lagi.",
+    "cta": "Pilih episode lain"
+  },
+  "comments": {
+    "feed": "Komentar penonton",
+    "hide": "Sembunyikan komentar (C)",
+    "show": "Tampilkan komentar (C)",
+    "hidden": "Komentar disembunyikan dari layar",
+    "shown": "Komentar tampil lagi di layar"
+  },
+  "story": {
+    "goOn": "Lihat kelanjutan ceritanya",
+    "begin": "Mulai ronde pertama →",
+    "nextRound": "Lanjut ke ronde berikutnya →",
+    "again": "Main lagi dari awal",
+    "believed": "{{name}} berhasil ngeles · {{points}} poin",
+    "doubted": "{{name}} nggak lolos · cuma {{points}} poin",
+    "silent": "Nggak ada yang bicara ronde ini"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "BANJIR CAP!",
+      "line0": "Nggak ada yang percaya — satu ruang spam CAP!",
+      "line1": "Kok bisa kepikiran alasan gitu? CAP bulat!",
+      "line2": "Podium memanas — penonton malam ini galak banget!"
+    },
+    "juryLeaderboard": {
+      "title": "Top 3 Juri Tajam",
+      "bestBet": "Tebakan terbaik: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "Kartu Akhir",
+    "copyCta": "Salin ringkasan",
+    "copied": "Disalin!",
+    "downloadPng": "Simpan Poster Meme (9:16)",
+    "savingPng": "Merender poster...",
+    "savedPng": "Poster tersimpan!",
+    "judgeRoastLabel": "Sindiran juri paling pedas",
+    "alibiTitle": "Adu Alibi",
+    "alibiHint": "Lihat siapa yang ceritanya nyambung dan siapa yang keceplosan",
+    "alibiSilent": "(bungkam seribu bahasa)",
+    "eyebrow": "EXCUSE PODIUM · KARTU AKHIR",
+    "roomLabel": "Ruang {{code}}",
+    "ending": {
+      "saved": "Lolos Mulus!",
+      "cap": "Ketahuan Basah",
+      "chaos": "Kacau total!"
+    },
+    "scoreLabel": "Total Skor",
+    "shareSummary": "Excuse Podium Ruang {{code}} — {{ending}} | Juara: {{name}} ({{score}} poin)"
+  }
+}

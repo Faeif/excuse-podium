@@ -1,5 +1,6 @@
+import { localeUrlPrefix } from '@ep/contracts'
 import { Component, type ErrorInfo, type ReactNode } from 'react'
-import i18n from '../app/i18n.ts'
+import i18n, { getAppLocale } from '../app/i18n.ts'
 
 interface Props {
   children: ReactNode
@@ -30,7 +31,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   private handleGoHome = () => {
     this.setState({ hasError: false })
-    window.location.assign('/')
+    window.location.assign(`/${localeUrlPrefix(getAppLocale())}/episodes`)
   }
 
   override render() {

@@ -1,0 +1,237 @@
+{
+  "home": {
+    "heading": "Se safa na lábia",
+    "hostHeading": "Para anfitriões",
+    "signIn": "Entrar",
+    "browseEpisodes": "Ver todas as histórias",
+    "joinHeading": "Tem um código de sala?",
+    "code": "Código da sala",
+    "join": "Entrar na sala",
+    "invalidCode": "Digite o código de 4 caracteres enviado pelo anfitrião.",
+    "onAir": "NO AR",
+    "pitch": "Pego no flagra? Pega o microfone e vende sua desculpa ao vivo pra sala inteira.",
+    "joinHint": "Peça ao anfitrião o código de 4 caracteres.",
+    "codePlaceholder": "R327",
+    "hostHint": "Cada um na sua tela, ou todo mundo junto no telão.",
+    "hostCta": "Criar sala",
+    "playHeading": "Jogue agora, grátis",
+    "playHint": "Fale com os personagens por voz ou texto e veja se você escapa",
+    "playCta": "Começar a jogar",
+    "resumeCta": "Continuar de onde parou",
+    "shelfHeading": "Destaques de hoje",
+    "shuffle": "Sortear"
+  },
+  "login": {
+    "eyebrow": "Para anfitriões de sala",
+    "heading": "Abra o show de hoje",
+    "registerHeading": "Novo por aqui?",
+    "google": "Entrar com Google",
+    "or": "ou use seu e-mail",
+    "name": "Seu nome",
+    "email": "E-mail",
+    "password": "Senha",
+    "newPassword": "Escolha uma senha (10+ caracteres)",
+    "signInCta": "Entrar",
+    "registerCta": "Criar conta",
+    "pending": "Abrindo os bastidores…",
+    "needAccount": "Ainda não tem conta? Crie uma",
+    "haveAccount": "Já tenho uma conta",
+    "perkRoom": "Criar salas",
+    "perkEpisodes": "Salvar episódios",
+    "perkCoins": "Guardar moedas",
+    "playerHint": "Um amigo já abriu uma sala? Não precisa entrar.",
+    "playerLink": "Digitar código da sala",
+    "privacyHint": "O que guardamos sobre você?",
+    "privacyLink": "Ler política de privacidade",
+    "failed": {
+      "credentials": "Esse e-mail e senha não batem. Os juízes recusaram essa desculpa.",
+      "emailTaken": "Já existe uma conta com esse e-mail. Tente entrar.",
+      "register": "Não foi possível criar a conta. Confira e-mail e senha.",
+      "google": "O login com Google falhou. Tente de novo ou use e-mail.",
+      "network": "Sem conexão com o servidor. Confira sua internet e tente de novo.",
+      "tooMany": "Muitas tentativas. Aguarde um instante e tente de novo.",
+      "unreachable": "Este endereço não recebe e-mails. Confira depois do @.",
+      "throwaway": "E-mails temporários não funcionam aqui. Use um definitivo.",
+      "short": "Senha muito curta. Use pelo menos 10 caracteres.",
+      "personal": "Muito parecida com seu nome ou e-mail. Misture outras palavras.",
+      "leaked": "Essa senha vazou em outro site. Escolha uma nova."
+    },
+    "passwordHint": "Uma frase fácil de lembrar funciona bem. Espaços valem e símbolos não são obrigatórios.",
+    "passwordMissing": "Faltam {{count}} caracteres",
+    "passwordFine": "Tamanho ótimo",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "meant": "Você quis dizer",
+    "code": {
+      "sent": "Enviamos um código de 6 dígitos para",
+      "label": "Código do e-mail",
+      "hint": "Vale por 10 minutos. Não achou? Confira a caixa de spam",
+      "resend": "Enviar novo código",
+      "wait": "Reenviar em {{seconds}} s",
+      "back": "Usar outro e-mail",
+      "failed": {
+        "wrong": "Esse código não bate. Confira o e-mail de novo",
+        "expired": "Esse código expirou. Peça um novo",
+        "wait": "Acabamos de enviar um. Aguarde um instante",
+        "network": "Sem conexão com o servidor. Confira sua internet e tente de novo",
+        "short": "Senha muito curta. Use pelo menos 10 caracteres.",
+        "personal": "Muito parecida com seu nome ou e-mail. Misture outras palavras.",
+        "leaked": "Essa senha vazou em outro site. Escolha uma nova."
+      }
+    },
+    "forgot": {
+      "link": "Esqueceu a senha?",
+      "heading": "Esqueceu sua senha?",
+      "explain": "Informe o e-mail da conta. Enviaremos um código de 6 dígitos para definir uma nova senha.",
+      "send": "Enviar código",
+      "sent": "Se {{email}} tiver uma conta, o código chega em até um minuto.",
+      "save": "Salvar senha e entrar",
+      "back": "Voltar ao login"
+    },
+    "playEyebrow": "Grátis, e você volta direto pra sua história",
+    "tryHint": "Não quer criar conta agora?",
+    "tryLink": "Testar o primeiro caso"
+  },
+  "episodes": {
+    "situations": "{{count}} situações",
+    "lead": "Protagonista",
+    "bubble": "Elenco de apoio",
+    "notFound": "Episódio não encontrado"
+  },
+  "setup": {
+    "timeout": "Não foi possível confirmar a criação da sala.",
+    "rateLimit": "Aguarde antes de criar outra sala.",
+    "configError": "Não foi possível carregar os modos de jogo.",
+    "locale": "Idioma da sala",
+    "auth": "Entre grátis para abrir uma sala — inclui +100 Bônus de Jogo (salas grátis ilimitadas)",
+    "guestHint": "Criar sala exige login grátis · amigos entram com código sem conta"
+  },
+  "flow": {
+    "title": "Monte a ordem do show",
+    "first": "Sempre abre com a situação",
+    "last": "Termina no palco com o veredito",
+    "up": "Mover {{step}} para cima",
+    "down": "Mover {{step}} para baixo",
+    "remove": "Remover {{step}}",
+    "add": "Adicionar {{step}}"
+  },
+  "lost": {
+    "heading": "O detetive Somjeed não encontrou esta página",
+    "excuses": [
+      "Essa página meteu atestado com febre de 404 graus",
+      "Tava aqui agorinha. Meu gato andou em cima do teclado",
+      "O arquivo corrompeu, professor. Juro por tudo",
+      "Disse que já estava chegando. Ainda estava no banho"
+    ],
+    "again": "Outra desculpa",
+    "home": "Voltar ao início"
+  },
+  "turnOrder": {
+    "label": "Quem fala quando",
+    "oneByOne": "Um por vez, todo mundo assistindo",
+    "together": "Todos juntos, mais rápido"
+  },
+  "scoring": {
+    "title": "Quem escolhe o vencedor",
+    "split": "Juízes {{judges}} · Votos {{votes}}",
+    "presets": "Estilos",
+    "preset": {
+      "judges": "Juízes mandam",
+      "even": "Meio a meio",
+      "room": "A sala manda",
+      "votes": "Só votos"
+    },
+    "share": "O que conta",
+    "judges": "Juízes {{share}}%",
+    "votes": "Votos {{share}}%",
+    "noVotes": "Se ninguém votar, os juízes decidem tudo.",
+    "banned": {
+      "label": "Peso das palavras proibidas",
+      "light": "Pouco",
+      "normal": "Normal",
+      "heavy": "Pesado"
+    },
+    "typing": {
+      "label": "Digitar em vez de falar",
+      "less": "Vale 90%",
+      "equal": "Vale igual"
+    },
+    "challenge": {
+      "label": "Cumprir o desafio",
+      "normal": "+100",
+      "double": "+200"
+    },
+    "tie": {
+      "label": "Desempate quando estiver perto",
+      "never": "Nunca",
+      "close": "Bem perto",
+      "often": "Relativamente perto"
+    },
+    "mood": {
+      "label": "Humor dos juízes",
+      "kind": "De boa",
+      "normal": "Normal",
+      "harsh": "Rigoroso"
+    },
+    "archetype": {
+      "label": "Personalidade maluca do juiz",
+      "classic": "No roteiro",
+      "classicHint": "Segue o elenco oficial do palco",
+      "narcissist": "Diva narcisista",
+      "narcissistHint": "Elogios abrem portas; ignorá-lo custa caro",
+      "mishearer": "Ouve tudo errado",
+      "mishearerHint": "Distorce uma palavra e vira caos total",
+      "fortuneteller": "Místico dos astros",
+      "fortunetellerHint": "Julga sua aura, signo e mau presságio",
+      "feuding": "Bancada em guerra",
+      "feudingHint": "Os juízes brigam entre si no veredito",
+      "impatient": "Zero paciência",
+      "impatientHint": "Odeia enrolação; premia frases diretas e ousadas",
+      "pet": "Pet falante",
+      "petHint": "Julga mentiras por petiscos, sonecas e traição"
+    },
+    "customRule": {
+      "label": "Mania personalizada do juiz (1 linha opcional)",
+      "placeholder": "ex.: Odeia desculpa de chuva, ou derrete se falar de gatos"
+    },
+    "format": {
+      "label": "Formato do jogo",
+      "classic": "Pódio Clássico",
+      "classicHint": "Jogue armadilhas, se defenda no palco e vote",
+      "alibi-sync": "Álibi Sincronizado",
+      "alibi-syncHint": "Interrogados separados — juízes pegam contradições",
+      "courtroom-duel": "Duelo de Provas",
+      "courtroom-duelHint": "Use uma prova surpresa antes da acareação"
+    },
+    "taste": {
+      "label": "O que os juízes premiam",
+      "all": "Tudo",
+      "own": "Escolher",
+      "believable": "Crível",
+      "funny": "Engraçado",
+      "creative": "Criativo",
+      "inCharacter": "No personagem"
+    }
+  },
+  "pacing": {
+    "title": "Tempos e cartas",
+    "summary": "Preparo {{prep}}s · Fala {{record}}s · {{cards}} cartas",
+    "presets": "Ritmo da partida",
+    "preset": {
+      "quick": "Rápido",
+      "standard": "Padrão",
+      "relaxed": "Tranquilo"
+    },
+    "unit": {
+      "seconds": "{{count}}s",
+      "cards": "{{count}} cartas"
+    },
+    "field": {
+      "sabotage": "Tempo de jogar cartas",
+      "prep": "Tempo de preparo",
+      "record": "Tempo de fala",
+      "sabotagePerJuror": "Cartas por jurado",
+      "sabotagePerDefendant": "Máx. cartas por réu"
+    }
+  }
+}

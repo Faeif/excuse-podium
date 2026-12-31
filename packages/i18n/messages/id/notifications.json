@@ -1,0 +1,102 @@
+{
+  "push": {
+    "challenge_reply": {
+      "title": "{{responderName}} menjawab tantanganmu",
+      "body": "Ketuk buat lihat apakah juri percaya alasan mereka."
+    },
+    "voice_ready": {
+      "title": "Suara “{{voiceName}}” sudah siap",
+      "body": "Ketuk buat coba dengar suara barumu."
+    },
+    "story_review_approved": {
+      "title": "“{{storyTitle}}” sudah tayang",
+      "body": "Ceritamu lolos tinjauan dan tampil di halaman komunitas."
+    },
+    "story_review_changes": {
+      "title": "Info tinjauan untuk “{{storyTitle}}”",
+      "body": "Buka ceritamu buat lihat masukan lalu ajukan ulang."
+    },
+    "story_milestone": {
+      "title": "“{{storyTitle}}” tembus {{playCount}} kali main!",
+      "body": "Buka ceritamu buat lihat reaksi para pemain."
+    },
+    "inbox_message": {
+      "title": "Pesan baru dari {{characterName}}",
+      "body": "Buka kotak masuk buat lihat apa kata mereka."
+    },
+    "daily_reminder": {
+      "title": "Jangan lewatkan check-in hari ini",
+      "body": "Jaga streak-mu dan cek situasi minggu ini."
+    }
+  },
+  "install": {
+    "heading": "Tambah ke Layar Utama",
+    "desc": "Buka layar penuh langsung dari layar utama tanpa bilah browser.",
+    "button": "Tambah app",
+    "installedBadge": "Berjalan dalam mode aplikasi",
+    "iosTitle": "Cara menambahkan di iPhone / iPad",
+    "iosStep1": "1. Ketuk tombol Bagikan di bagian bawah browser.",
+    "iosStep2": "2. Gulir ke bawah lalu pilih “Tambah ke Layar Utama”.",
+    "unsupportedHint": "Buka menu browser lalu pilih “Instal aplikasi” atau “Tambah ke Layar Utama”."
+  },
+  "update": {
+    "ready": "Versi baru sudah siap",
+    "action": "Perbarui sekarang",
+    "dismiss": "Nanti"
+  },
+  "settings": {
+    "heading": "Notifikasi",
+    "desc": "Dapat kabar saat teman menjawab tantangan, klon suara selesai, atau hasil tinjauan cerita masuk — selalu senyap saat kamu bermain.",
+    "signInHint": "Masuk dulu untuk mengatur notifikasi di perangkat ini.",
+    "notConfigured": "Notifikasi perangkat belum aktif saat ini.",
+    "unsupported": "Browser ini belum mendukung notifikasi perangkat.",
+    "iosInstallRequired": "Di iPhone / iPad, tambahkan aplikasi ini ke Layar Utama dan buka dari sana sebelum mengaktifkan notifikasi.",
+    "permissionDenied": "Notifikasi diblokir di browsermu. Izinkan notifikasi untuk situs ini di pengaturan browser untuk mengaktifkannya lagi.",
+    "masterTitle": "Aktifkan notifikasi di perangkat ini",
+    "masterDesc": "Aktif di {{count}} perangkat",
+    "masterDescOff": "Mati — ketuk untuk menerima notifikasi",
+    "enabling": "Mengaktifkan...",
+    "disabling": "Mematikan...",
+    "quietHoursTitle": "Jam tenang malam (22:00–08:00)",
+    "quietHoursDesc": "Tahan kabar yang nggak mendesak saat malam, sementara notifikasi klon suara selesai tetap masuk.",
+    "categoriesHeading": "Pilih kabar yang ingin kamu terima",
+    "categories": {
+      "challenge_reply": {
+        "title": "Balasan tantangan",
+        "desc": "Saat teman menjawab tautan tantangan yang kamu bagikan."
+      },
+      "voice_ready": {
+        "title": "Klon suara siap",
+        "desc": "Begitu proses klon suaramu selesai."
+      },
+      "story_review": {
+        "title": "Info tinjauan cerita",
+        "desc": "Saat cerita yang kamu ajukan disetujui atau ada masukan."
+      },
+      "story_milestone": {
+        "title": "Pencapaian main cerita",
+        "desc": "Saat pemain mencapai rekor main penting di ceritamu."
+      },
+      "inbox_message": {
+        "title": "Pesan kotak masuk karakter",
+        "desc": "Saat karakter menghubungimu setelah episode selesai."
+      },
+      "daily_reminder": {
+        "title": "Check-in harian & situasi mingguan",
+        "desc": "Maksimal satu sapaan ringan di hari kamu belum check-in."
+      }
+    },
+    "errorSave": "Pengaturan notifikasi gagal disimpan. Coba lagi ya."
+  },
+  "prompt": {
+    "voice": "Mau dapat kabar begitu klon suaramu siap?",
+    "challenge": "Mau dapat kabar saat teman menjawab tantanganmu?",
+    "review": "Mau dapat kabar saat tinjauan ceritamu selesai?",
+    "enable": "Aktifkan",
+    "later": "Nanti saja"
+  },
+  "toast": {
+    "open": "Buka",
+    "close": "Tutup"
+  }
+}

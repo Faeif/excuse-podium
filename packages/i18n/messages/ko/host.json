@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "상위 2명 결승 타이브레이크!",
+    "subtitle": "점수가 막상막하예요. 누가 제일 깔끔하게 빠져나갔는지 방에서 결정하세요.",
+    "vs": "VS",
+    "toResultsCta": "최종 순위 공개",
+    "voteHint": "지금 휴대폰으로 투표하세요. 관객이 승자를 가려요.",
+    "totalScore": "점수 {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "최종 시상대!",
+    "championTag": "라운드 챔피언",
+    "rankLabel": "#{{rank}}위",
+    "notScored": "이번 라운드는 심사 점수가 없어요",
+    "waitForHost": "호스트가 새 라운드를 시작하길 기다리는 중",
+    "wonRunoff": "결승 투표 {{votes}}표로 우승",
+    "scorePoints": "{{score}}점",
+    "aiSplit": "라운드 {{ai}} + 관객 투표 +{{crowd}} ({{max}}점 만점)",
+    "emptyScores": "라운드 종료! 한 판 더 하거나 새 에피소드를 골라 보세요.",
+    "playAgain": "다시 하기",
+    "changeStage": "에피소드 변경",
+    "closeRoom": "방 닫기",
+    "closing": "닫는 중…",
+    "championTitle": "변명 제왕",
+    "awardsHeading": "이번 라운드 수상",
+    "awards": {
+      "troublemaker": "트러블메이커",
+      "sniper": "단어 스나이퍼",
+      "daredevil": "강심장"
+    },
+    "mustHit": "필수 단어",
+    "bannedHit": "금지 단어",
+    "challengeBonus": "챌린지",
+    "aiOnly": "투표가 없어 심사위원 점수로만 결정",
+    "marks": {
+      "believable": "설득력",
+      "funny": "웃김",
+      "creative": "창의성",
+      "inCharacter": "몰입감"
+    }
+  },
+  "panel": {
+    "toggleButton": "호스트 제어",
+    "title": "호스트 제어 패널 (무대에 안 보임)",
+    "close": "숨기기",
+    "healthHeading": "시작 전 상태 점검",
+    "healthReady": "정상",
+    "healthDegraded": "확인 중",
+    "healthApi": "핵심 서비스",
+    "healthDb": "저장소",
+    "healthRealtime": "실시간 동기화",
+    "hotkeysHeading": "무대 단축키",
+    "actionUnlock": "오디오 잠금 해제 (U)",
+    "actionLockStart": "잠그고 시작 (L)",
+    "actionAdvance": "다음 단계 (Space)",
+    "actionPause": "타이머 일시정지 (P)",
+    "actionExtend": "+15초 연장",
+    "actionMute": "음소거 전환 (M)",
+    "actionReplay": "클립 다시 재생 (R)",
+    "actionSample": "백업 클립 불러오기 (S)",
+    "actionSkip": "현재 차례 건너뛰기 (K)",
+    "actionClose": "방 닫기",
+    "toastUnlocked": "무대 오디오가 켜졌어요",
+    "toastMuted": "무대 음소거됨",
+    "toastUnmuted": "무대 음소거 해제됨",
+    "toastAdvanced": "다음 단계로 넘어갔어요",
+    "toastPaused": "타이머를 일시정지했어요",
+    "toastExtended": "타이머를 15초 연장했어요",
+    "toastReplay": "현재 구간을 다시 재생해요",
+    "toastSample": "백업 리허설 클립을 불러왔어요",
+    "toastClosed": "방이 닫혔어요",
+    "toastError": "작업을 완료하지 못했어요",
+    "playersHeading": "참가자 목록",
+    "kickPlayer": "내보내기",
+    "kickedToast": "플레이어를 내보냈어요"
+  },
+  "closed": {
+    "title": "공연 끝! 함께해 주셔서 감사해요",
+    "subtitle": "이 방은 닫혔어요. 다른 에피소드로 다시 모여 보세요.",
+    "cta": "다른 에피소드 고르기"
+  },
+  "comments": {
+    "feed": "관객 댓글",
+    "hide": "댓글 숨기기 (C)",
+    "show": "댓글 보기 (C)",
+    "hidden": "댓글이 화면에서 숨겨졌어요",
+    "shown": "댓글이 화면에 다시 보여요"
+  },
+  "story": {
+    "goOn": "다음 전개 보기",
+    "begin": "1라운드 시작 →",
+    "nextRound": "다음 라운드로 →",
+    "again": "처음부터 다시 하기",
+    "believed": "{{name}} 통과! · {{points}}점",
+    "doubted": "{{name}} 실패 · {{points}}점 획득",
+    "silent": "이번 라운드엔 아무도 말하지 않았어요"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "뻥! 폭주",
+      "line0": "아무도 안 믿어요 — 전원 뻥! 연타 중",
+      "line1": "이 변명은 대체 어떻게 나온 거죠? 만장일치 뻥!",
+      "line2": "무대가 불타고 있어요 — 오늘 관객 진짜 빡세네요!"
+    },
+    "juryLeaderboard": {
+      "title": "촉 좋은 배심원 TOP 3",
+      "bestBet": "최고의 픽: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "엔딩 카드",
+    "copyCta": "요약 복사",
+    "copied": "복사됨!",
+    "downloadPng": "밈 포스터 저장 (9:16)",
+    "savingPng": "포스터 만드는 중...",
+    "savedPng": "포스터 저장 완료!",
+    "judgeRoastLabel": "심사위원 최강의 독설",
+    "alibiTitle": "알리바이 비교",
+    "alibiHint": "누구 말이 맞고 누가 자폭했는지 한눈에 보세요",
+    "alibiSilent": "(완전 침묵)",
+    "eyebrow": "EXCUSE PODIUM · 엔딩 카드",
+    "roomLabel": "방 {{code}}",
+    "ending": {
+      "saved": "완벽 탈출!",
+      "cap": "현행범 검거",
+      "chaos": "대혼란!"
+    },
+    "scoreLabel": "총점",
+    "shareSummary": "Excuse Podium 방 {{code}} — {{ending}} | 챔피언: {{name}} ({{score}}점)"
+  }
+}

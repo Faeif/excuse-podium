@@ -1,5 +1,5 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { JoinRoomResponse, type Player } from '@ep/contracts'
+import { JoinRoomResponse, type Player, sttHintForLocale } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -222,7 +222,10 @@ export function PhoneJoinPage() {
         },
         body: JSON.stringify({
           stageId,
-          languageHints: i18n.language.startsWith('th') ? ['th', 'en'] : ['en', 'th'],
+          languageHints: (() => {
+            const hint = sttHintForLocale(i18n.language)
+            return hint === 'en' ? ['en', 'th'] : [hint, 'en']
+          })(),
           enableSpeakerDiarization: true,
         }),
         signal: AbortSignal.timeout(3000),

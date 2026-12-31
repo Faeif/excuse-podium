@@ -1,5 +1,6 @@
 import { assetUrl, hasAsset } from '@ep/assets'
 import type { CreatorPage as Creator, CreatorHomeLayout, CreatorPostItem } from '@ep/contracts'
+import { formatCompactNumber, resolveBcp47 } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -48,11 +49,7 @@ const DEFAULT_LAYOUT: CreatorHomeLayout = {
   showPinned: true,
 }
 
-function formatCompact(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}m`
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`
-  return String(n)
-}
+const bcp47For = (lang: string) => resolveBcp47(lang)
 
 /**
  * Khui AI-inspired Creator Profile (`/@:handle` canonical URL + `/c/:id` permalink).
@@ -310,7 +307,7 @@ function ProfileHeader({
   onOpenEdit: () => void
   onOpenLink: (url: string) => void
 }) {
-  const { t } = useTranslation('create')
+  const { t, i18n } = useTranslation('create')
   const { t: tc } = useTranslation()
   const [exactFollowers, setExactFollowers] = useState(false)
   const [breakdownOpen, setBreakdownOpen] = useState(false)
@@ -383,8 +380,8 @@ function ProfileHeader({
             >
               <strong className="font-display text-title font-black text-cream tabular-nums">
                 {exactFollowers
-                  ? creator.followers.toLocaleString()
-                  : formatCompact(creator.followers)}
+                  ? creator.followers.toLocaleString(bcp47For(i18n.language))
+                  : formatCompactNumber(creator.followers, i18n.language)}
               </strong>
               <span className="text-micro text-cream-dim">
                 {tc('social.profile.stats.followers')}
@@ -398,7 +395,7 @@ function ProfileHeader({
                 className="flex cursor-pointer flex-col items-center rounded-lg px-2 py-0.5 hover:bg-ink/60"
               >
                 <strong className="inline-flex items-center gap-0.5 font-display text-title font-black text-cream tabular-nums">
-                  {formatCompact(totalEngagement)}
+                  {formatCompactNumber(totalEngagement, i18n.language)}
                   <IconChevron size={13} direction="down" />
                 </strong>
                 <span className="text-micro text-cream-dim">
@@ -410,13 +407,13 @@ function ProfileHeader({
                   <div className="flex justify-between text-caption text-cream-dim">
                     <span>{tc('social.profile.stats.plays')}</span>
                     <strong className="font-mono text-cream">
-                      {creator.plays.toLocaleString()}
+                      {creator.plays.toLocaleString(bcp47For(i18n.language))}
                     </strong>
                   </div>
                   <div className="mt-1.5 flex justify-between text-caption text-cream-dim">
                     <span>{tc('social.profile.stats.hearts')}</span>
                     <strong className="font-mono text-cream">
-                      {creator.hearts.toLocaleString()}
+                      {creator.hearts.toLocaleString(bcp47For(i18n.language))}
                     </strong>
                   </div>
                 </div>
@@ -556,7 +553,7 @@ function HomeTab({
   onOpenManageHome: () => void
   onOpenAllPosts: () => void
 }) {
-  const { t } = useTranslation('create')
+  const { t, i18n } = useTranslation('create')
   const { t: tc } = useTranslation()
   const pinnedStory = creator.stories.find((s) => s.slug === creator.pinned)
   const popularStories = useMemo(
@@ -596,7 +593,7 @@ function HomeTab({
               >
                 <p className="line-clamp-3 text-small text-cream">{post.body}</p>
                 <span className="text-micro text-cream-dim">
-                  {new Date(post.createdAt).toLocaleDateString()}
+                  {new Date(post.createdAt).toLocaleDateString(bcp47For(i18n.language))}
                 </span>
               </div>
             ))}

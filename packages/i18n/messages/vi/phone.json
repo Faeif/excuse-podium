@@ -1,0 +1,100 @@
+{
+  "jury": {
+    "predict": {
+      "eyebrow": "Đoán người thắng · Trước giờ diễn",
+      "title": "Ai sẽ thoát nạn?",
+      "subtitle": "Chọn 1 bị cáo để nhận +{{points}} điểm thưởng nếu đoán đúng",
+      "seatLabel": "Ghế {{seat}}",
+      "submit": "Chốt dự đoán",
+      "locked": "Đã chọn: {{name}}",
+      "waiting": "Đã chốt kèo — chuẩn bị vào show thôi!",
+      "alreadyVoted": "Bạn đã chốt dự đoán rồi",
+      "error": "Không gửi được dự đoán. Thử lại nhé."
+    },
+    "vote": {
+      "eyebrow": "Bình chọn trực tiếp · Xem lại",
+      "title": "Tin hay hô XẠO?",
+      "defendantLabel": "Đang lên sân khấu: {{name}}",
+      "cap": "XẠO!",
+      "capSub": "Không tin đâu",
+      "saved": "THOÁT!",
+      "savedSub": "Chém mượt quá",
+      "votedCap": "Bạn đã bấm XẠO!",
+      "votedSaved": "Bạn đã bấm THOÁT!",
+      "tally": "XẠO {{cap}} · THOÁT {{saved}}",
+      "alreadyVoted": "Bạn đã bình chọn lượt này rồi",
+      "waiting": "Đang chờ bị cáo tiếp theo",
+      "listening": "Nghe hết lời bào chữa đã. Xong rồi bình chọn ngay.",
+      "error": "Không gửi được phiếu. Thử lại nhé."
+    },
+    "react": {
+      "title": "Chạm để thả cảm xúc",
+      "cap": "XẠO!",
+      "saved": "Êm!",
+      "fire": "Cháy!",
+      "shameless": "Liều!",
+      "sentCount": "Đã thả {{count}}×",
+      "rateLimited": "Bấm từ từ thôi — chờ chút nhé!"
+    },
+    "snipe": {
+      "toastTitle": "DÍNH BẪY! +{{points}}",
+      "toastBody": "{{name}} lỡ miệng nói đúng từ “{{word}}” bạn gài!",
+      "dismiss": "Đóng"
+    },
+    "runoff": {
+      "eyebrow": "Hiệp phụ · Sát nút",
+      "title": "Chọn người thắng!",
+      "subtitle": "Top 2 chỉ chênh nhau {{gap}} điểm — bỏ lá phiếu quyết định nào!",
+      "voteFor": "Chọn {{name}}",
+      "locked": "Đã chọn {{name}}",
+      "waiting": "Đang chờ kết quả cuối",
+      "alreadyVoted": "Bạn đã bỏ phiếu hiệp phụ rồi",
+      "error": "Không gửi được phiếu hiệp phụ. Thử lại nhé.",
+      "tapToVote": "Chạm để bầu. Không đổi được đâu"
+    },
+    "result": {
+      "eyebrow": "Tổng kết Bồi thẩm",
+      "title": "Hạ màn rồi!",
+      "rankLabel": "Hạng #{{rank}}",
+      "totalBonus": "Tổng thưởng +{{points}}",
+      "predictHit": "Đoán trúng quán quân (+{{points}})",
+      "predictMiss": "Lượt này đoán hụt rồi. Lượt sau phục thù nhé.",
+      "predictNone": "Chưa gửi dự đoán (0)",
+      "snipeSummary": "Bẫy trúng {{count}} lần (+{{points}})",
+      "rankBonus": "Thưởng hạng {{rank}} (+{{points}})",
+      "leaderboardTitle": "Bảng xếp hạng Bồi thẩm",
+      "emptyLeaderboard": "Chưa có điểm bồi thẩm nào",
+      "loading": "Đang cộng điểm bồi thẩm...",
+      "retry": "Thử tải lại kết quả",
+      "backToEpisodes": "Về danh sách tập"
+    },
+    "closed": {
+      "title": "Phòng đã đóng",
+      "subtitle": "Cảm ơn bạn đã quẩy hết mình — hẹn gặp lại lượt sau nhé!",
+      "backHome": "Về danh sách tập"
+    },
+    "reconnect": {
+      "banner": "Mất tín hiệu — đang tự kết nối lại...",
+      "error": "Không kết nối lại được. Thử tải lại trang nhé."
+    },
+    "preview": {
+      "simulateSnipe": "Xem thử báo dính bẫy (+{{points}})",
+      "defaultSnipeWord": "quên"
+    }
+  },
+  "comment": {
+    "title": "Cà khịa sân khấu",
+    "placeholder": "Nói gì đó đi…",
+    "send": "Gửi",
+    "wait": "Chờ chút",
+    "shown": "Lên màn hình rồi!",
+    "blocked": "Câu này không hiện được. Thử từ khác nhé",
+    "failed": "Chưa gửi được. Thử lại nhé",
+    "quick": {
+      "cap": "Xạo ke!",
+      "laugh": "CƯỜI XỈU",
+      "saved": "Tôi tin nha",
+      "again": "Thêm nữa đi!"
+    }
+  }
+}

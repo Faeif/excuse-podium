@@ -1,0 +1,283 @@
+{
+  "account": {
+    "heading": "帳號與講台俱樂部",
+    "guestTitle": "尚未登入",
+    "guestDesc": "登入後即可開房、發布自訂劇集，並解鎖永久的講台俱樂部等級。",
+    "signInCta": "前往登入",
+    "signOutCta": "登出",
+    "economyTitle": "金幣與會員等級",
+    "openShopCta": "開啟金幣商店",
+    "openVipCta": "查看講台俱樂部"
+  },
+  "display": {
+    "paceHeading": "劇情節奏",
+    "motionHeading": "動態與動畫",
+    "reducedMotionTitle": "減少畫面動態效果",
+    "reducedMotionDesc": "降低螢幕震動與彈跳轉場，讓投影機與手機觀看更舒適。",
+    "themeNote": "深色攝影棚舞台主題專為教室與投影環境校調。"
+  },
+  "safety": {
+    "heading": "安全與內容規範",
+    "pgTitle": "闔家歡 PG 防護機制",
+    "pgDesc": "無論是即時對局或自訂劇集，系統皆會自動過濾不雅內容、有害言論與指令篡改。",
+    "voiceTitle": "語音保留與管理",
+    "voiceDesc": "對局錄音檔會依排程自動逾期刪除，克隆語音也可隨時永久刪除。",
+    "privacyLink": "閱讀完整隱私權政策"
+  },
+  "data": {
+    "heading": "個人資料與刪除",
+    "summaryTitle": "連結至你帳號的紀錄",
+    "summaryVoices": "已儲存的克隆語音：{{count}}",
+    "summaryUnlocks": "已解鎖的結局：{{count}}",
+    "summaryMatches": "已主辦的場次：{{count}}",
+    "summarySignInHint": "登入後即可檢視或刪除帳號紀錄。",
+    "dangerTitle": "永久刪除我的資料",
+    "dangerDesc": "這將立即從資料庫移除你的帳號、金幣紀錄、克隆語音與已解鎖結局，且無法復原。",
+    "confirmPrompt": "請輸入 DELETE 以確認永久刪除",
+    "confirmPlaceholder": "DELETE",
+    "passwordPrompt": "請輸入目前密碼以確認",
+    "passwordPlaceholder": "目前密碼",
+    "wrongPassword": "密碼不正確，請再試一次。",
+    "tooManyTries": "嘗試次數過多，請稍候再試。",
+    "deleteCta": "永久刪除我的資料",
+    "deleting": "正在刪除所有資料…",
+    "deletedToast": "你的帳號資料已永久刪除。",
+    "deleteError": "目前無法刪除資料，請再試一次。"
+  },
+  "about": {
+    "heading": "關於 Excuse Podium",
+    "tagline": "專為「一面共享舞台大螢幕＋全場每人一支手機」打造的綜藝風藉口角色扮演派對遊戲。",
+    "versionLabel": "目前版本",
+    "versionValue": "V3 攝影棚版",
+    "highlightsTitle": "產品特色",
+    "highlight1": "三位同場角色同步反應、鬥嘴與評分",
+    "highlight2": "流暢語音收音、無障礙打字備案與即時觀眾陷害互動",
+    "highlight3": "全站所有畫面完整支援泰文與英文"
+  },
+  "phoneHub": {
+    "navAria": "行動版導覽",
+    "episodes": "劇集",
+    "create": "創作",
+    "settings": "設定",
+    "vipBadge": "俱樂部"
+  },
+  "terms": {
+    "back": "← 返回設定",
+    "heading": "上台前的約定",
+    "fun": {
+      "title": "好笑，但不傷人",
+      "body": "禁止辱罵、歧視字眼或攻擊現場真人，過激訊息將會被系統過濾。"
+    },
+    "yours": {
+      "title": "你創作的劇集",
+      "body": "一旦發布，任何拿到連結的人都能開啟，你隨時可以刪除。"
+    },
+    "score": {
+      "title": "AI 評分",
+      "body": "純屬娛樂效果，不代表你的人格、能力或成績。"
+    },
+    "rules": {
+      "host": "房主須對自己開啟的房間負責，並挑選適合在場觀眾的劇集。",
+      "people": "未經當事人同意，請勿使用可辨識真人的姓名、照片或聲音。",
+      "voice": "請僅克隆你自己的聲音，或已取得對方同意的聲音。",
+      "coins": "金幣僅限本遊戲內使用，無法兌換現金。",
+      "change": "繼續遊玩即表示你同意這些條款與隱私權政策。"
+    }
+  },
+  "agents": {
+    "heading": "已連結的 AI 應用程式",
+    "intro": "讓 Claude、ChatGPT 或其他你慣用的 AI 幫你撰寫與修改故事，寫作與修改完全不耗金幣。",
+    "loading": "載入中…",
+    "failed": "目前無法載入。",
+    "retry": "重試",
+    "none": "尚未連結任何應用程式，操作步驟如下。",
+    "canEdit": "可讀取並修改故事",
+    "canRead": "僅可讀取",
+    "disconnect": "解除連結",
+    "disconnectApp": "解除 {{name}} 的連結",
+    "disconnectSure": "確定解除",
+    "keep": "保留連結",
+    "disconnectFailed": "操作失敗，請再試一次。",
+    "usage": "AI 應用程式本月修改次數",
+    "usageNote": "僅計算成功套用的修改，讀取不計次，每月重新計算。",
+    "addHeading": "連結應用程式",
+    "link": "連結網址",
+    "copy": "複製",
+    "copied": "已複製",
+    "whichApp": "你使用的是哪一款？",
+    "command": "指令",
+    "guides": {
+      "claude": {
+        "name": "Claude",
+        "steps": [
+          "開啟 Claude，前往「Settings › Connectors」",
+          "選擇「Add custom connector」並貼上上方連結",
+          "點選「Connect」，並在開啟的頁面中按允許",
+          "開啟新對話並試著說：「在 Excuse Podium 寫一篇關於貓咪偷吃媽媽生日蛋糕的故事」"
+        ]
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "steps": [
+          "複製下方指令並貼到終端機執行",
+          "開啟 Claude Code 並輸入 /mcp",
+          "選擇 excuse-podium 並登入"
+        ]
+      },
+      "chatgpt": {
+        "name": "ChatGPT",
+        "steps": [
+          "在 ChatGPT 設定中開啟開發者模式（並非所有方案皆提供）",
+          "新增應用程式並貼上上方連結",
+          "登入並按允許"
+        ]
+      },
+      "other": {
+        "name": "其他應用程式",
+        "steps": [
+          "找到該應用程式中新增 MCP 伺服器或連接器的位置",
+          "選擇連結（HTTP）並貼上上方網址",
+          "登入並按允許"
+        ]
+      }
+    },
+    "isNew": "{{name}} 已成功連結，隨時可用",
+    "isNewHint": "在該應用程式開個新對話，試著輸入：「在 Excuse Podium 寫一篇貓咪偷吃生日蛋糕的故事」",
+    "connected": "已連結",
+    "atWork": "運作中",
+    "unused": "尚未使用。到該應用程式開個新對話就能開始使喚啦。",
+    "since": "連結日期：{{date}}",
+    "did": {
+      "reading": "讀取了故事",
+      "testing": "試玩了故事",
+      "starting": "建立了故事",
+      "writing": "修改了故事"
+    },
+    "lastDid": "上次{{did}}《{{title}}》· {{ago}}",
+    "openStory": "開啟這篇故事",
+    "lastMade": "上次製作圖片或短片 · {{ago}}",
+    "coins": {
+      "heading": "允許 AI 應用程式使用金幣生成圖片與短片",
+      "hint": "繪製角色、場景與拍攝短片會消耗你的金幣；失敗的項目不會扣款",
+      "label": "每日額度上限",
+      "none": "不開放",
+      "perDay": "{{count}} 金幣",
+      "used": "AI 應用程式今日已使用",
+      "failed": "儲存失敗，請再試一次"
+    }
+  },
+  "connect": {
+    "title": "要讓 {{app}} 幫你寫故事嗎？",
+    "unnamed": "這個應用程式",
+    "from": "此請求來自 {{site}}。請確認是你本人發起的連結才按允許。",
+    "fromComputer": "此請求來自這台電腦上的程式。請確認是你本人發起的連結才按允許。",
+    "read": "讀取你創作的故事",
+    "saves": "你隨時可以在設定中解除連結",
+    "never": "它無法替你發布、刪除故事或花費金幣",
+    "mayEdit": "同時允許它建立與修改故事",
+    "mayEditNote": "關閉此選項即改為唯讀",
+    "allow": "允許",
+    "refuse": "不允許",
+    "failed": "無法送出你的決定，請返回該應用程式重新連結。",
+    "as": "目前登入：{{email}}",
+    "brokenTitle": "此連結無效",
+    "broken": "請從你的 AI 應用程式重新發起連結。",
+    "toSettings": "查看連結教學"
+  },
+  "plan": {
+    "heading": "你的方案",
+    "signIn": "登入即可查看方案與金幣",
+    "loading": "載入中…",
+    "failed": "目前無法載入。",
+    "retry": "重試",
+    "name": {
+      "free": "免費版",
+      "member": "前排通行證",
+      "creator": "創作者方案"
+    },
+    "until": "有效期至 {{date}}",
+    "manage": "管理方案",
+    "manageNote": "可前往 Stripe 頁面更換卡片、查看收據或取消訂閱",
+    "manageFailed": "無法開啟頁面，請再試一次。",
+    "manageNone": "目前沒有正在扣款的月費會員方案。",
+    "stories": "保留中的故事",
+    "edits": "本月 AI 應用程式修改次數",
+    "coins": "金幣與紅利",
+    "bought": "金幣",
+    "boughtNote": "全站通用（含 AI 與贊助），永不過期",
+    "bonus": "遊玩紅利",
+    "bonusNote": "僅限單人 AI 超額回合與語音功能（不可用於 AI 工作室 · 上限 200）",
+    "trial": "AI 體驗金",
+    "trialNote": "一次性免費 AI 故事體驗",
+    "topUp": "儲值金幣",
+    "compare": "選擇方案",
+    "perMonth": "每月 {{price}}",
+    "noCost": "免費",
+    "current": "目前方案",
+    "join": "每月 {{price}} 加入",
+    "notYet": "目前暫不開放訂閱",
+    "has": {
+      "stories": "可保留 {{count}} 篇故事",
+      "edits": "每月 {{count}} 次 AI 應用程式修改",
+      "free": "手動編輯、遊玩與發布皆不限次數",
+      "coins": "每月 {{coins}} 金幣，每天領取再多 {{daily}} 金幣",
+      "cancel": "隨時取消，已創作的故事永久保留",
+      "pictures": "可存放 {{count}} 張自訂圖片",
+      "anyStories": "不限篇數保留故事",
+      "anyEdits": "AI 應用程式修改次數無上限",
+      "style": "AI 可依照你的專屬畫風繪製",
+      "monthlyCoins": "每月 {{coins}} 金幣",
+      "switch": "你原本的通行證會立即停止扣款，權益保留至本期結束"
+    },
+    "history": "最新紀錄",
+    "historyNone": "尚無紀錄",
+    "kind": {
+      "topup": "購買金幣",
+      "membership": "月費方案",
+      "checkin": "每日簽到",
+      "member-day": "會員每日金幣",
+      "gift": "贈禮",
+      "story-ai": "故事 AI",
+      "voice": "語音與即時對戲",
+      "other": "其他",
+      "picture-ai": "AI 繪圖",
+      "clip-ai": "AI 短片"
+    },
+    "noLimit": "已使用 {{used}} · 無上限"
+  },
+  "security": {
+    "heading": "登入與安全性",
+    "loadFailed": "無法載入帳號資訊",
+    "retry": "重試",
+    "password": "密碼",
+    "passwordSet": "可使用電子郵件與密碼登入",
+    "passwordNone": "此帳號尚未設定密碼",
+    "change": "變更密碼",
+    "changed": "密碼已變更，其他裝置需要重新登入。",
+    "oldPassword": "目前密碼",
+    "save": "儲存新密碼",
+    "cancel": "取消",
+    "wrongPassword": "目前密碼不正確",
+    "googleOn": "已連結，可直接使用 Google 按鈕登入。",
+    "googleOff": "連結後即使忘記密碼也能快速登入，需使用相同信箱。",
+    "googleConnect": "連結 Google",
+    "googleFailed": "連結失敗，請使用與本帳號相同信箱的 Google 帳號。",
+    "devices": "已登入的裝置",
+    "here": "此裝置",
+    "endOthers": "登出所有其他裝置",
+    "endFailed": "無法登出其他裝置，請再試一次。",
+    "device": {
+      "iphone": "iPhone",
+      "ipad": "iPad",
+      "android": "Android 手機或平板",
+      "mac": "Mac 或 iPad",
+      "windows": "Windows 電腦",
+      "other": "其他裝置"
+    },
+    "delete": "刪除帳號",
+    "deleteDetail": "移除你的帳號與所有相關資料",
+    "deleteCta": "查看方式",
+    "devices_stale": "請重新登入以查看裝置清單。",
+    "devices_failed": "無法載入裝置清單。"
+  }
+}

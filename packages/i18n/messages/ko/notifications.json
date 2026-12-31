@@ -1,0 +1,102 @@
+{
+  "push": {
+    "challenge_reply": {
+      "title": "{{responderName}}님이 챌린지에 답했어요",
+      "body": "탭해서 심사위원이 변명을 믿었는지 확인해 보세요."
+    },
+    "voice_ready": {
+      "title": "음성 “{{voiceName}}” 준비 완료",
+      "body": "탭해서 새 음성을 미리 들어보세요."
+    },
+    "story_review_approved": {
+      "title": "“{{storyTitle}}” 공개 완료",
+      "body": "검토를 통과해 커뮤니티 페이지에 올라갔어요."
+    },
+    "story_review_changes": {
+      "title": "“{{storyTitle}}” 검토 업데이트",
+      "body": "스토리를 열어 피드백을 확인하고 다시 제출해 주세요."
+    },
+    "story_milestone": {
+      "title": "“{{storyTitle}}” 플레이 {{playCount}}회 달성!",
+      "body": "스토리를 열어 플레이어 반응을 확인해 보세요."
+    },
+    "inbox_message": {
+      "title": "{{characterName}}의 새 메시지",
+      "body": "메시지함을 열어 어떤 말을 남겼는지 확인해 보세요."
+    },
+    "daily_reminder": {
+      "title": "오늘 출석 체크 잊지 마세요",
+      "body": "연속 기록을 이어가고 이번 주 주제도 확인해 보세요."
+    }
+  },
+  "install": {
+    "heading": "홈 화면에 추가",
+    "desc": "브라우저 주소창 없이 홈 화면에서 전체 화면으로 바로 실행해요.",
+    "button": "앱 추가",
+    "installedBadge": "앱 모드로 실행 중",
+    "iosTitle": "iPhone / iPad 추가 방법",
+    "iosStep1": "1. 브라우저 하단의 공유 버튼을 탭하세요.",
+    "iosStep2": "2. 아래로 내려 “홈 화면에 추가”를 선택하세요.",
+    "unsupportedHint": "브라우저 메뉴에서 “앱 설치” 또는 “홈 화면에 추가”를 선택하세요."
+  },
+  "update": {
+    "ready": "새 버전이 준비됐어요",
+    "action": "지금 업데이트",
+    "dismiss": "나중에"
+  },
+  "settings": {
+    "heading": "알림",
+    "desc": "친구의 챌린지 답변, 복제 음성 완료, 스토리 검토 소식을 받아보세요. 플레이 중엔 항상 조용해요.",
+    "signInHint": "로그인하면 이 기기의 알림을 관리할 수 있어요.",
+    "notConfigured": "현재 기기 알림이 활성화되어 있지 않아요.",
+    "unsupported": "이 브라우저는 기기 알림을 지원하지 않아요.",
+    "iosInstallRequired": "iPhone / iPad에서는 앱을 홈 화면에 추가하고 거기서 열어야 알림을 켤 수 있어요.",
+    "permissionDenied": "브라우저에서 알림이 차단되어 있어요. 브라우저 설정에서 이 사이트 알림을 허용해 주세요.",
+    "masterTitle": "이 기기에서 알림 받기",
+    "masterDesc": "{{count}}대 기기에서 활성화됨",
+    "masterDescOff": "꺼짐 — 탭해서 알림 받기",
+    "enabling": "켜는 중...",
+    "disabling": "끄는 중...",
+    "quietHoursTitle": "야간 방해금지 (22:00–08:00)",
+    "quietHoursDesc": "밤에는 급하지 않은 알림을 보류하고, 음성 복제 완료 알림만 보내요.",
+    "categoriesHeading": "알림 받을 항목",
+    "categories": {
+      "challenge_reply": {
+        "title": "챌린지 답변",
+        "desc": "공유한 챌린지 링크에 친구가 답했을 때"
+      },
+      "voice_ready": {
+        "title": "복제 음성 완료",
+        "desc": "복제 음성 처리가 끝나자마자"
+      },
+      "story_review": {
+        "title": "스토리 검토 소식",
+        "desc": "제출한 스토리가 승인되거나 피드백이 도착했을 때"
+      },
+      "story_milestone": {
+        "title": "스토리 플레이 마일스톤",
+        "desc": "내 스토리가 주요 플레이 수를 달성했을 때"
+      },
+      "inbox_message": {
+        "title": "캐릭터 메시지",
+        "desc": "에피소드 종료 후 캐릭터가 먼저 말을 걸어올 때"
+      },
+      "daily_reminder": {
+        "title": "출석 체크 & 주간 주제",
+        "desc": "아직 출석하지 않은 날에 하루 한 번만 가볍게 알려드려요."
+      }
+    },
+    "errorSave": "알림 설정을 저장하지 못했어요. 다시 시도해 주세요."
+  },
+  "prompt": {
+    "voice": "복제 음성이 완성되면 바로 알림을 받을까요?",
+    "challenge": "친구가 챌린지에 답하면 알림을 받을까요?",
+    "review": "스토리 검토 결과가 나오면 알림을 받을까요?",
+    "enable": "켜기",
+    "later": "나중에"
+  },
+  "toast": {
+    "open": "열기",
+    "close": "닫기"
+  }
+}

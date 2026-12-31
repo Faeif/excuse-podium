@@ -1,0 +1,102 @@
+{
+  "push": {
+    "challenge_reply": {
+      "title": "{{responderName}} 回應了你的挑戰",
+      "body": "點開看看評審有沒有信他的藉口。"
+    },
+    "voice_ready": {
+      "title": "語音「{{voiceName}}」已就緒",
+      "body": "點擊試聽你的新克隆語音。"
+    },
+    "story_review_approved": {
+      "title": "「{{storyTitle}}」已正式上架",
+      "body": "你的故事已通過審核，現在公開在社群頁面。"
+    },
+    "story_review_changes": {
+      "title": "「{{storyTitle}}」有新的審核通知",
+      "body": "開啟故事查看建議回饋並重新送審。"
+    },
+    "story_milestone": {
+      "title": "「{{storyTitle}}」遊玩次數突破 {{playCount}}！",
+      "body": "打開故事看看玩家們的反應吧。"
+    },
+    "inbox_message": {
+      "title": "來自 {{characterName}} 的新訊息",
+      "body": "打開收件匣看看他們說了什麼。"
+    },
+    "daily_reminder": {
+      "title": "別忘了今天的簽到",
+      "body": "保持連續簽到紀錄，順便看看本週話題。"
+    }
+  },
+  "install": {
+    "heading": "加入主畫面",
+    "desc": "從主畫面直接全螢幕啟動，不被瀏覽器工具列擋住。",
+    "button": "新增應用程式",
+    "installedBadge": "目前以應用程式模式執行",
+    "iosTitle": "iPhone / iPad 加入教學",
+    "iosStep1": "1. 點擊瀏覽器底部的「分享」按鈕。",
+    "iosStep2": "2. 往下滑動並選擇「加入主畫面」。",
+    "unsupportedHint": "請從瀏覽器選單選擇「安裝應用程式」或「加入主畫面」。"
+  },
+  "update": {
+    "ready": "有新版本可以更新了",
+    "action": "立即更新",
+    "dismiss": "稍後"
+  },
+  "settings": {
+    "heading": "通知設定",
+    "desc": "朋友回覆挑戰、語音克隆完成或故事審核有結果時通知你，遊玩期間一律靜音。",
+    "signInHint": "登入後即可管理此裝置的通知設定。",
+    "notConfigured": "目前尚未啟用裝置推播通知。",
+    "unsupported": "此瀏覽器不支援裝置推播通知。",
+    "iosInstallRequired": "在 iPhone / iPad 上，請先將此網站「加入主畫面」並從主畫面開啟，再開啟通知。",
+    "permissionDenied": "瀏覽器已封鎖通知。請在瀏覽器設定中允許本網站的通知權限後再試。",
+    "masterTitle": "在此裝置開啟通知",
+    "masterDesc": "已在 {{count}} 台裝置啟用",
+    "masterDescOff": "已關閉，點擊即可接收通知",
+    "enabling": "開啟中…",
+    "disabling": "關閉中…",
+    "quietHoursTitle": "夜間勿擾時段（22:00–08:00）",
+    "quietHoursDesc": "夜間暫緩非緊急通知，但克隆語音完成仍會即時通知。",
+    "categoriesHeading": "選擇要接收的通知類型",
+    "categories": {
+      "challenge_reply": {
+        "title": "挑戰回覆",
+        "desc": "朋友回應你分享的挑戰連結時。"
+      },
+      "voice_ready": {
+        "title": "克隆語音完成",
+        "desc": "你的克隆語音一處理完成就立即通知。"
+      },
+      "story_review": {
+        "title": "故事審核通知",
+        "desc": "你送審的故事通過或收到修改建議時。"
+      },
+      "story_milestone": {
+        "title": "遊玩里程碑",
+        "desc": "你的故事達成重要遊玩次數里程碑時。"
+      },
+      "inbox_message": {
+        "title": "角色來信",
+        "desc": "角色在劇集結束後傳訊息找你時。"
+      },
+      "daily_reminder": {
+        "title": "每日簽到與每週話題",
+        "desc": "在你當天還沒簽到時，最多輕聲提醒一次。"
+      }
+    },
+    "errorSave": "無法儲存通知設定，請再試一次。"
+  },
+  "prompt": {
+    "voice": "要在克隆語音完成時立刻通知你嗎？",
+    "challenge": "要在朋友回覆挑戰時通知你嗎？",
+    "review": "要在故事審核有結果時通知你嗎？",
+    "enable": "開啟",
+    "later": "暫不"
+  },
+  "toast": {
+    "open": "開啟",
+    "close": "關閉"
+  }
+}

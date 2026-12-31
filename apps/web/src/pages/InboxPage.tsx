@@ -6,6 +6,7 @@ import type {
   CharacterThread,
   InboxQuotaStatus,
 } from '@ep/contracts'
+import { resolveBcp47 } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
@@ -98,10 +99,10 @@ function isToday(iso: string): boolean {
   )
 }
 
-function formatClock(iso: string): string {
+function formatClock(iso: string, lang?: string): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime()) || d.getTime() === 0) return ''
-  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  return d.toLocaleTimeString(resolveBcp47(lang), { hour: '2-digit', minute: '2-digit' })
 }
 
 /** World-class full-viewport Private DM Messenger (Mobile Master-Detail + Edge-to-Edge Desktop). */
@@ -766,7 +767,7 @@ export function InboxPage() {
                           <div
                             className={`mt-1 flex items-center gap-1 text-micro text-cream-dim/70 ${isPlayer ? 'pr-1' : 'pl-10'}`}
                           >
-                            <span>{formatClock(msg.createdAt)}</span>
+                            <span>{formatClock(msg.createdAt, i18n.language)}</span>
                             {isLatestPlayer && (
                               <span className="inline-flex items-center gap-0.5 text-marquee/80">
                                 <IconCheck size={11} />
@@ -1235,7 +1236,7 @@ function ThreadGroup({
   onReset: (storyId: string) => void
   onDelete: (storyId: string) => void
 }) {
-  const { t } = useTranslation('solo')
+  const { t, i18n } = useTranslation('solo')
   return (
     <div className="flex flex-col gap-1">
       <span className="px-2.5 text-micro font-bold text-cream-dim">{label}</span>
@@ -1275,7 +1276,7 @@ function ThreadGroup({
                         {keepThaiWords(th.characterName)}
                       </span>
                       <span className="shrink-0 text-micro text-cream-dim/70">
-                        {formatClock(th.updatedAt)}
+                        {formatClock(th.updatedAt, i18n.language)}
                       </span>
                     </span>
                     <span className="block truncate text-caption text-cream-dim">{latest}</span>

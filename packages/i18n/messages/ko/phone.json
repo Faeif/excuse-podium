@@ -1,0 +1,100 @@
+{
+  "jury": {
+    "predict": {
+      "eyebrow": "우승자 예측 · 공연 전",
+      "title": "누가 살아남을까요?",
+      "subtitle": "피고 1명을 골라 맞히면 +{{points}} 보너스",
+      "seatLabel": "자리 {{seat}}",
+      "submit": "예측 확정",
+      "locked": "선택: {{name}}",
+      "waiting": "예측 완료 — 곧 무대가 시작돼요!",
+      "alreadyVoted": "이미 예측을 완료했어요",
+      "error": "예측을 보내지 못했어요. 다시 시도해 주세요."
+    },
+    "vote": {
+      "eyebrow": "실시간 투표 · 리플레이",
+      "title": "믿어줄까요, 뻥일까요?",
+      "defendantLabel": "무대 위: {{name}}",
+      "cap": "뻥!",
+      "capSub": "못 믿겠음",
+      "saved": "세이브!",
+      "savedSub": "완벽 탈출",
+      "votedCap": "뻥!에 투표했어요",
+      "votedSaved": "세이브!에 투표했어요",
+      "tally": "뻥 {{cap}} · 세이브 {{saved}}",
+      "alreadyVoted": "이 차례에는 이미 투표했어요",
+      "waiting": "다음 피고 대기 중",
+      "listening": "먼저 변명을 들어보세요. 끝나면 바로 투표해요.",
+      "error": "투표를 보내지 못했어요. 다시 시도해 주세요."
+    },
+    "react": {
+      "title": "탭해서 리액션",
+      "cap": "뻥!",
+      "saved": "세이브!",
+      "fire": "레전드!",
+      "shameless": "뻔뻔!",
+      "sentCount": "{{count}}회 전송",
+      "rateLimited": "잠깐 천천히 눌러 주세요!"
+    },
+    "snipe": {
+      "toastTitle": "저격 성공! +{{points}}",
+      "toastBody": "{{name}}이(가) 당신이 던진 “{{word}}”을(를) 말해버렸어요!",
+      "dismiss": "닫기"
+    },
+    "runoff": {
+      "eyebrow": "타이브레이크 · 초접전",
+      "title": "승자를 결정하세요!",
+      "subtitle": "상위 2명 차이가 {{gap}}점이에요 — 결정적인 한 표를 던지세요!",
+      "voteFor": "{{name}} 응원",
+      "locked": "{{name}}에 투표함",
+      "waiting": "최종 집계 대기 중",
+      "alreadyVoted": "결승 투표에 이미 참여했어요",
+      "error": "투표를 보내지 못했어요. 다시 시도해 주세요.",
+      "tapToVote": "탭해서 투표하세요. 바꿀 수 없어요"
+    },
+    "result": {
+      "eyebrow": "배심원 리캡",
+      "title": "공연 종료!",
+      "rankLabel": "#{{rank}}위",
+      "totalBonus": "총 보너스 +{{points}}",
+      "predictHit": "우승자 예측 성공 (+{{points}})",
+      "predictMiss": "아쉽지만 빗나갔어요. 다음 라운드에 도전해 보세요.",
+      "predictNone": "예측 미참여 (0)",
+      "snipeSummary": "저격 {{count}}회 적중 (+{{points}})",
+      "rankBonus": "{{rank}}위 보너스 (+{{points}})",
+      "leaderboardTitle": "배심원 순위표",
+      "emptyLeaderboard": "아직 배심원 점수가 없어요",
+      "loading": "배심원 최종 점수 집계 중...",
+      "retry": "결과 다시 불러오기",
+      "backToEpisodes": "에피소드로 돌아가기"
+    },
+    "closed": {
+      "title": "방 종료",
+      "subtitle": "함께 무대를 뒤집어 주셔서 감사해요 — 다음 라운드에서 만나요!",
+      "backHome": "에피소드로 돌아가기"
+    },
+    "reconnect": {
+      "banner": "연결이 끊겼어요 — 자동으로 다시 연결 중...",
+      "error": "다시 연결하지 못했어요. 새로고침해 주세요."
+    },
+    "preview": {
+      "simulateSnipe": "저격 알림 미리보기 (+{{points}})",
+      "defaultSnipeWord": "깜빡"
+    }
+  },
+  "comment": {
+    "title": "무대에 한마디",
+    "placeholder": "한마디 던져보세요…",
+    "send": "전송",
+    "wait": "잠깐만요",
+    "shown": "화면에 떴어요!",
+    "blocked": "화면에 띄울 수 없는 표현이에요. 다른 말로 해 주세요",
+    "failed": "전송되지 않았어요. 다시 시도해 주세요",
+    "quick": {
+      "cap": "완전 뻥!",
+      "laugh": "ㅋㅋㅋㅋ",
+      "saved": "인정함",
+      "again": "앵콜!"
+    }
+  }
+}

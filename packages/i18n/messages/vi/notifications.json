@@ -1,0 +1,102 @@
+{
+  "push": {
+    "challenge_reply": {
+      "title": "{{responderName}} đã đáp trả thách đấu của bạn",
+      "body": "Chạm để xem giám khảo có tin lời bào chữa của họ không."
+    },
+    "voice_ready": {
+      "title": "Giọng “{{voiceName}}” đã sẵn sàng",
+      "body": "Chạm để nghe thử giọng mới của bạn."
+    },
+    "story_review_approved": {
+      "title": "“{{storyTitle}}” đã lên sóng",
+      "body": "Truyện của bạn đã qua kiểm duyệt và xuất hiện trên trang cộng đồng."
+    },
+    "story_review_changes": {
+      "title": "Cập nhật duyệt cho “{{storyTitle}}”",
+      "body": "Mở truyện để xem góp ý và gửi duyệt lại."
+    },
+    "story_milestone": {
+      "title": "“{{storyTitle}}” đạt {{playCount}} lượt chơi!",
+      "body": "Mở truyện để xem phản hồi của người chơi."
+    },
+    "inbox_message": {
+      "title": "Tin nhắn mới từ {{characterName}}",
+      "body": "Mở hộp thư để xem họ muốn nhắn gì với bạn."
+    },
+    "daily_reminder": {
+      "title": "Đừng quên điểm danh hôm nay",
+      "body": "Giữ chuỗi điểm danh và xem đề bài tuần này nhé."
+    }
+  },
+  "install": {
+    "heading": "Thêm vào màn hình chính",
+    "desc": "Mở toàn màn hình ngay từ màn hình chính, không vướng thanh trình duyệt.",
+    "button": "Thêm app",
+    "installedBadge": "Đang chạy ở chế độ app",
+    "iosTitle": "Cách thêm trên iPhone / iPad",
+    "iosStep1": "1. Chạm nút Chia sẻ ở cạnh dưới trình duyệt.",
+    "iosStep2": "2. Kéo xuống và chọn “Thêm vào MH chính”.",
+    "unsupportedHint": "Mở menu trình duyệt và chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”."
+  },
+  "update": {
+    "ready": "Đã có phiên bản mới",
+    "action": "Cập nhật ngay",
+    "dismiss": "Để sau"
+  },
+  "settings": {
+    "heading": "Thông báo",
+    "desc": "Nhận báo khi bạn bè trả lời thách đấu, giọng nhân bản xong, hoặc kết quả duyệt truyện — luôn im lặng khi bạn đang chơi.",
+    "signInHint": "Đăng nhập để quản lý thông báo trên thiết bị này.",
+    "notConfigured": "Thông báo thiết bị hiện chưa được bật.",
+    "unsupported": "Trình duyệt này không hỗ trợ thông báo đẩy.",
+    "iosInstallRequired": "Trên iPhone / iPad, hãy thêm app vào Màn hình chính rồi mở từ đó trước khi bật thông báo.",
+    "permissionDenied": "Thông báo đang bị chặn trong trình duyệt. Cho phép thông báo cho trang này trong cài đặt để bật lại nhé.",
+    "masterTitle": "Bật thông báo trên thiết bị này",
+    "masterDesc": "Đang bật trên {{count}} thiết bị",
+    "masterDescOff": "Đang tắt — chạm để nhận thông báo",
+    "enabling": "Đang bật...",
+    "disabling": "Đang tắt...",
+    "quietHoursTitle": "Giờ yên tĩnh ban đêm (22:00–08:00)",
+    "quietHoursDesc": "Tạm giữ thông báo không gấp qua đêm, nhưng vẫn báo khi giọng nhân bản đã xong.",
+    "categoriesHeading": "Chọn loại thông báo muốn nhận",
+    "categories": {
+      "challenge_reply": {
+        "title": "Phản hồi thách đấu",
+        "desc": "Khi bạn bè đáp trả link thách đấu bạn chia sẻ."
+      },
+      "voice_ready": {
+        "title": "Giọng nhân bản sẵn sàng",
+        "desc": "Ngay khi giọng nhân bản của bạn xử lý xong."
+      },
+      "story_review": {
+        "title": "Trạng thái duyệt truyện",
+        "desc": "Khi truyện gửi duyệt được chấp nhận hoặc có góp ý."
+      },
+      "story_milestone": {
+        "title": "Cột mốc lượt chơi",
+        "desc": "Khi truyện của bạn đạt các mốc lượt chơi mới."
+      },
+      "inbox_message": {
+        "title": "Tin nhắn từ nhân vật",
+        "desc": "Khi một nhân vật nhắn tin hỏi thăm sau tập chơi."
+      },
+      "daily_reminder": {
+        "title": "Điểm danh & đề bài tuần",
+        "desc": "Tối đa một lời nhắc nhẹ vào ngày bạn chưa điểm danh."
+      }
+    },
+    "errorSave": "Không lưu được cài đặt thông báo. Thử lại nhé."
+  },
+  "prompt": {
+    "voice": "Nhận báo ngay khi giọng nhân bản của bạn sẵn sàng nhé?",
+    "challenge": "Nhận báo khi bạn bè đáp trả thách đấu của bạn nhé?",
+    "review": "Nhận báo khi kết quả duyệt truyện có sẵn nhé?",
+    "enable": "Bật ngay",
+    "later": "Để sau"
+  },
+  "toast": {
+    "open": "Mở",
+    "close": "Đóng"
+  }
+}

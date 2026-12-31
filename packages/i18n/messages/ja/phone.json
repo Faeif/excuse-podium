@@ -1,0 +1,100 @@
+{
+  "jury": {
+    "predict": {
+      "eyebrow": "勝者予想 · 開演前",
+      "title": "誰が生き残る？",
+      "subtitle": "被告を1人選ぼう。的中でボーナス +{{points}}",
+      "seatLabel": "席 {{seat}}",
+      "submit": "予想を確定",
+      "locked": "予想済み: {{name}}",
+      "waiting": "予想完了！開演までお待ちください",
+      "alreadyVoted": "予想は既に確定しています",
+      "error": "予想を送信できませんでした。もう一度お試しください。"
+    },
+    "vote": {
+      "eyebrow": "リアルタイム投票",
+      "title": "信じる？ダウト？",
+      "defendantLabel": "登壇中: {{name}}",
+      "cap": "ウソ！",
+      "capSub": "信用ならない",
+      "saved": "セーフ！",
+      "savedSub": "うまい逃げ切り",
+      "votedCap": "「ウソ！」に投票済み",
+      "votedSaved": "「セーフ！」に投票済み",
+      "tally": "ウソ {{cap}} · セーフ {{saved}}",
+      "alreadyVoted": "このターンは既に投票済みです",
+      "waiting": "次の被告を待機中",
+      "listening": "まず言い訳を聞きましょう。そのすぐ後に投票できます。",
+      "error": "投票を送信できませんでした。もう一度お試しください。"
+    },
+    "react": {
+      "title": "タップで盛り上げよう",
+      "cap": "ウソ！",
+      "saved": "セーフ！",
+      "fire": "熱い！",
+      "shameless": "度胸ある！",
+      "sentCount": "{{count}} 回送信",
+      "rateLimited": "連打は少しだけお休みください！"
+    },
+    "snipe": {
+      "toastTitle": "スナイプ成功！ +{{points}}",
+      "toastBody": "{{name}} があなたの投げた「{{word}}」をうっかり言いました！",
+      "dismiss": "閉じる"
+    },
+    "runoff": {
+      "eyebrow": "決選投票 · 超接戦",
+      "title": "勝者を決めろ！",
+      "subtitle": "上位2名の差はわずか {{gap}} pt。運命の一票を！",
+      "voteFor": "{{name}} に投票",
+      "locked": "{{name}} に投票済み",
+      "waiting": "最終集計を待機中",
+      "alreadyVoted": "決選投票には既に投票済みです",
+      "error": "投票を送信できませんでした。もう一度お試しください。",
+      "tapToVote": "タップで投票（後から変更はできません）"
+    },
+    "result": {
+      "eyebrow": "審査員レポート",
+      "title": "終演！お疲れさま",
+      "rankLabel": "#{{rank}} 位",
+      "totalBonus": "合計ボーナス +{{points}}",
+      "predictHit": "勝者予想が的中！（+{{points}}）",
+      "predictMiss": "今回は外れ。次のラウンドでリベンジ！",
+      "predictNone": "予想未送信（0）",
+      "snipeSummary": "スナイプ {{count}} 回成功（+{{points}}）",
+      "rankBonus": "{{rank}} 位ボーナス（+{{points}}）",
+      "leaderboardTitle": "審査員ランキング",
+      "emptyLeaderboard": "審査員スコアはまだ記録されていません",
+      "loading": "最終スコアを集計中…",
+      "retry": "再読み込み",
+      "backToEpisodes": "エピソード一覧へ"
+    },
+    "closed": {
+      "title": "ルーム終了",
+      "subtitle": "ご参加ありがとうございました！また次のラウンドで。",
+      "backHome": "エピソード一覧へ"
+    },
+    "reconnect": {
+      "banner": "通信が切れました。自動で再接続しています…",
+      "error": "再接続できませんでした。ページを更新してください。"
+    },
+    "preview": {
+      "simulateSnipe": "スナイプ通知を試す (+{{points}})",
+      "defaultSnipeWord": "忘れた"
+    }
+  },
+  "comment": {
+    "title": "ステージにヤジを送る",
+    "placeholder": "ひとこと入力…",
+    "send": "送信",
+    "wait": "少し待機",
+    "shown": "画面に表示されました！",
+    "blocked": "その内容は表示できません。別の言葉をお試しください。",
+    "failed": "送信できませんでした。もう一度お試しください。",
+    "quick": {
+      "cap": "ウソすぎ！",
+      "laugh": "草",
+      "saved": "信じた",
+      "again": "アンコール！"
+    }
+  }
+}

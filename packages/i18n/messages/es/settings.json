@@ -1,0 +1,283 @@
+{
+  "account": {
+    "heading": "Cuenta y Podium Club",
+    "guestTitle": "No iniciaste sesión",
+    "guestDesc": "Inicia sesión para crear salas, publicar episodios propios y desbloquear rangos permanentes de Podium Club.",
+    "signInCta": "Ir a iniciar sesión",
+    "signOutCta": "Cerrar sesión",
+    "economyTitle": "Monedas y rango de membresía",
+    "openShopCta": "Abrir tienda de monedas",
+    "openVipCta": "Ver Podium Club"
+  },
+  "display": {
+    "paceHeading": "Ritmo de la historia",
+    "motionHeading": "Movimiento y animaciones",
+    "reducedMotionTitle": "Reducir movimiento en pantalla",
+    "reducedMotionDesc": "Suaviza sacudidas y transiciones para que sea cómodo en proyectores y celulares.",
+    "themeNote": "Nuestro tema oscuro de escenario está calibrado para aulas y proyectores."
+  },
+  "safety": {
+    "heading": "Seguridad y normas de contenido",
+    "pgTitle": "Filtros aptos para todo público",
+    "pgDesc": "El contenido explícito, el lenguaje dañino y los intentos de manipular la IA se filtran tanto en vivo como en episodios propios.",
+    "voiceTitle": "Retención y control de audio",
+    "voiceDesc": "Los audios de partidas en vivo vencen automáticamente y las voces clonadas se pueden borrar para siempre en cualquier momento.",
+    "privacyLink": "Leer la política de privacidad"
+  },
+  "data": {
+    "heading": "Datos personales y borrado",
+    "summaryTitle": "Registros vinculados a tu cuenta",
+    "summaryVoices": "Voces clonadas guardadas: {{count}}",
+    "summaryUnlocks": "Finales desbloqueados: {{count}}",
+    "summaryMatches": "Partidas organizadas: {{count}}",
+    "summarySignInHint": "Inicia sesión para revisar o borrar los registros de tu cuenta.",
+    "dangerTitle": "Borrar mis datos para siempre",
+    "dangerDesc": "Esto elimina de inmediato tu cuenta, historial de monedas, voces clonadas y finales desbloqueados de la base de datos. No se puede deshacer.",
+    "confirmPrompt": "Escribe DELETE para confirmar el borrado permanente",
+    "confirmPlaceholder": "DELETE",
+    "passwordPrompt": "Ingresa tu contraseña actual para confirmar",
+    "passwordPlaceholder": "Contraseña actual",
+    "wrongPassword": "Esa contraseña es incorrecta. Intenta de nuevo.",
+    "tooManyTries": "Demasiados intentos. Espera un momento e intenta de nuevo.",
+    "deleteCta": "Borrar mis datos para siempre",
+    "deleting": "Borrando todos los datos…",
+    "deletedToast": "Los datos de tu cuenta fueron borrados para siempre.",
+    "deleteError": "No se pudieron borrar los datos ahora. Intenta de nuevo."
+  },
+  "about": {
+    "heading": "Acerca de Excuse Podium",
+    "tagline": "Un juego de fiesta en vivo de excusas y rol diseñado para una pantalla compartida y el celular de cada persona.",
+    "versionLabel": "Edición actual",
+    "versionValue": "V3 Broadcast Edition",
+    "highlightsTitle": "Puntos destacados",
+    "highlight1": "Tres personajes en escena reaccionan, bromean y puntúan a la vez",
+    "highlight2": "Grabación de voz fluida, respaldo por texto accesible y sabotaje en vivo",
+    "highlight3": "Soporte completo en tailandés e inglés en cada pantalla"
+  },
+  "phoneHub": {
+    "navAria": "Navegación móvil",
+    "episodes": "Episodios",
+    "create": "Crear",
+    "settings": "Ajustes",
+    "vipBadge": "Club"
+  },
+  "terms": {
+    "back": "← Volver a ajustes",
+    "heading": "Antes de subir al escenario",
+    "fun": {
+      "title": "Gracioso, nunca cruel",
+      "body": "Sin insultos ni burlas sobre personas reales en la sala. Los mensajes duros se filtran."
+    },
+    "yours": {
+      "title": "Episodios que creas",
+      "body": "Al publicarlos, cualquiera con el enlace puede abrirlos. Puedes borrarlos cuando quieras."
+    },
+    "score": {
+      "title": "Puntajes de IA",
+      "body": "Son solo para divertirse. No miden quién eres, tu capacidad ni tus notas."
+    },
+    "rules": {
+      "host": "Los anfitriones son responsables de sus salas y de elegir episodios acordes al público.",
+      "people": "No uses el nombre, foto ni voz de una persona real identificable sin su permiso.",
+      "voice": "Clona solo tu propia voz o una voz cuyo dueño lo haya autorizado.",
+      "coins": "Las monedas solo sirven dentro del juego y no se cambian por dinero.",
+      "change": "Al seguir jugando aceptas estos términos y la política de privacidad."
+    }
+  },
+  "agents": {
+    "heading": "Apps de IA conectadas",
+    "intro": "Deja que Claude, ChatGPT u otra app de IA que ya uses te ayude a escribir y editar tus historias. Escribir y editar no cuesta monedas.",
+    "loading": "Cargando…",
+    "failed": "No se pudo cargar esto ahora.",
+    "retry": "Reintentar",
+    "none": "Aún no hay apps conectadas. Los pasos están abajo.",
+    "canEdit": "Puede leer y cambiar historias",
+    "canRead": "Solo puede leer",
+    "disconnect": "Desconectar",
+    "disconnectApp": "Desconectar {{name}}",
+    "disconnectSure": "Sí, desconectar",
+    "keep": "Mantener",
+    "disconnectFailed": "No funcionó. Intenta de nuevo.",
+    "usage": "Cambios hechos por apps de IA este mes",
+    "usageNote": "Solo cuentan los cambios que funcionaron. Leer no cuenta. Se reinicia cada mes.",
+    "addHeading": "Conectar una app",
+    "link": "Enlace de conexión",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "whichApp": "¿Qué app usas?",
+    "command": "Comando",
+    "guides": {
+      "claude": {
+        "name": "Claude",
+        "steps": [
+          "Abre Claude y ve a Configuración › Conectores",
+          "Elige Agregar conector personalizado y pega el enlace de arriba",
+          "Elige Conectar y autoriza en la página que se abre",
+          "Abre un chat nuevo y pide, por ejemplo: “Escribe una historia en Excuse Podium sobre el gato que se comió el pastel de cumpleaños de mamá”"
+        ]
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "steps": [
+          "Copia el comando de abajo en tu terminal",
+          "Abre Claude Code y escribe /mcp",
+          "Elige excuse-podium e inicia sesión"
+        ]
+      },
+      "chatgpt": {
+        "name": "ChatGPT",
+        "steps": [
+          "Activa el modo desarrollador en la configuración de ChatGPT (no todos los planes lo tienen)",
+          "Agrega una nueva app y pega el enlace de arriba",
+          "Inicia sesión y autorízala"
+        ]
+      },
+      "other": {
+        "name": "Otra app",
+        "steps": [
+          "Busca dónde permite agregar un servidor MCP o conector",
+          "Elige enlace (HTTP) y pega el de arriba",
+          "Inicia sesión y autorízala"
+        ]
+      }
+    },
+    "isNew": "{{name}} está conectada y lista",
+    "isNewHint": "Abre un chat nuevo en esa app y escribe, por ejemplo: “Escribe una historia en Excuse Podium sobre un gato que se comió el pastel de cumpleaños”",
+    "connected": "Conectada",
+    "atWork": "Trabajando",
+    "unused": "Aún sin usar. Abre un chat nuevo en esa app y pídele lo que quieras.",
+    "since": "Conectada el {{date}}",
+    "did": {
+      "reading": "leyó una historia",
+      "testing": "probó una historia",
+      "starting": "empezó una historia",
+      "writing": "cambió una historia"
+    },
+    "lastDid": "Último: {{did}} {{title}} · {{ago}}",
+    "openStory": "Abrir historia",
+    "lastMade": "Última imagen o clip creado · {{ago}}",
+    "coins": {
+      "heading": "Permitir que apps de IA gasten monedas en imágenes y clips",
+      "hint": "Dibujar personajes, fondos y grabar clips usa tus monedas. No se cobra nada que falle",
+      "label": "Permitido por día",
+      "none": "Nada",
+      "perDay": "{{count}} monedas",
+      "used": "Monedas usadas por apps de IA hoy",
+      "failed": "No se pudo guardar. Intenta de nuevo"
+    }
+  },
+  "connect": {
+    "title": "¿Dejar que {{app}} ayude a escribir tus historias?",
+    "unnamed": "esta app",
+    "from": "La solicitud viene de {{site}}. Permítelo solo si tú iniciaste la conexión.",
+    "fromComputer": "La solicitud viene de un programa en esta computadora. Permítelo solo si tú iniciaste la conexión.",
+    "read": "Leer las historias que creaste",
+    "saves": "Puedes desconectarla cuando quieras en ajustes",
+    "never": "No puede publicar, borrar historias ni gastar monedas por ti",
+    "mayEdit": "Permitir también crear y cambiar historias",
+    "mayEditNote": "Desactívalo para que solo pueda leer",
+    "allow": "Permitir",
+    "refuse": "No permitir",
+    "failed": "No se pudo enviar tu respuesta. Vuelve a la app e intenta conectar otra vez.",
+    "as": "Sesión iniciada como {{email}}",
+    "brokenTitle": "Este enlace no funciona",
+    "broken": "Vuelve a iniciar la conexión desde tu app de IA.",
+    "toSettings": "Ver cómo conectar"
+  },
+  "plan": {
+    "heading": "Tu plan",
+    "signIn": "Inicia sesión para ver tu plan y monedas",
+    "loading": "Cargando…",
+    "failed": "No se pudo cargar esto ahora.",
+    "retry": "Reintentar",
+    "name": {
+      "free": "Gratis",
+      "member": "Pase Primera Fila",
+      "creator": "Creador"
+    },
+    "until": "Vigente hasta {{date}}",
+    "manage": "Gestionar plan",
+    "manageNote": "Cambia tu tarjeta, mira recibos o cancela en la página de Stripe",
+    "manageFailed": "No se pudo abrir la página. Intenta de nuevo.",
+    "manageNone": "No hay ninguna membresía mensual cobrándose ahora.",
+    "stories": "Historias guardadas",
+    "edits": "Cambios por apps de IA este mes",
+    "coins": "Monedas y bono",
+    "bought": "Monedas de oro",
+    "boughtNote": "Sirven para todo, incluso IA y propinas; nunca vencen",
+    "bonus": "Bono de juego",
+    "bonusNote": "Solo para IA en solitario tras los turnos gratis y funciones de voz (no estudio IA · máx. 200)",
+    "trial": "Prueba IA",
+    "trialNote": "Prueba única gratis de historia con IA",
+    "topUp": "Conseguir monedas",
+    "compare": "Elige un plan",
+    "perMonth": "{{price}} al mes",
+    "noCost": "Sin costo",
+    "current": "Tu plan actual",
+    "join": "Unirme por {{price}} al mes",
+    "notYet": "No es posible unirse ahora",
+    "has": {
+      "stories": "Guarda {{count}} historias",
+      "edits": "{{count}} cambios al mes con apps de IA",
+      "free": "Edita a mano, juega y publica sin límites",
+      "coins": "{{coins}} monedas al mes y {{daily}} más cada día que las reclames",
+      "cancel": "Cancela cuando quieras y conserva tus historias",
+      "pictures": "{{count}} imágenes propias",
+      "anyStories": "Guarda todas las historias que quieras",
+      "anyEdits": "Cambios ilimitados con apps de IA",
+      "style": "La IA dibuja en tu propio estilo",
+      "monthlyCoins": "{{coins}} monedas al mes",
+      "switch": "Tu pase deja de cobrarse de inmediato y dura hasta fin de mes"
+    },
+    "history": "Reciente",
+    "historyNone": "Nada todavía",
+    "kind": {
+      "topup": "Compra de monedas",
+      "membership": "Plan mensual",
+      "checkin": "Entrada diaria",
+      "member-day": "Monedas diarias de miembro",
+      "gift": "Regalo",
+      "story-ai": "IA de historia",
+      "voice": "Voces y chat en vivo",
+      "other": "Otro",
+      "picture-ai": "Imagen IA",
+      "clip-ai": "Clip IA"
+    },
+    "noLimit": "{{used}} usados · sin límite"
+  },
+  "security": {
+    "heading": "Inicio de sesión y seguridad",
+    "loadFailed": "No se pudo cargar tu cuenta",
+    "retry": "Reintentar",
+    "password": "Contraseña",
+    "passwordSet": "Puedes iniciar sesión con tu correo y contraseña",
+    "passwordNone": "Esta cuenta no tiene contraseña",
+    "change": "Cambiar contraseña",
+    "changed": "Contraseña cambiada. Tus otros dispositivos deberán volver a iniciar sesión.",
+    "oldPassword": "Contraseña actual",
+    "save": "Guardar nueva contraseña",
+    "cancel": "Cancelar",
+    "wrongPassword": "Esa no es tu contraseña actual",
+    "googleOn": "Conectado. Puedes usar el botón de Google para entrar.",
+    "googleOff": "Conéctalo para entrar incluso sin contraseña. Debe ser el mismo correo.",
+    "googleConnect": "Conectar Google",
+    "googleFailed": "No funcionó. Usa la cuenta de Google con el mismo correo.",
+    "devices": "Dónde iniciaste sesión",
+    "here": "Este dispositivo",
+    "endOthers": "Cerrar sesión en otros dispositivos",
+    "endFailed": "No se pudo cerrar sesión. Intenta de nuevo.",
+    "device": {
+      "iphone": "iPhone",
+      "ipad": "iPad",
+      "android": "Celular o tablet Android",
+      "mac": "Mac o iPad",
+      "windows": "Computadora Windows",
+      "other": "Otro dispositivo"
+    },
+    "delete": "Borrar cuenta",
+    "deleteDetail": "Elimina tu cuenta y todo su contenido",
+    "deleteCta": "Ver cómo",
+    "devices_stale": "Vuelve a iniciar sesión para ver la lista de dispositivos.",
+    "devices_failed": "No se pudo cargar la lista de dispositivos."
+  }
+}

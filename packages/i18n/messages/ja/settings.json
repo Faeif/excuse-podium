@@ -1,0 +1,283 @@
+{
+  "account": {
+    "heading": "アカウント＆Podium Club",
+    "guestTitle": "未サインイン",
+    "guestDesc": "サインインすると、ルーム作成・カスタム作品の公開・永久ランクの解放ができます。",
+    "signInCta": "サインインへ",
+    "signOutCta": "サインアウト",
+    "economyTitle": "コイン＆メンバーシップランク",
+    "openShopCta": "コインショップを開く",
+    "openVipCta": "Podium Clubを見る"
+  },
+  "display": {
+    "paceHeading": "物語のテンポ",
+    "motionHeading": "モーション＆演出",
+    "reducedMotionTitle": "画面の動きを抑える",
+    "reducedMotionDesc": "画面の揺れやバウンド演出を控えめにし、プロジェクターやスマホで見やすくします。",
+    "themeNote": "ダークトーンの放送ステージテーマは、教室やプロジェクターでも見やすいように調整されています。"
+  },
+  "safety": {
+    "heading": "安全＆コンテンツ基準",
+    "pgTitle": "全年齢向けセーフティフィルター",
+    "pgDesc": "露骨な表現・有害な言葉・プロンプト操作は、ライブ対戦でもカスタム作品でも自動でフィルタリングされます。",
+    "voiceTitle": "音声データの保持と管理",
+    "voiceDesc": "ライブ対戦の音声クリップは規定の期間で自動削除されます。クローンボイスもいつでも完全削除できます。",
+    "privacyLink": "プライバシーポリシー全文を読む"
+  },
+  "data": {
+    "heading": "個人データと削除",
+    "summaryTitle": "アカウントに紐づく記録",
+    "summaryVoices": "保存済みクローンボイス: {{count}}",
+    "summaryUnlocks": "解放済みエンディング: {{count}}",
+    "summaryMatches": "ホストした試合: {{count}}",
+    "summarySignInHint": "サインインすると、アカウントの記録を確認または削除できます。",
+    "dangerTitle": "データを完全に削除する",
+    "dangerDesc": "アカウント、コイン履歴、クローンボイス、解放済みエンディングをデータベースから即時削除します。この操作は取り消せません。",
+    "confirmPrompt": "完全削除を確認するため DELETE と入力してください",
+    "confirmPlaceholder": "DELETE",
+    "passwordPrompt": "確認のため現在のパスワードを入力してください",
+    "passwordPlaceholder": "現在のパスワード",
+    "wrongPassword": "パスワードが一致しません。もう一度お試しください。",
+    "tooManyTries": "試行回数が多すぎます。少し待ってから再度お試しください。",
+    "deleteCta": "データを完全に削除する",
+    "deleting": "すべてのデータを削除中…",
+    "deletedToast": "アカウントデータを完全に削除しました。",
+    "deleteError": "現在データを削除できません。もう一度お試しください。"
+  },
+  "about": {
+    "heading": "Excuse Podium について",
+    "tagline": "1つの大きなステージ画面と、みんなのスマホで遊ぶライブバラエティ風・言い訳＆なりきりパーティゲームです。",
+    "versionLabel": "現在のエディション",
+    "versionValue": "V3 Broadcast Edition",
+    "highlightsTitle": "主な特徴",
+    "highlight1": "ステージ上の3人のキャラクターが同時に反応・掛け合い・採点",
+    "highlight2": "音声入力・テキスト代替入力・観客の妨害ギミックをシームレスに統合",
+    "highlight3": "すべての画面で多言語対応"
+  },
+  "phoneHub": {
+    "navAria": "モバイルナビゲーション",
+    "episodes": "作品",
+    "create": "作成",
+    "settings": "設定",
+    "vipBadge": "Club"
+  },
+  "terms": {
+    "back": "← 設定に戻る",
+    "heading": "ステージに上がる前に",
+    "fun": {
+      "title": "面白く、傷つけない",
+      "body": "その場にいる人への侮辱・差別表現・攻撃的なジョークは禁止です。不適切なメッセージは自動で除外されます。"
+    },
+    "yours": {
+      "title": "あなたが作った作品",
+      "body": "公開すると、リンクを知っている人は誰でも開けるようになります。いつでも削除できます。"
+    },
+    "score": {
+      "title": "AIスコアについて",
+      "body": "エンタメ目的のスコアです。あなた自身の人格や能力、成績を評価するものではありません。"
+    },
+    "rules": {
+      "host": "ホストは自分が開くルームと、参加者に適したエピソードの選択に責任を持ちます。",
+      "people": "同意なく、実在の特定できる人物の名前・写真・声を使用しないでください。",
+      "voice": "クローンしてよいのは、自分自身の声、または本人の明確な許可がある声のみです。",
+      "coins": "コインはこのゲーム内でのみ利用でき、現金との交換はできません。",
+      "change": "プレイを続けることで、本規約およびプライバシーポリシーに同意したものとみなされます。"
+    }
+  },
+  "agents": {
+    "heading": "連携中のAIアプリ",
+    "intro": "Claude や ChatGPT など普段使っているAIアプリから、物語の作成・編集ができます。執筆や修正にコインはかかりません。",
+    "loading": "読み込み中…",
+    "failed": "現在読み込めませんでした。",
+    "retry": "再試行",
+    "none": "まだアプリが連携されていません。手順は下をご覧ください。",
+    "canEdit": "作品の閲覧・編集が可能",
+    "canRead": "閲覧のみ可能",
+    "disconnect": "連携解除",
+    "disconnectApp": "{{name}} の連携を解除",
+    "disconnectSure": "解除する",
+    "keep": "残す",
+    "disconnectFailed": "解除できませんでした。もう一度お試しください。",
+    "usage": "今月AIアプリで行われた変更",
+    "usageNote": "正常に完了した変更のみカウントされます。閲覧は含まれず、毎月リセットされます。",
+    "addHeading": "アプリを連携する",
+    "link": "連携用リンク",
+    "copy": "コピー",
+    "copied": "コピー済み",
+    "whichApp": "どのアプリを使いますか？",
+    "command": "コマンド",
+    "guides": {
+      "claude": {
+        "name": "Claude",
+        "steps": [
+          "Claude を開き、「Settings › Connectors」へ進みます",
+          "「Add custom connector」を選び、上のリンクを貼り付けます",
+          "「Connect」を押して、開いた画面で許可します",
+          "新しいチャットを開き、「Excuse Podium でお母さんの誕生日ケーキを食べた猫の話を作って」のように頼んでみてください"
+        ]
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "steps": [
+          "下のコマンドをターミナルに貼り付けて実行します",
+          "Claude Code を開き、/mcp と入力します",
+          "excuse-podium を選んでサインインします"
+        ]
+      },
+      "chatgpt": {
+        "name": "ChatGPT",
+        "steps": [
+          "ChatGPT の設定でデベロッパーモードを有効にします（プランによっては利用できません）",
+          "新しいアプリを追加し、上のリンクを貼り付けます",
+          "サインインして許可します"
+        ]
+      },
+      "other": {
+        "name": "その他のアプリ",
+        "steps": [
+          "MCPサーバーまたはコネクターの追加画面を開きます",
+          "リンク（HTTP）を選び、上のURLを貼り付けます",
+          "サインインして許可します"
+        ]
+      }
+    },
+    "isNew": "{{name}} の連携が完了しました",
+    "isNewHint": "そのアプリで新しいチャットを開き、「Excuse Podium で誕生日ケーキを食べた猫の話を作って」のように話しかけてみてください。",
+    "connected": "連携済み",
+    "atWork": "作業中",
+    "unused": "まだ未使用です。そのアプリで新しいチャットを開いて試してみましょう。",
+    "since": "{{date}} に連携",
+    "did": {
+      "reading": "作品を読んだ",
+      "testing": "テストプレイした",
+      "starting": "作成を開始した",
+      "writing": "作品を編集した"
+    },
+    "lastDid": "最終: {{title}} を{{did}} · {{ago}}",
+    "openStory": "この作品を開く",
+    "lastMade": "最後の画像・動画生成 · {{ago}}",
+    "coins": {
+      "heading": "AIアプリによる画像・動画のコイン消費を許可",
+      "hint": "キャラや背景の描画、クリップ生成にはコインを消費します。失敗した分は課金されません。",
+      "label": "1日あたりの上限",
+      "none": "許可しない",
+      "perDay": "{{count}} コイン",
+      "used": "今日AIアプリが使用したコイン",
+      "failed": "保存できませんでした。もう一度お試しください。"
+    }
+  },
+  "connect": {
+    "title": "{{app}} に物語づくりを手伝ってもらいますか？",
+    "unnamed": "このアプリ",
+    "from": "{{site}} からのリクエストです。ご自身で連携を始めた場合のみ許可してください。",
+    "fromComputer": "このコンピューター上のプログラムからのリクエストです。心当たりがある場合のみ許可してください。",
+    "read": "あなたが作成した作品を読み取る",
+    "saves": "設定画面からいつでも連携を解除できます",
+    "never": "勝手に公開・削除したり、コインを使ったりすることはありません",
+    "mayEdit": "作品の作成・編集も許可する",
+    "mayEditNote": "オフにすると閲覧のみ許可します",
+    "allow": "許可する",
+    "refuse": "許可しない",
+    "failed": "応答を送信できませんでした。アプリに戻ってやり直してください。",
+    "as": "サインイン中: {{email}}",
+    "brokenTitle": "このリンクは無効です",
+    "broken": "AIアプリ側からもう一度連携をやり直してください。",
+    "toSettings": "連携方法を見る"
+  },
+  "plan": {
+    "heading": "現在のプラン",
+    "signIn": "サインインしてプランとコインを確認",
+    "loading": "読み込み中…",
+    "failed": "現在読み込めませんでした。",
+    "retry": "再試行",
+    "name": {
+      "free": "無料プラン",
+      "member": "フロントロウ・パス",
+      "creator": "クリエイター"
+    },
+    "until": "{{date}} まで有効",
+    "manage": "プランを管理",
+    "manageNote": "カード変更・領収書確認・解約は Stripe の画面で行えます",
+    "manageFailed": "ページを開けませんでした。もう一度お試しください。",
+    "manageNone": "現在、継続課金中の月額メンバーシップはありません。",
+    "stories": "保存できる作品数",
+    "edits": "今月のAIアプリ編集回数",
+    "coins": "コイン＆ボーナス",
+    "bought": "ゴールドコイン",
+    "boughtNote": "AI・チップを含むすべてに使え、有効期限はありません",
+    "bonus": "プレイボーナス",
+    "bonusNote": "ソロAIの無料枠超過分と音声機能専用（AIスタジオ不可・上限200）",
+    "trial": "AIトライアル",
+    "trialNote": "初回限定の無料AIストーリー体験枠",
+    "topUp": "コインを入手",
+    "compare": "プランを選ぶ",
+    "perMonth": "月額 {{price}}",
+    "noCost": "無料",
+    "current": "現在のプラン",
+    "join": "月額 {{price}} で加入",
+    "notYet": "現在は加入できません",
+    "has": {
+      "stories": "作品を {{count}} 本まで保存",
+      "edits": "AIアプリで月 {{count}} 回まで編集",
+      "free": "手動編集・プレイ・公開は無制限",
+      "coins": "毎月 {{coins}} コイン＋毎日ログインで {{daily}} コイン",
+      "cancel": "いつでも解約可能。作成済みの作品はそのまま残ります",
+      "pictures": "オリジナル画像 {{count}} 枚まで保存",
+      "anyStories": "作品数の保存上限なし",
+      "anyEdits": "AIアプリでの編集回数無制限",
+      "style": "自分の絵柄でAI描画が可能",
+      "monthlyCoins": "毎月 {{coins}} コイン付与",
+      "switch": "パスの請求は即時停止し、残りの有効期間終了まで使えます"
+    },
+    "history": "最近の履歴",
+    "historyNone": "まだ履歴がありません",
+    "kind": {
+      "topup": "コイン購入",
+      "membership": "月額プラン",
+      "checkin": "ログインボーナス",
+      "member-day": "メンバー毎日コイン",
+      "gift": "ギフト",
+      "story-ai": "ストーリーAI",
+      "voice": "音声・ライブ通話",
+      "other": "その他",
+      "picture-ai": "AI画像",
+      "clip-ai": "AIクリップ"
+    },
+    "noLimit": "{{used}} 回使用 · 無制限"
+  },
+  "security": {
+    "heading": "サインインとセキュリティ",
+    "loadFailed": "アカウント情報を読み込めませんでした",
+    "retry": "再試行",
+    "password": "パスワード",
+    "passwordSet": "メールとパスワードでサインインできます",
+    "passwordNone": "このアカウントにはパスワードが設定されていません",
+    "change": "パスワード変更",
+    "changed": "パスワードを変更しました。他の端末では再サインインが必要です。",
+    "oldPassword": "現在のパスワード",
+    "save": "新しいパスワードを保存",
+    "cancel": "キャンセル",
+    "wrongPassword": "現在のパスワードが正しくありません",
+    "googleOn": "連携済み。Googleボタンでサインインできます。",
+    "googleOff": "連携するとパスワードなしでも入れます（同じメールである必要があります）。",
+    "googleConnect": "Googleと連携",
+    "googleFailed": "連携できませんでした。このアカウントと同じメールのGoogleアカウントをお使いください。",
+    "devices": "サインイン中の端末",
+    "here": "この端末",
+    "endOthers": "他のすべての端末からサインアウト",
+    "endFailed": "サインアウトできませんでした。もう一度お試しください。",
+    "device": {
+      "iphone": "iPhone",
+      "ipad": "iPad",
+      "android": "Androidスマホ / タブレット",
+      "mac": "Mac または iPad",
+      "windows": "Windows PC",
+      "other": "その他の端末"
+    },
+    "delete": "アカウント削除",
+    "deleteDetail": "アカウントとすべてのデータを完全に消去します",
+    "deleteCta": "手順を見る",
+    "devices_stale": "端末一覧を見るには再サインインしてください。",
+    "devices_failed": "端末一覧を読み込めませんでした。"
+  }
+}

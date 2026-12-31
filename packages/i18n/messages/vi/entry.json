@@ -1,0 +1,237 @@
+{
+  "home": {
+    "heading": "Chém gió thoát nạn",
+    "hostHeading": "Dành cho chủ phòng",
+    "signIn": "Đăng nhập",
+    "browseEpisodes": "Xem mọi truyện",
+    "joinHeading": "Có mã phòng rồi?",
+    "code": "Mã phòng",
+    "join": "Vào phòng",
+    "invalidCode": "Nhập mã phòng gồm 4 ký tự từ chủ phòng nhé.",
+    "onAir": "ĐANG PHÁT",
+    "pitch": "Bị tóm tại trận? Cầm micro lên và bào chữa trực tiếp trước cả phòng ngay.",
+    "joinHint": "Hỏi chủ phòng mã gồm 4 ký tự.",
+    "codePlaceholder": "R327",
+    "hostHint": "Mỗi người một màn hình, hoặc quây quần trước một màn hình lớn.",
+    "hostCta": "Mở phòng chơi",
+    "playHeading": "Chơi ngay, miễn phí",
+    "playHint": "Nói hoặc gõ để đối đáp với nhân vật và xem bạn có thoát nạn không",
+    "playCta": "Bắt đầu ngay",
+    "resumeCta": "Chơi tiếp đoạn dở",
+    "shelfHeading": "Gợi ý hôm nay",
+    "shuffle": "Đổi khác"
+  },
+  "login": {
+    "eyebrow": "Dành cho chủ phòng",
+    "heading": "Mở màn đêm diễn",
+    "registerHeading": "Người mới à?",
+    "google": "Đăng nhập bằng Google",
+    "or": "hoặc dùng email",
+    "name": "Tên của bạn",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "newPassword": "Đặt mật khẩu (tối thiểu 10 ký tự)",
+    "signInCta": "Đăng nhập",
+    "registerCta": "Tạo tài khoản",
+    "pending": "Đang mở cửa sân khấu…",
+    "needAccount": "Chưa có tài khoản? Tạo ngay",
+    "haveAccount": "Tôi đã có tài khoản",
+    "perkRoom": "Mở phòng chơi",
+    "perkEpisodes": "Lưu các tập của bạn",
+    "perkCoins": "Giữ số xu của bạn",
+    "playerHint": "Bạn bè mở phòng sẵn rồi? Khỏi cần đăng nhập.",
+    "playerLink": "Nhập mã phòng",
+    "privacyHint": "Chúng tôi lưu gì về bạn?",
+    "privacyLink": "Đọc chính sách bảo mật",
+    "failed": {
+      "credentials": "Email hoặc mật khẩu không khớp. Giám khảo bác bỏ lời khai này.",
+      "emailTaken": "Email này đã có tài khoản rồi. Thử đăng nhập nhé.",
+      "register": "Không tạo được tài khoản. Kiểm tra lại email và mật khẩu.",
+      "google": "Đăng nhập Google không thành công. Thử lại hoặc dùng email nhé.",
+      "network": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
+      "tooMany": "Thử quá nhiều lần. Chờ chút rồi thử lại nhé.",
+      "unreachable": "Địa chỉ email này không nhận thư được. Kiểm tra lại phần sau dấu @.",
+      "throwaway": "Không hỗ trợ email tạm thời. Dùng email lâu dài của bạn nhé.",
+      "short": "Mật khẩu hơi ngắn. Dùng ít nhất 10 ký tự nhé.",
+      "personal": "Mật khẩu quá giống tên hoặc email của bạn. Thêm vài từ khác đi.",
+      "leaked": "Mật khẩu này từng bị lộ ở trang khác. Chọn mật khẩu mới nhé."
+    },
+    "passwordHint": "Một cụm từ dễ nhớ là tốt nhất. Có dấu cách cũng được, không bắt buộc ký tự đặc biệt.",
+    "passwordMissing": "Còn thiếu {{count}} ký tự",
+    "passwordFine": "Đủ dài rồi",
+    "show": "Hiện",
+    "hide": "Ẩn",
+    "meant": "Ý bạn là",
+    "code": {
+      "sent": "Chúng tôi đã gửi mã 6 số tới",
+      "label": "Mã từ email",
+      "hint": "Có hiệu lực trong 10 phút. Chưa thấy? Kiểm tra thư mục rác nhé",
+      "resend": "Gửi mã mới",
+      "wait": "Gửi lại sau {{seconds}} g",
+      "back": "Dùng email khác",
+      "failed": {
+        "wrong": "Mã đó không khớp. Kiểm tra lại email nhé",
+        "expired": "Mã đã hết hạn. Gửi mã mới nhé",
+        "wait": "Vừa gửi xong. Chờ chút rồi thử lại",
+        "network": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại",
+        "short": "Mật khẩu hơi ngắn. Dùng ít nhất 10 ký tự nhé.",
+        "personal": "Mật khẩu quá giống tên hoặc email của bạn. Thêm vài từ khác đi.",
+        "leaked": "Mật khẩu này từng bị lộ ở trang khác. Chọn mật khẩu mới nhé."
+      }
+    },
+    "forgot": {
+      "link": "Quên mật khẩu?",
+      "heading": "Quên mật khẩu?",
+      "explain": "Nhập email tài khoản của bạn. Chúng tôi sẽ gửi mã 6 số để đặt mật khẩu mới.",
+      "send": "Gửi mã cho tôi",
+      "sent": "Nếu {{email}} có tài khoản, mã sẽ đến trong vòng một phút.",
+      "save": "Đặt mật khẩu và đăng nhập",
+      "back": "Quay lại đăng nhập"
+    },
+    "playEyebrow": "Miễn phí, vào thẳng câu chuyện của bạn",
+    "tryHint": "Chưa muốn đăng ký?",
+    "tryLink": "Chơi thử vụ đầu tiên"
+  },
+  "episodes": {
+    "situations": "{{count}} tình huống",
+    "lead": "Vai chính",
+    "bubble": "Nhân vật phụ",
+    "notFound": "Không tìm thấy tập"
+  },
+  "setup": {
+    "timeout": "Chưa xác nhận được việc tạo phòng.",
+    "rateLimit": "Chờ một chút trước khi tạo phòng khác nhé.",
+    "configError": "Không tải được các chế độ chơi.",
+    "locale": "Ngôn ngữ phòng",
+    "auth": "Đăng nhập miễn phí để mở phòng — tặng +100 Xu Thưởng (mở phòng không giới hạn)",
+    "guestHint": "Cần đăng nhập miễn phí để mở phòng · bạn bè vào bằng mã không cần đăng nhập"
+  },
+  "flow": {
+    "title": "Tự sắp xếp kịch bản show",
+    "first": "Luôn mở đầu bằng tình huống",
+    "last": "Kết thúc trên sân khấu với phán quyết",
+    "up": "Đưa {{step}} lên",
+    "down": "Đưa {{step}} xuống",
+    "remove": "Gỡ {{step}}",
+    "add": "Thêm {{step}}"
+  },
+  "lost": {
+    "heading": "Thám tử Somjeed không tìm thấy trang này",
+    "excuses": [
+      "Trang này xin nghỉ ốm vì sốt 404 độ rồi",
+      "Vừa mới ở đây mà. Con mèo dẫm lên bàn phím mất",
+      "File bị lỗi thầy ơi. Thật đó không điêu",
+      "Nó bảo sắp tới rồi. Thực ra vẫn đang tắm"
+    ],
+    "again": "Nghe lý do khác",
+    "home": "Về trang chủ"
+  },
+  "turnOrder": {
+    "label": "Thứ tự phát biểu",
+    "oneByOne": "Lần lượt từng người, cả phòng xem",
+    "together": "Cùng lúc hết, nhanh hơn"
+  },
+  "scoring": {
+    "title": "Ai quyết định người thắng",
+    "split": "Giám khảo {{judges}} · Bình chọn {{votes}}",
+    "presets": "Kiểu chấm",
+    "preset": {
+      "judges": "Giám khảo quyết",
+      "even": "Chia đôi",
+      "room": "Cả phòng quyết",
+      "votes": "Chỉ bình chọn"
+    },
+    "share": "Tỷ trọng điểm",
+    "judges": "Giám khảo {{share}}%",
+    "votes": "Bình chọn {{share}}%",
+    "noVotes": "Nếu không ai bình chọn, giám khảo quyết định toàn bộ.",
+    "banned": {
+      "label": "Phạt từ cấm",
+      "light": "Nhẹ",
+      "normal": "Vừa",
+      "heavy": "Nặng"
+    },
+    "typing": {
+      "label": "Gõ chữ thay vì nói",
+      "less": "Tính 90%",
+      "equal": "Tính ngang nhau"
+    },
+    "challenge": {
+      "label": "Hoàn thành thử thách",
+      "normal": "+100",
+      "double": "+200"
+    },
+    "tie": {
+      "label": "Hiệp phụ khi điểm sát nút",
+      "never": "Không bao giờ",
+      "close": "Rất sát",
+      "often": "Khá sát"
+    },
+    "mood": {
+      "label": "Tâm trạng giám khảo",
+      "kind": "Dễ tính",
+      "normal": "Bình thường",
+      "harsh": "Khó tính"
+    },
+    "archetype": {
+      "label": "Tính cách giám khảo dị",
+      "classic": "Đúng bài bản",
+      "classicHint": "Bám sát kịch bản dàn nhân vật sân khấu",
+      "narcissist": "Thánh tự luyến",
+      "narcissistHint": "Nịnh hót là ăn điểm; bơ họ là toang ngay",
+      "mishearer": "Nghe nhầm toàn tập",
+      "mishearerHint": "Bẻ lái một từ thành màn tấu hài cực mạnh",
+      "fortuneteller": "Thầy bói tâm linh",
+      "fortunetellerHint": "Chấm điểm theo vía, cung hoàng đạo và điềm báo",
+      "feuding": "Bàn giám khảo cãi nhau",
+      "feudingHint": "Các giám khảo đấu khẩu ngay giữa giờ phán quyết",
+      "impatient": "Mất kiên nhẫn",
+      "impatientHint": "Ghét vòng vo; mê câu chốt ngắn gọn táo bạo",
+      "pet": "Thú cưng biết nói",
+      "petHint": "Chấm lời khai theo đồ ăn vặt, giấc ngủ và độ phản chủ"
+    },
+    "customRule": {
+      "label": "Luật riêng cho giám khảo (1 dòng tùy chọn)",
+      "placeholder": "vd. Ghét lý do trời mưa, hoặc mềm lòng khi nhắc đến mèo"
+    },
+    "format": {
+      "label": "Thể thức chơi",
+      "classic": "Bục Bào Chữa Cổ Điển",
+      "classicHint": "Tung thẻ bẫy, bào chữa trên sân khấu và bình chọn",
+      "alibi-sync": "Khớp Lời Khai",
+      "alibi-syncHint": "Thẩm vấn riêng — giám khảo bắt lỗi ngay khi hai người khai lệch",
+      "courtroom-duel": "Đấu Vật Chứng",
+      "courtroom-duelHint": "Tung vật chứng lật kèo trước khi đối chất tại tòa"
+    },
+    "taste": {
+      "label": "Gu chấm điểm",
+      "all": "Mọi yếu tố",
+      "own": "Tự chọn",
+      "believable": "Đáng tin",
+      "funny": "Hài hước",
+      "creative": "Sáng tạo",
+      "inCharacter": "Nhập vai"
+    }
+  },
+  "pacing": {
+    "title": "Thời gian và số thẻ",
+    "summary": "Chuẩn bị {{prep}}g · Nói {{record}}g · {{cards}} thẻ",
+    "presets": "Nhịp độ",
+    "preset": {
+      "quick": "Nhanh",
+      "standard": "Chuẩn",
+      "relaxed": "Thư giãn"
+    },
+    "unit": {
+      "seconds": "{{count}}g",
+      "cards": "{{count}} thẻ"
+    },
+    "field": {
+      "sabotage": "Thời gian tung thẻ",
+      "prep": "Thời gian chuẩn bị",
+      "record": "Thời gian nói",
+      "sabotagePerJuror": "Số thẻ mỗi bồi thẩm",
+      "sabotagePerDefendant": "Tối đa thẻ mỗi người nói"
+    }
+  }
+}

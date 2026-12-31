@@ -1,0 +1,237 @@
+{
+  "home": {
+    "heading": "말빨로 살아남기",
+    "hostHeading": "호스트용",
+    "signIn": "로그인",
+    "browseEpisodes": "전체 스토리 보기",
+    "joinHeading": "방 코드가 있나요?",
+    "code": "방 코드",
+    "join": "방 입장",
+    "invalidCode": "호스트에게 받은 4자리 방 코드를 입력해 주세요.",
+    "onAir": "ON AIR",
+    "pitch": "딱 걸렸다고요? 마이크 잡고 온 방이 들리게 능청스럽게 변명해 보세요.",
+    "joinHint": "호스트에게 4자리 코드를 물어보세요.",
+    "codePlaceholder": "R327",
+    "hostHint": "각자 화면으로 하거나, 큰 화면 하나에 모여 즐길 수 있어요.",
+    "hostCta": "방 열기",
+    "playHeading": "지금 무료로 플레이",
+    "playHint": "음성이나 텍스트로 캐릭터와 대화하며 끝까지 살아남아 보세요",
+    "playCta": "대화 시작",
+    "resumeCta": "이어하기",
+    "shelfHeading": "오늘의 추천",
+    "shuffle": "섞기"
+  },
+  "login": {
+    "eyebrow": "방 호스트용",
+    "heading": "오늘 밤 무대 열기",
+    "registerHeading": "처음 오셨나요?",
+    "google": "Google로 로그인",
+    "or": "또는 이메일 사용",
+    "name": "이름",
+    "email": "이메일",
+    "password": "비밀번호",
+    "newPassword": "비밀번호 설정 (10자 이상)",
+    "signInCta": "로그인",
+    "registerCta": "계정 만들기",
+    "pending": "무대 문을 여는 중…",
+    "needAccount": "계정이 없나요? 회원가입",
+    "haveAccount": "이미 계정이 있어요",
+    "perkRoom": "방 열기",
+    "perkEpisodes": "에피소드 저장",
+    "perkCoins": "코인 보관",
+    "playerHint": "친구가 이미 방을 열었나요? 로그인 없이 바로 입장돼요.",
+    "playerLink": "방 코드 입력",
+    "privacyHint": "어떤 정보를 보관하나요?",
+    "privacyLink": "개인정보 처리방침 보기",
+    "failed": {
+      "credentials": "이메일과 비밀번호가 맞지 않아요. 심사위원이 이 변명은 기각했대요.",
+      "emailTaken": "이미 가입된 이메일이에요. 로그인을 시도해 주세요.",
+      "register": "계정을 만들지 못했어요. 이메일과 비밀번호를 확인해 주세요.",
+      "google": "Google 로그인에 실패했어요. 다시 시도하거나 이메일을 사용해 주세요.",
+      "network": "서버에 연결할 수 없어요. 네트워크를 확인하고 다시 시도해 주세요.",
+      "tooMany": "시도 횟수가 너무 많아요. 잠시 후 다시 시도해 주세요.",
+      "unreachable": "메일을 받을 수 없는 주소예요. @ 뒤 철자를 확인해 주세요.",
+      "throwaway": "임시 이메일은 사용할 수 없어요. 계속 쓰는 이메일을 입력해 주세요.",
+      "short": "비밀번호가 너무 짧아요. 10자 이상으로 설정해 주세요.",
+      "personal": "이름이나 이메일과 너무 비슷해요. 다른 단어를 섞어 주세요.",
+      "leaked": "다른 사이트에서 유출된 적 있는 비밀번호예요. 새 비밀번호를 골라 주세요."
+    },
+    "passwordHint": "기억하기 쉬운 문구가 좋아요. 띄어쓰기도 되고 특수문자는 필수 아니에요.",
+    "passwordMissing": "{{count}}자 더 필요해요",
+    "passwordFine": "충분해요",
+    "show": "보기",
+    "hide": "숨기기",
+    "meant": "혹시 이 주소인가요?",
+    "code": {
+      "sent": "6자리 인증 코드를 보냈어요:",
+      "label": "이메일로 받은 코드",
+      "hint": "10분간 유효해요. 안 보이면 스팸함을 확인해 주세요",
+      "resend": "새 코드 보내기",
+      "wait": "{{seconds}}초 후 재전송",
+      "back": "다른 이메일 사용",
+      "failed": {
+        "wrong": "코드가 맞지 않아요. 이메일을 다시 확인해 주세요",
+        "expired": "만료된 코드예요. 새 코드를 받아 주세요",
+        "wait": "방금 보냈어요. 잠시 후 다시 시도해 주세요",
+        "network": "서버에 연결할 수 없어요. 네트워크를 확인하고 다시 시도해 주세요",
+        "short": "비밀번호가 너무 짧아요. 10자 이상으로 설정해 주세요.",
+        "personal": "이름이나 이메일과 너무 비슷해요. 다른 단어를 섞어 주세요.",
+        "leaked": "다른 사이트에서 유출된 적 있는 비밀번호예요. 새 비밀번호를 골라 주세요."
+      }
+    },
+    "forgot": {
+      "link": "비밀번호를 잊으셨나요?",
+      "heading": "비밀번호 찾기",
+      "explain": "가입한 이메일을 알려주시면 새 비밀번호 설정용 6자리 코드를 보내드려요.",
+      "send": "코드 받기",
+      "sent": "{{email}} 계정이 있다면 1분 안에 코드가 도착해요.",
+      "save": "비밀번호 변경 및 로그인",
+      "back": "로그인으로 돌아가기"
+    },
+    "playEyebrow": "무료이며, 바로 하던 스토리로 돌아가요",
+    "tryHint": "아직 가입 전인가요?",
+    "tryLink": "첫 사건 체험하기"
+  },
+  "episodes": {
+    "situations": "상황 {{count}}개",
+    "lead": "주연",
+    "bubble": "조연",
+    "notFound": "에피소드를 찾을 수 없어요"
+  },
+  "setup": {
+    "timeout": "방 생성을 확인하지 못했어요.",
+    "rateLimit": "잠시 후 다시 방을 만들어 주세요.",
+    "configError": "플레이 모드를 불러오지 못했어요.",
+    "locale": "방 언어",
+    "auth": "무료 로그인하고 방 열기 — +100 플레이 보너스 증정 (방 열기 무제한 무료)",
+    "guestHint": "방 열기는 무료 로그인 필요 · 친구들은 로그인 없이 코드로 입장해요"
+  },
+  "flow": {
+    "title": "진행 순서 직접 꾸미기",
+    "first": "항상 상황 제시로 시작해요",
+    "last": "항상 무대 판결로 마무리해요",
+    "up": "{{step}} 위로 이동",
+    "down": "{{step}} 아래로 이동",
+    "remove": "{{step}} 제거",
+    "add": "{{step}} 추가"
+  },
+  "lost": {
+    "heading": "탐정 솜지드도 이 페이지는 못 찾았어요",
+    "excuses": [
+      "이 페이지가 404도 열이 난다며 결근했어요",
+      "방금 여기 있었는데 고양이가 키보드를 밟았어요",
+      "교수님, 진짜 파일이 깨졌어요",
+      "거의 다 왔다고 했는데 아직 샤워 중이래요"
+    ],
+    "again": "다른 변명 보기",
+    "home": "홈으로"
+  },
+  "turnOrder": {
+    "label": "발언 순서",
+    "oneByOne": "한 명씩 차례대로, 다 같이 구경",
+    "together": "모두 동시에, 빠르게"
+  },
+  "scoring": {
+    "title": "우승자 결정 방식",
+    "split": "심사 {{judges}} · 투표 {{votes}}",
+    "presets": "스타일",
+    "preset": {
+      "judges": "심사위원 중심",
+      "even": "반반",
+      "room": "방 분위기 중심",
+      "votes": "투표만"
+    },
+    "share": "반영 비율",
+    "judges": "심사위원 {{share}}%",
+    "votes": "투표 {{share}}%",
+    "noVotes": "아무도 투표하지 않으면 심사위원이 100% 결정해요.",
+    "banned": {
+      "label": "금지 단어 감점",
+      "light": "약하게",
+      "normal": "보통",
+      "heavy": "세게"
+    },
+    "typing": {
+      "label": "음성 대신 타이핑 점수",
+      "less": "90% 반영",
+      "equal": "동일 반영"
+    },
+    "challenge": {
+      "label": "챌린지 성공 보너스",
+      "normal": "+100",
+      "double": "+200"
+    },
+    "tie": {
+      "label": "접전 시 결승 투표",
+      "never": "안 함",
+      "close": "아주 접전일 때",
+      "often": "어느 정도 접전일 때"
+    },
+    "mood": {
+      "label": "심사위원 성향",
+      "kind": "너그러움",
+      "normal": "보통",
+      "harsh": "깐깐함"
+    },
+    "archetype": {
+      "label": "특이 심사위원 컨셉",
+      "classic": "원칙주의",
+      "classicHint": "무대 캐릭터 설정 그대로 정직하게 심사해요",
+      "narcissist": "자아도취 디바",
+      "narcissistHint": "아부는 통하고 무시하면 점수 깎여요",
+      "mishearer": "귀 어두운 심사위원",
+      "mishearerHint": "단어 하나를 엉뚱하게 잘못 듣고 폭주해요",
+      "fortuneteller": "별자리 점술가",
+      "fortunetellerHint": "오라, 별자리, 흉조로 변명을 판정해요",
+      "feuding": "티격태격 심사석",
+      "feudingHint": "판결 도중 심사위원끼리 서로 싸워요",
+      "impatient": "성격 급한 심사위원",
+      "impatientHint": "장황하면 싫어하고 센스 있는 한 방을 좋아해요",
+      "pet": "말하는 반려동물",
+      "petHint": "간식, 낮잠, 배신 기준으로 거짓말을 가려내요"
+    },
+    "customRule": {
+      "label": "나만의 심사위원 특징 (선택 1줄)",
+      "placeholder": "예: 비 핑계는 혐오하고, 고양이 얘기하면 사르르 녹음"
+    },
+    "format": {
+      "label": "게임 포맷",
+      "classic": "클래식 포디움",
+      "classicHint": "함정 카드를 던지고 무대에서 변명 후 투표",
+      "alibi-sync": "알리바이 맞추기",
+      "alibi-syncHint": "따로 심문받아 모순되는 진술을 AI가 잡아내요",
+      "courtroom-duel": "증거 대결",
+      "courtroom-duelHint": "반대 심문 전 무대 반전 증거로 상대를 몰아세워요"
+    },
+    "taste": {
+      "label": "심사 기준",
+      "all": "전체",
+      "own": "직접 선택",
+      "believable": "설득력",
+      "funny": "웃김",
+      "creative": "창의성",
+      "inCharacter": "몰입감"
+    }
+  },
+  "pacing": {
+    "title": "시간 및 카드 설정",
+    "summary": "준비 {{prep}}초 · 발언 {{record}}초 · {{cards}}장",
+    "presets": "진행 속도",
+    "preset": {
+      "quick": "빠르게",
+      "standard": "기본",
+      "relaxed": "여유롭게"
+    },
+    "unit": {
+      "seconds": "{{count}}초",
+      "cards": "{{count}}장"
+    },
+    "field": {
+      "sabotage": "카드 투척 시간",
+      "prep": "준비 시간",
+      "record": "발언 시간",
+      "sabotagePerJuror": "배심원당 카드 수",
+      "sabotagePerDefendant": "피고당 최대 카드 수"
+    }
+  }
+}
