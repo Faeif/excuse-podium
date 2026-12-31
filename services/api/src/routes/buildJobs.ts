@@ -167,7 +167,7 @@ export function registerBuildJobRoutes<E extends { Variables: { requestId: strin
         meter: req.locale === 'th' ? 'ความผูกพัน' : 'Bond',
       })
       const created = await withUserScope(pool, user, (db) =>
-        addStory(db, user, `job:${req.idempotencyKey}`, initial, null),
+        addStory(db, user, randomUUID(), initial, null),
       )
       targetStoryId = created.id
     }

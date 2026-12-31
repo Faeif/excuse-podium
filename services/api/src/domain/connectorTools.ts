@@ -563,45 +563,46 @@ function addBlueprintTool(server: McpServer, { desk, blank }: ConnectorOptions) 
       }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
-    async ({ locale, title, tagline, view_mode, style_preset, is_soul_only }) => {
-      const base = blankStory(locale, blank[locale])
-      const bg = searchAssetCatalog({ bucket: 'backdrop', limit: 1 })[0]
-      const draft: CreatedStory = {
-        ...base,
-        title,
-        tagline,
-        format: is_soul_only ? 'chat-rp' : view_mode === 'novel' ? 'webtoon' : 'anime-vn',
-        styleBible: { preset: style_preset, referenceAssetIds: [] },
-        presentation: {
-          viewMode: is_soul_only ? 'chat-rp' : view_mode,
-          castLayout: 'group',
-          hudPreset: is_soul_only ? 'clean' : 'romance',
-          showStatusToast: !is_soul_only,
-          reduceProtagonistSpeech: true,
-          enableDice: false,
-          protagonistMode: 'custom',
-          storyAiTier: 'balanced',
-          voiceLanguage: locale,
-          ...(is_soul_only ? { isSoulOnly: true } : {}),
-        },
-        ...(bg
-          ? {
-              mediaAssets: [
-                {
-                  id: 'bg-start',
-                  name: bg.labelTh || bg.labelEn,
-                  bucket: 'backdrop',
-                  assetId: bg.id,
-                  ...(bg.pairedBgmId ? { bgmAssetId: bg.pairedBgmId } : {}),
-                  aiVisible: true,
-                },
-              ],
-            }
-          : {}),
-      }
-      const id = await desk.add(draft)
-      return say({ id, link: desk.linkTo(id), style_preset, view_mode, is_soul_only })
-    },
+    ({ locale, title, tagline, view_mode, style_preset, is_soul_only }) =>
+      spendingAnEdit(async () => {
+        const base = blankStory(locale, blank[locale])
+        const bg = searchAssetCatalog({ bucket: 'backdrop', limit: 1 })[0]
+        const draft: CreatedStory = {
+          ...base,
+          title,
+          tagline,
+          format: is_soul_only ? 'chat-rp' : view_mode === 'novel' ? 'webtoon' : 'anime-vn',
+          styleBible: { preset: style_preset, referenceAssetIds: [] },
+          presentation: {
+            viewMode: is_soul_only ? 'chat-rp' : view_mode,
+            castLayout: 'group',
+            hudPreset: is_soul_only ? 'clean' : 'romance',
+            showStatusToast: !is_soul_only,
+            reduceProtagonistSpeech: true,
+            enableDice: false,
+            protagonistMode: 'custom',
+            storyAiTier: 'balanced',
+            voiceLanguage: locale,
+            ...(is_soul_only ? { isSoulOnly: true } : {}),
+          },
+          ...(bg
+            ? {
+                mediaAssets: [
+                  {
+                    id: 'bg-start',
+                    name: bg.labelTh || bg.labelEn,
+                    bucket: 'backdrop',
+                    assetId: bg.id,
+                    ...(bg.pairedBgmId ? { bgmAssetId: bg.pairedBgmId } : {}),
+                    aiVisible: true,
+                  },
+                ],
+              }
+            : {}),
+        }
+        const id = await desk.add(draft)
+        return say({ id, link: desk.linkTo(id), style_preset, view_mode, is_soul_only })
+      }),
   )
 }
 

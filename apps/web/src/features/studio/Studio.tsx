@@ -124,7 +124,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const { state: connections } = useConnections(signedIn)
   const isShared = typeof connections === 'object' && connections.apps.length > 0
   const studio = useStudio(opening, { signedIn, isShared, onAdded })
-  const { story, edit, persist, status, savedAt, undo, redo } = studio
+  const { story, edit, persist, setSaved, status, savedAt, undo, redo } = studio
 
   const [spot, setSpot] = useState<Spot>({
     tab: idea ? 'chat' : 'scenes',
@@ -168,7 +168,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
         const fresh = await fetchMyStory(snap.storyId).catch(() => null)
         if (alive && fresh) {
           edit(() => fresh.draft)
-          studio.setSaved(fresh)
+          setSaved(fresh)
           setShowPreview(true)
         }
         setActiveJobId(null)
@@ -182,7 +182,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
       alive = false
       window.clearInterval(timer)
     }
-  }, [activeJobId, edit, studio])
+  }, [activeJobId, edit, setSaved])
 
   const base = useMemo(
     () => ({ story, edit: isWorking ? () => {} : edit, spot, goTo }),

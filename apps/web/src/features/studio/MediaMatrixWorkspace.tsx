@@ -743,7 +743,12 @@ export function MediaMatrixWorkspace({
 
       {/* Built-in Free 535-Asset Curated Library Drawer */}
       {catalogDrawer && (
-        <div className="absolute inset-0 z-30 flex flex-col bg-ink/96 backdrop-blur-md">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('v4.media.freeDrawerTitle')}
+          className="absolute inset-0 z-30 flex flex-col bg-ink/96 backdrop-blur-md"
+        >
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-cream/[0.08] px-4 py-3">
             <div className="flex flex-wrap items-center gap-2">
               <strong className="text-small font-semibold text-cream">
