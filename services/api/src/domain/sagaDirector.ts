@@ -1087,6 +1087,7 @@ export async function runStreamingSagaTurn(
             stream: true,
             temperature: modelTier === 'stella' ? 0.86 : 0.82,
             max_tokens: 3200,
+            provider: { data_collection: 'deny' },
             ...(!isAnthropic ? { reasoning: { effort: 'none' } } : {}),
             messages: [systemMessage, { role: 'user', content: assembled.userContent }],
           }),

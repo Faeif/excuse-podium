@@ -240,6 +240,18 @@ export async function deleteAllUserAccountData(
     if (await tableExists(client, 'public.birthdays')) {
       await client.query('DELETE FROM birthdays WHERE user_id = $1', [userId])
     }
+    if (await tableExists(client, 'public.user_onboarding_state')) {
+      await client.query('DELETE FROM user_onboarding_state WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.creator_event_entries')) {
+      await client.query('DELETE FROM creator_event_entries WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.user_badges')) {
+      await client.query('DELETE FROM user_badges WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.content_reports')) {
+      await client.query('DELETE FROM content_reports WHERE reporter_id = $1', [userId])
+    }
     if (await tableExists(client, 'public.library_items')) {
       await client.query('DELETE FROM library_items WHERE user_id = $1', [userId])
     }

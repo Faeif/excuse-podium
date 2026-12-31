@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from 'react'
 import { Redirect, Route, Router, Switch, useLocation } from 'wouter'
 import { HomePage } from '../features/entry/HomePage.tsx'
+import { captureFirstTouchAttribution } from '../lib/analytics.ts'
 import { AppShell } from '../ui/AppShell.tsx'
 import { BrandLogo } from '../ui/BrandLogo.tsx'
 import {
@@ -45,6 +46,16 @@ import {
 } from './prefetch.ts'
 
 const CreatorGuidePage = lazyPage('CreatorGuidePage', () => import('../pages/CreatorGuidePage.tsx'))
+const OnboardingPage = lazyPage('OnboardingPage', () => import('../pages/OnboardingPage.tsx'))
+const EventsPage = lazyPage('EventsPage', () => import('../pages/EventsPage.tsx'))
+const SubprocessorsPage = lazyPage(
+  'SubprocessorsPage',
+  () => import('../pages/SubprocessorsPage.tsx'),
+)
+const CommunityGuidelinesPage = lazyPage(
+  'CommunityGuidelinesPage',
+  () => import('../pages/CommunityGuidelinesPage.tsx'),
+)
 const InboxScenePage = lazyPage('InboxScenePage', () => import('../pages/InboxScenePage.tsx'))
 const FeedPage = lazyPage('FeedPage', () => import('../pages/FeedPage.tsx'))
 const MyProfilePage = lazyPage('MyProfilePage', () => import('../pages/ProfileRedirectPage.tsx'))
@@ -81,6 +92,7 @@ export function AppRouter() {
   const activeLocale = urlLocale ?? getAppLocale()
 
   useEffect(() => {
+    captureFirstTouchAttribution()
     if (urlLocale && urlLocale !== getAppLocale()) {
       setAppLocale(urlLocale)
     }
@@ -105,9 +117,13 @@ export function AppRouter() {
       <AppShell>
         <Suspense fallback={<PageOnItsWay />}>
           <Switch>
-            <Route path="/" component={HomePage} />
+            <Route path="/" component={EpisodesPage} />
+            <Route path="/party" component={HomePage} />
             {StagePreview && <Route path="/preview" component={StagePreview} />}
             <Route path="/login" component={LoginPage} />
+            <Route path="/onboarding" component={OnboardingPage} />
+            <Route path="/events" component={EventsPage} />
+            <Route path="/events/:slug" component={EventsPage} />
             <Route path="/explore">
               <Redirect to="/episodes" replace />
             </Route>
@@ -150,6 +166,8 @@ export function AppRouter() {
             <Route path="/settings" component={SettingsPage} />
             <Route path="/connect" component={ConnectPage} />
             <Route path="/terms" component={TermsPage} />
+            <Route path="/community-guidelines" component={CommunityGuidelinesPage} />
+            <Route path="/privacy/subprocessors" component={SubprocessorsPage} />
             <Route path="/privacy" component={PrivacyPage} />
             <Route component={NotFoundPage} />
           </Switch>

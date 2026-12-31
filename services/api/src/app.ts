@@ -65,9 +65,11 @@ import { registerCreatorRoutes } from './routes/creators.ts'
 import { registerCustomCardRoutes } from './routes/customCards.ts'
 import { registerDrawRoutes } from './routes/draw.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
+import { registerCreatorEventsRoutes } from './routes/events.ts'
 import { registerLibraryRoutes } from './routes/library.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerOgRoutes } from './routes/og.ts'
+import { registerOnboardingRoutes } from './routes/onboarding.ts'
 import { createTill } from './routes/paidOrder.ts'
 import { registerPlanRoutes } from './routes/plan.ts'
 import { registerPushRoutes } from './routes/push.ts'
@@ -593,6 +595,16 @@ export function createApp(deps: AppDeps) {
     rateLimiter,
     publicReadBulkhead,
     reportSecret: deps.env.BETTER_AUTH_SECRET,
+  })
+  registerOnboardingRoutes(app, {
+    pool: deps.pool,
+    walletStore: deps.billing?.walletStore,
+    ipOptions,
+    getUserId,
+  })
+  registerCreatorEventsRoutes(app, {
+    pool: deps.pool,
+    getUserId,
   })
   registerSagaRoutes(app, {
     env: deps.env,
