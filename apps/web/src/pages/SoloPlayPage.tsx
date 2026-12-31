@@ -44,7 +44,7 @@ export function SoloPlayPage() {
     { status: 'checking' } | { status: 'saga'; saga: PublicSagaSpec } | { status: 'classic' }
   >({ status: 'checking' })
 
-  const locale = i18n.language.startsWith('en') ? 'en' : 'th'
+  const locale = i18n.language.startsWith('th') ? 'th' : 'en'
 
   useEffect(() => {
     let active = true

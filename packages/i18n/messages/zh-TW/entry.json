@@ -1,0 +1,237 @@
+{
+  "home": {
+    "heading": "靠一張嘴脫身",
+    "hostHeading": "給房主",
+    "signIn": "登入",
+    "browseEpisodes": "瀏覽全部故事",
+    "joinHeading": "拿到房間代碼了嗎？",
+    "code": "房間代碼",
+    "join": "加入房間",
+    "invalidCode": "請輸入房主給的 4 碼房間代碼。",
+    "onAir": "ON AIR",
+    "pitch": "被當場抓包？搶下麥克風，對全場飆出你的神級藉口！",
+    "joinHint": "向房主索取 4 碼代碼即可加入。",
+    "codePlaceholder": "R327",
+    "hostHint": "各自用手機玩，或聚在一塊盯大螢幕。",
+    "hostCta": "開一個房間",
+    "playHeading": "立刻免費開玩",
+    "playHint": "開口或打字跟角色周旋，看你能不能全身而退",
+    "playCta": "開始對戲",
+    "resumeCta": "接著上次繼續玩",
+    "shelfHeading": "今日精選",
+    "shuffle": "換一批"
+  },
+  "login": {
+    "eyebrow": "給房間房主",
+    "heading": "打開今晚的舞台",
+    "registerHeading": "第一次來嗎？",
+    "google": "使用 Google 登入",
+    "or": "或使用電子郵件",
+    "name": "你的名稱",
+    "email": "電子郵件",
+    "password": "密碼",
+    "newPassword": "設定密碼（至少 10 碼）",
+    "signInCta": "登入",
+    "registerCta": "建立帳號",
+    "pending": "正在推開後台大門…",
+    "needAccount": "還沒有帳號？立即建立",
+    "haveAccount": "我已經有帳號了",
+    "perkRoom": "開啟房間",
+    "perkEpisodes": "保留你的劇集",
+    "perkCoins": "保留你的金幣",
+    "playerHint": "朋友已經開房了嗎？不用登入也能玩。",
+    "playerLink": "輸入房間代碼",
+    "privacyHint": "我們會保留你的哪些資料？",
+    "privacyLink": "閱讀隱私權政策",
+    "failed": {
+      "credentials": "信箱或密碼不正確，評審不接受這個藉口。",
+      "emailTaken": "這個信箱已經註冊過了，請直接登入。",
+      "register": "無法建立帳號，請檢查電子郵件與密碼。",
+      "google": "Google 登入失敗，請重試或改用電子郵件。",
+      "network": "無法連線到伺服器，請檢查網路後再試。",
+      "tooMany": "嘗試次數過多，請稍候再試。",
+      "unreachable": "這個信箱無法收信，請檢查 @ 後面的拼字。",
+      "throwaway": "不支援免洗信箱，請改用你常用的信箱。",
+      "short": "密碼太短了，請至少輸入 10 個字元。",
+      "personal": "密碼與你的名字或信箱太接近，請換個組合。",
+      "leaked": "這組密碼曾在其他網站外洩，請換一組新密碼。"
+    },
+    "passwordHint": "建議使用好記的片語，可使用空白鍵，不強制加符號。",
+    "passwordMissing": "還差 {{count}} 個字元",
+    "passwordFine": "長度足夠",
+    "show": "顯示",
+    "hide": "隱藏",
+    "meant": "你是想輸入",
+    "code": {
+      "sent": "我們已將 6 碼驗證碼寄送至",
+      "label": "信箱驗證碼",
+      "hint": "有效期限為 10 分鐘。沒收到嗎？請檢查看看垃圾郵件匣",
+      "resend": "重新寄送驗證碼",
+      "wait": "{{seconds}} 秒後可重新寄送",
+      "back": "改用其他信箱",
+      "failed": {
+        "wrong": "驗證碼不正確，請再核對一次信件",
+        "expired": "驗證碼已失效，請重新寄送一組",
+        "wait": "剛剛才寄出喔，請稍等一下再試",
+        "network": "無法連線到伺服器，請檢查網路後再試",
+        "short": "密碼太短了，請至少輸入 10 個字元。",
+        "personal": "密碼與你的名字或信箱太接近，請換個組合。",
+        "leaked": "這組密碼曾在其他網站外洩，請換一組新密碼。"
+      }
+    },
+    "forgot": {
+      "link": "忘記密碼？",
+      "heading": "忘記密碼了嗎？",
+      "explain": "輸入帳號信箱，我們會寄出 6 碼驗證碼讓你重設密碼。",
+      "send": "寄送驗證碼",
+      "sent": "如果 {{email}} 已有帳號，驗證碼將於一分鐘內寄達。",
+      "save": "重設密碼並登入",
+      "back": "返回登入"
+    },
+    "playEyebrow": "完全免費，登入後直接回到你的故事",
+    "tryHint": "還不想註冊嗎？",
+    "tryLink": "先試玩第一個案件"
+  },
+  "episodes": {
+    "situations": "{{count}} 個情境",
+    "lead": "主角",
+    "bubble": "配角陣容",
+    "notFound": "找不到此劇集"
+  },
+  "setup": {
+    "timeout": "無法確認房間是否已建立。",
+    "rateLimit": "請稍候再建立下一個房間。",
+    "configError": "無法載入遊玩模式。",
+    "locale": "房間語言",
+    "auth": "免費登入即可開房 — 立即贈送 +100 遊玩紅利（免費無限開房）",
+    "guestHint": "開房需免費登入 · 朋友憑代碼加入免登入"
+  },
+  "flow": {
+    "title": "自行編排節目流程",
+    "first": "固定以情境題開場",
+    "last": "固定於舞台宣判收尾",
+    "up": "將「{{step}}」往上移",
+    "down": "將「{{step}}」往下移",
+    "remove": "移除「{{step}}」",
+    "add": "新增「{{step}}」"
+  },
+  "lost": {
+    "heading": "Somjeed 偵探找不到這一頁",
+    "excuses": [
+      "這一頁發燒到 404 度，臨時請病假了",
+      "它剛剛明明還在這裡，是我家貓踩到鍵盤",
+      "教授，檔案真的自己壞掉了，不騙你",
+      "它說快到了，結果人還在洗澡"
+    ],
+    "again": "換個藉口",
+    "home": "回到首頁"
+  },
+  "turnOrder": {
+    "label": "發言順序",
+    "oneByOne": "輪流登台，全員圍觀",
+    "together": "全員同步，節奏更快"
+  },
+  "scoring": {
+    "title": "誰來決定贏家",
+    "split": "評審 {{judges}} · 投票 {{votes}}",
+    "presets": "風格",
+    "preset": {
+      "judges": "評審獨大",
+      "even": "各占一半",
+      "room": "全場最大",
+      "votes": "純看投票"
+    },
+    "share": "計分占比",
+    "judges": "評審 {{share}}%",
+    "votes": "投票 {{share}}%",
+    "noVotes": "若無人投票，則全權交由評審決定。",
+    "banned": {
+      "label": "觸犯禁語扣分",
+      "light": "輕微",
+      "normal": "適中",
+      "heavy": "超痛"
+    },
+    "typing": {
+      "label": "打字代替開口",
+      "less": "分數打 9 折",
+      "equal": "同分計算"
+    },
+    "challenge": {
+      "label": "完成挑戰加分",
+      "normal": "+100",
+      "double": "+200"
+    },
+    "tie": {
+      "label": "分數接近時加賽投票",
+      "never": "從不",
+      "close": "非常接近",
+      "often": "還算接近"
+    },
+    "mood": {
+      "label": "評審心情",
+      "kind": "佛心",
+      "normal": "一般",
+      "harsh": "超嚴"
+    },
+    "archetype": {
+      "label": "怪咖評審個性",
+      "classic": "照本宣科",
+      "classicHint": "忠實依照舞台角色個性評分",
+      "narcissist": "自戀戲精",
+      "narcissistHint": "吹捧他就加爆，無視他就慘了",
+      "mishearer": "耳背亂聽",
+      "mishearerHint": "把一個字聽歪，直接演變成荒謬大亂鬥",
+      "fortuneteller": "玄學命理師",
+      "fortunetellerHint": "看你的氣場、星座與血光之災給分",
+      "feuding": "內鬨評審席",
+      "feudingHint": "宣判到一半評審們會自己吵起來",
+      "impatient": "急性子",
+      "impatientHint": "痛恨長篇大論，超愛一針見血",
+      "pet": "會說話的寵物",
+      "petHint": "用零食、午睡與背叛程度評斷謊言"
+    },
+    "customRule": {
+      "label": "自訂評審怪癖（選填 1 行）",
+      "placeholder": "例：超討厭拿「下雨」當藉口，但提到貓咪會瞬間心軟"
+    },
+    "format": {
+      "label": "對戰賽制",
+      "classic": "經典講台",
+      "classicHint": "互丟陷阱卡、上台辯護並投票",
+      "alibi-sync": "對口供大作戰",
+      "alibi-syncHint": "分開審問，評審抓出彼此矛盾的說詞",
+      "courtroom-duel": "證物攻防戰",
+      "courtroom-duelHint": "在交叉詰問前亮出一張突發證物卡"
+    },
+    "taste": {
+      "label": "評審偏好的表現",
+      "all": "全部都看",
+      "own": "自選",
+      "believable": "有說服力",
+      "funny": "好笑度",
+      "creative": "創意",
+      "inCharacter": "入戲程度"
+    }
+  },
+  "pacing": {
+    "title": "計時與卡牌",
+    "summary": "準備 {{prep}} 秒 · 發言 {{record}} 秒 · {{cards}} 張卡",
+    "presets": "遊戲節奏",
+    "preset": {
+      "quick": "快節奏",
+      "standard": "標準",
+      "relaxed": "悠閒"
+    },
+    "unit": {
+      "seconds": "{{count}} 秒",
+      "cards": "{{count}} 張卡"
+    },
+    "field": {
+      "sabotage": "丟卡時間",
+      "prep": "準備時間",
+      "record": "發言時間",
+      "sabotagePerJuror": "每人陷害卡數",
+      "sabotagePerDefendant": "每位被告上限"
+    }
+  }
+}

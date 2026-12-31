@@ -9,6 +9,7 @@ import {
 } from '@ep/contracts'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { localizedHref } from '../../app/i18n.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { MakerLogo } from '../../ui/Logo.tsx'
@@ -268,7 +269,12 @@ function Why({ why }: { why: NoDrawing | 'asking' | 'drawing' }) {
     <p role="alert" className="text-label font-bold text-onair">
       {t(`draw.why.${why}`)}{' '}
       {(why === 'no-coins' || why === 'full') && (
-        <a href="/settings?tab=plan" target="_blank" rel="noreferrer" className="underline">
+        <a
+          href={localizedHref('/settings?tab=plan')}
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
           {t(why === 'full' ? 'save.plans' : 'chat.topUp')}
         </a>
       )}

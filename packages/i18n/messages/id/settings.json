@@ -1,0 +1,283 @@
+{
+  "account": {
+    "heading": "Akun & Podium Club",
+    "guestTitle": "Belum masuk",
+    "guestDesc": "Masuk untuk buat ruang, menerbitkan episode kustom, dan membuka peringkat permanen Podium Club.",
+    "signInCta": "Ke halaman Masuk",
+    "signOutCta": "Keluar",
+    "economyTitle": "Koin & Peringkat Anggota",
+    "openShopCta": "Buka Toko Koin",
+    "openVipCta": "Lihat Podium Club"
+  },
+  "display": {
+    "paceHeading": "Tempo cerita",
+    "motionHeading": "Gerakan & Animasi",
+    "reducedMotionTitle": "Kurangi gerakan layar",
+    "reducedMotionDesc": "Menenangkan guncangan layar dan transisi memantul biar nyaman ditonton di proyektor dan ponsel.",
+    "themeNote": "Tema panggung siaran gelap kami disetel khusus untuk ruang kelas dan proyektor."
+  },
+  "safety": {
+    "heading": "Keamanan & Standar Konten",
+    "pgTitle": "Filter PG Ramah Keluarga",
+    "pgDesc": "Konten eksplisit, bahasa kasar, dan manipulasi prompt disaring otomatis di ronde langsung maupun episode kustom.",
+    "voiceTitle": "Penyimpanan & Kontrol Audio",
+    "voiceDesc": "Klip audio ronde langsung terhapus otomatis sesuai jadwal, dan klon suara bisa dihapus permanen kapan saja.",
+    "privacyLink": "Baca Kebijakan Privasi lengkap"
+  },
+  "data": {
+    "heading": "Data Pribadi & Penghapusan",
+    "summaryTitle": "Catatan yang terhubung ke akunmu",
+    "summaryVoices": "Klon suara tersimpan: {{count}}",
+    "summaryUnlocks": "Akhir terbuka: {{count}}",
+    "summaryMatches": "Pertandingan yang di-host: {{count}}",
+    "summarySignInHint": "Masuk untuk melihat atau menghapus data akunmu.",
+    "dangerTitle": "Hapus dataku secara permanen",
+    "dangerDesc": "Tindakan ini langsung menghapus akun, riwayat koin, klon suara, dan akhir terbukamu dari database. Tidak dapat dibatalkan.",
+    "confirmPrompt": "Ketik DELETE untuk mengonfirmasi penghapusan permanen",
+    "confirmPlaceholder": "DELETE",
+    "passwordPrompt": "Masukkan kata sandi saat ini untuk konfirmasi",
+    "passwordPlaceholder": "Kata sandi saat ini",
+    "wrongPassword": "Kata sandi salah. Coba lagi.",
+    "tooManyTries": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+    "deleteCta": "Hapus Dataku Permanen",
+    "deleting": "Menghapus semua data…",
+    "deletedToast": "Data akunmu telah dihapus secara permanen.",
+    "deleteError": "Data belum bisa dihapus saat ini. Coba lagi."
+  },
+  "about": {
+    "heading": "Tentang Excuse Podium",
+    "tagline": "Game pesta ngeles & roleplay ala acara varietas langsung, dirancang untuk satu layar panggung bersama dan setiap ponsel di ruangan.",
+    "versionLabel": "Edisi Saat Ini",
+    "versionValue": "V3 Broadcast Edition",
+    "highlightsTitle": "Keunggulan",
+    "highlight1": "Tiga karakter cast di layar bereaksi, melempar celetukan, dan menilai bersamaan",
+    "highlight2": "Rekam suara mulus, mode ketik yang mudah diakses, dan sabotase penonton interaktif",
+    "highlight3": "Dukungan penuh bahasa Thai dan Inggris di semua layar"
+  },
+  "phoneHub": {
+    "navAria": "Navigasi seluler",
+    "episodes": "Episode",
+    "create": "Buat",
+    "settings": "Pengaturan",
+    "vipBadge": "Club"
+  },
+  "terms": {
+    "back": "← Kembali ke pengaturan",
+    "heading": "Sebelum naik panggung",
+    "fun": {
+      "title": "Lucu, bukan kejam",
+      "body": "Tanpa hinaan, umpatan, atau lelucon tentang orang sungguhan di ruangan. Pesan kasar bakal disaring."
+    },
+    "yours": {
+      "title": "Episode buatan Anda",
+      "body": "Setelah diterbitkan, siapa pun yang memiliki tautan dapat membukanya. Anda dapat menghapusnya kapan saja."
+    },
+    "score": {
+      "title": "Skor AI",
+      "body": "Skor hanya untuk hiburan dan tidak menilai siapa Anda, kemampuan, maupun nilai akademik Anda."
+    },
+    "rules": {
+      "host": "Host bertanggung jawab atas ruang yang dibuka dan pemilihan episode yang sesuai bagi peserta.",
+      "people": "Jangan menggunakan nama, foto, atau suara orang sungguhan yang dapat dikenali tanpa persetujuan.",
+      "voice": "Klon hanya suara Anda sendiri, atau suara yang pemiliknya telah memberi izin.",
+      "coins": "Koin hanya berlaku di dalam game ini dan tidak dapat ditukar menjadi uang tunai.",
+      "change": "Dengan melanjutkan bermain, Anda menyetujui ketentuan ini serta kebijakan privasi."
+    }
+  },
+  "agents": {
+    "heading": "Aplikasi AI terhubung",
+    "intro": "Biarkan Claude, ChatGPT, atau aplikasi AI lain yang sudah kamu pakai membantumu menulis dan mengubah ceritamu. Menulis dan mengubah gratis tanpa koin.",
+    "loading": "Memuat…",
+    "failed": "Belum bisa dimuat saat ini.",
+    "retry": "Coba lagi",
+    "none": "Belum ada aplikasi yang terhubung. Langkah-langkahnya ada di bawah.",
+    "canEdit": "Bisa baca & ubah cerita",
+    "canRead": "Hanya bisa baca",
+    "disconnect": "Putuskan",
+    "disconnectApp": "Putuskan {{name}}",
+    "disconnectSure": "Ya, putuskan",
+    "keep": "Pertahankan",
+    "disconnectFailed": "Gagal diputuskan. Coba lagi.",
+    "usage": "Perubahan oleh aplikasi AI bulan ini",
+    "usageNote": "Hanya perubahan yang berhasil yang dihitung. Membaca tidak dihitung. Direset setiap bulan.",
+    "addHeading": "Hubungkan aplikasi",
+    "link": "Tautan koneksi",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "whichApp": "Aplikasi apa yang kamu pakai?",
+    "command": "Perintah",
+    "guides": {
+      "claude": {
+        "name": "Claude",
+        "steps": [
+          "Buka Claude lalu masuk ke Settings › Connectors",
+          "Pilih Add custom connector lalu tempel tautan di atas",
+          "Pilih Connect, lalu izinkan di halaman yang terbuka",
+          "Mulai obrolan baru lalu minta, misalnya: “Tulis cerita di Excuse Podium tentang kucing yang memakan kue ulang tahun Ibu”"
+        ]
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "steps": [
+          "Salin perintah di bawah ini ke terminalmu",
+          "Buka Claude Code lalu ketik /mcp",
+          "Pilih excuse-podium lalu masuk"
+        ]
+      },
+      "chatgpt": {
+        "name": "ChatGPT",
+        "steps": [
+          "Aktifkan developer mode di pengaturan ChatGPT (tidak semua paket memilikinya)",
+          "Tambahkan aplikasi baru lalu tempel tautan di atas",
+          "Masuk dan izinkan"
+        ]
+      },
+      "other": {
+        "name": "Aplikasi lain",
+        "steps": [
+          "Cari menu untuk menambah server MCP atau konektor di aplikasi tersebut",
+          "Pilih tautan (HTTP) lalu tempel tautan di atas",
+          "Masuk dan izinkan"
+        ]
+      }
+    },
+    "isNew": "{{name}} sudah terhubung dan siap",
+    "isNewHint": "Mulai obrolan baru di aplikasi itu lalu ketik, misalnya, “Tulis cerita di Excuse Podium tentang kucing yang memakan kue ulang tahun”",
+    "connected": "Terhubung",
+    "atWork": "Sedang bekerja",
+    "unused": "Belum dipakai. Mulai obrolan baru di aplikasi itu dan langsung coba.",
+    "since": "Terhubung pada {{date}}",
+    "did": {
+      "reading": "membaca cerita",
+      "testing": "mencoba main cerita",
+      "starting": "memulai cerita",
+      "writing": "mengubah cerita"
+    },
+    "lastDid": "Terakhir {{did}} {{title}} · {{ago}}",
+    "openStory": "Buka cerita ini",
+    "lastMade": "Terakhir bikin gambar atau klip · {{ago}}",
+    "coins": {
+      "heading": "Izinkan aplikasi AI memakai koin untuk gambar dan klip",
+      "hint": "Menggambar karakter dan latar serta merekam klip memakai koinmu. Proses yang gagal tidak dikenakan biaya",
+      "label": "Batas harian",
+      "none": "Tidak ada",
+      "perDay": "{{count}} koin",
+      "used": "Koin yang dipakai aplikasi AI hari ini",
+      "failed": "Gagal menyimpan. Coba lagi"
+    }
+  },
+  "connect": {
+    "title": "Izinkan {{app}} membantu menulis ceritamu?",
+    "unnamed": "aplikasi ini",
+    "from": "Permintaan datang dari {{site}}. Izinkan hanya jika kamu sendiri yang memulai koneksi.",
+    "fromComputer": "Permintaan datang dari program di komputer ini. Izinkan hanya jika kamu sendiri yang memulai koneksi.",
+    "read": "Membaca cerita buatanmu",
+    "saves": "Kamu bisa memutuskannya kapan saja di pengaturan",
+    "never": "Tidak bisa menerbitkan, menghapus cerita, atau memakai koinmu",
+    "mayEdit": "Izinkan juga membuat dan mengubah cerita",
+    "mayEditNote": "Matikan ini jika hanya boleh membaca",
+    "allow": "Izinkan",
+    "refuse": "Tolak",
+    "failed": "Jawabanmu gagal terkirim. Kembali ke aplikasi lalu hubungkan ulang.",
+    "as": "Masuk sebagai {{email}}",
+    "brokenTitle": "Tautan ini nggak berfungsi",
+    "broken": "Mulai koneksi ulang dari aplikasi AI-mu.",
+    "toSettings": "Lihat cara menghubungkan"
+  },
+  "plan": {
+    "heading": "Paketmu",
+    "signIn": "Masuk untuk melihat paket dan koinmu",
+    "loading": "Memuat…",
+    "failed": "Belum bisa dimuat saat ini.",
+    "retry": "Coba lagi",
+    "name": {
+      "free": "Gratis",
+      "member": "Front-Row Pass",
+      "creator": "Creator"
+    },
+    "until": "Berlaku sampai {{date}}",
+    "manage": "Kelola paket",
+    "manageNote": "Ubah kartu, lihat kuitansi, atau batalkan di halaman Stripe",
+    "manageFailed": "Halaman gagal dibuka. Coba lagi.",
+    "manageNone": "Tidak ada langganan bulanan yang masih menagihmu.",
+    "stories": "Cerita tersimpan",
+    "edits": "Perubahan oleh aplikasi AI bulan ini",
+    "coins": "Koin & Bonus",
+    "bought": "Koin Emas",
+    "boughtNote": "Untuk semuanya termasuk AI & tip, nggak pernah kedaluwarsa",
+    "bonus": "Bonus Main",
+    "bonusNote": "Khusus Solo AI di luar jatah gratis & fitur suara (bukan untuk studio AI · maks 200)",
+    "trial": "Uji Coba AI",
+    "trialNote": "Uji coba gratis cerita AI satu kali",
+    "topUp": "Beli koin",
+    "compare": "Pilih paket",
+    "perMonth": "{{price}} per bulan",
+    "noCost": "Gratis",
+    "current": "Paketmu saat ini",
+    "join": "Gabung {{price}} per bulan",
+    "notYet": "Belum bisa bergabung saat ini",
+    "has": {
+      "stories": "Simpan {{count}} cerita",
+      "edits": "{{count}} perubahan per bulan oleh aplikasi AI",
+      "free": "Edit manual, main, dan terbitkan tanpa batas",
+      "coins": "{{coins}} koin tiap bulan, plus {{daily}} koin tiap hari saat diklaim",
+      "cancel": "Batalkan kapan saja dan tetap simpan ceritamu",
+      "pictures": "{{count}} gambar milikmu sendiri",
+      "anyStories": "Simpan cerita sebanyak yang kamu mau",
+      "anyEdits": "Tanpa batas perubahan lewat aplikasi AI",
+      "style": "AI menggambar sesuai gayamu sendiri",
+      "monthlyCoins": "{{coins}} koin tiap bulan",
+      "switch": "Penagihan pass langsung berhenti dan tetap aktif sampai akhir bulan"
+    },
+    "history": "Terbaru",
+    "historyNone": "Belum ada",
+    "kind": {
+      "topup": "Beli koin",
+      "membership": "Paket bulanan",
+      "checkin": "Check-in harian",
+      "member-day": "Koin harian member",
+      "gift": "Hadiah",
+      "story-ai": "AI cerita",
+      "voice": "Suara & obrolan langsung",
+      "other": "Lainnya",
+      "picture-ai": "Gambar AI",
+      "clip-ai": "Klip AI"
+    },
+    "noLimit": "{{used}} terpakai · tanpa batas"
+  },
+  "security": {
+    "heading": "Masuk dan keamanan",
+    "loadFailed": "Akun gagal dimuat",
+    "retry": "Coba lagi",
+    "password": "Kata sandi",
+    "passwordSet": "Kamu bisa masuk dengan email dan kata sandi",
+    "passwordNone": "Akun ini nggak punya kata sandi",
+    "change": "Ubah kata sandi",
+    "changed": "Kata sandi diubah. Perangkat lainmu harus masuk ulang.",
+    "oldPassword": "Kata sandi saat ini",
+    "save": "Simpan kata sandi baru",
+    "cancel": "Batal",
+    "wrongPassword": "Itu bukan kata sandi saat ini",
+    "googleOn": "Terhubung. Kamu bisa pakai tombol Google untuk masuk.",
+    "googleOff": "Hubungkan supaya bisa masuk walau lupa kata sandi. Email harus sama.",
+    "googleConnect": "Hubungkan Google",
+    "googleFailed": "Gagal. Gunakan akun Google dengan email yang sama dengan akun ini.",
+    "devices": "Perangkat yang sedang masuk",
+    "here": "Perangkat ini",
+    "endOthers": "Keluar dari perangkat lain",
+    "endFailed": "Gagal mengeluarkan perangkat lain. Coba lagi.",
+    "device": {
+      "iphone": "iPhone",
+      "ipad": "iPad",
+      "android": "Ponsel atau tablet Android",
+      "mac": "Mac atau iPad",
+      "windows": "Komputer Windows",
+      "other": "Perangkat lain"
+    },
+    "delete": "Hapus akun",
+    "deleteDetail": "Menghapus akunmu dan seluruh isinya",
+    "deleteCta": "Lihat caranya",
+    "devices_stale": "Masuk ulang untuk melihat daftar perangkat.",
+    "devices_failed": "Daftar perangkat gagal dimuat."
+  }
+}

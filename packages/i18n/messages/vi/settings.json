@@ -1,0 +1,283 @@
+{
+  "account": {
+    "heading": "Tài khoản & CLB Podium",
+    "guestTitle": "Chưa đăng nhập",
+    "guestDesc": "Đăng nhập để mở phòng, đăng tập tự tạo và mở khóa hạng CLB Podium vĩnh viễn.",
+    "signInCta": "Đến trang đăng nhập",
+    "signOutCta": "Đăng xuất",
+    "economyTitle": "Xu & Hạng thành viên",
+    "openShopCta": "Mở tiệm xu",
+    "openVipCta": "Xem CLB Podium"
+  },
+  "display": {
+    "paceHeading": "Nhịp độ truyện",
+    "motionHeading": "Chuyển động & Hiệu ứng",
+    "reducedMotionTitle": "Giảm chuyển động màn hình",
+    "reducedMotionDesc": "Làm dịu hiệu ứng rung lắc và nảy để dễ nhìn hơn trên máy chiếu và điện thoại.",
+    "themeNote": "Giao diện sân khấu tối được cân chỉnh riêng cho lớp học và máy chiếu."
+  },
+  "safety": {
+    "heading": "An toàn & Tiêu chuẩn nội dung",
+    "pgTitle": "Bộ lọc thân thiện mọi lứa tuổi",
+    "pgDesc": "Nội dung nhạy cảm, ngôn từ độc hại và hành vi phá câu lệnh đều được lọc tự động ở cả phòng chơi lẫn tập tự tạo.",
+    "voiceTitle": "Lưu trữ & Quyền kiểm soát giọng nói",
+    "voiceDesc": "Bản ghi âm trong ván tự động hết hạn đúng lịch, và giọng nhân bản có thể bị xóa vĩnh viễn bất cứ lúc nào.",
+    "privacyLink": "Đọc toàn bộ Chính sách bảo mật"
+  },
+  "data": {
+    "heading": "Dữ liệu cá nhân & Xóa dữ liệu",
+    "summaryTitle": "Dữ liệu gắn với tài khoản của bạn",
+    "summaryVoices": "Giọng nhân bản đã lưu: {{count}}",
+    "summaryUnlocks": "Kết cục đã mở khóa: {{count}}",
+    "summaryMatches": "Số ván đã chủ trì: {{count}}",
+    "summarySignInHint": "Đăng nhập để xem hoặc xóa dữ liệu tài khoản của bạn.",
+    "dangerTitle": "Xóa vĩnh viễn dữ liệu của tôi",
+    "dangerDesc": "Thao tác này sẽ xóa ngay tài khoản, lịch sử xu, giọng nhân bản và kết cục đã mở khỏi hệ thống. Không thể hoàn tác.",
+    "confirmPrompt": "Gõ DELETE để xác nhận xóa vĩnh viễn",
+    "confirmPlaceholder": "DELETE",
+    "passwordPrompt": "Nhập mật khẩu hiện tại để xác nhận",
+    "passwordPlaceholder": "Mật khẩu hiện tại",
+    "wrongPassword": "Mật khẩu không đúng. Vui lòng thử lại.",
+    "tooManyTries": "Thử quá nhiều lần. Chờ một lát rồi thử lại nhé.",
+    "deleteCta": "Xóa vĩnh viễn dữ liệu",
+    "deleting": "Đang xóa toàn bộ dữ liệu…",
+    "deletedToast": "Dữ liệu tài khoản của bạn đã được xóa vĩnh viễn.",
+    "deleteError": "Chưa thể xóa dữ liệu lúc này. Thử lại nhé."
+  },
+  "about": {
+    "heading": "Về Excuse Podium",
+    "tagline": "Game tiệc tùng bào chữa & nhập vai trực tiếp kiểu show truyền hình, thiết kế cho một màn hình sân khấu chung và điện thoại của từng người trong phòng.",
+    "versionLabel": "Phiên bản hiện tại",
+    "versionValue": "Phiên bản Phát sóng V3",
+    "highlightsTitle": "Điểm nổi bật",
+    "highlight1": "Ba nhân vật ngay trên sân khấu cùng phản ứng, tung hứng và chấm điểm trực tiếp",
+    "highlight2": "Thu âm mượt mà, có sẵn chế độ gõ chữ thay thế và phá đám tương tác từ khán giả",
+    "highlight3": "Hỗ trợ đa ngôn ngữ đầy đủ trên mọi màn hình"
+  },
+  "phoneHub": {
+    "navAria": "Điều hướng di động",
+    "episodes": "Tập chơi",
+    "create": "Sáng tác",
+    "settings": "Cài đặt",
+    "vipBadge": "CLB"
+  },
+  "terms": {
+    "back": "← Quay lại cài đặt",
+    "heading": "Trước khi bước lên sân khấu",
+    "fun": {
+      "title": "Vui chứ không độc hại",
+      "body": "Không xúc phạm, miệt thị hay bỡn cợt người thật trong phòng. Tin nhắn gắt quá sẽ bị lọc."
+    },
+    "yours": {
+      "title": "Tập do bạn tạo",
+      "body": "Khi đã xuất bản, ai có link đều mở được. Bạn có thể xóa bất cứ lúc nào."
+    },
+    "score": {
+      "title": "Điểm từ AI",
+      "body": "Chỉ để giải trí thôi. Nó không đánh giá con người, năng lực hay điểm số của bạn."
+    },
+    "rules": {
+      "host": "Chủ phòng chịu trách nhiệm về phòng mình mở và chọn tập phù hợp với người xem.",
+      "people": "Không dùng tên, ảnh hoặc giọng của người thật dễ nhận diện khi chưa được đồng ý.",
+      "voice": "Chỉ nhân bản giọng của chính bạn hoặc người đã đồng ý.",
+      "coins": "Xu chỉ dùng trong game và không quy đổi thành tiền mặt.",
+      "change": "Tiếp tục chơi nghĩa là bạn đồng ý với các điều khoản này và chính sách bảo mật."
+    }
+  },
+  "agents": {
+    "heading": "Ứng dụng AI đã kết nối",
+    "intro": "Cho phép Claude, ChatGPT hoặc ứng dụng AI quen dùng giúp bạn viết và chỉnh sửa truyện. Viết và sửa truyện hoàn toàn không tốn xu.",
+    "loading": "Đang tải…",
+    "failed": "Chưa tải được mục này lúc này.",
+    "retry": "Thử lại",
+    "none": "Chưa kết nối ứng dụng nào. Các bước hướng dẫn ở ngay bên dưới.",
+    "canEdit": "Được đọc và sửa truyện",
+    "canRead": "Chỉ được đọc",
+    "disconnect": "Ngắt kết nối",
+    "disconnectApp": "Ngắt kết nối {{name}}",
+    "disconnectSure": "Đúng, ngắt kết nối",
+    "keep": "Giữ lại",
+    "disconnectFailed": "Chưa thực hiện được. Thử lại nhé.",
+    "usage": "Số lần ứng dụng AI chỉnh sửa tháng này",
+    "usageNote": "Chỉ tính các lần sửa thành công. Đọc thì không tính. Bộ đếm đặt lại mỗi tháng.",
+    "addHeading": "Kết nối ứng dụng",
+    "link": "Link kết nối",
+    "copy": "Chép",
+    "copied": "Đã chép",
+    "whichApp": "Bạn đang dùng ứng dụng nào?",
+    "command": "Câu lệnh",
+    "guides": {
+      "claude": {
+        "name": "Claude",
+        "steps": [
+          "Mở Claude và vào Cài đặt › Connectors",
+          "Chọn Thêm trình kết nối tùy chỉnh và dán link ở trên",
+          "Chọn Kết nối, rồi cấp quyền trên trang vừa mở",
+          "Mở cuộc trò chuyện mới và thử nhờ, ví dụ: “Viết một truyện trong Excuse Podium về con mèo ăn vụng bánh sinh nhật của mẹ”"
+        ]
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "steps": [
+          "Chép câu lệnh bên dưới vào terminal",
+          "Mở Claude Code và gõ /mcp",
+          "Chọn excuse-podium rồi đăng nhập"
+        ]
+      },
+      "chatgpt": {
+        "name": "ChatGPT",
+        "steps": [
+          "Bật chế độ nhà phát triển trong cài đặt ChatGPT (không phải gói nào cũng có)",
+          "Thêm ứng dụng mới và dán link ở trên",
+          "Đăng nhập và cấp quyền"
+        ]
+      },
+      "other": {
+        "name": "Ứng dụng khác",
+        "steps": [
+          "Tìm mục thêm máy chủ MCP hoặc connector trong ứng dụng",
+          "Chọn dạng link (HTTP) và dán link ở trên",
+          "Đăng nhập và cấp quyền"
+        ]
+      }
+    },
+    "isNew": "{{name}} đã kết nối và sẵn sàng",
+    "isNewHint": "Mở cuộc trò chuyện mới trong ứng dụng đó và gõ thử, ví dụ: “Viết một truyện trong Excuse Podium về con mèo ăn bánh sinh nhật”",
+    "connected": "Đã kết nối",
+    "atWork": "Đang làm việc",
+    "unused": "Chưa dùng lần nào. Mở chat mới trong ứng dụng đó rồi ra lệnh thử đi.",
+    "since": "Đã kết nối ngày {{date}}",
+    "did": {
+      "reading": "đọc một truyện",
+      "testing": "chơi thử một truyện",
+      "starting": "khởi tạo một truyện",
+      "writing": "chỉnh sửa một truyện"
+    },
+    "lastDid": "Gần nhất: {{did}} {{title}} · {{ago}}",
+    "openStory": "Mở truyện này",
+    "lastMade": "Tạo ảnh hoặc clip gần nhất · {{ago}}",
+    "coins": {
+      "heading": "Cho phép ứng dụng AI tiêu xu tạo ảnh và clip",
+      "hint": "Vẽ nhân vật, bối cảnh và quay clip sẽ dùng xu của bạn. Nếu tạo lỗi sẽ không bị trừ xu",
+      "label": "Hạn mức mỗi ngày",
+      "none": "Không cho phép",
+      "perDay": "{{count}} xu",
+      "used": "Số xu AI đã dùng hôm nay",
+      "failed": "Không lưu được. Thử lại nhé"
+    }
+  },
+  "connect": {
+    "title": "Cho phép {{app}} hỗ trợ viết truyện của bạn?",
+    "unnamed": "ứng dụng này",
+    "from": "Yêu cầu đến từ {{site}}. Chỉ cho phép nếu chính bạn đang kết nối.",
+    "fromComputer": "Yêu cầu đến từ chương trình trên máy tính này. Chỉ cho phép nếu chính bạn đang kết nối.",
+    "read": "Đọc các truyện bạn đã tạo",
+    "saves": "Bạn có thể ngắt kết nối bất cứ lúc nào trong phần cài đặt",
+    "never": "Ứng dụng không thể tự đăng, xóa truyện hay tiêu xu thay bạn",
+    "mayEdit": "Cho phép tạo và chỉnh sửa truyện luôn",
+    "mayEditNote": "Tắt mục này nếu chỉ muốn cho đọc",
+    "allow": "Cho phép",
+    "refuse": "Từ chối",
+    "failed": "Không gửi được phản hồi. Quay lại ứng dụng rồi kết nối lại nhé.",
+    "as": "Đang đăng nhập với {{email}}",
+    "brokenTitle": "Link này không hợp lệ",
+    "broken": "Hãy bắt đầu kết nối lại từ ứng dụng AI của bạn.",
+    "toSettings": "Xem cách kết nối"
+  },
+  "plan": {
+    "heading": "Gói của bạn",
+    "signIn": "Đăng nhập để xem gói và số xu",
+    "loading": "Đang tải…",
+    "failed": "Chưa tải được mục này lúc này.",
+    "retry": "Thử lại",
+    "name": {
+      "free": "Miễn phí",
+      "member": "Thẻ Hàng Đầu",
+      "creator": "Nhà sáng tạo"
+    },
+    "until": "Hiệu lực đến {{date}}",
+    "manage": "Quản lý gói",
+    "manageNote": "Đổi thẻ, xem hóa đơn hoặc hủy trên trang của Stripe",
+    "manageFailed": "Không mở được trang. Thử lại nhé.",
+    "manageNone": "Hiện không có gói tháng nào đang tự gia hạn.",
+    "stories": "Truyện đang lưu",
+    "edits": "Lượt AI sửa tháng này",
+    "coins": "Xu & Xu Thưởng",
+    "bought": "Xu Vàng",
+    "boughtNote": "Dùng cho mọi thứ kể cả AI & tặng tác giả, không bao giờ hết hạn",
+    "bonus": "Xu Thưởng",
+    "bonusNote": "Chỉ dùng cho Solo AI vượt lượt miễn phí & tính năng giọng nói (không dùng cho AI studio · tối đa 200)",
+    "trial": "Dùng thử AI",
+    "trialNote": "Lượt thử AI tạo truyện miễn phí một lần",
+    "topUp": "Nạp thêm xu",
+    "compare": "Chọn một gói",
+    "perMonth": "{{price}}/tháng",
+    "noCost": "Miễn phí",
+    "current": "Gói hiện tại của bạn",
+    "join": "Đăng ký {{price}}/tháng",
+    "notYet": "Hiện chưa mở đăng ký",
+    "has": {
+      "stories": "Lưu {{count}} truyện",
+      "edits": "{{count}} lượt AI sửa mỗi tháng",
+      "free": "Tự sửa tay, chơi và xuất bản không giới hạn",
+      "coins": "{{coins}} xu mỗi tháng, cộng thêm {{daily}} xu mỗi ngày bạn điểm danh",
+      "cancel": "Hủy bất cứ lúc nào và vẫn giữ nguyên truyện đã tạo",
+      "pictures": "{{count}} ảnh riêng của bạn",
+      "anyStories": "Lưu không giới hạn số truyện",
+      "anyEdits": "Không giới hạn lượt sửa qua ứng dụng AI",
+      "style": "AI vẽ theo phong cách riêng của bạn",
+      "monthlyCoins": "{{coins}} xu mỗi tháng",
+      "switch": "Gói cũ sẽ ngưng trừ tiền ngay và dùng tiếp đến hết tháng"
+    },
+    "history": "Gần nhất",
+    "historyNone": "Chưa có giao dịch",
+    "kind": {
+      "topup": "Mua xu",
+      "membership": "Gói tháng",
+      "checkin": "Điểm danh ngày",
+      "member-day": "Xu thành viên hàng ngày",
+      "gift": "Quà tặng",
+      "story-ai": "AI viết truyện",
+      "voice": "Giọng nói & trò chuyện trực tiếp",
+      "other": "Khác",
+      "picture-ai": "Ảnh AI",
+      "clip-ai": "Clip AI"
+    },
+    "noLimit": "Đã dùng {{used}} · không giới hạn"
+  },
+  "security": {
+    "heading": "Đăng nhập và bảo mật",
+    "loadFailed": "Không tải được thông tin tài khoản",
+    "retry": "Thử lại",
+    "password": "Mật khẩu",
+    "passwordSet": "Bạn có thể đăng nhập bằng email và mật khẩu",
+    "passwordNone": "Tài khoản này chưa đặt mật khẩu",
+    "change": "Đổi mật khẩu",
+    "changed": "Đã đổi mật khẩu. Các thiết bị khác sẽ phải đăng nhập lại.",
+    "oldPassword": "Mật khẩu hiện tại",
+    "save": "Lưu mật khẩu mới",
+    "cancel": "Hủy",
+    "wrongPassword": "Mật khẩu hiện tại không đúng",
+    "googleOn": "Đã liên kết. Bạn có thể bấm nút Google để đăng nhập.",
+    "googleOff": "Liên kết để vào nhanh ngay cả khi quên mật khẩu. Phải dùng cùng email.",
+    "googleConnect": "Liên kết Google",
+    "googleFailed": "Chưa liên kết được. Hãy dùng tài khoản Google trùng với email này.",
+    "devices": "Nơi bạn đang đăng nhập",
+    "here": "Thiết bị này",
+    "endOthers": "Đăng xuất khỏi mọi thiết bị khác",
+    "endFailed": "Không đăng xuất được. Thử lại nhé.",
+    "device": {
+      "iphone": "iPhone",
+      "ipad": "iPad",
+      "android": "Điện thoại hoặc máy tính bảng Android",
+      "mac": "Mac hoặc iPad",
+      "windows": "Máy tính Windows",
+      "other": "Thiết bị khác"
+    },
+    "delete": "Xóa tài khoản",
+    "deleteDetail": "Xóa tài khoản và toàn bộ dữ liệu bên trong",
+    "deleteCta": "Xem cách xóa",
+    "devices_stale": "Đăng nhập lại để xem danh sách thiết bị.",
+    "devices_failed": "Không tải được danh sách thiết bị."
+  }
+}

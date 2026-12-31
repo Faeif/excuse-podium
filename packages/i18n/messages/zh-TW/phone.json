@@ -1,0 +1,100 @@
+{
+  "jury": {
+    "predict": {
+      "eyebrow": "賽前預測 · 誰能活下來",
+      "title": "誰能過關？",
+      "subtitle": "選 1 位被告，猜中加碼 +{{points}} 分",
+      "seatLabel": "{{seat}} 號位",
+      "submit": "鎖定預測",
+      "locked": "已選擇：{{name}}",
+      "waiting": "預測已鎖定，準備看好戲！",
+      "alreadyVoted": "你已經鎖定預測了",
+      "error": "送出預測失敗，請重試。"
+    },
+    "vote": {
+      "eyebrow": "即時投票 · 回放中",
+      "title": "你信還是抓包？",
+      "defendantLabel": "台上被告：{{name}}",
+      "cap": "唬爛！",
+      "capSub": "完全不信",
+      "saved": "過關！",
+      "savedSub": "硬拗成功",
+      "votedCap": "你投了「唬爛！」",
+      "votedSaved": "你投了「過關！」",
+      "tally": "唬爛 {{cap}} · 過關 {{saved}}",
+      "alreadyVoted": "這回合你已經投過了",
+      "waiting": "等待下一位被告登場",
+      "listening": "先聽完藉口，馬上開放投票。",
+      "error": "投票送出失敗，請重試。"
+    },
+    "react": {
+      "title": "點擊刷反應",
+      "cap": "唬爛！",
+      "saved": "過關！",
+      "fire": "炸裂！",
+      "shameless": "太敢講！",
+      "sentCount": "已送出 {{count}}×",
+      "rateLimited": "手速太快啦，稍微冷卻一下！"
+    },
+    "snipe": {
+      "toastTitle": "狙擊成功！+{{points}}",
+      "toastBody": "{{name}} 真的說溜嘴，講出你丟的「{{word}}」了！",
+      "dismiss": "關閉"
+    },
+    "runoff": {
+      "eyebrow": "同分加賽 · 一線之差",
+      "title": "決定冠軍！",
+      "subtitle": "前 2 名只差 {{gap}} 分，投下關鍵一票！",
+      "voteFor": "力挺 {{name}}",
+      "locked": "已投給 {{name}}",
+      "waiting": "等待最終計票",
+      "alreadyVoted": "你已經投過加賽票了",
+      "error": "加賽投票送出失敗，請重試。",
+      "tapToVote": "點擊投票，送出後無法更改"
+    },
+    "result": {
+      "eyebrow": "陪審團戰績",
+      "title": "本局落幕！",
+      "rankLabel": "第 #{{rank}} 名",
+      "totalBonus": "總獎勵 +{{points}}",
+      "predictHit": "神預測冠軍 (+{{points}})",
+      "predictMiss": "這次猜錯了，下回合再戰。",
+      "predictNone": "未送出預測 (0)",
+      "snipeSummary": "成功狙擊 {{count}} 次 (+{{points}})",
+      "rankBonus": "第 {{rank}} 名獎勵 (+{{points}})",
+      "leaderboardTitle": "陪審團排行榜",
+      "emptyLeaderboard": "目前還沒有陪審團分數",
+      "loading": "正在結算陪審團總分…",
+      "retry": "重新載入結果",
+      "backToEpisodes": "返回劇集列表"
+    },
+    "closed": {
+      "title": "房間已關閉",
+      "subtitle": "感謝一起上台胡扯，下回合再見！",
+      "backHome": "返回劇集列表"
+    },
+    "reconnect": {
+      "banner": "連線中斷，正在自動重連…",
+      "error": "無法重新連線，請重新整理頁面。"
+    },
+    "preview": {
+      "simulateSnipe": "預覽狙擊通知 (+{{points}})",
+      "defaultSnipeWord": "忘了"
+    }
+  },
+  "comment": {
+    "title": "場邊吐槽",
+    "placeholder": "說點什麼…",
+    "send": "送出",
+    "wait": "稍等",
+    "shown": "已登上大螢幕！",
+    "blocked": "這句無法顯示在螢幕上，換個說法試試",
+    "failed": "送出失敗，請再試一次",
+    "quick": {
+      "cap": "超唬爛！",
+      "laugh": "笑死",
+      "saved": "這我信",
+      "again": "再來一次！"
+    }
+  }
+}

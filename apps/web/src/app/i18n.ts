@@ -1,10 +1,10 @@
 import { localeUrlPrefix, normalizeContentLocale, resolveBcp47 } from '@ep/contracts'
 import {
-  normalizeLocale,
+  normalizeUiLocale,
   type resources,
   SOURCE_LOCALE,
-  SUPPORTED_LOCALES,
-  type SupportedLocale,
+  UI_LOCALES,
+  type UiLocale,
 } from '@ep/i18n'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
@@ -23,25 +23,32 @@ declare module 'i18next' {
 type LocaleBundle = Record<string, Record<string, unknown>>
 
 // Each language compiles to its own lazy chunk so visitors only download the active language
-// (scales O(1) as zh/vi/ja/ko are added, while keeping cross-namespace t(..., { ns }) synchronous).
-const LOCALE_LOADERS: Record<SupportedLocale, () => Promise<{ default: LocaleBundle }>> = {
+// (0 KB extra JS for non-active languages while keeping cross-namespace t(..., { ns }) synchronous).
+const LOCALE_LOADERS: Record<UiLocale, () => Promise<{ default: LocaleBundle }>> = {
   th: () => import('./locales/th.ts'),
   en: () => import('./locales/en.ts'),
+  id: () => import('./locales/id.ts'),
+  vi: () => import('./locales/vi.ts'),
+  es: () => import('./locales/es.ts'),
+  'pt-BR': () => import('./locales/pt-BR.ts'),
+  'zh-TW': () => import('./locales/zh-TW.ts'),
+  ko: () => import('./locales/ko.ts'),
+  ja: () => import('./locales/ja.ts'),
 }
 
-const loadedLocales = new Set<SupportedLocale>()
-const inflightLocales = new Map<SupportedLocale, Promise<void>>()
+const loadedLocales = new Set<UiLocale>()
+const inflightLocales = new Map<UiLocale, Promise<void>>()
 
-/** Extracts a supported active UI locale prefix from URL paths like `/th/episodes` or `/en/stories/x`. */
+/** Extracts a supported active UI locale prefix from URL paths like `/ko/episodes` or `/zh-tw/stories/x`. */
 export function resolveLocalePrefixFromPath(pathname: string): {
-  locale: SupportedLocale | null
+  locale: UiLocale | null
   prefix: string | null
   strippedPath: string
 } {
   const match = pathname.match(/^\/([a-z]{2}(?:-[a-z]{2})?)(\/.*|$)/i)
   if (!match) return { locale: null, prefix: null, strippedPath: pathname || '/' }
   const candidate = match[1]?.toLowerCase() ?? ''
-  const active = SUPPORTED_LOCALES.find((l) => localeUrlPrefix(l) === candidate)
+  const active = UI_LOCALES.find((l) => localeUrlPrefix(l) === candidate)
   if (!active) return { locale: null, prefix: null, strippedPath: pathname || '/' }
   const rest = match[2] || '/'
   return {
@@ -52,7 +59,7 @@ export function resolveLocalePrefixFromPath(pathname: string): {
 }
 
 /** Keeps `<link rel="canonical">` and `hreflang` alternates synced across SPA navigations. */
-export function syncSeoLocaleTags(strippedPath: string, activeLocale: SupportedLocale): void {
+export function syncSeoLocaleTags(strippedPath: string, activeLocale: UiLocale): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return
   const origin = window.location.origin
   const cleanPath = strippedPath === '/' ? '' : strippedPath
@@ -69,7 +76,7 @@ export function syncSeoLocaleTags(strippedPath: string, activeLocale: SupportedL
   for (const old of document.head.querySelectorAll('link[data-ep-hreflang="1"]')) {
     old.remove()
   }
-  for (const loc of SUPPORTED_LOCALES) {
+  for (const loc of UI_LOCALES) {
     const link = document.createElement('link')
     link.setAttribute('rel', 'alternate')
     link.setAttribute('hreflang', resolveBcp47(loc))
@@ -85,32 +92,32 @@ export function syncSeoLocaleTags(strippedPath: string, activeLocale: SupportedL
   document.head.appendChild(xDefault)
 }
 
-export function resolveInitialLocale(): SupportedLocale {
+export function resolveInitialLocale(): UiLocale {
   if (typeof window !== 'undefined') {
     const fromPath = resolveLocalePrefixFromPath(window.location.pathname).locale
     if (fromPath) return fromPath
     const fromQuery = new URLSearchParams(window.location.search).get('lang')
     try {
       // A link's language has to outlive the link: a refresh or the next page drops the query.
-      if (fromQuery) window.localStorage.setItem(LOCALE_STORAGE_KEY, normalizeLocale(fromQuery))
+      if (fromQuery) window.localStorage.setItem(LOCALE_STORAGE_KEY, normalizeUiLocale(fromQuery))
       const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY)
-      if (stored) return normalizeLocale(stored)
+      if (stored) return normalizeUiLocale(stored)
     } catch {
       // Storage unavailable (private browsing / SSR)
     }
-    if (fromQuery) return normalizeLocale(fromQuery)
+    if (fromQuery) return normalizeUiLocale(fromQuery)
     // First-visit fallback: respect browser preferred languages when they match an active UI locale.
     for (const navLang of navigator.languages ?? [navigator.language]) {
       const matched = normalizeContentLocale(navLang)
-      if (matched && (SUPPORTED_LOCALES as readonly string[]).includes(matched)) {
-        return matched as SupportedLocale
+      if (matched && (UI_LOCALES as readonly string[]).includes(matched)) {
+        return matched as UiLocale
       }
     }
   }
   return SOURCE_LOCALE
 }
 
-function syncDocumentLang(locale: SupportedLocale): void {
+function syncDocumentLang(locale: UiLocale): void {
   ensureLocaleFontLoaded(locale)
   if (typeof document !== 'undefined') {
     try {
@@ -128,7 +135,7 @@ function syncDocumentLang(locale: SupportedLocale): void {
   }
 }
 
-async function ensureLocaleLoaded(locale: SupportedLocale): Promise<void> {
+async function ensureLocaleLoaded(locale: UiLocale): Promise<void> {
   if (loadedLocales.has(locale)) return
   let pending = inflightLocales.get(locale)
   if (!pending) {
@@ -154,7 +161,7 @@ const initPromise = i18n.use(initReactI18next).init({
     th: { common: thCommon },
   },
   lng: initialLocale,
-  fallbackLng: SOURCE_LOCALE,
+  fallbackLng: { th: ['en'], default: ['en'] },
   defaultNS: 'common',
   interpolation: { escapeValue: false },
 })
@@ -164,8 +171,8 @@ syncDocumentLang(initialLocale)
 /** Resolves once the initial active language bundle is loaded into i18next. */
 export const i18nReady: Promise<void> = initPromise.then(() => ensureLocaleLoaded(initialLocale))
 
-export function setAppLocale(locale: SupportedLocale): void {
-  const next = normalizeLocale(locale)
+export function setAppLocale(locale: UiLocale): void {
+  const next = normalizeUiLocale(locale)
   syncDocumentLang(next)
   void ensureLocaleLoaded(next).then(() => i18n.changeLanguage(next))
   if (typeof window !== 'undefined') {
@@ -185,7 +192,7 @@ export function setAppLocale(locale: SupportedLocale): void {
             method: 'PUT',
             credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ locale: next }),
+            body: JSON.stringify({ locale: next === 'th' ? 'th' : 'en' }),
           })
         })
         .catch(() => {})
@@ -193,8 +200,14 @@ export function setAppLocale(locale: SupportedLocale): void {
   }
 }
 
-export function getAppLocale(): SupportedLocale {
-  return normalizeLocale(i18n.resolvedLanguage ?? i18n.language)
+export function getAppLocale(): UiLocale {
+  return normalizeUiLocale(i18n.resolvedLanguage ?? i18n.language)
+}
+
+/** Prefixes an internal path with the active UI locale for raw `<a href>` / `location.assign`. */
+export function localizedHref(path: string): string {
+  const clean = path.startsWith('/') ? path : `/${path}`
+  return `/${localeUrlPrefix(getAppLocale())}${clean}`
 }
 
 export default i18n

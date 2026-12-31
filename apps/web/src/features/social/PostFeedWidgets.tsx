@@ -1,5 +1,5 @@
 import { assetUrl, hasAsset } from '@ep/assets'
-import type { CreatorPostItem, ListedStory, PostKind } from '@ep/contracts'
+import { type CreatorPostItem, type ListedStory, type PostKind, resolveBcp47 } from '@ep/contracts'
 import { type FormEvent, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
@@ -392,7 +392,7 @@ export function PostCard({
   onDeleted: (id: string) => void
   onUpdated: (next: CreatorPostItem) => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { data: session } = useSession()
   const signedIn = Boolean(session?.user)
   const [showReplies, setShowReplies] = useState(false)
@@ -455,7 +455,7 @@ export function PostCard({
               </span>
             </div>
             <time className="text-micro text-cream-dim">
-              {new Date(post.createdAt).toLocaleDateString()}
+              {new Date(post.createdAt).toLocaleDateString(resolveBcp47(i18n.language))}
             </time>
           </div>
         </Link>

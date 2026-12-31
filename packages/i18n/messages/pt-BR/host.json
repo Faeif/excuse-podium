@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "Duelo de Desempate do Top 2!",
+    "subtitle": "Placar colado — a sala decide quem se safou melhor.",
+    "vs": "VS",
+    "toResultsCta": "Revelar Pódio Final",
+    "voteHint": "Vote pelo celular agora. A plateia decide.",
+    "totalScore": "Placar {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "Pódio Final!",
+    "championTag": "Campeão da Rodada",
+    "rankLabel": "Posição #{{rank}}",
+    "notScored": "Os juízes não pontuaram você nesta rodada",
+    "waitForHost": "Aguardando o anfitrião iniciar nova rodada",
+    "wonRunoff": "Venceu o desempate com {{votes}} votos",
+    "scorePoints": "{{score}} pts",
+    "aiSplit": "Rodada {{ai}} + Voto popular +{{crowd}} (de {{max}})",
+    "emptyScores": "Rodada concluída! Comece outra ou escolha um novo episódio.",
+    "playAgain": "Jogar de novo",
+    "changeStage": "Trocar episódio",
+    "closeRoom": "Encerrar sala",
+    "closing": "Encerrando…",
+    "championTitle": "Realeza das Desculpas",
+    "awardsHeading": "Prêmios desta rodada",
+    "awards": {
+      "troublemaker": "Causador de caos",
+      "sniper": "Sniper de palavras",
+      "daredevil": "Destemido"
+    },
+    "mustHit": "Palavras obrigatórias",
+    "bannedHit": "Palavras proibidas",
+    "challengeBonus": "Desafio",
+    "aiOnly": "Tudo dos juízes, ninguém votou",
+    "marks": {
+      "believable": "Crível",
+      "funny": "Engraçado",
+      "creative": "Criativo",
+      "inCharacter": "No personagem"
+    }
+  },
+  "panel": {
+    "toggleButton": "Controles",
+    "title": "Painel do Anfitrião (Oculto do Palco)",
+    "close": "Ocultar",
+    "healthHeading": "Status Pré-Show",
+    "healthReady": "Pronto",
+    "healthDegraded": "Verificando",
+    "healthApi": "Serviço",
+    "healthDb": "Armazenamento",
+    "healthRealtime": "Sync ao vivo",
+    "hotkeysHeading": "Atalhos do Palco",
+    "actionUnlock": "Liberar áudio (U)",
+    "actionLockStart": "Travar e iniciar (L)",
+    "actionAdvance": "Avançar fase (Espaço)",
+    "actionPause": "Pausar tempo (P)",
+    "actionExtend": "Estender +15s",
+    "actionMute": "Mutar / Ativar som (M)",
+    "actionReplay": "Repetir áudio (R)",
+    "actionSample": "Áudio reserva (S)",
+    "actionSkip": "Pular vez atual (K)",
+    "actionClose": "Encerrar sala",
+    "toastUnlocked": "Áudio do palco liberado",
+    "toastMuted": "Áudio do palco mutado",
+    "toastUnmuted": "Áudio do palco ativado",
+    "toastAdvanced": "Avançou para a próxima fase",
+    "toastPaused": "Cronômetro pausado",
+    "toastExtended": "Cronômetro estendido em 15 segundos",
+    "toastReplay": "Repetindo o trecho atual",
+    "toastSample": "Áudio de ensaio reserva carregado",
+    "toastClosed": "Sala encerrada",
+    "toastError": "Não foi possível concluir a ação",
+    "playersHeading": "Lista da Sala",
+    "kickPlayer": "Remover",
+    "kickedToast": "Jogador removido da sala"
+  },
+  "closed": {
+    "title": "Fim do show. Valeu por jogar!",
+    "subtitle": "Esta sala foi encerrada. Escolha outro episódio e chame todo mundo de volta.",
+    "cta": "Escolher outro episódio"
+  },
+  "comments": {
+    "feed": "Comentários da plateia",
+    "hide": "Ocultar comentários (C)",
+    "show": "Mostrar comentários (C)",
+    "hidden": "Comentários fora da tela",
+    "shown": "Comentários de volta na tela"
+  },
+  "story": {
+    "goOn": "Ver onde a história vai dar",
+    "begin": "Começar rodada um →",
+    "nextRound": "Próxima rodada →",
+    "again": "Jogar desde o início",
+    "believed": "{{name}} se safou na lábia · {{points}} pontos",
+    "doubted": "{{name}} não convenceu · só {{points}} pontos",
+    "silent": "Ninguém falou nesta rodada"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "CHUVA DE MIGUÉ!",
+      "line0": "Ninguém engoliu essa — a sala meteu MIGUÉ em peso!",
+      "line1": "Como essa desculpa saiu?! MIGUÉ unânime!",
+      "line2": "O pódio pegou fogo — plateia sem dó hoje!"
+    },
+    "juryLeaderboard": {
+      "title": "Top 3 Jurados Afiados",
+      "bestBet": "Melhor palpite: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "Cartão Final",
+    "copyCta": "Copiar resumo",
+    "copied": "Copiado!",
+    "downloadPng": "Salvar pôster meme (9:16)",
+    "savingPng": "Gerando pôster...",
+    "savedPng": "Pôster salvo!",
+    "judgeRoastLabel": "Melhor patada do juiz",
+    "alibiTitle": "Álibis lado a lado",
+    "alibiHint": "Veja quem combinou certinho e quem entregou o jogo",
+    "alibiSilent": "(silêncio total)",
+    "eyebrow": "EXCUSE PODIUM · CARTÃO FINAL",
+    "roomLabel": "Sala {{code}}",
+    "ending": {
+      "saved": "Fuga Lisa!",
+      "cap": "Pego no Flagra",
+      "chaos": "Caos total!"
+    },
+    "scoreLabel": "Pontuação Total",
+    "shareSummary": "Excuse Podium Sala {{code}} — {{ending}} | Campeão: {{name}} ({{score}} pts)"
+  }
+}

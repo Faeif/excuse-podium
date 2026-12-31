@@ -1,0 +1,102 @@
+{
+  "push": {
+    "challenge_reply": {
+      "title": "{{responderName}} respondeu seu desafio",
+      "body": "Toque para ver se o juiz engoliu essa desculpa."
+    },
+    "voice_ready": {
+      "title": "A voz “{{voiceName}}” ficou pronta",
+      "body": "Toque para ouvir uma prévia da sua nova voz."
+    },
+    "story_review_approved": {
+      "title": "“{{storyTitle}}” já está no ar",
+      "body": "Sua história passou na revisão e está na página da comunidade."
+    },
+    "story_review_changes": {
+      "title": "Atualização da revisão de “{{storyTitle}}”",
+      "body": "Abra sua história para ver os comentários e reenviar."
+    },
+    "story_milestone": {
+      "title": "“{{storyTitle}}” chegou a {{playCount}} partidas!",
+      "body": "Abra sua história para ver como os jogadores reagiram."
+    },
+    "inbox_message": {
+      "title": "Nova mensagem de {{characterName}}",
+      "body": "Abra sua caixa de entrada para ver o que disseram."
+    },
+    "daily_reminder": {
+      "title": "Não perca o check-in de hoje",
+      "body": "Mantenha sua sequência e confira o tema da semana."
+    }
+  },
+  "install": {
+    "heading": "Adicionar à tela inicial",
+    "desc": "Abra em tela cheia direto da tela inicial, sem a barra do navegador atrapalhando.",
+    "button": "Adicionar app",
+    "installedBadge": "Rodando como app",
+    "iosTitle": "Como adicionar no iPhone / iPad",
+    "iosStep1": "1. Toque no botão Compartilhar na barra inferior do navegador.",
+    "iosStep2": "2. Role para baixo e escolha “Adicionar à Tela de Início”.",
+    "unsupportedHint": "Abra o menu do navegador e selecione “Instalar app” ou “Adicionar à tela inicial”."
+  },
+  "update": {
+    "ready": "Uma nova versão está pronta",
+    "action": "Atualizar",
+    "dismiss": "Depois"
+  },
+  "settings": {
+    "heading": "Notificações",
+    "desc": "Receba avisos quando amigos responderem desafios, vozes clonadas ficarem prontas ou revisões chegarem — sempre em silêncio durante a partida.",
+    "signInHint": "Entre na conta para gerenciar notificações neste dispositivo.",
+    "notConfigured": "As notificações no dispositivo não estão ativadas agora.",
+    "unsupported": "Este navegador não oferece suporte a notificações.",
+    "iosInstallRequired": "No iPhone / iPad, adicione este app à Tela de Início e abra por lá antes de ativar as notificações.",
+    "permissionDenied": "As notificações estão bloqueadas no navegador. Libere para este site nas configurações do navegador.",
+    "masterTitle": "Ativar notificações neste dispositivo",
+    "masterDesc": "Ativo em {{count}} dispositivo(s)",
+    "masterDescOff": "Desligado — toque para receber notificações",
+    "enabling": "Ativando...",
+    "disabling": "Desativando...",
+    "quietHoursTitle": "Modo silencioso à noite (22:00–08:00)",
+    "quietHoursDesc": "Segura avisos não urgentes de madrugada, mas entrega vozes clonadas concluídas.",
+    "categoriesHeading": "Escolha o que deseja receber",
+    "categories": {
+      "challenge_reply": {
+        "title": "Respostas de desafios",
+        "desc": "Quando um amigo responder ao link de desafio que você enviou."
+      },
+      "voice_ready": {
+        "title": "Voz clonada pronta",
+        "desc": "Assim que sua voz clonada terminar de processar."
+      },
+      "story_review": {
+        "title": "Revisão de histórias",
+        "desc": "Quando uma história enviada for aprovada ou receber retorno."
+      },
+      "story_milestone": {
+        "title": "Marcos de partidas",
+        "desc": "Quando jogadores alcançarem novos marcos nas suas histórias."
+      },
+      "inbox_message": {
+        "title": "Mensagens de personagens",
+        "desc": "Quando um personagem puxar assunto depois de um episódio."
+      },
+      "daily_reminder": {
+        "title": "Check-in diário e tema semanal",
+        "desc": "No máximo um lembrete leve nos dias em que você ainda não entrou."
+      }
+    },
+    "errorSave": "Não foi possível salvar as notificações. Tente novamente."
+  },
+  "prompt": {
+    "voice": "Quer receber aviso assim que sua voz clonada ficar pronta?",
+    "challenge": "Quer receber aviso quando um amigo responder seu desafio?",
+    "review": "Quer receber aviso quando a revisão da sua história sair?",
+    "enable": "Ativar",
+    "later": "Agora não"
+  },
+  "toast": {
+    "open": "Abrir",
+    "close": "Fechar"
+  }
+}

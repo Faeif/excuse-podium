@@ -1,6 +1,7 @@
 import { type CastPose, type OwnPicture, ownAsset, type PictureKind } from '@ep/contracts'
 import { type DragEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { localizedHref } from '../../app/i18n.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Slider } from '../../ui/Slider.tsx'
@@ -217,7 +218,12 @@ function Status({ bring: { status } }: { bring: Import }) {
     <p role="alert" className="text-label font-bold text-onair">
       {t(`own.${status.step}`)}{' '}
       {status.step === 'full' && (
-        <a href="/settings?tab=plan" target="_blank" rel="noreferrer" className="underline">
+        <a
+          href={localizedHref('/settings?tab=plan')}
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
           {t('save.plans')}
         </a>
       )}

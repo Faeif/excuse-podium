@@ -1,0 +1,100 @@
+{
+  "jury": {
+    "predict": {
+      "eyebrow": "Palpite do Vencedor · Pré-Show",
+      "title": "Quem escapa?",
+      "subtitle": "Escolha 1 réu para ganhar +{{points}} de bônus se acertar",
+      "seatLabel": "Vaga {{seat}}",
+      "submit": "Travar palpite",
+      "locked": "Palpite: {{name}}",
+      "waiting": "Palpite travado — prepara pro show!",
+      "alreadyVoted": "Você já travou seu palpite",
+      "error": "Não foi possível enviar o palpite. Tente de novo."
+    },
+    "vote": {
+      "eyebrow": "Voto ao Vivo · Replay",
+      "title": "Engoliu ou é migué?",
+      "defendantLabel": "No palco: {{name}}",
+      "cap": "MIGUÉ!",
+      "capSub": "Não cola",
+      "saved": "SALVO!",
+      "savedSub": "Passou liso",
+      "votedCap": "Você votou MIGUÉ!",
+      "votedSaved": "Você votou SALVO!",
+      "tally": "MIGUÉ {{cap}} · SALVO {{saved}}",
+      "alreadyVoted": "Você já votou nesta vez",
+      "waiting": "Aguardando o próximo réu",
+      "listening": "Ouça a desculpa primeiro. O voto abre logo depois.",
+      "error": "Não foi possível enviar o voto. Tente de novo."
+    },
+    "react": {
+      "title": "Toque para reagir",
+      "cap": "MIGUÉ!",
+      "saved": "Salvo!",
+      "fire": "Fogo!",
+      "shameless": "Cara de pau!",
+      "sentCount": "Enviado {{count}}×",
+      "rateLimited": "Calma nos toques — espera um segundinho!"
+    },
+    "snipe": {
+      "toastTitle": "PEGOU! +{{points}}",
+      "toastBody": "{{name}} escorregou e falou “{{word}}” que você jogou!",
+      "dismiss": "Fechar"
+    },
+    "runoff": {
+      "eyebrow": "Desempate · Por pouco",
+      "title": "Decida o Vencedor!",
+      "subtitle": "Os 2 primeiros estão a {{gap}} pontos — seu voto decide!",
+      "voteFor": "Votar em {{name}}",
+      "locked": "Votou em {{name}}",
+      "waiting": "Aguardando contagem final",
+      "alreadyVoted": "Você já votou no desempate",
+      "error": "Não foi possível enviar o voto de desempate. Tente de novo.",
+      "tapToVote": "Toque para votar. Não dá para mudar"
+    },
+    "result": {
+      "eyebrow": "Resumo do Jurado",
+      "title": "Show encerrado!",
+      "rankLabel": "Posição #{{rank}}",
+      "totalBonus": "Bônus Total +{{points}}",
+      "predictHit": "Acertou o vencedor (+{{points}})",
+      "predictMiss": "Não foi dessa vez. Tenta na próxima rodada.",
+      "predictNone": "Nenhum palpite enviado (0)",
+      "snipeSummary": "{{count}} pegadinhas acertadas (+{{points}})",
+      "rankBonus": "Bônus de posição {{rank}} (+{{points}})",
+      "leaderboardTitle": "Ranking do Júri",
+      "emptyLeaderboard": "Nenhuma pontuação de júri registrada ainda",
+      "loading": "Somando as notas do júri...",
+      "retry": "Tentar carregar de novo",
+      "backToEpisodes": "Voltar aos episódios"
+    },
+    "closed": {
+      "title": "Sala encerrada",
+      "subtitle": "Valeu por invadir o pódio com a gente — até a próxima rodada!",
+      "backHome": "Voltar aos episódios"
+    },
+    "reconnect": {
+      "banner": "Sinal caiu — reconectando automaticamente...",
+      "error": "Não foi possível reconectar. Recarregue a página."
+    },
+    "preview": {
+      "simulateSnipe": "Testar alerta de pegadinha (+{{points}})",
+      "defaultSnipeWord": "esqueci"
+    }
+  },
+  "comment": {
+    "title": "Zoe o palco",
+    "placeholder": "Manda um comentário…",
+    "send": "Enviar",
+    "wait": "Calma aí",
+    "shown": "Foi pra tela!",
+    "blocked": "Isso não pode aparecer na tela. Tente outras palavras",
+    "failed": "Não enviou. Tente de novo",
+    "quick": {
+      "cap": "Puro migué!",
+      "laugh": "KAKAKA",
+      "saved": "Acredito",
+      "again": "Mais uma!"
+    }
+  }
+}

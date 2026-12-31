@@ -1,0 +1,100 @@
+{
+  "jury": {
+    "predict": {
+      "eyebrow": "Tebak Pemenang · Pra-Acara",
+      "title": "Siapa yang lolos?",
+      "subtitle": "Pilih 1 terdakwa buat bonus +{{points}} kalau benar",
+      "seatLabel": "Kursi {{seat}}",
+      "submit": "Kunci tebakan",
+      "locked": "Pilihanmu: {{name}}",
+      "waiting": "Tebakan terkunci — siap-siap nonton!",
+      "alreadyVoted": "Kamu sudah mengunci tebakanmu",
+      "error": "Tebakan gagal dikirim. Coba lagi ya."
+    },
+    "vote": {
+      "eyebrow": "Vote Langsung · Putar Ulang",
+      "title": "Percaya atau tipu?",
+      "defendantLabel": "Di panggung: {{name}}",
+      "cap": "CAP!",
+      "capSub": "Nggak percaya",
+      "saved": "LOLOS!",
+      "savedSub": "Ngeles mulus",
+      "votedCap": "Kamu vote CAP!",
+      "votedSaved": "Kamu vote LOLOS!",
+      "tally": "CAP {{cap}} · LOLOS {{saved}}",
+      "alreadyVoted": "Kamu sudah vote di giliran ini",
+      "waiting": "Menunggu terdakwa berikutnya",
+      "listening": "Dengarkan alasannya dulu. Kamu vote tepat sesudahnya.",
+      "error": "Vote gagal dikirim. Coba lagi ya."
+    },
+    "react": {
+      "title": "Ketuk buat reaksi",
+      "cap": "CAP!",
+      "saved": "Lolos!",
+      "fire": "Panas!",
+      "shameless": "Nekat!",
+      "sentCount": "Terkirim {{count}}×",
+      "rateLimited": "Pelan-pelan ketuknya — ada jeda sebentar!"
+    },
+    "snipe": {
+      "toastTitle": "KENA SNIPE! +{{points}}",
+      "toastBody": "{{name}} keceplosan bilang “{{word}}” yang kamu lempar!",
+      "dismiss": "Tutup"
+    },
+    "runoff": {
+      "eyebrow": "Penentu · Skor Tipis",
+      "title": "Tentukan pemenang!",
+      "subtitle": "Top 2 cuma beda {{gap}} poin — kasih vote penentumu!",
+      "voteFor": "Dukung {{name}}",
+      "locked": "Vote untuk {{name}}",
+      "waiting": "Menunggu hasil akhir",
+      "alreadyVoted": "Kamu sudah vote di babak penentu",
+      "error": "Vote penentu gagal dikirim. Coba lagi ya.",
+      "tapToVote": "Ketuk buat vote. Nggak bisa diubah"
+    },
+    "result": {
+      "eyebrow": "Rekap Juri",
+      "title": "Acara Selesai!",
+      "rankLabel": "Peringkat #{{rank}}",
+      "totalBonus": "Total Bonus +{{points}}",
+      "predictHit": "Tebakan pemenang tepat (+{{points}})",
+      "predictMiss": "Belum tepat kali ini. Coba lagi ronde depan.",
+      "predictNone": "Nggak kirim tebakan (0)",
+      "snipeSummary": "{{count}} snipe kena (+{{points}})",
+      "rankBonus": "Bonus peringkat {{rank}} (+{{points}})",
+      "leaderboardTitle": "Papan Skor Juri",
+      "emptyLeaderboard": "Belum ada skor juri tercatat",
+      "loading": "Menghitung skor akhir juri...",
+      "retry": "Muat ulang hasil",
+      "backToEpisodes": "Kembali ke Episode"
+    },
+    "closed": {
+      "title": "Ruang Ditutup",
+      "subtitle": "Makasih sudah meramaikan podium bareng — sampai jumpa ronde berikutnya!",
+      "backHome": "Kembali ke Episode"
+    },
+    "reconnect": {
+      "banner": "Sinyal putus — menyambung ulang otomatis...",
+      "error": "Gagal tersambung ulang. Coba segarkan halaman."
+    },
+    "preview": {
+      "simulateSnipe": "Pratinjau alert snipe (+{{points}})",
+      "defaultSnipeWord": "lupa"
+    }
+  },
+  "comment": {
+    "title": "Komentari panggung",
+    "placeholder": "Bilang sesuatu…",
+    "send": "Kirim",
+    "wait": "Tunggu sebentar",
+    "shown": "Sudah tampil di layar!",
+    "blocked": "Nggak boleh tampil di layar. Coba kata lain",
+    "failed": "Gagal terkirim. Coba lagi",
+    "quick": {
+      "cap": "Ngibul banget!",
+      "laugh": "WKWKWK",
+      "saved": "Aku percaya",
+      "again": "Lagi dong!"
+    }
+  }
+}

@@ -15,8 +15,12 @@ import { PhoneDialog, PhoneFrame, PhoneHome, Widget } from './PhoneFrame.tsx'
 
 type App = Extract<AppId, 'chats' | 'map' | 'claims' | 'me'>
 
-const clock = () =>
-  new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false })
+const clock = (lang?: string) =>
+  new Date().toLocaleTimeString(lang || 'th-TH', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
 
 /** The player's own phone: who is after them, where they can go, and what they claimed. */
 export function MyPhone({

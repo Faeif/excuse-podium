@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "¡Duelo de desempate entre el Top 2!",
+    "subtitle": "Los puntajes están empatados — la sala decide quién se salvó mejor.",
+    "vs": "VS",
+    "toResultsCta": "Mostrar podio final",
+    "voteHint": "Voten en sus celulares ahora. El público decide.",
+    "totalScore": "Puntaje {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "¡Podio final!",
+    "championTag": "Campeón de la ronda",
+    "rankLabel": "Puesto #{{rank}}",
+    "notScored": "Los jueces no te puntuaron en esta ronda",
+    "waitForHost": "Esperando a que el anfitrión inicie otra ronda",
+    "wonRunoff": "Ganó el desempate con {{votes}} votos",
+    "scorePoints": "{{score}} pts",
+    "aiSplit": "Ronda {{ai}} + Voto público +{{crowd}} (de {{max}})",
+    "emptyScores": "¡Ronda terminada! Empieza otra ronda o cambia de episodio.",
+    "playAgain": "Jugar de nuevo",
+    "changeStage": "Cambiar episodio",
+    "closeRoom": "Cerrar sala",
+    "closing": "Cerrando…",
+    "championTitle": "Realeza de las excusas",
+    "awardsHeading": "Premios de la ronda",
+    "awards": {
+      "troublemaker": "Alborotador",
+      "sniper": "Francotirador verbal",
+      "daredevil": "Temerario"
+    },
+    "mustHit": "Obligatorias",
+    "bannedHit": "Prohibidas",
+    "challengeBonus": "Reto",
+    "aiOnly": "Todo por jueces, nadie votó",
+    "marks": {
+      "believable": "Creíble",
+      "funny": "Graciosa",
+      "creative": "Creativa",
+      "inCharacter": "En papel"
+    }
+  },
+  "panel": {
+    "toggleButton": "Controles",
+    "title": "Panel del anfitrión (oculto del escenario)",
+    "close": "Ocultar",
+    "healthHeading": "Estado previo al show",
+    "healthReady": "Listo",
+    "healthDegraded": "Revisando",
+    "healthApi": "Servicio principal",
+    "healthDb": "Almacenamiento",
+    "healthRealtime": "Sincronización en vivo",
+    "hotkeysHeading": "Atajos del escenario",
+    "actionUnlock": "Desbloquear audio (U)",
+    "actionLockStart": "Bloquear e iniciar (L)",
+    "actionAdvance": "Siguiente fase (Espacio)",
+    "actionPause": "Pausar reloj (P)",
+    "actionExtend": "Sumar +15s",
+    "actionMute": "Silenciar / Activar (M)",
+    "actionReplay": "Repetir clip (R)",
+    "actionSample": "Cargar clip de respaldo (S)",
+    "actionSkip": "Saltar turno actual (K)",
+    "actionClose": "Cerrar sala",
+    "toastUnlocked": "Audio del escenario desbloqueado",
+    "toastMuted": "Audio silenciado",
+    "toastUnmuted": "Audio activado",
+    "toastAdvanced": "Avanzaste a la siguiente fase",
+    "toastPaused": "Temporizador en pausa",
+    "toastExtended": "Se agregaron 15 segundos",
+    "toastReplay": "Repitiendo segmento actual",
+    "toastSample": "Clip de respaldo cargado",
+    "toastClosed": "Sala cerrada",
+    "toastError": "No se pudo completar la acción",
+    "playersHeading": "Lista de la sala",
+    "kickPlayer": "Quitar",
+    "kickedToast": "Jugador retirado de la sala"
+  },
+  "closed": {
+    "title": "Fin del show. ¡Gracias por jugar!",
+    "subtitle": "Esta sala está cerrada. Elige otro episodio y reúne a todos de nuevo.",
+    "cta": "Elegir otro episodio"
+  },
+  "comments": {
+    "feed": "Comentarios del público",
+    "hide": "Ocultar comentarios (C)",
+    "show": "Mostrar comentarios (C)",
+    "hidden": "Comentarios fuera de pantalla",
+    "shown": "Comentarios de vuelta en pantalla"
+  },
+  "story": {
+    "goOn": "Mira cómo sigue la historia",
+    "begin": "Empezar ronda uno →",
+    "nextRound": "A la siguiente ronda →",
+    "again": "Jugar de nuevo desde el inicio",
+    "believed": "{{name}} salió librado · {{points}} puntos",
+    "doubted": "{{name}} no se la coló · solo {{points}} puntos",
+    "silent": "Nadie habló en esta ronda"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "LLUVIA DE ¡FALSO!",
+      "line0": "Nadie se la cree — ¡la sala hundió el botón de ¡FALSO!!",
+      "line1": "¿Cómo se les ocurrió esa excusa? ¡¡FALSO! unánime!",
+      "line2": "¡El podio está que arde — público difícil hoy!"
+    },
+    "juryLeaderboard": {
+      "title": "Top 3 del jurado",
+      "bestBet": "Mejor apuesta: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "Tarjeta final",
+    "copyCta": "Copiar resumen",
+    "copied": "¡Copiado!",
+    "downloadPng": "Guardar póster meme (9:16)",
+    "savingPng": "Generando póster...",
+    "savedPng": "¡Póster guardado!",
+    "judgeRoastLabel": "El golpe más duro del juez",
+    "alibiTitle": "Coartadas lado a lado",
+    "alibiHint": "Mira quién coincidió y quién arruinó la mentira",
+    "alibiSilent": "(silencio total)",
+    "eyebrow": "EXCUSE PODIUM · TARJETA FINAL",
+    "roomLabel": "Sala {{code}}",
+    "ending": {
+      "saved": "¡Escape limpio!",
+      "cap": "Atrapado en el acto",
+      "chaos": "¡Caos total!"
+    },
+    "scoreLabel": "Puntaje total",
+    "shareSummary": "Excuse Podium Sala {{code}} — {{ending}} | Campeón: {{name}} ({{score}} pts)"
+  }
+}

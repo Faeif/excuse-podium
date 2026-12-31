@@ -1,0 +1,237 @@
+{
+  "home": {
+    "heading": "Ngeles sampai lolos",
+    "hostHeading": "Untuk host",
+    "signIn": "Masuk",
+    "browseEpisodes": "Lihat semua cerita",
+    "joinHeading": "Punya kode ruang?",
+    "code": "Kode ruang",
+    "join": "Gabung ruang",
+    "invalidCode": "Masukkan kode ruang 4 karakter dari host.",
+    "onAir": "ON AIR",
+    "pitch": "Ketahuan basah? Rebut mikrofon dan jual alasanmu langsung di depan satu ruangan.",
+    "joinHint": "Minta kode 4 karakter ke host.",
+    "codePlaceholder": "R327",
+    "hostHint": "Semua pakai layar sendiri, atau kumpul di depan satu layar besar.",
+    "hostCta": "Buat ruang",
+    "playHeading": "Main sekarang, gratis",
+    "playHint": "Ngobrol dengan karakter lewat suara atau ketik, lihat apakah kamu bisa lolos",
+    "playCta": "Mulai ngobrol",
+    "resumeCta": "Lanjutkan cerita terakhirmu",
+    "shelfHeading": "Pilihan hari ini",
+    "shuffle": "Acak"
+  },
+  "login": {
+    "eyebrow": "Untuk host ruang",
+    "heading": "Buka panggung malam ini",
+    "registerHeading": "Baru di sini?",
+    "google": "Masuk dengan Google",
+    "or": "atau pakai email",
+    "name": "Namamu",
+    "email": "Email",
+    "password": "Kata sandi",
+    "newPassword": "Buat kata sandi (min. 10 karakter)",
+    "signInCta": "Masuk",
+    "registerCta": "Buat akun",
+    "pending": "Membuka pintu panggung…",
+    "needAccount": "Belum punya akun? Daftar dulu",
+    "haveAccount": "Sudah punya akun",
+    "perkRoom": "Buat ruang",
+    "perkEpisodes": "Simpan episodemu",
+    "perkCoins": "Simpan koinmu",
+    "playerHint": "Teman sudah bikin ruang? Nggak perlu masuk.",
+    "playerLink": "Masukkan kode ruang",
+    "privacyHint": "Data apa yang kami simpan?",
+    "privacyLink": "Baca kebijakan privasi",
+    "failed": {
+      "credentials": "Email dan kata sandi nggak cocok. Juri menolak alasan ini.",
+      "emailTaken": "Email ini sudah terdaftar. Coba masuk saja.",
+      "register": "Akun gagal dibuat. Cek lagi email dan kata sandimu.",
+      "google": "Masuk lewat Google gagal. Coba lagi atau pakai email.",
+      "network": "Nggak bisa terhubung ke server. Cek koneksimu lalu coba lagi.",
+      "tooMany": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+      "unreachable": "Alamat ini nggak bisa menerima email. Cek ejaan setelah @.",
+      "throwaway": "Email sementara nggak bisa dipakai. Gunakan email yang tetap.",
+      "short": "Kata sandi kependekan. Pakai minimal 10 karakter.",
+      "personal": "Terlalu mirip dengan nama atau emailmu. Tambahkan kata lain.",
+      "leaked": "Kata sandi itu pernah bocor di situs lain. Pilih yang baru."
+    },
+    "passwordHint": "Kalimat yang mudah diingat paling aman. Spasi boleh, simbol nggak wajib.",
+    "passwordMissing": "Kurang {{count}} lagi",
+    "passwordFine": "Sudah cukup panjang",
+    "show": "Tampilkan",
+    "hide": "Sembunyikan",
+    "meant": "Maksudmu",
+    "code": {
+      "sent": "Kami kirim kode 6 digit ke",
+      "label": "Kode dari email",
+      "hint": "Berlaku 10 menit. Nggak ketemu? Cek folder spam ya",
+      "resend": "Kirim kode baru",
+      "wait": "Kirim lagi dalam {{seconds}} d",
+      "back": "Pakai email lain",
+      "failed": {
+        "wrong": "Kode nggak cocok. Cek emailnya lagi",
+        "expired": "Kode sudah kedaluwarsa. Kirim kode baru",
+        "wait": "Baru saja kami kirim. Tunggu sebentar lalu coba lagi",
+        "network": "Nggak bisa terhubung ke server. Cek koneksimu lalu coba lagi",
+        "short": "Kata sandi kependekan. Pakai minimal 10 karakter.",
+        "personal": "Terlalu mirip dengan nama atau emailmu. Tambahkan kata lain.",
+        "leaked": "Kata sandi itu pernah bocor di situs lain. Pilih yang baru."
+      }
+    },
+    "forgot": {
+      "link": "Lupa kata sandi?",
+      "heading": "Lupa kata sandi?",
+      "explain": "Masukkan email akunmu. Kami bakal kirim kode 6 digit untuk atur kata sandi baru.",
+      "send": "Kirim kode",
+      "sent": "Kalau {{email}} punya akun, kode akan sampai dalam satu menit.",
+      "save": "Atur kata sandi & masuk",
+      "back": "Kembali ke masuk"
+    },
+    "playEyebrow": "Gratis, dan langsung balik ke ceritamu",
+    "tryHint": "Belum siap daftar?",
+    "tryLink": "Coba kasus pertama"
+  },
+  "episodes": {
+    "situations": "{{count}} situasi",
+    "lead": "Tokoh utama",
+    "bubble": "Cast pendukung",
+    "notFound": "Episode nggak ditemukan"
+  },
+  "setup": {
+    "timeout": "Pembuatan ruang belum terkonfirmasi.",
+    "rateLimit": "Tunggu sebentar sebelum bikin ruang lagi.",
+    "configError": "Mode bermain gagal dimuat.",
+    "locale": "Bahasa ruang",
+    "auth": "Masuk gratis untuk buat ruang — dapat +100 Bonus Main (bebas host tanpa batas)",
+    "guestHint": "Host wajib masuk gratis · teman bisa gabung pakai kode tanpa masuk"
+  },
+  "flow": {
+    "title": "Atur susunan acara sendiri",
+    "first": "Selalu dibuka dengan situasi",
+    "last": "Ditutup dengan vonis di panggung",
+    "up": "Geser {{step}} ke atas",
+    "down": "Geser {{step}} ke bawah",
+    "remove": "Hapus {{step}}",
+    "add": "Tambah {{step}}"
+  },
+  "lost": {
+    "heading": "Detektif Somjeed nggak nemu halaman ini",
+    "excuses": [
+      "Halaman ini izin sakit karena demam 404 derajat",
+      "Tadi masih di sini kok. Kucingku jalan di atas keyboard",
+      "Filenya korup, Pak Dosen. Beneran deh",
+      "Katanya sudah hampir sampai. Padahal masih mandi"
+    ],
+    "again": "Coba alasan lain",
+    "home": "Kembali ke beranda"
+  },
+  "turnOrder": {
+    "label": "Urutan bicara",
+    "oneByOne": "Satu per satu, semua menonton",
+    "together": "Bareng-bareng, lebih cepat"
+  },
+  "scoring": {
+    "title": "Siapa penentu pemenang",
+    "split": "Juri {{judges}} · Vote {{votes}}",
+    "presets": "Gaya penilaian",
+    "preset": {
+      "judges": "Juri berkuasa",
+      "even": "Lima puluh lima puluh",
+      "room": "Penonton berkuasa",
+      "votes": "Vote saja"
+    },
+    "share": "Komposisi nilai",
+    "judges": "Juri {{share}}%",
+    "votes": "Vote {{share}}%",
+    "noVotes": "Kalau nggak ada yang vote, juri yang menentukan semuanya.",
+    "banned": {
+      "label": "Denda kata terlarang",
+      "light": "Ringan",
+      "normal": "Normal",
+      "heavy": "Berat"
+    },
+    "typing": {
+      "label": "Ketik alih-alih bicara",
+      "less": "Dihitung 90%",
+      "equal": "Dihitung sama"
+    },
+    "challenge": {
+      "label": "Menyelesaikan tantangan",
+      "normal": "+100",
+      "double": "+200"
+    },
+    "tie": {
+      "label": "Vote final saat skor tipis",
+      "never": "Nggak pernah",
+      "close": "Sangat tipis",
+      "often": "Cukup tipis"
+    },
+    "mood": {
+      "label": "Suasana hati juri",
+      "kind": "Baik hati",
+      "normal": "Normal",
+      "harsh": "Galak"
+    },
+    "archetype": {
+      "label": "Kepribadian juri unik",
+      "classic": "Sesuai buku",
+      "classicHint": "Main lurus sesuai karakter cast panggung",
+      "narcissist": "Diva narsis",
+      "narcissistHint": "Rayuan ampuh banget; dicuekin bisa sakit hati",
+      "mishearer": "Salah dengar terus",
+      "mishearerHint": "Membelokkan satu kata jadi kekacauan absurd",
+      "fortuneteller": "Peramal zodiak",
+      "fortunetellerHint": "Menilai dari aura, zodiak, dan firasat buruk",
+      "feuding": "Meja juri ribut",
+      "feudingHint": "Para juri malah berantem sendiri saat vonis",
+      "impatient": "Nggak sabaran",
+      "impatientHint": "Benci bertele-tele; suka satu kalimat nendang",
+      "pet": "Hewan peliharaan bicara",
+      "petHint": "Menilai kebohongan pakai camilan, tidur siang, dan pengkhianatan"
+    },
+    "customRule": {
+      "label": "Sifat unik juri kustom (1 baris opsional)",
+      "placeholder": "mis. Benci alasan hujan, atau langsung luluh kalau sebut kucing"
+    },
+    "format": {
+      "label": "Format permainan",
+      "classic": "Podium Klasik",
+      "classicHint": "Lempar kartu jebakan, membela diri di panggung, lalu vote",
+      "alibi-sync": "Sinkron Alibi",
+      "alibi-syncHint": "Diinterogasi terpisah — juri mencari cerita yang bertolak belakang",
+      "courtroom-duel": "Duel Barang Bukti",
+      "courtroom-duelHint": "Kunci bukti kejutan di panggung sebelum tanya jawab silang"
+    },
+    "taste": {
+      "label": "Yang dihargai juri",
+      "all": "Semuanya",
+      "own": "Pilih",
+      "believable": "Masuk akal",
+      "funny": "Lucu",
+      "creative": "Kreatif",
+      "inCharacter": "Menjiwai"
+    }
+  },
+  "pacing": {
+    "title": "Timer dan kartu",
+    "summary": "Siap {{prep}}d · Bicara {{record}}d · {{cards}} kartu",
+    "presets": "Tempo permainan",
+    "preset": {
+      "quick": "Cepat",
+      "standard": "Standar",
+      "relaxed": "Santai"
+    },
+    "unit": {
+      "seconds": "{{count}}d",
+      "cards": "{{count}} kartu"
+    },
+    "field": {
+      "sabotage": "Waktu lempar kartu",
+      "prep": "Waktu persiapan",
+      "record": "Waktu bicara",
+      "sabotagePerJuror": "Kartu per juri",
+      "sabotagePerDefendant": "Maks kartu per pembicara"
+    }
+  }
+}

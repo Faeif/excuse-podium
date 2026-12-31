@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "Hiệp phụ Top 2 quyết đấu!",
+    "subtitle": "Điểm đang bám sát từng chút — cả phòng quyết định ai chém gió mượt nhất.",
+    "vs": "VS",
+    "toResultsCta": "Công bố Bục chiến thắng",
+    "voteHint": "Bình chọn trên điện thoại ngay. Khán giả là người quyết định.",
+    "totalScore": "Điểm {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "Bảng vàng chung cuộc!",
+    "championTag": "Quán quân lượt này",
+    "rankLabel": "Hạng #{{rank}}",
+    "notScored": "Lượt này giám khảo chưa chấm điểm cho bạn",
+    "waitForHost": "Đang chờ chủ phòng mở lượt mới",
+    "wonRunoff": "Thắng hiệp phụ với {{votes}} phiếu",
+    "scorePoints": "{{score}} điểm",
+    "aiSplit": "Lượt {{ai}} + Bình chọn +{{crowd}} (trên {{max}})",
+    "emptyScores": "Xong lượt rồi! Chơi tiếp hoặc chọn tập mới nhé.",
+    "playAgain": "Chơi lại",
+    "changeStage": "Đổi tập",
+    "closeRoom": "Đóng phòng",
+    "closing": "Đang đóng…",
+    "championTitle": "Vua Bào Chữa",
+    "awardsHeading": "Giải thưởng lượt này",
+    "awards": {
+      "troublemaker": "Kẻ gây rối",
+      "sniper": "Xạ thủ bẫy từ",
+      "daredevil": "Tay chơi liều lĩnh"
+    },
+    "mustHit": "Từ bắt buộc",
+    "bannedHit": "Từ cấm",
+    "challengeBonus": "Thử thách",
+    "aiOnly": "Hoàn toàn do giám khảo chấm, chưa ai bình chọn",
+    "marks": {
+      "believable": "Đáng tin",
+      "funny": "Hài hước",
+      "creative": "Sáng tạo",
+      "inCharacter": "Nhập vai"
+    }
+  },
+  "panel": {
+    "toggleButton": "Điều khiển MC",
+    "title": "Bảng điều khiển chủ phòng (Ẩn khỏi sân khấu)",
+    "close": "Ẩn",
+    "healthHeading": "Kiểm tra trước giờ diễn",
+    "healthReady": "Sẵn sàng",
+    "healthDegraded": "Đang kiểm tra",
+    "healthApi": "Dịch vụ chính",
+    "healthDb": "Lưu trữ",
+    "healthRealtime": "Đồng bộ trực tiếp",
+    "hotkeysHeading": "Phím tắt sân khấu",
+    "actionUnlock": "Mở khóa âm thanh (U)",
+    "actionLockStart": "Khóa & Bắt đầu (L)",
+    "actionAdvance": "Chuyển pha (Space)",
+    "actionPause": "Tạm dừng đồng hồ (P)",
+    "actionExtend": "Thêm +15g",
+    "actionMute": "Tắt / Mở tiếng (M)",
+    "actionReplay": "Phát lại clip (R)",
+    "actionSample": "Nạp clip dự phòng (S)",
+    "actionSkip": "Bỏ qua lượt này (K)",
+    "actionClose": "Đóng phòng",
+    "toastUnlocked": "Đã mở khóa âm thanh sân khấu",
+    "toastMuted": "Đã tắt tiếng sân khấu",
+    "toastUnmuted": "Đã bật tiếng sân khấu",
+    "toastAdvanced": "Đã chuyển sang pha tiếp theo",
+    "toastPaused": "Đã tạm dừng đồng hồ",
+    "toastExtended": "Đã cộng thêm 15 giây",
+    "toastReplay": "Đang phát lại đoạn này",
+    "toastSample": "Đã nạp clip chạy thử dự phòng",
+    "toastClosed": "Đã đóng phòng",
+    "toastError": "Không thực hiện được thao tác",
+    "playersHeading": "Danh sách phòng",
+    "kickPlayer": "Mời ra",
+    "kickedToast": "Đã mời người chơi khỏi phòng"
+  },
+  "closed": {
+    "title": "Hạ màn rồi. Cảm ơn cả nhà!",
+    "subtitle": "Phòng này đã đóng. Chọn tập khác rồi rủ nhau quay lại quẩy tiếp nhé.",
+    "cta": "Chọn tập khác"
+  },
+  "comments": {
+    "feed": "Bình luận từ khán giả",
+    "hide": "Ẩn bình luận (C)",
+    "show": "Hiện bình luận (C)",
+    "hidden": "Đã tắt bình luận trên màn hình",
+    "shown": "Bình luận đã hiện lại trên màn hình"
+  },
+  "story": {
+    "goOn": "Xem diễn biến tiếp theo",
+    "begin": "Vào lượt một →",
+    "nextRound": "Sang lượt tiếp →",
+    "again": "Chơi lại từ đầu",
+    "believed": "{{name}} chém gió thoát nạn · {{points}} điểm",
+    "doubted": "{{name}} không thoát nổi · chỉ {{points}} điểm",
+    "silent": "Không ai nói gì trong lượt này"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "BÃO XẠO!",
+      "line0": "Không ai tin nổi luôn — cả phòng đồng loạt bấm XẠO!",
+      "line1": "Đào đâu ra cái lý do đó vậy trời? XẠO tuyệt đối!",
+      "line2": "Bục bào chữa bốc cháy rồi — khán giả tối nay gắt thật!"
+    },
+    "juryLeaderboard": {
+      "title": "Top 3 Bồi thẩm tinh mắt",
+      "bestBet": "Kèo chuẩn: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "Thẻ kết thúc",
+    "copyCta": "Chép tóm tắt",
+    "copied": "Đã chép!",
+    "downloadPng": "Lưu ảnh meme (9:16)",
+    "savingPng": "Đang xuất ảnh...",
+    "savedPng": "Đã lưu ảnh!",
+    "judgeRoastLabel": "Cà khịa gắt nhất từ giám khảo",
+    "alibiTitle": "So sánh lời khai song song",
+    "alibiHint": "Xem ai khớp bài và ai tự bóp đồng đội",
+    "alibiSilent": "(im phăng phắc)",
+    "eyebrow": "EXCUSE PODIUM · THẺ KẾT THÚC",
+    "roomLabel": "Phòng {{code}}",
+    "ending": {
+      "saved": "Thoát nạn mượt mà!",
+      "cap": "Bị tóm tại trận",
+      "chaos": "Loạn hết cả lên!"
+    },
+    "scoreLabel": "Tổng điểm",
+    "shareSummary": "Excuse Podium Phòng {{code}} — {{ending}} | Quán quân: {{name}} ({{score}} điểm)"
+  }
+}

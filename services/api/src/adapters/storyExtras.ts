@@ -271,7 +271,7 @@ export function buildCharacterOpener(
 ): string {
   const said = row.last.told?.said?.trim()
   const endingTitle = row.last.title
-  if (locale === 'en') {
+  if (locale !== 'th') {
     if (said) {
       return `Hey, still thinking about “${endingTitle}”. I haven't forgotten you telling me “${said}” — want to explain yourself now?`
     }
@@ -294,7 +294,7 @@ function buildDirectChatOpener(story: SoloStory, characterName: string, locale: 
     .find((b) => Boolean(b.who) && b.say.trim().length >= 8)?.say
   const cleanTitle = cleanDisplayTitle(story.title)
   if (firstSpoken) return firstSpoken.slice(0, 220)
-  if (locale === 'en') {
+  if (locale !== 'th') {
     return `Hey, I'm ${characterName} from “${cleanTitle}”. What's on your mind?`
   }
   return `หวัดดี เรา ${characterName} จากเรื่อง “${cleanTitle}” ทักมามีอะไรอยากคุยหรืออยากลองของเหรอ?`

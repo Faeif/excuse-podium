@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "上位2名 決選投票！",
+    "subtitle": "スコアは超接戦。誰の言い訳が一番うまかったか、会場の投票で決まります。",
+    "vs": "VS",
+    "toResultsCta": "最終結果を見る",
+    "voteHint": "スマホから今すぐ投票！観客が決着をつけます。",
+    "totalScore": "スコア {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "最終表彰台！",
+    "championTag": "ラウンド優勝",
+    "rankLabel": "#{{rank}} 位",
+    "notScored": "このラウンドは採点されませんでした",
+    "waitForHost": "ホストが次のラウンドを始めるのをお待ちください",
+    "wonRunoff": "決選投票を {{votes}} 票で制覇",
+    "scorePoints": "{{score}} pt",
+    "aiSplit": "ラウンド {{ai}} + 会場投票 +{{crowd}}（満点 {{max}}）",
+    "emptyScores": "ラウンド終了！もう一度遊ぶか、別のエピソードを選んでください。",
+    "playAgain": "もう一度遊ぶ",
+    "changeStage": "エピソード変更",
+    "closeRoom": "ルームを閉じる",
+    "closing": "終了中…",
+    "championTitle": "言い訳の王者",
+    "awardsHeading": "今回の特別賞",
+    "awards": {
+      "troublemaker": "トラブルメーカー",
+      "sniper": "ワードスナイパー",
+      "daredevil": "チャレンジャー"
+    },
+    "mustHit": "必須ワード",
+    "bannedHit": "NGワード",
+    "challengeBonus": "チャレンジ",
+    "aiOnly": "投票なしのため審査員のみで決定",
+    "marks": {
+      "believable": "説得力",
+      "funny": "面白さ",
+      "creative": "発想力",
+      "inCharacter": "なりきり度"
+    }
+  },
+  "panel": {
+    "toggleButton": "ホスト管理",
+    "title": "ホスト操作パネル（ステージ非表示）",
+    "close": "隠す",
+    "healthHeading": "開演前チェック",
+    "healthReady": "準備完了",
+    "healthDegraded": "確認中",
+    "healthApi": "コアサービス",
+    "healthDb": "ストレージ",
+    "healthRealtime": "リアルタイム同期",
+    "hotkeysHeading": "ステージ用ショートカット",
+    "actionUnlock": "音声アンロック (U)",
+    "actionLockStart": "締切＆開演 (L)",
+    "actionAdvance": "次のフェーズ (Space)",
+    "actionPause": "タイマー一時停止 (P)",
+    "actionExtend": "+15秒延長",
+    "actionMute": "ミュート切替 (M)",
+    "actionReplay": "クリップ再再生 (R)",
+    "actionSample": "予備クリップ読込 (S)",
+    "actionSkip": "現在の番をスキップ (K)",
+    "actionClose": "ルームを閉じる",
+    "toastUnlocked": "ステージ音声を有効にしました",
+    "toastMuted": "ステージ音声をミュートしました",
+    "toastUnmuted": "ミュートを解除しました",
+    "toastAdvanced": "次のフェーズに進みました",
+    "toastPaused": "タイマーを一時停止しました",
+    "toastExtended": "制限時間を15秒延長しました",
+    "toastReplay": "現在のパートをもう一度再生します",
+    "toastSample": "予備のリハーサルクリップを読み込みました",
+    "toastClosed": "ルームを閉じました",
+    "toastError": "操作を完了できませんでした",
+    "playersHeading": "参加者リスト",
+    "kickPlayer": "退出させる",
+    "kickedToast": "プレイヤーをルームから退出させました"
+  },
+  "closed": {
+    "title": "終演！遊んでくれてありがとう！",
+    "subtitle": "このルームは閉じられました。別のエピソードでまた盛り上がろう。",
+    "cta": "別のエピソードを選ぶ"
+  },
+  "comments": {
+    "feed": "会場のコメント",
+    "hide": "コメント非表示 (C)",
+    "show": "コメント表示 (C)",
+    "hidden": "コメントをオフにしました",
+    "shown": "コメントを再表示しました"
+  },
+  "story": {
+    "goOn": "物語の続きを見る",
+    "begin": "第1ラウンド開始 →",
+    "nextRound": "次のラウンドへ →",
+    "again": "最初からもう一度遊ぶ",
+    "believed": "{{name}} が切り抜けた · {{points}} pt",
+    "doubted": "{{name}} は失敗… {{points}} pt",
+    "silent": "このラウンドの発言はありませんでした"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "ダウト殺到！",
+      "line0": "誰も信じていない！会場中が「ウソ！」の嵐！",
+      "line1": "どうやったらその言い訳に？全員一致でアウト！",
+      "line2": "壇上が大炎上！今夜の会場は手厳しい！"
+    },
+    "juryLeaderboard": {
+      "title": "名審査員 TOP 3",
+      "bestBet": "的中予想: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "エンディングカード",
+    "copyCta": "結果をコピー",
+    "copied": "コピーしました！",
+    "downloadPng": "ミームポスター保存 (9:16)",
+    "savingPng": "画像を生成中…",
+    "savedPng": "保存しました！",
+    "judgeRoastLabel": "審査員のキレあるツッコミ",
+    "alibiTitle": "アリバイ比較",
+    "alibiHint": "誰の話が一致し、誰がボロを出したか確認しよう",
+    "alibiSilent": "（完全沈黙）",
+    "eyebrow": "EXCUSE PODIUM · ENDING CARD",
+    "roomLabel": "ルーム {{code}}",
+    "ending": {
+      "saved": "見事な逃げ切り！",
+      "cap": "現行犯アウト",
+      "chaos": "大カオス！"
+    },
+    "scoreLabel": "合計スコア",
+    "shareSummary": "Excuse Podium ルーム {{code}} — {{ending}}｜優勝: {{name}} ({{score}} pt)"
+  }
+}

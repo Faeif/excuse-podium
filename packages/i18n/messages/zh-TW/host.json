@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "前兩名同分加賽對決！",
+    "subtitle": "比分緊咬不放，全場來決定誰掰得最漂亮。",
+    "vs": "VS",
+    "toResultsCta": "揭曉最終頒獎台",
+    "voteHint": "快用手機投票，勝負交給全場決定。",
+    "totalScore": "得分 {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "最終頒獎台！",
+    "championTag": "本局冠軍",
+    "rankLabel": "第 #{{rank}} 名",
+    "notScored": "本回合評審未給你計分",
+    "waitForHost": "等待房主開啟下一回合",
+    "wonRunoff": "以 {{votes}} 票拿下加賽勝利",
+    "scorePoints": "{{score}} 分",
+    "aiSplit": "回合 {{ai}} + 觀眾投票 +{{crowd}}（滿分 {{max}}）",
+    "emptyScores": "回合結束！再戰一局或換個劇集吧。",
+    "playAgain": "再玩一次",
+    "changeStage": "更換劇集",
+    "closeRoom": "關閉房間",
+    "closing": "關閉中…",
+    "championTitle": "藉口之王",
+    "awardsHeading": "本局獎項",
+    "awards": {
+      "troublemaker": "搞事專家",
+      "sniper": "關鍵字狙擊手",
+      "daredevil": "亡命之徒"
+    },
+    "mustHit": "必說詞",
+    "bannedHit": "禁語",
+    "challengeBonus": "挑戰",
+    "aiOnly": "無人投票，全由評審給分",
+    "marks": {
+      "believable": "有說服力",
+      "funny": "好笑度",
+      "creative": "創意",
+      "inCharacter": "入戲程度"
+    }
+  },
+  "panel": {
+    "toggleButton": "房主控制",
+    "title": "房主控制面板（大螢幕隱藏）",
+    "close": "隱藏",
+    "healthHeading": "開播準備狀態",
+    "healthReady": "就緒",
+    "healthDegraded": "檢查中",
+    "healthApi": "核心服務",
+    "healthDb": "儲存空間",
+    "healthRealtime": "即時同步",
+    "hotkeysHeading": "舞台快捷鍵",
+    "actionUnlock": "解鎖音訊 (U)",
+    "actionLockStart": "鎖房並開播 (L)",
+    "actionAdvance": "進入下階段 (空白鍵)",
+    "actionPause": "暫停計時 (P)",
+    "actionExtend": "延長 +15 秒",
+    "actionMute": "靜音 / 取消靜音 (M)",
+    "actionReplay": "重播片段 (R)",
+    "actionSample": "載入備用片段 (S)",
+    "actionSkip": "跳過目前回合 (K)",
+    "actionClose": "關閉房間",
+    "toastUnlocked": "舞台音訊已解鎖",
+    "toastMuted": "舞台已靜音",
+    "toastUnmuted": "舞台已解除靜音",
+    "toastAdvanced": "已進入下一個階段",
+    "toastPaused": "階段計時已暫停",
+    "toastExtended": "計時已延長 15 秒",
+    "toastReplay": "正在重播目前片段",
+    "toastSample": "已載入備用彩排片段",
+    "toastClosed": "房間已關閉",
+    "toastError": "操作無法完成",
+    "playersHeading": "房間名單",
+    "kickPlayer": "移出",
+    "kickedToast": "已將玩家移出房間"
+  },
+  "closed": {
+    "title": "演出結束，感謝遊玩！",
+    "subtitle": "此房間已關閉。換個劇集，揪大家再來一場吧。",
+    "cta": "選擇其他劇集"
+  },
+  "comments": {
+    "feed": "觀眾吐槽動態",
+    "hide": "隱藏吐槽 (C)",
+    "show": "顯示吐槽 (C)",
+    "hidden": "已將吐槽移出畫面",
+    "shown": "已重新顯示吐槽"
+  },
+  "story": {
+    "goOn": "看看故事接下來怎麼發展",
+    "begin": "開始第一回合 →",
+    "nextRound": "前往下一回合 →",
+    "again": "從頭再玩一次",
+    "believed": "{{name}} 成功硬拗過關 · {{points}} 分",
+    "doubted": "{{name}} 沒能矇混過去 · 僅得 {{points}} 分",
+    "silent": "本回合無人發言"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "唬爛洗版！",
+      "line0": "沒人信啦，全場瘋狂刷「唬爛！」",
+      "line1": "這藉口怎麼掰出來的？一致判定唬爛！",
+      "line2": "講台燒起來了，今晚觀眾超嚴格！"
+    },
+    "juryLeaderboard": {
+      "title": "前 3 名神眼陪審",
+      "bestBet": "最神預測：{{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "結局小卡",
+    "copyCta": "複製摘要",
+    "copied": "已複製！",
+    "downloadPng": "儲存梗圖海報 (9:16)",
+    "savingPng": "海報算圖中…",
+    "savedPng": "海報已儲存！",
+    "judgeRoastLabel": "評審最毒辣吐槽",
+    "alibiTitle": "不在場證明大對比",
+    "alibiHint": "看看誰的說詞一致，誰當場露餡",
+    "alibiSilent": "（一片沉默）",
+    "eyebrow": "EXCUSE PODIUM · 結局小卡",
+    "roomLabel": "房號 {{code}}",
+    "ending": {
+      "saved": "驚險過關！",
+      "cap": "當場抓包",
+      "chaos": "徹底失控！"
+    },
+    "scoreLabel": "總分",
+    "shareSummary": "Excuse Podium 房號 {{code}} — {{ending}} | 冠軍：{{name}}（{{score}} 分）"
+  }
+}

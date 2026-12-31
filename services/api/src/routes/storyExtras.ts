@@ -502,7 +502,7 @@ export function registerStoryExtrasRoutes(
           ? {
               from: 'them' as const,
               text:
-                locale === 'en'
+                locale !== 'th'
                   ? '[Style: Private 1-on-1 DM] Reply naturally like a real chat text in 1-2 short bubbles. No stage directions or parentheses. Match the language the player writes in.'
                   : '[สไตล์: แชตส่วนตัว DM] ตอบสั้นกระชับเหมือนแชตคนจริง 1-2 บับเบิล ไม่ต้องใส่วงเล็บบรรยายฉาก และตอบด้วยภาษาที่ผู้เล่นพิมพ์มา',
             }
@@ -510,14 +510,14 @@ export function registerStoryExtrasRoutes(
               from: 'them' as const,
               text:
                 pacing === 'add_tension'
-                  ? locale === 'en'
+                  ? locale !== 'th'
                     ? '[Style: Group Scene · DIRECTOR ADD TENSION] Escalate drama right now! First bubble: brief vivid "(scene action)" twist or interruption; second bubble: reactive in-character dialogue. Match player language.'
                     : '[สไตล์: ฉากกลุ่ม · ผู้กำกับเติมดราม่า] โยนจังหวะพลิกล็อกหรือคนแทรกเข้าฉากทันที! บับเบิลแรกใส่ (บรรยายเหตุการณ์/ท่าทางในวงเล็บ) บับเบิลถัดไปเป็นบทพูดอินกับฉาก'
                   : pacing === 'next_beat'
-                    ? locale === 'en'
+                    ? locale !== 'th'
                       ? '[Style: Group Scene · DIRECTOR NEXT BEAT] Move the scene forward to the next moment or location! First bubble: "(transition narration)"; second bubble: character dialogue reacting to the new moment.'
                       : '[สไตล์: ฉากกลุ่ม · ผู้กำกับขยับฉาก] พาเรื่องขยับไปจังหวะหรือเหตุการณ์ถัดไปทันที! บับเบิลแรกใส่ (บรรยายการเปลี่ยนจังหวะในวงเล็บ) บับเบิลถัดไปเป็นบทพูดตัวละคร'
-                    : locale === 'en'
+                    : locale !== 'th'
                       ? '[Style: Group Scene Roleplay] Vivid roleplay with brief (action/expression) + in-character dialogue. Other cast members present may chime in naturally in bubble 2.'
                       : '[สไตล์: ฉากกลุ่มสวมบทบาท] ใส่ (บรรยายท่าทาง/สีหน้าสั้นๆ) คู่กับบทพูดธรรมชาติ ตัวละครอื่นในฉากสามารถแทรกแซวได้ในบับเบิลที่ 2',
             }

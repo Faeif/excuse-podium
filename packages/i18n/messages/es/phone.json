@@ -1,0 +1,100 @@
+{
+  "jury": {
+    "predict": {
+      "eyebrow": "Predice al ganador · Pre-show",
+      "title": "¿Quién se salva?",
+      "subtitle": "Elige 1 acusado para ganar +{{points}} extra si aciertas",
+      "seatLabel": "Puesto {{seat}}",
+      "submit": "Fijar predicción",
+      "locked": "Elegiste: {{name}}",
+      "waiting": "Predicción lista — ¡que empiece el show!",
+      "alreadyVoted": "Ya fijaste tu predicción",
+      "error": "No se pudo enviar la predicción. Reintenta."
+    },
+    "vote": {
+      "eyebrow": "Voto en vivo · Repetición",
+      "title": "¿Se salva o puro cuento?",
+      "defendantLabel": "En escena: {{name}}",
+      "cap": "¡FALSO!",
+      "capSub": "No le creo",
+      "saved": "¡SALVADO!",
+      "savedSub": "Escape limpio",
+      "votedCap": "Votaste ¡FALSO!",
+      "votedSaved": "Votaste ¡SALVADO!",
+      "tally": "FALSO {{cap}} · SALVADO {{saved}}",
+      "alreadyVoted": "Ya votaste en este turno",
+      "waiting": "Esperando al siguiente acusado",
+      "listening": "Escucha la excusa primero. Votas justo después.",
+      "error": "No se pudo enviar tu voto. Reintenta."
+    },
+    "react": {
+      "title": "Toca para reaccionar",
+      "cap": "¡FALSO!",
+      "saved": "¡Salvado!",
+      "fire": "¡Fuego!",
+      "shameless": "¡Descaro!",
+      "sentCount": "Enviado {{count}}×",
+      "rateLimited": "¡Más despacio con los toques — espera un segundo!"
+    },
+    "snipe": {
+      "toastTitle": "¡CAZADO! +{{points}}",
+      "toastBody": "¡{{name}} cayó y dijo “{{word}}” que tú lanzaste!",
+      "dismiss": "Cerrar"
+    },
+    "runoff": {
+      "eyebrow": "Desempate · Muy cerrado",
+      "title": "¡Decide al ganador!",
+      "subtitle": "El Top 2 está a {{gap}} puntos — ¡da el voto decisivo!",
+      "voteFor": "Apoyar a {{name}}",
+      "locked": "Votaste por {{name}}",
+      "waiting": "Esperando el conteo final",
+      "alreadyVoted": "Ya votaste en el desempate",
+      "error": "No se pudo enviar tu voto. Reintenta.",
+      "tapToVote": "Toca para votar. No se puede cambiar"
+    },
+    "result": {
+      "eyebrow": "Resumen del jurado",
+      "title": "¡Fin del show!",
+      "rankLabel": "Puesto #{{rank}}",
+      "totalBonus": "Bono total +{{points}}",
+      "predictHit": "Acertaste al ganador (+{{points}})",
+      "predictMiss": "Esta vez no acertaste. Suerte en la próxima.",
+      "predictNone": "Sin predicción (0)",
+      "snipeSummary": "{{count}} trampas activadas (+{{points}})",
+      "rankBonus": "Bono puesto {{rank}} (+{{points}})",
+      "leaderboardTitle": "Tabla del jurado",
+      "emptyLeaderboard": "Aún no hay puntajes del jurado",
+      "loading": "Contando los puntos del jurado...",
+      "retry": "Reintentar",
+      "backToEpisodes": "Volver a episodios"
+    },
+    "closed": {
+      "title": "Sala cerrada",
+      "subtitle": "¡Gracias por armar caos en el podio — nos vemos en la próxima!",
+      "backHome": "Volver a episodios"
+    },
+    "reconnect": {
+      "banner": "Se cortó la señal — reconectando...",
+      "error": "No se pudo reconectar. Recarga la página."
+    },
+    "preview": {
+      "simulateSnipe": "Probar alerta de trampa (+{{points}})",
+      "defaultSnipeWord": "olvidé"
+    }
+  },
+  "comment": {
+    "title": "Comenta al escenario",
+    "placeholder": "Di algo…",
+    "send": "Enviar",
+    "wait": "Espera",
+    "shown": "¡Salió en pantalla!",
+    "blocked": "Eso no puede salir en pantalla. Prueba otras palabras",
+    "failed": "No se envió. Intenta de nuevo",
+    "quick": {
+      "cap": "¡Puro cuento!",
+      "laugh": "JAJAJAJA",
+      "saved": "Yo le creo",
+      "again": "¡Otra!"
+    }
+  }
+}

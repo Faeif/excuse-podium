@@ -16,6 +16,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
+import { getAppLocale } from '../../app/i18n.ts'
 import { CoinShopModal } from '../../components/CoinShopModal.tsx'
 import { useSession } from '../../lib/auth-client.ts'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
@@ -396,6 +397,7 @@ export function SagaPlayStage({
         storyId,
         {
           locale,
+          contentLocale: getAppLocale(),
           ...(session?.sessionId && action.kind !== 'start' && { sessionId: session.sessionId }),
           modelTier: overrides?.tier ?? modelTier,
           ttsEnabled,

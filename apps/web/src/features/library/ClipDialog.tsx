@@ -2,6 +2,7 @@ import { type AssetId, assetUrl } from '@ep/assets'
 import { type ClipModels, clipName } from '@ep/contracts'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { localizedHref } from '../../app/i18n.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
@@ -162,7 +163,12 @@ function Why({ why }: { why: ReturnType<typeof useFilming>['stage'] }) {
     <p role="alert" className="text-label font-bold text-onair">
       {t(`clip.why.${why}`)}{' '}
       {(why === 'no-coins' || why === 'full') && (
-        <a href="/settings?tab=plan" target="_blank" rel="noreferrer" className="underline">
+        <a
+          href={localizedHref('/settings?tab=plan')}
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
           {t(why === 'full' ? 'save.plans' : 'chat.topUp')}
         </a>
       )}

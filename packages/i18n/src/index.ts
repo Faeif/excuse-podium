@@ -24,8 +24,13 @@ import thSolo from '../messages/th/solo.json' with { type: 'json' }
 import thStudio from '../messages/th/studio.json' with { type: 'json' }
 
 export const SOURCE_LOCALE = 'th'
+/** Legacy party/content locales kept strictly binary (`th` | `en`) for API/deck compatibility. */
 export const SUPPORTED_LOCALES = ['th', 'en'] as const
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
+
+/** Active public UI locales shipped with complete 12-namespace translations. */
+export const UI_LOCALES = ['th', 'en', 'id', 'vi', 'es', 'pt-BR', 'zh-TW', 'ko', 'ja'] as const
+export type UiLocale = (typeof UI_LOCALES)[number]
 
 export function normalizeLocale(raw: string | null | undefined): SupportedLocale {
   if (!raw) return SOURCE_LOCALE
@@ -34,6 +39,23 @@ export function normalizeLocale(raw: string | null | undefined): SupportedLocale
   if (exact) return exact
   const prefix = clean.split('-')[0] ?? ''
   const byPrefix = SUPPORTED_LOCALES.find((l) => l.toLowerCase() === prefix)
+  return byPrefix ?? SOURCE_LOCALE
+}
+
+/** Normalizes any BCP-47 tag into an active UI locale, preserving `zh-TW` and `pt-BR`. */
+export function normalizeUiLocale(raw: string | null | undefined): UiLocale {
+  if (!raw) return SOURCE_LOCALE
+  const clean = raw.trim().toLowerCase().replaceAll('_', '-')
+  if (clean === 'zh-tw' || clean === 'zh-hk' || clean === 'zh-mo' || clean.startsWith('zh-hant')) {
+    return 'zh-TW'
+  }
+  if (clean === 'pt' || clean === 'pt-br' || clean.startsWith('pt-')) {
+    return 'pt-BR'
+  }
+  const exact = UI_LOCALES.find((l) => l.toLowerCase() === clean)
+  if (exact) return exact
+  const prefix = clean.split('-')[0] ?? ''
+  const byPrefix = UI_LOCALES.find((l) => l.toLowerCase() === prefix)
   return byPrefix ?? SOURCE_LOCALE
 }
 
