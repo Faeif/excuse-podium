@@ -874,7 +874,7 @@ export function OnboardingPage() {
                   />
                 </div>
 
-                <div className="flex max-h-[54dvh] flex-col gap-2 overflow-y-auto pr-1 [scrollbar-width:thin]">
+                <div className="flex max-h-[54dvh] flex-col gap-2 overflow-y-auto p-0.5 pr-1.5 [scrollbar-width:thin]">
                   {filteredCountries.map((c) => {
                     const active = country === c.code
                     return (
@@ -885,15 +885,20 @@ export function OnboardingPage() {
                           setCountry(c.code)
                           sfx('tick')
                         }}
-                        className={`flex h-13 cursor-pointer items-center justify-between gap-3 rounded-md px-4 text-left transition-all ${
+                        className={`flex h-13 shrink-0 cursor-pointer items-center justify-between gap-3 rounded-md px-4 text-left transition-all ${
                           active
                             ? 'bg-cream/[0.09] text-cream ring-1 ring-cream/45'
                             : 'bg-cream/[0.03] text-cream/80 hover:bg-cream/[0.06] hover:text-cream'
                         }`}
                       >
                         <span className="flex items-center gap-3 text-small font-medium">
-                          <span className="flex size-7 items-center justify-center rounded-pill bg-cream/[0.08] font-mono text-micro font-semibold tracking-wider text-cream/80">
-                            {c.code}
+                          <span className="inline-flex h-5 w-7 shrink-0 items-center justify-center overflow-hidden rounded-tail bg-cream/[0.06] ring-1 ring-cream/15">
+                            <img
+                              src={`/flags/${c.code.toLowerCase()}.svg`}
+                              alt=""
+                              loading="lazy"
+                              className="size-full object-cover"
+                            />
                           </span>
                           {c.label}
                         </span>

@@ -308,7 +308,7 @@ server {
     try_files $uri =404;
   }
 
-  location ~ ^/(files|audio)/ {
+  location ~ ^/(files|audio|flags)/ {
     expires 30d;
     add_header Cache-Control "public, max-age=2592000, stale-while-revalidate=86400" always;
     add_header X-Content-Type-Options "nosniff" always;
