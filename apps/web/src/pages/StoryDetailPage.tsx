@@ -156,10 +156,9 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
               </span>
               <p className="text-small text-cream">
                 {(() => {
-                  const status = L(
-                    episode.relationship.initialStatusTh,
-                    episode.relationship.initialStatusEn,
-                  )
+                  const status =
+                    locEntry?.initialStatus ??
+                    L(episode.relationship.initialStatusTh, episode.relationship.initialStatusEn)
                   const trope = displayTrope
                   const prefix = status.slice(0, 18)
                   if (!trope || trope.startsWith(prefix) || status.startsWith(trope.slice(0, 18))) {
@@ -172,14 +171,19 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
             {openingChapter && (
               <div className="flex flex-col gap-1.5 rounded-lg border border-cream/10 bg-ink/70 p-3">
                 <span className="font-mono text-caption text-cream-dim">
-                  {L(openingChapter.locationHeaderTh, openingChapter.locationHeaderEn)}
+                  {locEntry?.act1Header ??
+                    L(openingChapter.locationHeaderTh, openingChapter.locationHeaderEn)}
                 </span>
                 <p className="text-small text-cream-dim italic">
-                  {L(openingChapter.narrationTh, openingChapter.narrationEn)}
+                  {locEntry?.act1Desc ?? L(openingChapter.narrationTh, openingChapter.narrationEn)}
                 </p>
                 <p className="border-l-2 border-marquee pl-2.5 font-display text-body font-bold text-cream">
                   {leadMember ? `${L(leadMember.nameTh, leadMember.nameEn)}: ` : ''}“
-                  {L(openingChapter.leadLineTh, openingChapter.leadLineEn)}”
+                  {(
+                    locEntry?.act1LeadLine ??
+                    L(openingChapter.leadLineTh, openingChapter.leadLineEn)
+                  ).replace(/^[“"]|[”"]$/g, '')}
+                  ”
                 </p>
               </div>
             )}

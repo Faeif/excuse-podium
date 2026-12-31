@@ -149,11 +149,22 @@ const RawTurnEndEvent = z.object({
     .object({
       timeAdvanceMin: z.number().int().min(0).max(480).default(15),
       expDelta: z.number().int().min(0).max(40).default(10),
-      affinities: z.record(z.string(), z.number().int().min(-15).max(15)).default({}),
+      affinities: z
+        .record(
+          z.string(),
+          z.number().transform((n) => Math.max(-15, Math.min(15, Math.round(n)))),
+        )
+        .default({}),
+      hudMeters: z
+        .record(
+          z.string(),
+          z.number().transform((n) => Math.max(-30, Math.min(30, Math.round(n)))),
+        )
+        .default({}),
       unlockNodeId: z.string().max(48).optional(),
       recapBullet: z.string().trim().min(4).max(150).optional(),
     })
-    .default({ timeAdvanceMin: 15, expDelta: 10, affinities: {} }),
+    .default({ timeAdvanceMin: 15, expDelta: 10, affinities: {}, hudMeters: {} }),
 })
 
 export const CONTENT_LOCALE_DIRECTIVES: Record<
@@ -653,6 +664,11 @@ export function assembleSagaPrompt(params: {
     }`,
     `Unlocked Events (${session.unlockedNodes.length}/${spec.eventGraph.nodes.length}): ${session.unlockedNodes.slice(-8).join(' -> ')}`,
     `Character Bonds (reflect tone naturally — guarded at 0-19, curious at 20-39, fluttering at 40-64, special bond at 65-84, deeply devoted at 85+):\n${bondLines}`,
+    spec.presentation?.hudMeters && spec.presentation.hudMeters.length > 0
+      ? `Story HUD Meters (return small deltas in stateDelta.hudMeters by meter id when story events move them):\n${spec.presentation.hudMeters
+          .map((m) => `- ${m.id} (${m.labelEn}): ${session.hudMeters?.[m.id] ?? m.value}/${m.max}`)
+          .join('\n')}`
+      : '',
     session.storyRecap && session.storyRecap.length > 0
       ? `Rolling Story Recap:\n${session.storyRecap
           .slice(-10)
@@ -971,6 +987,7 @@ export async function runStreamingSagaTurn(
   let timeAdvanceMin = 15
   let expDelta = 12
   let affinityDeltas: Record<string, number> = {}
+  let hudMeterDeltas: Record<string, number> = {}
   let requestedUnlockNodeId: string | undefined
   let recapBullet: string | undefined
   let usedFallback = false
@@ -1020,6 +1037,7 @@ export async function runStreamingSagaTurn(
       timeAdvanceMin = endCheck.data.stateDelta.timeAdvanceMin
       expDelta = endCheck.data.stateDelta.expDelta
       affinityDeltas = endCheck.data.stateDelta.affinities
+      hudMeterDeltas = endCheck.data.stateDelta.hudMeters
       requestedUnlockNodeId = endCheck.data.stateDelta.unlockNodeId
       recapBullet = endCheck.data.stateDelta.recapBullet
     }
@@ -1190,6 +1208,13 @@ export async function runStreamingSagaTurn(
     if (!spec.castVoices[k]) continue
     nextAffinities[k] = Math.max(-100, Math.min(100, (nextAffinities[k] ?? 0) + delta))
   }
+  const meterDefs = spec.presentation?.hudMeters ?? []
+  const nextHudMeters: Record<string, number> = { ...(session.hudMeters ?? {}) }
+  for (const def of meterDefs) {
+    const base = nextHudMeters[def.id] ?? def.value
+    const delta = hudMeterDeltas[def.id] ?? 0
+    nextHudMeters[def.id] = Math.max(0, Math.min(def.max, base + delta))
+  }
 
   const activeAfter = nodeMap.get(nextNodeId) ?? currentNode
   const ending =
@@ -1230,6 +1255,7 @@ export async function runStreamingSagaTurn(
     exp: nextExp,
     rankLabel: rankForExp(nextExp),
     affinities: nextAffinities,
+    ...(meterDefs.length > 0 ? { hudMeters: nextHudMeters } : {}),
     memoryNote: request.memoryNote ?? session.memoryNote,
     ...(nextRecap ? { storyRecap: nextRecap } : {}),
     modelTier,

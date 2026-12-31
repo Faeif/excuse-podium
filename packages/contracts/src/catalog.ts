@@ -210,6 +210,10 @@ const CatalogVisualExtras = {
         title: z.string().max(120).optional(),
         hook: z.string().max(260).optional(),
         trope: z.string().max(140).optional(),
+        initialStatus: z.string().max(120).optional(),
+        act1Header: z.string().max(140).optional(),
+        act1Desc: z.string().max(320).optional(),
+        act1LeadLine: z.string().max(240).optional(),
       }),
     )
     .optional(),
