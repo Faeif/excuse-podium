@@ -4,7 +4,7 @@
     "number": 29,
     "category": "solo-micro",
     "difficulty": 2,
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "chat-phone",
     "actorKind": "portrait",
     "challengeKind": "ask",
@@ -108,6 +108,48 @@
                 "x": 22,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "พี่นุช HR (อ่านแล้ว 240)",
+                  "chats": [
+                    {
+                      "with": "ท่านประธานวิชัย",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"กลุ่ม LINE บริษัท (240 คน): อ่านแล้ว 87!\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของพี่นุช HR (อ่านแล้ว 240)คือ: หัวหน้า HR ที่พิมพ์ \"ขออนุญาตเชิญคุยห้องกระจก 10 นาทีค่ะ\" ได้เร็วกว่าความเร็วแสง",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "พี่นุช HR (อ่านแล้ว 240)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: เผลอส่งมีมล้อ CEO ลงกลุ่ม All-Hands 240 คน — ปุ่ม Unsend เหลือเวลาแค่ 15 วินาที!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -200,14 +242,14 @@
                     "job": 4,
                     "laughs": 3
                   },
-                  "next": "s3-meeting"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
                     "job": -2,
                     "laughs": 1
                   },
-                  "next": "s3-meeting"
+                  "next": "arc-1"
                 }
               }
             }
@@ -445,47 +487,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "พี่นุช HR (อ่านแล้ว 240)",
-              "chats": [
-                {
-                  "with": "ท่านประธานวิชัย",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"กลุ่ม LINE บริษัท (240 คน): อ่านแล้ว 87!\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของพี่นุช HR (อ่านแล้ว 240)คือ: หัวหน้า HR ที่พิมพ์ \"ขออนุญาตเชิญคุยห้องกระจก 10 นาทีค่ะ\" ได้เร็วกว่าความเร็วแสง",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "พี่นุช HR (อ่านแล้ว 240)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: เผลอส่งมีมล้อ CEO ลงกลุ่ม All-Hands 240 คน — ปุ่ม Unsend เหลือเวลาแค่ 15 วินาที!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-cmo-promo",
@@ -673,6 +675,48 @@
                 "x": 22,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "HR Nuch (Read by 240)",
+                  "chats": [
+                    {
+                      "with": "CEO Wichai",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"All-Hands Chat (240 Members): Read by 87!\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on HR Nuch (Read by 240): Types \"Please join me in the glass room\" faster than light.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "HR Nuch (Read by 240)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: Read by 87 coworkers already—and the Unsend timer expires in 15 seconds!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -765,14 +809,14 @@
                     "job": 4,
                     "laughs": 3
                   },
-                  "next": "s3-meeting"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
                     "job": -2,
                     "laughs": 1
                   },
-                  "next": "s3-meeting"
+                  "next": "arc-1"
                 }
               }
             }
@@ -1010,47 +1054,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "HR Nuch (Read by 240)",
-              "chats": [
-                {
-                  "with": "CEO Wichai",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"All-Hands Chat (240 Members): Read by 87!\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on HR Nuch (Read by 240): Types \"Please join me in the glass room\" faster than light.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "HR Nuch (Read by 240)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: Read by 87 coworkers already—and the Unsend timer expires in 15 seconds!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-cmo-promo",
@@ -1291,6 +1295,48 @@
                 "x": 66,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "เมย์ (แชต SOS ตี 2)",
+                  "chats": [
+                    {
+                      "with": "เมย์ (แชต SOS ตี 2)",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"เบาะหลังแท็กซี่ตี 2: แชต SOS เด้งรัว!\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของเมย์ (แชต SOS ตี 2)คือ: นักศึกษาที่ทำมือถือหลักตกไว้บนแท็กซี่และกำลังส่งข้อความขอความช่วยเหลือจากมือถือสำรอง",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "เมย์ (แชต SOS ตี 2)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: แรงบันดาลใจ Sara Is Missing × Lifeline: คุ้ยแชต/โน้ตลับ ถอด PIN Cloud แล้วพาเธอรอดคืนนี้!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -1356,7 +1402,7 @@
                   "say": "ปลดล็อกได้แล้ว!! ทะเบียน 8กข-9942 ชัดแจ๋ว ฉันเห็นไฟไซเรนตำรวจเลี้ยวเข้าซอยแล้ว!",
                   "pose": "neutral"
                 },
-                "next": "s3-rescue"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -1368,7 +1414,7 @@
                   "say": "Cloud ล็อกชั่วคราว! งั้นฉันจะวิ่งตรงไปป้อมตำรวจหน้าปากซอยเอง!",
                   "pose": "shocked-rage"
                 },
-                "next": "s3-rescue"
+                "next": "arc-1"
               }
             }
           },
@@ -1699,47 +1745,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "เมย์ (แชต SOS ตี 2)",
-              "chats": [
-                {
-                  "with": "เมย์ (แชต SOS ตี 2)",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"เบาะหลังแท็กซี่ตี 2: แชต SOS เด้งรัว!\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของเมย์ (แชต SOS ตี 2)คือ: นักศึกษาที่ทำมือถือหลักตกไว้บนแท็กซี่และกำลังส่งข้อความขอความช่วยเหลือจากมือถือสำรอง",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "เมย์ (แชต SOS ตี 2)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: แรงบันดาลใจ Sara Is Missing × Lifeline: คุ้ยแชต/โน้ตลับ ถอด PIN Cloud แล้วพาเธอรอดคืนนี้!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-case-cracked",
@@ -1948,6 +1954,48 @@
                 "x": 66,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "May (2 AM SOS)",
+                  "chats": [
+                    {
+                      "with": "May (2 AM SOS)",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"2 AM Taxi Backseat: Rapid SOS Texts!\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on May (2 AM SOS): College student texting urgently from a spare burner while hiding in a rainy alley.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "May (2 AM SOS)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: Sara Is Missing × Lifeline: Dig through chats & notes, crack the Cloud PIN, and guide her to safety!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -2013,7 +2061,7 @@
                   "say": "Unlocked!! Plate 8KK-9942 sent to 191—I see blue sirens turning into the street!",
                   "pose": "neutral"
                 },
-                "next": "s3-rescue"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -2025,7 +2073,7 @@
                   "say": "Cloud locked out! I’m sprinting straight for the police kiosk myself!",
                   "pose": "shocked-rage"
                 },
-                "next": "s3-rescue"
+                "next": "arc-1"
               }
             }
           },
@@ -2356,47 +2404,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "May (2 AM SOS)",
-              "chats": [
-                {
-                  "with": "May (2 AM SOS)",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"2 AM Taxi Backseat: Rapid SOS Texts!\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on May (2 AM SOS): College student texting urgently from a spare burner while hiding in a rainy alley.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "May (2 AM SOS)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: Sara Is Missing × Lifeline: Dig through chats & notes, crack the Cloud PIN, and guide her to safety!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-case-cracked",
@@ -2604,6 +2612,29 @@
                 "x": 22,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · เว็บตูน: พนักงานแรงก์ F กับ",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว้ในเกตสีแดง หน้าต่าง [SYSTEM] ก็เด้งขึ้น! | เบาะแสสำคัญ: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว้ในเกตสีแดง หน้าต่าง [SYSTEM] ก็เด้งขึ้น!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ท"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -2680,7 +2711,7 @@
                     "say": "LEVEL UP!! +50 เลเวลรวดเดียว! \"จงตื่นขึ้น — ARISE!\"",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-return"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -2691,7 +2722,7 @@
                     "say": "โค่นบอสสำเร็จ! ประตูเกตสีแดงแตกสลายกลายเป็นทางออก!",
                     "pose": "neutral"
                   },
-                  "next": "s3-return"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -2703,7 +2734,7 @@
                     "say": "HP เหลือ 1%! สกิลฟื้นฟูฉุกเฉินของระบบช่วยชีวิตไว้หวุดหวิด!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s3-return"
+                  "next": "arc-1"
                 }
               }
             }
@@ -3031,28 +3062,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · เว็บตูน: พนักงานแรงก์ F กับ",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว้ในเกตสีแดง หน้าต่าง [SYSTEM] ก็เด้งขึ้น! | เบาะแสสำคัญ: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ทิ้งคุณไว้ในเกตสีแดง หน้าต่าง [SYSTEM] ก็เด้งขึ้น!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Solo Leveling × Omniscient Reader: เมื่อปาร์ตี้ท"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-shadow-monarch",
@@ -3236,6 +3246,29 @@
                 "x": 22,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Webtoon: Rank-F Clerk & the",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYSTEM] window opens only for you! | Key intel: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYSTEM] window opens only for you!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glow"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -3312,7 +3345,7 @@
                     "say": "LEVEL UP!! +50 levels in one blow! \"ARISE!\"",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-return"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -3323,7 +3356,7 @@
                     "say": "Boss shattered! The Red Gate cracked wide open!",
                     "pose": "neutral"
                   },
-                  "next": "s3-return"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -3335,7 +3368,7 @@
                     "say": "1% HP! Emergency System Recovery barely dragged you out alive!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s3-return"
+                  "next": "arc-1"
                 }
               }
             }
@@ -3663,28 +3696,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Webtoon: Rank-F Clerk & the",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYSTEM] window opens only for you! | Key intel: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glowing [SYSTEM] window opens only for you!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: Solo Leveling × ORV: Abandoned inside a Red Gate—then a glow"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-shadow-monarch",
@@ -3894,6 +3906,25 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "case-dossier",
+                "name": "แฟ้มหลักฐานคดี",
+                "asset": "prop.phone",
+                "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+                "device": {
+                  "kind": "dossier",
+                  "title": "แฟ้มลับ · เว็บตูนหลอนปนฮา: เพื่อนบ้านห",
+                  "pages": [
+                    {
+                      "heading": "สรุปผู้ต้องสงสัย",
+                      "body": "ผู้เกี่ยวข้องหลัก: ป้าพร นิติคอนโด — ลิฟต์จอดชั้น 13 เองตอนตีหนึ่ง แถมกล่องพัสดุห้อง 1309 มาวางหน้าห้องคุณทุกคืน!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -3964,7 +3995,7 @@
                       "say": "อ้าว! พี่รู้เหรอว่าหนูไม่ใช่ผี?! หนูเป็นนักวาดเว็บตูนปั่นตอนจบไม่ได้นอนมา 48 ชั่วโมงเฉยๆ ค่ะ!",
                       "pose": "neutral"
                     },
-                    "next": "s3-reveal"
+                    "next": "arc-1"
                   }
                 },
                 {
@@ -3979,7 +4010,7 @@
                       "say": "อินเตอร์คอมรั่วถึงห้องพี่เลยเหรอคะ?! อายจัง หนูแค่ปั่นต้นฉบับจนขอบตาดำเหมือนผีเอง!",
                       "pose": "facepalm-done"
                     },
-                    "next": "s3-reveal"
+                    "next": "arc-1"
                   }
                 }
               ],
@@ -3993,7 +4024,7 @@
                   "say": "แฮ่... จริงๆ หนูแค่หิวข้าวค่ะพี่ ไม่ใช่ผีสักหน่อย!",
                   "pose": "roast-laugh"
                 },
-                "next": "s3-reveal"
+                "next": "arc-1"
               }
             }
           },
@@ -4306,24 +4337,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "แฟ้มหลักฐานคดี",
-            "asset": "prop.phone",
-            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
-            "device": {
-              "kind": "dossier",
-              "title": "แฟ้มลับ · เว็บตูนหลอนปนฮา: เพื่อนบ้านห",
-              "pages": [
-                {
-                  "heading": "สรุปผู้ต้องสงสัย",
-                  "body": "ผู้เกี่ยวข้องหลัก: ป้าพร นิติคอนโด — ลิฟต์จอดชั้น 13 เองตอนตีหนึ่ง แถมกล่องพัสดุห้อง 1309 มาวางหน้าห้องคุณทุกคืน!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-webtoon-cameo",
@@ -4511,6 +4525,25 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "case-dossier",
+                "name": "Case Evidence Dossier",
+                "asset": "prop.phone",
+                "note": "Read witness notes and contradictions buried in this case.",
+                "device": {
+                  "kind": "dossier",
+                  "title": "DOSSIER · Webtoon Horror-Comedy: Room",
+                  "pages": [
+                    {
+                      "heading": "Key Subject",
+                      "body": "Primary figure: Auntie Porn (Manager) — The elevator stops on Floor 13 by itself at 1 AM—and Room 1309 parcels pile outside your door!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -4581,7 +4614,7 @@
                       "say": "Wait—you knew I’m not a ghost?! I’m just a webtoon artist on a 48-hour deadline!",
                       "pose": "neutral"
                     },
-                    "next": "s3-reveal"
+                    "next": "arc-1"
                   }
                 },
                 {
@@ -4596,7 +4629,7 @@
                       "say": "The intercom leaked?! So embarrassing—these eyebags are pure deadline ink!",
                       "pose": "facepalm-done"
                     },
-                    "next": "s3-reveal"
+                    "next": "arc-1"
                   }
                 }
               ],
@@ -4610,7 +4643,7 @@
                   "say": "Relax! I’m just starving, not haunting anyone!",
                   "pose": "roast-laugh"
                 },
-                "next": "s3-reveal"
+                "next": "arc-1"
               }
             }
           },
@@ -4923,24 +4956,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "Case Evidence Dossier",
-            "asset": "prop.phone",
-            "note": "Read witness notes and contradictions buried in this case.",
-            "device": {
-              "kind": "dossier",
-              "title": "DOSSIER · Webtoon Horror-Comedy: Room",
-              "pages": [
-                {
-                  "heading": "Key Subject",
-                  "body": "Primary figure: Auntie Porn (Manager) — The elevator stops on Floor 13 by itself at 1 AM—and Room 1309 parcels pile outside your door!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-webtoon-cameo",
@@ -5157,7 +5173,32 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · แล็บฟิสิกส์: ยิงเสบียงข้ามแ",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บนกราฟฟิสิกส์จริง (g = 9.81 m/s² + แรงลม)! | เบาะแสสำคัญ: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บนกราฟฟิสิกส์จริง (g = 9.81 m/s² + แรงลม)!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็ว"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-cannon",
@@ -5186,7 +5227,7 @@
                     "say": "ลงกลางดาดฟ้า 85m เป๊ะ!! ชาวหอเฮลั่นรับข้าวกล่องร้อนๆ ครบทุกคน!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-wrap"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -5198,7 +5239,7 @@
                     "say": "เฉียดเป้าไปนิดแต่ชาวหอรับกล่องเสบียงได้ครบ!",
                     "pose": "neutral"
                   },
-                  "next": "s3-wrap"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -5210,7 +5251,7 @@
                     "say": "จ๋อม!! แคปซูลตกแม่น้ำเจ้าพระยา ปลาสวายอิ่มแทนเลย!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s3-wrap"
+                  "next": "arc-1"
                 }
               }
             }
@@ -5524,28 +5565,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · แล็บฟิสิกส์: ยิงเสบียงข้ามแ",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บนกราฟฟิสิกส์จริง (g = 9.81 m/s² + แรงลม)! | เบาะแสสำคัญ: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็วต้น v₀ บนกราฟฟิสิกส์จริง (g = 9.81 m/s² + แรงลม)!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Nicky Case × Brilliant: ปรับมุมยิง θ และความเร็ว"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-newton-gold",
@@ -5763,7 +5783,32 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Physics Lab: Chao Phraya Sup",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.81 m/s² + wind simulator! | Key intel: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.81 m/s² + wind simulator!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a re"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-cannon",
@@ -5792,7 +5837,7 @@
                     "say": "Dead-center 85m bullseye!! Warm lunchboxes delivered cleanly!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-wrap"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -5804,7 +5849,7 @@
                     "say": "Close drop—the dorm crew caught every pod!",
                     "pose": "neutral"
                   },
-                  "next": "s3-wrap"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -5816,7 +5861,7 @@
                     "say": "SPLASH! The river catfish enjoyed your lunchboxes!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s3-wrap"
+                  "next": "arc-1"
                 }
               }
             }
@@ -6130,28 +6175,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Physics Lab: Chao Phraya Sup",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.81 m/s² + wind simulator! | Key intel: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a real g=9.81 m/s² + wind simulator!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: Nicky Case × Brilliant: Tune live angle θ & speed v₀ on a re"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-newton-gold",
@@ -6393,7 +6417,32 @@
                   "next": "s2-power"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · แล็บวงจรไฟฟ้า: กู้ไฟคอนเสิร",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I = V/R ไม่ให้ฟิวส์ 5A ขาด! | เบาะแสสำคัญ: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I = V/R ไม่ให้ฟิวส์ 5A ขาด!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมก"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-power",
@@ -6424,7 +6473,7 @@
                   "say": "60 วัตต์เป๊ะ!! ไฟสปอตไลต์ทุกดวงเปิดพร้อมกันทั้งฮอลล์!",
                   "pose": "roast-laugh"
                 },
-                "next": "s3-encore"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -6435,7 +6484,7 @@
                   "say": "เฉลยคือ 20 × 3 = 60 วัตต์! เดี๋ยวผมตั้งค่าให้เอง ทันเปิดคอนเสิร์ตพอดี!",
                   "pose": "facepalm-done"
                 },
-                "next": "s3-encore"
+                "next": "arc-1"
               }
             }
           },
@@ -6748,28 +6797,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · แล็บวงจรไฟฟ้า: กู้ไฟคอนเสิร",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I = V/R ไม่ให้ฟิวส์ 5A ขาด! | เบาะแสสำคัญ: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมกระแส I = V/R ไม่ให้ฟิวส์ 5A ขาด!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: ปรับแรงดัน V และตัวต้านทาน R₁, R₂ สดๆ ดูอิเล็กตรอนไหลและคุมก"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-ohm-master",
@@ -6995,7 +7023,32 @@
                   "next": "s2-power"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Circuit Lab: Save the Concer",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep I = V/R below the 5A fuse! | Key intel: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep I = V/R below the 5A fuse!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-power",
@@ -7026,7 +7079,7 @@
                   "say": "60 Watts exact!! Every arena spotlight just blazed to life!",
                   "pose": "roast-laugh"
                 },
-                "next": "s3-encore"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -7037,7 +7090,7 @@
                   "say": "It’s 20 × 3 = 60W! Punching it in now just before curtain!",
                   "pose": "facepalm-done"
                 },
-                "next": "s3-encore"
+                "next": "arc-1"
               }
             }
           },
@@ -7350,28 +7403,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Circuit Lab: Save the Concer",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep I = V/R below the 5A fuse! | Key intel: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow and keep I = V/R below the 5A fuse!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: Tune live Voltage V & Resistors R₁, R₂—watch electrons flow"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-ohm-master",
@@ -7633,7 +7665,32 @@
                   "next": "s2-binary"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · แล็บคณิตศาสตร์: แฮ็กประตูเล",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด + ถอดรหัส Binary 8-Bit! | เบาะแสสำคัญ: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด + ถอดรหัส Binary 8-Bit!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-binary",
@@ -7664,7 +7721,7 @@
                   "say": "42!! คำตอบแห่งจักรวาล! ประตูห้องนิรภัยเปิดกว้างแล้ว!",
                   "pose": "roast-laugh"
                 },
-                "next": "s3-vault"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -7675,7 +7732,7 @@
                   "say": "32 + 8 + 2 = 42 ไงเพื่อน! ระบบรีบูตฉุกเฉินเปิดให้แทนแล้ว!",
                   "pose": "facepalm-done"
                 },
-                "next": "s3-vault"
+                "next": "arc-1"
               }
             }
           },
@@ -7988,28 +8045,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · แล็บคณิตศาสตร์: แฮ็กประตูเล",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด + ถอดรหัส Binary 8-Bit! | เบาะแสสำคัญ: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์ 3 จุด + ถอดรหัส Binary 8-Bit!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: ปรับค่า a, h, k ของกราฟ y = a(x-h)² + k ให้พาดผ่านจุดเลเซอร์"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-euler-god",
@@ -8243,7 +8279,32 @@
                   "next": "s2-binary"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Math Hacker Lab: Parabola La",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Binary 00101010! | Key intel: Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Binary 00101010!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: Bend y = a(x-h)² + k through 3 live laser gates and decode 8"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-binary",
@@ -8274,7 +8335,7 @@
                   "say": "42!! Answer to the universe! Vault door swinging wide!",
                   "pose": "roast-laugh"
                 },
-                "next": "s3-vault"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -8285,7 +8346,7 @@
                   "say": "32 + 8 + 2 = 42! Triggering backup unlock now!",
                   "pose": "facepalm-done"
                 },
-                "next": "s3-vault"
+                "next": "arc-1"
               }
             }
           },
@@ -8598,28 +8659,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Math Hacker Lab: Parabola La",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Binary 00101010! | Key intel: Bend y = a(x-h)² + k through 3 live laser gates and decode 8-Bit Binary 00101010!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: Bend y = a(x-h)² + k through 3 live laser gates and decode 8"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-euler-god",
@@ -8861,7 +8901,32 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · แล็บเคมี: ปรุงน้ำยาปรับค่า",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงกรด → เขียวกลาง (pH 7.0–7.4)! | เบาะแสสำคัญ: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงกรด → เขียวกลาง (pH 7.0–7.4)!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ย"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-titrate",
@@ -8890,7 +8955,7 @@
                     "say": "pH 7.2 เป๊ะระดับห้องแล็บโอลิมปิก!! น้ำสระใสปิ๊งไม่แสบตาเลย!",
                     "pose": "neutral"
                   },
-                  "next": "s3-race"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -8902,7 +8967,7 @@
                     "say": "ใกล้เคียงกลางมาก นักกีฬาลงแข่งได้ปลอดภัยแล้ว!",
                     "pose": "neutral"
                   },
-                  "next": "s3-race"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -8914,7 +8979,7 @@
                     "say": "โอเวอร์ชูต!! สีน้ำเปลี่ยนเป็นม่วงเข้ม (เบสจัด) หรือยังแดงอยู่เลย!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-race"
+                  "next": "arc-1"
                 }
               }
             }
@@ -9228,28 +9293,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · แล็บเคมี: ปรุงน้ำยาปรับค่า",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงกรด → เขียวกลาง (pH 7.0–7.4)! | เบาะแสสำคัญ: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ยนจากแดงกรด → เขียวกลาง (pH 7.0–7.4)!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: ไทเทรตกรด-เบสสดๆ บนบีกเกอร์แอนิเมชัน! ดูสีอินดิเคเตอร์เปลี่ย"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-nobel-pool",
@@ -9462,7 +9506,32 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Chemistry Lab: Titrate the P",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Live animated titration beaker! Shift Universal Indicator from Acid Red to Neutral Emerald (pH 7.0–7.4)! | Key intel: Live animated titration beaker! Shift Universal Indicator from Acid Red to Neutral Emerald (pH 7.0–7.4)!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: Live animated titration beaker! Shift Universal Indicator fr"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-titrate",
@@ -9491,7 +9560,7 @@
                     "say": "pH 7.20 Olympiad precision!! Crystal-clear water, zero eye sting!",
                     "pose": "neutral"
                   },
-                  "next": "s3-race"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -9503,7 +9572,7 @@
                     "say": "Right near neutral—swimmers are cleared to dive!",
                     "pose": "neutral"
                   },
-                  "next": "s3-race"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -9515,7 +9584,7 @@
                     "say": "Overshot!! Deep alkaline purple or still fiery acid!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-race"
+                  "next": "arc-1"
                 }
               }
             }
@@ -9829,28 +9898,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Chemistry Lab: Titrate the P",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Live animated titration beaker! Shift Universal Indicator from Acid Red to Neutral Emerald (pH 7.0–7.4)! | Key intel: Live animated titration beaker! Shift Universal Indicator from Acid Red to Neutral Emerald (pH 7.0–7.4)!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: Live animated titration beaker! Shift Universal Indicator fr"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-nobel-pool",

@@ -3,7 +3,7 @@
     "id": "uw-01-donut-heist",
     "number": 1,
     "category": "solo-micro",
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "living-portrait",
     "challengeKind": "slider",
@@ -198,7 +198,51 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "จ่าป้อมสายหวาน",
+                  "chats": [
+                    {
+                      "with": "ไอ้เปี๊ยกสายบิด",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"หน้าร้านโดนัทตี 1\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของจ่าป้อมสายหวานคือ: ตำรวจจราจรผู้รักโดนัทสตรอว์เบอร์รีเท่าชีวิต วิ่ง 100 เมตรใช้เวลา 45 วิ แต่สกิลแถและปั่นจัก",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "จ่าป้อมสายหวาน",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: เพิ่งกัดโดนัทไปคำเดียว โจรก็สตาร์ตรถสายตรวจหนีต่อหน้าต่อตา!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-alley",
@@ -803,47 +847,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "จ่าป้อมสายหวาน",
-              "chats": [
-                {
-                  "with": "ไอ้เปี๊ยกสายบิด",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"หน้าร้านโดนัทตี 1\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของจ่าป้อมสายหวานคือ: ตำรวจจราจรผู้รักโดนัทสตรอว์เบอร์รีเท่าชีวิต วิ่ง 100 เมตรใช้เวลา 45 วิ แต่สกิลแถและปั่นจัก",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "จ่าป้อมสายหวาน",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: เพิ่งกัดโดนัทไปคำเดียว โจรก็สตาร์ตรถสายตรวจหนีต่อหน้าต่อตา!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "donut-hero",
@@ -1140,7 +1144,51 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Sgt. Pom",
+                  "chats": [
+                    {
+                      "with": "Bandit Piak",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"1 AM Corner Donut Shop\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Sgt. Pom: Traffic cop whose love for strawberry donuts knows no bounds. Runs 100m in 45 seconds, blu",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Sgt. Pom",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: One bite into the last glazed donut, and a bandit blasts off on your patrol bike!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-alley",
@@ -1745,47 +1793,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Sgt. Pom",
-              "chats": [
-                {
-                  "with": "Bandit Piak",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"1 AM Corner Donut Shop\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Sgt. Pom: Traffic cop whose love for strawberry donuts knows no bounds. Runs 100m in 45 seconds, blu",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Sgt. Pom",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: One bite into the last glazed donut, and a bandit blasts off on your patrol bike!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "donut-hero",
@@ -1907,7 +1915,7 @@
     "id": "uw-02-backyard-war",
     "number": 2,
     "category": "solo-micro",
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "living-portrait",
     "challengeKind": "slider",
@@ -2086,7 +2094,51 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "ลุงเอกโปโลเหลือง",
+                  "chats": [
+                    {
+                      "with": "ไอ้โต้งสายฉีด",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"เช้าวันที่ 5 — ริมรั้วไม้ขาว\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของลุงเอกโปโลเหลืองคือ: เจ้าของสวนผักออร์แกนิกผู้ไม่ยอมแพ้ใครในซอย โดยเฉพาะเด็กข้างบ้านที่ชอบเปิดเพลงดัง",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "ลุงเอกโปโลเหลือง",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: เริ่มจากฉีดน้ำรดผักข้ามรั้ว... ล่าสุดลุกลามเป็นสงครามอาวุธสวนระดับหมู่บ้าน!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-shed",
@@ -2586,47 +2638,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "ลุงเอกโปโลเหลือง",
-              "chats": [
-                {
-                  "with": "ไอ้โต้งสายฉีด",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"เช้าวันที่ 5 — ริมรั้วไม้ขาว\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของลุงเอกโปโลเหลืองคือ: เจ้าของสวนผักออร์แกนิกผู้ไม่ยอมแพ้ใครในซอย โดยเฉพาะเด็กข้างบ้านที่ชอบเปิดเพลงดัง",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "ลุงเอกโปโลเหลือง",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: เริ่มจากฉีดน้ำรดผักข้ามรั้ว... ล่าสุดลุกลามเป็นสงครามอาวุธสวนระดับหมู่บ้าน!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "mega-farm",
@@ -2905,7 +2917,51 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Uncle Ek",
+                  "chats": [
+                    {
+                      "with": "Hose Kid Tong",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Day 5 Dawn — The White Fence\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Uncle Ek: Competitive organic garden master who refuses to lose to the loud kid next door.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Uncle Ek",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: It started with one stray garden hose splash — now the whole block is a water-park battlefield!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-shed",
@@ -3405,47 +3461,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Uncle Ek",
-              "chats": [
-                {
-                  "with": "Hose Kid Tong",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Day 5 Dawn — The White Fence\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Uncle Ek: Competitive organic garden master who refuses to lose to the loud kid next door.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Uncle Ek",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: It started with one stray garden hose splash — now the whole block is a water-park battlefield!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "mega-farm",
@@ -3567,7 +3583,7 @@
     "id": "uw-03-same-bank-twice",
     "number": 3,
     "category": "solo-micro",
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "living-portrait",
     "challengeKind": "minigame",
@@ -3746,7 +3762,51 @@
                   "tone": "honest"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "เสือมิกซ์ลายขวาง",
+                  "chats": [
+                    {
+                      "with": "ผจก. สมชายหมดไฟ",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"โถงธนาคาร — ศุกร์บ่ายสองโมงตรง\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของเสือมิกซ์ลายขวางคือ: โจรสุภาพบุรุษที่ปล้นสาขาเดิมทุกวันศุกร์เพราะแอร์เย็นและกาแฟฟรีอร่อย",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "เสือมิกซ์ลายขวาง",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: เดินใส่เสื้อลายขวางเข้าประตูมา ผจก. ถอนหายใจถาม \"วันนี้รับแบงก์พันหรือลาเต้เย็นครับคุณมิกซ์?\""
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-cctv",
@@ -4006,7 +4066,7 @@
                     "say": "นายใหญ่อนุมัติครบทุกข้อเลยครับคุณมิกซ์! พรุ่งนี้มาเริ่มงานได้เลย!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s5-exit"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
@@ -4017,7 +4077,7 @@
                     "say": "โห เรียกสูงไปนิดครับ งั้นเอาลาเต้เย็นกับร่มธนาคารกลับไปก่อนนะ!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s5-exit"
+                  "next": "arc-1"
                 }
               }
             }
@@ -4182,47 +4242,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "เสือมิกซ์ลายขวาง",
-              "chats": [
-                {
-                  "with": "ผจก. สมชายหมดไฟ",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"โถงธนาคาร — ศุกร์บ่ายสองโมงตรง\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของเสือมิกซ์ลายขวางคือ: โจรสุภาพบุรุษที่ปล้นสาขาเดิมทุกวันศุกร์เพราะแอร์เย็นและกาแฟฟรีอร่อย",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "เสือมิกซ์ลายขวาง",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: เดินใส่เสื้อลายขวางเข้าประตูมา ผจก. ถอนหายใจถาม \"วันนี้รับแบงก์พันหรือลาเต้เย็นครับคุณมิกซ์?\""
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "vip-robber",
@@ -4512,7 +4532,51 @@
                   "tone": "honest"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Bandit Mix",
+                  "chats": [
+                    {
+                      "with": "Burned-Out Manager Somchai",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Bank Lobby — Friday 2:00 PM Sharp\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Bandit Mix: Unreasonably polite striped robber who hits the same branch every Friday for the cold AC a",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Bandit Mix",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: You burst in wearing stripes; the manager sighs: \"Regular iced latte today, Mr. Mix?\""
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-cctv",
@@ -4772,7 +4836,7 @@
                     "say": "VP approved every single perk! Welcome aboard, Chief Security Auditor Mix!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s5-exit"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
@@ -4783,7 +4847,7 @@
                     "say": "Bit steep for HR, but take a free bank umbrella and two lattes on the house!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s5-exit"
+                  "next": "arc-1"
                 }
               }
             }
@@ -4948,47 +5012,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Bandit Mix",
-              "chats": [
-                {
-                  "with": "Burned-Out Manager Somchai",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Bank Lobby — Friday 2:00 PM Sharp\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Bandit Mix: Unreasonably polite striped robber who hits the same branch every Friday for the cold AC a",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Bandit Mix",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: You burst in wearing stripes; the manager sighs: \"Regular iced latte today, Mr. Mix?\""
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "vip-robber",
@@ -5309,7 +5333,32 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · ไข่มังกรทั้งรัง... ฟักพร้อม",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: แค่กะจะแอบเก็บไข่มังกรใบเดียวมาทำแลนด์มาร์กบ้าน... ดันฟักออกมา 12 ตัวแถมแม่มังกรบินกลับมาพอดี! | เบาะแสสำคัญ: แค่กะจะแอบเก็บไข่มังกรใบเดียวมาทำแลนด์มาร์กบ้าน... ดันฟักออกมา 12 ตัวแถมแม่มังกรบินกลับมาพอดี!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: ไข่มังกร, แม่มังกร"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-nest",
@@ -5896,26 +5945,6 @@
             "name": "ขลุ่ยไม้ไผ่กล่อมมังกร",
             "asset": "prop.amulet",
             "note": "เป่าแล้วลดอาการหงุดหงิดของมังกรได้ทันที"
-          },
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · ไข่มังกรทั้งรัง... ฟักพร้อม",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: แค่กะจะแอบเก็บไข่มังกรใบเดียวมาทำแลนด์มาร์กบ้าน... ดันฟักออกมา 12 ตัวแถมแม่มังกรบินกลับมาพอดี! | เบาะแสสำคัญ: แค่กะจะแอบเก็บไข่มังกรใบเดียวมาทำแลนด์มาร์กบ้าน... ดันฟักออกมา 12 ตัวแถมแม่มังกรบินกลับมาพอดี!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: ไข่มังกร, แม่มังกร"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -6209,7 +6238,32 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · The Whole Dragon Nest Hatche",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: You only wanted ONE decorative egg — now 12 hatchlings call you Dad and Mama Dragon just landed! | Key intel: You only wanted ONE decorative egg — now 12 hatchlings call you Dad and Mama Dragon just landed!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: egg, dragon"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-nest",
@@ -6796,26 +6850,6 @@
             "name": "Bamboo Lullaby Flute",
             "asset": "prop.amulet",
             "note": "Soothes even an angry dragon queen."
-          },
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · The Whole Dragon Nest Hatche",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: You only wanted ONE decorative egg — now 12 hatchlings call you Dad and Mama Dragon just landed! | Key intel: You only wanted ONE decorative egg — now 12 hatchlings call you Dad and Mama Dragon just landed!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: egg, dragon"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -7133,7 +7167,28 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "case-dossier",
+                "name": "แฟ้มหลักฐานคดี",
+                "asset": "prop.phone",
+                "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+                "device": {
+                  "kind": "dossier",
+                  "title": "แฟ้มลับ · รองเท้าแตะคู่ปริศนาหน้าบ้านม",
+                  "pages": [
+                    {
+                      "heading": "สรุปผู้ต้องสงสัย",
+                      "body": "ผู้เกี่ยวข้องหลัก: ป้าบัวบ้านม่วง — ป้าบัวตื่นมาเจอรอยเท้าเปื้อนน้ำจิ้มหมูกระทะกับรองเท้าแตะสีเขียวนีออนหน้าบ้าน — หลานบาสต้องสืบและแถเอาตัวรอดก่อนป้าโทรฟ้องแม่!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-living",
@@ -7286,7 +7341,7 @@
                   "say": "ฮั่นแน่! ยอมรับแล้วนะว่าไปร้านดาดฟ้า! อย่างน้อยก็จำชื่อร้านแม่นดี!",
                   "pose": "roast-laugh"
                 },
-                "next": "s4-mookata"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -7297,7 +7352,7 @@
                   "say": "แหนะ พิรุธออกเลย! ป้าเห็นสตอรี่เพื่อนบาสปิ้งกุ้งอยู่บนดาดฟ้าชัดแจ๋ว!",
                   "pose": "roast-laugh"
                 },
-                "next": "s4-mookata"
+                "next": "arc-1"
               }
             }
           },
@@ -7662,22 +7717,6 @@
             "name": "สลิปคูปองร้านกาแฟ 24 ชม.",
             "asset": "prop.case-file",
             "note": "มีเวลาตี 03:15 — ใช้ยืนยันว่าไปติวหนังสือจริง (ครึ่งเดียว)"
-          },
-          {
-            "id": "case-dossier",
-            "name": "แฟ้มหลักฐานคดี",
-            "asset": "prop.phone",
-            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
-            "device": {
-              "kind": "dossier",
-              "title": "แฟ้มลับ · รองเท้าแตะคู่ปริศนาหน้าบ้านม",
-              "pages": [
-                {
-                  "heading": "สรุปผู้ต้องสงสัย",
-                  "body": "ผู้เกี่ยวข้องหลัก: ป้าบัวบ้านม่วง — ป้าบัวตื่นมาเจอรอยเท้าเปื้อนน้ำจิ้มหมูกระทะกับรองเท้าแตะสีเขียวนีออนหน้าบ้าน — หลานบาสต้องสืบและแถเอาตัวรอดก่อนป้าโทรฟ้องแม่!"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -7975,7 +8014,28 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "case-dossier",
+                "name": "Case Evidence Dossier",
+                "asset": "prop.phone",
+                "note": "Read witness notes and contradictions buried in this case.",
+                "device": {
+                  "kind": "dossier",
+                  "title": "DOSSIER · The Mystery Slippers on the",
+                  "pages": [
+                    {
+                      "heading": "Key Subject",
+                      "body": "Primary figure: Detective Auntie Bua — Auntie Bua found neon slippers and BBQ sauce prints at 5:30 AM — survive her detective radar before she calls Mom!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-living",
@@ -8128,7 +8188,7 @@
                   "say": "AHA! Rooftop confirmed! At least you have the decency to admit it!",
                   "pose": "roast-laugh"
                 },
-                "next": "s4-mookata"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -8139,7 +8199,7 @@
                   "say": "Caught red-handed! I saw the city skyline right behind your shrimp grill!",
                   "pose": "roast-laugh"
                 },
-                "next": "s4-mookata"
+                "next": "arc-1"
               }
             }
           },
@@ -8504,22 +8564,6 @@
             "name": "24-Hour Study Cafe Receipt",
             "asset": "prop.case-file",
             "note": "Timestamped 03:15 AM — proves you were studying (mostly)."
-          },
-          {
-            "id": "case-dossier",
-            "name": "Case Evidence Dossier",
-            "asset": "prop.phone",
-            "note": "Read witness notes and contradictions buried in this case.",
-            "device": {
-              "kind": "dossier",
-              "title": "DOSSIER · The Mystery Slippers on the",
-              "pages": [
-                {
-                  "heading": "Key Subject",
-                  "body": "Primary figure: Detective Auntie Bua — Auntie Bua found neon slippers and BBQ sauce prints at 5:30 AM — survive her detective radar before she calls Mom!"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -8843,7 +8887,32 @@
                   "tone": "sneaky"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · สรรพากรบุกปราสาทจอมมาร 8-Bi",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: ผู้กล้าดาบศักดิ์สิทธิ์ยังทำอะไรไม่ได้... แต่ใบแจ้งหนี้ภาษีมูลค่าเพิ่มย้อนหลัง 500 ปีทำจอมมารเหงื่อตก! | เบาะแสสำคัญ: ผู้กล้าดาบศักดิ์สิทธิ์ยังทำอะไรไม่ได้... แต่ใบแจ้งหนี้ภาษีมูลค่าเพิ่มย้อนหลัง 500 ปีทำจอมมารเหงื่อตก!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: ใบเสร็จ, ภาษี"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-throne",
@@ -9049,7 +9118,7 @@
                   "say": "แค่ 70 เหรียญทองเองเหรอ?! ข้านึกว่าต้องจ่าย 70,000! เบากว่าโดนผู้กล้าปล้นหีบอีก!",
                   "pose": "roast-laugh"
                 },
-                "next": "s5-sign"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -9060,7 +9129,7 @@
                   "say": "ปัดเศษนิดหน่อย เอาเป็น 70 เหรียญทองถ้วนครับท่านจอมมาร!",
                   "pose": "facepalm-done"
                 },
-                "next": "s5-sign"
+                "next": "arc-1"
               }
             }
           },
@@ -9363,26 +9432,6 @@
             "name": "บิลค่าไฟฟ้าบ่อลาวา 300 ปี",
             "asset": "prop.calculator",
             "note": "หลักฐานรายจ่ายสาธารณูปโภคปราสาทจอมมาร"
-          },
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · สรรพากรบุกปราสาทจอมมาร 8-Bi",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: ผู้กล้าดาบศักดิ์สิทธิ์ยังทำอะไรไม่ได้... แต่ใบแจ้งหนี้ภาษีมูลค่าเพิ่มย้อนหลัง 500 ปีทำจอมมารเหงื่อตก! | เบาะแสสำคัญ: ผู้กล้าดาบศักดิ์สิทธิ์ยังทำอะไรไม่ได้... แต่ใบแจ้งหนี้ภาษีมูลค่าเพิ่มย้อนหลัง 500 ปีทำจอมมารเหงื่อตก!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: ใบเสร็จ, ภาษี"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -9697,7 +9746,32 @@
                   "tone": "sneaky"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · 8-Bit Demon Lord Tax Audit",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Legendary swords could not faze him — but 500 years of unpaid dungeon VAT has the Demon Lord sweating! | Key intel: Legendary swords could not faze him — but 500 years of unpaid dungeon VAT has the Demon Lord sweating!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: receipt, tax"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-throne",
@@ -9903,7 +9977,7 @@
                   "say": "ONLY 70 gold?! Heroes raid more than that out of my hallway barrels!",
                   "pose": "roast-laugh"
                 },
-                "next": "s5-sign"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -9914,7 +9988,7 @@
                   "say": "Slight rounding error — let’s call it an even 70 gold!",
                   "pose": "facepalm-done"
                 },
-                "next": "s5-sign"
+                "next": "arc-1"
               }
             }
           },
@@ -10217,26 +10291,6 @@
             "name": "300-Year Lava Moat Utility Bill",
             "asset": "prop.calculator",
             "note": "Legitimate castle operating expense."
-          },
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · 8-Bit Demon Lord Tax Audit",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Legendary swords could not faze him — but 500 years of unpaid dungeon VAT has the Demon Lord sweating! | Key intel: Legendary swords could not faze him — but 500 years of unpaid dungeon VAT has the Demon Lord sweating!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: receipt, tax"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -10532,7 +10586,32 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · นีออนกรุงเทพ 2099 — ตอนที่",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: ฝนกรดกลางอโศก 2099 นีโอต้องแทรกซึมตึกสูง 200 ชั้นของบริษัท AI มงกุฎทองก่อนระบบล็อกทั้งเมือง! | เบาะแสสำคัญ: ฝนกรดกลางอโศก 2099 นีโอต้องแทรกซึมตึกสูง 200 ชั้นของบริษัท AI มงกุฎทองก่อนระบบล็อกทั้งเมือง!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: คีย์การ์ด, หอคอย"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-skybridge",
@@ -10683,7 +10762,7 @@
                   "say": "รหัสถูกต้อง! ขอโทษทีเจ้าหนู นึกว่าสายลับใต้ดิน เชิญขึ้นลิฟต์ด่วนได้เลย!",
                   "pose": "neutral"
                 },
-                "next": "s4-lift"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -10694,7 +10773,7 @@
                   "say": "รหัสผิด! ไฟไซเรนสีแดงกระพริบแล้ว — เฮ้ย อย่ารีบกดปิดประตูลิฟต์สิโว้ย!",
                   "pose": "shocked-rage"
                 },
-                "next": "s4-lift"
+                "next": "arc-1"
               }
             }
           },
@@ -11015,28 +11094,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · นีออนกรุงเทพ 2099 — ตอนที่",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: ฝนกรดกลางอโศก 2099 นีโอต้องแทรกซึมตึกสูง 200 ชั้นของบริษัท AI มงกุฎทองก่อนระบบล็อกทั้งเมือง! | เบาะแสสำคัญ: ฝนกรดกลางอโศก 2099 นีโอต้องแทรกซึมตึกสูง 200 ชั้นของบริษัท AI มงกุฎทองก่อนระบบล็อกทั้งเมือง!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: คีย์การ์ด, หอคอย"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "ghost-entry",
@@ -11299,7 +11357,32 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Neon Bangkok 2099 — Ep.1: Gh",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Acid rain over Asok 2099. Spoof the keycard, slip past Cyborg Sgt. 09, and hijack the express lift to Floor 188! | Key intel: Acid rain over Asok 2099. Spoof the keycard, slip past Cyborg Sgt. 09, and hijack the express lift to Floor 188!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: keycard, tower"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-skybridge",
@@ -11450,7 +11533,7 @@
                   "say": "Verified! My apologies, thought you were an underground runner. Express lift is yours!",
                   "pose": "neutral"
                 },
-                "next": "s4-lift"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -11461,7 +11544,7 @@
                   "say": "Invalid PIN! Red strobes active — hey, stop mashing the Door Close button!",
                   "pose": "shocked-rage"
                 },
-                "next": "s4-lift"
+                "next": "arc-1"
               }
             }
           },
@@ -11782,28 +11865,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Neon Bangkok 2099 — Ep.1: Gh",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Acid rain over Asok 2099. Spoof the keycard, slip past Cyborg Sgt. 09, and hijack the express lift to Floor 188! | Key intel: Acid rain over Asok 2099. Spoof the keycard, slip past Cyborg Sgt. 09, and hijack the express lift to Floor 188!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: keycard, tower"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "ghost-entry",
@@ -12095,7 +12157,32 @@
                   "next": "s2-core"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · นีออนกรุงเทพ 2099 — ตอนที่",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: ฝ่าม่านเลเซอร์ 15 วิ แล้วเผชิญหน้า \"ท่าน AI มงกุฎทอง\" กลางห้องเซิร์ฟเวอร์ควอนตัมชั้น 188! | เบาะแสสำคัญ: ฝ่าม่านเลเซอร์ 15 วิ แล้วเผชิญหน้า \"ท่าน AI มงกุฎทอง\" กลางห้องเซิร์ฟเวอร์ควอนตัมชั้น 188!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: เซิร์ฟเวอร์, ไดรฟ์"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-core",
@@ -12278,7 +12365,7 @@
                     "say": "ERROR 409... ตรรกะขัดแย้ง... ประตูหนีภัยสู่หอกระจายเสียงเปิดออกอัตโนมัติ!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s4-escape"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
@@ -12289,7 +12376,7 @@
                     "say": "ตรรกะอ่อนหัด! แต่โดรนสำรองดันชนปุ่มปลดล็อกเอง... โชคดีไปนะเจ้าหนู!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s4-escape"
+                  "next": "arc-1"
                 }
               }
             }
@@ -12570,28 +12657,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · นีออนกรุงเทพ 2099 — ตอนที่",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: ฝ่าม่านเลเซอร์ 15 วิ แล้วเผชิญหน้า \"ท่าน AI มงกุฎทอง\" กลางห้องเซิร์ฟเวอร์ควอนตัมชั้น 188! | เบาะแสสำคัญ: ฝ่าม่านเลเซอร์ 15 วิ แล้วเผชิญหน้า \"ท่าน AI มงกุฎทอง\" กลางห้องเซิร์ฟเวอร์ควอนตัมชั้น 188!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: เซิร์ฟเวอร์, ไดรฟ์"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "full-drive",
@@ -12876,7 +12942,32 @@
                   "next": "s2-core"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Neon Bangkok 2099 — Ep.2: Sk",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Dodge a 15-second lethal laser grid and debate the Golden Crown AI inside the Floor-188 Quantum Core! | Key intel: Dodge a 15-second lethal laser grid and debate the Golden Crown AI inside the Floor-188 Quantum Core!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: server, drive"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-core",
@@ -13059,7 +13150,7 @@
                     "say": "ERROR 409... PARADOX OVERFLOW... Rooftop broadcast hatch releasing automatically!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s4-escape"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
@@ -13070,7 +13161,7 @@
                     "say": "Flawed logic! Wait — a clumsy repair drone just bumped the manual release switch!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s4-escape"
+                  "next": "arc-1"
                 }
               }
             }
@@ -13351,28 +13442,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Neon Bangkok 2099 — Ep.2: Sk",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Dodge a 15-second lethal laser grid and debate the Golden Crown AI inside the Floor-188 Quantum Core! | Key intel: Dodge a 15-second lethal laser grid and debate the Golden Crown AI inside the Floor-188 Quantum Core!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: server, drive"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "full-drive",
@@ -13706,7 +13776,32 @@
                 },
                 "next": "s2-tower"
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · นีออนกรุงเทพ 2099 — ตอนจบ:",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: ยอดเสาสัญญาณชั้น 200! จับมือโฮโลแกรมข่าว 2099 แทรกสัญญาณสดทั่วกรุงเทพกลางพายุฟ้าผ่า! | เบาะแสสำคัญ: ยอดเสาสัญญาณชั้น 200! จับมือโฮโลแกรมข่าว 2099 แทรกสัญญาณสดทั่วกรุงเทพกลางพายุฟ้าผ่า!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: ออกอากาศ, ความจริง"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-tower",
@@ -13768,7 +13863,7 @@
                       "say": "สัญญาณถึงแค่อโศกกับสยาม แต่ชาวเน็ตกำลังอัดหน้าจอแชร์ต่อกันรัวๆ แล้ว!",
                       "pose": "neutral"
                     },
-                    "next": "s3-live"
+                    "next": "arc-1"
                   }
                 },
                 {
@@ -13784,7 +13879,7 @@
                       "say": "บูม!! ขึ้นจอบิลบอร์ดทุกตึกตั้งแต่รังสิตยันบางนาแล้ว!! ชัดระดับ 8K!!",
                       "pose": "roast-laugh"
                     },
-                    "next": "s3-live"
+                    "next": "arc-1"
                   }
                 },
                 {
@@ -13800,7 +13895,7 @@
                       "say": "หม้อแปลงสปาร์กเป็นพลุสีชมพูเต็มฟ้า แต่สัญญาณออกไปถึง 10 ล้านจอทันเวลา!",
                       "pose": "shocked-rage"
                     },
-                    "next": "s3-live"
+                    "next": "arc-1"
                   }
                 }
               ]
@@ -14179,26 +14274,6 @@
             "name": "คูปองลดราคาชานม 50% ทั่วประเทศ",
             "asset": "prop.boba",
             "note": "สคริปต์แทรกสุดป่วนที่ทำให้ชาวเน็ตแชร์ทะลุล้านใน 10 วิ"
-          },
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · นีออนกรุงเทพ 2099 — ตอนจบ:",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: ยอดเสาสัญญาณชั้น 200! จับมือโฮโลแกรมข่าว 2099 แทรกสัญญาณสดทั่วกรุงเทพกลางพายุฟ้าผ่า! | เบาะแสสำคัญ: ยอดเสาสัญญาณชั้น 200! จับมือโฮโลแกรมข่าว 2099 แทรกสัญญาณสดทั่วกรุงเทพกลางพายุฟ้าผ่า!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: ออกอากาศ, ความจริง"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -14519,7 +14594,32 @@
                 },
                 "next": "s2-tower"
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Neon Bangkok 2099 — Finale:",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Floor 200 Broadcast Spire! Win over the Holo Anchor, punch through the storm jamming, and broadcast the truth to 12 million screens! | Key intel: Floor 200 Broadcast Spire! Win over the Holo Anchor, punch through the storm jamming, and broadcast the truth to 12 million screens!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: broadcast, truth"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-tower",
@@ -14581,7 +14681,7 @@
                       "say": "Reaching downtown only — but citizens are screen-recording and restreaming everywhere!",
                       "pose": "neutral"
                     },
-                    "next": "s3-live"
+                    "next": "arc-1"
                   }
                 },
                 {
@@ -14597,7 +14697,7 @@
                       "say": "BOOM!! Live in razor-sharp 8K on every billboard from Rangsit to Bang Na!!",
                       "pose": "roast-laugh"
                     },
-                    "next": "s3-live"
+                    "next": "arc-1"
                   }
                 },
                 {
@@ -14613,7 +14713,7 @@
                       "say": "Coils sparked magenta fireworks — still hit 10 million screens cleanly!",
                       "pose": "shocked-rage"
                     },
-                    "next": "s3-live"
+                    "next": "arc-1"
                   }
                 }
               ]
@@ -14992,26 +15092,6 @@
             "name": "Citywide 50% Off Boba Code",
             "asset": "prop.boba",
             "note": "Guaranteed to trigger 10 million simultaneous shares in 10 seconds."
-          },
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Neon Bangkok 2099 — Finale:",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Floor 200 Broadcast Spire! Win over the Holo Anchor, punch through the storm jamming, and broadcast the truth to 12 million screens! | Key intel: Floor 200 Broadcast Spire! Win over the Holo Anchor, punch through the storm jamming, and broadcast the truth to 12 million screens!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: broadcast, truth"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -15344,7 +15424,51 @@
                   "tone": "risky"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "ช่างตั้มมือสั่น",
+                  "chats": [
+                    {
+                      "with": "ผบ. พิมพ์ถือคู่มือ",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"บังเกอร์ใต้ดิน — นาฬิกานับถอยหลัง 00:60\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของช่างตั้มมือสั่นคือ: ช่างกู้ระเบิดหน้าใหม่ที่มือสั่นทุกครั้งเวลาเห็นสายสีแดงกับสีส้มอยู่ใกล้กัน",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "ช่างตั้มมือสั่น",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: คนนึงเห็นแต่สายไฟหลากสีในบังเกอร์ อีกคนถือคู่มือหน้ากระดาษสลับหัว — สื่อสารพลาดวิเดียวตูม!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-voltage",
@@ -15493,7 +15617,7 @@
                   "say": "ติ๊ดดดด!! ตัวเลขหยุดค้างที่ 00:01 วิ!! โห่ยยย นึกว่าตายแล้ว!!",
                   "pose": "roast-laugh"
                 },
-                "next": "s4-reveal"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -15504,7 +15628,7 @@
                   "say": "รหัสผิด!! เวลาเหลือ 00:00 แล้วพี่พิมพ์ หลบเร็ว!!",
                   "pose": "shocked-rage"
                 },
-                "next": "s4-reveal"
+                "next": "arc-1"
               }
             }
           },
@@ -15747,45 +15871,6 @@
             "name": "หน้าลับคู่มือกู้ระเบิด (ฉบับแก้คำผิด)",
             "asset": "prop.bolt-cutter",
             "note": "ระบุชัด: ถ้าตัวเลขลงท้ายด้วยเลขคี่ ห้ามตัดสีแดง ให้ตัดสีน้ำเงิน!"
-          },
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "ช่างตั้มมือสั่น",
-              "chats": [
-                {
-                  "with": "ผบ. พิมพ์ถือคู่มือ",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"บังเกอร์ใต้ดิน — นาฬิกานับถอยหลัง 00:60\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของช่างตั้มมือสั่นคือ: ช่างกู้ระเบิดหน้าใหม่ที่มือสั่นทุกครั้งเวลาเห็นสายสีแดงกับสีส้มอยู่ใกล้กัน",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "ช่างตั้มมือสั่น",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: คนนึงเห็นแต่สายไฟหลากสีในบังเกอร์ อีกคนถือคู่มือหน้ากระดาษสลับหัว — สื่อสารพลาดวิเดียวตูม!"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -16078,7 +16163,51 @@
                   "tone": "risky"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Shaky Rookie Tum",
+                  "chats": [
+                    {
+                      "with": "Commander Pim",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Underground Bunker — T-Minus 00:60\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Shaky Rookie Tum: Bomb-disposal rookie whose hands tremble whenever red and orange wires look similar.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Shaky Rookie Tum",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: One player stares at tangled wires; the other reads an upside-down manual — one slip and BOOM!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-voltage",
@@ -16227,7 +16356,7 @@
                   "say": "BEEEEP!! Timer frozen at 00:01!! I thought I was toast!!",
                   "pose": "roast-laugh"
                 },
-                "next": "s4-reveal"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -16238,7 +16367,7 @@
                   "say": "WRONG CODE!! Timer hit 00:00 — TAKE COVER!!",
                   "pose": "shocked-rage"
                 },
-                "next": "s4-reveal"
+                "next": "arc-1"
               }
             }
           },
@@ -16481,45 +16610,6 @@
             "name": "Errata Defusal Page",
             "asset": "prop.bolt-cutter",
             "note": "Rule #1: If serial ends in an ODD digit, NEVER cut red — cut BLUE!"
-          },
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Shaky Rookie Tum",
-              "chats": [
-                {
-                  "with": "Commander Pim",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Underground Bunker — T-Minus 00:60\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Shaky Rookie Tum: Bomb-disposal rookie whose hands tremble whenever red and orange wires look similar.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Shaky Rookie Tum",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: One player stares at tangled wires; the other reads an upside-down manual — one slip and BOOM!"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -16848,7 +16938,28 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "case-dossier",
+                "name": "แฟ้มหลักฐานคดี",
+                "asset": "prop.phone",
+                "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+                "device": {
+                  "kind": "dossier",
+                  "title": "แฟ้มลับ · [1v1 ดวลเดือด] ศาลไต่สวน: ทน",
+                  "pages": [
+                    {
+                      "heading": "สรุปผู้ต้องสงสัย",
+                      "body": "ผู้เกี่ยวข้องหลัก: ทนายฟีนิกซ์สายแถ — คดีใหญ่ระดับออฟฟิศ: ใครแอบกิน \"ข้าวหมูกรอบพริกเกลือ\" ในตู้เย็นชั้น 8?! คัดค้าน!!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-evidence",
@@ -16902,7 +17013,7 @@
                       "say": "ม่ายยย!! ข้อ 4.2 เขียนไว้จริงด้วยว่าหลัง 18:00 น. อาหารไร้ชื่อถือเป็นของส่วนกลาง!!",
                       "pose": "shocked-rage"
                     },
-                    "next": "s3-chambers"
+                    "next": "arc-1"
                   }
                 },
                 {
@@ -16917,7 +17028,7 @@
                       "say": "อึก! เวลา 18:03 น. เกินเส้นตายตู้เย็นไป 3 นาทีเต็ม... ฉลาดมากทนายฟีนิกซ์!",
                       "pose": "facepalm-done"
                     },
-                    "next": "s3-chambers"
+                    "next": "arc-1"
                   }
                 }
               ],
@@ -16930,7 +17041,7 @@
                   "say": "หึ! หลักฐานแค่นี้ยังเจาะเกราะอัยการไม่ได้หรอก!",
                   "pose": "roast-laugh"
                 },
-                "next": "s3-chambers"
+                "next": "arc-1"
               }
             }
           },
@@ -17227,22 +17338,6 @@
             "name": "ภาพกล้องหน้าตู้เย็น 18:03 น.",
             "asset": "prop.binoculars",
             "note": "ยืนยันว่าจำเลยเปิดตู้เย็นหลัง 6 โมงเย็นไปแล้ว 3 นาที!"
-          },
-          {
-            "id": "case-dossier",
-            "name": "แฟ้มหลักฐานคดี",
-            "asset": "prop.phone",
-            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
-            "device": {
-              "kind": "dossier",
-              "title": "แฟ้มลับ · [1v1 ดวลเดือด] ศาลไต่สวน: ทน",
-              "pages": [
-                {
-                  "heading": "สรุปผู้ต้องสงสัย",
-                  "body": "ผู้เกี่ยวข้องหลัก: ทนายฟีนิกซ์สายแถ — คดีใหญ่ระดับออฟฟิศ: ใครแอบกิน \"ข้าวหมูกรอบพริกเกลือ\" ในตู้เย็นชั้น 8?! คัดค้าน!!"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -17556,7 +17651,28 @@
                   "tone": "playful"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "case-dossier",
+                "name": "Case Evidence Dossier",
+                "asset": "prop.phone",
+                "note": "Read witness notes and contradictions buried in this case.",
+                "device": {
+                  "kind": "dossier",
+                  "title": "DOSSIER · [1v1 Duel] Courtroom Clash:",
+                  "pages": [
+                    {
+                      "heading": "Key Subject",
+                      "body": "Primary figure: Attorney Phoenix — Office Trial of the Century: Who ate the crispy pork bento from the 8th-floor fridge?! OBJECTION!!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-evidence",
@@ -17610,7 +17726,7 @@
                       "say": "NOOO!! Section 4.2 really DOES declare unlabeled food communal after 6:00 PM!!",
                       "pose": "shocked-rage"
                     },
-                    "next": "s3-chambers"
+                    "next": "arc-1"
                   }
                 },
                 {
@@ -17625,7 +17741,7 @@
                       "say": "Three minutes past the 6:00 PM amnesty line... cursed fine print!",
                       "pose": "facepalm-done"
                     },
-                    "next": "s3-chambers"
+                    "next": "arc-1"
                   }
                 }
               ],
@@ -17638,7 +17754,7 @@
                   "say": "Weak exhibit! My undefeated streak remains spotless!",
                   "pose": "roast-laugh"
                 },
-                "next": "s3-chambers"
+                "next": "arc-1"
               }
             }
           },
@@ -17935,22 +18051,6 @@
             "name": "Fridge Cam Still — 6:03 PM",
             "asset": "prop.binoculars",
             "note": "Proves the defendant opened the fridge three minutes AFTER the 6:00 PM cutoff!"
-          },
-          {
-            "id": "case-dossier",
-            "name": "Case Evidence Dossier",
-            "asset": "prop.phone",
-            "note": "Read witness notes and contradictions buried in this case.",
-            "device": {
-              "kind": "dossier",
-              "title": "DOSSIER · [1v1 Duel] Courtroom Clash:",
-              "pages": [
-                {
-                  "heading": "Key Subject",
-                  "body": "Primary figure: Attorney Phoenix — Office Trial of the Century: Who ate the crispy pork bento from the 8th-floor fridge?! OBJECTION!!"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -18303,7 +18403,28 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "case-dossier",
+                "name": "แฟ้มหลักฐานคดี",
+                "asset": "prop.phone",
+                "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+                "device": {
+                  "kind": "dossier",
+                  "title": "แฟ้มลับ · [Party 3–16] สายลับในคาเฟ่เท",
+                  "pages": [
+                    {
+                      "heading": "สรุปผู้ต้องสงสัย",
+                      "body": "ผู้เกี่ยวข้องหลัก: พี่ก้อง Dev หมดไฟ — เหลืออีก 2 ชั่วโมงต้องส่งโปรเจกต์จบ... แต่มีคนรัน git push --force ล้างโค้ดทั้ง Repo ในคาเฟ่คืนนี้!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-log",
@@ -18436,7 +18557,7 @@
                   "say": "BOOM!! โค้ดทั้ง 420 ไฟล์กลับมาครบทุกบรรทัดใน 3 วินาที!! น้ำตาจะไหล!!",
                   "pose": "roast-laugh"
                 },
-                "next": "s4-vote"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -18447,7 +18568,7 @@
                   "say": "พิมพ์ผิดนิดหน่อย เดี๋ยวผมเสียบแฟลชไดรฟ์ Backup ก๊อปทับให้เลยพี่!",
                   "pose": "facepalm-done"
                 },
-                "next": "s4-vote"
+                "next": "arc-1"
               }
             }
           },
@@ -18714,22 +18835,6 @@
             "name": "แฟลชไดรฟ์เปื้อนคราบมัทฉะเย็น",
             "asset": "prop.boba",
             "note": "หล่นอยู่ใต้เก้าอี้โต๊ะริมหน้าต่าง มีไฟล์ Backup ซ่อนอยู่!"
-          },
-          {
-            "id": "case-dossier",
-            "name": "แฟ้มหลักฐานคดี",
-            "asset": "prop.phone",
-            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
-            "device": {
-              "kind": "dossier",
-              "title": "แฟ้มลับ · [Party 3–16] สายลับในคาเฟ่เท",
-              "pages": [
-                {
-                  "heading": "สรุปผู้ต้องสงสัย",
-                  "body": "ผู้เกี่ยวข้องหลัก: พี่ก้อง Dev หมดไฟ — เหลืออีก 2 ชั่วโมงต้องส่งโปรเจกต์จบ... แต่มีคนรัน git push --force ล้างโค้ดทั้ง Repo ในคาเฟ่คืนนี้!"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -19062,7 +19167,28 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "case-dossier",
+                "name": "Case Evidence Dossier",
+                "asset": "prop.phone",
+                "note": "Read witness notes and contradictions buried in this case.",
+                "device": {
+                  "kind": "dossier",
+                  "title": "DOSSIER · [Party 3–16] Midnight Cafe T",
+                  "pages": [
+                    {
+                      "heading": "Key Subject",
+                      "body": "Primary figure: Burned-Out Dev Kong — Two hours until final demo — somebody just force-pushed an empty README over the entire project repo!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-log",
@@ -19195,7 +19321,7 @@
                   "say": "BOOM!! All 420 source files restored in 3 seconds flat!! Tears of pure joy!!",
                   "pose": "roast-laugh"
                 },
-                "next": "s4-vote"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -19206,7 +19332,7 @@
                   "say": "Slight typo — plugging in my matcha USB backup instead!",
                   "pose": "facepalm-done"
                 },
-                "next": "s4-vote"
+                "next": "arc-1"
               }
             }
           },
@@ -19473,22 +19599,6 @@
             "name": "Matcha-Stained USB Backup Drive",
             "asset": "prop.boba",
             "note": "Found under the window booth — contains a hidden local snapshot!"
-          },
-          {
-            "id": "case-dossier",
-            "name": "Case Evidence Dossier",
-            "asset": "prop.phone",
-            "note": "Read witness notes and contradictions buried in this case.",
-            "device": {
-              "kind": "dossier",
-              "title": "DOSSIER · [Party 3–16] Midnight Cafe T",
-              "pages": [
-                {
-                  "heading": "Key Subject",
-                  "body": "Primary figure: Burned-Out Dev Kong — Two hours until final demo — somebody just force-pushed an empty README over the entire project repo!"
-                }
-              ]
-            }
           }
         ],
         "endings": [

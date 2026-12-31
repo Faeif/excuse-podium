@@ -4,7 +4,7 @@
     "number": 13,
     "category": "solo-micro",
     "difficulty": 2,
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "stickman-2d",
     "challengeKind": "slider",
@@ -171,7 +171,51 @@
                   }
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "วิศวกรสมชาย",
+                  "chats": [
+                    {
+                      "with": "นักข่าวพลอย",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ชายหาด: ตั้งระยะกั้นชาวบ้าน\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของวิศวกรสมชายคือ: วิศวกรทางหลวงสายมั่นใจ เชื่อว่าไดนาไมต์แก้ได้ทุกปัญหาในจักรวาล",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "วิศวกรสมชาย",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: วิศวกรทางหลวงมั่นใจว่า \"ระเบิดทิ้งก็จบ\" — แต่ลืมคำนวณทิศลม!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-trigger",
@@ -200,7 +244,7 @@
                     "say": "บึ้มสวยกริบ! พุ่งลงทะเลหมดไม่โดนรถใครเลย!",
                     "pose": "neutral"
                   },
-                  "next": "s3-press"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -212,7 +256,7 @@
                     "say": "เสียงดังสนั่นหาด! มีชิ้นไขมันตกเฉียดหลังคารถข่าวไปนิดเดียว!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-press"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -224,7 +268,7 @@
                     "say": "ตู้มมม!! ก้อนไขมันวาฬลอยข้ามหัวตกลงบนฝากระโปรงรถเบนซ์ผู้ว่าฯ เต็มๆ!!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-press"
+                  "next": "arc-1"
                 }
               }
             }
@@ -490,47 +534,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "วิศวกรสมชาย",
-              "chats": [
-                {
-                  "with": "นักข่าวพลอย",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ชายหาด: ตั้งระยะกั้นชาวบ้าน\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของวิศวกรสมชายคือ: วิศวกรทางหลวงสายมั่นใจ เชื่อว่าไดนาไมต์แก้ได้ทุกปัญหาในจักรวาล",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "วิศวกรสมชาย",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: วิศวกรทางหลวงมั่นใจว่า \"ระเบิดทิ้งก็จบ\" — แต่ลืมคำนวณทิศลม!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-secret-museum",
@@ -797,7 +801,51 @@
                   }
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Engineer Somchai",
+                  "chats": [
+                    {
+                      "with": "Reporter Ploy",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Beach: Set the Crowd Perimeter\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Engineer Somchai: Overconfident highway engineer convinced dynamite fixes any civic problem.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Engineer Somchai",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: The highway engineer swore \"one blast solves everything\"—and forgot wind direction."
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-trigger",
@@ -826,7 +874,7 @@
                     "say": "Textbook ocean-bound blast! Not a single scratch!",
                     "pose": "neutral"
                   },
-                  "next": "s3-press"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -838,7 +886,7 @@
                     "say": "Earth-shaking boom! A chunk missed our news van by inches!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-press"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -850,7 +898,7 @@
                     "say": "KA-BOOM!! A whale chunk just pancaked the Mayor’s hood live on TV!!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-press"
+                  "next": "arc-1"
                 }
               }
             }
@@ -1116,47 +1164,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Engineer Somchai",
-              "chats": [
-                {
-                  "with": "Reporter Ploy",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Beach: Set the Crowd Perimeter\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Engineer Somchai: Overconfident highway engineer convinced dynamite fixes any civic problem.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Engineer Somchai",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: The highway engineer swore \"one blast solves everything\"—and forgot wind direction."
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-secret-museum",
@@ -1280,7 +1288,7 @@
     "number": 14,
     "category": "solo-micro",
     "difficulty": 2,
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "stickman-2d",
     "challengeKind": "ask",
@@ -1385,6 +1393,48 @@
                 "x": 70,
                 "y": 74,
                 "size": 16
+              },
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "บอส (ตาโหล)",
+                  "chats": [
+                    {
+                      "with": "จอมมารยุงลาย",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ห้องหอตี 3: ไฟดับมืดสนิท\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของบอส (ตาโหล)คือ: นักศึกษาที่ต้องการนอน 5 ชั่วโมงแต่ถูกยุงปลุกทุก 90 วินาที",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "บอส (ตาโหล)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: ปิดไฟปุ๊บ \"หึ่งงง\" ข้างหู เปิดไฟปั๊บหายตัวเหมือนนินจา!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "dark": true,
@@ -1464,7 +1514,7 @@
                     "say": "แปะ!! เข้ากลางฝ่ามือทีเดียวจอด สงบสุขซะที!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-aftermath"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -1476,7 +1526,7 @@
                     "say": "โดนหางมันปลิวออกนอกหน้าต่างไปแล้ว ปิดมุ้งลวดด่วน!",
                     "pose": "neutral"
                   },
-                  "next": "s3-aftermath"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -1488,7 +1538,7 @@
                     "say": "แปะ... ตบหน้าตัวเองดังลั่นห้อง! ส่วนข้าบินไปเกาะพัดลมเพดานแล้วจ้า",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-aftermath"
+                  "next": "arc-1"
                 }
               }
             }
@@ -1726,47 +1776,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "บอส (ตาโหล)",
-              "chats": [
-                {
-                  "with": "จอมมารยุงลาย",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ห้องหอตี 3: ไฟดับมืดสนิท\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของบอส (ตาโหล)คือ: นักศึกษาที่ต้องการนอน 5 ชั่วโมงแต่ถูกยุงปลุกทุก 90 วินาที",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "บอส (ตาโหล)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: ปิดไฟปุ๊บ \"หึ่งงง\" ข้างหู เปิดไฟปั๊บหายตัวเหมือนนินจา!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-one-clap",
@@ -1955,6 +1965,48 @@
                 "x": 70,
                 "y": 74,
                 "size": 16
+              },
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Boss (Sleep-Deprived)",
+                  "chats": [
+                    {
+                      "with": "Lord Mosquito",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Pitch-Black Dorm: 3:00 AM\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Boss (Sleep-Deprived): Exhausted student waking up every 90 seconds before a morning exam.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Boss (Sleep-Deprived)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: Lights off: *bzzzz* in your ear. Lights on: vanished like a shinobi."
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "dark": true,
@@ -2034,7 +2086,7 @@
                     "say": "CLAP!! Clean mid-air takedown. Silence at last!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-aftermath"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -2046,7 +2098,7 @@
                     "say": "Knocked it straight out the window! Slam the screen shut!",
                     "pose": "neutral"
                   },
-                  "next": "s3-aftermath"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -2058,7 +2110,7 @@
                     "say": "SMACK! You just slapped your own cheek while I chilled on the fan.",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-aftermath"
+                  "next": "arc-1"
                 }
               }
             }
@@ -2296,47 +2348,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Boss (Sleep-Deprived)",
-              "chats": [
-                {
-                  "with": "Lord Mosquito",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Pitch-Black Dorm: 3:00 AM\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Boss (Sleep-Deprived): Exhausted student waking up every 90 seconds before a morning exam.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Boss (Sleep-Deprived)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: Lights off: *bzzzz* in your ear. Lights on: vanished like a shinobi."
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-one-clap",
@@ -2443,7 +2455,7 @@
     "number": 15,
     "category": "solo-micro",
     "difficulty": 3,
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "stickman-2d",
     "challengeKind": "ask",
@@ -2561,7 +2573,51 @@
                   "tone": "sneaky"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "หัวหน้าเกรียงไกร",
+                  "chats": [
+                    {
+                      "with": "หัวหน้าเกรียงไกร",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ลิฟต์ชั้น 18: ไฟกะพริบแล้วค้าง!\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของหัวหน้าเกรียงไกรคือ: หัวหน้าแผนกหน้านิ่ง หูไวระดับจับเสียงนินทาข้ามสองห้องได้",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "หัวหน้าเกรียงไกร",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: เพิ่งอัดวอยซ์นินทาหัวหน้าว่า \"หน้าเหมือนหินโมอาย\" แล้วประตูลิฟต์เปิดเจอเจ้าตัวพอดี!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-sweat",
@@ -2590,7 +2646,7 @@
                     "say": "โอ้โห สมาธิดีมาก สมกับเป็นพนักงานดีเด่น",
                     "pose": "neutral"
                   },
-                  "next": "s3-rescue"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -2602,7 +2658,7 @@
                     "say": "อืม... คงร้อนจากตอนวิ่งขึ้นลิฟต์สินะ",
                     "pose": "neutral"
                   },
-                  "next": "s3-rescue"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -2614,7 +2670,7 @@
                     "say": "เสียงวอยซ์โน้ตในมือถือคุณมันเผลอกดเล่นซ้ำดังลั่นลิฟต์เลยครับ!!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-rescue"
+                  "next": "arc-1"
                 }
               }
             }
@@ -2872,47 +2928,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "หัวหน้าเกรียงไกร",
-              "chats": [
-                {
-                  "with": "หัวหน้าเกรียงไกร",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ลิฟต์ชั้น 18: ไฟกะพริบแล้วค้าง!\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของหัวหน้าเกรียงไกรคือ: หัวหน้าแผนกหน้านิ่ง หูไวระดับจับเสียงนินทาข้ามสองห้องได้",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "หัวหน้าเกรียงไกร",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: เพิ่งอัดวอยซ์นินทาหัวหน้าว่า \"หน้าเหมือนหินโมอาย\" แล้วประตูลิฟต์เปิดเจอเจ้าตัวพอดี!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "oldLies": [
           {
             "id": "boss-nickname",
@@ -3135,7 +3151,51 @@
                   "tone": "sneaky"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Director Kriengkrai",
+                  "chats": [
+                    {
+                      "with": "Director Kriengkrai",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Floor 18 Elevator: Lights Flicker & Halt!\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Director Kriengkrai: Deadpan department head who hears whispers through concrete walls.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Director Kriengkrai",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: You recorded a voice note calling him a Moai statue—then the doors opened on him."
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-sweat",
@@ -3164,7 +3224,7 @@
                     "say": "Remarkable composure. Employee-of-the-month nerves.",
                     "pose": "neutral"
                   },
-                  "next": "s3-rescue"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -3176,7 +3236,7 @@
                     "say": "Guess you ran to catch the elevator.",
                     "pose": "neutral"
                   },
-                  "next": "s3-rescue"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -3188,7 +3248,7 @@
                     "say": "Your pocket just auto-played that voice note at max volume!!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-rescue"
+                  "next": "arc-1"
                 }
               }
             }
@@ -3446,47 +3506,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Director Kriengkrai",
-              "chats": [
-                {
-                  "with": "Director Kriengkrai",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Floor 18 Elevator: Lights Flicker & Halt!\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Director Kriengkrai: Deadpan department head who hears whispers through concrete walls.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Director Kriengkrai",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: You recorded a voice note calling him a Moai statue—then the doors opened on him."
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "oldLies": [
           {
             "id": "boss-nickname",
@@ -3615,7 +3635,7 @@
     "number": 16,
     "category": "solo-micro",
     "difficulty": 2,
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "stickman-2d",
     "challengeKind": "ask",
@@ -3765,7 +3785,51 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "พี่พนักงานตู้ด่าน",
+                  "chats": [
+                    {
+                      "with": "ลุงสิบล้อคันหลัง",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ตู้เก็บเงินช่อง 4: เลือกอุปกรณ์กู้เหรียญ\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของพี่พนักงานตู้ด่านคือ: พนักงานเก็บเงินทางด่วนที่เห็นคนทำเหรียญตกมาแล้ว 9,000 รอบในชีวิต",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "พี่พนักงานตู้ด่าน",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: รถสิบล้อบีบแตรไล่หลัง 12 คัน แต่เหรียญสิบใบสุดท้ายดันกลิ้งเข้าใต้ท้องรถ!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-ik-grab",
@@ -3794,7 +3858,7 @@
                     "say": "คว้าเป๊ะในวิเดียว! ปรบมือทั้งด่านเลยค่ะ!",
                     "pose": "neutral"
                   },
-                  "next": "s3-gate"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -3806,7 +3870,7 @@
                     "say": "ได้เหรียญแล้วค่ะ แม้เสื้อแขนจะเปื้อนฝุ่นไปนิด",
                     "pose": "neutral"
                   },
-                  "next": "s3-gate"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -3818,7 +3882,7 @@
                     "say": "แตรสามช่าดังสนั่นด่าน! เหรียญกลิ้งลงท่อไปแล้วเพ่!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-gate"
+                  "next": "arc-1"
                 }
               }
             }
@@ -4057,47 +4121,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "พี่พนักงานตู้ด่าน",
-              "chats": [
-                {
-                  "with": "ลุงสิบล้อคันหลัง",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ตู้เก็บเงินช่อง 4: เลือกอุปกรณ์กู้เหรียญ\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของพี่พนักงานตู้ด่านคือ: พนักงานเก็บเงินทางด่วนที่เห็นคนทำเหรียญตกมาแล้ว 9,000 รอบในชีวิต",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "พี่พนักงานตู้ด่าน",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: รถสิบล้อบีบแตรไล่หลัง 12 คัน แต่เหรียญสิบใบสุดท้ายดันกลิ้งเข้าใต้ท้องรถ!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-ik-legend",
@@ -4331,7 +4355,51 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Booth Clerk",
+                  "chats": [
+                    {
+                      "with": "10-Wheeler Uncle",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Lane 4 Tollbooth: Pick a Rescue Gadget\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Booth Clerk: Expressway toll clerk who has witnessed 9,000 dropped coins.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Booth Clerk",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: Twelve trucks honking behind you while your last coin vanishes beneath the chassis."
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-ik-grab",
@@ -4360,7 +4428,7 @@
                     "say": "One-second snatch! The whole booth applauded!",
                     "pose": "neutral"
                   },
-                  "next": "s3-gate"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -4372,7 +4440,7 @@
                     "say": "Got it—dusty sleeve, valid toll.",
                     "pose": "neutral"
                   },
-                  "next": "s3-gate"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -4384,7 +4452,7 @@
                     "say": "Straight down the storm drain! Cue the 12-truck horn choir!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-gate"
+                  "next": "arc-1"
                 }
               }
             }
@@ -4623,47 +4691,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Booth Clerk",
-              "chats": [
-                {
-                  "with": "10-Wheeler Uncle",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Lane 4 Tollbooth: Pick a Rescue Gadget\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Booth Clerk: Expressway toll clerk who has witnessed 9,000 dropped coins.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Booth Clerk",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: Twelve trucks honking behind you while your last coin vanishes beneath the chassis."
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-ik-legend",
@@ -4770,7 +4798,7 @@
     "number": 17,
     "category": "solo-micro",
     "difficulty": 3,
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "stickman-2d",
     "challengeKind": "ask",
@@ -4870,6 +4898,48 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "รูมเมทเป้ (หูทิพย์)",
+                  "chats": [
+                    {
+                      "with": "รูมเมทเป้ (หูทิพย์)",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ครัวหอตี 2: ด่านฉีกซองพลาสติก\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของรูมเมทเป้ (หูทิพย์)คือ: หลับตื้นมาก แค่เสียงช้อนกระทบชามก็เด้งขึ้นมานั่งจ้องตาขวางทันที",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "รูมเมทเป้ (หูทิพย์)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: ฉีกซองเสียงดังกว่าปืนใหญ่ แถมรูมเมทหูไวระดับเรดาร์ทหาร!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -4943,7 +5013,7 @@
                     "say": "ฟี้... (หลับสนิทไม่ได้ยินแม้แต่เสียงฟองเดือด)",
                     "pose": "neutral"
                   },
-                  "next": "s3-smell"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -4955,7 +5025,7 @@
                     "say": "อืม... (พลิกตัวกลับไปนอนต่อ)",
                     "pose": "neutral"
                   },
-                  "next": "s3-smell"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -4967,7 +5037,7 @@
                     "say": "เฮ้ย!! ต้มมาม่าตอนตีสองไม่ชวนเลยเหรอวะ?!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-smell"
+                  "next": "arc-1"
                 }
               }
             }
@@ -5205,47 +5275,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "รูมเมทเป้ (หูทิพย์)",
-              "chats": [
-                {
-                  "with": "รูมเมทเป้ (หูทิพย์)",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ครัวหอตี 2: ด่านฉีกซองพลาสติก\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของรูมเมทเป้ (หูทิพย์)คือ: หลับตื้นมาก แค่เสียงช้อนกระทบชามก็เด้งขึ้นมานั่งจ้องตาขวางทันที",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "รูมเมทเป้ (หูทิพย์)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: ฉีกซองเสียงดังกว่าปืนใหญ่ แถมรูมเมทหูไวระดับเรดาร์ทหาร!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-ninja-chef",
@@ -5442,6 +5472,48 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Roommate Pae",
+                  "chats": [
+                    {
+                      "with": "Roommate Pae",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Dorm Kitchen 2 AM: The Crinkly Packet\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Roommate Pae: Wakes up instantly if a single metal spoon clinks.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Roommate Pae",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: Tearing the seasoning packet sounds like a cannon—and your roommate sleeps like a radar."
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -5515,7 +5587,7 @@
                     "say": "Zzz... (never even twitched)",
                     "pose": "neutral"
                   },
-                  "next": "s3-smell"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -5527,7 +5599,7 @@
                     "say": "Mmh... (turns back to the wall)",
                     "pose": "neutral"
                   },
-                  "next": "s3-smell"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -5539,7 +5611,7 @@
                     "say": "HEY! Making 2 AM noodles without inviting me?!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-smell"
+                  "next": "arc-1"
                 }
               }
             }
@@ -5777,47 +5849,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Roommate Pae",
-              "chats": [
-                {
-                  "with": "Roommate Pae",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Dorm Kitchen 2 AM: The Crinkly Packet\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Roommate Pae: Wakes up instantly if a single metal spoon clinks.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Roommate Pae",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: Tearing the seasoning packet sounds like a cannon—and your roommate sleeps like a radar."
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-ninja-chef",
@@ -6071,7 +6103,51 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "ก๊อบลินบาริสต้า",
+                  "chats": [
+                    {
+                      "with": "จอมมารนอนดึก Lv.99",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"หน้าห้องบัลลังก์: ร้านชาของก๊อบลิน\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของก๊อบลินบาริสต้าคือ: ก๊อบลินหน้าบัลลังก์ที่ขายชาคาโมมายล์และดาบปลอมให้ผู้กล้าทุกคน",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "ก๊อบลินบาริสต้า",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: แรงบันดาลใจ Undertale: จะฟันเอา XP หรือจะชงคาโมมายล์ให้จอมมารหลับแล้วจบแบบ Pacifist?"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-throne",
@@ -6099,7 +6175,7 @@
                     "say": "เจ้าไม่ฟันข้า... แถมยังหยิบหมอนมาให้?! น้ำตาจะไหล!",
                     "pose": "neutral"
                   },
-                  "next": "s3-choice"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -6110,7 +6186,7 @@
                     "say": "ปัดดาบข้ากระเด็นเลยเรอะ! ฝีมือไม่ธรรมดา!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-choice"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -6122,7 +6198,7 @@
                     "say": "วืด! ดาบเจ้าฟันโดนพรมบัลลังก์ขาดเป็นสองท่อน!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-choice"
+                  "next": "arc-1"
                 }
               }
             }
@@ -6457,45 +6533,6 @@
             "name": "ชาคาโมมายล์หลับลึก",
             "asset": "prop.coffee-spill",
             "note": "กลิ่นหอมสงบ ช่วยให้จอมมารหลับใน 3 วิ"
-          },
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "ก๊อบลินบาริสต้า",
-              "chats": [
-                {
-                  "with": "จอมมารนอนดึก Lv.99",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"หน้าห้องบัลลังก์: ร้านชาของก๊อบลิน\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของก๊อบลินบาริสต้าคือ: ก๊อบลินหน้าบัลลังก์ที่ขายชาคาโมมายล์และดาบปลอมให้ผู้กล้าทุกคน",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "ก๊อบลินบาริสต้า",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: แรงบันดาลใจ Undertale: จะฟันเอา XP หรือจะชงคาโมมายล์ให้จอมมารหลับแล้วจบแบบ Pacifist?"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -6715,7 +6752,51 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Goblin Barista",
+                  "chats": [
+                    {
+                      "with": "Sleepy Demon Lord Lv.99",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Throne Door: Goblin Tea Stall\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Goblin Barista: Sells artisanal chamomile tea and questionable potions outside the boss door.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Goblin Barista",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: Undertale-inspired: Slash for XP, or brew chamomile tea for the True Pacifist ending?"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-throne",
@@ -6743,7 +6824,7 @@
                     "say": "You spared me... and fluffed a pillow?! I am tearing up!",
                     "pose": "neutral"
                   },
-                  "next": "s3-choice"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -6754,7 +6835,7 @@
                     "say": "You parried my dark blade clean across the hall!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-choice"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -6766,7 +6847,7 @@
                     "say": "Whiffed! You sliced my imported royal rug in half!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-choice"
+                  "next": "arc-1"
                 }
               }
             }
@@ -7101,45 +7182,6 @@
             "name": "Deep-Sleep Chamomile Tea",
             "asset": "prop.coffee-spill",
             "note": "Puts even Lv.99 overlords peacefully to sleep."
-          },
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Goblin Barista",
-              "chats": [
-                {
-                  "with": "Sleepy Demon Lord Lv.99",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Throne Door: Goblin Tea Stall\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Goblin Barista: Sells artisanal chamomile tea and questionable potions outside the boss door.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Goblin Barista",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: Undertale-inspired: Slash for XP, or brew chamomile tea for the True Pacifist ending?"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -7352,6 +7394,25 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "case-dossier",
+                "name": "แฟ้มหลักฐานคดี",
+                "asset": "prop.phone",
+                "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+                "device": {
+                  "kind": "dossier",
+                  "title": "แฟ้มลับ · นักสืบแมวพิกเซล: คดีปลาทูหาย",
+                  "pages": [
+                    {
+                      "heading": "สรุปผู้ต้องสงสัย",
+                      "body": "ผู้เกี่ยวข้องหลัก: สารวัตรเหมียวโคลัมโบ — แรงบันดาลใจ Ace Attorney × Noir: เดินสืบ 3 จุดในตลาดโต้รุ่งแล้วปาหลักฐานจับขโมย!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -7757,24 +7818,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "แฟ้มหลักฐานคดี",
-            "asset": "prop.phone",
-            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
-            "device": {
-              "kind": "dossier",
-              "title": "แฟ้มลับ · นักสืบแมวพิกเซล: คดีปลาทูหาย",
-              "pages": [
-                {
-                  "heading": "สรุปผู้ต้องสงสัย",
-                  "body": "ผู้เกี่ยวข้องหลัก: สารวัตรเหมียวโคลัมโบ — แรงบันดาลใจ Ace Attorney × Noir: เดินสืบ 3 จุดในตลาดโต้รุ่งแล้วปาหลักฐานจับขโมย!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "map": [
           {
             "scene": "s1-market"
@@ -7969,6 +8013,25 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "case-dossier",
+                "name": "Case Evidence Dossier",
+                "asset": "prop.phone",
+                "note": "Read witness notes and contradictions buried in this case.",
+                "device": {
+                  "kind": "dossier",
+                  "title": "DOSSIER · Pixel Cat Noir: The 50-Macke",
+                  "pages": [
+                    {
+                      "heading": "Key Subject",
+                      "body": "Primary figure: Inspector Meow Columbo — Ace Attorney × Noir: Free-roam 3 night-market spots and slam the decisive evidence!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -8374,24 +8437,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "Case Evidence Dossier",
-            "asset": "prop.phone",
-            "note": "Read witness notes and contradictions buried in this case.",
-            "device": {
-              "kind": "dossier",
-              "title": "DOSSIER · Pixel Cat Noir: The 50-Macke",
-              "pages": [
-                {
-                  "heading": "Key Subject",
-                  "body": "Primary figure: Inspector Meow Columbo — Ace Attorney × Noir: Free-roam 3 night-market spots and slam the decisive evidence!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "map": [
           {
             "scene": "s1-market"
@@ -8505,7 +8551,7 @@
     "number": 20,
     "category": "solo-micro",
     "difficulty": 2,
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "retro-rpg",
     "actorKind": "pixel-2d",
     "challengeKind": "slider",
@@ -8634,7 +8680,32 @@
                   }
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · ยานพิกเซลฝ่าดงอุกกาบาตชานม",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: ไรเดอร์อวกาศต้องส่งชานมไข่มุกให้ดาวอังคารก่อนน้ำแข็งละลายใน 60 วิ! | เบาะแสสำคัญ: ไรเดอร์อวกาศต้องส่งชานมไข่มุกให้ดาวอังคารก่อนน้ำแข็งละลายใน 60 วิ!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: ไรเดอร์อวกาศต้องส่งชานมไข่มุกให้ดาวอังคารก่อนน้ำแข็งละลายใน"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-dodge",
@@ -8663,7 +8734,7 @@
                     "say": "หลบพลิ้วระดับกัปตันสตาร์วอร์ส! ถึงหน้าประตูสถานีดาวอังคารแล้ว!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-drop"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -8675,7 +8746,7 @@
                     "say": "เฉียดฉิวแต่รอดมาได้!",
                     "pose": "neutral"
                   },
-                  "next": "s3-drop"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -8687,7 +8758,7 @@
                     "say": "ชนอุกกาบาตบราวชูการ์! แก้วเอียงไปครึ่งแก้วแล้ว!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s3-drop"
+                  "next": "arc-1"
                 }
               }
             }
@@ -8925,28 +8996,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · ยานพิกเซลฝ่าดงอุกกาบาตชานม",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: ไรเดอร์อวกาศต้องส่งชานมไข่มุกให้ดาวอังคารก่อนน้ำแข็งละลายใน 60 วิ! | เบาะแสสำคัญ: ไรเดอร์อวกาศต้องส่งชานมไข่มุกให้ดาวอังคารก่อนน้ำแข็งละลายใน 60 วิ!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: ไรเดอร์อวกาศต้องส่งชานมไข่มุกให้ดาวอังคารก่อนน้ำแข็งละลายใน"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-5star-rider",
@@ -9164,7 +9214,32 @@
                   }
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · Pixel Ship vs. Boba Asteroid",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Deliver iced milk tea to Mars in 60 seconds before the ice melts! | Key intel: Deliver iced milk tea to Mars in 60 seconds before the ice melts!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: Deliver iced milk tea to Mars in 60 seconds before the ice m"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-dodge",
@@ -9193,7 +9268,7 @@
                     "say": "Ace piloting! Docked at Mars Airlock 7!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-drop"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -9205,7 +9280,7 @@
                     "say": "Close shave, cup intact!",
                     "pose": "neutral"
                   },
-                  "next": "s3-drop"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -9217,7 +9292,7 @@
                     "say": "Clunk! Brown-sugar asteroid grazed the lid!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s3-drop"
+                  "next": "arc-1"
                 }
               }
             }
@@ -9455,28 +9530,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · Pixel Ship vs. Boba Asteroid",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Deliver iced milk tea to Mars in 60 seconds before the ice melts! | Key intel: Deliver iced milk tea to Mars in 60 seconds before the ice melts!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: Deliver iced milk tea to Mars in 60 seconds before the ice m"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-5star-rider",
@@ -9740,7 +9794,7 @@
                     "say": "ปัง!! ศอกกลับเข้าปลายคางเต็มๆ! สนามแทบแตก!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-mic"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -9752,7 +9806,7 @@
                     "say": "บล็อกสวยแล้วสวนทัน! แต้มนำแล้วลูก!",
                     "pose": "neutral"
                   },
-                  "next": "s3-mic"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -9764,7 +9818,7 @@
                     "say": "ช้าไปครึ่งวิ! โดนเข่าลอยเต็มท้องเลยนะน้อง!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-mic"
+                  "next": "arc-1"
                 }
               }
             }
@@ -10262,7 +10316,7 @@
                     "say": "CRACK!! Clean spinning elbow! The arena roof nearly blew off!",
                     "pose": "shocked-rage"
                   },
-                  "next": "s3-mic"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -10274,7 +10328,7 @@
                     "say": "Clean parry and counter! You’re ahead on points!",
                     "pose": "neutral"
                   },
-                  "next": "s3-mic"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -10286,7 +10340,7 @@
                     "say": "Half a beat slow! Felt that knee right in the ribs!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-mic"
+                  "next": "arc-1"
                 }
               }
             }

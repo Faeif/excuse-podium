@@ -629,5 +629,26 @@
     "aboutTh": "สตูดิโอสร้างสรรค์มหากาพย์ไลท์โนเวล & มังฮวาแบบ Live AI Director พร้อมภาพประกอบและ 10 ฉากจบ",
     "aboutEn": "Flagship studio crafting live AI-directed light-novel & manhwa sagas with bespoke art and 10 endings.",
     "stories": ["saga-01-astra-academy"]
+  },
+  {
+    "id": "b14a7c9e-2d11-4f88-9a30-7c1e5a2b0007",
+    "nameTh": "สตูดิโอโรแมนซ์ เฟลอร์",
+    "nameEn": "Fleur Romance Studio",
+    "face": "cast.saga02.kirin.neutral",
+    "home": "poster.saga-02-velvet-contract-cover",
+    "greetingTh": "แปดมหากาพย์แนวจีบหลากสไตล์ — ตั้งแต่ CEO วิวาห์จำแลงถึงพีเรียดวังหลวงใต้เงาจันทร์",
+    "greetingEn": "Eight flagship multi-route romance sagas from contract CEO drama to moonlit palace intrigue.",
+    "aboutTh": "สตูดิโอผู้สร้างสรรค์มหากาพย์มังฮวาโรแมนซ์ 50+ เหตุการณ์ พร้อมภาพประกอบโปร่งใสระดับสตูดิโอและ 8 ฉากจบทุกเรื่อง",
+    "aboutEn": "Studio crafting 50+ node manhwa romance sagas with bespoke transparent cutouts and 8 endings each.",
+    "stories": [
+      "saga-02-velvet-contract",
+      "saga-03-rain-at-bus-stop-9",
+      "saga-04-crimson-masquerade",
+      "saga-05-backstage-idol-secret",
+      "saga-06-villainess-100-days",
+      "saga-07-midnight-izakaya-hearts",
+      "saga-08-cyber-neon-heartbreak",
+      "saga-09-ancient-palace-lotus"
+    ]
   }
 ]

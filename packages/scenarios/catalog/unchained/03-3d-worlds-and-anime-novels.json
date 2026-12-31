@@ -148,7 +148,32 @@
                   "next": "s2-trade"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · เอาชีวิตรอดบนเกาะลอยฟ้า 1 บ",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: แรงบันดาลใจ Minecraft Skyblock: มีแค่ต้นไม้ต้นเดียว น้ำหนึ่งถัง กับแม่ค้าบล็อกขี้งก! | เบาะแสสำคัญ: แรงบันดาลใจ Minecraft Skyblock: มีแค่ต้นไม้ต้นเดียว น้ำหนึ่งถัง กับแม่ค้าบล็อกขี้งก!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Minecraft Skyblock: มีแค่ต้นไม้ต้นเดียว น้ำหนึ่ง"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-trade",
@@ -533,26 +558,6 @@
             "name": "ดอกป๊อปปี้สีแดง",
             "asset": "prop.bouquet",
             "note": "ของโปรดของโกเล็มทุกเกาะ"
-          },
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · เอาชีวิตรอดบนเกาะลอยฟ้า 1 บ",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: แรงบันดาลใจ Minecraft Skyblock: มีแค่ต้นไม้ต้นเดียว น้ำหนึ่งถัง กับแม่ค้าบล็อกขี้งก! | เบาะแสสำคัญ: แรงบันดาลใจ Minecraft Skyblock: มีแค่ต้นไม้ต้นเดียว น้ำหนึ่งถัง กับแม่ค้าบล็อกขี้งก!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Minecraft Skyblock: มีแค่ต้นไม้ต้นเดียว น้ำหนึ่ง"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -777,7 +782,32 @@
                   "next": "s2-trade"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · One-Block Skyblock Survival",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Minecraft Skyblock vibes: one tree, one bucket, and a very greedy voxel trader. | Key intel: Minecraft Skyblock vibes: one tree, one bucket, and a very greedy voxel trader."
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: Minecraft Skyblock vibes: one tree, one bucket, and a very g"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-trade",
@@ -1162,26 +1192,6 @@
             "name": "Red Poppy",
             "asset": "prop.bouquet",
             "note": "Every Skyblock Golem’s favorite gift."
-          },
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · One-Block Skyblock Survival",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Minecraft Skyblock vibes: one tree, one bucket, and a very greedy voxel trader. | Key intel: Minecraft Skyblock vibes: one tree, one bucket, and a very greedy voxel trader."
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: Minecraft Skyblock vibes: one tree, one bucket, and a very g"
-                }
-              ]
-            }
           }
         ],
         "endings": [
@@ -1469,7 +1479,32 @@
                   "next": "s2-cctv"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "เทอร์มินัลวิเคราะห์สด",
+                "asset": "prop.phone",
+                "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
+                "device": {
+                  "kind": "terminal",
+                  "title": "ล็อกระบบ · [Party 3–16] สายลับบนยานอวก",
+                  "files": [
+                    {
+                      "name": "บันทึกภารกิจ",
+                      "body": "เป้าหมาย: แรงบันดาลใจ Among Us × Blood on the Clocktower: การ์ดลับ 6 บท + ซ่อมเตาปฏิกรณ์ + ประชุมฉุกเฉิน! | เบาะแสสำคัญ: แรงบันดาลใจ Among Us × Blood on the Clocktower: การ์ดลับ 6 บท + ซ่อมเตาปฏิกรณ์ + ประชุมฉุกเฉิน!"
+                    },
+                    {
+                      "name": "คำใบ้ลับ",
+                      "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Among Us × Blood on the Clocktower: การ์ดลับ 6 บ"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-cctv",
@@ -1771,28 +1806,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "เทอร์มินัลวิเคราะห์สด",
-            "asset": "prop.phone",
-            "note": "ตรวจสอบล็อกระบบ ค่าตัวแปร และเบาะแสทางเทคนิคของฉากนี้",
-            "device": {
-              "kind": "terminal",
-              "title": "ล็อกระบบ · [Party 3–16] สายลับบนยานอวก",
-              "files": [
-                {
-                  "name": "บันทึกภารกิจ",
-                  "body": "เป้าหมาย: แรงบันดาลใจ Among Us × Blood on the Clocktower: การ์ดลับ 6 บท + ซ่อมเตาปฏิกรณ์ + ประชุมฉุกเฉิน! | เบาะแสสำคัญ: แรงบันดาลใจ Among Us × Blood on the Clocktower: การ์ดลับ 6 บท + ซ่อมเตาปฏิกรณ์ + ประชุมฉุกเฉิน!"
-                },
-                {
-                  "name": "คำใบ้ลับ",
-                  "body": "คีย์เวิร์ดที่น่าจับตา: แรงบันดาลใจ Among Us × Blood on the Clocktower: การ์ดลับ 6 บ"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-impostor-ejected",
@@ -2068,7 +2082,32 @@
                   "next": "s2-cctv"
                 }
               }
-            }
+            },
+            "things": [
+              {
+                "id": "mission-term",
+                "name": "Field Diagnostic Terminal",
+                "asset": "prop.phone",
+                "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
+                "device": {
+                  "kind": "terminal",
+                  "title": "SYS LOG · [Party 3–16] 3D Spaceship Sa",
+                  "files": [
+                    {
+                      "name": "mission.log",
+                      "body": "Objective: Among Us × Blood on the Clocktower: 6 asymmetric secret roles, reactor fix & emergency tribunal! | Key intel: Among Us × Blood on the Clocktower: 6 asymmetric secret roles, reactor fix & emergency tribunal!"
+                    },
+                    {
+                      "name": "hint.txt",
+                      "body": "Watch keywords: Among Us × Blood on the Clocktower: 6 asymmetric secret role"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-cctv",
@@ -2370,28 +2409,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "mission-term",
-            "name": "Field Diagnostic Terminal",
-            "asset": "prop.phone",
-            "note": "Inspect live diagnostics, logs, and technical clues for this mission.",
-            "device": {
-              "kind": "terminal",
-              "title": "SYS LOG · [Party 3–16] 3D Spaceship Sa",
-              "files": [
-                {
-                  "name": "mission.log",
-                  "body": "Objective: Among Us × Blood on the Clocktower: 6 asymmetric secret roles, reactor fix & emergency tribunal! | Key intel: Among Us × Blood on the Clocktower: 6 asymmetric secret roles, reactor fix & emergency tribunal!"
-                },
-                {
-                  "name": "hint.txt",
-                  "body": "Watch keywords: Among Us × Blood on the Clocktower: 6 asymmetric secret role"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-impostor-ejected",
@@ -2506,7 +2524,7 @@
     "number": 24,
     "category": "solo-micro",
     "difficulty": 2,
-    "minutes": 9,
+    "minutes": 4,
     "boxStyle": "viral-shorts",
     "actorKind": "blocky-3d",
     "challengeKind": "ask",
@@ -2656,7 +2674,7 @@
                     "say": "เฮ้ย! กระโดดข้ามตึกโดยหมูสามชั้นไม่ตกสักชิ้น?! โค้ชกรีฑาอยู่ไหน!",
                     "pose": "neutral"
                   },
-                  "next": "s3-landing"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -2667,7 +2685,7 @@
                     "say": "ข้ามไปได้เฉยเลย... เดี๋ยวเจอกันหน้าเสาธง!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s3-landing"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -2679,7 +2697,7 @@
                     "say": "โดดสั้นไปนิด คาอยู่บนถังเก็บน้ำแล้วจ้า ลงมาเซ็นใบเตือนเลย!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-landing"
+                  "next": "arc-1"
                 }
               }
             }
@@ -3150,7 +3168,7 @@
                     "say": "Cleared the whole gap without dropping one slice?! Call the track coach!",
                     "pose": "neutral"
                   },
-                  "next": "s3-landing"
+                  "next": "arc-1"
                 },
                 "win": {
                   "change": {
@@ -3161,7 +3179,7 @@
                     "say": "Made it across... see you at morning assembly!",
                     "pose": "facepalm-done"
                   },
-                  "next": "s3-landing"
+                  "next": "arc-1"
                 },
                 "lose": {
                   "change": {
@@ -3173,7 +3191,7 @@
                     "say": "Stranded on the water tank! Climb down and grab a pen!",
                     "pose": "roast-laugh"
                   },
-                  "next": "s3-landing"
+                  "next": "arc-1"
                 }
               }
             }
@@ -3632,6 +3650,25 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "case-dossier",
+                "name": "แฟ้มหลักฐานคดี",
+                "asset": "prop.phone",
+                "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+                "device": {
+                  "kind": "dossier",
+                  "title": "แฟ้มลับ · ห้องแล็บ 3D ไฟดับตอนเที่ยงคื",
+                  "pages": [
+                    {
+                      "heading": "สรุปผู้ต้องสงสัย",
+                      "body": "ผู้เกี่ยวข้องหลัก: ดร.นพดล (เสียงจากวิทยุ) — แรงบันดาลใจ Zero Escape 999: หมุนคลื่นวิทยุ 94.7 MHz หาเบาะแสแล้วถอดรหัส Digital Root เปิดประตู!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "dark": true,
@@ -3697,7 +3734,7 @@
                   "say": "คลิก!! ประตูนิรภัยปลดล็อกแล้ว! สมองไวระดับนักไขปริศนาตัวจริง!",
                   "pose": "neutral"
                 },
-                "next": "s3-exit"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -3709,7 +3746,7 @@
                   "say": "บี๊บ! รหัสผิด 3 ครั้ง ระบบสำรองเปิดไฟฉุกเฉินสีแดงทั้งห้อง!",
                   "pose": "shocked-rage"
                 },
-                "next": "s3-exit"
+                "next": "arc-1"
               }
             }
           },
@@ -4021,24 +4058,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "แฟ้มหลักฐานคดี",
-            "asset": "prop.phone",
-            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
-            "device": {
-              "kind": "dossier",
-              "title": "แฟ้มลับ · ห้องแล็บ 3D ไฟดับตอนเที่ยงคื",
-              "pages": [
-                {
-                  "heading": "สรุปผู้ต้องสงสัย",
-                  "body": "ผู้เกี่ยวข้องหลัก: ดร.นพดล (เสียงจากวิทยุ) — แรงบันดาลใจ Zero Escape 999: หมุนคลื่นวิทยุ 94.7 MHz หาเบาะแสแล้วถอดรหัส Digital Root เปิดประตู!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-999-escape",
@@ -4233,6 +4253,25 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "case-dossier",
+                "name": "Case Evidence Dossier",
+                "asset": "prop.phone",
+                "note": "Read witness notes and contradictions buried in this case.",
+                "device": {
+                  "kind": "dossier",
+                  "title": "DOSSIER · Midnight 3D Haunted Science",
+                  "pages": [
+                    {
+                      "heading": "Key Subject",
+                      "body": "Primary figure: Dr. Noppadol (Radio Voice) — Zero Escape 999-inspired: Tune the 94.7 MHz radio and crack the Digital Root lock!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "dark": true,
@@ -4298,7 +4337,7 @@
                   "say": "CLICK!! Vault bolts retracted! Brilliant deduction!",
                   "pose": "neutral"
                 },
-                "next": "s3-exit"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -4310,7 +4349,7 @@
                   "say": "BEEP! Three wrong tries—red emergency lights activated!",
                   "pose": "shocked-rage"
                 },
-                "next": "s3-exit"
+                "next": "arc-1"
               }
             }
           },
@@ -4622,24 +4661,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "Case Evidence Dossier",
-            "asset": "prop.phone",
-            "note": "Read witness notes and contradictions buried in this case.",
-            "device": {
-              "kind": "dossier",
-              "title": "DOSSIER · Midnight 3D Haunted Science",
-              "pages": [
-                {
-                  "heading": "Key Subject",
-                  "body": "Primary figure: Dr. Noppadol (Radio Voice) — Zero Escape 999-inspired: Tune the 94.7 MHz radio and crack the Digital Root lock!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-999-escape",
@@ -4872,6 +4894,48 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "story-phone",
+                "name": "มือถือประจำภารกิจ",
+                "asset": "prop.phone",
+                "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
+                "as": "phone",
+                "phone": {
+                  "owner": "ลิน (ผู้ถือนาฬิกาพก)",
+                  "chats": [
+                    {
+                      "with": "นายสถานีวิทยา",
+                      "messages": [
+                        {
+                          "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ชานชาลาเที่ยงคืน: 23:53 น. (เหลือ 7 นาที)\" — เช็กเบาะแสก่อนตอบนะ!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "จุดอ่อนของลิน (ผู้ถือนาฬิกาพก)คือ: หญิงสาวลึกลับที่ติดอยู่ในลูปเวลา 7 นาทีมาแล้ว 14 รอบและจำหน้าคุณได้ทุกครั้ง",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "ลิน (ผู้ถือนาฬิกาพก)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "บันทึกเตือนความจำ",
+                      "text": "เป้าหมายจริง: แรงบันดาลใจ Steins;Gate × Zero Escape: มือถือ D-Mail จากอนาคต + เดินอิสระ 3 จุด + 5 ฉากจบ!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -5003,7 +5067,7 @@
                   "say": "ไฟสัญญาณเปลี่ยนเป็นสีแดงแล้ว!! ขบวน 00:00 เบรกหยุดหน้าจุดรางเสียพอดีเป๊ะ!",
                   "pose": "neutral"
                 },
-                "next": "s4-climax"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -5014,7 +5078,7 @@
                   "say": "รหัสผิด!! ลูปกำลังจะรีเซ็ตกลับไป 23:53 น.!",
                   "pose": "shocked-rage"
                 },
-                "next": "s4-climax"
+                "next": "arc-1"
               }
             }
           },
@@ -5307,47 +5371,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "มือถือประจำภารกิจ",
-            "asset": "prop.phone",
-            "note": "เปิดดูแชตล่าสุด บันทึกช่วยจำ และสายที่ไม่ได้รับซึ่งซ่อนคำใบ้ในเหตุการณ์นี้",
-            "as": "phone",
-            "phone": {
-              "owner": "ลิน (ผู้ถือนาฬิกาพก)",
-              "chats": [
-                {
-                  "with": "นายสถานีวิทยา",
-                  "messages": [
-                    {
-                      "text": "อย่าเพิ่งเชื่อสิ่งที่เห็นใน \"ชานชาลาเที่ยงคืน: 23:53 น. (เหลือ 7 นาที)\" — เช็กเบาะแสก่อนตอบนะ!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "จุดอ่อนของลิน (ผู้ถือนาฬิกาพก)คือ: หญิงสาวลึกลับที่ติดอยู่ในลูปเวลา 7 นาทีมาแล้ว 14 รอบและจำหน้าคุณได้ทุกครั้ง",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "ลิน (ผู้ถือนาฬิกาพก)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "บันทึกเตือนความจำ",
-                  "text": "เป้าหมายจริง: แรงบันดาลใจ Steins;Gate × Zero Escape: มือถือ D-Mail จากอนาคต + เดินอิสระ 3 จุด + 5 ฉากจบ!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "map": [
           {
             "scene": "s1-platform"
@@ -5577,6 +5601,48 @@
                 "x": 44,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "story-phone",
+                "name": "Mission Phone",
+                "asset": "prop.phone",
+                "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
+                "as": "phone",
+                "phone": {
+                  "owner": "Lin (Watchkeeper)",
+                  "chats": [
+                    {
+                      "with": "Station Master Wittaya",
+                      "messages": [
+                        {
+                          "text": "Don't trust what you first see at \"Midnight Platform: 23:53 (7 Min Left)\" — check the clue first!",
+                          "at": "23:41"
+                        },
+                        {
+                          "text": "Key leverage on Lin (Watchkeeper): Trapped in the same 7-minute rainy loop for 14 runs—and she remembers you.",
+                          "at": "23:42"
+                        }
+                      ]
+                    }
+                  ],
+                  "photos": [],
+                  "calls": [
+                    {
+                      "with": "Lin (Watchkeeper)",
+                      "at": "23:39",
+                      "kind": "missed"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Field Note",
+                      "text": "Real objective: Steins;Gate × Zero Escape: Future D-Mail phone, 3-zone map, evidence & 5 endings!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -5708,7 +5774,7 @@
                   "say": "Signals flipped red!! Train 00:00 screeched to a halt meters from the broken switch!",
                   "pose": "neutral"
                 },
-                "next": "s4-climax"
+                "next": "arc-1"
               },
               "wrong": {
                 "change": {
@@ -5719,7 +5785,7 @@
                   "say": "Wrong code!! Reality is snapping back to 23:53!",
                   "pose": "shocked-rage"
                 },
-                "next": "s4-climax"
+                "next": "arc-1"
               }
             }
           },
@@ -6012,47 +6078,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "story-phone",
-            "name": "Mission Phone",
-            "asset": "prop.phone",
-            "note": "Check recent chats, secret notes, and missed calls hiding real clues for this scene.",
-            "as": "phone",
-            "phone": {
-              "owner": "Lin (Watchkeeper)",
-              "chats": [
-                {
-                  "with": "Station Master Wittaya",
-                  "messages": [
-                    {
-                      "text": "Don't trust what you first see at \"Midnight Platform: 23:53 (7 Min Left)\" — check the clue first!",
-                      "at": "23:41"
-                    },
-                    {
-                      "text": "Key leverage on Lin (Watchkeeper): Trapped in the same 7-minute rainy loop for 14 runs—and she remembers you.",
-                      "at": "23:42"
-                    }
-                  ]
-                }
-              ],
-              "photos": [],
-              "calls": [
-                {
-                  "with": "Lin (Watchkeeper)",
-                  "at": "23:39",
-                  "kind": "missed"
-                }
-              ],
-              "notes": [
-                {
-                  "title": "Field Note",
-                  "text": "Real objective: Steins;Gate × Zero Escape: Future D-Mail phone, 3-zone map, evidence & 5 endings!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "map": [
           {
             "scene": "s1-platform"
@@ -6312,6 +6338,25 @@
                 "x": 82,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "case-dossier",
+                "name": "แฟ้มหลักฐานคดี",
+                "asset": "prop.phone",
+                "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+                "device": {
+                  "kind": "dossier",
+                  "title": "แฟ้มลับ · ด่านตรวจคนเข้าเมืองเที่ยงคืน",
+                  "pages": [
+                    {
+                      "heading": "สรุปผู้ต้องสงสัย",
+                      "body": "ผู้เกี่ยวข้องหลัก: ผู้โดยสารคนที่ 9 (วิคเตอร์) — แรงบันดาลใจ Papers, Please × Return of the Obra Dinn: จับพิรุธเอกสารใต้แสงโคมไฟ!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -6419,14 +6464,14 @@
                     "conscience": 3,
                     "duty": 1
                   },
-                  "next": "s3-stamp"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
                     "duty": 2,
                     "conscience": -1
                   },
-                  "next": "s3-stamp"
+                  "next": "arc-1"
                 }
               }
             }
@@ -6751,24 +6796,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "แฟ้มหลักฐานคดี",
-            "asset": "prop.phone",
-            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
-            "device": {
-              "kind": "dossier",
-              "title": "แฟ้มลับ · ด่านตรวจคนเข้าเมืองเที่ยงคืน",
-              "pages": [
-                {
-                  "heading": "สรุปผู้ต้องสงสัย",
-                  "body": "ผู้เกี่ยวข้องหลัก: ผู้โดยสารคนที่ 9 (วิคเตอร์) — แรงบันดาลใจ Papers, Please × Return of the Obra Dinn: จับพิรุธเอกสารใต้แสงโคมไฟ!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-asylum-hero",
@@ -6985,6 +7013,25 @@
                 "x": 82,
                 "y": 74,
                 "size": 15
+              },
+              {
+                "id": "case-dossier",
+                "name": "Case Evidence Dossier",
+                "asset": "prop.phone",
+                "note": "Read witness notes and contradictions buried in this case.",
+                "device": {
+                  "kind": "dossier",
+                  "title": "DOSSIER · Midnight Border Stamp: Passe",
+                  "pages": [
+                    {
+                      "heading": "Key Subject",
+                      "body": "Primary figure: Passenger #9 (Viktor) — Papers, Please × Obra Dinn: Spot the forged seal under the desk lamp—then weigh duty vs. mercy."
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
               }
             ],
             "lines": [
@@ -7092,14 +7139,14 @@
                     "conscience": 3,
                     "duty": 1
                   },
-                  "next": "s3-stamp"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
                     "duty": 2,
                     "conscience": -1
                   },
-                  "next": "s3-stamp"
+                  "next": "arc-1"
                 }
               }
             }
@@ -7424,24 +7471,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "Case Evidence Dossier",
-            "asset": "prop.phone",
-            "note": "Read witness notes and contradictions buried in this case.",
-            "device": {
-              "kind": "dossier",
-              "title": "DOSSIER · Midnight Border Stamp: Passe",
-              "pages": [
-                {
-                  "heading": "Key Subject",
-                  "body": "Primary figure: Passenger #9 (Viktor) — Papers, Please × Obra Dinn: Spot the forged seal under the desk lamp—then weigh duty vs. mercy."
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "endings": [
           {
             "id": "e-asylum-hero",
@@ -7671,7 +7701,28 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "case-dossier",
+                "name": "แฟ้มหลักฐานคดี",
+                "asset": "prop.phone",
+                "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
+                "device": {
+                  "kind": "dossier",
+                  "title": "แฟ้มลับ · กระท่อมกลางหมอกกับคำโกหกเจ็ด",
+                  "pages": [
+                    {
+                      "heading": "สรุปผู้ต้องสงสัย",
+                      "body": "ผู้เกี่ยวข้องหลัก: หญิงสาวในกระท่อมหมอก — แรงบันดาลใจ Slay the Princess: เสียงผู้บรรยายสั่งให้จับเธอ... แต่ทุกความเชื่อของคุณกำลังเปลี่ยนตัวตนของเธอ!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-mirror",
@@ -7721,14 +7772,14 @@
                     "empathy": 4,
                     "doubt": -2
                   },
-                  "next": "s3-window"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
                     "doubt": 3,
                     "empathy": -1
                   },
-                  "next": "s3-window"
+                  "next": "arc-1"
                 }
               }
             }
@@ -8047,24 +8098,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "แฟ้มหลักฐานคดี",
-            "asset": "prop.phone",
-            "note": "เปิดอ่านบันทึกและจุดขัดแย้งที่ซ่อนอยู่ในคดีนี้",
-            "device": {
-              "kind": "dossier",
-              "title": "แฟ้มลับ · กระท่อมกลางหมอกกับคำโกหกเจ็ด",
-              "pages": [
-                {
-                  "heading": "สรุปผู้ต้องสงสัย",
-                  "body": "ผู้เกี่ยวข้องหลัก: หญิงสาวในกระท่อมหมอก — แรงบันดาลใจ Slay the Princess: เสียงผู้บรรยายสั่งให้จับเธอ... แต่ทุกความเชื่อของคุณกำลังเปลี่ยนตัวตนของเธอ!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "oldLies": [
           {
             "id": "first-truth",
@@ -8267,7 +8301,28 @@
                   "tone": "bold"
                 }
               ]
-            }
+            },
+            "things": [
+              {
+                "id": "case-dossier",
+                "name": "Case Evidence Dossier",
+                "asset": "prop.phone",
+                "note": "Read witness notes and contradictions buried in this case.",
+                "device": {
+                  "kind": "dossier",
+                  "title": "DOSSIER · The Mist Cabin of Seven Lies",
+                  "pages": [
+                    {
+                      "heading": "Key Subject",
+                      "body": "Primary figure: The Girl in the Mist — Slay the Princess-inspired: The Narrator commands you to bind her—yet your beliefs reshape who she is!"
+                    }
+                  ]
+                },
+                "x": 78,
+                "y": 72,
+                "size": 16
+              }
+            ]
           },
           {
             "id": "s2-mirror",
@@ -8317,14 +8372,14 @@
                     "empathy": 4,
                     "doubt": -2
                   },
-                  "next": "s3-window"
+                  "next": "arc-1"
                 },
                 "doubted": {
                   "change": {
                     "doubt": 3,
                     "empathy": -1
                   },
-                  "next": "s3-window"
+                  "next": "arc-1"
                 }
               }
             }
@@ -8643,24 +8698,7 @@
             }
           }
         ],
-        "items": [
-          {
-            "id": "case-dossier",
-            "name": "Case Evidence Dossier",
-            "asset": "prop.phone",
-            "note": "Read witness notes and contradictions buried in this case.",
-            "device": {
-              "kind": "dossier",
-              "title": "DOSSIER · The Mist Cabin of Seven Lies",
-              "pages": [
-                {
-                  "heading": "Key Subject",
-                  "body": "Primary figure: The Girl in the Mist — Slay the Princess-inspired: The Narrator commands you to bind her—yet your beliefs reshape who she is!"
-                }
-              ]
-            }
-          }
-        ],
+        "items": [],
         "oldLies": [
           {
             "id": "first-truth",
