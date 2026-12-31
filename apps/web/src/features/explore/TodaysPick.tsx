@@ -175,7 +175,11 @@ function HeroSlide({
             >
               <IconChevron size={15} direction="left" />
             </button>
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Spotlights">
+            <div
+              className="flex items-center gap-1.5"
+              role="tablist"
+              aria-label={t('pages.explore.spotlights', { defaultValue: 'Spotlights' })}
+            >
               {slideIds.map((slideId, idx) => (
                 <button
                   key={slideId}

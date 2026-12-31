@@ -45,15 +45,48 @@ import {
 } from './sagaApi.ts'
 import { sagaAudio } from './sagaAudio.ts'
 
-const SPEAKER_ACCENT: Record<string, { border: string; badge: string }> = {
-  selena: { border: 'border-logic', badge: 'border-logic/50 text-cream bg-logic/25' },
-  scarlet: { border: 'border-onair', badge: 'border-onair/50 text-cream bg-onair/25' },
-  vivienne: { border: 'border-drama', badge: 'border-drama/50 text-cream bg-drama/25' },
-  mirelle: { border: 'border-saved', badge: 'border-saved/50 text-cream bg-saved/25' },
-  caspian: { border: 'border-chaos', badge: 'border-chaos/50 text-cream bg-chaos/25' },
-  luna: { border: 'border-marquee', badge: 'border-marquee/50 text-marquee bg-marquee/15' },
-  kael: { border: 'border-marquee', badge: 'border-marquee/50 text-marquee bg-marquee/15' },
-  player: { border: 'border-marquee', badge: 'border-marquee/50 text-marquee bg-marquee/15' },
+const ACCENT_TONE_CLASS = {
+  marquee: {
+    border: 'border-marquee',
+    badge: 'border-marquee/50 text-marquee bg-marquee/15',
+    bar: 'bg-marquee',
+  },
+  onair: {
+    border: 'border-onair',
+    badge: 'border-onair/50 text-cream bg-onair/25',
+    bar: 'bg-onair',
+  },
+  logic: {
+    border: 'border-logic',
+    badge: 'border-logic/50 text-cream bg-logic/25',
+    bar: 'bg-logic',
+  },
+  drama: {
+    border: 'border-drama',
+    badge: 'border-drama/50 text-cream bg-drama/25',
+    bar: 'bg-drama',
+  },
+  saved: {
+    border: 'border-saved',
+    badge: 'border-saved/50 text-cream bg-saved/25',
+    bar: 'bg-saved',
+  },
+  chaos: {
+    border: 'border-chaos',
+    badge: 'border-chaos/50 text-cream bg-chaos/25',
+    bar: 'bg-chaos',
+  },
+} as const
+
+const FALLBACK_TONES = ['logic', 'onair', 'drama', 'saved', 'chaos', 'marquee'] as const
+
+function speakerAccentFor(speakerId: string, saga: PublicSagaSpec) {
+  if (!speakerId || speakerId === 'player') return ACCENT_TONE_CLASS.marquee
+  const cast = saga.castVoices[speakerId] ?? saga.castVoices[speakerId.toLowerCase()]
+  if (cast?.accentTone) return ACCENT_TONE_CLASS[cast.accentTone]
+  let hash = 0
+  for (let i = 0; i < speakerId.length; i += 1) hash = (hash * 31 + speakerId.charCodeAt(i)) >>> 0
+  return ACCENT_TONE_CLASS[FALLBACK_TONES[hash % FALLBACK_TONES.length] ?? 'marquee']
 }
 
 const FONT_SIZE_CLASS = {
@@ -842,13 +875,31 @@ export function SagaPlayStage({
               <span className="truncate font-display text-caption font-black text-cream sm:max-w-xs">
                 {keepThaiWords(title)}
               </span>
-              {session && (
-                <span className="font-mono text-micro text-marquee tabular-nums">
-                  {t('saga.rankLabel', { rank: session.rankLabel })} ·{' '}
-                  {t('saga.dayLabel', { day: session.dayNumber })} ·{' '}
-                  {formatClock(session.worldClockMin)}
-                </span>
-              )}
+              {session &&
+                (() => {
+                  const pres = saga.presentation
+                  const prog = pres?.progressionMode ?? 'none'
+                  const parts: string[] = []
+                  if (prog === 'rank') {
+                    parts.push(t('saga.rankLabel', { rank: session.rankLabel }))
+                  } else if (prog === 'countdown' && pres?.countdownStart) {
+                    const left = Math.max(1, pres.countdownStart - (session.dayNumber - 1))
+                    const lbl =
+                      locale === 'th'
+                        ? (pres.countdownLabelTh ?? pres.countdownLabelEn ?? '')
+                        : (pres.countdownLabelEn ?? pres.countdownLabelTh ?? '')
+                    parts.push(`${lbl} ${left}/${pres.countdownStart}`.trim())
+                  }
+                  parts.push(t('saga.dayLabel', { day: session.dayNumber }))
+                  if (pres?.showClock !== false) {
+                    parts.push(formatClock(session.worldClockMin))
+                  }
+                  return (
+                    <span className="font-mono text-micro text-marquee tabular-nums">
+                      {parts.join(' · ')}
+                    </span>
+                  )
+                })()}
             </div>
           </div>
 
@@ -917,7 +968,9 @@ export function SagaPlayStage({
           choices={choices}
           streaming={streaming}
           protagonistName={
-            session?.persona.name ?? saga.worldBible.personaConfig?.defaultName ?? 'Kael'
+            session?.persona.name ??
+            saga.worldBible.personaConfig?.defaultName ??
+            t('saga.defaultPersona')
           }
           onSelectChoice={(ch) =>
             void runTurn({ kind: 'choice', choiceId: ch.id, label: ch.label })
@@ -974,13 +1027,10 @@ export function SagaPlayStage({
                   {currentFrame?.beat.kind === 'dialogue' ? (
                     (() => {
                       const speakerKey = (currentFrame.beat.speaker ?? '').toLowerCase()
-                      const accent = SPEAKER_ACCENT[speakerKey] ?? {
-                        border: 'border-marquee',
-                        badge: 'border-marquee/50 text-marquee bg-ink/85',
-                      }
+                      const accent = speakerAccentFor(speakerKey, saga)
                       const speakerLabel =
                         currentFrame.beat.speaker === 'player'
-                          ? (session?.persona.name ?? 'Kael')
+                          ? (session?.persona.name ?? t('saga.defaultPersona'))
                           : (currentFrame.beat.speakerName ?? currentFrame.beat.speaker)
                       return (
                         <motion.div
@@ -1238,48 +1288,85 @@ export function SagaPlayStage({
                 >
                   {t('saga.persona')}
                   <span className="mt-0.5 block truncate text-micro text-cream-dim">
-                    {session?.persona.name ?? saga.worldBible.personaConfig?.defaultName ?? 'Kael'}
+                    {session?.persona.name ??
+                      saga.worldBible.personaConfig?.defaultName ??
+                      t('saga.defaultPersona')}
                   </span>
                 </button>
               </div>
 
-              {/* Character Bond / Romance Affinity Section */}
-              {Object.keys(saga.castVoices).length > 0 && (
-                <section className="flex flex-col gap-2 rounded-xl border border-drama/30 bg-ink/70 p-3.5">
-                  <span className="font-display text-caption font-black text-cream">
-                    {t('saga.characterBonds')}
-                  </span>
+              {/* Story-specific HUD Meters */}
+              {saga.presentation?.hudMeters && saga.presentation.hudMeters.length > 0 && (
+                <section className="flex flex-col gap-2 rounded-xl border border-marquee/25 bg-ink/70 p-3.5">
                   <div className="flex flex-col gap-2">
-                    {Object.values(saga.castVoices)
-                      .slice(0, 6)
-                      .map((cast) => {
-                        const score = Math.max(0, Math.min(100, session?.affinities[cast.id] ?? 0))
-                        const tier = affinityTierFor(score)
-                        return (
-                          <div key={cast.id} className="flex flex-col gap-1">
-                            <div className="flex items-center justify-between gap-2 text-micro">
-                              <span className="truncate font-display font-bold text-cream">
-                                {cast.name}
-                              </span>
-                              <span className="shrink-0 font-mono text-drama tabular-nums">
-                                {t(`saga.affinityTiers.${tier.id}`, {
-                                  defaultValue: locale === 'th' ? tier.labelTh : tier.labelEn,
-                                })}{' '}
-                                · {score}
-                              </span>
-                            </div>
-                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-cream/10">
-                              <div
-                                className="h-full rounded-full bg-gradient-to-r from-drama to-marquee transition-[width] duration-500"
-                                style={{ width: `${Math.max(4, score)}%` }}
-                              />
-                            </div>
+                    {saga.presentation.hudMeters.map((m) => {
+                      const pct = Math.max(4, Math.min(100, Math.round((m.value / m.max) * 100)))
+                      const tone = ACCENT_TONE_CLASS[m.tone]
+                      return (
+                        <div key={m.id} className="flex flex-col gap-1">
+                          <div className="flex items-center justify-between gap-2 text-micro">
+                            <span className="font-display font-bold text-cream">
+                              {locale === 'th' ? m.labelTh : m.labelEn}
+                            </span>
+                            <span className="font-mono text-cream-dim tabular-nums">
+                              {m.value}/{m.max}
+                              {m.unit ? ` ${m.unit}` : ''}
+                            </span>
                           </div>
-                        )
-                      })}
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-cream/10">
+                            <div
+                              className={`h-full rounded-full transition-[width] duration-500 ${tone.bar}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      )
+                    })}
                   </div>
                 </section>
               )}
+
+              {/* Character Bond / Romance Affinity Section */}
+              {saga.presentation?.relationshipMode !== 'none' &&
+                Object.keys(saga.castVoices).length > 0 && (
+                  <section className="flex flex-col gap-2 rounded-xl border border-drama/30 bg-ink/70 p-3.5">
+                    <span className="font-display text-caption font-black text-cream">
+                      {t('saga.characterBonds')}
+                    </span>
+                    <div className="flex flex-col gap-2">
+                      {Object.values(saga.castVoices)
+                        .slice(0, 6)
+                        .map((cast) => {
+                          const score = Math.max(
+                            0,
+                            Math.min(100, session?.affinities[cast.id] ?? 0),
+                          )
+                          const tier = affinityTierFor(score)
+                          return (
+                            <div key={cast.id} className="flex flex-col gap-1">
+                              <div className="flex items-center justify-between gap-2 text-micro">
+                                <span className="truncate font-display font-bold text-cream">
+                                  {cast.name}
+                                </span>
+                                <span className="shrink-0 font-mono text-drama tabular-nums">
+                                  {t(`saga.affinityTiers.${tier.id}`, {
+                                    defaultValue: locale === 'th' ? tier.labelTh : tier.labelEn,
+                                  })}{' '}
+                                  · {score}
+                                </span>
+                              </div>
+                              <div className="h-1.5 w-full overflow-hidden rounded-full bg-cream/10">
+                                <div
+                                  className="h-full rounded-full bg-gradient-to-r from-drama to-marquee transition-[width] duration-500"
+                                  style={{ width: `${Math.max(4, score)}%` }}
+                                />
+                              </div>
+                            </div>
+                          )
+                        })}
+                    </div>
+                  </section>
+                )}
 
               {/* Neural Voice Acting Section (Speed + Style) */}
               <section className="flex flex-col gap-3 rounded-xl border border-cream/10 bg-ink/70 p-3.5">

@@ -780,6 +780,8 @@
       "flutter": "Berdebar",
       "close": "Ikatan Spesial",
       "devoted": "Setia Sepenuh Hati"
-    }
+    },
+    "defaultPersona": "Kamu",
+    "openingLangFallback": "Intro pembuka berbahasa Thailand · AI Director akan membalas dalam bahasamu setelah pilihan pertama"
   }
 }

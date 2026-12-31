@@ -570,6 +570,24 @@ export const NEON_BANGKOK_SAGA = buildFlagshipSaga({
   coverKicker: 'NEON BANGKOK 2099',
   coverSubtitle: 'หัวใจเดียวในเมืองที่ทุกอย่างถูกแฮ็กได้',
   coverBadge: 'ไซเบอร์ 52 เหตุการณ์',
+  presentation: {
+    template: 'dossier',
+    progressionMode: 'meters',
+    relationshipMode: 'trust',
+    showClock: true,
+    showInputBar: true,
+    hudMeters: [
+      {
+        id: 'humanity',
+        labelTh: 'ความเป็นมนุษย์',
+        labelEn: 'Humanity',
+        value: 62,
+        max: 100,
+        tone: 'logic',
+      },
+      { id: 'trace', labelTh: 'หมายจับ', labelEn: 'Wanted', value: 28, max: 100, tone: 'onair' },
+    ],
+  },
   premise:
     'ปี 2099 กรุงเทพฯ ถูกปกคลุมด้วยฝนกรดและป้ายโฮโลแกรมยักษ์ของเมกะคอร์ป คุณได้ครอบครองชิปความทรงจำต้องห้ามและดึงดูดสายตาของโนวาไซบอร์กนักฆ่าที่เริ่มมีหัวใจ ผู้กองครามตำรวจไซเบอร์ที่แอบปล่อยคุณหนี ดีเจวีคลื่นเถื่อน และซีโร่อดีตคู่หูที่ความทรงจำหายครึ่งหนึ่ง',
   rules: ['เน้นบรรยากาศฝนกรด แสงนีออนฟ้าชมพู เสียงสังเคราะห์ และอารมณ์ความเปราะบางของมนุษย์ vs โครม'],

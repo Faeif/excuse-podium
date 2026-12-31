@@ -32,6 +32,7 @@ fi
 run() { local name=$1; shift; ( "$@" >"$logs/$name.log" 2>&1; echo $? >"$logs/$name.rc" ) & }
 run biome       pnpm -s lint
 run no-hardcode pnpm -s lint:no-hardcode
+run i18n-audit  node --experimental-strip-types packages/i18n/scripts/audit-i18n.ts
 run typecheck   pnpm -s typecheck
 run test        pnpm -s test
 run lockfile    pnpm install --frozen-lockfile --prefer-offline --ignore-scripts --lockfile-only

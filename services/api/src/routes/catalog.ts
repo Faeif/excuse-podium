@@ -227,7 +227,7 @@ export function registerCatalogRoutes<E extends { Variables: { requestId: string
         item.romanceSubGenre ?? item.tags?.[0] ?? (item.seasonId ? String(item.seasonId) : null)
       return {
         slug: item.id,
-        originLocale: isFlagship && item.id !== 'saga-01-astra-academy' ? 'th' : 'th',
+        originLocale: 'th',
         originCountry: 'TH',
         culturalScope: isFlagship ? 'universal' : 'regional',
         genre,

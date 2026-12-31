@@ -2,7 +2,7 @@ import type { SoloTurnResponse, SoloWatchHeckle, SoloWatchSyncRequest } from '@e
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Redirect, useParams } from 'wouter'
+import { Link, Redirect, useParams, useSearchParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
@@ -38,37 +38,55 @@ import { Button, buttonClass, Pill, StageFrame } from '../ui/index.ts'
 
 export function SoloPlayPage() {
   const { id } = useParams<{ id: string }>()
+  const [params] = useSearchParams()
   const { i18n } = useTranslation()
   const { catalog } = useCatalog()
   const [sagaState, setSagaState] = useState<
     { status: 'checking' } | { status: 'saga'; saga: PublicSagaSpec } | { status: 'classic' }
   >({ status: 'checking' })
 
-  const locale = i18n.language.startsWith('th') ? 'th' : 'en'
+  const locale = i18n.language || 'th'
+  const forceSagaMode = params.get('mode') === 'saga'
+  const isFlagshipSaga = id.startsWith('saga-')
 
   useEffect(() => {
     let active = true
+    const catalogItem = catalog?.items.find((it) => it.id === id)
+    const isNativeClassic = id.startsWith('uw-') || id.startsWith('ep') || /^s\d{2}-/.test(id)
+    // Preserve native SoloPlayer renderers (stickman-2d, blocky-3d, pixel-2d, classic interactive tools)
+    // for Unchained Worlds and Classic Episodes unless the player explicitly opts into ?mode=saga.
+    const shouldCheckSaga = forceSagaMode || isFlagshipSaga || (!isNativeClassic && !catalogItem)
+    if (!shouldCheckSaga) {
+      setSagaState({ status: 'classic' })
+      return
+    }
     setSagaState({ status: 'checking' })
     fetchSagaSpec(id, locale)
       .then((res) => {
         if (!active) return
-        if (res?.saga) setSagaState({ status: 'saga', saga: res.saga })
-        else setSagaState({ status: 'classic' })
+        if (res?.saga && (forceSagaMode || isFlagshipSaga || res.storyKind === 'story')) {
+          setSagaState({ status: 'saga', saga: res.saga })
+        } else {
+          setSagaState({ status: 'classic' })
+        }
       })
       .catch(() => active && setSagaState({ status: 'classic' }))
     return () => {
       active = false
     }
-  }, [id, locale])
+  }, [id, locale, forceSagaMode, isFlagshipSaga, catalog])
 
   if (sagaState.status === 'checking') {
     return <Curtain label="" isOpen={false} />
   }
   if (sagaState.status === 'saga') {
     const item = catalog?.items.find((it) => it.id === id)
-    const title = item
-      ? pickLocale(i18n.language, item.titleTh, item.titleEn)
-      : (sagaState.saga.eventGraph.nodes[0]?.title ?? id)
+    const locEntry = item?.localized?.[i18n.language]
+    const title =
+      locEntry?.title ??
+      (item
+        ? pickLocale(i18n.language, item.titleTh, item.titleEn)
+        : (sagaState.saga.eventGraph.nodes[0]?.title ?? id))
     return (
       <SagaPlayStage
         key={id}

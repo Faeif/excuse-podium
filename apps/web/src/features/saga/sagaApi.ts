@@ -2,10 +2,12 @@ import type {
   CreateFrameClipRequest,
   FrameClipItem,
   ResolvedSagaFrame,
+  SagaAccentTone,
   SagaChoice,
   SagaCoverTypography,
   SagaEventCg,
   SagaEventEdge,
+  SagaPresentation,
   SagaRomanceSubGenre,
   SagaSessionState,
   SagaTtsStyle,
@@ -65,6 +67,7 @@ export interface PublicSagaCast {
   archetype: string
   expressionAssets: Record<string, string>
   blinkAssetId?: string
+  accentTone?: SagaAccentTone
 }
 
 export interface PublicSagaSpec {
@@ -80,6 +83,7 @@ export interface PublicSagaSpec {
   }
   eventCgs: SagaEventCg[]
   coverTypography?: SagaCoverTypography
+  presentation?: SagaPresentation
   romanceSubGenre?: SagaRomanceSubGenre
   sourceFormat?: StoryFormat
   totalMediaCount: number
@@ -88,6 +92,15 @@ export interface PublicSagaSpec {
 export interface SagaSpecResponse {
   storyId: string
   storyKind: 'catalog' | 'story'
+  languageSupport?: {
+    level: string
+    fallbackLocale?: string
+  }
+  translation?: {
+    locale: string
+    title?: string
+    tagline?: string
+  }
   saga: PublicSagaSpec
 }
 
@@ -100,7 +113,7 @@ export interface SagaSessionResponse {
 
 export async function fetchSagaSpec(
   storyId: string,
-  locale: 'th' | 'en' = 'th',
+  locale = 'th',
 ): Promise<SagaSpecResponse | null> {
   const res = await fetch(
     `/api/solo/${encodeURIComponent(storyId)}/saga-spec?locale=${encodeURIComponent(locale)}`,

@@ -776,6 +776,8 @@
       "flutter": "Rung động",
       "close": "Gắn kết đặc biệt",
       "devoted": "Gắn bó sâu sắc"
-    }
+    },
+    "defaultPersona": "Bạn",
+    "openingLangFallback": "Đoạn mở đầu bằng tiếng Thái · AI Director sẽ trả lời bằng ngôn ngữ của bạn sau lựa chọn đầu tiên"
   }
 }

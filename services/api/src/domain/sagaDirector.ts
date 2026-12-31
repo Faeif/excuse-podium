@@ -646,7 +646,11 @@ export function assembleSagaPrompt(params: {
     `Allowed Event CGs (ONLY use IDs from this list):\n${cgList}`,
     `Valid Next Candidate Nodes:\n${candidateList}`,
     `=== PLAYER STATE & MEMORY ===`,
-    `Protagonist Persona: ${session.persona.name}${session.persona.role ? ` (${session.persona.role})` : ''} | Rank: ${session.rankLabel} (${session.exp} EXP)`,
+    `Protagonist Persona: ${session.persona.name}${session.persona.role ? ` (${session.persona.role})` : ''}${
+      spec.presentation?.progressionMode === 'rank'
+        ? ` | Rank: ${session.rankLabel} (${session.exp} EXP)`
+        : ''
+    }`,
     `Unlocked Events (${session.unlockedNodes.length}/${spec.eventGraph.nodes.length}): ${session.unlockedNodes.slice(-8).join(' -> ')}`,
     `Character Bonds (reflect tone naturally — guarded at 0-19, curious at 20-39, fluttering at 40-64, special bond at 65-84, deeply devoted at 85+):\n${bondLines}`,
     session.storyRecap && session.storyRecap.length > 0
@@ -710,7 +714,7 @@ export function buildFallbackDirectedTurn(params: {
   const second = secondId && secondId !== leadId ? spec.castVoices[secondId] : undefined
   const cgId = currentNode.allowedCgIds[0]
   const cg = cgId ? spec.eventCgs.find((c) => c.id === cgId) : undefined
-  const personaName = session.persona.name || (isTh ? 'คาเอล' : 'Kael')
+  const personaName = session.persona.name || (isTh ? 'คุณ' : 'You')
 
   const beats: MicroBeat[] = [
     {
@@ -731,8 +735,8 @@ export function buildFallbackDirectedTurn(params: {
           ? `“${actionText.slice(0, 90)}” — ไม่มีทางถอยหลังแล้วจากจุดนี้`
           : `"${actionText.slice(0, 90)}" — There is no backing down from here.`
         : isTh
-          ? 'ไม่มีมานาแม้แต่หยดเดียว… แต่คมดาบไม่เคยโกหก'
-          : 'Not a drop of mana... yet steel never lies.',
+          ? 'บรรยากาศรอบตัวเริ่มตึงเครียดขึ้น… ทุกการตัดสินใจต่อจากนี้จะเปลี่ยนผลลัพธ์ทั้งหมด'
+          : 'The air around you grows tense... every choice from here changes the outcome.',
     },
   ]
 

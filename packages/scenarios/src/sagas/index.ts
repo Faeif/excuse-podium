@@ -72,5 +72,8 @@ export function listCatalogSagaSummaries(): CatalogSummaryItem[] {
 }
 
 export function getCatalogSagaPublicEpisode(id: string): PublicCatalogEpisode | null {
-  return CATALOG_SAGAS.get(id)?.episode ?? null
+  const entry = CATALOG_SAGAS.get(id)
+  if (!entry) return null
+  const localized = SAGA_I18N[id]
+  return localized ? { ...entry.episode, localized } : entry.episode
 }

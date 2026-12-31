@@ -17,11 +17,14 @@ export function RoutePickerOverlay({
   routes: readonly PublicSagaOpeningRoute[]
   onPickRoute: (route: PublicSagaOpeningRoute) => void
 }) {
-  const { t } = useTranslation('solo')
+  const { t, i18n } = useTranslation('solo')
   const [selectedIdx, setSelectedIdx] = useState(0)
   const [entering, setEntering] = useState(false)
   const active = routes[selectedIdx] ?? routes[0]
   if (!active) return null
+  const hasThaiOpening =
+    !i18n.language.startsWith('th') &&
+    routes.some((r) => /[\u0E00-\u0E7F]/.test(r.title + r.subtitle))
 
   const coverOf = (route: PublicSagaOpeningRoute) =>
     route.coverUrl ??
@@ -62,6 +65,14 @@ export function RoutePickerOverlay({
         <p className="max-w-xl text-small text-cream-dim">
           {keepThaiWords(title)} · {t('saga.routePickerSubtitle')}
         </p>
+        {hasThaiOpening && (
+          <p className="mt-1 rounded-pill border border-logic/45 bg-logic/15 px-3 py-1 text-caption font-bold text-cream backdrop-blur-md">
+            {t('saga.openingLangFallback', {
+              defaultValue:
+                'Opening intro is in Thai · AI Director replies in your language after your first choice',
+            })}
+          </p>
+        )}
       </header>
 
       {/* Horizontal Portrait Route Carousel */}

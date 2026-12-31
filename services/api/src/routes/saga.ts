@@ -133,6 +133,7 @@ function toPublicSagaSpec(spec: SagaSpec) {
           archetype: c.archetype,
           expressionAssets: c.expressionAssets,
           blinkAssetId: c.blinkAssetId,
+          accentTone: c.accentTone,
         },
       ]),
     ),
@@ -155,6 +156,7 @@ function toPublicSagaSpec(spec: SagaSpec) {
     },
     eventCgs: spec.eventCgs,
     coverTypography: spec.coverTypography,
+    presentation: spec.presentation,
     romanceSubGenre: spec.romanceSubGenre,
     sourceFormat: spec.sourceFormat,
     totalMediaCount:
@@ -165,17 +167,6 @@ function toPublicSagaSpec(spec: SagaSpec) {
       ) +
       new Set(spec.eventGraph.nodes.map((n) => n.defaultBackdrop)).size,
   }
-}
-
-const SAGA_VOICE_BY_SPEAKER: Record<string, { voice: string; speed: number }> = {
-  selena: { voice: 'Reyna', speed: 0.98 },
-  scarlet: { voice: 'Aoi', speed: 1.05 },
-  vivienne: { voice: 'Margo', speed: 0.96 },
-  mirelle: { voice: 'Nina', speed: 1.0 },
-  luna: { voice: 'Rina', speed: 1.08 },
-  kael: { voice: 'Shane', speed: 1.0 },
-  caspian: { voice: 'Hyunwoo', speed: 0.98 },
-  player: { voice: 'Shane', speed: 1.0 },
 }
 
 const SAGA_TTS_EXPR_TAG: Record<string, string> = {
@@ -201,9 +192,10 @@ function pickSagaVoice(
   contentLocale = 'th',
 ): { voice: string; speed: number } {
   if (!speaker) return { voice: 'Reyna', speed: 1.0 }
-  const direct = SAGA_VOICE_BY_SPEAKER[speaker.toLowerCase()]
-  if (direct) return direct
-  const cast = spec.castVoices[speaker]
+  const cast = spec.castVoices[speaker] ?? spec.castVoices[speaker.toLowerCase()]
+  if (cast?.voiceId) {
+    return { voice: cast.voiceId, speed: cast.voiceSpeed ?? 1.0 }
+  }
   const raw = `${speaker} ${cast?.title ?? ''} ${cast?.archetype ?? ''}`.toLowerCase()
   const isMale = /(ชาย|เจ้าชาย|องค์ชาย|อาจารย์ชาย|พระเอก|prince|king|boy|man|knight)/.test(raw)
   if (contentLocale === 'ko') return { voice: isMale ? 'Hyunwoo' : 'Rina', speed: 1.0 }
@@ -355,7 +347,8 @@ export function registerSagaRoutes(
           ? found.spec.eventGraph.nodes.find((n) => n.id === startAction.startNodeId)?.id
           : undefined) ?? found.spec.eventGraph.startNodeId
       const persona = startAction?.persona || {
-        name: found.spec.worldBible.personaConfig?.defaultName ?? 'Kael',
+        name:
+          found.spec.worldBible.personaConfig?.defaultName ?? (req.locale === 'th' ? 'คุณ' : 'You'),
         role: found.spec.worldBible.personaConfig?.defaultRole,
         portrait: found.spec.worldBible.personaConfig?.defaultPortrait,
       }

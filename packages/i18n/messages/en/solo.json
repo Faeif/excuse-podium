@@ -772,6 +772,8 @@
       "flutter": "Fluttering",
       "close": "Special Bond",
       "devoted": "Devoted"
-    }
+    },
+    "defaultPersona": "You",
+    "openingLangFallback": "Opening intro is in Thai · AI Director replies in your language after your first choice"
   }
 }

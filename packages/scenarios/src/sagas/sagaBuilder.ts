@@ -9,6 +9,7 @@ import {
   type SagaEventNode,
   type SagaLoreEntry,
   type SagaOpeningRoute,
+  type SagaPresentation,
   type SagaRomanceSubGenre,
   type SagaSlashCommand,
   SagaSpec,
@@ -84,6 +85,7 @@ export interface FlagshipSagaDefinition {
   coverKicker: string
   coverSubtitle: string
   coverBadge: string
+  presentation?: SagaPresentation
   premise: string
   rules: string[]
   toneTags: string[]
@@ -224,6 +226,7 @@ export function buildFlagshipSaga(def: FlagshipSagaDefinition): RegisteredCatalo
       subtitle: def.coverSubtitle,
       badge: def.coverBadge,
     },
+    ...(def.presentation ? { presentation: def.presentation } : {}),
     romanceSubGenre: def.romanceSubGenre,
     sourceFormat: 'anime-vn',
   })
