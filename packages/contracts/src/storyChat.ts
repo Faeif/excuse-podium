@@ -173,6 +173,16 @@ export const StoryChatEvent = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('next'), ideas: NextIdeas }).strict(),
   /** It had this drawn, and it is in the creator's library now. */
   z.object({ kind: z.literal('picture'), picture: DrawnPicture }).strict(),
+  /** AI audited the story and is presenting a 1-click Publish Confirmation Card (never auto-publishes without user click). */
+  z
+    .object({
+      kind: z.literal('publish_card'),
+      score: z.number().int().min(0).max(100),
+      tier: z.enum(['unlisted', 'explore', 'featured']),
+      aiAuditPassed: z.boolean(),
+      missingPolish: z.array(z.string()),
+    })
+    .strict(),
   z
     .object({
       kind: z.literal('end'),

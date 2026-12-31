@@ -50,6 +50,7 @@ import { resolveTraceContext } from './lib/trace.ts'
 import { type AccountRouteDeps, registerAccountRoutes } from './routes/account.ts'
 import { registerAgeRoutes } from './routes/age.ts'
 import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
+import { registerBuildJobRoutes } from './routes/buildJobs.ts'
 import { registerCardRoutes } from './routes/cards.ts'
 import { registerCatalogRoutes } from './routes/catalog.ts'
 import { registerCommentRoutes } from './routes/comments.ts'
@@ -563,6 +564,16 @@ export function createApp(deps: AppDeps) {
       concurrencyLocks,
       rateLimiter,
       workshop,
+    })
+    registerBuildJobRoutes(app, {
+      env: deps.env,
+      pool: deps.pool,
+      files,
+      walletStore: deps.billing?.walletStore,
+      workshop,
+      getAuthUserId: getUserId,
+      rateLimiter,
+      fetchFn: deps.fetchFn,
     })
     if (deps.connector && deps.pool && getUserId && deps.billing?.walletStore) {
       registerConnectorRoutes(app, {

@@ -2,10 +2,13 @@ import {
   auditSagaGraph,
   CONTENT_LOCALES,
   type CreatedStory,
+  DisplayViewMode,
+  evaluateProductionQuality,
   findStoryProblems,
   Locale,
   playTest,
   SkillId,
+  StylePresetId,
 } from '@ep/contracts'
 import { type BlankCopy, blankStory, nextPartOf } from '@ep/contracts/story-edit'
 import {
@@ -17,6 +20,7 @@ import {
 import type { Skill } from '@ep/scenarios'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
+import { searchAssetCatalog } from './assetCatalog.ts'
 import { codeError, rigCodeError, widgetCodeError } from './effectCode.ts'
 import { MAKING_TOOLS, type MakingToolName, type Workshop } from './making.ts'
 import { type PictureShelf, thingJob } from './pictureLibrary.ts'
@@ -132,6 +136,54 @@ function addReadingTools(server: McpServer, { desk, skills }: ConnectorOptions) 
       annotations: READS,
     },
     async ({ of }) => say((await desk.shelf())[of]),
+  )
+  server.registerTool(
+    'search_assets',
+    {
+      description:
+        'Search 535+ free built-in backdrops, characters, props, BGM, SFX, and 3D stage presets by bucket, style, mood, timeOfDay, or keyword (0 coins).',
+      inputSchema: z.object({
+        bucket: z
+          .enum([
+            'character',
+            'backdrop',
+            'situation_cg',
+            'prop',
+            'cover',
+            'bgm',
+            'sfx',
+            'stage_3d',
+          ])
+          .optional(),
+        style: z.string().max(32).optional(),
+        mood: z.string().max(32).optional(),
+        timeOfDay: z.string().max(24).optional(),
+        query: z.string().max(80).optional(),
+        limit: z.number().int().min(1).max(50).default(20),
+      }),
+      annotations: READS,
+    },
+    async (query) => say({ items: searchAssetCatalog(query) }),
+  )
+  server.registerTool(
+    'prepare_publish_story',
+    {
+      description:
+        'Audit a story for production quality (0-100 score, graph reachability, visual/audio/safety checks) and return a direct Studio Publish link so the creator can confirm publishing in 1 click.',
+      inputSchema: z.object({ story_id: storyId }),
+      annotations: READS,
+    },
+    async ({ story_id }) => {
+      const story = await desk.open(story_id)
+      if (!story) return refuse(NOT_FOUND)
+      const report = evaluateProductionQuality(story)
+      return say({
+        story_id,
+        publish_link: `${desk.linkTo(story_id)}?publish=1`,
+        report,
+        note: 'Share publish_link with the creator so they can review the score and confirm publish in 1 click.',
+      })
+    },
   )
   server.registerTool(
     'read_skill',
@@ -495,6 +547,64 @@ function addMakingTools(
   )
 }
 
+function addBlueprintTool(server: McpServer, { desk, blank }: ConnectorOptions) {
+  server.registerTool(
+    'create_from_blueprint',
+    {
+      description:
+        'Create a new multi-format story preconfigured with Style Bible, Display Mode (drama|novel|chat-rp|game-stage), HUD preset, and matched free starter backdrop/cast in 1 call.',
+      inputSchema: z.object({
+        locale: Locale.default('th'),
+        title: z.string().min(1).max(78),
+        tagline: z.string().min(1).max(138),
+        view_mode: DisplayViewMode.default('drama'),
+        style_preset: StylePresetId.default('webtoon-sharp'),
+        is_soul_only: z.boolean().default(false),
+      }),
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    async ({ locale, title, tagline, view_mode, style_preset, is_soul_only }) => {
+      const base = blankStory(locale, blank[locale])
+      const bg = searchAssetCatalog({ bucket: 'backdrop', limit: 1 })[0]
+      const draft: CreatedStory = {
+        ...base,
+        title,
+        tagline,
+        format: is_soul_only ? 'chat-rp' : view_mode === 'novel' ? 'webtoon' : 'anime-vn',
+        styleBible: { preset: style_preset, referenceAssetIds: [] },
+        presentation: {
+          viewMode: is_soul_only ? 'chat-rp' : view_mode,
+          castLayout: 'group',
+          hudPreset: is_soul_only ? 'clean' : 'romance',
+          showStatusToast: !is_soul_only,
+          reduceProtagonistSpeech: true,
+          enableDice: false,
+          protagonistMode: 'custom',
+          storyAiTier: 'balanced',
+          voiceLanguage: locale,
+          ...(is_soul_only ? { isSoulOnly: true } : {}),
+        },
+        ...(bg
+          ? {
+              mediaAssets: [
+                {
+                  id: 'bg-start',
+                  name: bg.labelTh || bg.labelEn,
+                  bucket: 'backdrop',
+                  assetId: bg.id,
+                  ...(bg.pairedBgmId ? { bgmAssetId: bg.pairedBgmId } : {}),
+                  aiVisible: true,
+                },
+              ],
+            }
+          : {}),
+      }
+      const id = await desk.add(draft)
+      return say({ id, link: desk.linkTo(id), style_preset, view_mode, is_soul_only })
+    },
+  )
+}
+
 /** What an AI app sees. It gets the same story tools as our own chat, one story at a time. */
 export function connectorServer(options: ConnectorOptions): McpServer {
   const server = new McpServer(
@@ -506,6 +616,7 @@ export function connectorServer(options: ConnectorOptions): McpServer {
     addWritingTools(server, options)
     addManyChanges(server, options)
     addTranslationTool(server, options)
+    addBlueprintTool(server, options)
   }
   if (options.canEdit && options.workshop) {
     addMakingTools(server, options.workshop, options.idempotencyStore, options.idempotencyUser)

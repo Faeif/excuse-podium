@@ -4,6 +4,7 @@ import {
   type ChatQuestion,
   ChatQuestions,
   type CreatedStory,
+  evaluateProductionQuality,
   findStoryProblems,
   NextIdeas,
   playTest,
@@ -12,6 +13,7 @@ import {
 } from '@ep/contracts'
 import type { Skill } from '@ep/scenarios'
 import { z } from 'zod'
+import { searchAssetCatalog } from './assetCatalog.ts'
 
 /** What the AI can do besides changing the story. */
 const TALK_TOOLS = {
@@ -37,6 +39,36 @@ const TALK_TOOLS = {
   audit_saga_graph: {
     description:
       'Audit the Saga Event-Graph DAG for unreachable nodes, dead ends, missing start node, invalid turn bounds, or unknown CG/cast references.',
+    input: z.object({}).strict(),
+  },
+  search_assets: {
+    description:
+      'Search 535+ free built-in backdrops, characters, props, BGM, SFX, and 3D stage presets by bucket, style, mood, timeOfDay, or keyword (0 coins). Always prefer this before drawing new generic scenes.',
+    input: z
+      .object({
+        bucket: z
+          .enum([
+            'character',
+            'backdrop',
+            'situation_cg',
+            'prop',
+            'cover',
+            'bgm',
+            'sfx',
+            'stage_3d',
+          ])
+          .optional(),
+        style: z.string().max(32).optional(),
+        mood: z.string().max(32).optional(),
+        timeOfDay: z.string().max(24).optional(),
+        query: z.string().max(80).optional(),
+        limit: z.number().int().min(1).max(40).default(15),
+      })
+      .strict(),
+  },
+  prepare_publish_story: {
+    description:
+      'Run the full Production Quality Audit (0-100 score, graph reachability, visual/audio/safety readiness) and show a 1-click Publish Confirmation Card in chat so the creator can confirm publishing and immediately launch into their playable world. Call this when the creator asks to publish or when the story is ready.',
     input: z.object({}).strict(),
   },
   suggest_next: {
@@ -116,6 +148,33 @@ const runners: {
       ? JSON.stringify(auditSagaGraph(story.saga))
       : 'no SagaSpec yet; call set_world_bible and upsert_event_node first',
   }),
+  search_assets: (query) => {
+    const hits = searchAssetCatalog(query).map((a) => ({
+      id: a.id,
+      bucket: a.bucket,
+      style: a.style,
+      mood: a.mood,
+      time: a.timeOfDay,
+      label: a.labelEn,
+      ...(a.pairedBgmId ? { bgm: a.pairedBgmId } : {}),
+      ...(a.poses ? { poses: Object.keys(a.poses) } : {}),
+    }))
+    return { answer: JSON.stringify({ count: hits.length, items: hits }) }
+  },
+  prepare_publish_story: (_, { story }) => {
+    const report = evaluateProductionQuality(story)
+    return {
+      answer: JSON.stringify(report),
+      event: {
+        kind: 'publish_card',
+        score: report.score,
+        tier: report.tier,
+        aiAuditPassed: report.aiAuditPassed,
+        missingPolish: report.missingPolish,
+      },
+      isOver: true,
+    }
+  },
   suggest_next: ({ ideas }, { story, isPlanning }) =>
     problemsOf(story) && !isPlanning
       ? { answer: 'noted; first finish what still keeps the story from being played' }

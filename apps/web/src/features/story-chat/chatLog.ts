@@ -34,7 +34,7 @@ export type StopReason =
 /** Something the AI shows or asks, besides words and changes. */
 export type Card = Extract<
   StoryChatEvent,
-  { kind: 'plan' | 'ask' | 'skill' | 'played' | 'next' | 'picture' }
+  { kind: 'plan' | 'ask' | 'skill' | 'played' | 'next' | 'picture' | 'publish_card' }
 >
 
 /** What the AI did, in the order it did it. */
@@ -136,6 +136,13 @@ const Kept = z.array(
           z.object({ kind: z.literal('played'), played: Played }),
           z.object({ kind: z.literal('next'), ideas: NextIdeas }),
           z.object({ kind: z.literal('picture'), picture: DrawnPicture }),
+          z.object({
+            kind: z.literal('publish_card'),
+            score: z.number().int().min(0).max(100),
+            tier: z.enum(['unlisted', 'explore', 'featured']),
+            aiAuditPassed: z.boolean(),
+            missingPolish: z.array(z.string()),
+          }),
         ]),
       )
       .optional(),

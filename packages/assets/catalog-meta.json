@@ -1,0 +1,5866 @@
+{
+  "version": 1,
+  "generatedCount": 535,
+  "buckets": {
+    "character": 123,
+    "backdrop": 124,
+    "situation_cg": 9,
+    "prop": 222,
+    "cover": 17,
+    "bgm": 14,
+    "sfx": 11,
+    "stage_3d": 15
+  },
+  "items": [
+    {
+      "id": "avatar.f1-creator",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Fern the creator",
+      "labelTh": "เฟิร์น สายครีเอเตอร์",
+      "tags": ["character", "comedy", "warm", "day", "creator"]
+    },
+    {
+      "id": "avatar.f2-cafe",
+      "bucket": "character",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Mint from the café",
+      "labelTh": "มินท์ สาวคาเฟ่",
+      "tags": ["character", "campus", "romantic", "day", "cafe"]
+    },
+    {
+      "id": "avatar.f3-scholar",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Irin the scholar",
+      "labelTh": "ไอริน เด็กเรียน",
+      "tags": ["character", "comedy", "warm", "day", "scholar"]
+    },
+    {
+      "id": "avatar.f4-chaotic",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Praew the troublemaker",
+      "labelTh": "แพรว ตัวป่วน",
+      "tags": ["character", "comedy", "warm", "day", "chaotic"]
+    },
+    {
+      "id": "avatar.m1-eng",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tae the engineer",
+      "labelTh": "เต้ เด็กวิศวะ",
+      "tags": ["character", "comedy", "warm", "day", "eng"]
+    },
+    {
+      "id": "avatar.m2-street",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tom from the street scene",
+      "labelTh": "ต้อม สายสตรีท",
+      "tags": ["character", "comedy", "warm", "day", "street"]
+    },
+    {
+      "id": "avatar.m3-sporty",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Phum the athlete",
+      "labelTh": "ภูมิ นักกีฬา",
+      "tags": ["character", "comedy", "warm", "day", "sporty"]
+    },
+    {
+      "id": "avatar.m4-biz",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Boss in business",
+      "labelTh": "บอส นักธุรกิจ",
+      "tags": ["character", "comedy", "warm", "day", "biz"]
+    },
+    {
+      "id": "avatar.u1-highschool",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tonkla the high schooler",
+      "labelTh": "ต้นกล้า เด็กมัธยม",
+      "tags": ["character", "comedy", "warm", "day", "highschool"]
+    },
+    {
+      "id": "avatar.u2-sleepy",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bew the sleepy one",
+      "labelTh": "บิว คนง่วง",
+      "tags": ["character", "comedy", "warm", "day", "sleepy"]
+    },
+    {
+      "id": "avatar.x1-cat",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Som the bow-tie cat",
+      "labelTh": "เจ้าส้ม แมวหูกระต่าย",
+      "tags": ["character", "comedy", "warm", "day", "cat"]
+    },
+    {
+      "id": "avatar.x2-bot",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Little Bot",
+      "labelTh": "น้องบอท",
+      "tags": ["character", "comedy", "warm", "day", "bot"]
+    },
+    {
+      "id": "backdrop.abandoned-funfair",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Abandoned funfair",
+      "labelTh": "สวนสนุกร้าง",
+      "pairedBgmId": "audio.bgm.saga-gothic-waltz",
+      "tags": ["backdrop", "comedy", "spooky", "day", "abandoned", "funfair"]
+    },
+    {
+      "id": "backdrop.abandoned-hospital",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Abandoned hospital",
+      "labelTh": "โรงพยาบาลร้าง",
+      "pairedBgmId": "audio.bgm.saga-gothic-waltz",
+      "tags": ["backdrop", "modern-real", "spooky", "day", "abandoned", "hospital"]
+    },
+    {
+      "id": "backdrop.airport-gate",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Airport gate",
+      "labelTh": "ประตูขึ้นเครื่อง",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "modern-real", "warm", "day", "airport", "gate"]
+    },
+    {
+      "id": "backdrop.antique-shop",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Antique shop",
+      "labelTh": "ร้านของเก่า",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "antique", "shop"]
+    },
+    {
+      "id": "backdrop.astra-arena-day",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "Astra Arena Day",
+      "labelTh": "Astra Arena Day",
+      "pairedBgmId": "audio.bgm.saga-duel",
+      "tags": ["backdrop", "manhwa", "epic", "day", "astra", "arena"]
+    },
+    {
+      "id": "backdrop.astra-arena-night",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "night",
+      "labelEn": "Astra Arena Night",
+      "labelTh": "Astra Arena Night",
+      "pairedBgmId": "audio.bgm.saga-duel",
+      "tags": ["backdrop", "manhwa", "epic", "night", "astra", "arena"]
+    },
+    {
+      "id": "backdrop.astra-cg-astral-rift",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Astra Cg Astral Rift",
+      "labelTh": "Astra Cg Astral Rift",
+      "tags": ["situation_cg", "manhwa", "tense", "day", "astra", "astral", "rift"]
+    },
+    {
+      "id": "backdrop.astra-cg-blade-clash",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "Astra Cg Blade Clash",
+      "labelTh": "Astra Cg Blade Clash",
+      "tags": ["situation_cg", "manhwa", "epic", "day", "astra", "blade", "clash"]
+    },
+    {
+      "id": "backdrop.astra-cg-crystal-shatter",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Cg Crystal Shatter",
+      "labelTh": "Astra Cg Crystal Shatter",
+      "tags": ["situation_cg", "manhwa", "warm", "day", "astra", "crystal", "shatter"]
+    },
+    {
+      "id": "backdrop.astra-cg-dungeon-ambush",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Astra Cg Dungeon Ambush",
+      "labelTh": "Astra Cg Dungeon Ambush",
+      "tags": ["situation_cg", "manhwa", "spooky", "day", "astra", "dungeon", "ambush"]
+    },
+    {
+      "id": "backdrop.astra-cg-eclipse-finals",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "night",
+      "labelEn": "Astra Cg Eclipse Finals",
+      "labelTh": "Astra Cg Eclipse Finals",
+      "tags": ["situation_cg", "manhwa", "epic", "night", "astra", "eclipse", "finals"]
+    },
+    {
+      "id": "backdrop.astra-cg-frost-lance-duel",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "Astra Cg Frost Lance Duel",
+      "labelTh": "Astra Cg Frost Lance Duel",
+      "tags": ["situation_cg", "manhwa", "epic", "day", "astra", "frost", "lance", "duel"]
+    },
+    {
+      "id": "backdrop.astra-cg-midnight-log-split",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Astra Cg Midnight Log Split",
+      "labelTh": "Astra Cg Midnight Log Split",
+      "tags": ["situation_cg", "manhwa", "warm", "night", "astra", "midnight", "log", "split"]
+    },
+    {
+      "id": "backdrop.astra-cg-mirelle-intercept",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Cg Mirelle Intercept",
+      "labelTh": "Astra Cg Mirelle Intercept",
+      "tags": ["situation_cg", "manhwa", "warm", "day", "astra", "mirelle", "intercept"]
+    },
+    {
+      "id": "backdrop.astra-cg-wooden-sword-fps",
+      "bucket": "situation_cg",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Cg Wooden Sword Fps",
+      "labelTh": "Astra Cg Wooden Sword Fps",
+      "tags": ["situation_cg", "manhwa", "warm", "day", "astra", "wooden", "sword", "fps"]
+    },
+    {
+      "id": "backdrop.astra-crystal-dungeon",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Astra Crystal Dungeon",
+      "labelTh": "Astra Crystal Dungeon",
+      "pairedBgmId": "audio.bgm.saga-academy",
+      "tags": ["backdrop", "manhwa", "spooky", "day", "astra", "crystal", "dungeon"]
+    },
+    {
+      "id": "backdrop.astra-dorm-night",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "funny",
+      "timeOfDay": "night",
+      "labelEn": "Astra Dorm Night",
+      "labelTh": "Astra Dorm Night",
+      "pairedBgmId": "audio.bgm.saga-academy",
+      "tags": ["backdrop", "manhwa", "funny", "night", "astra", "dorm"]
+    },
+    {
+      "id": "backdrop.astra-eclipse-colosseum",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "night",
+      "labelEn": "Astra Eclipse Colosseum",
+      "labelTh": "Astra Eclipse Colosseum",
+      "pairedBgmId": "audio.bgm.saga-duel",
+      "tags": ["backdrop", "manhwa", "epic", "night", "astra", "eclipse", "colosseum"]
+    },
+    {
+      "id": "backdrop.astra-forbidden-library",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Forbidden Library",
+      "labelTh": "Astra Forbidden Library",
+      "pairedBgmId": "audio.bgm.saga-academy",
+      "tags": ["backdrop", "manhwa", "warm", "day", "astra", "forbidden", "library"]
+    },
+    {
+      "id": "backdrop.astra-grand-hall",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Grand Hall",
+      "labelTh": "Astra Grand Hall",
+      "pairedBgmId": "audio.bgm.saga-academy",
+      "tags": ["backdrop", "manhwa", "warm", "day", "astra", "grand", "hall"]
+    },
+    {
+      "id": "backdrop.astra-sky-gate",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Sky Gate",
+      "labelTh": "Astra Sky Gate",
+      "pairedBgmId": "audio.bgm.saga-academy",
+      "tags": ["backdrop", "manhwa", "warm", "day", "astra", "sky", "gate"]
+    },
+    {
+      "id": "backdrop.attic",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Attic",
+      "labelTh": "ห้องใต้หลังคา",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "attic"]
+    },
+    {
+      "id": "backdrop.ayutthaya-palace",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Ancient palace hall",
+      "labelTh": "ท้องพระโรงโบราณ",
+      "pairedBgmId": "audio.bgm.saga-academy",
+      "tags": ["backdrop", "manhwa", "warm", "day", "ayutthaya", "palace"]
+    },
+    {
+      "id": "backdrop.banana-grove",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Banana grove at night",
+      "labelTh": "ดงกล้วยกลางคืน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "banana", "grove"]
+    },
+    {
+      "id": "backdrop.bank-vault",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bank vault",
+      "labelTh": "ห้องนิรภัยธนาคาร",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "modern-real", "warm", "day", "bank", "vault"]
+    },
+    {
+      "id": "backdrop.basement-parking",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Underground car park",
+      "labelTh": "ลานจอดรถใต้ดิน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "basement", "parking"]
+    },
+    {
+      "id": "backdrop.beach-sunset",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "romantic",
+      "timeOfDay": "sunset",
+      "labelEn": "Beach at sunset",
+      "labelTh": "ชายหาดยามเย็น",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "comedy", "romantic", "sunset", "beach"]
+    },
+    {
+      "id": "backdrop.board-game-cafe",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Board game café",
+      "labelTh": "ร้านบอร์ดเกม",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "campus", "romantic", "day", "board", "game", "cafe"]
+    },
+    {
+      "id": "backdrop.campsite",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Campsite",
+      "labelTh": "ลานกางเต็นท์",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "campsite"]
+    },
+    {
+      "id": "backdrop.canteen",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Canteen",
+      "labelTh": "โรงอาหาร",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "canteen"]
+    },
+    {
+      "id": "backdrop.cctv-room",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Security camera room",
+      "labelTh": "ห้องกล้องวงจรปิด",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "cctv", "room"]
+    },
+    {
+      "id": "backdrop.ceo-office",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "CEO office",
+      "labelTh": "ห้องท่านประธาน",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "modern-real", "tense", "day", "ceo", "office"]
+    },
+    {
+      "id": "backdrop.cinema",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Cinema",
+      "labelTh": "โรงหนัง",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "cinema"]
+    },
+    {
+      "id": "backdrop.cinema-screening",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Cinema screening hall",
+      "labelTh": "โรงฉายหนังรอบพิเศษ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "cinema", "screening"]
+    },
+    {
+      "id": "backdrop.classroom-r301",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Classroom",
+      "labelTh": "ห้องเรียน",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["backdrop", "campus", "funny", "day", "classroom", "r301"]
+    },
+    {
+      "id": "backdrop.company-meeting-room",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Small meeting room",
+      "labelTh": "ห้องประชุมเล็ก",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "company", "meeting", "room"]
+    },
+    {
+      "id": "backdrop.concert-stage",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Concert stage",
+      "labelTh": "เวทีคอนเสิร์ต",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "concert", "stage"]
+    },
+    {
+      "id": "backdrop.condo-elevator-lobby",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Condo lift lobby",
+      "labelTh": "ล็อบบี้ลิฟต์คอนโด",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "condo", "elevator", "lobby"]
+    },
+    {
+      "id": "backdrop.convenience-store-2am",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Convenience store, 2 AM",
+      "labelTh": "ร้านสะดวกซื้อตีสอง",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "modern-real", "warm", "night", "convenience", "store", "2am"]
+    },
+    {
+      "id": "backdrop.courtroom",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Courtroom",
+      "labelTh": "ห้องพิจารณาคดี",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "modern-real", "tense", "day", "courtroom"]
+    },
+    {
+      "id": "backdrop.courtroom-lab",
+      "bucket": "backdrop",
+      "style": "cyber",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Forensic lab",
+      "labelTh": "ห้องแล็บพิสูจน์หลักฐาน",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["backdrop", "cyber", "tense", "day", "courtroom", "lab"]
+    },
+    {
+      "id": "backdrop.crime-scene-room",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Crime scene",
+      "labelTh": "ห้องที่เกิดเหตุ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "crime", "scene", "room"]
+    },
+    {
+      "id": "backdrop.cruise-deck",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Cruise ship deck",
+      "labelTh": "ดาดฟ้าเรือสำราญ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "cruise", "deck"]
+    },
+    {
+      "id": "backdrop.cyber-bangkok",
+      "bucket": "backdrop",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Future Bangkok alley",
+      "labelTh": "กรุงเทพโลกอนาคต",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["backdrop", "cyber", "warm", "day", "bangkok"]
+    },
+    {
+      "id": "backdrop.dental-clinic",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Dental clinic",
+      "labelTh": "คลินิกทำฟัน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "dental", "clinic"]
+    },
+    {
+      "id": "backdrop.desert-island-camp",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Island camp at night",
+      "labelTh": "แคมป์เกาะร้างกลางคืน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "desert", "island", "camp"]
+    },
+    {
+      "id": "backdrop.dorm-kitchen",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Dorm kitchen",
+      "labelTh": "ครัวรวมหอพัก",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["backdrop", "campus", "funny", "day", "dorm", "kitchen"]
+    },
+    {
+      "id": "backdrop.dorm-laundry",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Dorm laundry room",
+      "labelTh": "ห้องซักผ้าหอพัก",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["backdrop", "campus", "funny", "day", "dorm", "laundry"]
+    },
+    {
+      "id": "backdrop.dorm-lobby",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Dorm lobby",
+      "labelTh": "โถงล่างหอพัก",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["backdrop", "campus", "funny", "day", "dorm", "lobby"]
+    },
+    {
+      "id": "backdrop.dorm-night",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "night",
+      "labelEn": "Dorm room at night",
+      "labelTh": "ห้องนอนหอพัก",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["backdrop", "campus", "funny", "night", "dorm"]
+    },
+    {
+      "id": "backdrop.dorm-rooftop-tanks",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "sunset",
+      "labelEn": "Dorm rooftop",
+      "labelTh": "ดาดฟ้าหอพัก",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["backdrop", "campus", "funny", "sunset", "dorm", "rooftop", "tanks"]
+    },
+    {
+      "id": "backdrop.elevator-inside",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Inside the old lift",
+      "labelTh": "ในลิฟต์เก่า",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "elevator", "inside"]
+    },
+    {
+      "id": "backdrop.evidence-room",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Evidence store",
+      "labelTh": "ห้องเก็บหลักฐาน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "evidence", "room"]
+    },
+    {
+      "id": "backdrop.exam-hall",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Exam hall",
+      "labelTh": "ห้องสอบ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "exam", "hall"]
+    },
+    {
+      "id": "backdrop.fantasy-tavern",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Adventurers’ tavern",
+      "labelTh": "โรงเตี๊ยมนักผจญภัย",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "fantasy", "tavern"]
+    },
+    {
+      "id": "backdrop.fantasy-throne",
+      "bucket": "backdrop",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "Throne room",
+      "labelTh": "ท้องพระโรง",
+      "pairedBgmId": "audio.bgm.saga-duel",
+      "tags": ["backdrop", "manhwa", "epic", "day", "fantasy", "throne"]
+    },
+    {
+      "id": "backdrop.floating-market",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Floating market",
+      "labelTh": "ตลาดน้ำ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "floating", "market"]
+    },
+    {
+      "id": "backdrop.flooded-street",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Flooded street",
+      "labelTh": "ถนนน้ำท่วม",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "flooded", "street"]
+    },
+    {
+      "id": "backdrop.game-show-stage",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Game show stage",
+      "labelTh": "เวทีเกมโชว์",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "game", "show", "stage"]
+    },
+    {
+      "id": "backdrop.graduation-hall",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Graduation hall",
+      "labelTh": "หอประชุมรับปริญญา",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "graduation", "hall"]
+    },
+    {
+      "id": "backdrop.gym",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Gym",
+      "labelTh": "ฟิตเนส",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "gym"]
+    },
+    {
+      "id": "backdrop.haunted-school",
+      "bucket": "backdrop",
+      "style": "dark-gothic",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Haunted school",
+      "labelTh": "ตึกเรียนร้าง",
+      "pairedBgmId": "audio.bgm.saga-gothic-waltz",
+      "tags": ["backdrop", "dark-gothic", "spooky", "day", "haunted", "school"]
+    },
+    {
+      "id": "backdrop.hidden-study",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Secret study",
+      "labelTh": "ห้องลับหลังชั้นหนังสือ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "hidden", "study"]
+    },
+    {
+      "id": "backdrop.hospital-ward",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Hospital ward",
+      "labelTh": "หอผู้ป่วย",
+      "pairedBgmId": "audio.bgm.saga-gothic-waltz",
+      "tags": ["backdrop", "modern-real", "spooky", "day", "hospital", "ward"]
+    },
+    {
+      "id": "backdrop.hotel-lobby",
+      "bucket": "backdrop",
+      "style": "romance",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Hotel lobby",
+      "labelTh": "ล็อบบี้โรงแรม",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "romance", "warm", "day", "hotel", "lobby"]
+    },
+    {
+      "id": "backdrop.internet-cafe",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Gaming cafe",
+      "labelTh": "ร้านเกม",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "campus", "romantic", "day", "internet", "cafe"]
+    },
+    {
+      "id": "backdrop.interrogation-room",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Interrogation room",
+      "labelTh": "ห้องสอบสวน",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "comedy", "tense", "day", "interrogation", "room"]
+    },
+    {
+      "id": "backdrop.island-villa",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Island villa in a storm",
+      "labelTh": "วิลล่าบนเกาะวันพายุ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "island", "villa"]
+    },
+    {
+      "id": "backdrop.jewellery-shop",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Jewellery shop",
+      "labelTh": "ร้านเพชร",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "jewellery", "shop"]
+    },
+    {
+      "id": "backdrop.job-interview",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Job interview room",
+      "labelTh": "ห้องสัมภาษณ์งาน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "job", "interview"]
+    },
+    {
+      "id": "backdrop.karaoke",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Karaoke room",
+      "labelTh": "ห้องคาราโอเกะ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "karaoke"]
+    },
+    {
+      "id": "backdrop.khaosan-night",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Khaosan Road at night",
+      "labelTh": "ถนนข้าวสารกลางคืน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "night", "khaosan"]
+    },
+    {
+      "id": "backdrop.laundromat",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "All-night laundromat",
+      "labelTh": "ร้านซักผ้า 24 ชั่วโมง",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "laundromat"]
+    },
+    {
+      "id": "backdrop.library",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Library",
+      "labelTh": "ห้องสมุด",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["backdrop", "campus", "warm", "day", "library"]
+    },
+    {
+      "id": "backdrop.live-news-studio",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Live news studio",
+      "labelTh": "ห้องส่งข่าวสด",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "live", "news", "studio"]
+    },
+    {
+      "id": "backdrop.loy-krathong-river",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Loy Krathong riverside",
+      "labelTh": "ท่าน้ำคืนลอยกระทง",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "loy", "krathong", "river"]
+    },
+    {
+      "id": "backdrop.mall-food-court",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Mall food court",
+      "labelTh": "ฟู้ดคอร์ตในห้าง",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "modern-real", "tense", "day", "mall", "food", "court"]
+    },
+    {
+      "id": "backdrop.mansion-hall",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Mansion hall",
+      "labelTh": "โถงคฤหาสน์",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "mansion", "hall"]
+    },
+    {
+      "id": "backdrop.misty-mountain-cafe",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Mountain café",
+      "labelTh": "คาเฟ่บนดอย",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "campus", "romantic", "day", "misty", "mountain", "cafe"]
+    },
+    {
+      "id": "backdrop.misty-pier",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Misty pier",
+      "labelTh": "ท่าน้ำในหมอก",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "misty", "pier"]
+    },
+    {
+      "id": "backdrop.moto-taxi-alley",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Motorbike taxi alley",
+      "labelTh": "ซอยวินมอเตอร์ไซค์",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "moto", "taxi", "alley"]
+    },
+    {
+      "id": "backdrop.mountain-cabin",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Mountain cabin",
+      "labelTh": "กระท่อมบนเขา",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "mountain", "cabin"]
+    },
+    {
+      "id": "backdrop.muay-thai-ring",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Muay Thai ring",
+      "labelTh": "เวทีมวย",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "muay", "thai", "ring"]
+    },
+    {
+      "id": "backdrop.museum-gallery",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Museum after hours",
+      "labelTh": "พิพิธภัณฑ์ยามปิด",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "museum", "gallery"]
+    },
+    {
+      "id": "backdrop.news-studio",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "News studio",
+      "labelTh": "สตูดิโอข่าว",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "news", "studio"]
+    },
+    {
+      "id": "backdrop.night-market",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Night market",
+      "labelTh": "ตลาดนัดกลางคืน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "night", "market"]
+    },
+    {
+      "id": "backdrop.night-market-alley",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Night market alley",
+      "labelTh": "ซอยตลาดนัดกลางคืน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "night", "market", "alley"]
+    },
+    {
+      "id": "backdrop.night-train",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "romantic",
+      "timeOfDay": "rain",
+      "labelEn": "Night train corridor",
+      "labelTh": "ทางเดินรถไฟกลางคืน",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "comedy", "romantic", "rain", "night", "train"]
+    },
+    {
+      "id": "backdrop.noir-detective-office",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Detective’s office",
+      "labelTh": "สำนักงานนักสืบ",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "modern-real", "tense", "day", "noir", "detective", "office"]
+    },
+    {
+      "id": "backdrop.nurse-room",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "School nurse's room",
+      "labelTh": "ห้องพยาบาล",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "nurse", "room"]
+    },
+    {
+      "id": "backdrop.office-meeting",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Main meeting room",
+      "labelTh": "ห้องประชุมใหญ่",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "modern-real", "tense", "day", "office", "meeting"]
+    },
+    {
+      "id": "backdrop.old-cinema-hall",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Abandoned cinema",
+      "labelTh": "โรงหนังร้าง",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "old", "cinema", "hall"]
+    },
+    {
+      "id": "backdrop.parents-living-room",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Family living room",
+      "labelTh": "ห้องนั่งเล่นที่บ้าน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "parents", "living", "room"]
+    },
+    {
+      "id": "backdrop.pharmacy",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Pharmacy",
+      "labelTh": "ร้านขายยา",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "pharmacy"]
+    },
+    {
+      "id": "backdrop.police-station",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Police station",
+      "labelTh": "โรงพัก",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "police", "station"]
+    },
+    {
+      "id": "backdrop.principal-office",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Principal’s office",
+      "labelTh": "ห้องผู้อำนวยการ",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "modern-real", "tense", "day", "principal", "office"]
+    },
+    {
+      "id": "backdrop.radio-studio",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Radio studio",
+      "labelTh": "ห้องจัดรายการวิทยุ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "radio", "studio"]
+    },
+    {
+      "id": "backdrop.rainy-bus-stop",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "romantic",
+      "timeOfDay": "rain",
+      "labelEn": "Bus stop in the rain",
+      "labelTh": "ป้ายรถเมล์วันฝนตก",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "comedy", "romantic", "rain", "rainy", "bus", "stop"]
+    },
+    {
+      "id": "backdrop.rainy-cafe",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "rain",
+      "labelEn": "Café in the rain",
+      "labelTh": "คาเฟ่วันฝนตก",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "campus", "romantic", "rain", "rainy", "cafe"]
+    },
+    {
+      "id": "backdrop.rainy-dorm-corridor",
+      "bucket": "backdrop",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "rain",
+      "labelEn": "Dorm corridor in the rain",
+      "labelTh": "ทางเดินหอพักคืนฝนตก",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "campus", "romantic", "rain", "rainy", "dorm", "corridor"]
+    },
+    {
+      "id": "backdrop.rice-field-sunset",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "romantic",
+      "timeOfDay": "sunset",
+      "labelEn": "Rice field at sunset",
+      "labelTh": "ทุ่งนายามเย็น",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "comedy", "romantic", "sunset", "rice", "field"]
+    },
+    {
+      "id": "backdrop.rooftop-bar",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "sunset",
+      "labelEn": "Rooftop bar",
+      "labelTh": "บาร์ดาดฟ้า",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "sunset", "rooftop", "bar"]
+    },
+    {
+      "id": "backdrop.rooftop-building-5",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "sunset",
+      "labelEn": "Building rooftop",
+      "labelTh": "ดาดฟ้าตึก",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "sunset", "rooftop", "building"]
+    },
+    {
+      "id": "backdrop.rooftop-mookata",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "sunset",
+      "labelEn": "Rooftop mookata",
+      "labelTh": "หมูกระทะดาดฟ้า",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "funny", "sunset", "rooftop", "mookata"]
+    },
+    {
+      "id": "backdrop.school-football-field",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "School football field",
+      "labelTh": "สนามฟุตบอลโรงเรียน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "school", "football", "field"]
+    },
+    {
+      "id": "backdrop.science-lab",
+      "bucket": "backdrop",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "School science lab",
+      "labelTh": "ห้องแล็บโรงเรียน",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["backdrop", "cyber", "warm", "day", "science", "lab"]
+    },
+    {
+      "id": "backdrop.skytrain-platform",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "romantic",
+      "timeOfDay": "rain",
+      "labelEn": "Skytrain platform",
+      "labelTh": "ชานชาลารถไฟฟ้า",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "comedy", "romantic", "rain", "skytrain", "platform"]
+    },
+    {
+      "id": "backdrop.sleeper-train",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "romantic",
+      "timeOfDay": "rain",
+      "labelEn": "Sleeper train",
+      "labelTh": "รถไฟตู้นอน",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "comedy", "romantic", "rain", "sleeper", "train"]
+    },
+    {
+      "id": "backdrop.songkran",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Songkran street",
+      "labelTh": "ถนนวันสงกรานต์",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "songkran"]
+    },
+    {
+      "id": "backdrop.space-station-garden",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Space station garden",
+      "labelTh": "สวนบนสถานีอวกาศ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "space", "station", "garden"]
+    },
+    {
+      "id": "backdrop.spaceship-bridge",
+      "bucket": "backdrop",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Spaceship bridge",
+      "labelTh": "ห้องบังคับการยานอวกาศ",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["backdrop", "cyber", "warm", "day", "spaceship", "bridge"]
+    },
+    {
+      "id": "backdrop.stairwell-night",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Fire stairs at night",
+      "labelTh": "บันไดหนีไฟ",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "night", "stairwell"]
+    },
+    {
+      "id": "backdrop.startup-stage",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Startup pitch stage",
+      "labelTh": "เวทีพิตช์สตาร์ทอัป",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "startup", "stage"]
+    },
+    {
+      "id": "backdrop.swimming-pool-night",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Swimming pool at night",
+      "labelTh": "สระว่ายน้ำกลางคืน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "night", "swimming", "pool"]
+    },
+    {
+      "id": "backdrop.talk-show-set",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Talk show set",
+      "labelTh": "เวทีทอล์กโชว์",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "talk", "show", "set"]
+    },
+    {
+      "id": "backdrop.temple-courtyard",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Temple courtyard",
+      "labelTh": "ลานวัด",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "modern-real", "tense", "day", "temple", "courtyard"]
+    },
+    {
+      "id": "backdrop.temple-fair",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Temple fair",
+      "labelTh": "งานวัด",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "funny", "day", "temple", "fair"]
+    },
+    {
+      "id": "backdrop.temple-night",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Temple yard at night",
+      "labelTh": "ลานวัดยามดึก",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "night", "temple"]
+    },
+    {
+      "id": "backdrop.thai-wooden-house",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Old teak house",
+      "labelTh": "เรือนไทยกลางคืน",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "thai", "wooden", "house"]
+    },
+    {
+      "id": "backdrop.underwater-hall",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Sunken palace",
+      "labelTh": "วังใต้ทะเล",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "underwater", "hall"]
+    },
+    {
+      "id": "backdrop.uw-backyard-fence",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Backyard Fence",
+      "labelTh": "Uw Backyard Fence",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "backyard", "fence"]
+    },
+    {
+      "id": "backdrop.uw-bank-vault",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Bank Vault",
+      "labelTh": "Uw Bank Vault",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "modern-real", "warm", "day", "bank", "vault"]
+    },
+    {
+      "id": "backdrop.uw-courtroom",
+      "bucket": "backdrop",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Uw Courtroom",
+      "labelTh": "Uw Courtroom",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["backdrop", "modern-real", "tense", "day", "courtroom"]
+    },
+    {
+      "id": "backdrop.uw-cyber-alley",
+      "bucket": "backdrop",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Cyber Alley",
+      "labelTh": "Uw Cyber Alley",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["backdrop", "cyber", "warm", "day", "alley"]
+    },
+    {
+      "id": "backdrop.uw-cyber-server-core",
+      "bucket": "backdrop",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Cyber Server Core",
+      "labelTh": "Uw Cyber Server Core",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["backdrop", "cyber", "warm", "day", "server", "core"]
+    },
+    {
+      "id": "backdrop.uw-donut-alley-chase",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Donut Alley Chase",
+      "labelTh": "Uw Donut Alley Chase",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "donut", "alley", "chase"]
+    },
+    {
+      "id": "backdrop.uw-donut-street",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Donut Street",
+      "labelTh": "Uw Donut Street",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "donut", "street"]
+    },
+    {
+      "id": "backdrop.uw-midnight-platform",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Uw Midnight Platform",
+      "labelTh": "Uw Midnight Platform",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "night", "midnight", "platform"]
+    },
+    {
+      "id": "backdrop.uw-pixel-dungeon",
+      "bucket": "backdrop",
+      "style": "dark-gothic",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Uw Pixel Dungeon",
+      "labelTh": "Uw Pixel Dungeon",
+      "pairedBgmId": "audio.bgm.saga-gothic-waltz",
+      "tags": ["backdrop", "dark-gothic", "spooky", "day", "pixel", "dungeon"]
+    },
+    {
+      "id": "backdrop.uw-porch-living-room",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Porch Living Room",
+      "labelTh": "Uw Porch Living Room",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "porch", "living", "room"]
+    },
+    {
+      "id": "backdrop.uw-toon-porch",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Toon Porch",
+      "labelTh": "Uw Toon Porch",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "toon", "porch"]
+    },
+    {
+      "id": "backdrop.uw-voxel-meadow",
+      "bucket": "backdrop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Voxel Meadow",
+      "labelTh": "Uw Voxel Meadow",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["backdrop", "comedy", "warm", "day", "voxel", "meadow"]
+    },
+    {
+      "id": "backdrop.wedding",
+      "bucket": "backdrop",
+      "style": "romance",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Wedding",
+      "labelTh": "งานแต่งงาน",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["backdrop", "romance", "romantic", "day", "wedding"]
+    },
+    {
+      "id": "character.bride",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The blazing bride",
+      "labelTh": "เจ้าสาวไฟลุก",
+      "tags": ["character", "comedy", "warm", "day", "bride"]
+    },
+    {
+      "id": "character.chairman",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The chairman",
+      "labelTh": "ท่านประธาน",
+      "tags": ["character", "comedy", "warm", "day", "chairman"]
+    },
+    {
+      "id": "character.charm-uncle",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The charm uncle",
+      "labelTh": "ลุงสายมู",
+      "tags": ["character", "comedy", "warm", "day", "charm", "uncle"]
+    },
+    {
+      "id": "character.chef",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Chef Kong",
+      "labelTh": "เชฟก้อง",
+      "tags": ["character", "comedy", "warm", "day", "chef"]
+    },
+    {
+      "id": "character.detective",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The trench-coat detective",
+      "labelTh": "นักสืบเสื้อโค้ต",
+      "tags": ["character", "comedy", "warm", "day", "detective"]
+    },
+    {
+      "id": "character.gen-1c00f7",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Peach in pyjamas",
+      "labelTh": "พีช ชุดนอน",
+      "tags": ["character", "comedy", "warm", "day", "gen", "1c00f7"]
+    },
+    {
+      "id": "character.gen-1f3449",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uncle Golden Sword",
+      "labelTh": "ลุงดาบทอง",
+      "tags": ["character", "comedy", "warm", "day", "gen", "1f3449"]
+    },
+    {
+      "id": "character.gen-2031ce",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The iron-eyed boss",
+      "labelTh": "หัวหน้าตาเหล็ก",
+      "tags": ["character", "comedy", "warm", "day", "gen", "2031ce"]
+    },
+    {
+      "id": "character.gen-2f2e50",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Som-O the sulky one",
+      "labelTh": "ส้มโอ ขี้งอน",
+      "tags": ["character", "comedy", "warm", "day", "gen", "2f2e50"]
+    },
+    {
+      "id": "character.gen-4c5c4c",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The cheerful coffee guy",
+      "labelTh": "พี่กาแฟ อารมณ์ดี",
+      "tags": ["character", "comedy", "warm", "day", "gen", "4c5c4c"]
+    },
+    {
+      "id": "character.gen-7f37d1",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tawan in leather",
+      "labelTh": "ตะวัน แจ็กเก็ตหนัง",
+      "tags": ["character", "comedy", "warm", "day", "gen", "7f37d1"]
+    },
+    {
+      "id": "character.gen-98bcc0",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Joe the snack guard",
+      "labelTh": "โจ้ หวงขนม",
+      "tags": ["character", "comedy", "warm", "day", "gen", "98bcc0"]
+    },
+    {
+      "id": "character.gen-9b46d0",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The violet witch",
+      "labelTh": "แม่มดผมม่วง",
+      "tags": ["character", "comedy", "warm", "day", "gen", "9b46d0"]
+    },
+    {
+      "id": "character.gen-b68b42",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Pink the boba fan",
+      "labelTh": "พิงค์ ชานมไข่มุก",
+      "tags": ["character", "comedy", "warm", "day", "gen", "b68b42"]
+    },
+    {
+      "id": "character.gen-e94f8c",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The sly old king",
+      "labelTh": "ราชาเฒ่าเจ้าเล่ห์",
+      "tags": ["character", "comedy", "warm", "day", "gen", "e94f8c"]
+    },
+    {
+      "id": "character.gen-f9ab95",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Madam with the fan",
+      "labelTh": "คุณนายพัด",
+      "tags": ["character", "comedy", "warm", "day", "gen", "f9ab95"]
+    },
+    {
+      "id": "character.glasses-guy",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The guy with glasses",
+      "labelTh": "หนุ่มแว่น",
+      "tags": ["character", "comedy", "warm", "day", "glasses", "guy"]
+    },
+    {
+      "id": "character.gym-coach",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The tough gym coach",
+      "labelTh": "โค้ชฟิตเนสสายโหด",
+      "tags": ["character", "comedy", "warm", "day", "gym", "coach"]
+    },
+    {
+      "id": "character.head-nurse",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The head nurse",
+      "labelTh": "หัวหน้าพยาบาล",
+      "tags": ["character", "comedy", "warm", "day", "head", "nurse"]
+    },
+    {
+      "id": "character.market-auntie",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The market auntie",
+      "labelTh": "ป้าตลาด",
+      "tags": ["character", "comedy", "warm", "day", "market", "auntie"]
+    },
+    {
+      "id": "character.monk",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The monk",
+      "labelTh": "หลวงพี่",
+      "tags": ["character", "comedy", "warm", "day", "monk"]
+    },
+    {
+      "id": "character.moto-rider",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The motorbike taxi rider",
+      "labelTh": "พี่วิน",
+      "tags": ["character", "comedy", "warm", "day", "moto", "rider"]
+    },
+    {
+      "id": "character.news-anchor",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The sharp news anchor",
+      "labelTh": "ผู้ประกาศข่าวตัวแม่",
+      "tags": ["character", "comedy", "warm", "day", "news", "anchor"]
+    },
+    {
+      "id": "character.pharmacist",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The kind pharmacist",
+      "labelTh": "เภสัชกรสาวใจดี",
+      "tags": ["character", "comedy", "warm", "day", "pharmacist"]
+    },
+    {
+      "id": "character.sergeant",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The moustached sergeant",
+      "labelTh": "จ่าหนวด",
+      "tags": ["character", "comedy", "warm", "day", "sergeant"]
+    },
+    {
+      "id": "character.shark-founder",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The eager founder",
+      "labelTh": "ผู้ก่อตั้งไฟแรง",
+      "tags": ["character", "comedy", "warm", "day", "shark", "founder"]
+    },
+    {
+      "id": "character.shark-legal",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The red-lipped lawyer",
+      "labelTh": "ทนายปากแดง",
+      "tags": ["character", "comedy", "warm", "day", "shark", "legal"]
+    },
+    {
+      "id": "character.shark-vc",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The investor in black",
+      "labelTh": "นักลงทุนชุดดำ",
+      "tags": ["character", "comedy", "warm", "day", "shark"]
+    },
+    {
+      "id": "character.street-vendor",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The street-food vendor",
+      "labelTh": "แม่ค้ากระทะเหล็ก",
+      "tags": ["character", "comedy", "warm", "day", "street", "vendor"]
+    },
+    {
+      "id": "character.teacher",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The teacher with the cane",
+      "labelTh": "ครูไม้เรียว",
+      "tags": ["character", "comedy", "warm", "day", "teacher"]
+    },
+    {
+      "id": "character.tuk-tuk-driver",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The cheerful tuk-tuk driver",
+      "labelTh": "ลุงขับตุ๊กตุ๊กสายซิ่ง",
+      "tags": ["character", "comedy", "warm", "day", "tuk", "driver"]
+    },
+    {
+      "id": "poster.academic-court",
+      "bucket": "cover",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Academic Court",
+      "labelTh": "Academic Court",
+      "tags": ["cover", "modern-real", "tense", "day", "academic", "court"]
+    },
+    {
+      "id": "poster.astra-academy-cover",
+      "bucket": "cover",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Academy Cover",
+      "labelTh": "Astra Academy Cover",
+      "tags": ["cover", "manhwa", "warm", "day", "astra", "academy"]
+    },
+    {
+      "id": "poster.dorm-mystery",
+      "bucket": "cover",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Dorm Mystery",
+      "labelTh": "Dorm Mystery",
+      "tags": ["cover", "campus", "funny", "day", "dorm", "mystery"]
+    },
+    {
+      "id": "poster.gen-0624c2",
+      "bucket": "cover",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Gen 0624c2",
+      "labelTh": "Gen 0624c2",
+      "tags": ["cover", "comedy", "warm", "day", "gen", "0624c2"]
+    },
+    {
+      "id": "poster.gen-25a9ef",
+      "bucket": "cover",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Gen 25a9ef",
+      "labelTh": "Gen 25a9ef",
+      "tags": ["cover", "comedy", "warm", "day", "gen", "25a9ef"]
+    },
+    {
+      "id": "poster.gen-5aa16a",
+      "bucket": "cover",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Gen 5aa16a",
+      "labelTh": "Gen 5aa16a",
+      "tags": ["cover", "comedy", "warm", "day", "gen", "5aa16a"]
+    },
+    {
+      "id": "poster.gen-d25318",
+      "bucket": "cover",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Gen D25318",
+      "labelTh": "Gen D25318",
+      "tags": ["cover", "comedy", "warm", "day", "gen", "d25318"]
+    },
+    {
+      "id": "poster.romcom-confession",
+      "bucket": "cover",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Romcom Confession",
+      "labelTh": "Romcom Confession",
+      "tags": ["cover", "comedy", "warm", "day", "romcom", "confession"]
+    },
+    {
+      "id": "poster.startup-shark",
+      "bucket": "cover",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Startup Shark",
+      "labelTh": "Startup Shark",
+      "tags": ["cover", "comedy", "warm", "day", "startup", "shark"]
+    },
+    {
+      "id": "prop.aircon-remote",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Air conditioner remote",
+      "labelTh": "รีโมตแอร์",
+      "tags": ["prop", "comedy", "warm", "day", "aircon", "remote"]
+    },
+    {
+      "id": "prop.alarm-clock",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Alarm clock",
+      "labelTh": "นาฬิกาปลุก",
+      "tags": ["prop", "comedy", "warm", "day", "alarm", "clock"]
+    },
+    {
+      "id": "prop.alien-egg",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Alien egg",
+      "labelTh": "ไข่เอเลี่ยน",
+      "tags": ["prop", "comedy", "warm", "day", "alien", "egg"]
+    },
+    {
+      "id": "prop.amulet",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Lucky jade pendant",
+      "labelTh": "จี้หยกนำโชค",
+      "tags": ["prop", "comedy", "warm", "day", "amulet"]
+    },
+    {
+      "id": "prop.backpack",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Backpack",
+      "labelTh": "กระเป๋าเป้",
+      "tags": ["prop", "comedy", "warm", "day", "backpack"]
+    },
+    {
+      "id": "prop.ballot-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Voting box",
+      "labelTh": "หีบโหวต",
+      "tags": ["prop", "comedy", "warm", "day", "ballot", "box"]
+    },
+    {
+      "id": "prop.bamboo-ladle",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Coconut shell ladle",
+      "labelTh": "กระบวยกะลา",
+      "tags": ["prop", "comedy", "warm", "day", "bamboo", "ladle"]
+    },
+    {
+      "id": "prop.bed",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Unmade bed",
+      "labelTh": "เตียงไม่ได้พับผ้า",
+      "tags": ["prop", "comedy", "warm", "day", "bed"]
+    },
+    {
+      "id": "prop.bike-helmet",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Motorcycle helmet",
+      "labelTh": "หมวกกันน็อก",
+      "tags": ["prop", "comedy", "warm", "day", "bike", "helmet"]
+    },
+    {
+      "id": "prop.binoculars",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Binoculars",
+      "labelTh": "กล้องส่องทางไกล",
+      "tags": ["prop", "comedy", "warm", "day", "binoculars"]
+    },
+    {
+      "id": "prop.blueprint",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Building plan",
+      "labelTh": "แปลนอาคาร",
+      "tags": ["prop", "comedy", "warm", "day", "blueprint"]
+    },
+    {
+      "id": "prop.boba",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Milk tea with pearls",
+      "labelTh": "ชานมไข่มุก",
+      "tags": ["prop", "comedy", "warm", "day", "boba"]
+    },
+    {
+      "id": "prop.bolt-cutter",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bolt cutter",
+      "labelTh": "คีมตัดเหล็ก",
+      "tags": ["prop", "comedy", "warm", "day", "bolt", "cutter"]
+    },
+    {
+      "id": "prop.bonfire",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Campfire",
+      "labelTh": "กองไฟ",
+      "tags": ["prop", "comedy", "warm", "day", "bonfire"]
+    },
+    {
+      "id": "prop.bookshelf",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bookshelf",
+      "labelTh": "ชั้นหนังสือ",
+      "tags": ["prop", "comedy", "warm", "day", "bookshelf"]
+    },
+    {
+      "id": "prop.bouquet",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bouquet of roses",
+      "labelTh": "ช่อกุหลาบ",
+      "tags": ["prop", "comedy", "warm", "day", "bouquet"]
+    },
+    {
+      "id": "prop.boxing-gloves",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Muay Thai boxing gloves",
+      "labelTh": "นวมมวยไทย",
+      "tags": ["prop", "comedy", "warm", "day", "boxing", "gloves"]
+    },
+    {
+      "id": "prop.buzzer",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Quiz buzzer",
+      "labelTh": "ปุ่มกดตอบ",
+      "tags": ["prop", "comedy", "warm", "day", "buzzer"]
+    },
+    {
+      "id": "prop.cake-eaten",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Cake with a bite missing",
+      "labelTh": "เค้กโดนแอบกิน",
+      "tags": ["prop", "comedy", "warm", "day", "cake", "eaten"]
+    },
+    {
+      "id": "prop.calculator",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Calculator",
+      "labelTh": "เครื่องคิดเลข",
+      "tags": ["prop", "comedy", "warm", "day", "calculator"]
+    },
+    {
+      "id": "prop.calendar-page",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Calendar with a red circle",
+      "labelTh": "ปฏิทินวงวันแดง",
+      "tags": ["prop", "comedy", "warm", "day", "calendar", "page"]
+    },
+    {
+      "id": "prop.candle-red",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Red candle",
+      "labelTh": "เทียนแดง",
+      "tags": ["prop", "comedy", "warm", "day", "candle", "red"]
+    },
+    {
+      "id": "prop.cardboard-boxes",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Stack of boxes",
+      "labelTh": "กล่องลังกองโต",
+      "tags": ["prop", "comedy", "warm", "day", "cardboard", "boxes"]
+    },
+    {
+      "id": "prop.case-file",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Case file",
+      "labelTh": "แฟ้มคดี",
+      "tags": ["prop", "comedy", "warm", "day", "case", "file"]
+    },
+    {
+      "id": "prop.cash-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Empty cash box",
+      "labelTh": "กล่องเงินว่างเปล่า",
+      "tags": ["prop", "comedy", "warm", "day", "cash", "box"]
+    },
+    {
+      "id": "prop.cassette-tape",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Cassette tape",
+      "labelTh": "ตลับเทปคาสเซต",
+      "tags": ["prop", "comedy", "warm", "day", "cassette", "tape"]
+    },
+    {
+      "id": "prop.cat-tote",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Orange cat tote bag",
+      "labelTh": "ถุงผ้าลายแมวส้ม",
+      "tags": ["prop", "comedy", "warm", "day", "cat", "tote"]
+    },
+    {
+      "id": "prop.cctv-monitor",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Security monitor",
+      "labelTh": "จอกล้องวงจรปิด",
+      "tags": ["prop", "comedy", "warm", "day", "cctv", "monitor"]
+    },
+    {
+      "id": "prop.chalk",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Box of chalk",
+      "labelTh": "กล่องชอล์ก",
+      "tags": ["prop", "comedy", "warm", "day", "chalk"]
+    },
+    {
+      "id": "prop.chocolate-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Box of chocolates",
+      "labelTh": "กล่องช็อกโกแลต",
+      "tags": ["prop", "comedy", "warm", "day", "chocolate", "box"]
+    },
+    {
+      "id": "prop.clipboard",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Patient chart",
+      "labelTh": "แฟ้มคนไข้",
+      "tags": ["prop", "comedy", "warm", "day", "clipboard"]
+    },
+    {
+      "id": "prop.clock-stopped",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Stopped clock",
+      "labelTh": "นาฬิกาตาย",
+      "tags": ["prop", "comedy", "warm", "day", "clock", "stopped"]
+    },
+    {
+      "id": "prop.cloth-torn",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Torn cloth on a nail",
+      "labelTh": "เศษผ้าติดตะปู",
+      "tags": ["prop", "comedy", "warm", "day", "cloth", "torn"]
+    },
+    {
+      "id": "prop.coffee-spill",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Spilt coffee",
+      "labelTh": "กาแฟหก",
+      "tags": ["prop", "comedy", "warm", "day", "coffee", "spill"]
+    },
+    {
+      "id": "prop.comb-hair",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Comb with long hair",
+      "labelTh": "หวีติดเส้นผมยาว",
+      "tags": ["prop", "comedy", "warm", "day", "comb", "hair"]
+    },
+    {
+      "id": "prop.compass",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Compass",
+      "labelTh": "เข็มทิศ",
+      "tags": ["prop", "comedy", "warm", "day", "compass"]
+    },
+    {
+      "id": "prop.contract",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Contract",
+      "labelTh": "สัญญา",
+      "tags": ["prop", "comedy", "warm", "day", "contract"]
+    },
+    {
+      "id": "prop.crowbar",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Crowbar",
+      "labelTh": "ชะแลง",
+      "tags": ["prop", "comedy", "warm", "day", "crowbar"]
+    },
+    {
+      "id": "prop.crown",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Crown",
+      "labelTh": "มงกุฎ",
+      "tags": ["prop", "comedy", "warm", "day", "crown"]
+    },
+    {
+      "id": "prop.crystal-ball",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Crystal ball",
+      "labelTh": "ลูกแก้วทำนาย",
+      "tags": ["prop", "comedy", "warm", "day", "crystal", "ball"]
+    },
+    {
+      "id": "prop.curtain-red",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Red curtain",
+      "labelTh": "ม่านแดง",
+      "tags": ["prop", "comedy", "warm", "day", "curtain", "red"]
+    },
+    {
+      "id": "prop.dart-blunt",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Carnival balloon dart",
+      "labelTh": "ลูกดอกปาโป่ง",
+      "tags": ["prop", "comedy", "warm", "day", "dart", "blunt"]
+    },
+    {
+      "id": "prop.desk",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Messy desk",
+      "labelTh": "โต๊ะอ่านหนังสือรก",
+      "tags": ["prop", "comedy", "warm", "day", "desk"]
+    },
+    {
+      "id": "prop.desk-lamp",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Desk lamp",
+      "labelTh": "โคมไฟตั้งโต๊ะ",
+      "tags": ["prop", "comedy", "warm", "day", "desk", "lamp"]
+    },
+    {
+      "id": "prop.diamond-pink",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Pink diamond",
+      "labelTh": "เพชรชมพู",
+      "tags": ["prop", "comedy", "warm", "day", "diamond", "pink"]
+    },
+    {
+      "id": "prop.diary",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Locked diary",
+      "labelTh": "ไดอารี่มีกุญแจ",
+      "tags": ["prop", "comedy", "warm", "day", "diary"]
+    },
+    {
+      "id": "prop.doll",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Old doll",
+      "labelTh": "ตุ๊กตาเก่า",
+      "tags": ["prop", "comedy", "warm", "day", "doll"]
+    },
+    {
+      "id": "prop.donation-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Donation box",
+      "labelTh": "ตู้บริจาค",
+      "tags": ["prop", "comedy", "warm", "day", "donation", "box"]
+    },
+    {
+      "id": "prop.door-ajar",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Door left ajar",
+      "labelTh": "ประตูแง้ม",
+      "tags": ["prop", "comedy", "warm", "day", "door", "ajar"]
+    },
+    {
+      "id": "prop.door-metal",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Metal door",
+      "labelTh": "ประตูเหล็ก",
+      "tags": ["prop", "comedy", "warm", "day", "door", "metal"]
+    },
+    {
+      "id": "prop.door-wood",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Wooden door",
+      "labelTh": "ประตูไม้",
+      "tags": ["prop", "comedy", "warm", "day", "door", "wood"]
+    },
+    {
+      "id": "prop.doorbell",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Doorbell",
+      "labelTh": "กริ่งประตู",
+      "tags": ["prop", "comedy", "warm", "day", "doorbell"]
+    },
+    {
+      "id": "prop.dumbbell",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Dumbbell",
+      "labelTh": "ดัมเบล",
+      "tags": ["prop", "comedy", "warm", "day", "dumbbell"]
+    },
+    {
+      "id": "prop.durian",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Durian",
+      "labelTh": "ทุเรียน",
+      "tags": ["prop", "comedy", "warm", "day", "durian"]
+    },
+    {
+      "id": "prop.ear-trumpet",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Ear trumpet",
+      "labelTh": "กรวยแอบฟัง",
+      "tags": ["prop", "comedy", "warm", "day", "ear", "trumpet"]
+    },
+    {
+      "id": "prop.electric-fan",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Electric fan",
+      "labelTh": "พัดลม",
+      "tags": ["prop", "comedy", "warm", "day", "electric", "fan"]
+    },
+    {
+      "id": "prop.elephant-hat",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Elephant bucket hat",
+      "labelTh": "หมวกลายช้าง",
+      "tags": ["prop", "comedy", "warm", "day", "elephant", "hat"]
+    },
+    {
+      "id": "prop.elevator-buttons",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Lift buttons",
+      "labelTh": "ปุ่มลิฟต์",
+      "tags": ["prop", "comedy", "warm", "day", "elevator", "buttons"]
+    },
+    {
+      "id": "prop.envelope-sealed",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Sealed envelope",
+      "labelTh": "ซองปิดผนึก",
+      "tags": ["prop", "comedy", "warm", "day", "envelope", "sealed"]
+    },
+    {
+      "id": "prop.evidence-bag",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Evidence bag",
+      "labelTh": "ถุงหลักฐาน",
+      "tags": ["prop", "comedy", "warm", "day", "evidence", "bag"]
+    },
+    {
+      "id": "prop.exam-paper",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Exam paper",
+      "labelTh": "กระดาษข้อสอบ",
+      "tags": ["prop", "comedy", "warm", "day", "exam", "paper"]
+    },
+    {
+      "id": "prop.fingerprint-kit",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Fingerprint kit",
+      "labelTh": "ชุดปัดลายนิ้วมือ",
+      "tags": ["prop", "comedy", "warm", "day", "fingerprint", "kit"]
+    },
+    {
+      "id": "prop.fire-extinguisher",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Fire extinguisher",
+      "labelTh": "ถังดับเพลิง",
+      "tags": ["prop", "comedy", "warm", "day", "fire", "extinguisher"]
+    },
+    {
+      "id": "prop.first-aid",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "First aid box",
+      "labelTh": "กล่องปฐมพยาบาล",
+      "tags": ["prop", "comedy", "warm", "day", "first", "aid"]
+    },
+    {
+      "id": "prop.fish-tank",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Fish tank",
+      "labelTh": "ตู้ปลา",
+      "tags": ["prop", "comedy", "warm", "day", "fish", "tank"]
+    },
+    {
+      "id": "prop.flashlight",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Torch",
+      "labelTh": "ไฟฉาย",
+      "tags": ["prop", "comedy", "warm", "day", "flashlight"]
+    },
+    {
+      "id": "prop.flask",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bubbling flask",
+      "labelTh": "ขวดทดลองเดือดปุดๆ",
+      "tags": ["prop", "comedy", "warm", "day", "flask"]
+    },
+    {
+      "id": "prop.flip-flop",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "A single flip-flop",
+      "labelTh": "รองเท้าแตะข้างเดียว",
+      "tags": ["prop", "comedy", "warm", "day", "flip", "flop"]
+    },
+    {
+      "id": "prop.floss-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Dental floss box",
+      "labelTh": "กล่องไหมขัดฟัน",
+      "tags": ["prop", "comedy", "warm", "day", "floss", "box"]
+    },
+    {
+      "id": "prop.folding-fan",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Red and gold fan",
+      "labelTh": "พัดจีบแดงทอง",
+      "tags": ["prop", "comedy", "warm", "day", "folding", "fan"]
+    },
+    {
+      "id": "prop.food-cart",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Food cart",
+      "labelTh": "รถเข็นขายอาหาร",
+      "tags": ["prop", "comedy", "warm", "day", "food", "cart"]
+    },
+    {
+      "id": "prop.footprints",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Muddy footprints",
+      "labelTh": "รอยเท้าเปื้อนโคลน",
+      "tags": ["prop", "comedy", "warm", "day", "footprints"]
+    },
+    {
+      "id": "prop.fridge",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Open fridge",
+      "labelTh": "ตู้เย็นเปิดค้าง",
+      "tags": ["prop", "comedy", "warm", "day", "fridge"]
+    },
+    {
+      "id": "prop.fried-chicken",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bucket of fried chicken",
+      "labelTh": "ไก่ทอดถังใหญ่",
+      "tags": ["prop", "comedy", "warm", "day", "fried", "chicken"]
+    },
+    {
+      "id": "prop.fuse-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Fuse box",
+      "labelTh": "ตู้ไฟ",
+      "tags": ["prop", "comedy", "warm", "day", "fuse", "box"]
+    },
+    {
+      "id": "prop.garland",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Flower garland",
+      "labelTh": "พวงมาลัย",
+      "tags": ["prop", "comedy", "warm", "day", "garland"]
+    },
+    {
+      "id": "prop.gate-locked",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Chained gate",
+      "labelTh": "ประตูรั้วคล้องโซ่",
+      "tags": ["prop", "comedy", "warm", "day", "gate", "locked"]
+    },
+    {
+      "id": "prop.gavel",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Judge's hammer",
+      "labelTh": "ค้อนผู้พิพากษา",
+      "tags": ["prop", "comedy", "warm", "day", "gavel"]
+    },
+    {
+      "id": "prop.ghost-bell",
+      "bucket": "prop",
+      "style": "dark-gothic",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Spirit bell",
+      "labelTh": "กระดิ่งเรียกวิญญาณ",
+      "tags": ["prop", "dark-gothic", "spooky", "day", "ghost", "bell"]
+    },
+    {
+      "id": "prop.ghost-meter",
+      "bucket": "prop",
+      "style": "dark-gothic",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Ghost meter",
+      "labelTh": "เครื่องวัดผี",
+      "tags": ["prop", "dark-gothic", "spooky", "day", "ghost", "meter"]
+    },
+    {
+      "id": "prop.gift-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Gift box",
+      "labelTh": "กล่องของขวัญ",
+      "tags": ["prop", "comedy", "warm", "day", "gift", "box"]
+    },
+    {
+      "id": "prop.glass-shards",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Broken glass",
+      "labelTh": "เศษกระจก",
+      "tags": ["prop", "comedy", "warm", "day", "glass", "shards"]
+    },
+    {
+      "id": "prop.glasses-broken",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Broken glasses",
+      "labelTh": "แว่นเลนส์แตก",
+      "tags": ["prop", "comedy", "warm", "day", "glasses", "broken"]
+    },
+    {
+      "id": "prop.gloves-black",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Black gloves",
+      "labelTh": "ถุงมือดำ",
+      "tags": ["prop", "comedy", "warm", "day", "gloves", "black"]
+    },
+    {
+      "id": "prop.gold-star-mug",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Gold-star coffee mug",
+      "labelTh": "แก้วกาแฟดาวทอง",
+      "tags": ["prop", "comedy", "warm", "day", "gold", "star", "mug"]
+    },
+    {
+      "id": "prop.golden-trophy",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Golden star trophy",
+      "labelTh": "ถ้วยดาวทอง",
+      "tags": ["prop", "comedy", "warm", "day", "golden", "trophy"]
+    },
+    {
+      "id": "prop.green-cream-tube",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Green ointment tube",
+      "labelTh": "หลอดยาหม่องเขียว",
+      "tags": ["prop", "comedy", "warm", "day", "green", "cream", "tube"]
+    },
+    {
+      "id": "prop.hand-bell",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Hand bell",
+      "labelTh": "ระฆังมือ",
+      "tags": ["prop", "comedy", "warm", "day", "hand", "bell"]
+    },
+    {
+      "id": "prop.handcuffs",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Handcuffs",
+      "labelTh": "กุญแจมือ",
+      "tags": ["prop", "comedy", "warm", "day", "handcuffs"]
+    },
+    {
+      "id": "prop.handprint-wet",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Wet handprint",
+      "labelTh": "รอยมือเปียก",
+      "tags": ["prop", "comedy", "warm", "day", "handprint", "wet"]
+    },
+    {
+      "id": "prop.helmet",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Scratched helmet",
+      "labelTh": "หมวกกันน็อกถลอก",
+      "tags": ["prop", "comedy", "warm", "day", "helmet"]
+    },
+    {
+      "id": "prop.hologram",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Hologram projector",
+      "labelTh": "เครื่องฉายโฮโลแกรม",
+      "tags": ["prop", "comedy", "warm", "day", "hologram"]
+    },
+    {
+      "id": "prop.holy-water",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bowl of holy water",
+      "labelTh": "ขันน้ำมนต์",
+      "tags": ["prop", "comedy", "warm", "day", "holy", "water"]
+    },
+    {
+      "id": "prop.hourglass",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Hourglass",
+      "labelTh": "นาฬิกาทราย",
+      "tags": ["prop", "comedy", "warm", "day", "hourglass"]
+    },
+    {
+      "id": "prop.id-card",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Identity card",
+      "labelTh": "บัตรประจำตัว",
+      "tags": ["prop", "comedy", "warm", "day", "card"]
+    },
+    {
+      "id": "prop.incense",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Incense sticks",
+      "labelTh": "ธูปสามดอก",
+      "tags": ["prop", "comedy", "warm", "day", "incense"]
+    },
+    {
+      "id": "prop.instant-camera",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Instant camera",
+      "labelTh": "กล้องโพลารอยด์",
+      "tags": ["prop", "comedy", "warm", "day", "instant", "camera"]
+    },
+    {
+      "id": "prop.karaoke-machine",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Karaoke machine",
+      "labelTh": "ตู้คาราโอเกะ",
+      "tags": ["prop", "comedy", "warm", "day", "karaoke", "machine"]
+    },
+    {
+      "id": "prop.key-ring",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Ring of dorm keys",
+      "labelTh": "พวงกุญแจหอ",
+      "tags": ["prop", "comedy", "warm", "day", "key", "ring"]
+    },
+    {
+      "id": "prop.keycard",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Keycard",
+      "labelTh": "คีย์การ์ด",
+      "tags": ["prop", "comedy", "warm", "day", "keycard"]
+    },
+    {
+      "id": "prop.keypad",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Keypad lock",
+      "labelTh": "แป้นกดรหัส",
+      "tags": ["prop", "comedy", "warm", "day", "keypad"]
+    },
+    {
+      "id": "prop.ladder",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Wooden ladder",
+      "labelTh": "บันไดไม้",
+      "tags": ["prop", "comedy", "warm", "day", "ladder"]
+    },
+    {
+      "id": "prop.lantern",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Oil lantern",
+      "labelTh": "ตะเกียง",
+      "tags": ["prop", "comedy", "warm", "day", "lantern"]
+    },
+    {
+      "id": "prop.laptop-open",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Open laptop",
+      "labelTh": "โน้ตบุ๊กเปิดค้าง",
+      "tags": ["prop", "comedy", "warm", "day", "laptop", "open"]
+    },
+    {
+      "id": "prop.letter-crumpled",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Crumpled letter",
+      "labelTh": "จดหมายยับ",
+      "tags": ["prop", "comedy", "warm", "day", "letter", "crumpled"]
+    },
+    {
+      "id": "prop.light-switch",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Light switch",
+      "labelTh": "สวิตช์ไฟ",
+      "tags": ["prop", "comedy", "warm", "day", "light", "switch"]
+    },
+    {
+      "id": "prop.locker",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Locker",
+      "labelTh": "ล็อกเกอร์",
+      "tags": ["prop", "comedy", "warm", "day", "locker"]
+    },
+    {
+      "id": "prop.lost-found-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Lost and found box",
+      "labelTh": "กล่องของหาย",
+      "tags": ["prop", "comedy", "warm", "day", "lost", "found", "box"]
+    },
+    {
+      "id": "prop.lottery-ticket",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Lottery ticket",
+      "labelTh": "ลอตเตอรี่",
+      "tags": ["prop", "comedy", "warm", "day", "lottery", "ticket"]
+    },
+    {
+      "id": "prop.love-letter",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Love letter",
+      "labelTh": "จดหมายรัก",
+      "tags": ["prop", "comedy", "warm", "day", "love", "letter"]
+    },
+    {
+      "id": "prop.lunch-tray",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Canteen tray",
+      "labelTh": "ถาดข้าวโรงอาหาร",
+      "tags": ["prop", "comedy", "warm", "day", "lunch", "tray"]
+    },
+    {
+      "id": "prop.magnet-string",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Magnet on a string",
+      "labelTh": "แม่เหล็กผูกเชือก",
+      "tags": ["prop", "comedy", "warm", "day", "magnet", "string"]
+    },
+    {
+      "id": "prop.magnifier",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Magnifying glass",
+      "labelTh": "แว่นขยาย",
+      "tags": ["prop", "comedy", "warm", "day", "magnifier"]
+    },
+    {
+      "id": "prop.map-folded",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Map with a pin",
+      "labelTh": "แผนที่ปักหมุด",
+      "tags": ["prop", "comedy", "warm", "day", "map", "folded"]
+    },
+    {
+      "id": "prop.measuring-tape",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Measuring tape",
+      "labelTh": "ตลับเมตร",
+      "tags": ["prop", "comedy", "warm", "day", "measuring", "tape"]
+    },
+    {
+      "id": "prop.meatball-skewer",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Grilled meatball skewer",
+      "labelTh": "ลูกชิ้นปิ้งไม้เด็ด",
+      "tags": ["prop", "comedy", "warm", "day", "meatball", "skewer"]
+    },
+    {
+      "id": "prop.megaphone",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Megaphone",
+      "labelTh": "โทรโข่ง",
+      "tags": ["prop", "comedy", "warm", "day", "megaphone"]
+    },
+    {
+      "id": "prop.menu-board",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Menu board",
+      "labelTh": "ป้ายเมนู",
+      "tags": ["prop", "comedy", "warm", "day", "menu", "board"]
+    },
+    {
+      "id": "prop.metal-detector",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Metal detector",
+      "labelTh": "เครื่องตรวจโลหะ",
+      "tags": ["prop", "comedy", "warm", "day", "metal", "detector"]
+    },
+    {
+      "id": "prop.microphone",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Microphone",
+      "labelTh": "ไมโครโฟน",
+      "tags": ["prop", "comedy", "warm", "day", "microphone"]
+    },
+    {
+      "id": "prop.microwave",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Microwave",
+      "labelTh": "ไมโครเวฟ",
+      "tags": ["prop", "comedy", "warm", "day", "microwave"]
+    },
+    {
+      "id": "prop.mirror-cracked",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Cracked mirror",
+      "labelTh": "กระจกร้าว",
+      "tags": ["prop", "comedy", "warm", "day", "mirror", "cracked"]
+    },
+    {
+      "id": "prop.money-bag",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bag of money",
+      "labelTh": "ถุงเงิน",
+      "tags": ["prop", "comedy", "warm", "day", "money", "bag"]
+    },
+    {
+      "id": "prop.money-envelope",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Money envelope",
+      "labelTh": "ซองเงิน",
+      "tags": ["prop", "comedy", "warm", "day", "money", "envelope"]
+    },
+    {
+      "id": "prop.mookata",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Barbecue pan",
+      "labelTh": "กระทะหมูกระทะ",
+      "tags": ["prop", "comedy", "funny", "day", "mookata"]
+    },
+    {
+      "id": "prop.mortar",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Papaya salad mortar",
+      "labelTh": "ครกส้มตำ",
+      "tags": ["prop", "comedy", "warm", "day", "mortar"]
+    },
+    {
+      "id": "prop.mosquito-coil",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Mosquito coil",
+      "labelTh": "ยากันยุง",
+      "tags": ["prop", "comedy", "warm", "day", "mosquito", "coil"]
+    },
+    {
+      "id": "prop.motorbike",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Motorbike",
+      "labelTh": "มอเตอร์ไซค์",
+      "tags": ["prop", "comedy", "warm", "day", "motorbike"]
+    },
+    {
+      "id": "prop.mug-lipstick",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Mug with a lipstick mark",
+      "labelTh": "แก้วเปื้อนลิปสติก",
+      "tags": ["prop", "comedy", "warm", "day", "mug", "lipstick"]
+    },
+    {
+      "id": "prop.music-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Music box",
+      "labelTh": "กล่องดนตรี",
+      "tags": ["prop", "comedy", "warm", "day", "music", "box"]
+    },
+    {
+      "id": "prop.newspaper",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Old newspaper",
+      "labelTh": "หนังสือพิมพ์เก่า",
+      "tags": ["prop", "comedy", "warm", "day", "newspaper"]
+    },
+    {
+      "id": "prop.noodle-cup",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Noodle cup",
+      "labelTh": "ถ้วยบะหมี่",
+      "tags": ["prop", "comedy", "warm", "day", "noodle", "cup"]
+    },
+    {
+      "id": "prop.notebook",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Detective's notebook",
+      "labelTh": "สมุดจดนักสืบ",
+      "tags": ["prop", "comedy", "warm", "day", "notebook"]
+    },
+    {
+      "id": "prop.old-key",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Old key",
+      "labelTh": "กุญแจโบราณ",
+      "tags": ["prop", "comedy", "warm", "day", "old", "key"]
+    },
+    {
+      "id": "prop.old-radio",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Old radio",
+      "labelTh": "วิทยุเก่า",
+      "tags": ["prop", "comedy", "warm", "day", "old", "radio"]
+    },
+    {
+      "id": "prop.old-tv",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Old television",
+      "labelTh": "ทีวีรุ่นเก่า",
+      "tags": ["prop", "comedy", "warm", "day", "old"]
+    },
+    {
+      "id": "prop.old-well",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Old well",
+      "labelTh": "บ่อน้ำเก่า",
+      "tags": ["prop", "comedy", "warm", "day", "old", "well"]
+    },
+    {
+      "id": "prop.padlock-broken",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Broken padlock",
+      "labelTh": "แม่กุญแจพัง",
+      "tags": ["prop", "comedy", "warm", "day", "padlock", "broken"]
+    },
+    {
+      "id": "prop.parcel",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Parcel",
+      "labelTh": "พัสดุ",
+      "tags": ["prop", "comedy", "warm", "day", "parcel"]
+    },
+    {
+      "id": "prop.phone-cracked",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Cracked phone",
+      "labelTh": "มือถือจอแตก",
+      "tags": ["prop", "comedy", "warm", "day", "phone", "cracked"]
+    },
+    {
+      "id": "prop.phone-ringing",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Ringing phone",
+      "labelTh": "มือถือที่กำลังดัง",
+      "tags": ["prop", "comedy", "warm", "day", "phone", "ringing"]
+    },
+    {
+      "id": "prop.photo-frame",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Framed photo of two",
+      "labelTh": "กรอบรูปคู่",
+      "tags": ["prop", "comedy", "warm", "day", "photo", "frame"]
+    },
+    {
+      "id": "prop.photo-strip",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Photo strip",
+      "labelTh": "รูปตู้สติกเกอร์",
+      "tags": ["prop", "comedy", "warm", "day", "photo", "strip"]
+    },
+    {
+      "id": "prop.photo-torn",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Torn photo",
+      "labelTh": "รูปถ่ายฉีกครึ่ง",
+      "tags": ["prop", "comedy", "warm", "day", "photo", "torn"]
+    },
+    {
+      "id": "prop.pill-bottle",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Pill bottle",
+      "labelTh": "ขวดยา",
+      "tags": ["prop", "comedy", "warm", "day", "pill", "bottle"]
+    },
+    {
+      "id": "prop.pinboard",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Board with red string",
+      "labelTh": "บอร์ดโยงด้ายแดง",
+      "tags": ["prop", "comedy", "warm", "day", "pinboard"]
+    },
+    {
+      "id": "prop.pink-lighter",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Pink lighter",
+      "labelTh": "ไฟแช็กสีชมพู",
+      "tags": ["prop", "comedy", "warm", "day", "pink", "lighter"]
+    },
+    {
+      "id": "prop.plastic-stool",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Red plastic stool",
+      "labelTh": "เก้าอี้พลาสติกแดง",
+      "tags": ["prop", "comedy", "warm", "day", "plastic", "stool"]
+    },
+    {
+      "id": "prop.pocket-watch",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Pocket watch",
+      "labelTh": "นาฬิกาพก",
+      "tags": ["prop", "comedy", "warm", "day", "pocket", "watch"]
+    },
+    {
+      "id": "prop.pomelo",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tied pomelo",
+      "labelTh": "ส้มโอผูกเชือก",
+      "tags": ["prop", "comedy", "warm", "day", "pomelo"]
+    },
+    {
+      "id": "prop.postcard",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Postcard",
+      "labelTh": "โปสต์การ์ด",
+      "tags": ["prop", "comedy", "warm", "day", "postcard"]
+    },
+    {
+      "id": "prop.potion",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Potion",
+      "labelTh": "ขวดยาวิเศษ",
+      "tags": ["prop", "comedy", "warm", "day", "potion"]
+    },
+    {
+      "id": "prop.printer",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Printer",
+      "labelTh": "เครื่องพิมพ์",
+      "tags": ["prop", "comedy", "warm", "day", "printer"]
+    },
+    {
+      "id": "prop.raffle-ticket",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Raffle ticket stub",
+      "labelTh": "หางตั๋วชิงโชค",
+      "tags": ["prop", "comedy", "warm", "day", "raffle", "ticket"]
+    },
+    {
+      "id": "prop.ray-gun",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Toy ray gun",
+      "labelTh": "ปืนเลเซอร์ของเล่น",
+      "tags": ["prop", "comedy", "warm", "day", "ray", "gun"]
+    },
+    {
+      "id": "prop.receipt",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Receipt",
+      "labelTh": "ใบเสร็จ",
+      "tags": ["prop", "comedy", "warm", "day", "receipt"]
+    },
+    {
+      "id": "prop.record-player",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Record player",
+      "labelTh": "เครื่องเล่นแผ่นเสียง",
+      "tags": ["prop", "comedy", "warm", "day", "record", "player"]
+    },
+    {
+      "id": "prop.red-button",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Red button",
+      "labelTh": "ปุ่มแดงห้ามกด",
+      "tags": ["prop", "comedy", "warm", "day", "red", "button"]
+    },
+    {
+      "id": "prop.red-drink-offering",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Red syrup offering",
+      "labelTh": "น้ำแดงปักหลอด",
+      "tags": ["prop", "comedy", "warm", "day", "red", "drink", "offering"]
+    },
+    {
+      "id": "prop.red-drink-spill",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Spilt red syrup",
+      "labelTh": "น้ำแดงหก",
+      "tags": ["prop", "comedy", "warm", "day", "red", "drink", "spill"]
+    },
+    {
+      "id": "prop.report-card",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Report card",
+      "labelTh": "สมุดพก",
+      "tags": ["prop", "comedy", "warm", "day", "report", "card"]
+    },
+    {
+      "id": "prop.rice-cooker",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Rice cooker",
+      "labelTh": "หม้อหุงข้าว",
+      "tags": ["prop", "comedy", "warm", "day", "rice", "cooker"]
+    },
+    {
+      "id": "prop.ring-box",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Ring box",
+      "labelTh": "กล่องแหวน",
+      "tags": ["prop", "comedy", "warm", "day", "ring", "box"]
+    },
+    {
+      "id": "prop.robot-arm",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Robot arm",
+      "labelTh": "แขนหุ่นยนต์",
+      "tags": ["prop", "comedy", "warm", "day", "robot", "arm"]
+    },
+    {
+      "id": "prop.role-culprit",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Culprit emblem",
+      "labelTh": "ตราคนร้าย",
+      "tags": ["prop", "comedy", "warm", "day", "role", "culprit"]
+    },
+    {
+      "id": "prop.role-exposer",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Whistle-blower emblem",
+      "labelTh": "ตรานักแฉ",
+      "tags": ["prop", "comedy", "warm", "day", "role", "exposer"]
+    },
+    {
+      "id": "prop.role-ghost",
+      "bucket": "prop",
+      "style": "dark-gothic",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Ghost emblem",
+      "labelTh": "ตราผี",
+      "tags": ["prop", "dark-gothic", "spooky", "day", "role", "ghost"]
+    },
+    {
+      "id": "prop.role-helper",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Helper emblem",
+      "labelTh": "ตราคนช่วยปิด",
+      "tags": ["prop", "comedy", "warm", "day", "role", "helper"]
+    },
+    {
+      "id": "prop.role-unlucky",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Unlucky emblem",
+      "labelTh": "ตราคนดวงซวย",
+      "tags": ["prop", "comedy", "warm", "day", "role", "unlucky"]
+    },
+    {
+      "id": "prop.role-witness",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Witness emblem",
+      "labelTh": "ตราพยาน",
+      "tags": ["prop", "comedy", "warm", "day", "role", "witness"]
+    },
+    {
+      "id": "prop.rope-hook",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Rope with a hook",
+      "labelTh": "เชือกกับตะขอ",
+      "tags": ["prop", "comedy", "warm", "day", "rope", "hook"]
+    },
+    {
+      "id": "prop.sacred-thread",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Sacred thread",
+      "labelTh": "สายสิญจน์",
+      "tags": ["prop", "comedy", "warm", "day", "sacred", "thread"]
+    },
+    {
+      "id": "prop.safe",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Safe left ajar",
+      "labelTh": "ตู้เซฟแง้ม",
+      "tags": ["prop", "comedy", "warm", "day", "safe"]
+    },
+    {
+      "id": "prop.salt-circle",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Circle of salt",
+      "labelTh": "วงเกลือกันผี",
+      "tags": ["prop", "comedy", "warm", "day", "salt", "circle"]
+    },
+    {
+      "id": "prop.scissors",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Scissors",
+      "labelTh": "กรรไกร",
+      "tags": ["prop", "comedy", "warm", "day", "scissors"]
+    },
+    {
+      "id": "prop.scratches",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Scratches",
+      "labelTh": "รอยข่วน",
+      "tags": ["prop", "comedy", "warm", "day", "scratches"]
+    },
+    {
+      "id": "prop.screwdriver",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Screwdriver",
+      "labelTh": "ไขควง",
+      "tags": ["prop", "comedy", "warm", "day", "screwdriver"]
+    },
+    {
+      "id": "prop.scroll",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Scroll",
+      "labelTh": "ม้วนคัมภีร์",
+      "tags": ["prop", "comedy", "warm", "day", "scroll"]
+    },
+    {
+      "id": "prop.shovel",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Muddy shovel",
+      "labelTh": "พลั่วเปื้อนดิน",
+      "tags": ["prop", "comedy", "warm", "day", "shovel"]
+    },
+    {
+      "id": "prop.shredded-paper",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Shredded paper",
+      "labelTh": "ถังกระดาษที่ถูกย่อย",
+      "tags": ["prop", "comedy", "warm", "day", "shredded", "paper"]
+    },
+    {
+      "id": "prop.silver-bowl",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Embossed silver bowl",
+      "labelTh": "ขันเงินโบราณ",
+      "tags": ["prop", "comedy", "warm", "day", "silver", "bowl"]
+    },
+    {
+      "id": "prop.sock-odd",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Odd sock",
+      "labelTh": "ถุงเท้าข้างเดียว",
+      "tags": ["prop", "comedy", "warm", "day", "sock", "odd"]
+    },
+    {
+      "id": "prop.sofa",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Old sofa",
+      "labelTh": "โซฟาเก่า",
+      "tags": ["prop", "comedy", "warm", "day", "sofa"]
+    },
+    {
+      "id": "prop.space-helmet",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Space helmet",
+      "labelTh": "หมวกนักบินอวกาศ",
+      "tags": ["prop", "comedy", "warm", "day", "space", "helmet"]
+    },
+    {
+      "id": "prop.spirit-house",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Spirit house",
+      "labelTh": "ศาลเจ้าที่",
+      "tags": ["prop", "comedy", "warm", "day", "spirit", "house"]
+    },
+    {
+      "id": "prop.spotlight",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Spotlight",
+      "labelTh": "ไฟสปอตไลต์",
+      "tags": ["prop", "comedy", "warm", "day", "spotlight"]
+    },
+    {
+      "id": "prop.stamp",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Rubber stamp",
+      "labelTh": "ตรายาง",
+      "tags": ["prop", "comedy", "warm", "day", "stamp"]
+    },
+    {
+      "id": "prop.stethoscope",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Stethoscope",
+      "labelTh": "หูฟังหมอ",
+      "tags": ["prop", "comedy", "warm", "day", "stethoscope"]
+    },
+    {
+      "id": "prop.sticky-notes",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Sticky notes",
+      "labelTh": "กระดาษโน้ต",
+      "tags": ["prop", "comedy", "warm", "day", "sticky", "notes"]
+    },
+    {
+      "id": "prop.suitcase",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Suitcase",
+      "labelTh": "กระเป๋าเดินทาง",
+      "tags": ["prop", "comedy", "warm", "day", "suitcase"]
+    },
+    {
+      "id": "prop.sword",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Knight's sword",
+      "labelTh": "ดาบอัศวิน",
+      "tags": ["prop", "comedy", "warm", "day", "sword"]
+    },
+    {
+      "id": "prop.talisman-cloth",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Cloth talisman",
+      "labelTh": "ผ้ายันต์",
+      "tags": ["prop", "comedy", "warm", "day", "talisman", "cloth"]
+    },
+    {
+      "id": "prop.tape-recorder",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tape recorder",
+      "labelTh": "เครื่องอัดเทป",
+      "tags": ["prop", "comedy", "warm", "day", "tape", "recorder"]
+    },
+    {
+      "id": "prop.teddy",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Teddy bear",
+      "labelTh": "ตุ๊กตาหมี",
+      "tags": ["prop", "comedy", "warm", "day", "teddy"]
+    },
+    {
+      "id": "prop.thermometer-frost",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Frosted thermometer",
+      "labelTh": "เทอร์โมมิเตอร์น้ำแข็งเกาะ",
+      "tags": ["prop", "comedy", "warm", "day", "thermometer", "frost"]
+    },
+    {
+      "id": "prop.thief-mask",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Thief's mask",
+      "labelTh": "หน้ากากโจร",
+      "tags": ["prop", "comedy", "warm", "day", "thief", "mask"]
+    },
+    {
+      "id": "prop.ticket-stub",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Ticket stub",
+      "labelTh": "หางตั๋ว",
+      "tags": ["prop", "comedy", "warm", "day", "ticket", "stub"]
+    },
+    {
+      "id": "prop.tiffin",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tiffin carrier",
+      "labelTh": "ปิ่นโต",
+      "tags": ["prop", "comedy", "warm", "day", "tiffin"]
+    },
+    {
+      "id": "prop.train-ticket",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "romantic",
+      "timeOfDay": "rain",
+      "labelEn": "Train ticket",
+      "labelTh": "ตั๋วรถไฟ",
+      "tags": ["prop", "comedy", "romantic", "rain", "train", "ticket"]
+    },
+    {
+      "id": "prop.trapdoor",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Trapdoor",
+      "labelTh": "ประตูลับบนพื้น",
+      "tags": ["prop", "comedy", "warm", "day", "trapdoor"]
+    },
+    {
+      "id": "prop.trash-bag",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bulging rubbish bag",
+      "labelTh": "ถุงขยะมีของโผล่",
+      "tags": ["prop", "comedy", "warm", "day", "trash", "bag"]
+    },
+    {
+      "id": "prop.treasure-chest",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Treasure chest",
+      "labelTh": "หีบสมบัติ",
+      "tags": ["prop", "comedy", "warm", "day", "treasure", "chest"]
+    },
+    {
+      "id": "prop.treasure-map",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Treasure map",
+      "labelTh": "แผนที่สมบัติ",
+      "tags": ["prop", "comedy", "warm", "day", "treasure", "map"]
+    },
+    {
+      "id": "prop.trophy",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Trophy",
+      "labelTh": "ถ้วยรางวัล",
+      "tags": ["prop", "comedy", "warm", "day", "trophy"]
+    },
+    {
+      "id": "prop.tv-static",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Television with static",
+      "labelTh": "ทีวีจอซ่า",
+      "tags": ["prop", "comedy", "warm", "day", "static"]
+    },
+    {
+      "id": "prop.tweezers",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tweezers with a hair",
+      "labelTh": "แหนบคีบเส้นผม",
+      "tags": ["prop", "comedy", "warm", "day", "tweezers"]
+    },
+    {
+      "id": "prop.umbrella",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Wet umbrella",
+      "labelTh": "ร่มเปียกฝน",
+      "tags": ["prop", "comedy", "warm", "day", "umbrella"]
+    },
+    {
+      "id": "prop.usb-drive",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Memory stick",
+      "labelTh": "แฟลชไดรฟ์",
+      "tags": ["prop", "comedy", "warm", "day", "usb", "drive"]
+    },
+    {
+      "id": "prop.uv-lamp",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Ultraviolet lamp",
+      "labelTh": "ไฟยูวี",
+      "tags": ["prop", "comedy", "warm", "day", "lamp"]
+    },
+    {
+      "id": "prop.vending-machine",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Vending machine",
+      "labelTh": "ตู้กดน้ำ",
+      "tags": ["prop", "comedy", "warm", "day", "vending", "machine"]
+    },
+    {
+      "id": "prop.walkie-talkie",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Walkie-talkie",
+      "labelTh": "วิทยุสื่อสาร",
+      "tags": ["prop", "comedy", "warm", "day", "walkie", "talkie"]
+    },
+    {
+      "id": "prop.wall-phone",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Public telephone",
+      "labelTh": "โทรศัพท์สาธารณะ",
+      "tags": ["prop", "comedy", "warm", "day", "wall", "phone"]
+    },
+    {
+      "id": "prop.wardrobe",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Wardrobe left ajar",
+      "labelTh": "ตู้เสื้อผ้าแง้ม",
+      "tags": ["prop", "comedy", "warm", "day", "wardrobe"]
+    },
+    {
+      "id": "prop.water-cooler",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Water cooler",
+      "labelTh": "ตู้กดน้ำ",
+      "tags": ["prop", "comedy", "warm", "day", "water", "cooler"]
+    },
+    {
+      "id": "prop.water-jar",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Water jar",
+      "labelTh": "โอ่งน้ำ",
+      "tags": ["prop", "comedy", "warm", "day", "water", "jar"]
+    },
+    {
+      "id": "prop.wedding-cake",
+      "bucket": "prop",
+      "style": "romance",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Wedding cake",
+      "labelTh": "เค้กแต่งงาน",
+      "tags": ["prop", "romance", "romantic", "day", "wedding", "cake"]
+    },
+    {
+      "id": "prop.wedding-invite",
+      "bucket": "prop",
+      "style": "romance",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Wedding invitation",
+      "labelTh": "การ์ดแต่งงาน",
+      "tags": ["prop", "romance", "romantic", "day", "wedding", "invite"]
+    },
+    {
+      "id": "prop.wheelchair",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Empty wheelchair",
+      "labelTh": "รถเข็นว่าง",
+      "tags": ["prop", "comedy", "warm", "day", "wheelchair"]
+    },
+    {
+      "id": "prop.wristband",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Patient wristband",
+      "labelTh": "สายรัดข้อมือคนไข้",
+      "tags": ["prop", "comedy", "warm", "day", "wristband"]
+    },
+    {
+      "id": "prop.wristwatch-broken",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Broken wristwatch",
+      "labelTh": "นาฬิกาข้อมือสายขาด",
+      "tags": ["prop", "comedy", "warm", "day", "wristwatch", "broken"]
+    },
+    {
+      "id": "prop.xray",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "X-ray",
+      "labelTh": "ฟิล์มเอกซเรย์",
+      "tags": ["prop", "comedy", "warm", "day", "xray"]
+    },
+    {
+      "id": "prop.yellow-card",
+      "bucket": "prop",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Referee yellow card",
+      "labelTh": "ใบเหลืองกรรมการ",
+      "tags": ["prop", "comedy", "warm", "day", "yellow", "card"]
+    },
+    {
+      "id": "poster.saga-02-velvet-contract-cover",
+      "bucket": "cover",
+      "style": "romance",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga 02 Velvet Contract Cover",
+      "labelTh": "Saga 02 Velvet Contract Cover",
+      "tags": ["cover", "romance", "warm", "day", "saga", "velvet", "contract"]
+    },
+    {
+      "id": "poster.saga-03-rain-bus-stop-cover",
+      "bucket": "cover",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "rain",
+      "labelEn": "Saga 03 Rain Bus Stop Cover",
+      "labelTh": "Saga 03 Rain Bus Stop Cover",
+      "tags": ["cover", "campus", "romantic", "rain", "saga", "bus", "stop"]
+    },
+    {
+      "id": "poster.saga-04-crimson-masquerade-cover",
+      "bucket": "cover",
+      "style": "dark-gothic",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Saga 04 Crimson Masquerade Cover",
+      "labelTh": "Saga 04 Crimson Masquerade Cover",
+      "tags": ["cover", "dark-gothic", "warm", "night", "saga", "crimson", "masquerade"]
+    },
+    {
+      "id": "poster.saga-05-backstage-idol-cover",
+      "bucket": "cover",
+      "style": "romance",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga 05 Backstage Idol Cover",
+      "labelTh": "Saga 05 Backstage Idol Cover",
+      "tags": ["cover", "romance", "warm", "day", "saga", "backstage", "idol"]
+    },
+    {
+      "id": "poster.saga-06-villainess-cover",
+      "bucket": "cover",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga 06 Villainess Cover",
+      "labelTh": "Saga 06 Villainess Cover",
+      "tags": ["cover", "manhwa", "warm", "day", "saga", "villainess"]
+    },
+    {
+      "id": "poster.saga-07-midnight-izakaya-cover",
+      "bucket": "cover",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "night",
+      "labelEn": "Saga 07 Midnight Izakaya Cover",
+      "labelTh": "Saga 07 Midnight Izakaya Cover",
+      "tags": ["cover", "campus", "romantic", "night", "saga", "midnight", "izakaya"]
+    },
+    {
+      "id": "poster.saga-08-neon-bangkok-cover",
+      "bucket": "cover",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Saga 08 Neon Bangkok Cover",
+      "labelTh": "Saga 08 Neon Bangkok Cover",
+      "tags": ["cover", "cyber", "warm", "night", "saga", "neon", "bangkok"]
+    },
+    {
+      "id": "poster.saga-09-lotus-palace-cover",
+      "bucket": "cover",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga 09 Lotus Palace Cover",
+      "labelTh": "Saga 09 Lotus Palace Cover",
+      "tags": ["cover", "manhwa", "warm", "day", "saga", "lotus", "palace"]
+    },
+    {
+      "id": "cast.astra.caspian.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Caspian",
+      "labelTh": "Astra Caspian",
+      "poses": {
+        "neutral": "cast.astra.caspian.neutral",
+        "smirk": "cast.astra.caspian.smirk"
+      },
+      "tags": ["character", "manhwa", "warm", "astra", "caspian"]
+    },
+    {
+      "id": "cast.astra.kael.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Kael",
+      "labelTh": "Astra Kael",
+      "poses": {
+        "neutral": "cast.astra.kael.neutral"
+      },
+      "tags": ["character", "manhwa", "warm", "astra", "kael"]
+    },
+    {
+      "id": "cast.astra.luna.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Luna",
+      "labelTh": "Astra Luna",
+      "poses": {
+        "neutral": "cast.astra.luna.neutral"
+      },
+      "tags": ["character", "manhwa", "warm", "astra", "luna"]
+    },
+    {
+      "id": "cast.astra.mirelle.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Mirelle",
+      "labelTh": "Astra Mirelle",
+      "poses": {
+        "neutral": "cast.astra.mirelle.neutral",
+        "serious": "cast.astra.mirelle.serious"
+      },
+      "tags": ["character", "manhwa", "warm", "astra", "mirelle"]
+    },
+    {
+      "id": "cast.astra.scarlet.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Scarlet",
+      "labelTh": "Astra Scarlet",
+      "poses": {
+        "angry": "cast.astra.scarlet.angry",
+        "blink": "cast.astra.scarlet.blink",
+        "blush": "cast.astra.scarlet.blush",
+        "neutral": "cast.astra.scarlet.neutral"
+      },
+      "tags": ["character", "manhwa", "warm", "astra", "scarlet"]
+    },
+    {
+      "id": "cast.astra.selena.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Selena",
+      "labelTh": "Astra Selena",
+      "poses": {
+        "blink": "cast.astra.selena.blink",
+        "neutral": "cast.astra.selena.neutral",
+        "teasing": "cast.astra.selena.teasing"
+      },
+      "tags": ["character", "manhwa", "warm", "astra", "selena"]
+    },
+    {
+      "id": "cast.astra.vivienne.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Astra Vivienne",
+      "labelTh": "Astra Vivienne",
+      "poses": {
+        "blink": "cast.astra.vivienne.blink",
+        "blush": "cast.astra.vivienne.blush",
+        "neutral": "cast.astra.vivienne.neutral"
+      },
+      "tags": ["character", "manhwa", "warm", "astra", "vivienne"]
+    },
+    {
+      "id": "cast.case.butler.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The white-gloved butler",
+      "labelTh": "พ่อบ้านถุงมือขาว",
+      "poses": {
+        "neutral": "cast.case.butler.neutral",
+        "roast-laugh": "cast.case.butler.roast-laugh",
+        "shocked-rage": "cast.case.butler.shocked-rage",
+        "speaking": "cast.case.butler.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "butler"]
+    },
+    {
+      "id": "cast.case.dorm-ghost.neutral",
+      "bucket": "character",
+      "style": "dark-gothic",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "The dorm head's ghost",
+      "labelTh": "ผีหัวหน้าหอ",
+      "poses": {
+        "neutral": "cast.case.dorm-ghost.neutral",
+        "roast-laugh": "cast.case.dorm-ghost.roast-laugh",
+        "shocked-rage": "cast.case.dorm-ghost.shocked-rage",
+        "speaking": "cast.case.dorm-ghost.speaking"
+      },
+      "tags": ["character", "dark-gothic", "spooky", "case", "dorm", "ghost"]
+    },
+    {
+      "id": "cast.case.forensic.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The forensic nerd",
+      "labelTh": "หมอพิสูจน์หลักฐาน",
+      "poses": {
+        "neutral": "cast.case.forensic.neutral",
+        "roast-laugh": "cast.case.forensic.roast-laugh",
+        "shocked-rage": "cast.case.forensic.shocked-rage",
+        "speaking": "cast.case.forensic.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "forensic"]
+    },
+    {
+      "id": "cast.case.guard-uncle.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The sleepy guard",
+      "labelTh": "ลุงยามง่วง",
+      "poses": {
+        "neutral": "cast.case.guard-uncle.neutral",
+        "roast-laugh": "cast.case.guard-uncle.roast-laugh",
+        "shocked-rage": "cast.case.guard-uncle.shocked-rage",
+        "speaking": "cast.case.guard-uncle.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "guard", "uncle"]
+    },
+    {
+      "id": "cast.case.heir.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The spoiled heir",
+      "labelTh": "คุณชายทายาท",
+      "poses": {
+        "neutral": "cast.case.heir.neutral",
+        "roast-laugh": "cast.case.heir.roast-laugh",
+        "shocked-rage": "cast.case.heir.shocked-rage",
+        "speaking": "cast.case.heir.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "heir"]
+    },
+    {
+      "id": "cast.case.inspector.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The sharp inspector",
+      "labelTh": "ผู้กองบ๊อบสั้น",
+      "poses": {
+        "neutral": "cast.case.inspector.neutral",
+        "roast-laugh": "cast.case.inspector.roast-laugh",
+        "shocked-rage": "cast.case.inspector.shocked-rage",
+        "speaking": "cast.case.inspector.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "inspector"]
+    },
+    {
+      "id": "cast.case.janitor.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The cleaner who knows",
+      "labelTh": "ป้าแม่บ้านผู้รู้ทุกอย่าง",
+      "poses": {
+        "neutral": "cast.case.janitor.neutral",
+        "roast-laugh": "cast.case.janitor.roast-laugh",
+        "shocked-rage": "cast.case.janitor.shocked-rage",
+        "speaking": "cast.case.janitor.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "janitor"]
+    },
+    {
+      "id": "cast.case.landlady.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The landlady",
+      "labelTh": "เจ๊เจ้าของหอ",
+      "poses": {
+        "neutral": "cast.case.landlady.neutral",
+        "roast-laugh": "cast.case.landlady.roast-laugh",
+        "shocked-rage": "cast.case.landlady.shocked-rage",
+        "speaking": "cast.case.landlady.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "landlady"]
+    },
+    {
+      "id": "cast.case.medium.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The spirit medium",
+      "labelTh": "แม่หมอ",
+      "poses": {
+        "neutral": "cast.case.medium.neutral",
+        "roast-laugh": "cast.case.medium.roast-laugh",
+        "shocked-rage": "cast.case.medium.shocked-rage",
+        "speaking": "cast.case.medium.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "medium"]
+    },
+    {
+      "id": "cast.case.rider.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "The delivery rider",
+      "labelTh": "ไรเดอร์ส่งข้าว",
+      "poses": {
+        "neutral": "cast.case.rider.neutral",
+        "roast-laugh": "cast.case.rider.roast-laugh",
+        "shocked-rage": "cast.case.rider.shocked-rage",
+        "speaking": "cast.case.rider.speaking"
+      },
+      "tags": ["character", "comedy", "warm", "case", "rider"]
+    },
+    {
+      "id": "cast.classroom-r301.ajarn-pae.neutral",
+      "bucket": "character",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Professor Pae",
+      "labelTh": "อาจารย์เป๊ะ",
+      "poses": {
+        "blink": "cast.classroom-r301.ajarn-pae.blink",
+        "facepalm-done": "cast.classroom-r301.ajarn-pae.facepalm-done",
+        "mouth-half": "cast.classroom-r301.ajarn-pae.mouth-half",
+        "mouth-open": "cast.classroom-r301.ajarn-pae.mouth-open",
+        "neutral": "cast.classroom-r301.ajarn-pae.neutral",
+        "roast-laugh": "cast.classroom-r301.ajarn-pae.roast-laugh",
+        "shocked-rage": "cast.classroom-r301.ajarn-pae.shocked-rage",
+        "speaking": "cast.classroom-r301.ajarn-pae.speaking"
+      },
+      "tags": ["character", "campus", "funny", "classroom", "r301", "ajarn", "pae"]
+    },
+    {
+      "id": "cast.classroom-r301.captain-joke.neutral",
+      "bucket": "character",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Joke the ringleader",
+      "labelTh": "โจ๊ก หัวโจก",
+      "poses": {
+        "blink": "cast.classroom-r301.captain-joke.blink",
+        "facepalm-done": "cast.classroom-r301.captain-joke.facepalm-done",
+        "mouth-half": "cast.classroom-r301.captain-joke.mouth-half",
+        "mouth-open": "cast.classroom-r301.captain-joke.mouth-open",
+        "neutral": "cast.classroom-r301.captain-joke.neutral",
+        "roast-laugh": "cast.classroom-r301.captain-joke.roast-laugh",
+        "shocked-rage": "cast.classroom-r301.captain-joke.shocked-rage",
+        "speaking": "cast.classroom-r301.captain-joke.speaking"
+      },
+      "tags": ["character", "campus", "funny", "classroom", "r301", "captain", "joke"]
+    },
+    {
+      "id": "cast.classroom-r301.gossip-queen.neutral",
+      "bucket": "character",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Pim the grapevine",
+      "labelTh": "พิม ข่าวไว",
+      "poses": {
+        "blink": "cast.classroom-r301.gossip-queen.blink",
+        "facepalm-done": "cast.classroom-r301.gossip-queen.facepalm-done",
+        "mouth-half": "cast.classroom-r301.gossip-queen.mouth-half",
+        "mouth-open": "cast.classroom-r301.gossip-queen.mouth-open",
+        "neutral": "cast.classroom-r301.gossip-queen.neutral",
+        "roast-laugh": "cast.classroom-r301.gossip-queen.roast-laugh",
+        "shocked-rage": "cast.classroom-r301.gossip-queen.shocked-rage",
+        "speaking": "cast.classroom-r301.gossip-queen.speaking"
+      },
+      "tags": ["character", "campus", "funny", "classroom", "r301", "gossip", "queen"]
+    },
+    {
+      "id": "cast.dorm-night.jay.neutral",
+      "bucket": "character",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Jay next door",
+      "labelTh": "เจ ข้างห้อง",
+      "poses": {
+        "facepalm-done": "cast.dorm-night.jay.facepalm-done",
+        "neutral": "cast.dorm-night.jay.neutral",
+        "roast-laugh": "cast.dorm-night.jay.roast-laugh",
+        "shocked-rage": "cast.dorm-night.jay.shocked-rage"
+      },
+      "tags": ["character", "campus", "funny", "dorm", "night", "jay"]
+    },
+    {
+      "id": "cast.dorm-night.somjeed.neutral",
+      "bucket": "character",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Somjeed the detective cat",
+      "labelTh": "สมจี๊ด แมวนักสืบ",
+      "poses": {
+        "facepalm-done": "cast.dorm-night.somjeed.facepalm-done",
+        "neutral": "cast.dorm-night.somjeed.neutral",
+        "roast-laugh": "cast.dorm-night.somjeed.roast-laugh",
+        "shocked-rage": "cast.dorm-night.somjeed.shocked-rage"
+      },
+      "tags": ["character", "campus", "funny", "dorm", "night", "somjeed"]
+    },
+    {
+      "id": "cast.dorm-night.ton.neutral",
+      "bucket": "character",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Ton the roommate",
+      "labelTh": "ต้น รูมเมท",
+      "poses": {
+        "facepalm-done": "cast.dorm-night.ton.facepalm-done",
+        "neutral": "cast.dorm-night.ton.neutral",
+        "roast-laugh": "cast.dorm-night.ton.roast-laugh",
+        "shocked-rage": "cast.dorm-night.ton.shocked-rage"
+      },
+      "tags": ["character", "campus", "funny", "dorm", "night", "ton"]
+    },
+    {
+      "id": "cast.fantasy-throne.king.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "The king",
+      "labelTh": "พระราชา",
+      "poses": {
+        "facepalm-done": "cast.fantasy-throne.king.facepalm-done",
+        "neutral": "cast.fantasy-throne.king.neutral",
+        "roast-laugh": "cast.fantasy-throne.king.roast-laugh",
+        "shocked-rage": "cast.fantasy-throne.king.shocked-rage"
+      },
+      "tags": ["character", "manhwa", "epic", "fantasy", "throne", "king"]
+    },
+    {
+      "id": "cast.fantasy-throne.mage.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "The jumpy mage",
+      "labelTh": "จอมเวทขี้ตกใจ",
+      "poses": {
+        "facepalm-done": "cast.fantasy-throne.mage.facepalm-done",
+        "neutral": "cast.fantasy-throne.mage.neutral",
+        "roast-laugh": "cast.fantasy-throne.mage.roast-laugh",
+        "shocked-rage": "cast.fantasy-throne.mage.shocked-rage"
+      },
+      "tags": ["character", "manhwa", "epic", "fantasy", "throne", "mage"]
+    },
+    {
+      "id": "cast.fantasy-throne.pawn-uncle.neutral",
+      "bucket": "character",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "Pawnshop uncle",
+      "labelTh": "ลุงโรงรับจำนำ",
+      "poses": {
+        "facepalm-done": "cast.fantasy-throne.pawn-uncle.facepalm-done",
+        "neutral": "cast.fantasy-throne.pawn-uncle.neutral",
+        "roast-laugh": "cast.fantasy-throne.pawn-uncle.roast-laugh",
+        "shocked-rage": "cast.fantasy-throne.pawn-uncle.shocked-rage"
+      },
+      "tags": ["character", "manhwa", "epic", "fantasy", "throne", "pawn", "uncle"]
+    },
+    {
+      "id": "cast.office-meeting.hr-head.neutral",
+      "bucket": "character",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Head of HR",
+      "labelTh": "หัวหน้าฝ่ายบุคคล",
+      "poses": {
+        "facepalm-done": "cast.office-meeting.hr-head.facepalm-done",
+        "neutral": "cast.office-meeting.hr-head.neutral",
+        "roast-laugh": "cast.office-meeting.hr-head.roast-laugh",
+        "shocked-rage": "cast.office-meeting.hr-head.shocked-rage"
+      },
+      "tags": ["character", "modern-real", "tense", "office", "meeting", "head"]
+    },
+    {
+      "id": "cast.office-meeting.senior-hype.neutral",
+      "bucket": "character",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Kong the hype guy",
+      "labelTh": "พี่ก้อง สายไฮป์",
+      "poses": {
+        "facepalm-done": "cast.office-meeting.senior-hype.facepalm-done",
+        "neutral": "cast.office-meeting.senior-hype.neutral",
+        "roast-laugh": "cast.office-meeting.senior-hype.roast-laugh",
+        "shocked-rage": "cast.office-meeting.senior-hype.shocked-rage"
+      },
+      "tags": ["character", "modern-real", "tense", "office", "meeting", "senior", "hype"]
+    },
+    {
+      "id": "cast.office-meeting.vip-client.neutral",
+      "bucket": "character",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "The VIP client",
+      "labelTh": "ลูกค้าคนสำคัญ",
+      "poses": {
+        "facepalm-done": "cast.office-meeting.vip-client.facepalm-done",
+        "neutral": "cast.office-meeting.vip-client.neutral",
+        "roast-laugh": "cast.office-meeting.vip-client.roast-laugh",
+        "shocked-rage": "cast.office-meeting.vip-client.shocked-rage"
+      },
+      "tags": ["character", "modern-real", "tense", "office", "meeting", "vip", "client"]
+    },
+    {
+      "id": "cast.rooftop-mookata.guy.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Cool Guy",
+      "labelTh": "กาย มาดนิ่ง",
+      "poses": {
+        "facepalm-done": "cast.rooftop-mookata.guy.facepalm-done",
+        "neutral": "cast.rooftop-mookata.guy.neutral",
+        "roast-laugh": "cast.rooftop-mookata.guy.roast-laugh",
+        "shocked-rage": "cast.rooftop-mookata.guy.shocked-rage"
+      },
+      "tags": ["character", "comedy", "funny", "rooftop", "mookata", "guy"]
+    },
+    {
+      "id": "cast.rooftop-mookata.mind.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Mind with the pink bow",
+      "labelTh": "มายด์ โบว์ชมพู",
+      "poses": {
+        "facepalm-done": "cast.rooftop-mookata.mind.facepalm-done",
+        "neutral": "cast.rooftop-mookata.mind.neutral",
+        "roast-laugh": "cast.rooftop-mookata.mind.roast-laugh",
+        "shocked-rage": "cast.rooftop-mookata.mind.shocked-rage"
+      },
+      "tags": ["character", "comedy", "funny", "rooftop", "mookata", "mind"]
+    },
+    {
+      "id": "cast.rooftop-mookata.palm.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Palm with the camera",
+      "labelTh": "ปาล์ม สายถ่ายรูป",
+      "poses": {
+        "facepalm-done": "cast.rooftop-mookata.palm.facepalm-done",
+        "neutral": "cast.rooftop-mookata.palm.neutral",
+        "roast-laugh": "cast.rooftop-mookata.palm.roast-laugh",
+        "shocked-rage": "cast.rooftop-mookata.palm.shocked-rage"
+      },
+      "tags": ["character", "comedy", "funny", "rooftop", "mookata", "palm"]
+    },
+    {
+      "id": "cast.uw.bank-manager.neutral",
+      "bucket": "character",
+      "style": "modern-real",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Bank Manager",
+      "labelTh": "Uw Bank Manager",
+      "poses": {
+        "neutral": "cast.uw.bank-manager.neutral"
+      },
+      "tags": ["character", "modern-real", "warm", "bank", "manager"]
+    },
+    {
+      "id": "cast.uw.bank-robber.neutral",
+      "bucket": "character",
+      "style": "modern-real",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Bank Robber",
+      "labelTh": "Uw Bank Robber",
+      "poses": {
+        "neutral": "cast.uw.bank-robber.neutral"
+      },
+      "tags": ["character", "modern-real", "warm", "bank", "robber"]
+    },
+    {
+      "id": "cast.uw.bomb-cutter.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Bomb Cutter",
+      "labelTh": "Uw Bomb Cutter",
+      "poses": {
+        "neutral": "cast.uw.bomb-cutter.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "bomb", "cutter"]
+    },
+    {
+      "id": "cast.uw.bomb-guide.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Bomb Guide",
+      "labelTh": "Uw Bomb Guide",
+      "poses": {
+        "neutral": "cast.uw.bomb-guide.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "bomb", "guide"]
+    },
+    {
+      "id": "cast.uw.chem-coach.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Chem Coach",
+      "labelTh": "Uw Chem Coach",
+      "poses": {
+        "neutral": "cast.uw.chem-coach.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "chem", "coach"]
+    },
+    {
+      "id": "cast.uw.court-prosecutor.neutral",
+      "bucket": "character",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Uw Court Prosecutor",
+      "labelTh": "Uw Court Prosecutor",
+      "poses": {
+        "neutral": "cast.uw.court-prosecutor.neutral"
+      },
+      "tags": ["character", "modern-real", "tense", "court", "prosecutor"]
+    },
+    {
+      "id": "cast.uw.cyber-anchor.neutral",
+      "bucket": "character",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Cyber Anchor",
+      "labelTh": "Uw Cyber Anchor",
+      "poses": {
+        "neutral": "cast.uw.cyber-anchor.neutral"
+      },
+      "tags": ["character", "cyber", "warm", "anchor"]
+    },
+    {
+      "id": "cast.uw.cyber-guard.neutral",
+      "bucket": "character",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Cyber Guard",
+      "labelTh": "Uw Cyber Guard",
+      "poses": {
+        "neutral": "cast.uw.cyber-guard.neutral"
+      },
+      "tags": ["character", "cyber", "warm", "guard"]
+    },
+    {
+      "id": "cast.uw.donut-cop.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Donut Cop",
+      "labelTh": "Uw Donut Cop",
+      "poses": {
+        "neutral": "cast.uw.donut-cop.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "donut", "cop"]
+    },
+    {
+      "id": "cast.uw.dragon-miner.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Dragon Miner",
+      "labelTh": "Uw Dragon Miner",
+      "poses": {
+        "neutral": "cast.uw.dragon-miner.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "dragon", "miner"]
+    },
+    {
+      "id": "cast.uw.fence-uncle.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Fence Uncle",
+      "labelTh": "Uw Fence Uncle",
+      "poses": {
+        "neutral": "cast.uw.fence-uncle.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "fence", "uncle"]
+    },
+    {
+      "id": "cast.uw.mist-princess.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Mist Princess",
+      "labelTh": "Uw Mist Princess",
+      "poses": {
+        "neutral": "cast.uw.mist-princess.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "mist", "princess"]
+    },
+    {
+      "id": "cast.uw.porch-auntie.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Porch Auntie",
+      "labelTh": "Uw Porch Auntie",
+      "poses": {
+        "neutral": "cast.uw.porch-auntie.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "porch", "auntie"]
+    },
+    {
+      "id": "cast.uw.rankf-hunter.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Rankf Hunter",
+      "labelTh": "Uw Rankf Hunter",
+      "poses": {
+        "neutral": "cast.uw.rankf-hunter.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "rankf", "hunter"]
+    },
+    {
+      "id": "cast.uw.taxi-caller.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Taxi Caller",
+      "labelTh": "Uw Taxi Caller",
+      "poses": {
+        "neutral": "cast.uw.taxi-caller.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "taxi", "caller"]
+    },
+    {
+      "id": "cast.uw.timeloop-girl.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Uw Timeloop Girl",
+      "labelTh": "Uw Timeloop Girl",
+      "poses": {
+        "neutral": "cast.uw.timeloop-girl.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "timeloop", "girl"]
+    },
+    {
+      "id": "cast.saga02.kirin.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga02 Kirin",
+      "labelTh": "Saga02 Kirin",
+      "poses": {
+        "neutral": "cast.saga02.kirin.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga02", "kirin"]
+    },
+    {
+      "id": "cast.saga02.praewa.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga02 Praewa",
+      "labelTh": "Saga02 Praewa",
+      "poses": {
+        "neutral": "cast.saga02.praewa.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga02", "praewa"]
+    },
+    {
+      "id": "cast.saga02.nalin.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga02 Nalin",
+      "labelTh": "Saga02 Nalin",
+      "poses": {
+        "neutral": "cast.saga02.nalin.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga02", "nalin"]
+    },
+    {
+      "id": "cast.saga02.peem.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga02 Peem",
+      "labelTh": "Saga02 Peem",
+      "poses": {
+        "neutral": "cast.saga02.peem.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga02", "peem"]
+    },
+    {
+      "id": "cast.saga03.mesa.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga03 Mesa",
+      "labelTh": "Saga03 Mesa",
+      "poses": {
+        "neutral": "cast.saga03.mesa.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga03", "mesa"]
+    },
+    {
+      "id": "cast.saga03.patcha.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga03 Patcha",
+      "labelTh": "Saga03 Patcha",
+      "poses": {
+        "neutral": "cast.saga03.patcha.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga03", "patcha"]
+    },
+    {
+      "id": "cast.saga03.time.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga03 Time",
+      "labelTh": "Saga03 Time",
+      "poses": {
+        "neutral": "cast.saga03.time.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga03", "time"]
+    },
+    {
+      "id": "cast.saga03.khaopan.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga03 Khaopan",
+      "labelTh": "Saga03 Khaopan",
+      "poses": {
+        "neutral": "cast.saga03.khaopan.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga03", "khaopan"]
+    },
+    {
+      "id": "cast.saga04.calix.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga04 Calix",
+      "labelTh": "Saga04 Calix",
+      "poses": {
+        "neutral": "cast.saga04.calix.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga04", "calix"]
+    },
+    {
+      "id": "cast.saga04.rosalin.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga04 Rosalin",
+      "labelTh": "Saga04 Rosalin",
+      "poses": {
+        "neutral": "cast.saga04.rosalin.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga04", "rosalin"]
+    },
+    {
+      "id": "cast.saga04.sebastian.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga04 Sebastian",
+      "labelTh": "Saga04 Sebastian",
+      "poses": {
+        "neutral": "cast.saga04.sebastian.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga04", "sebastian"]
+    },
+    {
+      "id": "cast.saga04.vela.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga04 Vela",
+      "labelTh": "Saga04 Vela",
+      "poses": {
+        "neutral": "cast.saga04.vela.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga04", "vela"]
+    },
+    {
+      "id": "cast.saga05.sora.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga05 Sora",
+      "labelTh": "Saga05 Sora",
+      "poses": {
+        "neutral": "cast.saga05.sora.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga05", "sora"]
+    },
+    {
+      "id": "cast.saga05.ray.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga05 Ray",
+      "labelTh": "Saga05 Ray",
+      "poses": {
+        "neutral": "cast.saga05.ray.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga05", "ray"]
+    },
+    {
+      "id": "cast.saga05.minji.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga05 Minji",
+      "labelTh": "Saga05 Minji",
+      "poses": {
+        "neutral": "cast.saga05.minji.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga05", "minji"]
+    },
+    {
+      "id": "cast.saga05.peach.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga05 Peach",
+      "labelTh": "Saga05 Peach",
+      "poses": {
+        "neutral": "cast.saga05.peach.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga05", "peach"]
+    },
+    {
+      "id": "cast.saga06.lucien.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga06 Lucien",
+      "labelTh": "Saga06 Lucien",
+      "poses": {
+        "neutral": "cast.saga06.lucien.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga06", "lucien"]
+    },
+    {
+      "id": "cast.saga06.kaiden.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga06 Kaiden",
+      "labelTh": "Saga06 Kaiden",
+      "poses": {
+        "neutral": "cast.saga06.kaiden.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga06", "kaiden"]
+    },
+    {
+      "id": "cast.saga06.eve.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga06 Eve",
+      "labelTh": "Saga06 Eve",
+      "poses": {
+        "neutral": "cast.saga06.eve.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga06", "eve"]
+    },
+    {
+      "id": "cast.saga06.aurelia.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga06 Aurelia",
+      "labelTh": "Saga06 Aurelia",
+      "poses": {
+        "neutral": "cast.saga06.aurelia.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga06", "aurelia"]
+    },
+    {
+      "id": "cast.saga07.rin.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga07 Rin",
+      "labelTh": "Saga07 Rin",
+      "poses": {
+        "neutral": "cast.saga07.rin.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga07", "rin"]
+    },
+    {
+      "id": "cast.saga07.shun.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga07 Shun",
+      "labelTh": "Saga07 Shun",
+      "poses": {
+        "neutral": "cast.saga07.shun.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga07", "shun"]
+    },
+    {
+      "id": "cast.saga07.alice.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga07 Alice",
+      "labelTh": "Saga07 Alice",
+      "poses": {
+        "neutral": "cast.saga07.alice.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga07", "alice"]
+    },
+    {
+      "id": "cast.saga07.tanwa.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga07 Tanwa",
+      "labelTh": "Saga07 Tanwa",
+      "poses": {
+        "neutral": "cast.saga07.tanwa.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga07", "tanwa"]
+    },
+    {
+      "id": "cast.saga08.nova.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga08 Nova",
+      "labelTh": "Saga08 Nova",
+      "poses": {
+        "neutral": "cast.saga08.nova.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga08", "nova"]
+    },
+    {
+      "id": "cast.saga08.kram.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga08 Kram",
+      "labelTh": "Saga08 Kram",
+      "poses": {
+        "neutral": "cast.saga08.kram.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga08", "kram"]
+    },
+    {
+      "id": "cast.saga08.vee.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga08 Vee",
+      "labelTh": "Saga08 Vee",
+      "poses": {
+        "neutral": "cast.saga08.vee.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga08", "vee"]
+    },
+    {
+      "id": "cast.saga08.zero.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga08 Zero",
+      "labelTh": "Saga08 Zero",
+      "poses": {
+        "neutral": "cast.saga08.zero.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga08", "zero"]
+    },
+    {
+      "id": "cast.saga09.varin.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga09 Varin",
+      "labelTh": "Saga09 Varin",
+      "poses": {
+        "neutral": "cast.saga09.varin.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga09", "varin"]
+    },
+    {
+      "id": "cast.saga09.bussaba.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga09 Bussaba",
+      "labelTh": "Saga09 Bussaba",
+      "poses": {
+        "neutral": "cast.saga09.bussaba.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga09", "bussaba"]
+    },
+    {
+      "id": "cast.saga09.payak.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga09 Payak",
+      "labelTh": "Saga09 Payak",
+      "poses": {
+        "neutral": "cast.saga09.payak.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga09", "payak"]
+    },
+    {
+      "id": "cast.saga09.chanjao.neutral",
+      "bucket": "character",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga09 Chanjao",
+      "labelTh": "Saga09 Chanjao",
+      "poses": {
+        "neutral": "cast.saga09.chanjao.neutral"
+      },
+      "tags": ["character", "comedy", "warm", "saga09", "chanjao"]
+    },
+    {
+      "id": "audio.bgm.lobby",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Lobby",
+      "labelTh": "Lobby",
+      "durationMs": 4000,
+      "tags": ["bgm", "comedy", "warm", "lobby"]
+    },
+    {
+      "id": "audio.bgm.tension",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Tension",
+      "labelTh": "Tension",
+      "durationMs": 4000,
+      "tags": ["bgm", "comedy", "warm", "tension"]
+    },
+    {
+      "id": "audio.bgm.bed",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Bed",
+      "labelTh": "Bed",
+      "durationMs": 4000,
+      "tags": ["bgm", "comedy", "warm", "bed"]
+    },
+    {
+      "id": "audio.bgm.ending",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Ending",
+      "labelTh": "Ending",
+      "durationMs": 4000,
+      "tags": ["bgm", "comedy", "warm", "ending"]
+    },
+    {
+      "id": "audio.sting.classroom-r301",
+      "bucket": "sfx",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Classroom R301",
+      "labelTh": "Classroom R301",
+      "durationMs": 1600,
+      "tags": ["sting", "campus", "funny", "classroom", "r301"]
+    },
+    {
+      "id": "audio.sting.dorm-night",
+      "bucket": "sfx",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "night",
+      "labelEn": "Dorm Night",
+      "labelTh": "Dorm Night",
+      "durationMs": 1600,
+      "tags": ["sting", "campus", "funny", "dorm", "night"]
+    },
+    {
+      "id": "audio.sting.fantasy-throne",
+      "bucket": "sfx",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "Fantasy Throne",
+      "labelTh": "Fantasy Throne",
+      "durationMs": 1600,
+      "tags": ["sting", "manhwa", "epic", "fantasy", "throne"]
+    },
+    {
+      "id": "audio.sting.office-meeting",
+      "bucket": "sfx",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Office Meeting",
+      "labelTh": "Office Meeting",
+      "durationMs": 1600,
+      "tags": ["sting", "modern-real", "tense", "office", "meeting"]
+    },
+    {
+      "id": "audio.sting.rooftop-mookata",
+      "bucket": "sfx",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "Rooftop Mookata",
+      "labelTh": "Rooftop Mookata",
+      "durationMs": 1600,
+      "tags": ["sting", "comedy", "funny", "rooftop", "mookata"]
+    },
+    {
+      "id": "audio.sting.interrogation-sync",
+      "bucket": "sfx",
+      "style": "comedy",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "Interrogation Sync",
+      "labelTh": "Interrogation Sync",
+      "durationMs": 1600,
+      "tags": ["sting", "comedy", "tense", "interrogation", "sync"]
+    },
+    {
+      "id": "audio.sting.live-talkshow",
+      "bucket": "sfx",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Live Talkshow",
+      "labelTh": "Live Talkshow",
+      "durationMs": 1600,
+      "tags": ["sting", "comedy", "warm", "live", "talkshow"]
+    },
+    {
+      "id": "audio.sting.startup-scam-pitch",
+      "bucket": "sfx",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Startup Scam Pitch",
+      "labelTh": "Startup Scam Pitch",
+      "durationMs": 1600,
+      "tags": ["sting", "comedy", "warm", "startup", "scam", "pitch"]
+    },
+    {
+      "id": "audio.sting.wedding-disaster",
+      "bucket": "sfx",
+      "style": "romance",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Wedding Disaster",
+      "labelTh": "Wedding Disaster",
+      "durationMs": 1600,
+      "tags": ["sting", "romance", "romantic", "wedding", "disaster"]
+    },
+    {
+      "id": "audio.sting.haunted-temple-3am",
+      "bucket": "sfx",
+      "style": "dark-gothic",
+      "mood": "spooky",
+      "timeOfDay": "day",
+      "labelEn": "Haunted Temple 3am",
+      "labelTh": "Haunted Temple 3am",
+      "durationMs": 1600,
+      "tags": ["sting", "dark-gothic", "spooky", "haunted", "temple", "3am"]
+    },
+    {
+      "id": "audio.sting.parents-curfew-2am",
+      "bucket": "sfx",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Parents Curfew 2am",
+      "labelTh": "Parents Curfew 2am",
+      "durationMs": 1600,
+      "tags": ["sting", "comedy", "warm", "parents", "curfew", "2am"]
+    },
+    {
+      "id": "audio.bgm.saga-academy",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga Academy",
+      "labelTh": "Saga Academy",
+      "durationMs": 50000,
+      "tags": ["bgm", "comedy", "warm", "saga", "academy"]
+    },
+    {
+      "id": "audio.bgm.saga-midnight",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "night",
+      "labelEn": "Saga Midnight",
+      "labelTh": "Saga Midnight",
+      "durationMs": 50000,
+      "tags": ["bgm", "comedy", "warm", "saga", "midnight"]
+    },
+    {
+      "id": "audio.bgm.saga-duel",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "Saga Duel",
+      "labelTh": "Saga Duel",
+      "durationMs": 50000,
+      "tags": ["bgm", "comedy", "epic", "saga", "duel"]
+    },
+    {
+      "id": "audio.bgm.saga-tension",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga Tension",
+      "labelTh": "Saga Tension",
+      "durationMs": 50000,
+      "tags": ["bgm", "comedy", "warm", "saga", "tension"]
+    },
+    {
+      "id": "audio.bgm.saga-romance",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Saga Romance",
+      "labelTh": "Saga Romance",
+      "durationMs": 50000,
+      "tags": ["bgm", "comedy", "romantic", "saga", "romance"]
+    },
+    {
+      "id": "audio.bgm.saga-victory",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga Victory",
+      "labelTh": "Saga Victory",
+      "durationMs": 30960,
+      "tags": ["bgm", "comedy", "warm", "saga", "victory"]
+    },
+    {
+      "id": "audio.bgm.saga-cozy-cafe",
+      "bucket": "bgm",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "Saga Cozy Cafe",
+      "labelTh": "Saga Cozy Cafe",
+      "durationMs": 50000,
+      "tags": ["bgm", "campus", "romantic", "saga", "cozy", "cafe"]
+    },
+    {
+      "id": "audio.bgm.saga-gothic-waltz",
+      "bucket": "bgm",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga Gothic Waltz",
+      "labelTh": "Saga Gothic Waltz",
+      "durationMs": 38000,
+      "tags": ["bgm", "comedy", "warm", "saga", "gothic", "waltz"]
+    },
+    {
+      "id": "audio.bgm.saga-cyber-synth",
+      "bucket": "bgm",
+      "style": "cyber",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga Cyber Synth",
+      "labelTh": "Saga Cyber Synth",
+      "durationMs": 50000,
+      "tags": ["bgm", "cyber", "warm", "saga", "cyber", "synth"]
+    },
+    {
+      "id": "audio.bgm.saga-palace-flute",
+      "bucket": "bgm",
+      "style": "manhwa",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "Saga Palace Flute",
+      "labelTh": "Saga Palace Flute",
+      "durationMs": 50000,
+      "tags": ["bgm", "manhwa", "warm", "saga", "palace", "flute"]
+    },
+    {
+      "id": "stage3d.courtroom",
+      "bucket": "stage_3d",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "3D Courtroom",
+      "labelTh": "ห้องพิจารณาคดี 3D",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["3d", "stage_3d", "courtroom", "modern-real", "tense"]
+    },
+    {
+      "id": "stage3d.interrogation",
+      "bucket": "stage_3d",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "3D Interrogation Room",
+      "labelTh": "ห้องสอบสวน 3D",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["3d", "stage_3d", "interrogation", "modern-real", "tense"]
+    },
+    {
+      "id": "stage3d.classroom",
+      "bucket": "stage_3d",
+      "style": "campus",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "3D Classroom",
+      "labelTh": "ห้องเรียน 3D",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["3d", "stage_3d", "classroom", "campus", "funny"]
+    },
+    {
+      "id": "stage3d.rooftop",
+      "bucket": "stage_3d",
+      "style": "campus",
+      "mood": "romantic",
+      "timeOfDay": "day",
+      "labelEn": "3D Sunset Rooftop",
+      "labelTh": "ดาดฟ้ายามเย็น 3D",
+      "pairedBgmId": "audio.bgm.saga-romance",
+      "tags": ["3d", "stage_3d", "rooftop", "campus", "romantic"]
+    },
+    {
+      "id": "stage3d.dungeon",
+      "bucket": "stage_3d",
+      "style": "dark-gothic",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "3D Crystal Dungeon",
+      "labelTh": "ดันเจี้ยนคริสตัล 3D",
+      "pairedBgmId": "audio.bgm.saga-gothic-waltz",
+      "tags": ["3d", "stage_3d", "dungeon", "dark-gothic", "epic"]
+    },
+    {
+      "id": "stage3d.cyber-alley",
+      "bucket": "stage_3d",
+      "style": "cyber",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "3D Cyber Alley",
+      "labelTh": "ตรอกไซเบอร์ 3D",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["3d", "stage_3d", "cyber-alley", "cyber", "tense"]
+    },
+    {
+      "id": "stage3d.spaceship",
+      "bucket": "stage_3d",
+      "style": "cyber",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "3D Spaceship Bridge",
+      "labelTh": "สะพานเดินเรืออวกาศ 3D",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["3d", "stage_3d", "spaceship", "cyber", "epic"]
+    },
+    {
+      "id": "stage3d.cafe",
+      "bucket": "stage_3d",
+      "style": "campus",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "3D Cozy Cafe",
+      "labelTh": "คาเฟ่อบอุ่น 3D",
+      "pairedBgmId": "audio.bgm.saga-cozy-cafe",
+      "tags": ["3d", "stage_3d", "cafe", "campus", "warm"]
+    },
+    {
+      "id": "stage3d.stage-arena",
+      "bucket": "stage_3d",
+      "style": "manhwa",
+      "mood": "epic",
+      "timeOfDay": "day",
+      "labelEn": "3D Showdown Arena",
+      "labelTh": "เวทีประลอง 3D",
+      "pairedBgmId": "audio.bgm.saga-duel",
+      "tags": ["3d", "stage_3d", "stage-arena", "manhwa", "epic"]
+    },
+    {
+      "id": "stage3d.void-grid",
+      "bucket": "stage_3d",
+      "style": "cyber",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "3D Neon Grid",
+      "labelTh": "มิติตารางนีออน 3D",
+      "pairedBgmId": "audio.bgm.saga-cyber-synth",
+      "tags": ["3d", "stage_3d", "void-grid", "cyber", "tense"]
+    },
+    {
+      "id": "stage3d.backyard-fence",
+      "bucket": "stage_3d",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "3D Backyard Fence",
+      "labelTh": "รั้วหลังบ้าน 3D",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["3d", "stage_3d", "backyard-fence", "comedy", "funny"]
+    },
+    {
+      "id": "stage3d.voxel-meadow",
+      "bucket": "stage_3d",
+      "style": "comedy",
+      "mood": "warm",
+      "timeOfDay": "day",
+      "labelEn": "3D Voxel Meadow",
+      "labelTh": "ทุ่งหญ้าว็อกเซล 3D",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["3d", "stage_3d", "voxel-meadow", "comedy", "warm"]
+    },
+    {
+      "id": "stage3d.bank-vault",
+      "bucket": "stage_3d",
+      "style": "modern-real",
+      "mood": "tense",
+      "timeOfDay": "day",
+      "labelEn": "3D Bank Vault",
+      "labelTh": "ห้องนิรภัยธนาคาร 3D",
+      "pairedBgmId": "audio.bgm.saga-tension",
+      "tags": ["3d", "stage_3d", "bank-vault", "modern-real", "tense"]
+    },
+    {
+      "id": "stage3d.toon-porch",
+      "bucket": "stage_3d",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "3D Toon Porch",
+      "labelTh": "ระเบียงบ้านการ์ตูน 3D",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["3d", "stage_3d", "toon-porch", "comedy", "funny"]
+    },
+    {
+      "id": "stage3d.donut-street",
+      "bucket": "stage_3d",
+      "style": "comedy",
+      "mood": "funny",
+      "timeOfDay": "day",
+      "labelEn": "3D Donut Street",
+      "labelTh": "ถนนโดนัท 3D",
+      "pairedBgmId": "audio.bgm.lobby",
+      "tags": ["3d", "stage_3d", "donut-street", "comedy", "funny"]
+    }
+  ]
+}

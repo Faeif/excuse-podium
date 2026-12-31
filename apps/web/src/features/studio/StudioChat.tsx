@@ -93,6 +93,7 @@ interface StudioChatProps {
   offer: ChatModels
   signIn: string | null
   onPlay: () => void
+  onPublishNow?: (() => void) | undefined
 }
 
 export function StudioChat(props: StudioChatProps) {

@@ -20,7 +20,7 @@ import type { Bulkhead } from '../lib/bulkhead.ts'
 import { AppError } from '../lib/errors.ts'
 
 const HOUR_MS = 60 * 60_000
-const CAS_ID_RE = /^cas\.(glb|vrm|code|face-mesh|avatar|banner|post-image)\.[a-f0-9]{32}$/
+const CAS_ID_RE = /^cas\.(glb|vrm|code|face-mesh|avatar|banner|post-image|story-ref)\.[a-f0-9]{32}$/
 
 export interface CreatorAssetDeps {
   pool?: Pool | undefined
@@ -30,7 +30,8 @@ export interface CreatorAssetDeps {
   publicReadBulkhead?: Bulkhead | undefined
 }
 
-type AssetKind = 'glb' | 'vrm' | 'code' | 'face-mesh' | 'avatar' | 'banner' | 'post-image'
+type AssetKind =
+  'glb' | 'vrm' | 'code' | 'face-mesh' | 'avatar' | 'banner' | 'post-image' | 'story-ref'
 
 interface CreatorAssetRow {
   id: string
@@ -46,14 +47,16 @@ interface CreatorAssetRow {
 function extForKind(kind: AssetKind): 'glb' | 'vrm' | 'js' | 'json' | 'webp' {
   if (kind === 'code') return 'js'
   if (kind === 'face-mesh') return 'json'
-  if (kind === 'avatar' || kind === 'banner' || kind === 'post-image') return 'webp'
+  if (kind === 'avatar' || kind === 'banner' || kind === 'post-image' || kind === 'story-ref')
+    return 'webp'
   return kind
 }
 
 function contentTypeForKind(kind: AssetKind): string {
   if (kind === 'code') return 'application/javascript; charset=utf-8'
   if (kind === 'face-mesh') return 'application/json; charset=utf-8'
-  if (kind === 'avatar' || kind === 'banner' || kind === 'post-image') return 'image/webp'
+  if (kind === 'avatar' || kind === 'banner' || kind === 'post-image' || kind === 'story-ref')
+    return 'image/webp'
   return 'model/gltf-binary'
 }
 
@@ -114,7 +117,15 @@ export function registerCreatorAssetRoutes(
     }
 
     const kindHeader = (c.req.header('x-asset-kind') ?? 'glb').toLowerCase()
-    const allowedKinds = new Set(['glb', 'vrm', 'code', 'avatar', 'banner', 'post-image'])
+    const allowedKinds = new Set([
+      'glb',
+      'vrm',
+      'code',
+      'avatar',
+      'banner',
+      'post-image',
+      'story-ref',
+    ])
     if (!allowedKinds.has(kindHeader)) {
       throw new AppError(400, 'BAD_REQUEST')
     }
@@ -125,7 +136,7 @@ export function registerCreatorAssetRoutes(
     let triCount: number | null = null
     let meta: Record<string, unknown> = {}
 
-    if (kind === 'avatar' || kind === 'banner' || kind === 'post-image') {
+    if (kind === 'avatar' || kind === 'banner' || kind === 'post-image' || kind === 'story-ref') {
       try {
         const processed = await processUploadedImage(buf, kind as ImageUploadPreset)
         buf = processed.buffer
@@ -168,7 +179,7 @@ export function registerCreatorAssetRoutes(
     }
 
     const id =
-      kind === 'avatar' || kind === 'banner' || kind === 'post-image'
+      kind === 'avatar' || kind === 'banner' || kind === 'post-image' || kind === 'story-ref'
         ? `cas.${kind}.${sha256.slice(0, 32)}`
         : casAssetId(sha256, kind)
     const objectKey = `cas/${sha256}.${extForKind(kind)}`

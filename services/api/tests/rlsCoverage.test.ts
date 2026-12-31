@@ -31,6 +31,7 @@ const EXEMPT_NON_TENANT_TABLES = new Set([
   'claimed_free_grants', // Global anti-resignup fingerprint ledger (never user-readable)
   'story_metrics', // Public pre-computed story engagement counters & feed scores (no user_id)
   'outbox_events', // Internal transactional outbox relay table (service-only)
+  'vision_dna_cache', // Content-addressed SHA-256 visual style analysis cache (no user_id / PII)
 ])
 
 describe('PostgreSQL Row-Level Security (RLS) migration coverage', () => {

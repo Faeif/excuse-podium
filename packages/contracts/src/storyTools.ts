@@ -11,7 +11,12 @@ import {
   StoryDeal,
   StoryFollows,
   type StoryLine,
+  StoryMediaAsset,
+  StoryPresentation,
+  StoryPrologue,
   StoryRules,
+  StoryStatusVar,
+  StoryStyleBible,
   StoryWords,
   thingsIn,
 } from './createdStory.ts'
@@ -682,6 +687,82 @@ export const STORY_TOOLS = {
           },
         },
       }
+    },
+  }),
+  set_style_bible: tool({
+    description:
+      'Set the Style Bible for consistent art direction across covers, characters, and CGs (6 curated presets, procedural 3D/pixel/stickman, or custom uploaded reference VisualDNA).',
+    input: StoryStyleBible,
+    target: () => ({ part: 'story', id: 'styleBible' }),
+    run: (story, styleBible) => ({ ...story, styleBible }),
+  }),
+  set_presentation: tool({
+    description:
+      'Configure how the story plays and looks: display viewMode (drama, novel, chat-rp, game-stage), castLayout (group/focus), HUD preset (clean/romance/mystery/rpg/custom), AI tier, voice language, protagonistMode, Soul-only mode, reduceProtagonistSpeech, and enableDice.',
+    input: StoryPresentation,
+    target: () => ({ part: 'story', id: 'presentation' }),
+    run: (story, presentation) => ({ ...story, presentation }),
+  }),
+  put_cast_matrix_cell: tool({
+    description:
+      'Attach one or more sprite asset IDs into a character 2D Outfit × Emotion matrix cell (e.g. outfit="school", emotion="blush").',
+    input: z
+      .object({
+        castId: CreatedCastMember.shape.id,
+        outfit: z.string().regex(/^[a-z0-9][a-z0-9-]{0,31}$/),
+        emotion: z.string().regex(/^[a-z0-9][a-z0-9-]{0,31}$/),
+        assets: z.array(z.string().min(1).max(140)).min(1).max(6),
+      })
+      .strict(),
+    target: ({ castId }) => ({ part: 'cast', id: castId }),
+    refuse: (story, { castId }) =>
+      story.cast.some((c) => c.id === castId) ? undefined : `there is no character "${castId}"`,
+    run: (story, { castId, outfit, emotion, assets }) => ({
+      ...story,
+      cast: story.cast.map((c) => {
+        if (c.id !== castId) return c
+        const prev = c.outfitSprites ?? {}
+        return {
+          ...c,
+          outfitSprites: {
+            ...prev,
+            [outfit]: { ...(prev[outfit] ?? {}), [emotion]: assets },
+          },
+        }
+      }),
+    }),
+  }),
+  put_media_asset: tool({
+    description:
+      'Register or update a story-scoped Media Asset (Background+BGM bundle, Event CG, Video, or BGM) with optional eventScope restricting which events can use it. Capped at 150 AI-visible assets.',
+    input: StoryMediaAsset,
+    target: ({ id }) => ({ part: 'story', id: `media:${id}` }),
+    run: (story, asset) => {
+      const prev = story.mediaAssets ?? []
+      const next = [...prev.filter((m) => m.id !== asset.id), asset].slice(0, 150)
+      return { ...story, mediaAssets: next }
+    },
+  }),
+  upsert_status_var: tool({
+    description:
+      'Add or update a dynamic status variable (numeric 0-100 or text such as Location, Target, Time) with optional HUD visibility toggle.',
+    input: StoryStatusVar,
+    target: ({ id }) => ({ part: 'meter', id }),
+    run: (story, statusVar) => {
+      const prev = story.statusVars ?? []
+      const next = [...prev.filter((v) => v.id !== statusVar.id), statusVar].slice(0, 12)
+      return { ...story, statusVars: next }
+    },
+  }),
+  set_prologue: tool({
+    description:
+      'Add or update one of up to 5 alternative opening prologues using human-readable Stage Script DSL ({bg::...}, {media::...}, speaker::"line") plus starter choices and player quest.',
+    input: StoryPrologue,
+    target: ({ id }) => ({ part: 'scene', id: `prologue:${id}` }),
+    run: (story, prologue) => {
+      const prev = story.prologues ?? []
+      const next = [...prev.filter((p) => p.id !== prologue.id), prologue].slice(0, 5)
+      return { ...story, prologues: next }
     },
   }),
 } as const

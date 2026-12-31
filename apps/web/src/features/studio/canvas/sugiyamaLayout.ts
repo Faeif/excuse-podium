@@ -156,3 +156,132 @@ export function computeBoardLayout(
 
   return result
 }
+
+export interface VerticalLayoutResult {
+  coords: Record<string, NodeCoord>
+  width: number
+  height: number
+  nodeW: number
+  nodeH: number
+}
+
+/**
+ * Top-to-Bottom Frontia-style Compact Pill DAG Layout.
+ * Produces centered vertical S-curve tiers for both Studio Event Graph and Player EventGraphModal.
+ */
+export function computeVerticalEventLayout(
+  nodeIds: readonly string[],
+  edges: readonly LayoutEdge[],
+  startNodeId?: string,
+  opts?: {
+    nodeW?: number
+    nodeH?: number
+    gapX?: number
+    gapY?: number
+    padX?: number
+    padY?: number
+  },
+): VerticalLayoutResult {
+  const nodeW = opts?.nodeW ?? 208
+  const nodeH = opts?.nodeH ?? 48
+  const gapX = opts?.gapX ?? 34
+  const gapY = opts?.gapY ?? 54
+  const padX = opts?.padX ?? 48
+  const padY = opts?.padY ?? 36
+  const coords: Record<string, NodeCoord> = {}
+  if (nodeIds.length === 0) return { coords, width: 320, height: 200, nodeW, nodeH }
+
+  const idSet = new Set(nodeIds)
+  const outgoing = new Map<string, string[]>()
+  const incoming = new Map<string, string[]>()
+  for (const id of idSet) {
+    outgoing.set(id, [])
+    incoming.set(id, [])
+  }
+  for (const e of edges) {
+    if (!idSet.has(e.from) || !idSet.has(e.to) || e.from === e.to) continue
+    outgoing.get(e.from)?.push(e.to)
+    incoming.get(e.to)?.push(e.from)
+  }
+
+  const layerOf = new Map<string, number>()
+  const roots: string[] = []
+  if (startNodeId && idSet.has(startNodeId)) roots.push(startNodeId)
+  for (const id of nodeIds) {
+    if ((incoming.get(id)?.length ?? 0) === 0 && !roots.includes(id)) roots.push(id)
+  }
+  if (roots.length === 0 && nodeIds[0]) roots.push(nodeIds[0])
+
+  const queue: string[] = []
+  for (const r of roots) {
+    layerOf.set(r, 0)
+    queue.push(r)
+  }
+
+  let steps = 0
+  const maxSteps = nodeIds.length * 10 + 32
+  while (queue.length > 0 && steps < maxSteps) {
+    steps += 1
+    const cur = queue.shift()
+    if (!cur) break
+    const curL = layerOf.get(cur) ?? 0
+    for (const nxt of outgoing.get(cur) ?? []) {
+      const prev = layerOf.get(nxt)
+      const cand = Math.min(curL + 1, nodeIds.length - 1)
+      if (prev === undefined || (cand > prev && cand <= 48)) {
+        layerOf.set(nxt, cand)
+        queue.push(nxt)
+      }
+    }
+  }
+  for (const id of nodeIds) {
+    if (!layerOf.has(id)) layerOf.set(id, 0)
+  }
+
+  const layers = new Map<number, string[]>()
+  for (const id of nodeIds) {
+    const l = layerOf.get(id) ?? 0
+    const list = layers.get(l) ?? []
+    list.push(id)
+    layers.set(l, list)
+  }
+  const sortedLayers = [...layers.keys()].sort((a, b) => a - b)
+  const orderIndex = new Map<string, number>()
+  let maxCols = 1
+
+  for (const l of sortedLayers) {
+    const bucket = layers.get(l) ?? []
+    if (l > 0) {
+      bucket.sort((a, b) => {
+        const pa = (incoming.get(a) ?? [])
+          .map((p) => orderIndex.get(p))
+          .filter((v): v is number => v !== undefined)
+        const pb = (incoming.get(b) ?? [])
+          .map((p) => orderIndex.get(p))
+          .filter((v): v is number => v !== undefined)
+        const avgA = pa.length > 0 ? pa.reduce((s, v) => s + v, 0) / pa.length : 999
+        const avgB = pb.length > 0 ? pb.reduce((s, v) => s + v, 0) / pb.length : 999
+        return avgA - avgB
+      })
+    }
+    maxCols = Math.max(maxCols, bucket.length)
+    bucket.forEach((id, i) => {
+      orderIndex.set(id, i)
+    })
+  }
+
+  const totalW = Math.max(360, padX * 2 + maxCols * nodeW + Math.max(0, maxCols - 1) * gapX)
+  sortedLayers.forEach((l, rowIdx) => {
+    const bucket = layers.get(l) ?? []
+    const rowW = bucket.length * nodeW + Math.max(0, bucket.length - 1) * gapX
+    const startX = (totalW - rowW) / 2
+    const y = padY + rowIdx * (nodeH + gapY)
+    bucket.forEach((id, colIdx) => {
+      coords[id] = { x: startX + colIdx * (nodeW + gapX), y }
+    })
+  })
+
+  const totalH =
+    padY * 2 + sortedLayers.length * nodeH + Math.max(0, sortedLayers.length - 1) * gapY
+  return { coords, width: totalW, height: totalH, nodeW, nodeH }
+}

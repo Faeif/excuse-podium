@@ -215,6 +215,11 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/pictures/:id/:file', 'public_read'),
   policy('GET', '/api/create/chat/models', 'public_read'),
   policy('POST', '/api/create/chat', 'expensive', { maxBodyBytes: ONE_MB, streaming: true }),
+  policy('GET', '/api/create/assets/catalog', 'public_read'),
+  policy('POST', '/api/create/analyze-reference', 'expensive', { maxBodyBytes: 12_000_000 }),
+  policy('POST', '/api/create/build-jobs', 'expensive', { maxBodyBytes: 128 * 1024 }),
+  policy('GET', '/api/create/build-jobs/:jobId', 'auth_read'),
+  policy('POST', '/api/create/stories/:id/audit', 'expensive', { maxBodyBytes: 64 * 1024 }),
 
   // Legacy custom episodes
   policy('GET', '/api/episodes', 'auth_read'),

@@ -138,7 +138,11 @@ async function readyToPublish(db: PoolClient, user: string, id: string) {
   const row = rows[0]
   if (!row) throw new AppError(404, 'NOT_FOUND')
   const saved = savedStory(row)
-  if (!row.unchanged && (!saved.finished || findStoryProblems(saved.draft).length > 0)) {
+  const auditCleared = Boolean(row.ai_audit_passed) && row.audit_rev === row.rev
+  if (
+    !row.unchanged &&
+    ((!saved.finished && !auditCleared) || findStoryProblems(saved.draft).length > 0)
+  ) {
     throw new AppError(422, 'BAD_REQUEST')
   }
   return { saved, isOut: row.unchanged as boolean }

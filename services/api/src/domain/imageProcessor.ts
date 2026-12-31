@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 
-export type ImageUploadPreset = 'avatar' | 'banner' | 'post-image'
+export type ImageUploadPreset = 'avatar' | 'banner' | 'post-image' | 'story-ref'
 
-export const MAX_IMAGE_UPLOAD_BYTES = 8 * 1024 * 1024
+export const MAX_IMAGE_UPLOAD_BYTES = 10 * 1024 * 1024
 const MAX_INPUT_PIXELS = 36_000_000
 
 const PRESET_SPECS: Record<
@@ -13,6 +13,7 @@ const PRESET_SPECS: Record<
   avatar: { width: 512, height: 512, fit: 'cover', quality: 82 },
   banner: { width: 1600, height: 520, fit: 'cover', quality: 82 },
   'post-image': { width: 1440, height: 1440, fit: 'inside', quality: 82 },
+  'story-ref': { width: 1024, height: 1024, fit: 'inside', quality: 84 },
 }
 
 export interface ProcessedImageResult {
@@ -53,7 +54,7 @@ export async function processUploadedImage(
     .resize(spec.width, spec.height, {
       fit: spec.fit,
       position: 'centre',
-      withoutEnlargement: preset === 'post-image',
+      withoutEnlargement: preset === 'post-image' || preset === 'story-ref',
     })
     .webp({ quality: spec.quality, effort: 4 })
     .toBuffer({ resolveWithObject: true })

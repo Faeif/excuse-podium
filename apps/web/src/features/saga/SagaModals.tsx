@@ -10,6 +10,10 @@ import {
 } from '@ep/contracts'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import {
+  type FlowGraphNode,
+  VerticalEventFlowGraph,
+} from '../../components/VerticalEventFlowGraph.tsx'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { IconPause, IconPlay, IconX } from '../../ui/ExploreIcons.tsx'
 import { Button } from '../../ui/index.ts'
@@ -46,17 +50,19 @@ function ModalShell({
         onClick={onClose}
         className="absolute inset-0 cursor-default"
       />
-      <div className="relative z-10 flex max-h-[88dvh] w-full max-w-3xl flex-col gap-4 overflow-hidden rounded-card border-2 border-cream/20 bg-ink-soft shadow-offset-onair">
-        <header className="flex items-start justify-between gap-3 border-b border-cream/10 px-5 py-4">
+      <div className="relative z-10 flex max-h-[88dvh] w-full max-w-4xl flex-col gap-0 overflow-hidden rounded-card border border-cream/15 bg-ink shadow-float">
+        <header className="flex items-start justify-between gap-3 border-b border-cream/[0.08] px-5 py-4">
           <div className="min-w-0">
-            <h2 className="font-display text-title font-black text-cream">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-caption text-cream-dim">{subtitle}</p>}
+            <h2 className="font-sans text-title font-semibold tracking-tight text-cream">
+              {title}
+            </h2>
+            {subtitle && <p className="mt-0.5 text-caption text-cream/55">{subtitle}</p>}
           </div>
           <button
             type="button"
             aria-label={t('common.close')}
             onClick={onClose}
-            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill border border-cream/15 bg-ink text-cream-dim hover:border-marquee hover:text-cream"
+            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-cream/[0.06] text-cream/65 transition-colors hover:bg-cream/[0.12] hover:text-cream"
           >
             <IconX size={16} />
           </button>
@@ -67,35 +73,75 @@ function ModalShell({
   )
 }
 
-/** Interactive 60-Node Event-Graph DAG Modal ("เหตุการณ์ X/60"). */
+/** Interactive Vertical Event-Graph Flowchart Modal ("แผนผังเหตุการณ์ทั้งหมด"). */
 export function EventGraphModal({
   saga,
   unlockedNodes,
   currentNodeId,
+  onSelectNode,
   onClose,
 }: {
   saga: PublicSagaSpec
   unlockedNodes: readonly string[]
   currentNodeId: string
+  onSelectNode?: ((nodeId: string) => void) | undefined
   onClose: () => void
 }) {
   const { t } = useTranslation('solo')
   const unlocked = useMemo(() => new Set(unlockedNodes), [unlockedNodes])
+  const [actFilter, setActFilter] = useState<string>('all')
 
-  const groups = useMemo(() => {
-    const byGroup = new Map<string, typeof saga.eventGraph.nodes>()
+  const actKeys = useMemo(() => {
+    const present = new Set<string>()
     for (const node of saga.eventGraph.nodes) {
-      const key =
-        node.kind === 'side' ? 'side' : node.kind === 'ending' ? 'ending' : String(node.act)
-      const list = byGroup.get(key) ?? []
-      list.push(node)
-      byGroup.set(key, list)
+      present.add(
+        node.kind === 'side' ? 'side' : node.kind === 'ending' ? 'ending' : String(node.act),
+      )
     }
-    const order = ['0', '1', '2', '3', '4', '5', 'side', 'ending']
-    return order
-      .map((key) => ({ key, nodes: byGroup.get(key) ?? [] }))
-      .filter((g) => g.nodes.length > 0)
+    return ['0', '1', '2', '3', '4', '5', 'side', 'ending'].filter((k) => present.has(k))
   }, [saga.eventGraph.nodes])
+
+  const flowNodes = useMemo<FlowGraphNode[]>(() => {
+    return saga.eventGraph.nodes
+      .filter((node) => {
+        if (actFilter === 'all') return true
+        const key =
+          node.kind === 'side' ? 'side' : node.kind === 'ending' ? 'ending' : String(node.act)
+        return key === actFilter
+      })
+      .map((node) => {
+        const key =
+          node.kind === 'side' ? 'side' : node.kind === 'ending' ? 'ending' : String(node.act)
+        const actLabel = t(
+          `saga.acts.${key as '0' | '1' | '2' | '3' | '4' | '5' | 'side' | 'ending'}`,
+        )
+        return {
+          id: node.id,
+          title: node.title,
+          subtitle: node.summary || actLabel,
+          actLabel,
+          kind:
+            node.kind === 'prologue'
+              ? 'prologue'
+              : node.kind === 'ending'
+                ? 'ending'
+                : node.kind === 'side'
+                  ? 'side'
+                  : 'main',
+          unlocked: unlocked.has(node.id),
+          isCurrent: node.id === currentNodeId,
+        }
+      })
+  }, [saga.eventGraph.nodes, actFilter, unlocked, currentNodeId, t])
+
+  const visibleIds = useMemo(() => new Set(flowNodes.map((n) => n.id)), [flowNodes])
+  const flowEdges = useMemo(
+    () =>
+      saga.eventGraph.edges
+        .filter((e) => visibleIds.has(e.from) && visibleIds.has(e.to))
+        .map((e) => ({ from: e.from, to: e.to, label: e.conditionHint })),
+    [saga.eventGraph.edges, visibleIds],
+  )
 
   return (
     <ModalShell
@@ -106,65 +152,52 @@ export function EventGraphModal({
       })}
       onClose={onClose}
     >
-      <div className="flex flex-col gap-5 pt-2">
-        {groups.map(({ key, nodes }) => {
-          const groupUnlocked = nodes.filter((n) => unlocked.has(n.id)).length
-          return (
-            <section key={key} className="flex flex-col gap-2.5">
-              <div className="flex items-center justify-between border-b border-cream/10 pb-1">
-                <h3 className="font-display text-label font-black text-marquee">
-                  {t(`saga.acts.${key as '0' | '1' | '2' | '3' | '4' | '5' | 'side' | 'ending'}`)}
-                </h3>
-                <span className="font-mono text-micro text-cream-dim tabular-nums">
-                  {groupUnlocked}/{nodes.length}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-                {nodes.map((node, idx) => {
-                  const isOpen = unlocked.has(node.id)
-                  const isCurrent = node.id === currentNodeId
-                  const outgoingCount = saga.eventGraph.edges.filter(
-                    (e) => e.from === node.id,
-                  ).length
-                  return (
-                    <div
-                      key={node.id}
-                      className={`relative flex flex-col justify-between gap-1 rounded-xl border p-2.5 transition-colors ${
-                        isCurrent
-                          ? 'border-marquee bg-marquee/15 shadow-float'
-                          : isOpen
-                            ? 'border-saved/45 bg-ink/80'
-                            : 'border-cream/10 bg-ink/40 opacity-60'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="font-mono text-micro font-bold text-cream-dim tabular-nums">
-                          #{String(idx + 1).padStart(2, '0')}
-                        </span>
-                        {isCurrent ? (
-                          <span className="size-2 animate-pulse rounded-pill bg-marquee" />
-                        ) : isOpen ? (
-                          <span className="size-2 rounded-pill bg-saved" />
-                        ) : null}
-                      </div>
-                      <p className="line-clamp-2 font-display text-caption font-bold text-cream">
-                        {isOpen || node.kind === 'prologue' ? node.title : t('saga.lockedNode')}
-                      </p>
-                      {isOpen && node.summary && (
-                        <p className="line-clamp-2 text-micro text-cream-dim">{node.summary}</p>
-                      )}
-                      {outgoingCount > 0 && (
-                        <span className="text-micro text-cream-dim/70 tabular-nums">
-                          → {outgoingCount}
-                        </span>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
-          )
-        })}
+      <div className="flex h-[68dvh] flex-col gap-3 pt-3">
+        {actKeys.length > 1 && (
+          <div className="flex shrink-0 flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setActFilter('all')}
+              className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
+                actFilter === 'all'
+                  ? 'bg-cream text-ink'
+                  : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
+              }`}
+            >
+              {unlocked.size}/{saga.eventGraph.nodes.length}
+            </button>
+            {actKeys.map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setActFilter(key)}
+                className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
+                  actFilter === key
+                    ? 'bg-cream text-ink'
+                    : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
+                }`}
+              >
+                {t(`saga.acts.${key as '0' | '1' | '2' | '3' | '4' | '5' | 'side' | 'ending'}`)}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="min-h-0 flex-1 overflow-hidden rounded-md border border-cream/[0.08]">
+          <VerticalEventFlowGraph
+            nodes={flowNodes}
+            edges={flowEdges}
+            startNodeId={saga.eventGraph.startNodeId}
+            selectedId={currentNodeId}
+            mode="player"
+            lockedLabel={t('saga.lockedNode')}
+            onSelect={(node) => {
+              if (onSelectNode && (node.unlocked || node.kind === 'prologue')) {
+                onSelectNode(node.id)
+                onClose()
+              }
+            }}
+          />
+        </div>
       </div>
     </ModalShell>
   )

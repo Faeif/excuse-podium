@@ -1,213 +1,756 @@
 import { assetUrl, hasAsset } from '@ep/assets'
-import { type ReactNode, useState } from 'react'
+import {
+  BUILD_PACKAGES,
+  type BuildPackageId,
+  type DisplayViewMode,
+  quoteBuildCoins,
+  type StylePresetId,
+  type VisualDna,
+} from '@ep/contracts'
+import { normalizeLocale } from '@ep/i18n'
+import { type ClipboardEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Redirect, useSearch } from 'wouter'
+import { Link, Redirect, useLocation, useSearch } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
-import { stagesIn } from '../content.ts'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
-import { WeeklyPromptBanner } from '../features/community/WeeklyPromptBanner.tsx'
-import { useChatModels } from '../features/story-chat/chatApi.ts'
-import { IdeaStart } from '../features/story-chat/IdeaStart.tsx'
+import { analyzeReferenceFile, startBuildJob } from '../features/create/buildApi.ts'
+import { loginPath } from '../features/entry/returnPath.ts'
+import { keepIdea } from '../features/story-chat/chatLog.ts'
 import { MyStories } from '../features/studio/MyStories.tsx'
-import { readLocalDraft } from '../features/studio/unsavedDraft.ts'
 import { useSession } from '../lib/auth-client.ts'
-import { keepThaiWords } from '../lib/thaiWrap.ts'
-import { ActorAvatar } from '../stage/renderers/ActorAvatar.tsx'
-import { plateForStagePreset } from '../stage/renderers/stagePlates.ts'
-import { Input } from '../ui/Field.tsx'
-import { Button, StageFrame, Sticker } from '../ui/index.ts'
+import { FieldHelpTip } from '../ui/FieldHelpTip.tsx'
+import {
+  IconBolt,
+  IconBookOpen,
+  IconCoin,
+  IconCube,
+  IconFilm,
+  IconImport,
+  IconMapBranch,
+  IconMessageCircle,
+  IconPlus,
+  IconSparkles,
+  IconUpload,
+} from '../ui/StudioIcons.tsx'
 
-const SHOWN_AT_FIRST = 12
+const GENRE_PILLS = [
+  'romance',
+  'romance-fantasy',
+  'fantasy',
+  'daily',
+  'school',
+  'comedy',
+  'horror',
+  'mystery',
+  'action',
+  'party',
+] as const
 
-/** Where making a story starts: from nothing, from one that exists, or where you left off. */
+const STYLE_CARDS: readonly { id: StylePresetId; img: string; packageDefault: BuildPackageId }[] = [
+  { id: 'webtoon-sharp', img: '/studio/style-webtoon-sharp.webp', packageDefault: 'quick-2d' },
+  { id: 'sepia-warm', img: '/studio/style-sepia-warm.webp', packageDefault: 'quick-2d' },
+  { id: 'light-novel', img: '/studio/style-light-novel.webp', packageDefault: 'quick-2d' },
+  { id: 'dark-gothic', img: '/studio/style-dark-gothic.webp', packageDefault: 'quick-2d' },
+  { id: 'cinematic-real', img: '/studio/style-cinematic-real.webp', packageDefault: 'custom-ref' },
+  { id: 'procedural-3d', img: '/studio/style-procedural-3d.webp', packageDefault: 'procedural' },
+]
+
+/**
+ * Unified Calm Creation Hub (Base44/Lovable Launcher × Frontia 2-Step Quick Create).
+ * Zero raw emojis, transparent fixed package pricing, Ctrl+V Vision Reference upload,
+ * Prompt Importer modal, and Read-Only Reference Masterclasses.
+ */
 export function CreatePage() {
-  const { t } = useTranslation('studio')
-  const search = useSearch()
-  const { data: session } = useSession()
-  const [left] = useState(readLocalDraft)
-  const offer = useChatModels()
-  const remixOf = new URLSearchParams(search).get('remixOf')
-  if (remixOf) return <Redirect to={`/create/new?from=${encodeURIComponent(remixOf)}`} replace />
-  return (
-    <StageFrame>
-      <div className="flex flex-col gap-10">
-        {offer === 'off' ? (
-          <header className="flex flex-col gap-2">
-            <h1 className="font-display text-display font-black text-balance italic sm:text-hero">
-              {t('start.heading')}
-            </h1>
-            <p className="max-w-2xl text-lead text-cream-dim">{t('start.intro')}</p>
-          </header>
-        ) : (
-          <IdeaStart offer={offer === 'loading' ? null : offer} signedIn={Boolean(session?.user)} />
-        )}
-        <div className="grid gap-4 md:grid-cols-2">
-          <Door
-            href="/create/new"
-            title={t(left ? 'start.continue' : 'canvas.modeClassicTitle')}
-            hint={
-              left
-                ? t('start.continueHint', { title: left.title || t('empty.title') })
-                : t('canvas.modeClassicHint')
-            }
-            tone={offer === 'off' ? LOUD : QUIET}
-          >
-            <Sticker id="sticker.clapper" size="lg" />
-          </Door>
-          <Door
-            href="/create/new?mode=canvas"
-            title={t('canvas.modeSagaTitle')}
-            hint={t('canvas.modeSagaHint')}
-            tone={LOUD}
-          >
-            <Sticker id="sticker.sparkles" size="lg" />
-          </Door>
-        </div>
-        <Door href="/docs" title={t('guide.doorTitle')} hint={t('guide.doorHint')} tone={QUIET}>
-          <Sticker id="sticker.masks" size="lg" />
-        </Door>
-        <WeeklyPromptBanner />
-        {session?.user && (
-          <>
-            <MyStories />
-            <Door href="/library" title={t('own.heading.page')} hint={t('own.intro')} tone={QUIET}>
-              <Sticker id="sticker.masks" size="lg" />
-            </Door>
-          </>
-        )}
-        <CopyShelf />
-      </div>
-    </StageFrame>
-  )
-}
-
-const LOUD = 'border-ink bg-marquee text-ink shadow-offset-onair'
-const QUIET = 'border-cream/25 bg-ink-soft hover:border-marquee'
-
-function Door({
-  href,
-  title,
-  hint,
-  tone,
-  children,
-}: {
-  href: string
-  title: string
-  hint: string
-  tone: string
-  children: ReactNode
-}) {
-  return (
-    <Link
-      href={href}
-      className={`flex min-h-32 items-center gap-4 rounded-card border-3 p-5 transition-[translate,border-color] duration-fast hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream motion-reduce:transition-none ${tone}`}
-    >
-      {children}
-      <span className="flex min-w-0 flex-col">
-        <span className="font-display text-title font-black text-balance">
-          {keepThaiWords(title)}
-        </span>
-        <span className="text-body opacity-80">{hint}</span>
-      </span>
-    </Link>
-  )
-}
-
-/** Every built-in story, each one a finished example to change. */
-function CopyShelf() {
   const { t, i18n } = useTranslation('studio')
-  const catalog = useCatalog()
-  const [search, setSearch] = useState('')
-  const [isOpen, setIsOpen] = useState(false)
-  const items = [
-    ...stagesIn(i18n.language).map(({ spec, text }) => ({
-      id: spec.id,
-      title: text.title,
-      backdrop: spec.backdrop as string,
-      lead: undefined as string | undefined,
-      actorPreview: undefined,
-      stagePreset: undefined,
-    })),
-    ...(catalog.catalog ? catalog.catalog.items : []).map((item) => ({
-      id: item.id,
-      title: pickLocale(i18n.language, item.titleTh, item.titleEn),
-      backdrop: item.primaryBackdropId as string,
-      lead: item.leadAssetId as string | undefined,
-      actorPreview: item.actorPreview,
-      stagePreset: item.stagePreset,
-    })),
-  ].filter(({ title }) => title.toLowerCase().includes(search.trim().toLowerCase()))
-  const shown = isOpen || search ? items : items.slice(0, SHOWN_AT_FIRST)
+  const search = useSearch()
+  const [, navigate] = useLocation()
+  const { data: session } = useSession()
+  const { catalog } = useCatalog()
+  const locale = normalizeLocale(i18n.language)
+
+  const remixOf = new URLSearchParams(search).get('remixOf')
+
+  const [kind, setKind] = useState<'episode' | 'soul'>('episode')
+  const [buildMode, setBuildMode] = useState<'instant' | 'plan'>('instant')
+  const [mobileStep, setMobileStep] = useState<1 | 2>(1)
+  const [genre, setGenre] = useState<string>('romance')
+  const [audience, setAudience] = useState<'female' | 'male' | 'all'>('all')
+  const [viewMode, setViewMode] = useState<DisplayViewMode>('drama')
+  const [stylePreset, setStylePreset] = useState<StylePresetId>('webtoon-sharp')
+  const [packageId, setPackageId] = useState<BuildPackageId>('quick-2d')
+  const [prompt, setPrompt] = useState('')
+  const [extraCast, setExtraCast] = useState(0)
+  const [extraCgs, setExtraCgs] = useState(0)
+
+  const [refs, setRefs] = useState<Array<{ assetId: string; url: string }>>([])
+  const [visualDna, setVisualDna] = useState<VisualDna | null>(null)
+  const [analyzingRef, setAnalyzingRef] = useState(false)
+
+  const [showImport, setShowImport] = useState(false)
+  const [importText, setImportText] = useState('')
+  const [importPrologue, setImportPrologue] = useState('')
+
+  const [bottomTab, setBottomTab] = useState<'mine' | 'reference'>('mine')
+  const [submitting, setSubmitting] = useState(false)
+  const [errMsg, setErrMsg] = useState<string | null>(null)
+  const refInput = useRef<HTMLInputElement>(null)
+
+  const quotedCoins = quoteBuildCoins({
+    packageId,
+    extraCast,
+    extraCgs,
+    customBackdrops: 0,
+    includeCutscene: false,
+    mode: buildMode === 'instant' ? 'instant' : 'planned',
+    isSoulOnly: kind === 'soul',
+  })
+
+  const referenceEpisodes = (catalog?.items ?? []).slice(0, 6)
+
+  const handleUploadRef = async (file: File | undefined) => {
+    if (!file?.type.startsWith('image/')) return
+    if (!session?.user) {
+      navigate(loginPath('/create'))
+      return
+    }
+    setAnalyzingRef(true)
+    setErrMsg(null)
+    try {
+      const analyzed = await analyzeReferenceFile(file)
+      setRefs((prev) => [...prev.slice(-3), { assetId: analyzed.assetId, url: analyzed.url }])
+      setVisualDna(analyzed.visualDna)
+      setStylePreset('custom-ref')
+      if (packageId === 'quick-2d') setPackageId('custom-ref')
+    } catch {
+      setErrMsg(t('v4.launcher.refError'))
+    } finally {
+      setAnalyzingRef(false)
+    }
+  }
+
+  const handlePaste = (e: ClipboardEvent<HTMLTextAreaElement>) => {
+    const file = Array.from(e.clipboardData.files).find((f) => f.type.startsWith('image/'))
+    if (file) {
+      e.preventDefault()
+      void handleUploadRef(file)
+    }
+  }
+
+  const pickRandomPrompt = () => {
+    const rawPool = t('v4.launcher.samples', { returnObjects: true })
+    const pool = Array.isArray(rawPool) ? rawPool.map(String) : []
+    const others = pool.filter((p) => p !== prompt)
+    setPrompt(others[Math.floor(Math.random() * others.length)] ?? pool[0] ?? '')
+  }
+
+  const handleStart = async () => {
+    if (!prompt.trim()) return
+    if (!session?.user) {
+      keepIdea({ text: prompt.trim() })
+      navigate(loginPath('/create'))
+      return
+    }
+    setErrMsg(null)
+
+    if (buildMode === 'plan') {
+      keepIdea({ text: prompt.trim() })
+      navigate('/create/new?idea=1&mode=plan')
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const res = await startBuildJob({
+        idempotencyKey: `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        mode: 'instant',
+        packageId,
+        isSoulOnly: kind === 'soul',
+        locale,
+        genre,
+        audience,
+        viewMode: kind === 'soul' ? 'chat-rp' : viewMode,
+        stylePreset,
+        prompt: prompt.trim(),
+        referenceAssetIds: refs.map((r) => r.assetId),
+        ...(visualDna ? { visualDna } : {}),
+        extraCast,
+        extraCgs,
+        customBackdrops: 0,
+        includeCutscene: false,
+      })
+      if (!res.ok) {
+        setErrMsg(
+          res.code === 'INSUFFICIENT_COINS'
+            ? t('v4.launcher.needCoins', { coins: res.required ?? quotedCoins })
+            : t('v4.launcher.startFailed'),
+        )
+        return
+      }
+      navigate(`/create/${res.job.storyId}?job=${encodeURIComponent(res.job.id)}`)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const handleImportSubmit = async () => {
+    if (importText.trim().length < 20) return
+    if (!session?.user) {
+      navigate(loginPath('/create'))
+      return
+    }
+    setSubmitting(true)
+    setErrMsg(null)
+    try {
+      const res = await startBuildJob({
+        idempotencyKey: `imp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        mode: 'prompt_import',
+        packageId: 'manual',
+        isSoulOnly: false,
+        locale,
+        genre,
+        audience,
+        viewMode,
+        stylePreset,
+        prompt: importText.trim().slice(0, 7000),
+        ...(importPrologue.trim() ? { prologueHint: importPrologue.trim().slice(0, 4000) } : {}),
+        referenceAssetIds: [],
+        extraCast: 0,
+        extraCgs: 0,
+        customBackdrops: 0,
+        includeCutscene: false,
+      })
+      if (!res.ok) {
+        setErrMsg(t('v4.launcher.startFailed'))
+        return
+      }
+      navigate(`/create/${res.job.storyId}?job=${encodeURIComponent(res.job.id)}`)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  if (remixOf) return <Redirect to={`/create/new?from=${encodeURIComponent(remixOf)}`} replace />
+
   return (
-    <section aria-labelledby="copy-heading" className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 id="copy-heading" className="font-display text-heading font-black italic">
-            {t('start.copyHeading')}
-          </h2>
-          <p className="text-body text-cream-dim">{t('start.copyHint')}</p>
-        </div>
-        <Input
-          type="search"
-          value={search}
-          aria-label={t('pick.search')}
-          placeholder={t('pick.search')}
-          onChange={(event) => setSearch(event.target.value)}
-          className="sm:w-64"
-        />
-      </div>
-      {catalog.status === 'error' && <p role="alert">{t('start.copyFailed')}</p>}
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {shown.map(({ id, title, backdrop, lead, actorPreview, stagePreset }) => {
-          const plate = plateForStagePreset(stagePreset)
-          const bg = plate ?? (hasAsset(backdrop) ? backdrop : undefined)
-          const hasProcedural = Boolean(actorPreview && actorPreview.kind !== 'portrait')
-          return (
-            <li key={id}>
-              <Link
-                href={`/create/new?from=${id}`}
-                className="relative isolate flex aspect-video flex-col justify-end overflow-hidden rounded-md border-3 border-ink-soft bg-ink-soft p-2 hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
+    <div className="min-h-dvh bg-ink font-sans text-cream">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 pt-8 pb-28 sm:px-6 sm:pb-12">
+        {/* Top Header */}
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-heading font-semibold tracking-tight text-cream">
+              {t('v4.launcher.heading')}
+            </h1>
+            <p className="mt-1 text-small text-cream/55">{t('v4.launcher.subtitle')}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowImport((v) => !v)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill bg-cream/[0.06] px-3.5 py-2 text-caption font-medium text-cream/85 transition-colors hover:bg-cream/[0.12]"
+            >
+              <IconImport size={15} />
+              {t('v4.launcher.importBtn')}
+            </button>
+            <Link
+              href="/create/new"
+              className="inline-flex items-center gap-1.5 rounded-pill bg-cream/[0.06] px-3.5 py-2 text-caption font-medium text-cream/85 transition-colors hover:bg-cream/[0.12]"
+            >
+              <IconPlus size={15} />
+              {t('v4.launcher.blankBtn')}
+            </Link>
+            <Link
+              href="/docs"
+              className="inline-flex items-center gap-1.5 rounded-pill bg-cream/[0.04] px-3.5 py-2 text-caption text-cream/60 transition-colors hover:text-cream"
+            >
+              {t('v4.launcher.mcpBtn')}
+            </Link>
+          </div>
+        </header>
+
+        {/* Prompt Importer Drawer (Frontia 05_prompt_import.png) */}
+        {showImport && (
+          <section className="flex flex-col gap-4 rounded-card border border-cream/[0.1] bg-cream/[0.03] p-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <h2 className="text-lead font-semibold text-cream">{t('v4.import.heading')}</h2>
+                <FieldHelpTip text={t('v4.import.help')} />
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowImport(false)}
+                className="cursor-pointer text-caption text-cream/55 hover:text-cream"
               >
-                {bg && (
-                  <img
-                    src={assetUrl(bg, 512)}
-                    alt=""
-                    loading="lazy"
-                    className="absolute inset-0 -z-10 size-full object-cover brightness-65"
-                  />
-                )}
-                {hasProcedural ? (
-                  <ActorAvatar
-                    visual={actorPreview}
-                    portrait={lead}
-                    alt=""
-                    pose="neutral"
-                    className="pointer-events-none absolute right-1 bottom-0 -z-10 h-[92%] w-1/2 object-contain object-bottom"
-                  />
-                ) : (
-                  lead &&
-                  hasAsset(lead) && (
-                    <img
-                      src={assetUrl(lead, 256)}
-                      alt=""
-                      loading="lazy"
-                      className="absolute right-0 bottom-0 -z-10 h-[90%] object-contain"
-                    />
-                  )
-                )}
-                <span className="line-clamp-2 font-display text-label font-black text-cream text-shadow-lg">
-                  {keepThaiWords(title)}
+                {t('close')}
+              </button>
+            </div>
+            <textarea
+              rows={6}
+              value={importText}
+              onChange={(e) => setImportText(e.target.value)}
+              maxLength={7000}
+              placeholder={t('v4.import.promptPlaceholder')}
+              className="w-full rounded-md bg-ink/80 p-3.5 text-small text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
+            />
+            <textarea
+              rows={3}
+              value={importPrologue}
+              onChange={(e) => setImportPrologue(e.target.value)}
+              maxLength={4000}
+              placeholder={t('v4.import.prologuePlaceholder')}
+              className="w-full rounded-md bg-ink/80 p-3.5 text-small text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
+            />
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-micro text-cream/45 tabular-nums">
+                {importText.length} / 7,000
+              </span>
+              <button
+                type="button"
+                disabled={importText.trim().length < 20 || submitting}
+                onClick={() => void handleImportSubmit()}
+                className="cursor-pointer rounded-pill bg-cream px-5 py-2.5 text-small font-semibold text-ink disabled:opacity-40"
+              >
+                {t('v4.import.submit')}
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* Primary Unified AI Creation Composer */}
+        <section className="flex flex-col gap-5 rounded-card border border-cream/[0.1] bg-cream/[0.03] p-5 sm:p-6">
+          {/* Top Switch Row: Episode vs Soul & Instant vs Plan First */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex rounded-pill bg-ink p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setKind('episode')
+                  if (viewMode === 'chat-rp') setViewMode('drama')
+                }}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3.5 py-1.5 text-caption font-medium transition-colors ${
+                  kind === 'episode'
+                    ? 'bg-cream/[0.14] text-cream'
+                    : 'text-cream/55 hover:text-cream'
+                }`}
+              >
+                <IconMapBranch size={14} />
+                {t('v4.launcher.kindEpisode')}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setKind('soul')
+                  setViewMode('chat-rp')
+                }}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3.5 py-1.5 text-caption font-medium transition-colors ${
+                  kind === 'soul' ? 'bg-cream/[0.14] text-cream' : 'text-cream/55 hover:text-cream'
+                }`}
+              >
+                <IconMessageCircle size={14} />
+                {t('v4.launcher.kindSoul')}
+              </button>
+            </div>
+
+            <div className="inline-flex rounded-pill bg-ink p-1">
+              <button
+                type="button"
+                onClick={() => setBuildMode('instant')}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3.5 py-1.5 text-caption font-medium transition-colors ${
+                  buildMode === 'instant' ? 'bg-marquee text-ink' : 'text-cream/55 hover:text-cream'
+                }`}
+              >
+                <IconBolt size={14} />
+                {t('v4.launcher.modeInstant')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBuildMode('plan')}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3.5 py-1.5 text-caption font-medium transition-colors ${
+                  buildMode === 'plan'
+                    ? 'bg-cream/[0.14] text-cream'
+                    : 'text-cream/55 hover:text-cream'
+                }`}
+              >
+                <IconSparkles size={14} />
+                {t('v4.launcher.modePlan')}
+              </button>
+            </div>
+          </div>
+
+          {/* Step 1 block (always shown on desktop, Step 1 on mobile) */}
+          <div className={`flex flex-col gap-4 ${mobileStep === 2 ? 'hidden sm:flex' : 'flex'}`}>
+            {/* Genre Pills */}
+            <div className="flex flex-col gap-2">
+              <span className="text-caption font-medium text-cream/70">
+                {t('v4.launcher.genreLabel')}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {GENRE_PILLS.map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => setGenre(g)}
+                    className={`cursor-pointer rounded-pill px-3 py-1.5 text-caption font-medium transition-colors ${
+                      genre === g
+                        ? 'bg-cream text-ink'
+                        : 'bg-cream/[0.05] text-cream/70 hover:bg-cream/[0.1] hover:text-cream'
+                    }`}
+                  >
+                    {t(`v4.genres.${g}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Audience Preference */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-caption text-cream/60">{t('v4.launcher.audienceLabel')}</span>
+              {(['female', 'male', 'all'] as const).map((aud) => (
+                <button
+                  key={aud}
+                  type="button"
+                  onClick={() => setAudience(aud)}
+                  className={`cursor-pointer rounded-pill px-3 py-1 text-micro font-medium transition-colors ${
+                    audience === aud
+                      ? 'bg-cream/[0.16] text-cream ring-1 ring-cream/40'
+                      : 'bg-cream/[0.04] text-cream/55 hover:text-cream'
+                  }`}
+                >
+                  {t(`v4.audience.${aud}`)}
+                </button>
+              ))}
+            </div>
+
+            {/* Main Prompt Input + Paste/Upload Ref */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-caption font-medium text-cream/80">
+                  {t('v4.launcher.promptLabel')}
+                  <FieldHelpTip text={t('v4.launcher.promptHelp')} />
                 </span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-      {shown.length < items.length && (
-        <Button variant="secondary" className="self-center" onClick={() => setIsOpen(true)}>
-          {t('start.more')}
-        </Button>
-      )}
-    </section>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => refInput.current?.click()}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-pill bg-cream/[0.06] px-2.5 py-1 text-micro text-cream/80 hover:bg-cream/[0.12]"
+                  >
+                    <IconUpload size={12} />
+                    {analyzingRef ? t('v4.launcher.analyzingRef') : t('v4.launcher.uploadRef')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={pickRandomPrompt}
+                    className="cursor-pointer rounded-pill bg-cream/[0.06] px-2.5 py-1 text-micro text-cream/80 hover:bg-cream/[0.12]"
+                  >
+                    {t('v4.launcher.randomSample')}
+                  </button>
+                </div>
+              </div>
+              <input
+                ref={refInput}
+                type="file"
+                accept="image/*"
+                onChange={(e) => void handleUploadRef(e.target.files?.[0])}
+                className="hidden"
+              />
+              <textarea
+                rows={3}
+                value={prompt}
+                maxLength={1250}
+                onPaste={handlePaste}
+                onChange={(e) => setPrompt(e.target.value)}
+                placeholder={t('v4.launcher.promptPlaceholder')}
+                className="w-full rounded-md bg-ink/85 p-3.5 text-body leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
+              />
+
+              {/* Extracted VisualDNA Preview Strip */}
+              {(refs.length > 0 || visualDna) && (
+                <div className="flex flex-wrap items-center gap-3 rounded-md bg-ink/70 p-2.5">
+                  {refs.map((r) => (
+                    <img
+                      key={r.assetId}
+                      src={r.url}
+                      alt=""
+                      className="size-12 rounded-sm object-cover ring-1 ring-marquee/60"
+                    />
+                  ))}
+                  {visualDna && (
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-caption font-medium text-cream">
+                        {visualDna.artStyle}
+                      </p>
+                      <div className="mt-1 flex items-center gap-1.5">
+                        {visualDna.palette.map((hex) => (
+                          <span
+                            key={hex}
+                            style={{ backgroundColor: hex }}
+                            className="size-3.5 rounded-pill ring-1 ring-cream/25"
+                          />
+                        ))}
+                        <span className="truncate text-micro text-cream/55">
+                          {visualDna.lighting}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Step 2 block (always shown on desktop, Step 2 on mobile) */}
+          <div
+            className={`flex flex-col gap-4 border-t border-cream/[0.08] pt-4 ${mobileStep === 1 ? 'hidden sm:flex' : 'flex'}`}
+          >
+            {/* View Mode Toggle */}
+            {kind === 'episode' && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-caption text-cream/65">{t('v4.launcher.viewLabel')}</span>
+                {(
+                  [
+                    ['drama', IconFilm],
+                    ['novel', IconBookOpen],
+                    ['game-stage', IconCube],
+                  ] as const
+                ).map(([vm, Icon]) => (
+                  <button
+                    key={vm}
+                    type="button"
+                    onClick={() => setViewMode(vm)}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3 py-1.5 text-caption font-medium transition-colors ${
+                      viewMode === vm
+                        ? 'bg-cream text-ink'
+                        : 'bg-cream/[0.05] text-cream/70 hover:text-cream'
+                    }`}
+                  >
+                    <Icon size={14} />
+                    {t(`v4.modes.${vm}.title`)}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* 6 Bespoke Purist Option B Visual Style Cards */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="text-caption font-medium text-cream/75">
+                  {t('v4.launcher.styleLabel')}
+                </span>
+                <FieldHelpTip text={t('v4.launcher.styleHelp')} />
+              </div>
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+                {STYLE_CARDS.map((card) => {
+                  const active = stylePreset === card.id
+                  return (
+                    <button
+                      key={card.id}
+                      type="button"
+                      onClick={() => {
+                        setStylePreset(card.id)
+                        setPackageId(card.packageDefault)
+                      }}
+                      className={`group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-md text-left transition-all ${
+                        active
+                          ? 'ring-2 ring-marquee'
+                          : 'opacity-80 ring-1 ring-cream/10 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={card.img}
+                        alt=""
+                        loading="lazy"
+                        className="absolute inset-0 size-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent px-2 pt-6 pb-2 text-micro font-semibold text-cream">
+                        {t(`v4.styles.${card.id}`)}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Package Tier & Transparent Dynamic Quote */}
+            {buildMode === 'instant' && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-ink/70 p-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(['procedural', 'quick-2d', 'custom-ref', 'epic-saga'] as const).map((pkg) => (
+                    <button
+                      key={pkg}
+                      type="button"
+                      onClick={() => setPackageId(pkg)}
+                      className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
+                        packageId === pkg
+                          ? 'bg-marquee text-ink'
+                          : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                      }`}
+                    >
+                      {t(`v4.packages.${pkg}`)} · {BUILD_PACKAGES[pkg].baseCoins}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-3 text-micro text-cream/65">
+                  <label className="flex items-center gap-1.5">
+                    <span>{t('v4.launcher.extraCast')}</span>
+                    <select
+                      value={extraCast}
+                      onChange={(e) => setExtraCast(Number(e.target.value))}
+                      className="rounded-sm bg-cream/[0.08] px-1.5 py-0.5 text-cream"
+                    >
+                      {[0, 1, 2, 3].map((n) => (
+                        <option key={n} value={n} className="bg-ink">
+                          +{n}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex items-center gap-1.5">
+                    <span>{t('v4.launcher.extraCg')}</span>
+                    <select
+                      value={extraCgs}
+                      onChange={(e) => setExtraCgs(Number(e.target.value))}
+                      className="rounded-sm bg-cream/[0.08] px-1.5 py-0.5 text-cream"
+                    >
+                      {[0, 1, 2, 3].map((n) => (
+                        <option key={n} value={n} className="bg-ink">
+                          +{n}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {errMsg && <p className="text-caption text-onair">{errMsg}</p>}
+
+          {/* Footer Bar: Privacy Note + Fixed-Price Action CTA */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span className="text-caption text-cream/45">{t('v4.launcher.privateNote')}</span>
+
+            <div className="flex w-full items-center gap-2 sm:w-auto">
+              {mobileStep === 1 && (
+                <button
+                  type="button"
+                  disabled={!prompt.trim()}
+                  onClick={() => setMobileStep(2)}
+                  className="h-11 flex-1 cursor-pointer rounded-pill bg-cream px-5 text-small font-semibold text-ink disabled:opacity-40 sm:hidden"
+                >
+                  {t('v4.launcher.nextStep')} →
+                </button>
+              )}
+              {mobileStep === 2 && (
+                <button
+                  type="button"
+                  onClick={() => setMobileStep(1)}
+                  className="h-11 cursor-pointer rounded-pill bg-cream/[0.08] px-4 text-small text-cream sm:hidden"
+                >
+                  ←
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={!prompt.trim() || submitting}
+                onClick={() => void handleStart()}
+                className={`h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-6 text-small font-semibold text-ink transition-opacity hover:opacity-95 disabled:opacity-40 sm:inline-flex sm:flex-none ${
+                  mobileStep === 1 ? 'hidden sm:inline-flex' : 'inline-flex'
+                }`}
+              >
+                <span>
+                  {submitting
+                    ? t('v4.launcher.creating')
+                    : buildMode === 'plan'
+                      ? t('v4.launcher.startPlan')
+                      : t('v4.launcher.createNow')}
+                </span>
+                {buildMode === 'instant' && (
+                  <span className="inline-flex items-center gap-1 rounded-pill bg-ink/15 px-2.5 py-0.5 font-mono text-caption font-bold tabular-nums">
+                    <IconCoin size={13} />
+                    {quotedCoins}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom Clean Shelf: My Projects | Reference Masterclasses */}
+        <section className="flex flex-col gap-4">
+          <div className="flex items-center gap-2 border-b border-cream/[0.08] pb-2">
+            <button
+              type="button"
+              onClick={() => setBottomTab('mine')}
+              className={`cursor-pointer rounded-pill px-3.5 py-1.5 text-small font-medium transition-colors ${
+                bottomTab === 'mine'
+                  ? 'bg-cream/[0.12] text-cream'
+                  : 'text-cream/55 hover:text-cream'
+              }`}
+            >
+              {t('v4.launcher.tabMine')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setBottomTab('reference')}
+              className={`cursor-pointer rounded-pill px-3.5 py-1.5 text-small font-medium transition-colors ${
+                bottomTab === 'reference'
+                  ? 'bg-cream/[0.12] text-cream'
+                  : 'text-cream/55 hover:text-cream'
+              }`}
+            >
+              {t('v4.launcher.tabRef')} ({referenceEpisodes.length})
+            </button>
+          </div>
+
+          {bottomTab === 'mine' ? (
+            session?.user ? (
+              <MyStories />
+            ) : (
+              <div className="flex flex-col items-center gap-3 rounded-card bg-cream/[0.03] py-10 text-center">
+                <p className="text-small text-cream/65">{t('v4.launcher.signInShelf')}</p>
+                <Link
+                  href={loginPath('/create')}
+                  className="rounded-pill bg-cream px-5 py-2 text-caption font-semibold text-ink"
+                >
+                  {t('publish.signInCta')}
+                </Link>
+              </div>
+            )
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+              {referenceEpisodes.map((item) => {
+                const bg = hasAsset(item.primaryBackdropId)
+                  ? assetUrl(item.primaryBackdropId, 512)
+                  : undefined
+                const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
+                return (
+                  <Link
+                    key={item.id}
+                    href={`/create/new?from=${encodeURIComponent(item.id)}`}
+                    className="group flex flex-col gap-2"
+                  >
+                    <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-ink-soft ring-1 ring-cream/10 transition-all group-hover:ring-marquee/60">
+                      {bg && (
+                        <img
+                          src={bg}
+                          alt=""
+                          loading="lazy"
+                          className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      )}
+                      <span className="absolute top-2 left-2 rounded-pill bg-ink/80 px-2 py-0.5 text-micro text-cream/85 backdrop-blur-sm">
+                        {t('v4.launcher.refBadge')}
+                      </span>
+                    </div>
+                    <span className="line-clamp-2 text-caption font-medium text-cream/85 group-hover:text-cream">
+                      {title}
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
   )
 }

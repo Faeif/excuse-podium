@@ -269,8 +269,126 @@ export const CreatedCastMember = z
     speechExamples: z.array(cleanSingleLineText(1, 100)).max(3).optional(),
     stressResponse: z.enum(STRESS_RESPONSES).optional(),
     tensions: z.array(CastTension).max(3).optional(),
+    /** 2D Outfit × Emotion Sprite Matrix (Frontia-style) keyed by outfitId -> emotion -> assetIds. */
+    outfitSprites: z
+      .record(Slug.max(32), z.record(Slug.max(32), z.array(z.string().max(140)).max(6)))
+      .optional(),
   })
   .strict()
+
+export const STYLE_PRESET_IDS = [
+  'webtoon-sharp',
+  'sepia-warm',
+  'light-novel',
+  'dark-gothic',
+  'cinematic-real',
+  'procedural-3d',
+  'custom-ref',
+] as const
+export const StylePresetId = z.enum(STYLE_PRESET_IDS)
+export type StylePresetId = z.infer<typeof StylePresetId>
+
+export const MATRIX_EMOTION_IDS = [
+  'neutral',
+  'happy',
+  'blush',
+  'thinking',
+  'sad',
+  'angry',
+  'shocked',
+  'smirk',
+] as const
+export const MatrixEmotionId = z.enum(MATRIX_EMOTION_IDS)
+export type MatrixEmotionId = z.infer<typeof MatrixEmotionId>
+
+export const VisualDna = z
+  .object({
+    artStyle: cleanSingleLineText(1, 120),
+    lighting: cleanSingleLineText(1, 80),
+    palette: z
+      .array(z.string().regex(/^#[0-9A-Fa-f]{6}$/))
+      .max(5)
+      .default([]),
+    atmosphere: cleanSingleLineText(1, 100),
+    characterNotes: cleanSingleLineText(0, 240).optional(),
+    suggestedGenre: CatalogSeasonId.optional(),
+    sourceSha256: z.string().max(64).optional(),
+  })
+  .strict()
+export type VisualDna = z.infer<typeof VisualDna>
+
+export const StoryStyleBible = z
+  .object({
+    preset: StylePresetId.default('webtoon-sharp'),
+    referenceAssetIds: z.array(z.string().max(140)).max(4).default([]),
+    visualDna: VisualDna.optional(),
+    /** Maps castId -> master portrait assetId / CAS id used as Reference Anchor. */
+    castAnchors: z.record(Id, z.string().max(140)).optional(),
+  })
+  .strict()
+export type StoryStyleBible = z.infer<typeof StoryStyleBible>
+
+export const DISPLAY_VIEW_MODES = ['drama', 'novel', 'chat-rp', 'game-stage'] as const
+export const DisplayViewMode = z.enum(DISPLAY_VIEW_MODES)
+export type DisplayViewMode = z.infer<typeof DisplayViewMode>
+
+export const HUD_PRESETS = ['clean', 'romance', 'mystery', 'rpg', 'custom'] as const
+export const HudPreset = z.enum(HUD_PRESETS)
+export type HudPreset = z.infer<typeof HudPreset>
+
+export const StoryPresentation = z
+  .object({
+    viewMode: DisplayViewMode.default('drama'),
+    castLayout: z.enum(['group', 'focus']).default('group'),
+    hudPreset: HudPreset.default('romance'),
+    showStatusToast: z.boolean().default(true),
+    reduceProtagonistSpeech: z.boolean().default(true),
+    enableDice: z.boolean().default(false),
+    protagonistMode: z.enum(['custom', 'fixed', 'multi-role']).default('custom'),
+    storyAiTier: z.enum(['fast', 'balanced', 'deep']).default('balanced'),
+    voiceLanguage: Locale.optional(),
+    isSoulOnly: z.boolean().optional(),
+  })
+  .strict()
+export type StoryPresentation = z.infer<typeof StoryPresentation>
+
+export const StoryMediaAsset = z
+  .object({
+    id: Id,
+    name: cleanSingleLineText(1, 64),
+    bucket: z.enum(['backdrop', 'situation_cg', 'video', 'bgm']),
+    assetId: z.string().max(160).optional(),
+    bgmAssetId: z.string().max(160).optional(),
+    /** Empty or omitted means available across all events; non-empty restricts AI to those event IDs. */
+    eventScope: z.array(Id).max(80).optional(),
+    aiVisible: z.boolean().default(true),
+  })
+  .strict()
+export type StoryMediaAsset = z.infer<typeof StoryMediaAsset>
+
+export const StoryStatusVar = z
+  .object({
+    id: Id,
+    label: cleanSingleLineText(1, 48),
+    kind: z.enum(['number', 'text']).default('text'),
+    initialValue: cleanSingleLineText(0, 120).default(''),
+    rules: cleanSingleLineText(0, 600).default(''),
+    isPrimary: z.boolean().default(false),
+    showInHud: z.boolean().default(true),
+  })
+  .strict()
+export type StoryStatusVar = z.infer<typeof StoryStatusVar>
+
+export const StoryPrologue = z
+  .object({
+    id: Id,
+    title: cleanSingleLineText(1, 64),
+    script: z.string().max(10_000).default(''),
+    choices: z.array(cleanSingleLineText(1, 200)).max(3).default([]),
+    quest: cleanSingleLineText(0, 120).default(''),
+  })
+  .strict()
+export type StoryPrologue = z.infer<typeof StoryPrologue>
 
 export const CreatedMeter = z
   .object({ id: Id, label: text(LIMITS.name), start: Level, goal: Level, ...MeterFace })
@@ -373,6 +491,20 @@ export const CreatedStory = z
     promptWeek: PromptWeek.optional(),
     /** Optional interactive Saga spec (World Bible + Event-Graph DAG + Cast Voices + Lorebook + Action CGs). */
     saga: SagaSpec.optional(),
+    /** Optional Style Bible & Reference Anchor lock for consistent UGC art generation. */
+    styleBible: StoryStyleBible.optional(),
+    /** Optional Frontia-grade presentation, HUD preset, AI tier, and storytelling rules. */
+    presentation: StoryPresentation.optional(),
+    /** Optional Story-scoped media assets (Background+BGM bundles, Event CGs, Videos) capped at 150 for AI context. */
+    mediaAssets: z.array(StoryMediaAsset).max(150).optional(),
+    /** Optional dynamic numeric/text status variables (Location, Target, Time, Bond). */
+    statusVars: z.array(StoryStatusVar).max(12).optional(),
+    /** Optional multi-opening prologues (1–5) using human-readable Stage Script DSL. */
+    prologues: z.array(StoryPrologue).max(5).optional(),
+    /** Optional additional preview covers for Story Detail carousel (up to 5). */
+    galleryCovers: z.array(z.string().max(160)).max(5).optional(),
+    /** Optional per-event world rule overrides (inherited downstream). */
+    eventPromptOverrides: z.record(Id, z.string().max(2500)).optional(),
     /** Optional 2D free-drag Studio Canvas node coordinates keyed by asset/node id (max 250). */
     canvasLayout: z
       .record(

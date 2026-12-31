@@ -36,6 +36,10 @@ export const DrawRules = z.strictObject({
     workFrom: Text,
   }),
   poses: z.record(CastPose.exclude(['neutral']), Text),
+  /** Named Style Bibles replacing legacy comedy-only art direction. */
+  stylePresets: z.record(Text, Text).optional(),
+  /** 8-emotion prompt map for Frontia-style Character Expression Matrix. */
+  matrixEmotions: z.record(Text, Text).optional(),
 })
 export type DrawRules = z.infer<typeof DrawRules>
 

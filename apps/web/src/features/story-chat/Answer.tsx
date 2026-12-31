@@ -16,6 +16,8 @@ export interface AnswerActions {
   onShow: (change: StoryChange) => void
   onPlay: () => void
   onTopUp: () => void
+  /** Opens/triggers 1-click confirmed publish flow when AI presents a Publish Confirmation Card. */
+  onPublishNow?: (() => void) | undefined
   /** A small picture of what was changed. */
   pictureOf: (change: StoryChange) => ReactNode
 }
@@ -64,6 +66,36 @@ export function Answer({
         if (block.kind === 'plan')
           return (
             <PlanCard key={key} plan={block.plan} isWaiting={isWaiting} onReply={actions.onReply} />
+          )
+        if (block.kind === 'publish_card')
+          return (
+            <div
+              key={key}
+              className="flex flex-col gap-3 rounded-card border border-marquee/40 bg-marquee/[0.08] p-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <strong className="text-small font-semibold text-cream">
+                  {t('v4.publish.cardTitle')}
+                </strong>
+                <span className="rounded-pill bg-marquee/20 px-2.5 py-0.5 font-mono text-caption font-semibold text-marquee tabular-nums">
+                  {block.score}/100 · {t(`v4.publish.tier_${block.tier}`)}
+                </span>
+              </div>
+              {block.missingPolish.length > 0 && (
+                <p className="text-caption text-cream/70">
+                  {t('v4.publish.missingHint')}: {block.missingPolish.join(', ')}
+                </p>
+              )}
+              {actions.onPublishNow && (
+                <button
+                  type="button"
+                  onClick={actions.onPublishNow}
+                  className="h-10 w-full cursor-pointer rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee text-small font-semibold text-ink transition-opacity hover:opacity-95"
+                >
+                  {t('v4.publish.confirmAndPlay')}
+                </button>
+              )}
+            </div>
           )
         if (block.kind === 'ask')
           return (

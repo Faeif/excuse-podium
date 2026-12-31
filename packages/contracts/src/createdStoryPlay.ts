@@ -402,7 +402,14 @@ export function compileCreatedStory(story: CreatedStory, tries = false): StoryGr
     title,
     ...(story.theme && { theme: story.theme }),
     cast: cast.map(
-      ({ about, speechExamples: _, stressResponse: __, tensions: ___, ...member }) => ({
+      ({
+        about,
+        speechExamples: _,
+        stressResponse: __,
+        tensions: ___,
+        outfitSprites: ____,
+        ...member
+      }) => ({
         ...member,
         want: about,
         bond: 0,
