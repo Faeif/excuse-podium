@@ -50,7 +50,14 @@ describe('LOCALE_REGISTRY & sparse multi-language resolution', () => {
     expect(resolveBcp47('zh-TW')).toBe('zh-TW')
     expect(resolveStoryLanguageSupport('th').ttsVerified).toBe(true)
     expect(resolveStoryLanguageSupport('en').ttsVerified).toBe(true)
-    expect(resolveStoryLanguageSupport('ko').ttsVerified).toBe(false)
+    expect(resolveStoryLanguageSupport('ko').ttsVerified).toBe(true)
+    expect(resolveStoryLanguageSupport('ja').ttsVerified).toBe(true)
+    expect(resolveStoryLanguageSupport('id').ttsVerified).toBe(true)
+    expect(resolveStoryLanguageSupport('vi').ttsVerified).toBe(true)
+    expect(resolveStoryLanguageSupport('es').ttsVerified).toBe(true)
+    expect(resolveStoryLanguageSupport('pt-BR').ttsVerified).toBe(true)
+    // Soniox tts-rt-v2 supports Simplified Chinese (`zh`) only, not Traditional (`zh-TW`).
+    expect(resolveStoryLanguageSupport('zh-TW').ttsVerified).toBe(false)
     expect(resolveStoryLanguageSupport('ko').fontFamily).toBe('Noto Sans KR')
     expect(resolveStoryLanguageSupport('id').fontFamily).toBeNull()
 
@@ -83,9 +90,14 @@ describe('LOCALE_REGISTRY & sparse multi-language resolution', () => {
     expect(ogRes.status).toBe(200)
     const html = await ogRes.text()
     expect(html).toContain('lang="ko-KR"')
+    expect(html).toContain('벨벳 계약: 네온 아래 90일')
     expect(html).toContain('hreflang="zh-TW"')
     expect(html).toContain('hreflang="x-default"')
     expect(html).toContain('og:image')
+
+    const jaOg = await app.request('http://localhost/api/og/ja/stories/saga-06-villainess-100-days')
+    expect(jaOg.status).toBe(200)
+    expect(await jaOg.text()).toContain('悪役令嬢を書き換える100日')
 
     const rankedRes = await app.request('http://localhost/api/catalog/ranked?locale=ko&limit=12')
     expect(rankedRes.status).toBe(200)

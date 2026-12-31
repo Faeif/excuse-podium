@@ -46,7 +46,8 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
     prefetchCatalogEpisode(item.id)
   }, [item.id])
 
-  const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
+  const locEntry = item.localized?.[i18n.language]
+  const title = locEntry?.title ?? pickLocale(i18n.language, item.titleTh, item.titleEn)
   const posterGradient =
     (item.stagePreset && STAGE_POSTER_BG[item.stagePreset]) || 'from-logic/45 via-ink-soft to-ink'
   const plateId = plateForStagePreset(item.stagePreset)
@@ -104,7 +105,7 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
       href={`/stories/${item.id}`}
       onIntent={onIntent}
       title={title}
-      hook={pickLocale(i18n.language, item.hookTh, item.hookEn)}
+      hook={locEntry?.hook ?? pickLocale(i18n.language, item.hookTh, item.hookEn)}
       backdrop={item.primaryBackdropId}
       portrait={item.leadAssetId}
       visualArt={visualArt}
