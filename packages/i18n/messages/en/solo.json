@@ -763,7 +763,7 @@
     "howToSaga": [
       "Pick an opening route and experience the cinematic orchestral intro",
       "Choose options, write freely, or trigger / slash commands at any moment",
-      "Unlock 60 story events, collect CG plates, and publish highlight clips"
+      "Unlock {{count}} story events, collect CG plates, and publish highlight clips"
     ],
     "chatStartError": "Could not open chat right now. Please try again."
   }

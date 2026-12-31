@@ -184,6 +184,7 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
             storyId={episode.id}
             leadCharacterId={leadMember?.id}
             hasSaga={Boolean(episode.hasSaga)}
+            eventNodeCount={episode.eventNodeCount}
             supportsMultiplayer={episode.playModes.some((m) => m === 'party' || m === 'online')}
             allowRemix={episode.allowRemix !== false}
             after={
@@ -264,12 +265,14 @@ function SoloEntry({
   storyId,
   leadCharacterId,
   hasSaga = false,
+  eventNodeCount,
   supportsMultiplayer = true,
   allowRemix = true,
   after,
 }: Parameters<typeof SoloPlayLinks>[0] & {
   leadCharacterId?: string | undefined
   hasSaga?: boolean
+  eventNodeCount?: number | undefined
   supportsMultiplayer?: boolean
   allowRemix?: boolean
 }) {
@@ -315,7 +318,9 @@ function SoloEntry({
     }
   }
   const guideSteps = (
-    hasSaga ? t('saga.howToSaga', { returnObjects: true }) : t('howTo', { returnObjects: true })
+    hasSaga
+      ? t('saga.howToSaga', { returnObjects: true, count: eventNodeCount ?? 0 })
+      : t('howTo', { returnObjects: true })
   ) as string[]
 
   return (
