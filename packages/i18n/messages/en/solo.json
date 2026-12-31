@@ -765,6 +765,13 @@
       "Choose options, write freely, or trigger / slash commands at any moment",
       "Unlock {{count}} story events, collect CG plates, and publish highlight clips"
     ],
-    "chatStartError": "Could not open chat right now. Please try again."
+    "chatStartError": "Could not open chat right now. Please try again.",
+    "affinityTiers": {
+      "stranger": "Guarded",
+      "curious": "Curious",
+      "flutter": "Fluttering",
+      "close": "Special Bond",
+      "devoted": "Devoted"
+    }
   }
 }

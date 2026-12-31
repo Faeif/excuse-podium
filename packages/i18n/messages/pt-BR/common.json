@@ -315,7 +315,7 @@
     },
     "vip": {
       "title": "Clube do Pódio (Níveis VIP)",
-      "subtitle": "Recargas acumuladas na vida (฿1 = 1 pt) · Níveis e selos são permanentes",
+      "subtitle": "Recargas acumuladas vitalícias (conforme sua região de pagamento) · Níveis e selos permanentes",
       "viewPerksLink": "Ver vantagens VIP",
       "pointsProgress": "{{current}} / {{target}} pts",
       "pointsCount": "{{pts}} pts totais",
@@ -323,8 +323,8 @@
       "maxRankReached": "Nível máximo desbloqueado!",
       "minPointsBadge": "{{pts}} pts",
       "activeUntil": "VIP ativo até {{date}}",
-      "inactiveBadge": "Recarregue ≥ ฿39 para ativar bônus de 30d",
-      "hybridRuleFootnote": "Níveis, selos e espaços de voz são permanentes · Descontos valem por 30 dias e renovam com qualquer recarga ≥ ฿39",
+      "inactiveBadge": "Uma recarga válida ativa os bônus por 30 dias",
+      "hybridRuleFootnote": "Níveis, selos e slots de clone de voz são permanentes · Os bônus de desconto duram 30 dias e renovam a cada recarga válida",
       "rankName": {
         "lv0": "Nv.0 Plateia do Estúdio",
         "lv1": "Nv.1 Mic de Bronze",

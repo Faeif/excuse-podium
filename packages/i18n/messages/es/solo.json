@@ -765,6 +765,13 @@
       "Elige opciones, escribe libremente o usa comandos / en cualquier momento",
       "Desbloquea {{count}} eventos, colecciona escenas CG y publica clips destacados"
     ],
-    "chatStartError": "No se pudo abrir el chat ahora. Intenta de nuevo."
+    "chatStartError": "No se pudo abrir el chat ahora. Intenta de nuevo.",
+    "affinityTiers": {
+      "stranger": "Distante",
+      "curious": "Intrigado",
+      "flutter": "Estremecido",
+      "close": "Vínculo especial",
+      "devoted": "Entregado"
+    }
   }
 }

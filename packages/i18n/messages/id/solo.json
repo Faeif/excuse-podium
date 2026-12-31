@@ -773,6 +773,13 @@
       "Pilih opsi, ketik bebas, atau jalankan perintah / slash kapan saja",
       "Buka {{count}} event cerita, koleksi pelat CG, dan terbitkan klip sorotan"
     ],
-    "chatStartError": "Obrolan belum bisa dibuka saat ini. Coba lagi ya."
+    "chatStartError": "Obrolan belum bisa dibuka saat ini. Coba lagi ya.",
+    "affinityTiers": {
+      "stranger": "Waspada",
+      "curious": "Mulai Tertarik",
+      "flutter": "Berdebar",
+      "close": "Ikatan Spesial",
+      "devoted": "Setia Sepenuh Hati"
+    }
   }
 }

@@ -1262,7 +1262,10 @@ export function SagaPlayStage({
                                 {cast.name}
                               </span>
                               <span className="shrink-0 font-mono text-drama tabular-nums">
-                                {locale === 'th' ? tier.labelTh : tier.labelEn} · {score}
+                                {t(`saga.affinityTiers.${tier.id}`, {
+                                  defaultValue: locale === 'th' ? tier.labelTh : tier.labelEn,
+                                })}{' '}
+                                · {score}
                               </span>
                             </div>
                             <div className="h-1.5 w-full overflow-hidden rounded-full bg-cream/10">

@@ -315,7 +315,7 @@
     },
     "vip": {
       "title": "Podium Club (Rangos VIP)",
-      "subtitle": "Recargas acumuladas (฿1 = 1 pt) · Rangos e insignias permanentes",
+      "subtitle": "Recargas acumuladas de por vida (según tu región de pago) · Rangos e insignias permanentes",
       "viewPerksLink": "Ver ventajas VIP",
       "pointsProgress": "{{current}} / {{target}} pts",
       "pointsCount": "{{pts}} pts totales",
@@ -323,8 +323,8 @@
       "maxRankReached": "¡Rango máximo alcanzado!",
       "minPointsBadge": "{{pts}} pts",
       "activeUntil": "VIP activo hasta {{date}}",
-      "inactiveBadge": "Recarga ≥ ฿39 para activar ventajas 30d",
-      "hybridRuleFootnote": "Rangos, insignias y ranuras de clonación son permanentes · Los descuentos duran 30 días y se renuevan al recargar ≥ ฿39",
+      "inactiveBadge": "Una recarga válida activa los bonos por 30 días",
+      "hybridRuleFootnote": "Rangos, insignias y ranuras de clonación de voz son permanentes · Los bonos de descuento duran 30 días y se renuevan con cada recarga válida",
       "rankName": {
         "lv0": "Nv.0 Público del estudio",
         "lv1": "Nv.1 Micrófono de bronce",

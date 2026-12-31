@@ -769,6 +769,13 @@
       "Chọn phương án, tự gõ hành động hoặc kích hoạt lệnh / bất cứ lúc nào",
       "Mở khóa {{count}} sự kiện, sưu tầm ảnh CG và đăng các clip nổi bật"
     ],
-    "chatStartError": "Hiện chưa mở được chat. Thử lại nhé."
+    "chatStartError": "Hiện chưa mở được chat. Thử lại nhé.",
+    "affinityTiers": {
+      "stranger": "Cảnh giác",
+      "curious": "Bắt đầu để ý",
+      "flutter": "Rung động",
+      "close": "Gắn kết đặc biệt",
+      "devoted": "Gắn bó sâu sắc"
+    }
   }
 }

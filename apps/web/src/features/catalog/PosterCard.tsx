@@ -121,8 +121,9 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
       {isManhwaCover ? (
         <div className="pointer-events-none absolute top-2 left-2 z-20">
           <span className="rounded-pill border border-marquee/60 bg-ink/85 px-2.5 py-0.5 font-display text-micro font-black text-marquee backdrop-blur-xs">
-            {item.coverTypography?.badge ??
-              t('saga.badge', { ns: 'solo', count: item.eventNodeCount ?? 60 })}
+            {i18n.language.startsWith('th') && item.coverTypography?.badge
+              ? item.coverTypography.badge
+              : t('saga.badge', { ns: 'solo', count: item.eventNodeCount ?? 60 })}
           </span>
         </div>
       ) : (
