@@ -6,48 +6,55 @@ import {
   SOURCE_CHANNELS,
   type SourceChannel,
 } from '@ep/contracts'
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useSearchParams } from 'wouter'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
-import { DobPicker } from '../features/onboarding/DobPicker.tsx'
+import { loginPath } from '../features/entry/returnPath.ts'
+import { ageFromIso, DobPicker } from '../features/onboarding/DobPicker.tsx'
+import { SourceChannelIcon } from '../features/onboarding/SourceIcons.tsx'
 import {
   readFirstTouchAttribution,
   setAnalyticsOptIn as saveAnalyticsOptIn,
 } from '../lib/analytics.ts'
 import { useSession } from '../lib/auth-client.ts'
-import { Button } from '../ui/index.ts'
+import { IconCheck, IconChevron, IconDice, IconSearch, IconVolume } from '../ui/ExploreIcons.tsx'
+import { LanguageSwitcher } from '../ui/LanguageSwitcher.tsx'
 
 const PINNED_COUNTRIES = [
-  { code: 'TH', label: 'Thailand', sub: 'TH', flag: '🇹🇭' },
-  { code: 'GB', label: 'United Kingdom', sub: 'EN', flag: '🇬🇧' },
-  { code: 'US', label: 'United States', sub: 'EN', flag: '🇺🇸' },
-  { code: 'VN', label: 'Vietnam', sub: 'VI', flag: '🇻🇳' },
-  { code: 'PH', label: 'Philippines', sub: 'PH', flag: '🇵🇭' },
+  { code: 'TH', label: 'Thailand', native: 'TH', minAge: 15 },
+  { code: 'GB', label: 'United Kingdom', native: 'English', minAge: 15 },
+  { code: 'US', label: 'United States', native: 'English', minAge: 14 },
+  { code: 'VN', label: 'Vietnam', native: 'Tiếng Việt', minAge: 15 },
+  { code: 'PH', label: 'Philippines', native: 'Filipino', minAge: 15 },
 ] as const
 
 const OTHER_COUNTRIES = [
-  { code: 'KR', label: 'South Korea', sub: 'KO', flag: '🇰🇷' },
-  { code: 'JP', label: 'Japan', sub: 'JA', flag: '🇯🇵' },
-  { code: 'TW', label: 'Taiwan', sub: 'ZH-TW', flag: '🇹🇼' },
-  { code: 'ID', label: 'Indonesia', sub: 'ID', flag: '🇮🇩' },
-  { code: 'BR', label: 'Brazil', sub: 'PT-BR', flag: '🇧🇷' },
-  { code: 'ES', label: 'Spain', sub: 'ES', flag: '🇪🇸' },
-  { code: 'MX', label: 'Mexico', sub: 'ES', flag: '🇲🇽' },
-  { code: 'DE', label: 'Germany', sub: 'DE', flag: '🇩🇪' },
-  { code: 'FR', label: 'France', sub: 'FR', flag: '🇫🇷' },
-  { code: 'SG', label: 'Singapore', sub: 'EN', flag: '🇸🇬' },
-  { code: 'MY', label: 'Malaysia', sub: 'MS', flag: '🇲🇾' },
-  { code: 'AU', label: 'Australia', sub: 'EN', flag: '🇦🇺' },
-  { code: 'CA', label: 'Canada', sub: 'EN', flag: '🇨🇦' },
+  { code: 'KR', label: 'South Korea', native: '한국어', minAge: 14 },
+  { code: 'JP', label: 'Japan', native: '日本語', minAge: 15 },
+  { code: 'TW', label: 'Taiwan', native: '繁體中文', minAge: 15 },
+  { code: 'ID', label: 'Indonesia', native: 'Bahasa', minAge: 15 },
+  { code: 'BR', label: 'Brazil', native: 'Português', minAge: 15 },
+  { code: 'ES', label: 'Spain', native: 'Español', minAge: 16 },
+  { code: 'MX', label: 'Mexico', native: 'Español', minAge: 15 },
+  { code: 'DE', label: 'Germany', native: 'Deutsch', minAge: 16 },
+  { code: 'FR', label: 'France', native: 'Français', minAge: 16 },
+  { code: 'SG', label: 'Singapore', native: 'English', minAge: 15 },
+  { code: 'MY', label: 'Malaysia', native: 'Melayu', minAge: 15 },
+  { code: 'AU', label: 'Australia', native: 'English', minAge: 15 },
+  { code: 'CA', label: 'Canada', native: 'English', minAge: 15 },
 ] as const
 
 const STYLE_CHOICES = [
-  { id: 'manhwa', asset: 'poster.astra-academy-cover' },
-  { id: 'romance', asset: 'poster.saga-02-velvet-contract-cover' },
-  { id: 'campus', asset: 'poster.saga-03-rain-bus-stop-cover' },
-  { id: 'dark', asset: 'poster.saga-04-crimson-masquerade-cover' },
+  { id: 'manhwa', asset: 'poster.astra-academy-cover', bg: '/onboarding/bg-manhwa.jpg' },
+  {
+    id: 'romance',
+    asset: 'poster.saga-02-velvet-contract-cover',
+    bg: '/onboarding/bg-romance.jpg',
+  },
+  { id: 'campus', asset: 'poster.saga-03-rain-bus-stop-cover', bg: '/onboarding/bg-campus.jpg' },
+  { id: 'dark', asset: 'poster.saga-04-crimson-masquerade-cover', bg: '/onboarding/bg-dark.jpg' },
 ] as const
 
 const GENRE_IDS = [
@@ -65,41 +72,32 @@ const CHAR_TYPE_IDS = ['tsundere', 'cold_ceo', 'teasing', 'warm', 'rival', 'loya
 
 const HOST_META: Record<
   'manhwa' | 'romance' | 'campus' | 'dark',
-  { matchTag: string; portrait: string; blink?: string; glow: string }
+  { matchTag: string; portrait: string; blink?: string; bg: string }
 > = {
   manhwa: {
     matchTag: '60-events',
     portrait: 'cast.astra.selena.neutral',
     blink: 'cast.astra.selena.blink',
-    glow: 'from-marquee/20 via-logic/10 to-ink',
+    bg: '/onboarding/bg-manhwa.jpg',
   },
   romance: {
     matchTag: 'ceo',
     portrait: 'cast.saga02.kirin.neutral',
-    glow: 'from-drama/20 via-marquee/10 to-ink',
+    bg: '/onboarding/bg-romance.jpg',
   },
   campus: {
     matchTag: 'campus',
     portrait: 'cast.saga03.mesa.neutral',
-    glow: 'from-logic/25 via-saved/10 to-ink',
+    bg: '/onboarding/bg-campus.jpg',
   },
   dark: {
     matchTag: 'vampire',
     portrait: 'cast.saga04.calix.neutral',
-    glow: 'from-onair/25 via-drama/15 to-ink',
+    bg: '/onboarding/bg-dark.jpg',
   },
 }
 
-const SPARKLES = [
-  { id: 's1', x: -72, y: -54, d: 0 },
-  { id: 's2', x: 74, y: -48, d: 0.06 },
-  { id: 's3', x: -90, y: 12, d: 0.1 },
-  { id: 's4', x: 88, y: 18, d: 0.14 },
-  { id: 's5', x: -45, y: 66, d: 0.08 },
-  { id: 's6', x: 48, y: 62, d: 0.12 },
-  { id: 's7', x: 0, y: -76, d: 0.04 },
-  { id: 's8', x: -24, y: -64, d: 0.16 },
-]
+const EASE = [0.22, 1, 0.36, 1] as const
 
 function playMicroSfx(
   ctxRef: React.MutableRefObject<AudioContext | null>,
@@ -120,10 +118,10 @@ function playMicroSfx(
     const playTone = (freq: number, delay: number, dur: number, vol: number) => {
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
-      osc.type = 'triangle'
+      osc.type = 'sine'
       osc.frequency.setValueAtTime(freq, now + delay)
       gain.gain.setValueAtTime(0.0001, now + delay)
-      gain.gain.linearRampToValueAtTime(vol, now + delay + 0.01)
+      gain.gain.linearRampToValueAtTime(vol, now + delay + 0.008)
       gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur)
       osc.connect(gain)
       gain.connect(ctx.destination)
@@ -131,13 +129,13 @@ function playMicroSfx(
       osc.stop(now + delay + dur + 0.02)
     }
 
-    if (kind === 'tick') playTone(520, 0, 0.055, 0.05)
-    else if (kind === 'ratchet') playTone(360, 0, 0.032, 0.035)
-    else if (kind === 'pop') playTone(660, 0, 0.09, 0.045)
+    if (kind === 'tick') playTone(540, 0, 0.045, 0.035)
+    else if (kind === 'ratchet') playTone(380, 0, 0.028, 0.028)
+    else if (kind === 'pop') playTone(680, 0, 0.08, 0.03)
     else {
-      playTone(523.25, 0, 0.18, 0.07)
-      playTone(659.25, 0.08, 0.22, 0.07)
-      playTone(783.99, 0.16, 0.34, 0.08)
+      playTone(523.25, 0, 0.16, 0.05)
+      playTone(659.25, 0.08, 0.2, 0.05)
+      playTone(783.99, 0.16, 0.3, 0.055)
     }
   } catch {
     // ignore audio restrictions
@@ -150,6 +148,7 @@ export function OnboardingPage() {
   const { catalog } = useCatalog()
   const [, navigate] = useLocation()
   const [params] = useSearchParams()
+  const reducedMotion = useReducedMotion()
   const isTh = i18n.language.startsWith('th')
 
   const nextPath = params.get('next') ?? ''
@@ -165,6 +164,7 @@ export function OnboardingPage() {
   const [submitting, setSubmitting] = useState(false)
   const [errMsg, setErrMsg] = useState<string | null>(null)
 
+  const [legalTab, setLegalTab] = useState<'terms' | 'privacy'>('terms')
   const [acceptTerms, setAcceptTerms] = useState(false)
   const [acceptPrivacy, setAcceptPrivacy] = useState(false)
   const [confirmAge, setConfirmAge] = useState(false)
@@ -181,14 +181,20 @@ export function OnboardingPage() {
   const [nickname, setNickname] = useState(
     () => session?.user?.name?.split(' ')[0]?.slice(0, 24) ?? '',
   )
+  const [debouncedNick, setDebouncedNick] = useState(nickname)
   const [pronoun, setPronoun] = useState<PronounOption>('you')
   const [born, setBorn] = useState('2000-01-01')
 
   const [sourceChannel, setSourceChannel] = useState<SourceChannel | null>(null)
+  const [sourceAwarded, setSourceAwarded] = useState(0)
+  const [welcomeAlreadySeen, setWelcomeAlreadySeen] = useState(false)
+  const [realWalletBalance, setRealWalletBalance] = useState<number | null>(null)
+
   const [isTyping, setIsTyping] = useState(false)
   const [typedLen, setTypedLen] = useState(999)
   const [isBlinking, setIsBlinking] = useState(false)
   const [coinCount, setCoinCount] = useState(0)
+  const [parallaxX, setParallaxX] = useState(0)
 
   const sfx = useCallback(
     (kind: 'tick' | 'ratchet' | 'pop' | 'reward') => playMicroSfx(audioRef, sfxOn, kind),
@@ -196,46 +202,72 @@ export function OnboardingPage() {
   )
 
   useEffect(() => {
+    const id = window.setTimeout(() => setDebouncedNick(nickname.trim()), 420)
+    return () => window.clearTimeout(id)
+  }, [nickname])
+
+  useEffect(() => {
     if (!session?.user) return
     fetch('/api/onboarding/state', { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { minAge?: number; country?: string | null; nickname?: string | null } | null) => {
-        if (!d) return
-        if (d.minAge) setMinAge(d.minAge)
-        if (d.country) setCountry(d.country)
-        if (d.nickname && !nickname) setNickname(d.nickname)
-      })
+      .then(
+        (
+          d: {
+            minAge?: number
+            country?: string | null
+            nickname?: string | null
+            welcomeSeen?: boolean
+            walletBalance?: number
+          } | null,
+        ) => {
+          if (!d) return
+          if (d.minAge) setMinAge(d.minAge)
+          if (d.country) setCountry(d.country)
+          if (d.nickname && !nickname) setNickname(d.nickname)
+          if (d.welcomeSeen) setWelcomeAlreadySeen(true)
+          if (typeof d.walletBalance === 'number') setRealWalletBalance(d.walletBalance)
+        },
+      )
       .catch(() => undefined)
   }, [session?.user, nickname])
 
   const hostKey = (visualStyles[0] ?? 'manhwa') as keyof typeof HOST_META
   const host = HOST_META[hostKey] ?? HOST_META.manhwa
   const hostName = t(`growth.onb.hosts.${hostKey}.name`)
+  const dobAge = ageFromIso(born)
   const hostLine = t(`growth.onb.hosts.${hostKey}.line`, {
-    nick: nickname.trim() || t('growth.onb.defaultNick'),
+    nick: debouncedNick || t('growth.onb.defaultNick'),
     pro: t(`growth.onb.pronouns.${pronoun}`),
   })
 
   useEffect(() => {
     if (step !== 4) return
+    if (reducedMotion) {
+      setIsTyping(false)
+      setTypedLen(hostLine.length)
+      return
+    }
     setIsTyping(true)
     setTypedLen(0)
-    const t1 = window.setTimeout(() => {
+    let streamTimer = 0
+    const pauseTimer = window.setTimeout(() => {
       setIsTyping(false)
       sfx('pop')
       let i = 0
-      const timer = window.setInterval(() => {
+      streamTimer = window.setInterval(() => {
         i += 2
         setTypedLen(i)
-        if (i >= hostLine.length) window.clearInterval(timer)
-      }, 22)
-      return () => window.clearInterval(timer)
+        if (i >= hostLine.length) window.clearInterval(streamTimer)
+      }, 24)
     }, 260)
-    return () => window.clearTimeout(t1)
-  }, [step, hostLine, sfx])
+    return () => {
+      window.clearTimeout(pauseTimer)
+      window.clearInterval(streamTimer)
+    }
+  }, [step, hostLine, reducedMotion, sfx])
 
   useEffect(() => {
-    if (!host.blink || step < 4) return
+    if (!host.blink || step !== 4) return
     let active = true
     let timer = 0
     const schedule = () => {
@@ -246,9 +278,9 @@ export function OnboardingPage() {
           window.setTimeout(() => {
             if (active) setIsBlinking(false)
             schedule()
-          }, 140)
+          }, 135)
         },
-        3400 + Math.random() * 2200,
+        3200 + Math.random() * 2400,
       )
     }
     schedule()
@@ -258,23 +290,30 @@ export function OnboardingPage() {
     }
   }, [host.blink, step])
 
+  const displayCoinsTarget = welcomeAlreadySeen
+    ? (realWalletBalance ?? LEGAL_CONFIG.welcomeBonusCoins)
+    : (realWalletBalance ?? LEGAL_CONFIG.welcomeBonusCoins + sourceAwarded)
+
   useEffect(() => {
-    if (step !== 7) return
-    setCoinCount(0)
+    if (step !== 8) return
     sfx('reward')
-    navigator.vibrate?.([12, 30, 18])
+    navigator.vibrate?.([10, 28, 16])
+    if (reducedMotion || welcomeAlreadySeen) {
+      setCoinCount(displayCoinsTarget)
+      return
+    }
+    setCoinCount(0)
     const start = performance.now()
-    const target = LEGAL_CONFIG.welcomeBonusCoins
     let raf = 0
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 700)
+      const p = Math.min(1, (now - start) / 680)
       const eased = 1 - (1 - p) ** 3
-      setCoinCount(Math.round(target * eased))
+      setCoinCount(Math.round(displayCoinsTarget * eased))
       if (p < 1) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [step, sfx])
+  }, [step, displayCoinsTarget, welcomeAlreadySeen, reducedMotion, sfx])
 
   const filteredCountries = useMemo(() => {
     const all = [...PINNED_COUNTRIES, ...OTHER_COUNTRIES]
@@ -283,7 +322,7 @@ export function OnboardingPage() {
     return all.filter(
       (c) =>
         c.label.toLowerCase().includes(q) ||
-        c.sub.toLowerCase().includes(q) ||
+        c.native.toLowerCase().includes(q) ||
         c.code.toLowerCase().includes(q),
     )
   }, [countrySearch])
@@ -292,10 +331,23 @@ export function OnboardingPage() {
     setDir(target >= step ? 1 : -1)
     setStep(target)
     setErrMsg(null)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  const allRequiredChecked = acceptTerms && acceptPrivacy && confirmAge
+  const toggleAllRequired = (checked: boolean) => {
+    setAcceptTerms(checked)
+    setAcceptPrivacy(checked)
+    setConfirmAge(checked)
+    sfx('tick')
   }
 
   const submitConsent = async () => {
-    if (!acceptTerms || !acceptPrivacy || !confirmAge || submitting) return
+    if (!allRequiredChecked || submitting) return
+    if (!session?.user) {
+      navigate(loginPath('/onboarding'), { replace: true })
+      return
+    }
     setSubmitting(true)
     setErrMsg(null)
     try {
@@ -314,11 +366,20 @@ export function OnboardingPage() {
           attribution: readFirstTouchAttribution() ?? undefined,
         }),
       })
+      if (res.status === 401) {
+        navigate(loginPath('/onboarding'), { replace: true })
+        return
+      }
       if (!res.ok) throw new Error('consent_failed')
       saveAnalyticsOptIn(analyticsOptIn)
+      try {
+        window.sessionStorage.setItem(`ep.onb.ok.${session.user.id}`, '1')
+      } catch {
+        // ignore
+      }
       sfx('tick')
       if (isFastTrack || isReconsent) {
-        navigate(nextPath || '/episodes', { replace: true })
+        navigate(nextPath || '/', { replace: true })
         return
       }
       goTo(2)
@@ -368,7 +429,7 @@ export function OnboardingPage() {
   }
 
   const submitPersona = async () => {
-    if (!nickname.trim() || submitting) return
+    if (!nickname.trim() || dobAge < minAge || submitting) return
     setSubmitting(true)
     setErrMsg(null)
     try {
@@ -379,12 +440,13 @@ export function OnboardingPage() {
         body: JSON.stringify({ nickname: nickname.trim(), pronoun, born }),
       })
       if (res.status === 403) {
-        setErrMsg(t('growth.onb.s4AgeErr', { min: minAge }))
+        const json = (await res.json().catch(() => ({}))) as { minAge?: number }
+        setErrMsg(t('growth.onb.s4AgeErr', { min: json.minAge ?? minAge }))
         return
       }
       if (!res.ok) throw new Error('persona_failed')
       sfx('tick')
-      goTo(5)
+      goTo(6)
     } catch {
       setErrMsg(t('growth.onb.s4SaveErr'))
     } finally {
@@ -392,18 +454,31 @@ export function OnboardingPage() {
     }
   }
 
-  const submitSource = async (channel?: SourceChannel) => {
-    const picked = channel ?? sourceChannel
-    if (picked) {
-      await fetch('/api/onboarding/source', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ channel: picked }),
-      }).catch(() => undefined)
-      sfx('tick')
+  const submitSource = async () => {
+    if (submitting) return
+    setSubmitting(true)
+    try {
+      if (sourceChannel) {
+        const res = await fetch('/api/onboarding/source', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ channel: sourceChannel }),
+        })
+        if (res.ok) {
+          const json = (await res.json()) as { coinsAwarded?: number }
+          const awarded = json.coinsAwarded ?? 0
+          if (awarded > 0) {
+            setSourceAwarded(awarded)
+            setRealWalletBalance((cur) => (cur !== null ? cur + awarded : null))
+          }
+        }
+        sfx('tick')
+      }
+      goTo(8)
+    } finally {
+      setSubmitting(false)
     }
-    goTo(7)
   }
 
   const finishWelcome = async (toHostStory: boolean) => {
@@ -414,122 +489,344 @@ export function OnboardingPage() {
     const matched = catalog?.items.find((it) => it.tags?.includes(host.matchTag))
     const fallback = catalog?.items.find((it) => Boolean(it.coverTypography))
     const targetId = matched?.id ?? fallback?.id
-    navigate(toHostStory && targetId ? `/stories/${targetId}` : '/episodes', { replace: true })
+    navigate(toHostStory && targetId ? `/stories/${targetId}` : '/', { replace: true })
   }
 
   const toggleArr = (arr: string[], id: string, max: number) =>
     arr.includes(id) ? arr.filter((x) => x !== id) : arr.length < max ? [...arr, id] : arr
 
-  const totalSteps = isFastTrack || isReconsent ? 1 : 7
-  const consentReady = acceptTerms && acceptPrivacy && confirmAge
+  const totalSteps = isFastTrack || isReconsent ? 1 : 8
   const randomNames = t('growth.onb.randomNames', { returnObjects: true }) as string[]
+  const termsClauses = t('growth.legal.termsClauses', {
+    returnObjects: true,
+    age: minAge,
+    hours: LEGAL_CONFIG.reportSlaHours,
+    law: LEGAL_CONFIG.governingLaw,
+  }) as Array<{ t: string; b: string }>
+
+  const stepMotion = reducedMotion
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
+    : {
+        initial: { opacity: 0, x: dir * 18 },
+        animate: { opacity: 1, x: 0 },
+        exit: { opacity: 0, x: dir * -18 },
+      }
+
+  const hostImgId = isBlinking && host.blink ? host.blink : host.portrait
+  const showAmbientBackdrop = step === 3 || step === 4
+
+  // Fixed bottom bar primary button config (always anchored at the exact same bottom position!)
+  const footerAction = (() => {
+    switch (step) {
+      case 1:
+        return {
+          label: t('growth.onb.s1Cta'),
+          disabled: !allRequiredChecked || submitting,
+          onClick: () => void submitConsent(),
+        }
+      case 2:
+        return {
+          label: t('growth.onb.next'),
+          disabled: !country || submitting,
+          onClick: () => void submitCountry(),
+        }
+      case 3:
+        return {
+          label: t('growth.onb.next'),
+          disabled: submitting,
+          onClick: () => void submitPreferences(),
+        }
+      case 4:
+        return {
+          label: t('growth.onb.next'),
+          disabled: !nickname.trim() || submitting,
+          onClick: () => {
+            sfx('tick')
+            goTo(5)
+          },
+        }
+      case 5:
+        return {
+          label: t('growth.onb.next'),
+          disabled: dobAge < minAge || submitting,
+          onClick: () => void submitPersona(),
+        }
+      case 6:
+        return {
+          label: t('growth.onb.next'),
+          disabled: false,
+          onClick: () => {
+            sfx('tick')
+            goTo(7)
+          },
+        }
+      case 7:
+        return {
+          label: sourceChannel ? t('growth.source.saveNext') : t('growth.onb.next'),
+          disabled: submitting,
+          onClick: () => void submitSource(),
+        }
+      default:
+        return {
+          label: t('growth.onb.s8StartCta'),
+          disabled: false,
+          onClick: () => void finishWelcome(true),
+        }
+    }
+  })()
+
+  const canSkip = step === 3 || step === 7
+  const handleSkip = () => {
+    if (step === 3) goTo(4)
+    else if (step === 7) goTo(8)
+  }
 
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`relative flex min-h-dvh flex-col overflow-hidden bg-gradient-to-b ${host.glow} bg-ink text-cream`}
+        onPointerMove={(e) => {
+          if (reducedMotion || step !== 4) return
+          setParallaxX((e.clientX / window.innerWidth - 0.5) * 8)
+        }}
+        className="relative flex min-h-dvh flex-col overflow-x-hidden bg-ink font-sans text-cream antialiased"
       >
-        <header className="relative z-20 mx-auto flex w-full max-w-2xl items-center gap-3 px-4 pt-5 pb-3">
-          {step > 1 && step < 7 && (
+        {/* Ultra-thin 2px progress line pinned to the very top edge */}
+        <div className="fixed inset-x-0 top-0 z-40 h-[2px] bg-cream/[0.06]">
+          <motion.div
+            className="h-full origin-left bg-gradient-to-r from-onair/80 via-marquee to-marquee"
+            animate={{ scaleX: step / totalSteps }}
+            transition={{ type: 'spring', stiffness: 300, damping: 32 }}
+          />
+        </div>
+
+        {/* Full-bleed Purist ambient stage backdrop on taste & character intro steps */}
+        <AnimatePresence mode="wait">
+          {showAmbientBackdrop && (
+            <motion.div
+              key={host.bg}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: step === 4 ? 0.34 : 0.24 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.65, ease: 'easeOut' }}
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 z-0"
+            >
+              <img src={host.bg} alt="" className="size-full scale-105 object-cover blur-[2px]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/55 to-ink" />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Minimal calm top navigation bar */}
+        <header className="sticky top-0 z-30 mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            {step > 1 && step < 8 ? (
+              <button
+                type="button"
+                onClick={() => goTo(step - 1)}
+                aria-label={t('growth.onb.back')}
+                className="flex size-9 cursor-pointer items-center justify-center rounded-pill text-cream/70 transition-colors hover:bg-cream/[0.06] hover:text-cream"
+              >
+                <IconChevron size={18} direction="left" />
+              </button>
+            ) : (
+              <span className="text-caption font-semibold tracking-wide text-cream/75">
+                {LEGAL_CONFIG.brandName}
+              </span>
+            )}
+            {step === 2 && (
+              <span className="text-body font-medium text-cream">{t('growth.onb.s2Title')}</span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {canSkip && (
+              <button
+                type="button"
+                onClick={handleSkip}
+                className="cursor-pointer rounded-pill px-3 py-1.5 text-caption font-medium text-cream/55 transition-colors hover:text-cream"
+              >
+                {t('growth.onb.skip')}
+              </button>
+            )}
+            <LanguageSwitcher compact />
             <button
               type="button"
-              onClick={() => goTo(step - 1)}
-              aria-label={t('growth.onb.back')}
-              className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill border border-cream/20 bg-ink-soft text-cream hover:border-marquee"
+              onClick={() => setSfxOn((v) => !v)}
+              aria-label={t('growth.onb.toggleSfx')}
+              aria-pressed={sfxOn}
+              className={`relative flex size-9 cursor-pointer items-center justify-center rounded-pill transition-colors ${
+                sfxOn ? 'text-marquee' : 'text-cream/45 hover:text-cream/80'
+              }`}
             >
-              ←
+              <IconVolume size={16} />
+              {!sfxOn && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-[1.5px] w-4 -rotate-45 rounded-pill bg-current"
+                />
+              )}
             </button>
-          )}
-          <div className="h-2 flex-1 overflow-hidden rounded-pill bg-cream/10">
-            <motion.div
-              className="h-full origin-left rounded-pill bg-gradient-to-r from-marquee to-drama"
-              animate={{ scaleX: step / totalSteps }}
-              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            />
           </div>
-          <span className="font-mono text-micro text-cream-dim tabular-nums">
-            {step}/{totalSteps}
-          </span>
-          <button
-            type="button"
-            onClick={() => setSfxOn((v) => !v)}
-            aria-label={t('growth.onb.toggleSfx')}
-            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill border border-cream/20 bg-ink-soft text-small hover:border-marquee"
-          >
-            {sfxOn ? '🔊' : '🔇'}
-          </button>
         </header>
 
-        <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pb-24">
+        {/* Scrollable single-focus content area with generous bottom clearance for fixed CTA bar */}
+        <main className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-5 pt-4 pb-32 sm:px-6">
           <AnimatePresence mode="wait" custom={dir}>
+            {/* STEP 1: Khui AI borderless inline legal reader + '*' required checkboxes + 1-click Select All */}
             {step === 1 && (
               <motion.section
                 key="s1"
-                initial={{ opacity: 0, x: dir * 32 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -32 }}
-                transition={{ duration: 0.2 }}
+                {...stepMotion}
+                transition={{ duration: 0.22, ease: EASE }}
                 className="flex flex-col gap-5"
               >
-                <div className="text-center">
-                  <h1 className="font-display text-heading font-black text-cream italic sm:text-display">
+                <div className="flex flex-col gap-3 text-center">
+                  <h1 className="text-heading font-semibold tracking-[-0.015em] text-cream sm:text-heading">
                     {t('growth.onb.s1Title')}
                   </h1>
-                  <p className="mt-1 text-small text-cream-dim">{t('growth.onb.s1Sub')}</p>
-                </div>
-
-                <div className="flex flex-col gap-2.5">
-                  {[
-                    {
-                      id: 'c-terms',
-                      checked: acceptTerms,
-                      set: setAcceptTerms,
-                      req: true,
-                      label: t('growth.onb.s1Terms'),
-                      href: '/terms',
-                    },
-                    {
-                      id: 'c-privacy',
-                      checked: acceptPrivacy,
-                      set: setAcceptPrivacy,
-                      req: true,
-                      label: t('growth.onb.s1Privacy'),
-                      href: '/privacy',
-                    },
-                    {
-                      id: 'c-age',
-                      checked: confirmAge,
-                      set: setConfirmAge,
-                      req: true,
-                      label: t('growth.onb.s1Age', { min: minAge }),
-                    },
-                    {
-                      id: 'c-mkt',
-                      checked: marketingOptIn,
-                      set: setMarketingOptIn,
-                      req: false,
-                      label: t('growth.onb.s1Mkt'),
-                    },
-                    {
-                      id: 'c-ana',
-                      checked: analyticsOptIn,
-                      set: setAnalyticsOptIn,
-                      req: false,
-                      label: t('growth.onb.s1Ana'),
-                    },
-                  ].map((item) => (
-                    <motion.div
-                      key={item.id}
-                      whileTap={{ scale: 0.985 }}
-                      className={`flex items-center justify-between gap-3 rounded-2xl border-2 p-3.5 transition-colors ${
-                        item.checked
-                          ? 'border-marquee bg-marquee/10'
-                          : 'border-cream/15 bg-ink-soft/90 hover:border-cream/35'
+                  <div className="flex items-center justify-center gap-1" role="tablist">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={legalTab === 'terms'}
+                      onClick={() => setLegalTab('terms')}
+                      className={`cursor-pointer rounded-pill px-3.5 py-1.5 text-caption font-medium transition-colors ${
+                        legalTab === 'terms'
+                          ? 'bg-cream/[0.1] text-cream'
+                          : 'text-cream/50 hover:text-cream/80'
                       }`}
                     >
+                      {t('growth.onb.s1TabTerms')}
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={legalTab === 'privacy'}
+                      onClick={() => setLegalTab('privacy')}
+                      className={`cursor-pointer rounded-pill px-3.5 py-1.5 text-caption font-medium transition-colors ${
+                        legalTab === 'privacy'
+                          ? 'bg-cream/[0.1] text-cream'
+                          : 'text-cream/50 hover:text-cream/80'
+                      }`}
+                    >
+                      {t('growth.onb.s1TabPrivacy')}
+                    </button>
+                    <a
+                      href={legalTab === 'terms' ? '/terms' : '/privacy'}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-pill px-2.5 py-1.5 text-caption text-cream/45 transition-colors hover:text-cream/80"
+                    >
+                      {t('growth.onb.s1FullDoc')}
+                    </a>
+                  </div>
+                </div>
+
+                {/* Borderless scrollable legal copy directly on dark obsidian canvas */}
+                <div className="relative">
+                  <div className="flex max-h-[34dvh] flex-col gap-4 overflow-y-auto pr-2 pb-6 text-small leading-[1.7] text-cream/65 [scrollbar-width:thin]">
+                    {legalTab === 'terms' ? (
+                      termsClauses.map((clause) => (
+                        <div key={clause.t}>
+                          <p className="font-semibold text-cream/92">{clause.t}</p>
+                          <p className="mt-1">{clause.b}</p>
+                        </div>
+                      ))
+                    ) : (
+                      <>
+                        <div>
+                          <p className="font-semibold text-cream/92">
+                            {t('pages.privacy.s1Title')}
+                          </p>
+                          <p className="mt-1">{t('pages.privacy.s1Body')}</p>
+                        </div>
+                        <div>
+                          <p className="font-semibold text-cream/92">
+                            {t('pages.privacy.s4Title')}
+                          </p>
+                          <p className="mt-1">{t('pages.privacy.s4Body')}</p>
+                        </div>
+                        <div>
+                          <p className="font-semibold text-cream/92">
+                            {t('growth.legal.cookiesTitle')}
+                          </p>
+                          <p className="mt-1">{t('growth.legal.cookiesBody')}</p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-ink to-transparent"
+                  />
+                </div>
+
+                {/* Calm borderless consent checklist with '*' required indicator */}
+                <div className="flex flex-col gap-2.5 border-t border-cream/[0.08] pt-4">
+                  <label
+                    htmlFor="c-all-req"
+                    className={`flex cursor-pointer items-center justify-between rounded-md px-3.5 py-3 transition-colors ${
+                      allRequiredChecked
+                        ? 'bg-cream/[0.09]'
+                        : 'bg-cream/[0.04] hover:bg-cream/[0.06]'
+                    }`}
+                  >
+                    <input
+                      id="c-all-req"
+                      type="checkbox"
+                      checked={allRequiredChecked}
+                      onChange={(e) => toggleAllRequired(e.target.checked)}
+                      className="sr-only"
+                    />
+                    <span className="text-small font-medium text-cream">
+                      {t('growth.onb.s1AcceptAll')}
+                    </span>
+                    <CheckMark checked={allRequiredChecked} />
+                  </label>
+
+                  <div className="flex flex-col gap-1.5 px-1">
+                    {[
+                      {
+                        id: 'c-terms',
+                        checked: acceptTerms,
+                        set: setAcceptTerms,
+                        req: true,
+                        label: t('growth.onb.s1Terms'),
+                      },
+                      {
+                        id: 'c-privacy',
+                        checked: acceptPrivacy,
+                        set: setAcceptPrivacy,
+                        req: true,
+                        label: t('growth.onb.s1Privacy'),
+                      },
+                      {
+                        id: 'c-age',
+                        checked: confirmAge,
+                        set: setConfirmAge,
+                        req: true,
+                        label: t('growth.onb.s1Age', { min: minAge }),
+                      },
+                      {
+                        id: 'c-mkt',
+                        checked: marketingOptIn,
+                        set: setMarketingOptIn,
+                        req: false,
+                        label: t('growth.onb.s1Mkt'),
+                      },
+                      {
+                        id: 'c-ana',
+                        checked: analyticsOptIn,
+                        set: setAnalyticsOptIn,
+                        req: false,
+                        label: t('growth.onb.s1Ana'),
+                      },
+                    ].map((item) => (
                       <label
+                        key={item.id}
                         htmlFor={item.id}
-                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
+                        className="flex cursor-pointer items-center gap-3 py-1.5 text-small text-cream/80 transition-colors hover:text-cream"
                       >
                         <input
                           id={item.id}
@@ -541,95 +838,43 @@ export function OnboardingPage() {
                           }}
                           className="sr-only"
                         />
-                        <span
-                          aria-hidden="true"
-                          className={`flex size-6 shrink-0 items-center justify-center rounded-lg border-2 ${
-                            item.checked
-                              ? 'border-marquee bg-marquee text-ink'
-                              : 'border-cream/30 bg-ink'
-                          }`}
-                        >
-                          {item.checked && (
-                            <motion.svg
-                              viewBox="0 0 16 16"
-                              className="size-4"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth={2.5}
-                            >
-                              <motion.path
-                                d="M3.5 8.5l3 3 6-6.5"
-                                initial={{ pathLength: 0 }}
-                                animate={{ pathLength: 1 }}
-                                transition={{ duration: 0.18 }}
-                              />
-                            </motion.svg>
-                          )}
-                        </span>
-                        <span className="font-display text-small font-bold text-cream">
-                          <span
-                            className={`mr-1.5 font-mono text-micro ${item.req ? 'text-marquee' : 'text-cream-dim'}`}
-                          >
-                            [{t(item.req ? 'growth.onb.req' : 'growth.onb.opt')}]
-                          </span>
+                        <CheckMark checked={item.checked} />
+                        <span>
                           {item.label}
+                          {item.req && <span className="ml-1 text-marquee">*</span>}
                         </span>
                       </label>
-                      {item.href && (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="shrink-0 font-display text-caption font-bold text-cream-dim underline hover:text-marquee"
-                        >
-                          {t('growth.onb.read')}
-                        </a>
-                      )}
-                    </motion.div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
 
-                {errMsg && (
-                  <p className="text-center text-caption font-bold text-onair">{errMsg}</p>
-                )}
-
-                <Button
-                  variant="primary"
-                  size="lg"
-                  disabled={!consentReady || submitting}
-                  onClick={() => void submitConsent()}
-                  className="w-full disabled:bg-cream/12 disabled:text-cream/70 disabled:opacity-100"
-                >
-                  {t('growth.onb.s1Cta')}
-                </Button>
+                {errMsg && <p className="text-center text-caption text-onair">{errMsg}</p>}
               </motion.section>
             )}
 
+            {/* STEP 2: Country selector (Khui AI calm surface, zero raw flag emojis) */}
             {step === 2 && (
               <motion.section
                 key="s2"
-                initial={{ opacity: 0, x: dir * 32 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -32 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col gap-4"
+                {...stepMotion}
+                transition={{ duration: 0.22, ease: EASE }}
+                className="flex flex-col gap-3.5"
               >
-                <div className="text-center">
-                  <h1 className="font-display text-heading font-black text-cream italic">
-                    {t('growth.onb.s2Title')}
-                  </h1>
-                  <p className="mt-1 text-small text-cream-dim">{t('growth.onb.s2Sub')}</p>
+                <div className="relative">
+                  <IconSearch
+                    size={16}
+                    className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-cream/40"
+                  />
+                  <input
+                    type="search"
+                    value={countrySearch}
+                    onChange={(e) => setCountrySearch(e.target.value)}
+                    placeholder={t('growth.onb.s2Search')}
+                    className="h-12 w-full rounded-md bg-cream/[0.05] pr-4 pl-11 text-small text-cream placeholder:text-cream/40 focus-visible:ring-1 focus-visible:ring-cream/30 focus-visible:outline-none"
+                  />
                 </div>
 
-                <input
-                  type="search"
-                  value={countrySearch}
-                  onChange={(e) => setCountrySearch(e.target.value)}
-                  placeholder={t('growth.onb.s2Search')}
-                  className="min-h-11 rounded-pill border border-cream/20 bg-ink-soft px-4 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
-                />
-
-                <div className="flex max-h-80 flex-col gap-2 overflow-y-auto pr-1 [scrollbar-width:thin]">
+                <div className="flex max-h-[54dvh] flex-col gap-2 overflow-y-auto pr-1 [scrollbar-width:thin]">
                   {filteredCountries.map((c) => {
                     const active = country === c.code
                     return (
@@ -640,21 +885,23 @@ export function OnboardingPage() {
                           setCountry(c.code)
                           sfx('tick')
                         }}
-                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-colors ${
+                        className={`flex h-13 cursor-pointer items-center justify-between gap-3 rounded-md px-4 text-left transition-all ${
                           active
-                            ? 'border-marquee bg-marquee/12 text-cream'
-                            : 'border-cream/10 bg-ink-soft text-cream-dim hover:border-cream/35 hover:text-cream'
+                            ? 'bg-cream/[0.09] text-cream ring-1 ring-cream/45'
+                            : 'bg-cream/[0.03] text-cream/80 hover:bg-cream/[0.06] hover:text-cream'
                         }`}
                       >
-                        <span className="flex items-center gap-3 font-display text-small font-bold">
-                          <span className="text-lead">{c.flag}</span>
+                        <span className="flex items-center gap-3 text-small font-medium">
+                          <span className="flex size-7 items-center justify-center rounded-pill bg-cream/[0.08] font-mono text-micro font-semibold tracking-wider text-cream/80">
+                            {c.code}
+                          </span>
                           {c.label}
                         </span>
-                        <span className="flex items-center gap-2 text-caption">
-                          {c.sub}
+                        <span className="flex items-center gap-2.5 text-caption text-cream/50">
+                          {c.native}
                           {active && (
-                            <span className="flex size-5 items-center justify-center rounded-pill bg-marquee text-micro font-black text-ink">
-                              ✓
+                            <span className="flex size-5 items-center justify-center rounded-pill bg-cream text-ink">
+                              <IconCheck size={12} />
                             </span>
                           )}
                         </span>
@@ -662,52 +909,46 @@ export function OnboardingPage() {
                     )
                   })}
                 </div>
-
-                <Button
-                  variant="primary"
-                  size="lg"
-                  disabled={!country || submitting}
-                  onClick={() => void submitCountry()}
-                  className="w-full"
-                >
-                  {t('growth.onb.next')}
-                </Button>
               </motion.section>
             )}
 
+            {/* STEP 3: Taste Selection + Live Purist Ambient Backdrop Cross-Fade */}
             {step === 3 && (
               <motion.section
                 key="s3"
-                initial={{ opacity: 0, x: dir * 32 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -32 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col gap-5"
+                {...stepMotion}
+                transition={{ duration: 0.22, ease: EASE }}
+                className="flex flex-col gap-6"
               >
                 <div className="text-center">
-                  <h1 className="font-display text-heading font-black text-cream italic">
+                  <h1 className="text-heading font-semibold tracking-[-0.015em] text-cream">
                     {t('growth.onb.s3Title')}
                   </h1>
-                  <p className="mt-1 text-small text-cream-dim">{t('growth.onb.s3Sub')}</p>
+                  <p className="mt-1.5 text-small text-cream/55">{t('growth.onb.s3Sub')}</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {STYLE_CHOICES.map((st) => {
+                  {STYLE_CHOICES.map((st, idx) => {
                     const active = visualStyles.includes(st.id)
                     return (
                       <motion.button
                         key={st.id}
                         type="button"
-                        whileHover={{ y: -4 }}
+                        initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.24, delay: idx * 0.04, ease: EASE }}
                         whileTap={{ scale: 0.97 }}
                         onClick={() => {
-                          setVisualStyles((prev) => toggleArr(prev, st.id, 4))
+                          setVisualStyles((prev) => {
+                            if (prev[0] === st.id && prev.length === 1) return prev
+                            return [st.id, ...prev.filter((x) => x !== st.id)].slice(0, 4)
+                          })
                           sfx('tick')
                         }}
-                        className={`relative aspect-[3/4] cursor-pointer overflow-hidden rounded-2xl border-2 text-left transition-colors ${
+                        className={`relative aspect-[3/4] cursor-pointer overflow-hidden rounded-card text-left transition-all ${
                           active
-                            ? 'border-marquee shadow-offset-onair'
-                            : 'border-cream/15 opacity-75'
+                            ? 'ring-2 ring-cream/85'
+                            : 'opacity-70 ring-1 ring-cream/10 hover:opacity-95'
                         }`}
                       >
                         {hasAsset(st.asset) && (
@@ -717,17 +958,13 @@ export function OnboardingPage() {
                             className="absolute inset-0 size-full object-cover object-top"
                           />
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
                         {active && (
-                          <motion.span
-                            initial={{ scale: 0.4 }}
-                            animate={{ scale: 1 }}
-                            className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-pill bg-marquee font-black text-micro text-ink"
-                          >
-                            ✓
-                          </motion.span>
+                          <span className="absolute top-2.5 right-2.5 flex size-5 items-center justify-center rounded-pill bg-cream text-ink">
+                            <IconCheck size={12} />
+                          </span>
                         )}
-                        <span className="absolute inset-x-2 bottom-2 font-display text-caption font-black text-cream">
+                        <span className="absolute inset-x-2.5 bottom-2.5 text-caption font-medium text-cream">
                           {t(`growth.onb.styles.${st.id}`)}
                         </span>
                       </motion.button>
@@ -735,8 +972,8 @@ export function OnboardingPage() {
                   })}
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <span className="font-display text-caption font-bold text-cream-dim">
+                <div className="flex flex-col gap-2.5">
+                  <span className="text-caption font-medium text-cream/55">
                     {t('growth.onb.s3Genres')}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -750,10 +987,10 @@ export function OnboardingPage() {
                             setPreferredGenres((prev) => toggleArr(prev, id, 5))
                             sfx('tick')
                           }}
-                          className={`cursor-pointer rounded-pill border px-3 py-1.5 font-display text-caption font-bold transition-colors ${
+                          className={`cursor-pointer rounded-pill px-3.5 py-2 text-caption font-medium transition-all ${
                             active
-                              ? 'border-marquee bg-marquee text-ink'
-                              : 'border-cream/20 bg-ink-soft text-cream-dim hover:border-cream/50 hover:text-cream'
+                              ? 'bg-cream text-ink'
+                              : 'bg-cream/[0.05] text-cream/75 hover:bg-cream/[0.09] hover:text-cream'
                           }`}
                         >
                           {t(`growth.onb.genres.${id}`)}
@@ -763,8 +1000,8 @@ export function OnboardingPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <span className="font-display text-caption font-bold text-cream-dim">
+                <div className="flex flex-col gap-2.5">
+                  <span className="text-caption font-medium text-cream/55">
                     {t('growth.onb.s3CharTypes')}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -778,10 +1015,10 @@ export function OnboardingPage() {
                             setCharacterTypes((prev) => toggleArr(prev, id, 4))
                             sfx('tick')
                           }}
-                          className={`cursor-pointer rounded-pill border px-3 py-1.5 font-display text-caption font-bold transition-colors ${
+                          className={`cursor-pointer rounded-pill px-3.5 py-2 text-caption font-medium transition-all ${
                             active
-                              ? 'border-drama bg-drama text-cream'
-                              : 'border-cream/20 bg-ink-soft text-cream-dim hover:border-drama/60 hover:text-cream'
+                              ? 'bg-cream text-ink'
+                              : 'bg-cream/[0.05] text-cream/75 hover:bg-cream/[0.09] hover:text-cream'
                           }`}
                         >
                           {t(`growth.onb.charTypes.${id}`)}
@@ -790,265 +1027,269 @@ export function OnboardingPage() {
                     })}
                   </div>
                 </div>
+              </motion.section>
+            )}
 
-                <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cream/10 bg-ink/92 px-4 py-3 backdrop-blur-md">
-                  <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
-                    <span className="font-mono text-caption text-cream-dim tabular-nums">
-                      {t('growth.onb.s3Count', {
-                        g: preferredGenres.length,
-                        c: characterTypes.length,
-                      })}
-                    </span>
-                    <div className="flex items-center gap-2">
+            {/* STEP 4: Atmospheric Living Character Stage + Nickname & Pronoun (Zero boxed AI slop!) */}
+            {step === 4 && (
+              <motion.section
+                key="s4"
+                {...stepMotion}
+                transition={{ duration: 0.24, ease: EASE }}
+                className="flex flex-col gap-6"
+              >
+                {/* Frameless floating character portrait over Purist atmospheric backdrop */}
+                <div className="flex flex-col items-center text-center">
+                  <motion.div
+                    animate={
+                      reducedMotion
+                        ? undefined
+                        : { y: [0, -3, 0], scale: [1, 1.015, 1], x: parallaxX }
+                    }
+                    transition={{
+                      y: { repeat: Number.POSITIVE_INFINITY, duration: 4.4, ease: 'easeInOut' },
+                      scale: { repeat: Number.POSITIVE_INFINITY, duration: 4.4, ease: 'easeInOut' },
+                      x: { type: 'spring', stiffness: 110, damping: 20 },
+                    }}
+                    className="relative h-56 w-52 overflow-hidden sm:h-64 sm:w-56 [mask-image:linear-gradient(to_bottom,black_74%,transparent_100%)]"
+                  >
+                    {hasAsset(hostImgId) && (
+                      <img
+                        src={assetUrl(hostImgId as AssetId, 512)}
+                        alt={hostName}
+                        className="size-full object-contain object-bottom"
+                      />
+                    )}
+                  </motion.div>
+
+                  <span className="-mt-2 text-caption font-medium tracking-[0.06em] text-marquee/90 uppercase">
+                    {hostName}
+                  </span>
+
+                  {/* Clean cinematic spoken line — no green dot, no rectangular chat box */}
+                  <p className="mt-2 min-h-12 max-w-md text-body leading-relaxed font-normal text-cream/90">
+                    {isTyping ? (
+                      <span className="inline-flex items-center gap-1.5 py-2">
+                        <span className="size-1.5 animate-bounce rounded-pill bg-cream/60" />
+                        <span className="size-1.5 animate-bounce rounded-pill bg-cream/60 [animation-delay:0.12s]" />
+                        <span className="size-1.5 animate-bounce rounded-pill bg-cream/60 [animation-delay:0.24s]" />
+                      </span>
+                    ) : (
+                      <span>
+                        “{hostLine.slice(0, typedLen)}”
+                        {typedLen < hostLine.length && (
+                          <span
+                            aria-hidden="true"
+                            className="ml-0.5 inline-block h-4 w-[1.5px] animate-pulse bg-marquee align-middle"
+                          />
+                        )}
+                      </span>
+                    )}
+                  </p>
+                </div>
+
+                {/* Calm nickname & pronoun inputs */}
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="onb-nick" className="text-caption font-medium text-cream/65">
+                      {t('growth.onb.s4Heading')}
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        id="onb-nick"
+                        value={nickname}
+                        onChange={(e) => setNickname(e.target.value)}
+                        maxLength={32}
+                        placeholder={t('growth.onb.s4NickPh')}
+                        className="h-12 flex-1 rounded-md bg-cream/[0.06] px-4 text-body text-cream placeholder:text-cream/35 focus-visible:ring-1 focus-visible:ring-cream/35 focus-visible:outline-none"
+                      />
                       <button
                         type="button"
-                        onClick={() => goTo(4)}
-                        className="cursor-pointer px-3 font-display text-caption font-bold text-cream-dim hover:text-cream"
+                        aria-label={t('growth.onb.s4RandomNick')}
+                        onClick={() => {
+                          const pick =
+                            randomNames[Math.floor(Math.random() * randomNames.length)] ?? 'Mint'
+                          setNickname(pick)
+                          sfx('tick')
+                        }}
+                        className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-md bg-cream/[0.06] text-cream/75 transition-colors hover:bg-cream/[0.11] hover:text-cream"
                       >
-                        {t('growth.onb.skip')}
+                        <IconDice size={18} />
                       </button>
-                      <Button
-                        variant="primary"
-                        size="md"
-                        disabled={submitting}
-                        onClick={() => void submitPreferences()}
-                      >
-                        {t('growth.onb.next')}
-                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <span className="text-caption font-medium text-cream/65">
+                      {t('growth.onb.s4PronounLabel')}
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {PRONOUN_OPTIONS.map((p) => (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => {
+                            setPronoun(p)
+                            sfx('tick')
+                          }}
+                          className={`cursor-pointer rounded-pill px-4 py-2 text-small font-medium transition-all ${
+                            pronoun === p
+                              ? 'bg-cream text-ink'
+                              : 'bg-cream/[0.05] text-cream/75 hover:bg-cream/[0.09] hover:text-cream'
+                          }`}
+                        >
+                          {t(`growth.onb.pronouns.${p}`)}
+                        </button>
+                      ))}
                     </div>
                   </div>
                 </div>
               </motion.section>
             )}
 
-            {step === 4 && (
-              <motion.section
-                key="s4"
-                initial={{ opacity: 0, x: dir * 32 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -32 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col gap-5"
-              >
-                <div className="flex items-end gap-3 rounded-2xl border border-marquee/30 bg-ink-soft/85 p-3.5">
-                  <motion.div
-                    animate={{ y: [0, -3, 0] }}
-                    transition={{
-                      repeat: Number.POSITIVE_INFINITY,
-                      duration: 3.8,
-                      ease: 'easeInOut',
-                    }}
-                    className="relative size-20 shrink-0 overflow-hidden rounded-xl border border-marquee/40 bg-ink"
-                  >
-                    {(() => {
-                      const imgId = isBlinking && host.blink ? host.blink : host.portrait
-                      return hasAsset(imgId) ? (
-                        <img
-                          src={assetUrl(imgId as AssetId, 256)}
-                          alt={hostName}
-                          className="size-full object-cover object-top"
-                        />
-                      ) : null
-                    })()}
-                  </motion.div>
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="font-display text-caption font-black text-marquee">
-                      {hostName}
-                    </span>
-                    <p className="min-h-10 text-small text-cream">
-                      {isTyping ? (
-                        <span className="inline-flex gap-1 py-1">
-                          <span className="size-2 animate-bounce rounded-full bg-cream-dim" />
-                          <span className="size-2 animate-bounce rounded-full bg-cream-dim [animation-delay:0.1s]" />
-                          <span className="size-2 animate-bounce rounded-full bg-cream-dim [animation-delay:0.2s]" />
-                        </span>
-                      ) : (
-                        `“${hostLine.slice(0, typedLen)}”`
-                      )}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="onb-nick"
-                    className="font-display text-caption font-bold text-cream"
-                  >
-                    {t('growth.onb.s4NickLabel')}
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      id="onb-nick"
-                      value={nickname}
-                      onChange={(e) => setNickname(e.target.value)}
-                      maxLength={32}
-                      placeholder={t('growth.onb.s4NickPh')}
-                      className="min-h-11 flex-1 rounded-xl border border-cream/20 bg-ink-soft px-4 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
-                    />
-                    <Button
-                      variant="secondary"
-                      size="md"
-                      onClick={() => {
-                        const pick =
-                          randomNames[Math.floor(Math.random() * randomNames.length)] ?? 'Mint'
-                        setNickname(pick)
-                        sfx('tick')
-                      }}
-                    >
-                      🎲
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-display text-caption font-bold text-cream">
-                    {t('growth.onb.s4PronounLabel')}
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {PRONOUN_OPTIONS.map((p) => (
-                      <button
-                        key={p}
-                        type="button"
-                        onClick={() => {
-                          setPronoun(p)
-                          sfx('tick')
-                        }}
-                        className={`cursor-pointer rounded-pill border px-3.5 py-1.5 font-display text-caption font-bold transition-colors ${
-                          pronoun === p
-                            ? 'border-marquee bg-marquee text-ink'
-                            : 'border-cream/20 bg-ink-soft text-cream-dim hover:text-cream'
-                        }`}
-                      >
-                        {t(`growth.onb.pronouns.${p}`)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-display text-caption font-bold text-cream">
-                    {t('growth.onb.s4DobLabel')}
-                  </span>
-                  <DobPicker
-                    value={born}
-                    isTh={isTh}
-                    minAge={minAge}
-                    onChange={setBorn}
-                    onTick={() => sfx('ratchet')}
-                  />
-                </div>
-
-                {errMsg && (
-                  <p className="text-center text-caption font-bold text-onair">{errMsg}</p>
-                )}
-
-                <Button
-                  variant="primary"
-                  size="lg"
-                  disabled={!nickname.trim() || submitting}
-                  onClick={() => void submitPersona()}
-                >
-                  {t('growth.onb.next')}
-                </Button>
-              </motion.section>
-            )}
-
+            {/* STEP 5: Dedicated Date of Birth screen (XChat / Ladder frameless wheel) */}
             {step === 5 && (
               <motion.section
                 key="s5"
-                initial={{ opacity: 0, x: dir * 32 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -32 }}
-                transition={{ duration: 0.2 }}
+                {...stepMotion}
+                transition={{ duration: 0.22, ease: EASE }}
+                className="flex flex-col gap-8"
+              >
+                <div className="text-center">
+                  <h1 className="text-heading font-semibold tracking-[-0.015em] text-cream">
+                    {t('growth.onb.s5DobHeading')}
+                  </h1>
+                  <p className="mt-1.5 text-small text-cream/55">{t('growth.onb.s5DobSub')}</p>
+                </div>
+
+                <DobPicker
+                  value={born}
+                  isTh={isTh}
+                  minAge={minAge}
+                  onChange={setBorn}
+                  onTick={() => sfx('ratchet')}
+                />
+
+                {errMsg && <p className="text-center text-caption text-onair">{errMsg}</p>}
+              </motion.section>
+            )}
+
+            {/* STEP 6: Authentic Khui AI 3-Step Visual Walkthrough with miniature phone UI spotlight */}
+            {step === 6 && (
+              <motion.section
+                key="s6"
+                {...stepMotion}
+                transition={{ duration: 0.22, ease: EASE }}
                 className="flex flex-col gap-5"
               >
-                <h1 className="text-center font-display text-heading font-black text-balance text-cream italic">
+                <h1 className="mx-auto max-w-xs text-center text-heading leading-snug font-semibold tracking-[-0.015em] text-cream">
                   {t('growth.onb.s5Title')}
                 </h1>
 
                 <div className="flex flex-col gap-3">
-                  <div className="flex flex-col gap-3 rounded-2xl border border-cream/15 bg-ink-soft p-4">
+                  {/* Card 1: Real story card gallery with titles */}
+                  <div className="flex flex-col gap-3.5 rounded-card bg-cream/[0.04] p-4">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-pill bg-marquee font-mono text-small font-black text-ink">
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-pill bg-gradient-to-br from-onair/80 via-marquee to-marquee text-caption font-bold text-ink">
                         1
                       </span>
-                      <span className="font-display text-small font-bold text-cream">
+                      <span className="text-small font-medium text-cream/92">
                         {t('growth.onb.s5Step1')}
                       </span>
                     </div>
-                    <div className="flex gap-2 overflow-hidden">
+                    <div className="grid grid-cols-4 gap-2">
                       {STYLE_CHOICES.map((st) => (
-                        <div
-                          key={st.id}
-                          className="relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-lg border border-cream/15"
-                        >
-                          {hasAsset(st.asset) && (
-                            <img
-                              src={assetUrl(st.asset, 256)}
-                              alt=""
-                              className="size-full object-cover object-top"
-                            />
-                          )}
+                        <div key={st.id} className="flex flex-col gap-1">
+                          <div className="relative aspect-[3/4] overflow-hidden rounded-sm">
+                            {hasAsset(st.asset) && (
+                              <img
+                                src={assetUrl(st.asset, 256)}
+                                alt=""
+                                className="size-full object-cover object-top"
+                              />
+                            )}
+                          </div>
+                          <span className="truncate text-micro font-medium text-cream/75">
+                            {t(`growth.onb.styles.${st.id}`)}
+                          </span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 rounded-2xl border border-cream/15 bg-ink-soft p-4">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-pill bg-marquee font-mono text-small font-black text-ink">
+                  {/* Card 2: Miniature phone preview showing story detail & Act 1 */}
+                  <div className="flex items-center justify-between gap-4 overflow-hidden rounded-card bg-cream/[0.04] p-4">
+                    <div className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill bg-gradient-to-br from-onair/80 via-marquee to-marquee text-caption font-bold text-ink">
                         2
                       </span>
-                      <span className="font-display text-small font-bold text-cream">
+                      <span className="text-small leading-snug font-medium text-cream/92">
                         {t('growth.onb.s5Step2')}
                       </span>
                     </div>
-                    <span className="shrink-0 rounded-lg border border-marquee/40 bg-ink px-3 py-1.5 font-mono text-micro text-marquee">
-                      Act 1 ›
-                    </span>
+                    <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-md bg-ink ring-1 ring-cream/12">
+                      {hasAsset(STYLE_CHOICES[0].asset) && (
+                        <img
+                          src={assetUrl(STYLE_CHOICES[0].asset, 256)}
+                          alt=""
+                          className="h-16 w-full object-cover object-top opacity-85"
+                        />
+                      )}
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/95 to-transparent p-2">
+                        <div className="h-1.5 w-14 rounded-pill bg-cream/70" />
+                        <div className="mt-1 h-1 w-10 rounded-pill bg-cream/30" />
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 rounded-2xl border border-marquee/40 bg-ink-soft p-4">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-pill bg-marquee font-mono text-small font-black text-ink">
+                  {/* Card 3: Miniature phone preview with amber spotlight ring pointing to Play */}
+                  <div className="flex items-center justify-between gap-4 overflow-hidden rounded-card bg-cream/[0.04] p-4">
+                    <div className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill bg-gradient-to-br from-onair/80 via-marquee to-marquee text-caption font-bold text-ink">
                         3
                       </span>
-                      <span className="font-display text-small font-bold text-cream">
+                      <span className="text-small leading-snug font-medium text-cream/92">
                         {t('growth.onb.s5Step3')}
                       </span>
                     </div>
-                    <span className="shrink-0 animate-pulse rounded-pill border-2 border-marquee bg-marquee px-3.5 py-1.5 font-display text-caption font-black text-ink shadow-float">
-                      {t('growth.onb.s5PlayBtn')}
-                    </span>
+                    <div className="relative flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md bg-ink ring-1 ring-cream/12">
+                      {hasAsset(STYLE_CHOICES[1].asset) && (
+                        <img
+                          src={assetUrl(STYLE_CHOICES[1].asset, 256)}
+                          alt=""
+                          className="absolute inset-0 size-full object-cover object-top opacity-35"
+                        />
+                      )}
+                      <span className="relative z-10 flex size-13 items-center justify-center rounded-pill bg-gradient-to-br from-onair/80 via-marquee to-marquee text-micro font-semibold text-ink ring-4 ring-marquee/25">
+                        {t('growth.onb.s5PlayBtn')}
+                      </span>
+                    </div>
                   </div>
                 </div>
-
-                <Button variant="primary" size="lg" onClick={() => goTo(6)} className="w-full">
-                  {t('growth.onb.next')}
-                </Button>
               </motion.section>
             )}
 
-            {step === 6 && (
+            {/* STEP 7: Dedicated Attribution Survey screen (QUITTR + Open Mobbin iOS pattern) */}
+            {step === 7 && (
               <motion.section
-                key="s6"
-                initial={{ opacity: 0, x: dir * 32 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -32 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col gap-5"
+                key="s7"
+                {...stepMotion}
+                transition={{ duration: 0.22, ease: EASE }}
+                className="flex flex-col gap-6"
               >
                 <div className="text-center">
-                  <span className="inline-block rounded-pill bg-marquee/20 px-3 py-0.5 font-mono text-micro font-bold text-marquee">
-                    {t('growth.source.bonus', { coins: LEGAL_CONFIG.sourceSurveyBonusCoins })}
-                  </span>
-                  <h1 className="mt-2 font-display text-heading font-black text-cream italic">
+                  <h1 className="text-heading font-semibold tracking-[-0.015em] text-cream">
                     {t('growth.source.title')}
                   </h1>
-                  <p className="mt-1 text-small text-cream-dim">{t('growth.source.subtitle')}</p>
+                  <p className="mt-1.5 text-small text-cream/55">
+                    {t('growth.source.subtitle')}{' '}
+                    <span className="font-medium text-marquee">
+                      ({t('growth.source.bonus', { coins: LEGAL_CONFIG.sourceSurveyBonusCoins })})
+                    </span>
+                  </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {SOURCE_CHANNELS.map((ch) => {
                     const active = sourceChannel === ch
                     return (
@@ -1056,128 +1297,174 @@ export function OnboardingPage() {
                         key={ch}
                         type="button"
                         onClick={() => {
-                          setSourceChannel(ch)
+                          setSourceChannel((cur) => (cur === ch ? null : ch))
                           sfx('tick')
                         }}
-                        className={`cursor-pointer rounded-2xl border-2 px-4 py-3 font-display text-small font-bold transition-colors ${
+                        className={`flex h-13 cursor-pointer items-center justify-between gap-3 rounded-pill px-4 text-left transition-all ${
                           active
-                            ? 'border-marquee bg-marquee/15 text-marquee'
-                            : 'border-cream/15 bg-ink-soft text-cream-dim hover:border-cream/40 hover:text-cream'
+                            ? 'bg-cream/[0.11] text-cream ring-1 ring-cream/50'
+                            : 'bg-cream/[0.04] text-cream/80 hover:bg-cream/[0.07] hover:text-cream'
                         }`}
                       >
-                        {t(`growth.source.channels.${ch}`)}
+                        <span className="flex items-center gap-3 text-small font-medium">
+                          <span
+                            className={`flex size-8 items-center justify-center rounded-pill ${
+                              active ? 'bg-cream text-ink' : 'bg-cream/[0.07] text-cream/80'
+                            }`}
+                          >
+                            <SourceChannelIcon channel={ch} size={16} />
+                          </span>
+                          {t(`growth.source.channels.${ch}`)}
+                        </span>
+                        {active && (
+                          <span className="flex size-5 items-center justify-center rounded-pill bg-cream text-ink">
+                            <IconCheck size={12} />
+                          </span>
+                        )}
                       </button>
                     )
                   })}
                 </div>
-
-                <div className="flex flex-col gap-2">
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    disabled={!sourceChannel}
-                    onClick={() => void submitSource()}
-                    className="w-full"
-                  >
-                    {t('growth.source.saveNext')}
-                  </Button>
-                  <button
-                    type="button"
-                    onClick={() => void submitSource()}
-                    className="cursor-pointer py-2 font-display text-caption font-bold text-cream-dim hover:text-cream"
-                  >
-                    {t('growth.source.skip')}
-                  </button>
-                </div>
               </motion.section>
             )}
 
-            {step === 7 && (
+            {/* STEP 8: Emotional Welcome Reward (Khui AI + pillowtalk + Bespoke Purist 3D Assets) */}
+            {step === 8 && (
               <motion.section
-                key="s7"
-                initial={{ opacity: 0, scale: 0.94 }}
+                key="s8"
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                className="flex flex-col items-center gap-5 text-center"
+                transition={{ duration: 0.3, ease: EASE }}
+                className="flex flex-col items-center gap-6 text-center"
               >
-                <div className="relative flex size-48 items-center justify-center sm:size-56">
-                  {SPARKLES.map((sp) => (
-                    <motion.span
-                      key={sp.id}
-                      aria-hidden="true"
-                      initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
-                      animate={{ x: sp.x, y: sp.y, scale: [0, 1.3, 0], opacity: [1, 1, 0] }}
-                      transition={{ duration: 0.95, delay: sp.d, ease: 'easeOut' }}
-                      className="pointer-events-none absolute size-2.5 rounded-full bg-marquee"
-                    />
-                  ))}
-                  <motion.img
-                    src="/onboarding-welcome-gift.jpg"
-                    alt=""
-                    initial={{ scale: 0.85, rotate: -4 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ type: 'spring', stiffness: 240, damping: 18 }}
-                    className="size-full rounded-3xl object-cover shadow-float"
-                  />
-                </div>
-
-                <div className="flex flex-col items-center gap-1">
-                  <span className="rounded-pill border border-marquee/60 bg-marquee/15 px-5 py-1.5 font-mono text-title font-black text-marquee tabular-nums">
-                    +{coinCount} {t('growth.onb.s7Coins')}
-                  </span>
-                  <h1 className="mt-2 font-display text-heading font-black text-cream italic">
-                    {t('growth.onb.s7Title')}
+                <div>
+                  <p className="text-small font-medium text-cream/60">
+                    {t('growth.onb.s8WelcomePre')}
+                  </p>
+                  <h1 className="mt-0.5 text-title font-semibold tracking-[-0.015em] text-cream">
+                    {LEGAL_CONFIG.brandName}
                   </h1>
-                  <p className="text-small text-cream-dim">{t('growth.onb.s7Sub')}</p>
                 </div>
 
-                <div className="flex w-full flex-col gap-2 rounded-2xl border border-cream/15 bg-ink-soft/85 p-4">
-                  <div className="flex items-center justify-between text-caption">
-                    <span className="font-display font-bold text-cream">
-                      {t('growth.onb.s7Streak')}
+                {/* Bespoke Purist 3D Welcome Emblem in a circular medallion (zero square shadow edges!) */}
+                <div className="relative flex size-44 items-center justify-center sm:size-48">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-1 rounded-pill bg-marquee/20 blur-2xl"
+                  />
+                  <motion.div
+                    initial={reducedMotion ? false : { scale: 0.88, y: 10 }}
+                    animate={{ scale: 1, y: 0 }}
+                    transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+                    className="relative z-10 size-40 overflow-hidden rounded-pill ring-1 ring-cream/15 shadow-float sm:size-44"
+                  >
+                    <img
+                      src="/onboarding/welcome-emblem.webp"
+                      alt=""
+                      className="size-full scale-105 object-cover"
+                    />
+                  </motion.div>
+                </div>
+
+                {/* Warm golden pill with bespoke Purist 3D Coin */}
+                <div className="flex flex-col items-center gap-2">
+                  <div className="inline-flex items-center gap-2 rounded-pill bg-gradient-to-r from-onair/80 via-marquee to-marquee px-5 py-2 text-ink shadow-float">
+                    <span className="text-lead font-bold tracking-tight tabular-nums">
+                      {welcomeAlreadySeen ? '' : '+ '}
+                      {coinCount} {t('growth.onb.s7Coins')}
                     </span>
-                    <span className="font-mono font-bold text-saved">1/7</span>
+                    <span className="size-6 overflow-hidden rounded-pill ring-1 ring-ink/15">
+                      <img
+                        src="/onboarding/icon-coin.webp"
+                        alt=""
+                        className="size-full scale-115 object-cover"
+                      />
+                    </span>
                   </div>
-                  <div className="grid grid-cols-7 gap-1.5">
-                    {[1, 2, 3, 4, 5, 6, 7].map((d) => (
-                      <div
-                        key={d}
-                        className={`rounded-lg border py-2 font-mono text-micro font-bold ${
-                          d === 1
-                            ? 'border-marquee bg-marquee text-ink'
-                            : d === 7
-                              ? 'border-drama/50 bg-drama/15 text-drama'
-                              : 'border-cream/10 bg-ink text-cream-dim'
-                        }`}
-                      >
-                        D{d}
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-small text-cream/60">
+                    {welcomeAlreadySeen
+                      ? t('growth.onb.s7Returning')
+                      : t('growth.onb.s8GiftClaimed', { coins: coinCount })}
+                  </p>
                 </div>
 
-                <div className="flex w-full flex-col gap-2.5">
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    onClick={() => void finishWelcome(true)}
-                    className="w-full"
-                  >
-                    {t('growth.onb.s7CtaHost', { name: hostName })}
-                  </Button>
-                  <button
-                    type="button"
-                    onClick={() => void finishWelcome(false)}
-                    className="cursor-pointer py-2 font-display text-caption font-bold text-cream-dim hover:text-cream"
-                  >
-                    {t('growth.onb.s7Browse')}
-                  </button>
+                {/* Clean 2-card value breakdown with Purist 3D icons (NO cluttered 1/7 table!) */}
+                <div className="flex w-full flex-col gap-2.5 text-left">
+                  <div className="flex items-center gap-3.5 rounded-card bg-cream/[0.04] p-4">
+                    <img
+                      src="/onboarding/icon-chat.webp"
+                      alt=""
+                      className="size-11 shrink-0 object-contain"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-small font-semibold text-cream">
+                        {t('growth.onb.s8Benefit1Title')}
+                      </p>
+                      <p className="mt-0.5 text-caption text-cream/55">
+                        {t('growth.onb.s8Benefit1Sub')}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3.5 rounded-card bg-cream/[0.04] p-4">
+                    <span className="size-11 shrink-0 overflow-hidden rounded-md bg-ink/40">
+                      <img
+                        src="/onboarding/icon-gift.webp"
+                        alt=""
+                        className="size-full scale-105 object-cover"
+                      />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-small font-semibold text-cream">
+                        {t('growth.onb.s8Benefit2Title')}
+                      </p>
+                      <p className="mt-0.5 text-caption text-cream/55">
+                        {t('growth.onb.s8Benefit2Sub')}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </motion.section>
             )}
           </AnimatePresence>
         </main>
+
+        {/* FIXED BOTTOM ACTION BAR — stays anchored at the exact same Y position on every single step! */}
+        <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-cream/[0.07] bg-ink/90 px-5 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-md">
+          <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-2">
+            <button
+              type="button"
+              disabled={footerAction.disabled}
+              onClick={footerAction.onClick}
+              className="flex h-12 w-full cursor-pointer items-center justify-center rounded-md bg-gradient-to-r from-onair/80 via-marquee to-marquee text-body font-semibold text-ink transition-all hover:brightness-105 active:scale-[0.99] disabled:pointer-events-none disabled:bg-cream/[0.08] disabled:bg-none disabled:text-cream/35"
+            >
+              {footerAction.label}
+            </button>
+            {step === 8 && (
+              <button
+                type="button"
+                onClick={() => void finishWelcome(false)}
+                className="cursor-pointer py-1 text-caption font-medium text-cream/50 transition-colors hover:text-cream/85"
+              >
+                {t('growth.onb.s7Browse')}
+              </button>
+            )}
+          </div>
+        </footer>
       </div>
     </MotionConfig>
+  )
+}
+
+function CheckMark({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex size-5 shrink-0 items-center justify-center rounded-sm border transition-colors ${
+        checked ? 'border-cream bg-cream text-ink' : 'border-cream/30 bg-transparent'
+      }`}
+    >
+      {checked && <IconCheck size={13} />}
+    </span>
   )
 }

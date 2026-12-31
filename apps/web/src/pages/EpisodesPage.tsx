@@ -43,7 +43,6 @@ import { POSTER_GRID, StoryGrid } from '../features/explore/StoryGrid.tsx'
 import { type Shelves, shelvesOf } from '../features/explore/shelves.ts'
 import { TodaysPick } from '../features/explore/TodaysPick.tsx'
 import { useKeepPlace } from '../features/explore/useGrowingList.ts'
-import { CommunityPledgeModal } from '../features/onboarding/CommunityPledgeModal.tsx'
 import { SourceSurveyStrip } from '../features/onboarding/SourceSurveyStrip.tsx'
 import { FrameClipsStrip } from '../features/saga/ClipPlayerModal.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
@@ -116,7 +115,6 @@ export function EpisodesPage() {
 
   return (
     <StageFrame wide>
-      <CommunityPledgeModal />
       <h1 className="sr-only">{t('pages.episodes.heading')}</h1>
       <div
         className={`grid grid-cols-[minmax(0,1fr)] gap-4 transition-[grid-template-columns] duration-200 lg:gap-7 ${
@@ -433,10 +431,26 @@ function FriendsShelf() {
 }
 
 function FriendsHub({ catalog }: { catalog: CatalogListResponse | null }) {
-  const { t } = useTranslation()
+  const { t } = useTranslation(['common', 'lobby'])
   const items = catalog?.items.slice(0, 12) ?? []
   return (
     <>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-cream/12 bg-ink-soft/80 px-5 py-4">
+        <div>
+          <h2 className="font-display text-lead font-bold text-cream">
+            {t('pages.explore.friends')}
+          </h2>
+          <p className="text-small text-cream-dim">{t('pages.explore.friendsHint')}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/room/new/setup" className={buttonClass('clean', 'md')}>
+            {t('pages.explore.hostPartyCta')}
+          </Link>
+          <Link href="/rooms" className={buttonClass('cleanSecondary', 'md')}>
+            {t('open.title', { ns: 'lobby' })}
+          </Link>
+        </div>
+      </div>
       <FriendsShelf />
       {items.length > 0 && catalog && (
         <section aria-labelledby="friends-catalog-heading" className="flex flex-col gap-4">

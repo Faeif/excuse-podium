@@ -140,7 +140,7 @@ export function EventsPage() {
                 alt=""
                 className="h-64 w-full object-cover object-right sm:h-80"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/85 to-ink/30 sm:bg-gradient-to-r sm:from-ink sm:via-ink/82 sm:to-transparent" />
               <div className="absolute inset-0 flex max-w-xl flex-col justify-center gap-3 p-6 sm:p-8">
                 <div className="flex flex-wrap gap-2">
                   <Pill tone="marquee">{t('growth.events.badge')}</Pill>
@@ -148,7 +148,7 @@ export function EventsPage() {
                     {selected.startsAt.slice(0, 10)} → {selected.endsAt.slice(0, 10)}
                   </Pill>
                 </div>
-                <h1 className="font-display text-display font-black text-balance text-cream italic">
+                <h1 className="font-display text-display font-bold tracking-tight text-balance text-cream">
                   {activeText?.title ?? selected.slug}
                 </h1>
                 <p className="text-body text-cream-dim">{activeText?.subtitle}</p>
@@ -218,10 +218,10 @@ export function EventsPage() {
                   placeholder={t('growth.events.slugPh')}
                   className="min-h-11 min-w-60 flex-1 rounded-pill border border-cream/20 bg-ink px-4 text-small text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
                 />
-                <Button variant="primary" size="md" onClick={() => void joinEvent()}>
+                <Button variant="clean" size="md" onClick={() => void joinEvent()}>
                   {session?.user ? t('growth.events.joinBtn') : t('growth.events.signInJoin')}
                 </Button>
-                <Link href="/create" className={buttonClass('secondary', 'md')}>
+                <Link href="/create" className={buttonClass('cleanSecondary', 'md')}>
                   {t('growth.events.newStory')}
                 </Link>
               </div>

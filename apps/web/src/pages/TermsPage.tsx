@@ -35,7 +35,7 @@ export function TermsPage() {
             <Pill tone="marquee">{LEGAL_CONFIG.docVersion}</Pill>
             <Pill tone="saved">{LEGAL_CONFIG.effectiveDate}</Pill>
           </div>
-          <h1 className="font-display text-hero font-black text-balance italic">
+          <h1 className="font-display text-hero font-bold tracking-tight text-balance">
             {t('terms.heading')}
           </h1>
         </header>

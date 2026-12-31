@@ -141,9 +141,6 @@ function HeroSlide({
         <div className="flex flex-wrap items-center gap-2">
           {genre && <Pill tone="marquee">{genre}</Pill>}
           <Pill>{t('pages.explore.minutes', { count: item.minutes })}</Pill>
-          {item.visualStyle && item.visualStyle !== 'portrait' && (
-            <Pill>{item.visualStyle.toUpperCase()}</Pill>
-          )}
         </div>
         <h2
           id="todays-pick"
@@ -229,7 +226,7 @@ function HeroSlide({
                 <img
                   src={assetUrl(lead, 1024)}
                   alt=""
-                  className="h-[96%] object-contain object-bottom"
+                  className="h-[96%] object-contain object-bottom max-sm:[mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)]"
                 />
               )
             )}
@@ -243,7 +240,7 @@ function HeroSlide({
             transition={{ ...SPRING, delay: 0.18 }}
             className="absolute top-4 left-4 line-clamp-5 max-w-[56%] origin-bottom-right rounded-lg border-3 border-ink bg-cream px-3 py-2 font-display text-label font-bold text-balance text-ink sm:-left-10 sm:max-w-64"
           >
-            {wordsOf(say(leadLineTh, leadLineEn))}
+            {wordsOf(item.localized?.[i18n.language]?.act1LeadLine ?? say(leadLineTh, leadLineEn))}
           </motion.p>
         )}
       </div>

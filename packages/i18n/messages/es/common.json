@@ -905,243 +905,264 @@
     "home": "Volver al inicio"
   },
   "growth": {
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
     "dob": {
-      "day": "Day",
-      "month": "Month",
-      "year": "Year",
-      "tooYoung": "Must be at least {{min}} years old",
-      "adultOk": "Age {{age}} · All categories unlocked (incl. 18+)",
-      "standardOk": "Age {{age}} · Standard stories (<18)",
-      "locked": "🔒 Locked after saving"
+      "day": "Día",
+      "month": "Mes",
+      "year": "Año",
+      "tooYoung": "Debes tener al menos {{min}} años",
+      "adultOk": "{{age}} años · Todas las categorías desbloqueadas (incl. 18+)",
+      "standardOk": "{{age}} años · Modo estándar (<18)",
+      "locked": "La fecha de nacimiento no se puede cambiar después"
     },
     "pledge": {
-      "title": "Welcome to Excuse Podium",
-      "subtitle": "Just two quick promises before we begin",
-      "p1Title": "1. Play & Create Responsibly",
-      "p1a": "Respect copyright and others’ personal information",
-      "p1b": "No bots, fake accounts, or quest-farming abuse",
-      "p2Title": "2. Keep It Safe for Everyone",
-      "p2a": "No harassment, hate speech, or unsafe content involving minors",
-      "p2b": "Report issues anytime — reviewed within 48 hours",
-      "agree": "I Agree — Let’s Play"
+      "title": "Bienvenido a Excuse Podium",
+      "subtitle": "Solo dos compromisos rápidos antes de empezar",
+      "p1Title": "1. Juega y crea con responsabilidad",
+      "p1a": "Respeta los derechos de autor y la privacidad de los demás",
+      "p1b": "Sin bots, cuentas falsas ni fraude en misiones",
+      "p2Title": "2. Mantén un espacio seguro para todos",
+      "p2a": "Prohibido el acoso, discurso de odio o contenido inseguro con menores",
+      "p2b": "Reporta cualquier problema — revisado en 48 horas",
+      "agree": "Acepto — A jugar"
     },
     "source": {
-      "title": "How did you hear about us?",
-      "subtitle": "One quick tap helps us grow (optional — you can skip).",
-      "bonus": "+{{coins}} Bonus Coins",
-      "coinsShort": "+{{coins}} Coins",
-      "thanks": "Thanks! +{{coins}} bonus coins added",
-      "skip": "Skip for now",
-      "saveNext": "Save & Claim Gift →",
+      "title": "¿Cómo conociste Excuse Podium?",
+      "subtitle": "Un toque rápido nos ayuda mucho (opcional — puedes omitir)",
+      "bonus": "+{{coins}} Monedas extra",
+      "coinsShort": "+{{coins}} Monedas",
+      "thanks": "¡Gracias! +{{coins}} monedas extra añadidas",
+      "skip": "Omitir por ahora",
+      "saveNext": "Guardar y reclamar regalo →",
       "channels": {
         "tiktok": "TikTok",
         "instagram": "IG / Reels",
         "x": "X / Twitter",
         "youtube": "YouTube",
-        "friend": "Friend",
+        "friend": "Amistad",
         "discord_line": "Discord / LINE",
-        "search": "Google Search",
-        "other": "Other"
+        "search": "Búsqueda Google",
+        "other": "Otro"
       }
     },
     "onb": {
-      "back": "Back",
-      "toggleSfx": "Toggle SFX",
-      "req": "Required",
-      "opt": "Optional",
-      "read": "Read ›",
-      "next": "Next →",
-      "skip": "Skip",
-      "s1Title": "Terms & Privacy Consent",
-      "s1Sub": "Clear, granular consent — optional marketing is never bundled.",
-      "s1Terms": "Terms of Service",
-      "s1Privacy": "Privacy Policy",
-      "s1Age": "I confirm I am {{min}}+ years old",
-      "s1Mkt": "Email news & seasonal quest promotions",
-      "s1Ana": "Allow analytics to improve the app (zero trackers if unchecked)",
-      "s1Cta": "Agree & Continue",
-      "s1Err": "Failed to save consent. Please retry.",
-      "s2Title": "Select Your Country",
-      "s2Sub": "Used for currency, regional age rules, and local story trends.",
-      "s2Search": "Search country...",
-      "s3Title": "Pick Your Story Vibe",
-      "s3Sub": "Choose genres and character types to personalize your feed.",
-      "s3Genres": "Favorite Genres (up to 5)",
-      "s3CharTypes": "Character Types (up to 4)",
-      "s3Count": "{{g}}/5 genres · {{c}}/4 types",
-      "s4NickLabel": "What should characters call you?",
-      "s4NickPh": "e.g. Mint",
-      "s4PronounLabel": "Default Pronoun",
-      "s4DobLabel": "Date of Birth",
-      "s4AgeErr": "Sorry, you must be at least {{min}} years old to continue.",
-      "s4SaveErr": "Failed to save profile.",
-      "s5Title": "Find a story and jump right in!",
-      "s5Step1": "Browse covers, art styles, and opening hooks",
-      "s5Step2": "Open a story to preview cast, roles, and Act 1",
-      "s5Step3": "Tap Play or Start Chat whenever you are ready!",
-      "s5PlayBtn": "Play",
-      "s7Title": "Welcome gift added to your wallet!",
-      "s7Sub": "Play up to 15 GPT turns or 6 Gemini AI Director turns for free right now.",
-      "s7Coins": "Coins",
-      "s7Streak": "Daily check-in streak",
-      "s7CtaHost": "Start chatting with {{name}} →",
-      "s7Browse": "Browse Explore instead",
+      "back": "Atrás",
+      "toggleSfx": "Activar/desactivar sonido",
+      "req": "Obligatorio",
+      "opt": "Opcional",
+      "read": "Leer ›",
+      "next": "Siguiente →",
+      "skip": "Omitir",
+      "s1Title": "Términos y privacidad",
+      "s1Sub": "Consentimiento claro y separado — el marketing nunca es obligatorio",
+      "s1TabTerms": "Términos",
+      "s1TabPrivacy": "Privacidad",
+      "s1FullDoc": "Ver completo ↗",
+      "s1AcceptAll": "Aceptar todos los términos obligatorios",
+      "s1Terms": "Términos de servicio",
+      "s1Privacy": "Política de privacidad",
+      "s1Age": "Confirmo que tengo {{min}}+ años",
+      "s1Mkt": "Recibir novedades y promociones por correo",
+      "s1Ana": "Permitir analíticas para mejorar la app (cero rastreadores si no se marca)",
+      "s1Cta": "Aceptar y continuar",
+      "s1Err": "No se pudo guardar. Inténtalo de nuevo.",
+      "s2Title": "Selecciona tu país",
+      "s2Sub": "Se usa para moneda, reglas de edad regionales y tendencias locales",
+      "s2Search": "Buscar país...",
+      "s3Title": "Elige tu estilo de historia",
+      "s3Sub": "Selecciona géneros y arquetipos para personalizar tu inicio",
+      "s3HostReady": "Listo",
+      "s3Genres": "Géneros favoritos (máx. 5)",
+      "s3CharTypes": "Tipos de personaje (máx. 4)",
+      "s3Count": "{{g}}/5 géneros · {{c}}/4 tipos",
+      "s4Typing": "Escribiendo…",
+      "s4Online": "En línea",
+      "s4NickLabel": "¿Cómo quieres que te llamen los personajes?",
+      "s4NickPh": "ej. Mint",
+      "s4RandomNick": "Apodo aleatorio",
+      "s4PronounLabel": "Pronombre predeterminado",
+      "s4DobLabel": "Fecha de nacimiento",
+      "s4AgeErr": "Lo sentimos, debes tener al menos {{min}} años para continuar.",
+      "s4SaveErr": "Error al guardar el perfil.",
+      "s4AdultReact": "Todas las rutas están desbloqueadas para ti.",
+      "s4YoungReact": "Lo siento, necesitas al menos {{min}} años para cruzar esta puerta.",
+      "s5Title": "Encuentra una historia y empieza al instante",
+      "s5Step1": "Explora portadas, estilos visuales y ganchos iniciales",
+      "s5Step2": "Abre una historia para ver el reparto y el Acto 1",
+      "s5Step3": "Pulsa Jugar o Chatear cuando quieras empezar",
+      "s5PlayBtn": "Jugar",
+      "s7Title": "¡Regalo de bienvenida añadido a tu cartera!",
+      "s7Returning": "¡Todo listo! Tu saldo actual de monedas",
+      "s7Sub": "Juega gratis hasta 15 turnos con GPT o 6 turnos con Gemini AI Director ahora mismo",
+      "s7Coins": "Monedas",
+      "s7Streak": "Racha de check-in diario",
+      "s7CtaHost": "Empezar a hablar con {{name}} →",
+      "s7Browse": "Explorar el catálogo",
       "styles": {
-        "manhwa": "Manhwa & Anime",
-        "romance": "Modern Romance",
-        "campus": "Cozy & Campus",
-        "dark": "Dark & Mystery"
+        "manhwa": "Manhwa y Anime",
+        "romance": "Romance moderno",
+        "campus": "Campus y Calma",
+        "dark": "Oscuro y Misterio"
       },
       "genres": {
-        "fantasy": "Fantasy",
-        "ceo": "CEO / Contract",
-        "firstlove": "First Love",
-        "gothic": "Dark Romance",
-        "isekai": "Isekai / Villainess",
-        "comedy": "Comedy / Chaos",
-        "mystery": "Mystery / Survival",
+        "fantasy": "Fantasía",
+        "ceo": "CEO / Contrato",
+        "firstlove": "Primer amor",
+        "gothic": "Romance oscuro",
+        "isekai": "Isekai / Villana",
+        "comedy": "Comedia",
+        "mystery": "Misterio / Supervivencia",
         "cyber": "Cyberpunk"
       },
       "charTypes": {
         "tsundere": "Tsundere",
-        "cold_ceo": "Cold & Stoic",
-        "teasing": "Teasing",
-        "warm": "Warm & Soft",
-        "rival": "Sharp Rival",
-        "loyal": "Protective"
+        "cold_ceo": "Frío y sereno",
+        "teasing": "Provocador",
+        "warm": "Cálido y dulce",
+        "rival": "Rival agudo",
+        "loyal": "Protector"
       },
       "pronouns": {
-        "she": "She / Her",
-        "he": "He / Him",
-        "they": "They / Them",
-        "you": "Neutral"
+        "she": "Ella",
+        "he": "Él",
+        "they": "Elle",
+        "you": "Tú"
       },
       "hosts": {
         "manhwa": {
-          "name": "Astral Guide",
-          "line": "My, my... nice to meet you, {{nick}} ({{pro}}). I will be waiting at the Sky Gate."
+          "name": "Guía Astral",
+          "line": "Vaya… qué gusto conocerte, {{nick}} ({{pro}}). Te esperaré en la Puerta Celeste."
         },
         "romance": {
-          "name": "The CEO",
-          "line": "The 90-day contract starts tonight, {{nick}} ({{pro}}). Just don't fall for me."
+          "name": "El CEO",
+          "line": "El contrato de 90 días empieza esta noche, {{nick}} ({{pro}}). Solo no te enamores de mí."
         },
         "campus": {
-          "name": "Umbrella Partner",
-          "line": "Right on time with the rain, {{nick}} ({{pro}})... care to share this umbrella?"
+          "name": "Compañero de paraguas",
+          "line": "Justo a tiempo con la lluvia, {{nick}} ({{pro}})… ¿compartimos este paraguas?"
         },
         "dark": {
-          "name": "Night Sovereign",
-          "line": "Your eyes give you away, {{nick}} ({{pro}}). Ready for the blood-moon waltz?"
+          "name": "Soberano Nocturno",
+          "line": "Tus ojos te delatan, {{nick}} ({{pro}}). ¿Listo para el vals de la luna roja?"
         }
       },
-      "defaultNick": "friend",
-      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"]
+      "defaultNick": "amigo",
+      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"],
+      "s4Heading": "¿Cómo quieres que te llamen?",
+      "s5DobHeading": "¿Cuál es tu fecha de nacimiento?",
+      "s5DobSub": "Solo se usa para ajustar la clasificación por edad; nunca es pública.",
+      "s8WelcomePre": "Te damos la bienvenida a",
+      "s8GiftClaimed": "Tu regalo de {{coins}} monedas ya está en tu cartera",
+      "s8Benefit1Title": "Juega hasta 15 turnos gratis ahora",
+      "s8Benefit1Sub": "Suficiente para sumergirte a fondo en tu primera historia",
+      "s8Benefit2Title": "Entra cada día para ganar monedas extra",
+      "s8Benefit2Sub": "Mantén tu racha diaria para recibir más recompensas",
+      "s8StartCta": "Empezar ahora"
     },
     "events": {
-      "loading": "Loading quests…",
-      "empty": "No active creator quests right now",
-      "createCta": "Create a Story",
-      "badge": "Creator Quest",
-      "t1Kicker": "Tier 1 · Quality",
-      "t1Title": "Creator Debut Badge & Frame",
-      "t1Desc": "Event Graph ≥ {{nodes}} nodes · Cast ≥ {{cast}} · Endings ≥ {{endings}} · Tag {{tag}}",
-      "t2Kicker": "Tier 2 · Real Players",
-      "t2Title": "+{{coins}} Coins/story (up to {{max}})",
-      "t2Desc": "≥ {{turns}} turns & ≥ {{players}} engaged sessions (≥{{minPer}} turns each) · {{mult}}× continuity bonus",
-      "t3Kicker": "Tier 3 · Batch Cap",
-      "t3Title": "Up to {{max}} stories · Creator Trio Frame",
-      "t3Desc": "Server-verified anti-abuse: delete-and-republish recycling is blocked automatically.",
-      "joinHeading": "Submit Story & Track Live Progress",
-      "slugPh": "Published story slug",
-      "joinBtn": "Join Quest",
-      "signInJoin": "Sign In to Join",
-      "newStory": "+ New Story",
-      "errMax": "Max {{max}} entries reached",
-      "errGeneric": "Could not join — please check the story slug",
-      "joinedOk": "✓ Joined quest & unlocked Creator Debut badge!",
-      "turnsWord": "turns",
-      "playersWord": "engaged plays"
+      "loading": "Cargando misiones…",
+      "empty": "No hay misiones de creadores activas ahora",
+      "createCta": "Crear historia",
+      "badge": "Misión de Creador",
+      "t1Kicker": "Nivel 1 · Calidad",
+      "t1Title": "Insignia y marco Creator Debut",
+      "t1Desc": "Grafo ≥ {{nodes}} nodos · Reparto ≥ {{cast}} · Finales ≥ {{endings}} · Etiqueta {{tag}}",
+      "t2Kicker": "Nivel 2 · Jugadores reales",
+      "t2Title": "+{{coins}} Monedas/historia (hasta {{max}})",
+      "t2Desc": "≥ {{turns}} turnos y ≥ {{players}} partidas activas (≥{{minPer}} turnos c/u) · Bono {{mult}}×",
+      "t3Kicker": "Nivel 3 · Límite",
+      "t3Title": "Hasta {{max}} historias · Marco Creator Trio",
+      "t3Desc": "Antifraude verificado en servidor: borrar y republicar se bloquea automáticamente.",
+      "joinHeading": "Enviar historia y seguir progreso",
+      "slugPh": "Slug de historia publicada",
+      "joinBtn": "Unirse a la misión",
+      "signInJoin": "Inicia sesión para unirte",
+      "newStory": "+ Nueva historia",
+      "errMax": "Límite máximo de {{max}} historias alcanzado",
+      "errGeneric": "No se pudo enviar — verifica el slug de la historia",
+      "joinedOk": "✓ ¡Te uniste y desbloqueaste la insignia Creator Debut!",
+      "turnsWord": "turnos",
+      "playersWord": "partidas activas"
     },
     "legal": {
-      "controller": "Data Controller: {{entity}} · Effective {{date}}",
-      "retentionHeading": "Retention Schedule & Deletion Exceptions",
-      "colCategory": "Data Category",
-      "colPeriod": "Period",
-      "colBasis": "Legal Basis",
+      "controller": "Responsable de datos: {{entity}} · Vigente desde {{date}}",
+      "retentionHeading": "Conservación de datos y excepciones",
+      "colCategory": "Categoría",
+      "colPeriod": "Periodo",
+      "colBasis": "Base legal",
       "retention": {
-        "accountProfile": "Account profile & stories",
-        "accessLogs": "Security & access logs",
-        "consentRecords": "Consent audit trail",
-        "complaintsReports": "Safety reports & disputes",
-        "billingTax": "Billing & tax records",
-        "antiFarmHash": "One-way HMAC email hash (anti-fraud)"
+        "accountProfile": "Perfil de cuenta e historias",
+        "accessLogs": "Registros de seguridad y acceso",
+        "consentRecords": "Auditoría de consentimiento",
+        "complaintsReports": "Reportes de seguridad y disputas",
+        "billingTax": "Registros de facturación e impuestos",
+        "antiFarmHash": "Hash HMAC unidireccional de correo (antifraude)"
       },
-      "cookiesTitle": "Cookies & Analytics Gate (Zero Pre-Consent Trackers)",
-      "cookiesBody": "We never load third-party ad or analytics trackers prior to explicit opt-in consent. You may withdraw consent or delete your account anytime in Settings.",
-      "dpoLabel": "Data Protection Officer (DPO): ",
-      "viewSub": "View Subprocessors →",
-      "backPrivacy": "← Back to Privacy Policy",
-      "backTerms": "← Back to Terms of Service",
-      "updated": "Updated {{date}}",
-      "subTitle": "External Subprocessors",
-      "subDesc": "Infrastructure providers that process strictly necessary data to operate Excuse Podium. We do not train public AI models on your chats or stories.",
-      "subProvider": "Provider",
-      "subRegion": "Region",
-      "subData": "Data Processed",
-      "subPurpose": "Purpose",
-      "subNoTrain": "No AI Training",
-      "guideBadge": "Community Guidelines",
-      "guideTitle": "Community Guidelines & Safety",
-      "guideSub": "Effective with Terms {{ver}} · Reports reviewed within {{hours}} hours",
-      "guideReport": "Report abuse / takedown notice: ",
+      "cookiesTitle": "Cookies y analíticas (Cero rastreadores sin permiso)",
+      "cookiesBody": "Nunca cargamos rastreadores de anuncios o analíticas de terceros sin consentimiento explícito. Puedes retirarlo o eliminar tu cuenta en Ajustes.",
+      "dpoLabel": "Delegado de Protección de Datos (DPO): ",
+      "viewSub": "Ver subprocesadores externos →",
+      "backPrivacy": "← Volver a Política de privacidad",
+      "backTerms": "← Volver a Términos de servicio",
+      "updated": "Actualizado {{date}}",
+      "subTitle": "Subprocesadores externos",
+      "subDesc": "Proveedores de infraestructura que procesan solo los datos necesarios para operar Excuse Podium. No entrenamos modelos de IA públicos con tus chats o historias.",
+      "subProvider": "Proveedor",
+      "subRegion": "Región",
+      "subData": "Datos procesados",
+      "subPurpose": "Propósito",
+      "subNoTrain": "Sin entrenar IA",
+      "guideBadge": "Normas comunitarias",
+      "guideTitle": "Normas de comunidad y seguridad",
+      "guideSub": "Vigente con Términos {{ver}} · Reportes revisados en {{hours}} horas",
+      "guideReport": "Reportar abuso / aviso legal: ",
       "guideRules": [
         {
-          "t": "Respect & Real-World Safety",
-          "b": "No harassment, hate speech, threats, doxxing, or non-consensual impersonation of real individuals."
+          "t": "Respeto y seguridad real",
+          "b": "Prohibido el acoso, discurso de odio, amenazas, doxxing o suplantación de personas reales."
         },
         {
-          "t": "Zero Tolerance for Child Harm",
-          "b": "Any sexualized or exploitative content involving minors is strictly prohibited and triggers immediate permanent suspension."
+          "t": "Tolerancia cero con daño a menores",
+          "b": "Cualquier contenido sexual o de explotación de menores provoca suspensión permanente inmediata."
         },
         {
-          "t": "Accurate Age Labeling (18+)",
-          "b": "Mature themes must carry accurate rating metadata and respect regional restrictions."
+          "t": "Etiquetado preciso 18+",
+          "b": "Los temas adultos deben llevar clasificación correcta y respetar las restricciones regionales."
         },
         {
-          "t": "Copyright & AI Transparency",
-          "b": "Do not steal others’ IP or strip AI-generated labels/watermarks when sharing content externally."
+          "t": "Derechos de autor y transparencia IA",
+          "b": "No robes propiedad intelectual ajena ni elimines avisos o marcas de agua de IA al compartir."
         },
         {
-          "t": "Fair Play & Anti-Farming",
-          "b": "Automated bots, delete-and-republish fraud, or fake turn farming forfeit rewards and may suspend creator privileges."
+          "t": "Juego limpio y antifraude",
+          "b": "Bots, re-publicación fraudulenta o turnos falsos anulan recompensas."
         }
       ],
-      "termsContact": "Support & legal contact: ",
+      "termsContact": "Soporte y contacto legal: ",
       "termsClauses": [
         {
-          "t": "1. Eligibility & Age Gate",
-          "b": "Users must be at least {{age}} years old (or local minimum: KR/US 14+, EU 16+). Mature (18+) stories require verified birthdate confirmation."
+          "t": "1. Elegibilidad y edad mínima",
+          "b": "Los usuarios deben tener al menos {{age}} años (mínimo regional: KR/US 14+, EU 16+). Las historias 18+ requieren fecha de nacimiento."
         },
         {
-          "t": "2. AI-Generated Content Disclaimer",
-          "b": "All characters and dialogues are AI-generated fiction for entertainment only. They are not real humans and do not constitute medical, psychological, legal, or financial advice."
+          "t": "2. Contenido generado por IA",
+          "b": "Todos los personajes y diálogos son ficción de IA para entretenimiento, no asesoramiento médico, psicológico, legal ni financiero."
         },
         {
-          "t": "3. Zero AI Model Training Pledge",
-          "b": "We do not use your private chats or stories to train or fine-tune public AI models. External AI gateway requests enforce data_collection=deny routing."
+          "t": "3. Compromiso de no entrenar IA",
+          "b": "No usamos tus chats ni historias privadas para entrenar modelos de IA públicos y aplicamos data_collection=deny."
         },
         {
-          "t": "4. Creator-Friendly UGC Ownership",
-          "b": "You retain ownership of stories and characters you create. Excuse Podium receives only a non-exclusive, royalty-free license strictly necessary to host, display, and operate the service, and does not sell or sublicense your work for independent third-party exploitation."
+          "t": "4. Propiedad UGC para creadores",
+          "b": "Conservas la propiedad de tus historias y personajes. Excuse Podium solo recibe una licencia no exclusiva para operar el servicio."
         },
         {
-          "t": "5. Virtual Coins & Refund Policy",
-          "b": "Free or soonest-expiring promotional coins are deducted before purchased coins. Unused purchased coins may be refunded within 7 days of purchase (subject to App Store / Google Play rules where applicable)."
+          "t": "5. Monedas virtuales y reembolsos",
+          "b": "Las monedas gratuitas o próximas a vencer se usan primero. Las compradas sin usar pueden reembolsarse en 7 días."
         },
         {
-          "t": "6. Notice-and-Takedown & Governing Law",
-          "b": "Safety reports are reviewed within {{hours}} hours. Governed by {{law}}. Where translations diverge, the Thai or English text prevails."
+          "t": "6. Reportes y ley aplicable",
+          "b": "Los reportes se revisan en {{hours}} horas. Regido por {{law}}. En caso de discrepancia, prevalece el texto en tailandés o inglés."
         }
       ]
     }

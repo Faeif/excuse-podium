@@ -26,7 +26,7 @@ import { Sticker } from './Sticker.tsx'
 export const InsideAppShell = createContext(false)
 
 const NAV_ITEMS = [
-  { href: '/episodes', labelKey: 'nav.episodes' },
+  { href: '/', labelKey: 'nav.episodes' },
   { href: '/create', labelKey: 'nav.create' },
   { href: '/settings', labelKey: 'nav.settings' },
 ] as const
@@ -37,8 +37,9 @@ const DOCK_BUTTON_CLASS =
 /** Routes with their own full-bleed stage or dedicated chrome hide the persistent app header. */
 export function hasShellNav(location: string): boolean {
   if (
-    location === '/' ||
     location === '/login' ||
+    location === '/onboarding' ||
+    location === '/party' ||
     location === '/connect' ||
     location === '/swipe' ||
     location === '/preview'
@@ -99,8 +100,52 @@ export function AppShell({ children }: { children: ReactNode }) {
       setUserMenuOpen(false)
     }
   }, [routeKey])
+
+  // Redirect signed-in users who haven't accepted current legal terms into /onboarding once per session.
+  useEffect(() => {
+    const userId = session?.user?.id
+    if (!userId) return
+    if (
+      location === '/onboarding' ||
+      location === '/login' ||
+      location === '/connect' ||
+      location === '/terms' ||
+      location === '/community-guidelines' ||
+      location.startsWith('/privacy') ||
+      location.startsWith('/j/')
+    ) {
+      return
+    }
+    const cacheKey = `ep.onb.ok.${userId}`
+    try {
+      if (window.sessionStorage.getItem(cacheKey) === '1') return
+    } catch {
+      // ignore storage errors
+    }
+    let active = true
+    fetch('/api/onboarding/state', { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { needsConsent?: boolean } | null) => {
+        if (!active || !d) return
+        if (!d.needsConsent) {
+          try {
+            window.sessionStorage.setItem(cacheKey, '1')
+          } catch {
+            // ignore
+          }
+          return
+        }
+        const target = search ? `${location}?${search}` : location
+        navigate(`/onboarding?next=${encodeURIComponent(target)}`, { replace: true })
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [session?.user?.id, location, search, navigate])
+
   const billing = useCoinWallet({
-    enabled: showNav,
+    enabled: showNav && (Boolean(session?.user) || Boolean(storedRoomToken)),
     playerToken: storedRoomToken,
     apiBase: '',
     defaultCurrency: i18n.language.startsWith('th') ? 'thb' : 'usd',
@@ -127,7 +172,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 
             <nav aria-label={t('nav.primaryLabel')} className="hidden items-center gap-1 md:flex">
               {NAV_ITEMS.map((item) => {
-                const active = location === item.href || location.startsWith(`${item.href}/`)
+                const active =
+                  item.href === '/'
+                    ? location === '/' ||
+                      location === '/episodes' ||
+                      location.startsWith('/episodes/')
+                    : location === item.href || location.startsWith(`${item.href}/`)
                 return (
                   <Link
                     key={item.href}

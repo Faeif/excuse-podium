@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'saved' | 'ghost' | 'image'
+export type ButtonVariant =
+  'primary' | 'secondary' | 'danger' | 'saved' | 'ghost' | 'image' | 'clean' | 'cleanSecondary'
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'tile'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -17,6 +18,10 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   danger: 'border-3 border-ink bg-onair text-cream shadow-offset-marquee',
   saved: 'border-3 border-ink bg-saved text-ink shadow-offset-marquee',
   ghost: 'border-2 border-transparent bg-transparent text-cream-dim hover:text-cream',
+  clean:
+    'rounded-md border border-marquee/30 bg-marquee text-ink font-bold hover:brightness-105 disabled:border-cream/10 disabled:bg-cream/10 disabled:text-cream/45 disabled:opacity-100',
+  cleanSecondary:
+    'rounded-md border border-cream/15 bg-cream/5 text-cream font-bold hover:border-cream/30 hover:bg-cream/10',
 }
 
 const SIZE_CLASS: Record<ButtonSize, string> = {
@@ -31,7 +36,7 @@ const BASE_CLASS =
 
 /** Same look for navigation, so links never have to wrap a nested `<button>`. */
 export function buttonClass(variant: ButtonVariant = 'primary', size: ButtonSize = 'md') {
-  return `${BASE_CLASS} ${VARIANT_CLASS[variant]} ${variant === 'image' ? '' : SIZE_CLASS[size]}`
+  return `${BASE_CLASS} ${variant === 'image' ? '' : SIZE_CLASS[size]} ${VARIANT_CLASS[variant]}`
 }
 
 export function Button({

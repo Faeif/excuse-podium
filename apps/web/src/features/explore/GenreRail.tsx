@@ -9,6 +9,7 @@ import { useSession } from '../../lib/auth-client.ts'
 import { ActorAvatar } from '../../stage/renderers/ActorAvatar.tsx'
 import { Bone } from '../../ui/Bones.tsx'
 import {
+  IconBolt,
   IconChat,
   IconChevron,
   IconCoin,
@@ -29,7 +30,7 @@ import { fetchInbox } from '../solo/extrasApi.ts'
 export const FOR_YOU = 'for-you'
 export const WITH_FRIENDS = 'friends'
 export const genrePath = (genre: string) =>
-  genre === FOR_YOU ? '/episodes' : `/episodes?genre=${encodeURIComponent(genre)}`
+  genre === FOR_YOU ? '/' : `/?genre=${encodeURIComponent(genre)}`
 
 interface Entry {
   id: string
@@ -136,6 +137,12 @@ export function GenreRail({
             {t('pages.explore.chatShort')}
           </MobilePill>
         </li>
+        <li className="shrink-0">
+          <MobilePill href="/events" active={false}>
+            <IconBolt size={15} />
+            {t('growth.events.badge')}
+          </MobilePill>
+        </li>
         {genreEntries.map((entry) => (
           <li key={entry.id} className="shrink-0">
             <RailLink entry={entry} isChosen={entry.id === chosen} />
@@ -189,6 +196,9 @@ export function GenreRail({
             </IconRailLink>
             <IconRailLink href="/rooms" active={false} label={t('pages.explore.openRoomsQuick')}>
               <IconCompass size={19} />
+            </IconRailLink>
+            <IconRailLink href="/events" active={false} label={t('growth.events.badge')}>
+              <IconBolt size={19} />
             </IconRailLink>
             <Link
               href="/create"
@@ -248,7 +258,7 @@ export function GenreRail({
               ) : null
             ) : (
               <Link
-                href="/inbox"
+                href="/login?next=%2Fonboarding"
                 className="flex flex-col gap-1 rounded-card border-2 border-cream/15 bg-ink-soft/70 px-3.5 py-3 transition-colors hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
               >
                 <span className="inline-flex items-center gap-1.5 font-display text-caption font-black text-marquee">
@@ -294,6 +304,12 @@ export function GenreRail({
                 <NavRow href="/rooms" active={false}>
                   <IconCompass size={17} />
                   {t('pages.explore.openRoomsQuick')}
+                </NavRow>
+              </li>
+              <li>
+                <NavRow href="/events" active={false}>
+                  <IconBolt size={17} />
+                  {t('growth.events.badge')}
                 </NavRow>
               </li>
             </ul>

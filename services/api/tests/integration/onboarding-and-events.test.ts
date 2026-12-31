@@ -118,6 +118,15 @@ describe.skipIf(!canRun)(
       expect(ledger.rows).toHaveLength(5)
       expect(ledger.rows.find((r) => r.doc_kind === 'marketing')?.action).toBe('withdraw')
 
+      // 2b. Country selection updates region-specific minAge (DE => 16+)
+      const deRes = await app.request('/api/onboarding/country', {
+        method: 'POST',
+        headers: hdr,
+        body: JSON.stringify({ country: 'DE' }),
+      })
+      expect(deRes.status).toBe(200)
+      expect((await deRes.json()) as { minAge: number }).toMatchObject({ minAge: 16 })
+
       // 3. Preferences
       const pRes = await app.request('/api/onboarding/preferences', {
         method: 'POST',
@@ -126,13 +135,15 @@ describe.skipIf(!canRun)(
       })
       expect(pRes.status).toBe(200)
 
-      // 4. Rejects underage (<15)
+      // 4. Rejects underage for chosen country DE (15yo is <16)
+      const born15 = `${new Date().getUTCFullYear() - 15}-01-01`
       const youngRes = await app.request('/api/onboarding/persona', {
         method: 'POST',
         headers: hdr,
-        body: JSON.stringify({ nickname: 'Kid', pronoun: 'you', born: '2018-05-10' }),
+        body: JSON.stringify({ nickname: 'Kid', pronoun: 'you', born: born15 }),
       })
       expect(youngRes.status).toBe(403)
+      expect((await youngRes.json()) as { minAge: number }).toMatchObject({ minAge: 16 })
 
       // 5. Accepts valid adult DOB + saves to birthdays table
       const okRes = await app.request('/api/onboarding/persona', {

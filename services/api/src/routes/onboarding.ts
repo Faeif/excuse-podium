@@ -68,14 +68,19 @@ export function registerOnboardingRoutes<E extends { Variables: { requestId: str
 
   app.get('/api/onboarding/state', async (c) => {
     const userId = await requireUser(c.req.raw)
-    const minAge = minAgeForRegion(regionOf(c.req.raw))
+    const fallbackRegion = regionOf(c.req.raw)
+    const fallbackMinAge = minAgeForRegion(fallbackRegion)
+    const walletSnapshot = deps.walletStore?.getOrInitWallet
+      ? await deps.walletStore.getOrInitWallet(userId).catch(() => null)
+      : null
+    const walletBalance = walletSnapshot?.totalBalance
     if (!deps.pool) {
       const empty: OnboardingStateResponse = {
         needsConsent: true,
         docVersion: LEGAL_CONFIG.docVersion,
         marketingOptIn: false,
         analyticsOptIn: false,
-        minAge,
+        minAge: fallbackMinAge,
         step: 1,
         country: null,
         visualStyles: [],
@@ -89,6 +94,7 @@ export function registerOnboardingRoutes<E extends { Variables: { requestId: str
         sourceChannel: null,
         sourceRewardClaimed: false,
         completed: false,
+        ...(walletBalance !== undefined && { walletBalance }),
       }
       return c.json(empty)
     }
@@ -104,12 +110,13 @@ export function registerOnboardingRoutes<E extends { Variables: { requestId: str
       )
       const row = rows[0]
       const hasBirthdate = Boolean(bRows[0]?.exists)
+      const effectiveMinAge = minAgeForRegion(row?.country ?? fallbackRegion)
       return {
         needsConsent: !row || row.doc_version !== LEGAL_CONFIG.docVersion,
         docVersion: row?.doc_version ?? LEGAL_CONFIG.docVersion,
         marketingOptIn: Boolean(row?.marketing_opt_in),
         analyticsOptIn: Boolean(row?.analytics_opt_in),
-        minAge,
+        minAge: effectiveMinAge,
         step: row?.step ?? 1,
         country: row?.country ?? null,
         visualStyles: row?.visual_styles ?? [],
@@ -123,6 +130,7 @@ export function registerOnboardingRoutes<E extends { Variables: { requestId: str
         sourceChannel: row?.source_channel ?? null,
         sourceRewardClaimed: Boolean(row?.source_reward_claimed_at),
         completed: Boolean(row?.completed_at),
+        ...(walletBalance !== undefined && { walletBalance }),
       } satisfies OnboardingStateResponse
     })
     return c.json(resp)
@@ -216,14 +224,20 @@ export function registerOnboardingRoutes<E extends { Variables: { requestId: str
     const userId = await requireUser(c.req.raw)
     const parsed = OnboardingPersonaRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
-    const minAge = minAgeForRegion(regionOf(c.req.raw))
     const age = calcAgeYears(parsed.data.born)
     if (age < 0 || age > 120) throw new AppError(400, 'BAD_REQUEST')
-    if (age < minAge) {
-      return c.json({ error: 'AGE_TOO_YOUNG', minAge }, 403)
+    if (!deps.pool) {
+      const minAge = minAgeForRegion(regionOf(c.req.raw))
+      if (age < minAge) return c.json({ error: 'AGE_TOO_YOUNG', minAge }, 403)
+      return c.json({ ok: true, isAdult: age >= 18 })
     }
-    if (!deps.pool) return c.json({ ok: true, isAdult: age >= 18 })
-    await withUserScope(deps.pool, userId, async (db) => {
+    const result = await withUserScope(deps.pool, userId, async (db) => {
+      const { rows } = await db.query<{ country: string | null }>(
+        'SELECT country FROM user_onboarding_state WHERE user_id = $1 LIMIT 1',
+        [userId],
+      )
+      const minAge = minAgeForRegion(rows[0]?.country ?? regionOf(c.req.raw))
+      if (age < minAge) return { allowed: false as const, minAge }
       await db.query(
         `INSERT INTO birthdays (user_id, born) VALUES ($1, $2::date)
          ON CONFLICT (user_id) DO NOTHING`,
@@ -239,7 +253,11 @@ export function registerOnboardingRoutes<E extends { Variables: { requestId: str
            updated_at = now()`,
         [userId, parsed.data.nickname, parsed.data.pronoun],
       )
+      return { allowed: true as const, minAge }
     })
+    if (!result.allowed) {
+      return c.json({ error: 'AGE_TOO_YOUNG', minAge: result.minAge }, 403)
+    }
     return c.json({ ok: true, isAdult: age >= 18 })
   })
 

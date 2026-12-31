@@ -905,243 +905,264 @@
     "home": "Kembali ke beranda"
   },
   "growth": {
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
     "dob": {
-      "day": "Day",
-      "month": "Month",
-      "year": "Year",
-      "tooYoung": "Must be at least {{min}} years old",
-      "adultOk": "Age {{age}} · All categories unlocked (incl. 18+)",
-      "standardOk": "Age {{age}} · Standard stories (<18)",
-      "locked": "🔒 Locked after saving"
+      "day": "Hari",
+      "month": "Bulan",
+      "year": "Tahun",
+      "tooYoung": "Minimal berusia {{min}} tahun",
+      "adultOk": "Usia {{age}} · Semua kategori terbuka (termasuk 18+)",
+      "standardOk": "Usia {{age}} · Mode cerita standar (<18)",
+      "locked": "Tanggal lahir tidak dapat diubah nanti"
     },
     "pledge": {
-      "title": "Welcome to Excuse Podium",
-      "subtitle": "Just two quick promises before we begin",
-      "p1Title": "1. Play & Create Responsibly",
-      "p1a": "Respect copyright and others’ personal information",
-      "p1b": "No bots, fake accounts, or quest-farming abuse",
-      "p2Title": "2. Keep It Safe for Everyone",
-      "p2a": "No harassment, hate speech, or unsafe content involving minors",
-      "p2b": "Report issues anytime — reviewed within 48 hours",
-      "agree": "I Agree — Let’s Play"
+      "title": "Selamat Datang di Excuse Podium",
+      "subtitle": "Dua janji singkat sebelum memulai",
+      "p1Title": "1. Bermain & Berkarya dengan Bertanggung Jawab",
+      "p1a": "Hormati hak cipta dan data pribadi orang lain",
+      "p1b": "Dilarang memakai bot, akun palsu, atau curang quest",
+      "p2Title": "2. Jaga Ruang Tetap Aman untuk Semua",
+      "p2a": "Dilarang pelecehan, ujaran kebencian, atau konten tidak aman terkait anak",
+      "p2b": "Laporkan masalah kapan saja — ditinjau dalam 48 jam",
+      "agree": "Setuju & Mulai Bermain"
     },
     "source": {
-      "title": "How did you hear about us?",
-      "subtitle": "One quick tap helps us grow (optional — you can skip).",
-      "bonus": "+{{coins}} Bonus Coins",
-      "coinsShort": "+{{coins}} Coins",
-      "thanks": "Thanks! +{{coins}} bonus coins added",
-      "skip": "Skip for now",
-      "saveNext": "Save & Claim Gift →",
+      "title": "Tahu Excuse Podium dari mana?",
+      "subtitle": "Satu ketukan sangat membantu kami (opsional — boleh lewati)",
+      "bonus": "+{{coins}} Koin Bonus",
+      "coinsShort": "+{{coins}} Koin",
+      "thanks": "Terima kasih! +{{coins}} koin bonus ditambahkan",
+      "skip": "Lewati dulu",
+      "saveNext": "Simpan & Klaim Hadiah →",
       "channels": {
         "tiktok": "TikTok",
         "instagram": "IG / Reels",
         "x": "X / Twitter",
         "youtube": "YouTube",
-        "friend": "Friend",
+        "friend": "Teman",
         "discord_line": "Discord / LINE",
-        "search": "Google Search",
-        "other": "Other"
+        "search": "Pencarian Google",
+        "other": "Lainnya"
       }
     },
     "onb": {
-      "back": "Back",
-      "toggleSfx": "Toggle SFX",
-      "req": "Required",
-      "opt": "Optional",
-      "read": "Read ›",
-      "next": "Next →",
-      "skip": "Skip",
-      "s1Title": "Terms & Privacy Consent",
-      "s1Sub": "Clear, granular consent — optional marketing is never bundled.",
-      "s1Terms": "Terms of Service",
-      "s1Privacy": "Privacy Policy",
-      "s1Age": "I confirm I am {{min}}+ years old",
-      "s1Mkt": "Email news & seasonal quest promotions",
-      "s1Ana": "Allow analytics to improve the app (zero trackers if unchecked)",
-      "s1Cta": "Agree & Continue",
-      "s1Err": "Failed to save consent. Please retry.",
-      "s2Title": "Select Your Country",
-      "s2Sub": "Used for currency, regional age rules, and local story trends.",
-      "s2Search": "Search country...",
-      "s3Title": "Pick Your Story Vibe",
-      "s3Sub": "Choose genres and character types to personalize your feed.",
-      "s3Genres": "Favorite Genres (up to 5)",
-      "s3CharTypes": "Character Types (up to 4)",
-      "s3Count": "{{g}}/5 genres · {{c}}/4 types",
-      "s4NickLabel": "What should characters call you?",
-      "s4NickPh": "e.g. Mint",
-      "s4PronounLabel": "Default Pronoun",
-      "s4DobLabel": "Date of Birth",
-      "s4AgeErr": "Sorry, you must be at least {{min}} years old to continue.",
-      "s4SaveErr": "Failed to save profile.",
-      "s5Title": "Find a story and jump right in!",
-      "s5Step1": "Browse covers, art styles, and opening hooks",
-      "s5Step2": "Open a story to preview cast, roles, and Act 1",
-      "s5Step3": "Tap Play or Start Chat whenever you are ready!",
-      "s5PlayBtn": "Play",
-      "s7Title": "Welcome gift added to your wallet!",
-      "s7Sub": "Play up to 15 GPT turns or 6 Gemini AI Director turns for free right now.",
-      "s7Coins": "Coins",
-      "s7Streak": "Daily check-in streak",
-      "s7CtaHost": "Start chatting with {{name}} →",
-      "s7Browse": "Browse Explore instead",
+      "back": "Kembali",
+      "toggleSfx": "Aktif/nonaktifkan efek suara",
+      "req": "Wajib",
+      "opt": "Opsional",
+      "read": "Baca ›",
+      "next": "Lanjut →",
+      "skip": "Lewati",
+      "s1Title": "Persetujuan Ketentuan & Privasi",
+      "s1Sub": "Jelas dan terpisah — persetujuan pemasaran tidak pernah dipaksakan",
+      "s1TabTerms": "Ketentuan Layanan",
+      "s1TabPrivacy": "Privasi",
+      "s1FullDoc": "Buka dokumen lengkap ↗",
+      "s1AcceptAll": "Setujui semua ketentuan wajib",
+      "s1Terms": "Ketentuan Layanan",
+      "s1Privacy": "Kebijakan Privasi",
+      "s1Age": "Saya memastikan berusia {{min}}+ tahun",
+      "s1Mkt": "Terima info promo & event lewat email",
+      "s1Ana": "Izinkan analitik untuk perbaikan aplikasi (tanpa pelacak jika tidak dicentang)",
+      "s1Cta": "Setuju & Lanjutkan",
+      "s1Err": "Gagal menyimpan persetujuan. Coba lagi.",
+      "s2Title": "Pilih Negaramu",
+      "s2Sub": "Digunakan untuk mata uang, aturan usia lokal, dan tren cerita",
+      "s2Search": "Cari negara...",
+      "s3Title": "Pilih Nuansa Ceritamu",
+      "s3Sub": "Pilih genre dan tipe karakter agar berandamu langsung cocok",
+      "s3HostReady": "Siap",
+      "s3Genres": "Genre Favorit (maks. 5)",
+      "s3CharTypes": "Tipe Karakter (maks. 4)",
+      "s3Count": "{{g}}/5 genre · {{c}}/4 tipe",
+      "s4Typing": "Mengetik…",
+      "s4Online": "Online",
+      "s4NickLabel": "Karakter harus memanggilmu apa?",
+      "s4NickPh": "mis. Mint",
+      "s4RandomNick": "Nama panggilan acak",
+      "s4PronounLabel": "Kata ganti default",
+      "s4DobLabel": "Tanggal Lahir",
+      "s4AgeErr": "Maaf, kamu harus berusia minimal {{min}} tahun untuk melanjutkan.",
+      "s4SaveErr": "Gagal menyimpan profil.",
+      "s4AdultReact": "Semua jalur cerita terbuka penuh untukmu.",
+      "s4YoungReact": "Maaf, minimal usia {{min}} tahun untuk masuk gerbang ini.",
+      "s5Title": "Temukan cerita dan langsung main!",
+      "s5Step1": "Lihat sampul, gaya gambar, dan premis cerita",
+      "s5Step2": "Buka cerita untuk pratinjau karakter dan Babak 1",
+      "s5Step3": "Ketuk Main atau Mulai Chat kapan pun siap!",
+      "s5PlayBtn": "Main",
+      "s7Title": "Hadiah sambutan sudah masuk dompetmu!",
+      "s7Returning": "Semua siap! Saldo koinmu saat ini",
+      "s7Sub": "Mainkan hingga 15 giliran GPT atau 6 giliran Gemini AI Director gratis sekarang",
+      "s7Coins": "Koin",
+      "s7Streak": "Check-in harian untuk bonus tambahan",
+      "s7CtaHost": "Mulai ngobrol dengan {{name}} →",
+      "s7Browse": "Jelajahi beranda saja",
       "styles": {
         "manhwa": "Manhwa & Anime",
-        "romance": "Modern Romance",
-        "campus": "Cozy & Campus",
-        "dark": "Dark & Mystery"
+        "romance": "Romansa Modern",
+        "campus": "Kampus & Hangat",
+        "dark": "Gelap & Misteri"
       },
       "genres": {
-        "fantasy": "Fantasy",
-        "ceo": "CEO / Contract",
-        "firstlove": "First Love",
+        "fantasy": "Fantasi",
+        "ceo": "CEO / Kontrak",
+        "firstlove": "Cinta Pertama",
         "gothic": "Dark Romance",
         "isekai": "Isekai / Villainess",
-        "comedy": "Comedy / Chaos",
-        "mystery": "Mystery / Survival",
+        "comedy": "Komedi",
+        "mystery": "Misteri / Survival",
         "cyber": "Cyberpunk"
       },
       "charTypes": {
         "tsundere": "Tsundere",
-        "cold_ceo": "Cold & Stoic",
-        "teasing": "Teasing",
-        "warm": "Warm & Soft",
-        "rival": "Sharp Rival",
-        "loyal": "Protective"
+        "cold_ceo": "Dingin & Tenang",
+        "teasing": "Suka Menggoda",
+        "warm": "Hangat & Lembut",
+        "rival": "Rival Tajam",
+        "loyal": "Setia & Protektif"
       },
       "pronouns": {
-        "she": "She / Her",
-        "he": "He / Him",
-        "they": "They / Them",
-        "you": "Neutral"
+        "she": "Dia (Pr)",
+        "he": "Dia (Lk)",
+        "they": "Netral",
+        "you": "Kamu"
       },
       "hosts": {
         "manhwa": {
-          "name": "Astral Guide",
-          "line": "My, my... nice to meet you, {{nick}} ({{pro}}). I will be waiting at the Sky Gate."
+          "name": "Pemandu Astral",
+          "line": "Wah… senang bertemu denganmu, {{nick}} ({{pro}}). Aku menunggumu di Gerbang Langit."
         },
         "romance": {
-          "name": "The CEO",
-          "line": "The 90-day contract starts tonight, {{nick}} ({{pro}}). Just don't fall for me."
+          "name": "Sang CEO",
+          "line": "Kontrak 90 hari dimulai malam ini, {{nick}} ({{pro}}). Jangan sampai jatuh cinta padaku."
         },
         "campus": {
-          "name": "Umbrella Partner",
-          "line": "Right on time with the rain, {{nick}} ({{pro}})... care to share this umbrella?"
+          "name": "Teman Sepayung",
+          "line": "Pas sekali hujannya, {{nick}} ({{pro}})… mau berteduh di bawah payung yang sama?"
         },
         "dark": {
-          "name": "Night Sovereign",
-          "line": "Your eyes give you away, {{nick}} ({{pro}}). Ready for the blood-moon waltz?"
+          "name": "Penguasa Malam",
+          "line": "Tatapanmu tak bisa berbohong, {{nick}} ({{pro}}). Siap berdansa di bawah bulan darah?"
         }
       },
-      "defaultNick": "friend",
-      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"]
+      "defaultNick": "teman",
+      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"],
+      "s4Heading": "Karakter harus memanggilmu apa?",
+      "s5DobHeading": "Kapan tanggal lahirmu?",
+      "s5DobSub": "Hanya digunakan untuk menyesuaikan rating cerita, tidak pernah dipublikasikan.",
+      "s8WelcomePre": "Selamat datang di dunia",
+      "s8GiftClaimed": "Hadiah sambutan {{coins}} koin sudah masuk dompetmu",
+      "s8Benefit1Title": "Mainkan hingga 15 giliran langsung gratis",
+      "s8Benefit1Sub": "Cukup untuk larut dalam kisah pertamamu sepenuhnya",
+      "s8Benefit2Title": "Check-in harian untuk koin tambahan",
+      "s8Benefit2Sub": "Semakin rutin login, semakin banyak bonus koinnya",
+      "s8StartCta": "Mulai mengobrol"
     },
     "events": {
-      "loading": "Loading quests…",
-      "empty": "No active creator quests right now",
-      "createCta": "Create a Story",
-      "badge": "Creator Quest",
-      "t1Kicker": "Tier 1 · Quality",
-      "t1Title": "Creator Debut Badge & Frame",
-      "t1Desc": "Event Graph ≥ {{nodes}} nodes · Cast ≥ {{cast}} · Endings ≥ {{endings}} · Tag {{tag}}",
-      "t2Kicker": "Tier 2 · Real Players",
-      "t2Title": "+{{coins}} Coins/story (up to {{max}})",
-      "t2Desc": "≥ {{turns}} turns & ≥ {{players}} engaged sessions (≥{{minPer}} turns each) · {{mult}}× continuity bonus",
-      "t3Kicker": "Tier 3 · Batch Cap",
-      "t3Title": "Up to {{max}} stories · Creator Trio Frame",
-      "t3Desc": "Server-verified anti-abuse: delete-and-republish recycling is blocked automatically.",
-      "joinHeading": "Submit Story & Track Live Progress",
-      "slugPh": "Published story slug",
-      "joinBtn": "Join Quest",
-      "signInJoin": "Sign In to Join",
-      "newStory": "+ New Story",
-      "errMax": "Max {{max}} entries reached",
-      "errGeneric": "Could not join — please check the story slug",
-      "joinedOk": "✓ Joined quest & unlocked Creator Debut badge!",
-      "turnsWord": "turns",
-      "playersWord": "engaged plays"
+      "loading": "Memuat quest…",
+      "empty": "Belum ada quest kreator aktif saat ini",
+      "createCta": "Buat Cerita",
+      "badge": "Quest Kreator",
+      "t1Kicker": "Tahap 1 · Kualitas",
+      "t1Title": "Lencana & Bingkai Creator Debut",
+      "t1Desc": "Event Graph ≥ {{nodes}} node · Karakter ≥ {{cast}} · Akhir ≥ {{endings}} · Tag {{tag}}",
+      "t2Kicker": "Tahap 2 · Pemain Nyata",
+      "t2Title": "+{{coins}} Koin/cerita (hingga {{max}})",
+      "t2Desc": "≥ {{turns}} giliran & ≥ {{players}} sesi aktif (≥{{minPer}} giliran/sesi) · Bonus kontinu {{mult}}×",
+      "t3Kicker": "Tahap 3 · Batas Entri",
+      "t3Title": "Hingga {{max}} cerita · Bingkai Creator Trio",
+      "t3Desc": "Anti-curang otomatis di server: hapus-lalu-terbit ulang diblokir otomatis.",
+      "joinHeading": "Kirim Cerita & Pantau Progres Langsung",
+      "slugPh": "Slug cerita yang sudah dipublikasikan",
+      "joinBtn": "Ikut Quest",
+      "signInJoin": "Masuk untuk Ikut",
+      "newStory": "+ Cerita Baru",
+      "errMax": "Batas maksimal {{max}} cerita tercapai",
+      "errGeneric": "Gagal mendaftar — periksa kembali slug cerita",
+      "joinedOk": "✓ Berhasil ikut quest & membuka lencana Creator Debut!",
+      "turnsWord": "giliran",
+      "playersWord": "sesi aktif"
     },
     "legal": {
-      "controller": "Data Controller: {{entity}} · Effective {{date}}",
-      "retentionHeading": "Retention Schedule & Deletion Exceptions",
-      "colCategory": "Data Category",
-      "colPeriod": "Period",
-      "colBasis": "Legal Basis",
+      "controller": "Pengendali Data: {{entity}} · Berlaku {{date}}",
+      "retentionHeading": "Masa Simpan Data & Pengecualian",
+      "colCategory": "Kategori Data",
+      "colPeriod": "Periode",
+      "colBasis": "Dasar Hukum",
       "retention": {
-        "accountProfile": "Account profile & stories",
-        "accessLogs": "Security & access logs",
-        "consentRecords": "Consent audit trail",
-        "complaintsReports": "Safety reports & disputes",
-        "billingTax": "Billing & tax records",
-        "antiFarmHash": "One-way HMAC email hash (anti-fraud)"
+        "accountProfile": "Profil akun & cerita",
+        "accessLogs": "Log keamanan & akses",
+        "consentRecords": "Jejak audit persetujuan",
+        "complaintsReports": "Laporan keamanan & sengketa",
+        "billingTax": "Catatan pembayaran & pajak",
+        "antiFarmHash": "Hash email HMAC satu arah (anti-curang)"
       },
-      "cookiesTitle": "Cookies & Analytics Gate (Zero Pre-Consent Trackers)",
-      "cookiesBody": "We never load third-party ad or analytics trackers prior to explicit opt-in consent. You may withdraw consent or delete your account anytime in Settings.",
-      "dpoLabel": "Data Protection Officer (DPO): ",
-      "viewSub": "View Subprocessors →",
-      "backPrivacy": "← Back to Privacy Policy",
-      "backTerms": "← Back to Terms of Service",
-      "updated": "Updated {{date}}",
-      "subTitle": "External Subprocessors",
-      "subDesc": "Infrastructure providers that process strictly necessary data to operate Excuse Podium. We do not train public AI models on your chats or stories.",
-      "subProvider": "Provider",
-      "subRegion": "Region",
-      "subData": "Data Processed",
-      "subPurpose": "Purpose",
-      "subNoTrain": "No AI Training",
-      "guideBadge": "Community Guidelines",
-      "guideTitle": "Community Guidelines & Safety",
-      "guideSub": "Effective with Terms {{ver}} · Reports reviewed within {{hours}} hours",
-      "guideReport": "Report abuse / takedown notice: ",
+      "cookiesTitle": "Cookie & Gerbang Analitik (Tanpa Pelacak Sebelum Izin)",
+      "cookiesBody": "Kami tidak memuat pelacak iklan atau analitik pihak ketiga sebelum persetujuan eksplisit. Kamu dapat mencabut izin atau menghapus akun kapan saja di Pengaturan.",
+      "dpoLabel": "Petugas Perlindungan Data (DPO): ",
+      "viewSub": "Lihat Subprosesor Eksternal →",
+      "backPrivacy": "← Kembali ke Kebijakan Privasi",
+      "backTerms": "← Kembali ke Ketentuan Layanan",
+      "updated": "Diperbarui {{date}}",
+      "subTitle": "Subprosesor Eksternal",
+      "subDesc": "Penyedia infrastruktur yang memproses data minimum untuk mengoperasikan Excuse Podium. Kami tidak melatih model AI publik dengan chat atau ceritamu.",
+      "subProvider": "Penyedia",
+      "subRegion": "Wilayah",
+      "subData": "Data Diproses",
+      "subPurpose": "Tujuan",
+      "subNoTrain": "Tanpa Latih AI",
+      "guideBadge": "Pedoman Komunitas",
+      "guideTitle": "Pedoman Komunitas & Keamanan",
+      "guideSub": "Berlaku bersama Ketentuan {{ver}} · Laporan ditinjau dalam {{hours}} jam",
+      "guideReport": "Laporkan pelanggaran / kontak darurat: ",
       "guideRules": [
         {
-          "t": "Respect & Real-World Safety",
-          "b": "No harassment, hate speech, threats, doxxing, or non-consensual impersonation of real individuals."
+          "t": "Saling Menghormati & Keamanan Nyata",
+          "b": "Dilarang pelecehan, ujaran kebencian, ancaman, doxxing, atau peniruan orang nyata tanpa izin."
         },
         {
-          "t": "Zero Tolerance for Child Harm",
-          "b": "Any sexualized or exploitative content involving minors is strictly prohibited and triggers immediate permanent suspension."
+          "t": "Nol Toleransi Eksploitasi Anak",
+          "b": "Konten seksual atau eksploitasi terkait anak dilarang keras dan berakibat pemblokiran permanen."
         },
         {
-          "t": "Accurate Age Labeling (18+)",
-          "b": "Mature themes must carry accurate rating metadata and respect regional restrictions."
+          "t": "Label Usia 18+ yang Akurat",
+          "b": "Tema dewasa harus diberi label rating yang tepat dan mematuhi aturan wilayah."
         },
         {
-          "t": "Copyright & AI Transparency",
-          "b": "Do not steal others’ IP or strip AI-generated labels/watermarks when sharing content externally."
+          "t": "Hak Cipta & Transparansi AI",
+          "b": "Jangan mencuri karya orang lain atau menghapus label/watermark AI saat membagikan ke luar."
         },
         {
-          "t": "Fair Play & Anti-Farming",
-          "b": "Automated bots, delete-and-republish fraud, or fake turn farming forfeit rewards and may suspend creator privileges."
+          "t": "Permainan Adil & Anti-Farming",
+          "b": "Bot otomatis, hapus-terbit ulang, atau manipulasi giliran akan membatalkan hadiah."
         }
       ],
-      "termsContact": "Support & legal contact: ",
+      "termsContact": "Kontak dukungan & hukum: ",
       "termsClauses": [
         {
-          "t": "1. Eligibility & Age Gate",
-          "b": "Users must be at least {{age}} years old (or local minimum: KR/US 14+, EU 16+). Mature (18+) stories require verified birthdate confirmation."
+          "t": "1. Kelayakan & Batas Usia",
+          "b": "Pengguna minimal berusia {{age}} tahun (aturan lokal: KR/US 14+, EU 16+). Cerita 18+ memerlukan konfirmasi tanggal lahir."
         },
         {
-          "t": "2. AI-Generated Content Disclaimer",
-          "b": "All characters and dialogues are AI-generated fiction for entertainment only. They are not real humans and do not constitute medical, psychological, legal, or financial advice."
+          "t": "2. Penafian Konten Buatan AI",
+          "b": "Semua karakter dan dialog adalah fiksi AI untuk hiburan semata, bukan saran medis, psikologis, hukum, atau keuangan."
         },
         {
-          "t": "3. Zero AI Model Training Pledge",
-          "b": "We do not use your private chats or stories to train or fine-tune public AI models. External AI gateway requests enforce data_collection=deny routing."
+          "t": "3. Janji Tidak Melatih Model AI",
+          "b": "Kami tidak menggunakan chat atau ceritamu untuk melatih model AI publik dan menegakkan data_collection=deny di gateway AI."
         },
         {
-          "t": "4. Creator-Friendly UGC Ownership",
-          "b": "You retain ownership of stories and characters you create. Excuse Podium receives only a non-exclusive, royalty-free license strictly necessary to host, display, and operate the service, and does not sell or sublicense your work for independent third-party exploitation."
+          "t": "4. Kepemilikan UGC Ramah Kreator",
+          "b": "Kamu tetap memiliki cerita dan karakter buatanmu. Excuse Podium hanya menerima lisensi non-eksklusif untuk menjalankan layanan."
         },
         {
-          "t": "5. Virtual Coins & Refund Policy",
-          "b": "Free or soonest-expiring promotional coins are deducted before purchased coins. Unused purchased coins may be refunded within 7 days of purchase (subject to App Store / Google Play rules where applicable)."
+          "t": "5. Koin Virtual & Pengembalian Dana",
+          "b": "Koin gratis atau yang paling cepat kedaluwarsa dipotong lebih dulu. Koin berbayar yang belum dipakai dapat dikembalikan dalam 7 hari."
         },
         {
-          "t": "6. Notice-and-Takedown & Governing Law",
-          "b": "Safety reports are reviewed within {{hours}} hours. Governed by {{law}}. Where translations diverge, the Thai or English text prevails."
+          "t": "6. Penanganan Laporan & Hukum Berlaku",
+          "b": "Laporan keamanan ditinjau dalam {{hours}} jam. Diatur oleh {{law}}. Jika terjemahan berbeda, teks Thailand atau Inggris yang berlaku."
         }
       ]
     }

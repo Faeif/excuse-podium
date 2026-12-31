@@ -905,243 +905,277 @@
     "home": "Về trang chủ"
   },
   "growth": {
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "months": [
+      "Th1",
+      "Th2",
+      "Th3",
+      "Th4",
+      "Th5",
+      "Th6",
+      "Th7",
+      "Th8",
+      "Th9",
+      "Th10",
+      "Th11",
+      "Th12"
+    ],
     "dob": {
-      "day": "Day",
-      "month": "Month",
-      "year": "Year",
-      "tooYoung": "Must be at least {{min}} years old",
-      "adultOk": "Age {{age}} · All categories unlocked (incl. 18+)",
-      "standardOk": "Age {{age}} · Standard stories (<18)",
-      "locked": "🔒 Locked after saving"
+      "day": "Ngày",
+      "month": "Tháng",
+      "year": "Năm",
+      "tooYoung": "Cần đủ ít nhất {{min}} tuổi",
+      "adultOk": "{{age}} tuổi · Mở khóa tất cả thể loại (gồm 18+)",
+      "standardOk": "{{age}} tuổi · Chế độ truyện phổ thông (<18)",
+      "locked": "Ngày sinh không thể thay đổi sau khi lưu"
     },
     "pledge": {
-      "title": "Welcome to Excuse Podium",
-      "subtitle": "Just two quick promises before we begin",
-      "p1Title": "1. Play & Create Responsibly",
-      "p1a": "Respect copyright and others’ personal information",
-      "p1b": "No bots, fake accounts, or quest-farming abuse",
-      "p2Title": "2. Keep It Safe for Everyone",
-      "p2a": "No harassment, hate speech, or unsafe content involving minors",
-      "p2b": "Report issues anytime — reviewed within 48 hours",
-      "agree": "I Agree — Let’s Play"
+      "title": "Chào mừng đến với Excuse Podium",
+      "subtitle": "Hai cam kết nhỏ trước khi bắt đầu",
+      "p1Title": "1. Chơi & Sáng tạo có trách nhiệm",
+      "p1a": "Tôn trọng bản quyền và thông tin cá nhân của người khác",
+      "p1b": "Không dùng bot, tài khoản ảo hoặc gian lận nhiệm vụ",
+      "p2Title": "2. Giữ không gian an toàn cho mọi người",
+      "p2a": "Cấm quấy rối, thù ghét hoặc nội dung không an toàn liên quan trẻ vị thành niên",
+      "p2b": "Báo cáo bất cứ lúc nào — được xử lý trong 48 giờ",
+      "agree": "Đồng ý & Bắt đầu chơi"
     },
     "source": {
-      "title": "How did you hear about us?",
-      "subtitle": "One quick tap helps us grow (optional — you can skip).",
-      "bonus": "+{{coins}} Bonus Coins",
-      "coinsShort": "+{{coins}} Coins",
-      "thanks": "Thanks! +{{coins}} bonus coins added",
-      "skip": "Skip for now",
-      "saveNext": "Save & Claim Gift →",
+      "title": "Bạn biết đến Excuse Podium từ đâu?",
+      "subtitle": "Một chạm nhanh giúp chúng tôi phát triển (không bắt buộc)",
+      "bonus": "+{{coins}} Xu thưởng",
+      "coinsShort": "+{{coins}} Xu",
+      "thanks": "Cảm ơn bạn! Đã cộng +{{coins}} xu thưởng",
+      "skip": "Bỏ qua",
+      "saveNext": "Lưu & Nhận quà →",
       "channels": {
         "tiktok": "TikTok",
         "instagram": "IG / Reels",
         "x": "X / Twitter",
         "youtube": "YouTube",
-        "friend": "Friend",
+        "friend": "Bạn bè giới thiệu",
         "discord_line": "Discord / LINE",
-        "search": "Google Search",
-        "other": "Other"
+        "search": "Tìm kiếm Google",
+        "other": "Khác"
       }
     },
     "onb": {
-      "back": "Back",
-      "toggleSfx": "Toggle SFX",
-      "req": "Required",
-      "opt": "Optional",
-      "read": "Read ›",
-      "next": "Next →",
-      "skip": "Skip",
-      "s1Title": "Terms & Privacy Consent",
-      "s1Sub": "Clear, granular consent — optional marketing is never bundled.",
-      "s1Terms": "Terms of Service",
-      "s1Privacy": "Privacy Policy",
-      "s1Age": "I confirm I am {{min}}+ years old",
-      "s1Mkt": "Email news & seasonal quest promotions",
-      "s1Ana": "Allow analytics to improve the app (zero trackers if unchecked)",
-      "s1Cta": "Agree & Continue",
-      "s1Err": "Failed to save consent. Please retry.",
-      "s2Title": "Select Your Country",
-      "s2Sub": "Used for currency, regional age rules, and local story trends.",
-      "s2Search": "Search country...",
-      "s3Title": "Pick Your Story Vibe",
-      "s3Sub": "Choose genres and character types to personalize your feed.",
-      "s3Genres": "Favorite Genres (up to 5)",
-      "s3CharTypes": "Character Types (up to 4)",
-      "s3Count": "{{g}}/5 genres · {{c}}/4 types",
-      "s4NickLabel": "What should characters call you?",
-      "s4NickPh": "e.g. Mint",
-      "s4PronounLabel": "Default Pronoun",
-      "s4DobLabel": "Date of Birth",
-      "s4AgeErr": "Sorry, you must be at least {{min}} years old to continue.",
-      "s4SaveErr": "Failed to save profile.",
-      "s5Title": "Find a story and jump right in!",
-      "s5Step1": "Browse covers, art styles, and opening hooks",
-      "s5Step2": "Open a story to preview cast, roles, and Act 1",
-      "s5Step3": "Tap Play or Start Chat whenever you are ready!",
-      "s5PlayBtn": "Play",
-      "s7Title": "Welcome gift added to your wallet!",
-      "s7Sub": "Play up to 15 GPT turns or 6 Gemini AI Director turns for free right now.",
-      "s7Coins": "Coins",
-      "s7Streak": "Daily check-in streak",
-      "s7CtaHost": "Start chatting with {{name}} →",
-      "s7Browse": "Browse Explore instead",
+      "back": "Quay lại",
+      "toggleSfx": "Bật/tắt âm thanh",
+      "req": "Bắt buộc",
+      "opt": "Tùy chọn",
+      "read": "Đọc ›",
+      "next": "Tiếp theo →",
+      "skip": "Bỏ qua",
+      "s1Title": "Điều khoản & Quyền riêng tư",
+      "s1Sub": "Minh bạch từng mục — không bao giờ gộp quảng cáo vào điều khoản bắt buộc",
+      "s1TabTerms": "Điều khoản",
+      "s1TabPrivacy": "Quyền riêng tư",
+      "s1FullDoc": "Mở toàn văn ↗",
+      "s1AcceptAll": "Đồng ý tất cả điều khoản bắt buộc",
+      "s1Terms": "Điều khoản sử dụng",
+      "s1Privacy": "Chính sách quyền riêng tư",
+      "s1Age": "Tôi xác nhận đủ {{min}} tuổi trở lên",
+      "s1Mkt": "Nhận tin tức & sự kiện qua email",
+      "s1Ana": "Cho phép phân tích để cải thiện ứng dụng (không tải tracker nếu bỏ chọn)",
+      "s1Cta": "Đồng ý & Tiếp tục",
+      "s1Err": "Không thể lưu. Vui lòng thử lại.",
+      "s2Title": "Chọn quốc gia của bạn",
+      "s2Sub": "Dùng để thiết lập tiền tệ, giới hạn độ tuổi và xu hướng truyện địa phương",
+      "s2Search": "Tìm quốc gia...",
+      "s3Title": "Chọn gu truyện của bạn",
+      "s3Sub": "Chọn thể loại và kiểu nhân vật để cá nhân hóa trang chủ ngay lập tức",
+      "s3HostReady": "Sẵn sàng",
+      "s3Genres": "Thể loại yêu thích (tối đa 5)",
+      "s3CharTypes": "Kiểu nhân vật (tối đa 4)",
+      "s3Count": "{{g}}/5 thể loại · {{c}}/4 kiểu",
+      "s4Typing": "Đang nhập…",
+      "s4Online": "Trực tuyến",
+      "s4NickLabel": "Nhân vật nên gọi bạn là gì?",
+      "s4NickPh": "VD: Mint",
+      "s4RandomNick": "Tên ngẫu nhiên",
+      "s4PronounLabel": "Cách xưng hô mặc định",
+      "s4DobLabel": "Ngày sinh",
+      "s4AgeErr": "Xin lỗi, bạn cần đủ {{min}} tuổi để tiếp tục.",
+      "s4SaveErr": "Không thể lưu hồ sơ.",
+      "s4AdultReact": "Toàn bộ tuyến truyện đã được mở khóa cho bạn.",
+      "s4YoungReact": "Xin lỗi, bạn cần đủ {{min}} tuổi để bước qua cánh cổng này.",
+      "s5Title": "Chọn truyện yêu thích và chơi ngay!",
+      "s5Step1": "Lướt xem ảnh bìa, phong cách vẽ và lời mở đầu",
+      "s5Step2": "Mở truyện để xem trước dàn nhân vật và Hồi 1",
+      "s5Step3": "Thích là nhấn Chơi hoặc Trò chuyện ngay!",
+      "s5PlayBtn": "Chơi ngay",
+      "s7Title": "Quà chào mừng đã vào ví của bạn!",
+      "s7Returning": "Sẵn sàng rồi! Số dư xu hiện tại của bạn",
+      "s7Sub": "Chơi miễn phí ngay tới 15 lượt GPT hoặc 6 lượt Gemini AI Director",
+      "s7Coins": "Xu",
+      "s7Streak": "Điểm danh mỗi ngày nhận thêm",
+      "s7CtaHost": "Bắt đầu trò chuyện với {{name}} →",
+      "s7Browse": "Tự khám phá trang chủ",
       "styles": {
         "manhwa": "Manhwa & Anime",
-        "romance": "Modern Romance",
-        "campus": "Cozy & Campus",
-        "dark": "Dark & Mystery"
+        "romance": "Ngôn tình hiện đại",
+        "campus": "Học đường & Ấm áp",
+        "dark": "Hắc ám & Bí ẩn"
       },
       "genres": {
-        "fantasy": "Fantasy",
-        "ceo": "CEO / Contract",
-        "firstlove": "First Love",
+        "fantasy": "Giả tưởng",
+        "ceo": "Tổng tài / Hợp đồng",
+        "firstlove": "Tình đầu",
         "gothic": "Dark Romance",
-        "isekai": "Isekai / Villainess",
-        "comedy": "Comedy / Chaos",
-        "mystery": "Mystery / Survival",
+        "isekai": "Xuyên không / Phản diện",
+        "comedy": "Hài hước",
+        "mystery": "Trinh thám / Sinh tồn",
         "cyber": "Cyberpunk"
       },
       "charTypes": {
         "tsundere": "Tsundere",
-        "cold_ceo": "Cold & Stoic",
-        "teasing": "Teasing",
-        "warm": "Warm & Soft",
-        "rival": "Sharp Rival",
-        "loyal": "Protective"
+        "cold_ceo": "Lạnh lùng",
+        "teasing": "Hay trêu chọc",
+        "warm": "Ấm áp",
+        "rival": "Đối thủ sắc sảo",
+        "loyal": "Trung thành bảo vệ"
       },
       "pronouns": {
-        "she": "She / Her",
-        "he": "He / Him",
-        "they": "They / Them",
-        "you": "Neutral"
+        "she": "Cô ấy",
+        "he": "Anh ấy",
+        "they": "Trung tính",
+        "you": "Bạn"
       },
       "hosts": {
         "manhwa": {
-          "name": "Astral Guide",
-          "line": "My, my... nice to meet you, {{nick}} ({{pro}}). I will be waiting at the Sky Gate."
+          "name": "Người Dẫn Tinh Tú",
+          "line": "Ồ… rất vui được gặp {{nick}} ({{pro}}). Tôi sẽ đợi ở Cổng Trời nhé."
         },
         "romance": {
-          "name": "The CEO",
-          "line": "The 90-day contract starts tonight, {{nick}} ({{pro}}). Just don't fall for me."
+          "name": "Tổng Tài",
+          "line": "Bản hợp đồng 90 ngày bắt đầu từ tối nay, {{nick}} ({{pro}}). Đừng phải lòng tôi đấy."
         },
         "campus": {
-          "name": "Umbrella Partner",
-          "line": "Right on time with the rain, {{nick}} ({{pro}})... care to share this umbrella?"
+          "name": "Bạn Chung Ô",
+          "line": "Trời vừa đổ mưa rồi, {{nick}} ({{pro}})… che chung chiếc ô này nhé?"
         },
         "dark": {
-          "name": "Night Sovereign",
-          "line": "Your eyes give you away, {{nick}} ({{pro}}). Ready for the blood-moon waltz?"
+          "name": "Chúa Tể Màn Đêm",
+          "line": "Ánh mắt ấy không giấu nổi đâu, {{nick}} ({{pro}}). Sẵn sàng cho vũ điệu trăng máu chưa?"
         }
       },
-      "defaultNick": "friend",
-      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"]
+      "defaultNick": "bạn",
+      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"],
+      "s4Heading": "Nhân vật nên gọi bạn là gì?",
+      "s5DobHeading": "Ngày sinh của bạn là khi nào?",
+      "s5DobSub": "Chỉ dùng để điều chỉnh độ tuổi nội dung và không bao giờ hiển thị công khai.",
+      "s8WelcomePre": "Chào mừng đến với thế giới",
+      "s8GiftClaimed": "Quà chào mừng {{coins}} xu đã được thêm vào ví",
+      "s8Benefit1Title": "Chơi miễn phí ngay tới 15 lượt",
+      "s8Benefit1Sub": "Đủ để bạn đắm chìm trọn vẹn vào câu chuyện đầu tiên",
+      "s8Benefit2Title": "Điểm danh mỗi ngày nhận thêm xu",
+      "s8Benefit2Sub": "Đăng nhập liên tiếp càng nhiều, thưởng xu càng lớn",
+      "s8StartCta": "Bắt đầu ngay"
     },
     "events": {
-      "loading": "Loading quests…",
-      "empty": "No active creator quests right now",
-      "createCta": "Create a Story",
-      "badge": "Creator Quest",
-      "t1Kicker": "Tier 1 · Quality",
-      "t1Title": "Creator Debut Badge & Frame",
-      "t1Desc": "Event Graph ≥ {{nodes}} nodes · Cast ≥ {{cast}} · Endings ≥ {{endings}} · Tag {{tag}}",
-      "t2Kicker": "Tier 2 · Real Players",
-      "t2Title": "+{{coins}} Coins/story (up to {{max}})",
-      "t2Desc": "≥ {{turns}} turns & ≥ {{players}} engaged sessions (≥{{minPer}} turns each) · {{mult}}× continuity bonus",
-      "t3Kicker": "Tier 3 · Batch Cap",
-      "t3Title": "Up to {{max}} stories · Creator Trio Frame",
-      "t3Desc": "Server-verified anti-abuse: delete-and-republish recycling is blocked automatically.",
-      "joinHeading": "Submit Story & Track Live Progress",
-      "slugPh": "Published story slug",
-      "joinBtn": "Join Quest",
-      "signInJoin": "Sign In to Join",
-      "newStory": "+ New Story",
-      "errMax": "Max {{max}} entries reached",
-      "errGeneric": "Could not join — please check the story slug",
-      "joinedOk": "✓ Joined quest & unlocked Creator Debut badge!",
-      "turnsWord": "turns",
-      "playersWord": "engaged plays"
+      "loading": "Đang tải sự kiện…",
+      "empty": "Hiện chưa có nhiệm vụ sáng tạo nào đang mở",
+      "createCta": "Tạo truyện ngay",
+      "badge": "Nhiệm vụ sáng tạo",
+      "t1Kicker": "Cấp 1 · Chất lượng",
+      "t1Title": "Huy hiệu & Khung Creator Debut",
+      "t1Desc": "Event Graph ≥ {{nodes}} nút · Nhân vật ≥ {{cast}} · Kết thúc ≥ {{endings}} · Thẻ {{tag}}",
+      "t2Kicker": "Cấp 2 · Người chơi thật",
+      "t2Title": "+{{coins}} Xu/truyện (tối đa {{max}})",
+      "t2Desc": "≥ {{turns}} lượt & ≥ {{players}} phiên chơi chất lượng (≥{{minPer}} lượt/phiên) · Thưởng liên tiếp {{mult}}×",
+      "t3Kicker": "Cấp 3 · Giới hạn",
+      "t3Title": "Tối đa {{max}} truyện · Khung Creator Trio",
+      "t3Desc": "Hệ thống tự động chặn hành vi xóa rồi đăng lại để nhận thưởng trùng.",
+      "joinHeading": "Gửi truyện & Theo dõi tiến độ trực tiếp",
+      "slugPh": "Mã truyện (slug) đã xuất bản",
+      "joinBtn": "Tham gia",
+      "signInJoin": "Đăng nhập để tham gia",
+      "newStory": "+ Tạo truyện mới",
+      "errMax": "Đã đạt tối đa {{max}} truyện tham gia",
+      "errGeneric": "Không thể tham gia — hãy kiểm tra lại mã truyện",
+      "joinedOk": "✓ Đã tham gia và mở khóa huy hiệu Creator Debut!",
+      "turnsWord": "lượt",
+      "playersWord": "phiên chất lượng"
     },
     "legal": {
-      "controller": "Data Controller: {{entity}} · Effective {{date}}",
-      "retentionHeading": "Retention Schedule & Deletion Exceptions",
-      "colCategory": "Data Category",
-      "colPeriod": "Period",
-      "colBasis": "Legal Basis",
+      "controller": "Bên kiểm soát dữ liệu: {{entity}} · Hiệu lực {{date}}",
+      "retentionHeading": "Thời gian lưu trữ dữ liệu & Ngoại lệ",
+      "colCategory": "Loại dữ liệu",
+      "colPeriod": "Thời hạn",
+      "colBasis": "Cơ sở pháp lý",
       "retention": {
-        "accountProfile": "Account profile & stories",
-        "accessLogs": "Security & access logs",
-        "consentRecords": "Consent audit trail",
-        "complaintsReports": "Safety reports & disputes",
-        "billingTax": "Billing & tax records",
-        "antiFarmHash": "One-way HMAC email hash (anti-fraud)"
+        "accountProfile": "Hồ sơ tài khoản & truyện",
+        "accessLogs": "Nhật ký bảo mật & truy cập",
+        "consentRecords": "Lịch sử đồng ý (kiểm toán)",
+        "complaintsReports": "Báo cáo an toàn & tranh chấp",
+        "billingTax": "Hồ sơ thanh toán & thuế",
+        "antiFarmHash": "Mã băm HMAC email một chiều (chống gian lận)"
       },
-      "cookiesTitle": "Cookies & Analytics Gate (Zero Pre-Consent Trackers)",
-      "cookiesBody": "We never load third-party ad or analytics trackers prior to explicit opt-in consent. You may withdraw consent or delete your account anytime in Settings.",
-      "dpoLabel": "Data Protection Officer (DPO): ",
-      "viewSub": "View Subprocessors →",
-      "backPrivacy": "← Back to Privacy Policy",
-      "backTerms": "← Back to Terms of Service",
-      "updated": "Updated {{date}}",
-      "subTitle": "External Subprocessors",
-      "subDesc": "Infrastructure providers that process strictly necessary data to operate Excuse Podium. We do not train public AI models on your chats or stories.",
-      "subProvider": "Provider",
-      "subRegion": "Region",
-      "subData": "Data Processed",
-      "subPurpose": "Purpose",
-      "subNoTrain": "No AI Training",
-      "guideBadge": "Community Guidelines",
-      "guideTitle": "Community Guidelines & Safety",
-      "guideSub": "Effective with Terms {{ver}} · Reports reviewed within {{hours}} hours",
-      "guideReport": "Report abuse / takedown notice: ",
+      "cookiesTitle": "Cookie & Phân tích (Không theo dõi trước khi đồng ý)",
+      "cookiesBody": "Chúng tôi không tải trình theo dõi quảng cáo hay phân tích bên thứ ba khi chưa có sự đồng ý rõ ràng. Bạn có thể rút lại hoặc xóa tài khoản bất cứ lúc nào trong Cài đặt.",
+      "dpoLabel": "Cán bộ bảo vệ dữ liệu (DPO): ",
+      "viewSub": "Xem danh sách đơn vị xử lý dữ liệu →",
+      "backPrivacy": "← Quay lại Chính sách quyền riêng tư",
+      "backTerms": "← Quay lại Điều khoản sử dụng",
+      "updated": "Cập nhật {{date}}",
+      "subTitle": "Đơn vị xử lý dữ liệu bên ngoài (Subprocessors)",
+      "subDesc": "Các nhà cung cấp hạ tầng xử lý dữ liệu tối thiểu để vận hành Excuse Podium. Chúng tôi không dùng đoạn chat hay truyện của bạn để huấn luyện AI công khai.",
+      "subProvider": "Nhà cung cấp",
+      "subRegion": "Khu vực",
+      "subData": "Dữ liệu xử lý",
+      "subPurpose": "Mục đích",
+      "subNoTrain": "Không huấn luyện AI",
+      "guideBadge": "Quy tắc cộng đồng",
+      "guideTitle": "Quy tắc cộng đồng & An toàn",
+      "guideSub": "Áp dụng cùng Điều khoản {{ver}} · Báo cáo được xem xét trong {{hours}} giờ",
+      "guideReport": "Báo cáo vi phạm / liên hệ khẩn cấp: ",
       "guideRules": [
         {
-          "t": "Respect & Real-World Safety",
-          "b": "No harassment, hate speech, threats, doxxing, or non-consensual impersonation of real individuals."
+          "t": "Tôn trọng & An toàn ngoài đời thực",
+          "b": "Nghiêm cấm quấy rối, thù ghét, đe dọa, lộ thông tin cá nhân hoặc mạo danh người thật."
         },
         {
-          "t": "Zero Tolerance for Child Harm",
-          "b": "Any sexualized or exploitative content involving minors is strictly prohibited and triggers immediate permanent suspension."
+          "t": "Không khoan nhượng với xâm hại trẻ em",
+          "b": "Mọi nội dung tình dục hoặc bóc lột liên quan trẻ vị thành niên bị cấm tuyệt đối và khóa vĩnh viễn ngay lập tức."
         },
         {
-          "t": "Accurate Age Labeling (18+)",
-          "b": "Mature themes must carry accurate rating metadata and respect regional restrictions."
+          "t": "Gắn nhãn 18+ chính xác",
+          "b": "Nội dung trưởng thành cần gắn nhãn phù hợp và tuân thủ quy định từng khu vực."
         },
         {
-          "t": "Copyright & AI Transparency",
-          "b": "Do not steal others’ IP or strip AI-generated labels/watermarks when sharing content externally."
+          "t": "Bản quyền & Minh bạch AI",
+          "b": "Không đánh cắp tác phẩm của người khác hoặc xóa nhãn/watermark AI khi chia sẻ ra ngoài."
         },
         {
-          "t": "Fair Play & Anti-Farming",
-          "b": "Automated bots, delete-and-republish fraud, or fake turn farming forfeit rewards and may suspend creator privileges."
+          "t": "Chơi công bằng & Chống gian lận",
+          "b": "Dùng bot, xóa đăng lại hoặc cày lượt ảo sẽ bị thu hồi thưởng và khóa quyền sáng tạo."
         }
       ],
-      "termsContact": "Support & legal contact: ",
+      "termsContact": "Hỗ trợ & pháp lý: ",
       "termsClauses": [
         {
-          "t": "1. Eligibility & Age Gate",
-          "b": "Users must be at least {{age}} years old (or local minimum: KR/US 14+, EU 16+). Mature (18+) stories require verified birthdate confirmation."
+          "t": "1. Điều kiện & Giới hạn độ tuổi",
+          "b": "Người dùng phải đủ {{age}} tuổi (quy định khu vực: KR/US 14+, EU 16+). Truyện 18+ yêu cầu xác minh ngày sinh."
         },
         {
-          "t": "2. AI-Generated Content Disclaimer",
-          "b": "All characters and dialogues are AI-generated fiction for entertainment only. They are not real humans and do not constitute medical, psychological, legal, or financial advice."
+          "t": "2. Miễn trừ trách nhiệm nội dung AI",
+          "b": "Mọi nhân vật và hội thoại đều là hư cấu do AI tạo ra cho mục đích giải trí, không phải lời khuyên y tế, tâm lý, pháp lý hay tài chính."
         },
         {
-          "t": "3. Zero AI Model Training Pledge",
-          "b": "We do not use your private chats or stories to train or fine-tune public AI models. External AI gateway requests enforce data_collection=deny routing."
+          "t": "3. Cam kết không dùng dữ liệu huấn luyện AI",
+          "b": "Chúng tôi không dùng cuộc trò chuyện hay truyện riêng tư để huấn luyện mô hình AI công khai và luôn bật data_collection=deny."
         },
         {
-          "t": "4. Creator-Friendly UGC Ownership",
-          "b": "You retain ownership of stories and characters you create. Excuse Podium receives only a non-exclusive, royalty-free license strictly necessary to host, display, and operate the service, and does not sell or sublicense your work for independent third-party exploitation."
+          "t": "4. Quyền sở hữu UGC thuộc về tác giả",
+          "b": "Bạn giữ quyền sở hữu truyện và nhân vật bạn tạo. Excuse Podium chỉ nhận giấy phép không độc quyền để hiển thị và vận hành dịch vụ."
         },
         {
-          "t": "5. Virtual Coins & Refund Policy",
-          "b": "Free or soonest-expiring promotional coins are deducted before purchased coins. Unused purchased coins may be refunded within 7 days of purchase (subject to App Store / Google Play rules where applicable)."
+          "t": "5. Xu ảo & Chính sách hoàn tiền",
+          "b": "Xu miễn phí hoặc sắp hết hạn luôn được trừ trước. Xu mua chưa sử dụng có thể yêu cầu hoàn tiền trong 7 ngày."
         },
         {
-          "t": "6. Notice-and-Takedown & Governing Law",
-          "b": "Safety reports are reviewed within {{hours}} hours. Governed by {{law}}. Where translations diverge, the Thai or English text prevails."
+          "t": "6. Xử lý báo cáo & Luật áp dụng",
+          "b": "Báo cáo an toàn được xử lý trong {{hours}} giờ. Áp dụng {{law}}. Nếu bản dịch khác biệt, bản tiếng Thái hoặc tiếng Anh có hiệu lực ưu tiên."
         }
       ]
     }

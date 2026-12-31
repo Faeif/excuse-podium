@@ -68,17 +68,17 @@ export function CommunityPledgeModal() {
             transition={{ duration: 0.2 }}
             role="dialog"
             aria-modal="true"
-            className="flex w-full max-w-md flex-col gap-5 rounded-card border-2 border-marquee/40 bg-ink-soft p-6 shadow-float"
+            className="flex w-full max-w-md flex-col gap-5 rounded-card border border-cream/15 bg-ink-soft p-6 shadow-float"
           >
             <div className="text-center">
-              <h2 className="font-display text-heading font-black text-cream italic">
+              <h2 className="font-display text-heading font-bold tracking-tight text-cream">
                 {t('growth.pledge.title')}
               </h2>
               <p className="mt-1 text-small text-cream-dim">{t('growth.pledge.subtitle')}</p>
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="rounded-xl border border-cream/15 bg-ink p-4">
+              <div className="rounded-md border border-cream/15 bg-ink p-4">
                 <h3 className="font-display text-small font-black text-marquee">
                   {t('growth.pledge.p1Title')}
                 </h3>
@@ -88,7 +88,7 @@ export function CommunityPledgeModal() {
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-cream/15 bg-ink p-4">
+              <div className="rounded-md border border-cream/15 bg-ink p-4">
                 <h3 className="font-display text-small font-black text-saved">
                   {t('growth.pledge.p2Title')}
                 </h3>
@@ -99,7 +99,7 @@ export function CommunityPledgeModal() {
               </div>
             </div>
 
-            <Button variant="primary" size="lg" disabled={submitting} onClick={() => void accept()}>
+            <Button variant="clean" size="lg" disabled={submitting} onClick={() => void accept()}>
               {t('growth.pledge.agree')}
             </Button>
           </motion.div>

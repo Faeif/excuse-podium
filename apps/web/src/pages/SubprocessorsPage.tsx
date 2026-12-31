@@ -22,7 +22,7 @@ export function SubprocessorsPage() {
             </Pill>
             <Pill tone="marquee">{LEGAL_CONFIG.docVersion}</Pill>
           </div>
-          <h1 className="font-display text-display font-black text-cream italic">
+          <h1 className="font-display text-display font-bold tracking-tight text-cream">
             {t('growth.legal.subTitle')}
           </h1>
           <p className="text-body text-cream-dim">{t('growth.legal.subDesc')}</p>

@@ -905,243 +905,277 @@
     "home": "홈으로"
   },
   "growth": {
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "months": [
+      "1월",
+      "2월",
+      "3월",
+      "4월",
+      "5월",
+      "6월",
+      "7월",
+      "8월",
+      "9월",
+      "10월",
+      "11월",
+      "12월"
+    ],
     "dob": {
-      "day": "Day",
-      "month": "Month",
-      "year": "Year",
-      "tooYoung": "Must be at least {{min}} years old",
-      "adultOk": "Age {{age}} · All categories unlocked (incl. 18+)",
-      "standardOk": "Age {{age}} · Standard stories (<18)",
-      "locked": "🔒 Locked after saving"
+      "day": "일",
+      "month": "월",
+      "year": "년",
+      "tooYoung": "만 {{min}}세 이상만 이용할 수 있습니다",
+      "adultOk": "만 {{age}}세 · 전체 카테고리 이용 가능 (18+ 포함)",
+      "standardOk": "만 {{age}}세 · 일반 스토리 모드 (<18)",
+      "locked": "생년월일은 나중에 변경할 수 없습니다"
     },
     "pledge": {
-      "title": "Welcome to Excuse Podium",
-      "subtitle": "Just two quick promises before we begin",
-      "p1Title": "1. Play & Create Responsibly",
-      "p1a": "Respect copyright and others’ personal information",
-      "p1b": "No bots, fake accounts, or quest-farming abuse",
-      "p2Title": "2. Keep It Safe for Everyone",
-      "p2a": "No harassment, hate speech, or unsafe content involving minors",
-      "p2b": "Report issues anytime — reviewed within 48 hours",
-      "agree": "I Agree — Let’s Play"
+      "title": "Excuse Podium에 오신 것을 환영합니다",
+      "subtitle": "시작하기 전 두 가지만 약속해 주세요",
+      "p1Title": "1. 책임감 있게 즐기고 창작하기",
+      "p1a": "타인의 저작권과 개인정보를 존중합니다",
+      "p1b": "봇, 가계정, 이벤트 보상 악용을 금지합니다",
+      "p2Title": "2. 모두가 안전한 공간 만들기",
+      "p2a": "괴롭힘, 혐오 표현, 미성년자 관련 부적절한 콘텐츠는 엄격히 금지됩니다",
+      "p2b": "문제가 있으면 언제든 신고하세요 (48시간 내 검토)",
+      "agree": "동의하고 시작하기"
     },
     "source": {
-      "title": "How did you hear about us?",
-      "subtitle": "One quick tap helps us grow (optional — you can skip).",
-      "bonus": "+{{coins}} Bonus Coins",
-      "coinsShort": "+{{coins}} Coins",
-      "thanks": "Thanks! +{{coins}} bonus coins added",
-      "skip": "Skip for now",
-      "saveNext": "Save & Claim Gift →",
+      "title": "Excuse Podium을 어디서 알게 되셨나요?",
+      "subtitle": "한 번의 탭으로 알려주세요 (선택 사항 · 건너뛰기 가능)",
+      "bonus": "+{{coins}} 보너스 코인",
+      "coinsShort": "+{{coins}} 코인",
+      "thanks": "감사합니다! +{{coins}} 보너스 코인이 지급되었습니다",
+      "skip": "건너뛰기",
+      "saveNext": "저장하고 선물 받기 →",
       "channels": {
         "tiktok": "TikTok",
         "instagram": "IG / Reels",
         "x": "X / Twitter",
         "youtube": "YouTube",
-        "friend": "Friend",
+        "friend": "친구 추천",
         "discord_line": "Discord / LINE",
-        "search": "Google Search",
-        "other": "Other"
+        "search": "Google 검색",
+        "other": "기타"
       }
     },
     "onb": {
-      "back": "Back",
-      "toggleSfx": "Toggle SFX",
-      "req": "Required",
-      "opt": "Optional",
-      "read": "Read ›",
-      "next": "Next →",
-      "skip": "Skip",
-      "s1Title": "Terms & Privacy Consent",
-      "s1Sub": "Clear, granular consent — optional marketing is never bundled.",
-      "s1Terms": "Terms of Service",
-      "s1Privacy": "Privacy Policy",
-      "s1Age": "I confirm I am {{min}}+ years old",
-      "s1Mkt": "Email news & seasonal quest promotions",
-      "s1Ana": "Allow analytics to improve the app (zero trackers if unchecked)",
-      "s1Cta": "Agree & Continue",
-      "s1Err": "Failed to save consent. Please retry.",
-      "s2Title": "Select Your Country",
-      "s2Sub": "Used for currency, regional age rules, and local story trends.",
-      "s2Search": "Search country...",
-      "s3Title": "Pick Your Story Vibe",
-      "s3Sub": "Choose genres and character types to personalize your feed.",
-      "s3Genres": "Favorite Genres (up to 5)",
-      "s3CharTypes": "Character Types (up to 4)",
-      "s3Count": "{{g}}/5 genres · {{c}}/4 types",
-      "s4NickLabel": "What should characters call you?",
-      "s4NickPh": "e.g. Mint",
-      "s4PronounLabel": "Default Pronoun",
-      "s4DobLabel": "Date of Birth",
-      "s4AgeErr": "Sorry, you must be at least {{min}} years old to continue.",
-      "s4SaveErr": "Failed to save profile.",
-      "s5Title": "Find a story and jump right in!",
-      "s5Step1": "Browse covers, art styles, and opening hooks",
-      "s5Step2": "Open a story to preview cast, roles, and Act 1",
-      "s5Step3": "Tap Play or Start Chat whenever you are ready!",
-      "s5PlayBtn": "Play",
-      "s7Title": "Welcome gift added to your wallet!",
-      "s7Sub": "Play up to 15 GPT turns or 6 Gemini AI Director turns for free right now.",
-      "s7Coins": "Coins",
-      "s7Streak": "Daily check-in streak",
-      "s7CtaHost": "Start chatting with {{name}} →",
-      "s7Browse": "Browse Explore instead",
+      "back": "뒤로",
+      "toggleSfx": "효과음 켜기/끄기",
+      "req": "필수",
+      "opt": "선택",
+      "read": "보기 ›",
+      "next": "다음 →",
+      "skip": "건너뛰기",
+      "s1Title": "이용약관 및 개인정보 동의",
+      "s1Sub": "필수 항목과 선택 마케팅 동의를 명확히 분리했습니다",
+      "s1TabTerms": "이용약관",
+      "s1TabPrivacy": "개인정보처리방침",
+      "s1FullDoc": "전문 보기 ↗",
+      "s1AcceptAll": "필수 약관 모두 동의하기",
+      "s1Terms": "이용약관",
+      "s1Privacy": "개인정보처리방침",
+      "s1Age": "만 {{min}}세 이상임을 확인합니다",
+      "s1Mkt": "이벤트 및 프로모션 이메일 수신",
+      "s1Ana": "앱 개선을 위한 분석 허용 (미체크 시 트래커 미로드)",
+      "s1Cta": "동의하고 계속하기",
+      "s1Err": "저장에 실패했습니다. 다시 시도해 주세요.",
+      "s2Title": "국가 / 지역 선택",
+      "s2Sub": "통화, 연령 기준 및 지역 인기 작품 추천에 사용됩니다",
+      "s2Search": "국가 검색...",
+      "s3Title": "취향에 맞는 분위기를 골라보세요",
+      "s3Sub": "선호 장르와 캐릭터 타입에 맞춰 첫 피드를 구성해 드립니다",
+      "s3HostReady": "대화 가능",
+      "s3Genres": "선호 장르 (최대 5개)",
+      "s3CharTypes": "선호 캐릭터 타입 (최대 4개)",
+      "s3Count": "{{g}}/5 장르 · {{c}}/4 타입",
+      "s4Typing": "입력 중…",
+      "s4Online": "온라인",
+      "s4NickLabel": "캐릭터가 어떻게 불러드릴까요?",
+      "s4NickPh": "예: 민트",
+      "s4RandomNick": "랜덤 닉네임",
+      "s4PronounLabel": "기본 호칭",
+      "s4DobLabel": "생년월일 (연령별 콘텐츠 설정용)",
+      "s4AgeErr": "죄송합니다. 만 {{min}}세 이상부터 이용 가능합니다.",
+      "s4SaveErr": "프로필 저장에 실패했습니다.",
+      "s4AdultReact": "모든 스토리 라인이 열렸어요.",
+      "s4YoungReact": "죄송해요, 만 {{min}}세 이상부터 입장할 수 있어요.",
+      "s5Title": "마음에 드는 이야기를 골라 바로 시작하세요",
+      "s5Step1": "표지, 아트 스타일, 첫 문장을 둘러보세요",
+      "s5Step2": "작품을 눌러 등장인물과 1막 프리뷰를 확인하세요",
+      "s5Step3": "마음에 들면 바로 플레이하거나 대화를 시작하세요!",
+      "s5PlayBtn": "플레이",
+      "s7Title": "웰컴 선물이 지갑에 들어왔습니다!",
+      "s7Returning": "준비 완료! 현재 보유 코인",
+      "s7Sub": "지금 바로 AI 디렉터 최대 15턴(GPT) 또는 6턴(Gemini)을 무료로 플레이할 수 있어요",
+      "s7Coins": "코인",
+      "s7Streak": "매일 출석하고 추가 코인 받기",
+      "s7CtaHost": "{{name}}와 대화 시작하기 →",
+      "s7Browse": "홈에서 직접 둘러보기",
       "styles": {
-        "manhwa": "Manhwa & Anime",
-        "romance": "Modern Romance",
-        "campus": "Cozy & Campus",
-        "dark": "Dark & Mystery"
+        "manhwa": "웹툰 & 애니",
+        "romance": "현대 로맨스",
+        "campus": "캠퍼스 & 힐링",
+        "dark": "다크 & 미스터리"
       },
       "genres": {
-        "fantasy": "Fantasy",
-        "ceo": "CEO / Contract",
-        "firstlove": "First Love",
-        "gothic": "Dark Romance",
-        "isekai": "Isekai / Villainess",
-        "comedy": "Comedy / Chaos",
-        "mystery": "Mystery / Survival",
-        "cyber": "Cyberpunk"
+        "fantasy": "판타지",
+        "ceo": "CEO / 계약결혼",
+        "firstlove": "첫사랑",
+        "gothic": "다크 로맨스",
+        "isekai": "이세계 / 악녀",
+        "comedy": "코미디",
+        "mystery": "추리 / 서바이벌",
+        "cyber": "사이버펑크"
       },
       "charTypes": {
-        "tsundere": "Tsundere",
-        "cold_ceo": "Cold & Stoic",
-        "teasing": "Teasing",
-        "warm": "Warm & Soft",
-        "rival": "Sharp Rival",
-        "loyal": "Protective"
+        "tsundere": "츤데레",
+        "cold_ceo": "차가운 완벽주의",
+        "teasing": "장난기 가득",
+        "warm": "다정한 힐러",
+        "rival": "치열한 라이벌",
+        "loyal": "든든한 수호자"
       },
       "pronouns": {
-        "she": "She / Her",
-        "he": "He / Him",
-        "they": "They / Them",
-        "you": "Neutral"
+        "she": "그녀",
+        "he": "그",
+        "they": "중립",
+        "you": "당신"
       },
       "hosts": {
         "manhwa": {
-          "name": "Astral Guide",
-          "line": "My, my... nice to meet you, {{nick}} ({{pro}}). I will be waiting at the Sky Gate."
+          "name": "성좌의 안내자",
+          "line": "어머… 반가워요, {{nick}}({{pro}}). 하늘문 앞에서 기다리고 있을게요."
         },
         "romance": {
-          "name": "The CEO",
-          "line": "The 90-day contract starts tonight, {{nick}} ({{pro}}). Just don't fall for me."
+          "name": "냉혈 CEO",
+          "line": "90일 계약은 오늘 밤부터야, {{nick}}({{pro}}). 나한테 반하지만 마."
         },
         "campus": {
-          "name": "Umbrella Partner",
-          "line": "Right on time with the rain, {{nick}} ({{pro}})... care to share this umbrella?"
+          "name": "우산 메이트",
+          "line": "딱 비가 오네, {{nick}}({{pro}})… 같이 우산 쓰고 갈래?"
         },
         "dark": {
-          "name": "Night Sovereign",
-          "line": "Your eyes give you away, {{nick}} ({{pro}}). Ready for the blood-moon waltz?"
+          "name": "밤의 군주",
+          "line": "그 눈빛은 숨길 수 없어, {{nick}}({{pro}}). 붉은 달의 무도회에 온 걸 환영해."
         }
       },
-      "defaultNick": "friend",
-      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"]
+      "defaultNick": "당신",
+      "randomNames": ["민트", "렌", "킨", "루나", "소라", "카이", "노아", "유키"],
+      "s4Heading": "캐릭터가 어떻게 불러드릴까요?",
+      "s5DobHeading": "생년월일을 알려주세요",
+      "s5DobSub": "연령에 맞는 콘텐츠 설정에만 사용되며 공개되지 않습니다.",
+      "s8WelcomePre": "환영합니다",
+      "s8GiftClaimed": "웰컴 선물 {{coins}} 코인이 지갑에 들어왔어요",
+      "s8Benefit1Title": "최대 15턴까지 바로 무료 플레이",
+      "s8Benefit1Sub": "첫 번째 이야기에 푹 빠져들기에 충분해요",
+      "s8Benefit2Title": "매일 출석하고 보너스 코인 받기",
+      "s8Benefit2Sub": "연속 로그인할수록 더 많은 코인을 받을 수 있어요",
+      "s8StartCta": "대화 시작하기"
     },
     "events": {
-      "loading": "Loading quests…",
-      "empty": "No active creator quests right now",
-      "createCta": "Create a Story",
-      "badge": "Creator Quest",
-      "t1Kicker": "Tier 1 · Quality",
-      "t1Title": "Creator Debut Badge & Frame",
-      "t1Desc": "Event Graph ≥ {{nodes}} nodes · Cast ≥ {{cast}} · Endings ≥ {{endings}} · Tag {{tag}}",
-      "t2Kicker": "Tier 2 · Real Players",
-      "t2Title": "+{{coins}} Coins/story (up to {{max}})",
-      "t2Desc": "≥ {{turns}} turns & ≥ {{players}} engaged sessions (≥{{minPer}} turns each) · {{mult}}× continuity bonus",
-      "t3Kicker": "Tier 3 · Batch Cap",
-      "t3Title": "Up to {{max}} stories · Creator Trio Frame",
-      "t3Desc": "Server-verified anti-abuse: delete-and-republish recycling is blocked automatically.",
-      "joinHeading": "Submit Story & Track Live Progress",
-      "slugPh": "Published story slug",
-      "joinBtn": "Join Quest",
-      "signInJoin": "Sign In to Join",
-      "newStory": "+ New Story",
-      "errMax": "Max {{max}} entries reached",
-      "errGeneric": "Could not join — please check the story slug",
-      "joinedOk": "✓ Joined quest & unlocked Creator Debut badge!",
-      "turnsWord": "turns",
-      "playersWord": "engaged plays"
+      "loading": "이벤트 불러오는 중…",
+      "empty": "현재 진행 중인 크리에이터 이벤트가 없습니다",
+      "createCta": "작품 만들기",
+      "badge": "크리에이터 퀘스트",
+      "t1Kicker": "1단계 · 퀄리티",
+      "t1Title": "Creator Debut 배지 & 프레임",
+      "t1Desc": "이벤트 그래프 ≥ {{nodes}}노드 · 등장인물 ≥ {{cast}} · 엔딩 ≥ {{endings}} · 태그 {{tag}}",
+      "t2Kicker": "2단계 · 실제 플레이",
+      "t2Title": "+{{coins}}코인/작품 (최대 {{max}})",
+      "t2Desc": "≥ {{turns}}턴 & ≥ {{players}}회 진성 플레이 (회당 ≥{{minPer}}턴) · 연속 보너스 {{mult}}×",
+      "t3Kicker": "3단계 · 최대 참여",
+      "t3Title": "최대 {{max}}작품 · Creator Trio 프레임",
+      "t3Desc": "삭제 후 재게시 악용은 서버에서 자동으로 차단됩니다.",
+      "joinHeading": "작품 제출 & 실시간 진행 현황",
+      "slugPh": "공개된 작품 슬러그(slug)",
+      "joinBtn": "퀘스트 참가",
+      "signInJoin": "로그인 후 참가",
+      "newStory": "+ 새 작품 만들기",
+      "errMax": "최대 {{max}}작품까지 참여할 수 있습니다",
+      "errGeneric": "참여할 수 없습니다. 작품 슬러그를 확인해 주세요.",
+      "joinedOk": "✓ 참가 완료! Creator Debut 배지가 잠금 해제되었습니다",
+      "turnsWord": "턴",
+      "playersWord": "진성 플레이"
     },
     "legal": {
-      "controller": "Data Controller: {{entity}} · Effective {{date}}",
-      "retentionHeading": "Retention Schedule & Deletion Exceptions",
-      "colCategory": "Data Category",
-      "colPeriod": "Period",
-      "colBasis": "Legal Basis",
+      "controller": "개인정보처리자: {{entity}} · 시행일 {{date}}",
+      "retentionHeading": "데이터 보관 기간 및 예외 사항",
+      "colCategory": "데이터 항목",
+      "colPeriod": "보관 기간",
+      "colBasis": "법적 근거",
       "retention": {
-        "accountProfile": "Account profile & stories",
-        "accessLogs": "Security & access logs",
-        "consentRecords": "Consent audit trail",
-        "complaintsReports": "Safety reports & disputes",
-        "billingTax": "Billing & tax records",
-        "antiFarmHash": "One-way HMAC email hash (anti-fraud)"
+        "accountProfile": "계정 프로필 및 스토리",
+        "accessLogs": "보안 및 접속 로그",
+        "consentRecords": "동의 이력 (감사 기록)",
+        "complaintsReports": "신고 및 분쟁 처리 기록",
+        "billingTax": "결제 및 세무 기록",
+        "antiFarmHash": "단방향 HMAC 이메일 해시 (부정 방지)"
       },
-      "cookiesTitle": "Cookies & Analytics Gate (Zero Pre-Consent Trackers)",
-      "cookiesBody": "We never load third-party ad or analytics trackers prior to explicit opt-in consent. You may withdraw consent or delete your account anytime in Settings.",
-      "dpoLabel": "Data Protection Officer (DPO): ",
-      "viewSub": "View Subprocessors →",
-      "backPrivacy": "← Back to Privacy Policy",
-      "backTerms": "← Back to Terms of Service",
-      "updated": "Updated {{date}}",
-      "subTitle": "External Subprocessors",
-      "subDesc": "Infrastructure providers that process strictly necessary data to operate Excuse Podium. We do not train public AI models on your chats or stories.",
-      "subProvider": "Provider",
-      "subRegion": "Region",
-      "subData": "Data Processed",
-      "subPurpose": "Purpose",
-      "subNoTrain": "No AI Training",
-      "guideBadge": "Community Guidelines",
-      "guideTitle": "Community Guidelines & Safety",
-      "guideSub": "Effective with Terms {{ver}} · Reports reviewed within {{hours}} hours",
-      "guideReport": "Report abuse / takedown notice: ",
+      "cookiesTitle": "쿠키 및 분석 제어 (사전 트래커 제로)",
+      "cookiesBody": "명시적 동의 전에는 외부 광고·분석 트래커를 로드하지 않습니다. 설정에서 언제든 동의를 철회하거나 계정을 삭제할 수 있습니다.",
+      "dpoLabel": "개인정보보호책임자(DPO): ",
+      "viewSub": "외부 처리 위탁사 보기 →",
+      "backPrivacy": "← 개인정보처리방침으로 돌아가기",
+      "backTerms": "← 이용약관으로 돌아가기",
+      "updated": "업데이트 {{date}}",
+      "subTitle": "외부 데이터 처리 수탁사 (Subprocessors)",
+      "subDesc": "Excuse Podium 운영에 필수적인 데이터만 처리하는 인프라 파트너 목록입니다. 이용자의 대화나 스토리를 공개 AI 모델 학습에 사용하지 않습니다.",
+      "subProvider": "제공사",
+      "subRegion": "리전",
+      "subData": "처리 데이터",
+      "subPurpose": "목적",
+      "subNoTrain": "AI 학습 금지",
+      "guideBadge": "커뮤니티 가이드라인",
+      "guideTitle": "커뮤니티 가이드라인 & 안전 수칙",
+      "guideSub": "이용약관 {{ver}} 적용 · 신고는 {{hours}}시간 내 검토됩니다",
+      "guideReport": "신고 / 권리 침해 문의: ",
       "guideRules": [
         {
-          "t": "Respect & Real-World Safety",
-          "b": "No harassment, hate speech, threats, doxxing, or non-consensual impersonation of real individuals."
+          "t": "존중과 현실 안전",
+          "b": "실존 인물에 대한 괴롭힘, 혐오, 협박, 신상 노출, 무단 사칭을 금지합니다."
         },
         {
-          "t": "Zero Tolerance for Child Harm",
-          "b": "Any sexualized or exploitative content involving minors is strictly prohibited and triggers immediate permanent suspension."
+          "t": "미성년자 보호 (무관용 원칙)",
+          "b": "미성년자와 관련된 성적·착취적 콘텐츠는 절대 금지되며 즉시 영구 정지됩니다."
         },
         {
-          "t": "Accurate Age Labeling (18+)",
-          "b": "Mature themes must carry accurate rating metadata and respect regional restrictions."
+          "t": "정확한 18+ 등급 표시",
+          "b": "성인 또는 다크 테마 콘텐츠는 적절한 연령 등급을 표기하고 지역 규정을 준수해야 합니다."
         },
         {
-          "t": "Copyright & AI Transparency",
-          "b": "Do not steal others’ IP or strip AI-generated labels/watermarks when sharing content externally."
+          "t": "저작권 및 AI 투명성",
+          "b": "타인의 저작물을 도용하거나 외부 공유 시 AI 생성 표시·워터마크를 제거하지 마세요."
         },
         {
-          "t": "Fair Play & Anti-Farming",
-          "b": "Automated bots, delete-and-republish fraud, or fake turn farming forfeit rewards and may suspend creator privileges."
+          "t": "공정 플레이 및 악용 금지",
+          "b": "봇 사용, 삭제 후 재업로드, 턴 수 조작 적발 시 보상이 회수됩니다."
         }
       ],
-      "termsContact": "Support & legal contact: ",
+      "termsContact": "고객지원 및 법무 문의: ",
       "termsClauses": [
         {
-          "t": "1. Eligibility & Age Gate",
-          "b": "Users must be at least {{age}} years old (or local minimum: KR/US 14+, EU 16+). Mature (18+) stories require verified birthdate confirmation."
+          "t": "1. 이용 자격 및 연령 확인",
+          "b": "만 {{age}}세 이상부터 이용 가능합니다 (지역 기준: KR/US 14+, EU 16+). 18+ 작품은 생년월일 확인이 필요합니다."
         },
         {
-          "t": "2. AI-Generated Content Disclaimer",
-          "b": "All characters and dialogues are AI-generated fiction for entertainment only. They are not real humans and do not constitute medical, psychological, legal, or financial advice."
+          "t": "2. AI 생성 콘텐츠 고지",
+          "b": "모든 캐릭터와 대화는 오락용 AI 픽션이며 의학·심리·법률·금융 조언이 아닙니다."
         },
         {
-          "t": "3. Zero AI Model Training Pledge",
-          "b": "We do not use your private chats or stories to train or fine-tune public AI models. External AI gateway requests enforce data_collection=deny routing."
+          "t": "3. AI 모델 학습 미사용 약속",
+          "b": "비공개 대화나 스토리를 공개 AI 학습에 사용하지 않으며 외부 AI 게이트웨이에 data_collection=deny를 적용합니다."
         },
         {
-          "t": "4. Creator-Friendly UGC Ownership",
-          "b": "You retain ownership of stories and characters you create. Excuse Podium receives only a non-exclusive, royalty-free license strictly necessary to host, display, and operate the service, and does not sell or sublicense your work for independent third-party exploitation."
+          "t": "4. 크리에이터 친화적 UGC 소유권",
+          "b": "창작한 스토리와 캐릭터의 권리는 크리에이터에게 있으며, Excuse Podium은 서비스 운영에 필요한 비독점적 권한만 보유합니다."
         },
         {
-          "t": "5. Virtual Coins & Refund Policy",
-          "b": "Free or soonest-expiring promotional coins are deducted before purchased coins. Unused purchased coins may be refunded within 7 days of purchase (subject to App Store / Google Play rules where applicable)."
+          "t": "5. 가상 코인 및 환불 정책",
+          "b": "무료 또는 만료가 임박한 코인이 먼저 차감됩니다. 미사용 유료 코인은 구매 후 7일 내 환불 요청 가능합니다 (스토어 정책 준수)."
         },
         {
-          "t": "6. Notice-and-Takedown & Governing Law",
-          "b": "Safety reports are reviewed within {{hours}} hours. Governed by {{law}}. Where translations diverge, the Thai or English text prevails."
+          "t": "6. 신고 처리 및 준거법",
+          "b": "안전 신고는 {{hours}}시간 내 검토됩니다. 준거법은 {{law}}이며 번역본 간 차이가 있을 경우 태국어 또는 영어 원문이 우선합니다."
         }
       ]
     }

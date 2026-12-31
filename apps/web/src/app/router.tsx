@@ -1,6 +1,5 @@
 import { Suspense, useEffect } from 'react'
 import { Redirect, Route, Router, Switch, useLocation } from 'wouter'
-import { HomePage } from '../features/entry/HomePage.tsx'
 import { captureFirstTouchAttribution } from '../lib/analytics.ts'
 import { AppShell } from '../ui/AppShell.tsx'
 import { BrandLogo } from '../ui/BrandLogo.tsx'
@@ -118,7 +117,9 @@ export function AppRouter() {
         <Suspense fallback={<PageOnItsWay />}>
           <Switch>
             <Route path="/" component={EpisodesPage} />
-            <Route path="/party" component={HomePage} />
+            <Route path="/party">
+              <Redirect to="/?genre=friends" replace />
+            </Route>
             {StagePreview && <Route path="/preview" component={StagePreview} />}
             <Route path="/login" component={LoginPage} />
             <Route path="/onboarding" component={OnboardingPage} />

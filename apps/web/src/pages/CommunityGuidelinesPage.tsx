@@ -21,7 +21,7 @@ export function CommunityGuidelinesPage() {
             {t('growth.legal.backTerms')}
           </Link>
           <Pill tone="marquee">{t('growth.legal.guideBadge')}</Pill>
-          <h1 className="font-display text-display font-black text-cream italic">
+          <h1 className="font-display text-display font-bold tracking-tight text-cream">
             {t('growth.legal.guideTitle')}
           </h1>
           <p className="text-body text-cream-dim">

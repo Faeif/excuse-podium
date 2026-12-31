@@ -24,24 +24,47 @@ interface WheelColProps {
   onTick?: () => void
 }
 
+const ITEM_H = 44
+
+/**
+ * Frameless Apple / XChat / Ladder style drum wheel:
+ * Floats cleanly on the obsidian canvas with a single shared translucent highlight rail
+ * across all three columns (no nested yellow borders or native white selects).
+ */
 function WheelColumn({ values, selected, label, ariaLabel, onSelect, onTick }: WheelColProps) {
   const ref = useRef<HTMLFieldSetElement>(null)
-  const itemH = 38
   const lastIdxRef = useRef(-1)
+  const scrollingRef = useRef(false)
 
   useEffect(() => {
     const idx = values.indexOf(selected)
     if (idx < 0 || !ref.current) return
-    const targetTop = idx * itemH
-    if (Math.abs(ref.current.scrollTop - targetTop) > 4) {
+    const targetTop = idx * ITEM_H
+    if (!scrollingRef.current && Math.abs(ref.current.scrollTop - targetTop) > 4) {
       ref.current.scrollTo({ top: targetTop, behavior: 'auto' })
     }
     lastIdxRef.current = idx
   }, [selected, values])
 
+  const selectIndex = (idx: number, smooth: boolean) => {
+    const clamped = Math.max(0, Math.min(values.length - 1, idx))
+    const val = values[clamped]
+    if (val === undefined) return
+    if (ref.current) {
+      ref.current.scrollTo({ top: clamped * ITEM_H, behavior: smooth ? 'smooth' : 'auto' })
+    }
+    if (clamped !== lastIdxRef.current) {
+      lastIdxRef.current = clamped
+      onSelect(val)
+      onTick?.()
+      navigator.vibrate?.(6)
+    }
+  }
+
   const handleScroll = () => {
     if (!ref.current) return
-    const idx = Math.max(0, Math.min(values.length - 1, Math.round(ref.current.scrollTop / itemH)))
+    scrollingRef.current = true
+    const idx = Math.max(0, Math.min(values.length - 1, Math.round(ref.current.scrollTop / ITEM_H)))
     if (idx !== lastIdxRef.current) {
       lastIdxRef.current = idx
       const val = values[idx]
@@ -51,47 +74,51 @@ function WheelColumn({ values, selected, label, ariaLabel, onSelect, onTick }: W
         navigator.vibrate?.(6)
       }
     }
+    window.setTimeout(() => {
+      scrollingRef.current = false
+    }, 120)
   }
 
   return (
-    <div className="relative h-28 flex-1 overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-1 top-1/2 z-10 h-10 -translate-y-1/2 rounded-lg border border-marquee/50 bg-marquee/8"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-9 bg-gradient-to-b from-ink-soft to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-9 bg-gradient-to-t from-ink-soft to-transparent"
-      />
-      <fieldset
-        ref={ref}
-        aria-label={ariaLabel}
-        onScroll={handleScroll}
-        style={{ paddingBlock: 38 }}
-        className="h-full snap-y snap-mandatory overflow-y-auto border-0 px-0 [scrollbar-width:none]"
-      >
-        {values.map((v) => {
-          const active = v === selected
-          return (
-            <button
-              key={v}
-              type="button"
-              onClick={() => onSelect(v)}
-              style={{ height: itemH }}
-              className={`flex w-full snap-center cursor-pointer items-center justify-center font-mono text-small transition-all ${
-                active ? 'scale-105 font-black text-cream' : 'text-cream-dim/45'
-              }`}
-            >
-              {label(v)}
-            </button>
-          )
-        })}
-      </fieldset>
-    </div>
+    <fieldset
+      ref={ref}
+      aria-label={ariaLabel}
+      onScroll={handleScroll}
+      onKeyDown={(e) => {
+        const cur = values.indexOf(selected)
+        if (e.key === 'ArrowDown') {
+          e.preventDefault()
+          selectIndex(cur + 1, true)
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault()
+          selectIndex(cur - 1, true)
+        }
+      }}
+      style={{ paddingBlock: ITEM_H * 2 }}
+      className="relative z-10 h-[220px] flex-1 snap-y snap-mandatory overflow-y-auto border-0 px-0 select-none [scrollbar-width:none]"
+    >
+      {values.map((v, idx) => {
+        const active = v === selected
+        const dist = Math.abs(idx - values.indexOf(selected))
+        return (
+          <button
+            key={v}
+            type="button"
+            onClick={() => selectIndex(idx, true)}
+            style={{ height: ITEM_H }}
+            className={`flex w-full snap-center cursor-pointer items-center justify-center font-sans text-lead tabular-nums transition-all duration-150 ${
+              active
+                ? 'font-semibold text-cream'
+                : dist === 1
+                  ? 'font-normal text-cream/45 hover:text-cream/75'
+                  : 'font-normal text-cream/20 hover:text-cream/45'
+            }`}
+          >
+            {label(v)}
+          </button>
+        )
+      })}
+    </fieldset>
   )
 }
 
@@ -141,56 +168,37 @@ export function DobPicker({
   const yearLabel = (y: number) => (isTh ? `${y} (${y + 543})` : String(y))
 
   return (
-    <div className="flex flex-col gap-2.5">
-      <div className="hidden grid-cols-3 gap-2 sm:grid">
-        <select
-          aria-label={t('growth.dob.day')}
-          value={day}
-          onChange={(e) => {
-            emit(year, month, Number(e.target.value))
-            onTick?.()
-          }}
-          className="min-h-11 rounded-xl border border-cream/20 bg-ink-soft px-3 font-mono text-small text-cream focus-visible:border-marquee focus-visible:outline-none"
+    <div className="flex flex-col gap-6 font-sans">
+      {/* Large calm selected date readout (XChat style) */}
+      <div className="flex flex-col items-center gap-1.5 text-center">
+        <p className="text-title font-medium tracking-tight text-cream tabular-nums">
+          {String(day).padStart(2, '0')} {monthLabel(month)} {yearLabel(year)}
+        </p>
+        <p
+          className={`text-caption font-medium ${
+            tooYoung ? 'text-onair' : isAdult ? 'text-saved/90' : 'text-marquee/90'
+          }`}
         >
-          {days.map((d) => (
-            <option key={d} value={d}>
-              {String(d).padStart(2, '0')}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label={t('growth.dob.month')}
-          value={month}
-          onChange={(e) => {
-            emit(year, Number(e.target.value), day)
-            onTick?.()
-          }}
-          className="min-h-11 rounded-xl border border-cream/20 bg-ink-soft px-3 font-display text-small text-cream focus-visible:border-marquee focus-visible:outline-none"
-        >
-          {months.map((m) => (
-            <option key={m} value={m}>
-              {monthLabel(m)}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label={t('growth.dob.year')}
-          value={year}
-          onChange={(e) => {
-            emit(Number(e.target.value), month, day)
-            onTick?.()
-          }}
-          className="min-h-11 rounded-xl border border-cream/20 bg-ink-soft px-3 font-mono text-small text-cream focus-visible:border-marquee focus-visible:outline-none"
-        >
-          {years.map((y) => (
-            <option key={y} value={y}>
-              {yearLabel(y)}
-            </option>
-          ))}
-        </select>
+          {tooYoung
+            ? t('growth.dob.tooYoung', { min: minAge })
+            : t(isAdult ? 'growth.dob.adultOk' : 'growth.dob.standardOk', { age })}
+        </p>
       </div>
 
-      <div className="flex gap-1 rounded-2xl border border-cream/15 bg-ink-soft px-2 py-1 sm:hidden">
+      {/* Frameless 3-column drum wheel with one shared subtle highlight bar */}
+      <div className="relative mx-auto flex w-full max-w-sm items-center overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1/2 z-0 h-[44px] -translate-y-1/2 rounded-md bg-cream/[0.08]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-16 bg-gradient-to-b from-ink via-ink/80 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-ink via-ink/80 to-transparent"
+        />
         <WheelColumn
           values={days}
           selected={day}
@@ -217,18 +225,7 @@ export function DobPicker({
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-caption">
-        <span
-          className={`font-display font-bold ${
-            tooYoung ? 'text-onair' : isAdult ? 'text-saved' : 'text-marquee'
-          }`}
-        >
-          {tooYoung
-            ? t('growth.dob.tooYoung', { min: minAge })
-            : t(isAdult ? 'growth.dob.adultOk' : 'growth.dob.standardOk', { age })}
-        </span>
-        <span className="text-micro text-cream-dim">{t('growth.dob.locked')}</span>
-      </div>
+      <p className="text-center text-caption text-cream/45">* {t('growth.dob.locked')}</p>
     </div>
   )
 }

@@ -254,4 +254,5 @@ export interface OnboardingStateResponse {
   sourceChannel: SourceChannel | null
   sourceRewardClaimed: boolean
   completed: boolean
+  walletBalance?: number
 }

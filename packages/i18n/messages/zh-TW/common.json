@@ -905,243 +905,277 @@
     "home": "回到首頁"
   },
   "growth": {
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "months": [
+      "1月",
+      "2月",
+      "3月",
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月",
+      "10月",
+      "11月",
+      "12月"
+    ],
     "dob": {
-      "day": "Day",
-      "month": "Month",
-      "year": "Year",
-      "tooYoung": "Must be at least {{min}} years old",
-      "adultOk": "Age {{age}} · All categories unlocked (incl. 18+)",
-      "standardOk": "Age {{age}} · Standard stories (<18)",
-      "locked": "🔒 Locked after saving"
+      "day": "日",
+      "month": "月",
+      "year": "年",
+      "tooYoung": "需年滿 {{min}} 歲方可使用",
+      "adultOk": "{{age}} 歲 · 已解鎖所有分類（含 18+）",
+      "standardOk": "{{age}} 歲 · 一般故事模式（<18）",
+      "locked": "出生日期儲存後無法更改"
     },
     "pledge": {
-      "title": "Welcome to Excuse Podium",
-      "subtitle": "Just two quick promises before we begin",
-      "p1Title": "1. Play & Create Responsibly",
-      "p1a": "Respect copyright and others’ personal information",
-      "p1b": "No bots, fake accounts, or quest-farming abuse",
-      "p2Title": "2. Keep It Safe for Everyone",
-      "p2a": "No harassment, hate speech, or unsafe content involving minors",
-      "p2b": "Report issues anytime — reviewed within 48 hours",
-      "agree": "I Agree — Let’s Play"
+      "title": "歡迎來到 Excuse Podium",
+      "subtitle": "開始前，請先答應我們兩個小約定",
+      "p1Title": "1. 負責任地遊玩與創作",
+      "p1a": "尊重他人著作權與個人隱私",
+      "p1b": "禁止使用機器人、假帳號或刷取活動獎勵",
+      "p2Title": "2. 共同維護安全友善的空間",
+      "p2a": "嚴禁騷擾、仇恨言論或任何涉及未成年人的不當內容",
+      "p2b": "遇到問題隨時檢舉，團隊將於 48 小時內審核",
+      "agree": "我同意，開始遊玩"
     },
     "source": {
-      "title": "How did you hear about us?",
-      "subtitle": "One quick tap helps us grow (optional — you can skip).",
-      "bonus": "+{{coins}} Bonus Coins",
-      "coinsShort": "+{{coins}} Coins",
-      "thanks": "Thanks! +{{coins}} bonus coins added",
-      "skip": "Skip for now",
-      "saveNext": "Save & Claim Gift →",
+      "title": "你是從哪裡知道 Excuse Podium 的？",
+      "subtitle": "點一下就能幫助我們成長（選填，可略過）",
+      "bonus": "+{{coins}} 獎勵金幣",
+      "coinsShort": "+{{coins}} 金幣",
+      "thanks": "感謝回饋！已發放 +{{coins}} 獎勵金幣",
+      "skip": "略過此步驟",
+      "saveNext": "儲存並領取禮物 →",
       "channels": {
         "tiktok": "TikTok",
         "instagram": "IG / Reels",
         "x": "X / Twitter",
         "youtube": "YouTube",
-        "friend": "Friend",
+        "friend": "朋友推薦",
         "discord_line": "Discord / LINE",
-        "search": "Google Search",
-        "other": "Other"
+        "search": "Google 搜尋",
+        "other": "其他"
       }
     },
     "onb": {
-      "back": "Back",
-      "toggleSfx": "Toggle SFX",
-      "req": "Required",
-      "opt": "Optional",
-      "read": "Read ›",
-      "next": "Next →",
-      "skip": "Skip",
-      "s1Title": "Terms & Privacy Consent",
-      "s1Sub": "Clear, granular consent — optional marketing is never bundled.",
-      "s1Terms": "Terms of Service",
-      "s1Privacy": "Privacy Policy",
-      "s1Age": "I confirm I am {{min}}+ years old",
-      "s1Mkt": "Email news & seasonal quest promotions",
-      "s1Ana": "Allow analytics to improve the app (zero trackers if unchecked)",
-      "s1Cta": "Agree & Continue",
-      "s1Err": "Failed to save consent. Please retry.",
-      "s2Title": "Select Your Country",
-      "s2Sub": "Used for currency, regional age rules, and local story trends.",
-      "s2Search": "Search country...",
-      "s3Title": "Pick Your Story Vibe",
-      "s3Sub": "Choose genres and character types to personalize your feed.",
-      "s3Genres": "Favorite Genres (up to 5)",
-      "s3CharTypes": "Character Types (up to 4)",
-      "s3Count": "{{g}}/5 genres · {{c}}/4 types",
-      "s4NickLabel": "What should characters call you?",
-      "s4NickPh": "e.g. Mint",
-      "s4PronounLabel": "Default Pronoun",
-      "s4DobLabel": "Date of Birth",
-      "s4AgeErr": "Sorry, you must be at least {{min}} years old to continue.",
-      "s4SaveErr": "Failed to save profile.",
-      "s5Title": "Find a story and jump right in!",
-      "s5Step1": "Browse covers, art styles, and opening hooks",
-      "s5Step2": "Open a story to preview cast, roles, and Act 1",
-      "s5Step3": "Tap Play or Start Chat whenever you are ready!",
-      "s5PlayBtn": "Play",
-      "s7Title": "Welcome gift added to your wallet!",
-      "s7Sub": "Play up to 15 GPT turns or 6 Gemini AI Director turns for free right now.",
-      "s7Coins": "Coins",
-      "s7Streak": "Daily check-in streak",
-      "s7CtaHost": "Start chatting with {{name}} →",
-      "s7Browse": "Browse Explore instead",
+      "back": "返回",
+      "toggleSfx": "切換音效",
+      "req": "必填",
+      "opt": "選填",
+      "read": "閱讀 ›",
+      "next": "下一步 →",
+      "skip": "略過",
+      "s1Title": "服務條款與隱私權同意",
+      "s1Sub": "條款清楚分項，絕不將行銷同意與必要條款綁定",
+      "s1TabTerms": "服務條款",
+      "s1TabPrivacy": "隱私權政策",
+      "s1FullDoc": "開啟完整文件 ↗",
+      "s1AcceptAll": "同意所有必要條款",
+      "s1Terms": "服務條款",
+      "s1Privacy": "隱私權政策",
+      "s1Age": "我確認我已年滿 {{min}} 歲",
+      "s1Mkt": "接收最新消息與活動優惠 Email",
+      "s1Ana": "允許使用分析以改善體驗（未勾選絕不載入追蹤器）",
+      "s1Cta": "同意並繼續",
+      "s1Err": "儲存失敗，請重試。",
+      "s2Title": "選擇你的國家 / 地區",
+      "s2Sub": "用於設定幣別、年齡門檻與在地熱門故事推薦",
+      "s2Search": "搜尋國家...",
+      "s3Title": "挑選你喜歡的故事氛圍",
+      "s3Sub": "選擇題材與角色個性，立即為你打造專屬首頁",
+      "s3HostReady": "準備就緒",
+      "s3Genres": "喜愛題材（最多 5 項）",
+      "s3CharTypes": "喜愛角色類型（最多 4 項）",
+      "s3Count": "{{g}}/5 題材 · {{c}}/4 角色",
+      "s4Typing": "輸入中…",
+      "s4Online": "線上",
+      "s4NickLabel": "希望角色怎麼稱呼你？",
+      "s4NickPh": "例如：小薄荷",
+      "s4RandomNick": "隨機暱稱",
+      "s4PronounLabel": "預設稱呼代詞",
+      "s4DobLabel": "出生日期（用於依年齡調整內容）",
+      "s4AgeErr": "抱歉，本服務僅提供年滿 {{min}} 歲的使用者。",
+      "s4SaveErr": "個人資料儲存失敗，請重試。",
+      "s4AdultReact": "所有劇情線都已為你解鎖囉。",
+      "s4YoungReact": "抱歉，需要年滿 {{min}} 歲才能進入這扇門喔。",
+      "s5Title": "挑一部喜歡的作品，馬上開始！",
+      "s5Step1": "瀏覽封面、畫風與開場亮點",
+      "s5Step2": "點進故事預覽角色卡、定位與第一幕",
+      "s5Step3": "喜歡就直接開玩或找角色開聊！",
+      "s5PlayBtn": "開始玩",
+      "s7Title": "歡迎禮物已送進你的錢包！",
+      "s7Returning": "準備好了！你目前的錢包餘額",
+      "s7Sub": "立即免費體驗最多 15 回合（GPT）或 6 回合（Gemini）AI 導演長篇劇情",
+      "s7Coins": "金幣",
+      "s7Streak": "每日簽到領更多",
+      "s7CtaHost": "立即和{{name}}開聊 →",
+      "s7Browse": "先去探索首頁逛逛",
       "styles": {
-        "manhwa": "Manhwa & Anime",
-        "romance": "Modern Romance",
-        "campus": "Cozy & Campus",
-        "dark": "Dark & Mystery"
+        "manhwa": "韓漫 & 動漫",
+        "romance": "都會戀愛",
+        "campus": "校園 & 治癒",
+        "dark": "暗黑 & 懸疑"
       },
       "genres": {
-        "fantasy": "Fantasy",
-        "ceo": "CEO / Contract",
-        "firstlove": "First Love",
-        "gothic": "Dark Romance",
-        "isekai": "Isekai / Villainess",
-        "comedy": "Comedy / Chaos",
-        "mystery": "Mystery / Survival",
-        "cyber": "Cyberpunk"
+        "fantasy": "奇幻",
+        "ceo": "總裁 / 契約婚姻",
+        "firstlove": "初戀",
+        "gothic": "暗黑羅曼史",
+        "isekai": "異世界 / 惡役千金",
+        "comedy": "搞笑日常",
+        "mystery": "推理 / 生存",
+        "cyber": "賽博龐克"
       },
       "charTypes": {
-        "tsundere": "Tsundere",
-        "cold_ceo": "Cold & Stoic",
-        "teasing": "Teasing",
-        "warm": "Warm & Soft",
-        "rival": "Sharp Rival",
-        "loyal": "Protective"
+        "tsundere": "傲嬌",
+        "cold_ceo": "高冷克制",
+        "teasing": "壞心撩人",
+        "warm": "溫柔暖心",
+        "rival": "宿敵交鋒",
+        "loyal": "忠犬守護"
       },
       "pronouns": {
-        "she": "She / Her",
-        "he": "He / Him",
-        "they": "They / Them",
-        "you": "Neutral"
+        "she": "她",
+        "he": "他",
+        "they": "中性",
+        "you": "你"
       },
       "hosts": {
         "manhwa": {
-          "name": "Astral Guide",
-          "line": "My, my... nice to meet you, {{nick}} ({{pro}}). I will be waiting at the Sky Gate."
+          "name": "星界引路人",
+          "line": "哎呀…很高興認識你，{{nick}}（{{pro}}）。我會在天門前等你喔。"
         },
         "romance": {
-          "name": "The CEO",
-          "line": "The 90-day contract starts tonight, {{nick}} ({{pro}}). Just don't fall for me."
+          "name": "冷面總裁",
+          "line": "90 天契約從今晚開始，{{nick}}（{{pro}}）。別愛上我就好。"
         },
         "campus": {
-          "name": "Umbrella Partner",
-          "line": "Right on time with the rain, {{nick}} ({{pro}})... care to share this umbrella?"
+          "name": "共傘夥伴",
+          "line": "剛好下雨了呢，{{nick}}（{{pro}}）…要一起撐這把傘嗎？"
         },
         "dark": {
-          "name": "Night Sovereign",
-          "line": "Your eyes give you away, {{nick}} ({{pro}}). Ready for the blood-moon waltz?"
+          "name": "夜之君主",
+          "line": "你的眼神藏不住秘密，{{nick}}（{{pro}}）。準備好迎接血月圓舞曲了嗎？"
         }
       },
-      "defaultNick": "friend",
-      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"]
+      "defaultNick": "朋友",
+      "randomNames": ["薄荷", "蓮", "凜", "露娜", "空", "凱", "諾亞", "雪"],
+      "s4Heading": "希望角色怎麼稱呼你？",
+      "s5DobHeading": "你的出生日期是？",
+      "s5DobSub": "僅用於依年齡調整故事分級，不會對外公開。",
+      "s8WelcomePre": "歡迎來到",
+      "s8GiftClaimed": "歡迎禮物 {{coins}} 金幣已存入你的錢包",
+      "s8Benefit1Title": "立即免費暢玩最多 15 回合",
+      "s8Benefit1Sub": "讓你盡情沉浸在第一段互動故事之中",
+      "s8Benefit2Title": "每日簽到領取額外金幣",
+      "s8Benefit2Sub": "連續登入天數越多，獲得的金幣越豐厚",
+      "s8StartCta": "立即開始"
     },
     "events": {
-      "loading": "Loading quests…",
-      "empty": "No active creator quests right now",
-      "createCta": "Create a Story",
-      "badge": "Creator Quest",
-      "t1Kicker": "Tier 1 · Quality",
-      "t1Title": "Creator Debut Badge & Frame",
-      "t1Desc": "Event Graph ≥ {{nodes}} nodes · Cast ≥ {{cast}} · Endings ≥ {{endings}} · Tag {{tag}}",
-      "t2Kicker": "Tier 2 · Real Players",
-      "t2Title": "+{{coins}} Coins/story (up to {{max}})",
-      "t2Desc": "≥ {{turns}} turns & ≥ {{players}} engaged sessions (≥{{minPer}} turns each) · {{mult}}× continuity bonus",
-      "t3Kicker": "Tier 3 · Batch Cap",
-      "t3Title": "Up to {{max}} stories · Creator Trio Frame",
-      "t3Desc": "Server-verified anti-abuse: delete-and-republish recycling is blocked automatically.",
-      "joinHeading": "Submit Story & Track Live Progress",
-      "slugPh": "Published story slug",
-      "joinBtn": "Join Quest",
-      "signInJoin": "Sign In to Join",
-      "newStory": "+ New Story",
-      "errMax": "Max {{max}} entries reached",
-      "errGeneric": "Could not join — please check the story slug",
-      "joinedOk": "✓ Joined quest & unlocked Creator Debut badge!",
-      "turnsWord": "turns",
-      "playersWord": "engaged plays"
+      "loading": "載入活動中…",
+      "empty": "目前沒有進行中的創作者活動",
+      "createCta": "開始創作故事",
+      "badge": "創作者任務",
+      "t1Kicker": "階段 1 · 品質認證",
+      "t1Title": "Creator Debut 徽章與頭像框",
+      "t1Desc": "事件圖 ≥ {{nodes}} 節點 · 角色 ≥ {{cast}} · 結局 ≥ {{endings}} · 標籤 {{tag}}",
+      "t2Kicker": "階段 2 · 真實遊玩",
+      "t2Title": "+{{coins}} 金幣/作品（最高 {{max}}）",
+      "t2Desc": "≥ {{turns}} 回合且 ≥ {{players}} 次深度遊玩（每次 ≥{{minPer}} 回合）· 連續加成 {{mult}}×",
+      "t3Kicker": "階段 3 · 作品上限",
+      "t3Title": "最多投稿 {{max}} 部 · Creator Trio 頭像框",
+      "t3Desc": "資料庫自動防作弊，禁止刪除重發重複領獎。",
+      "joinHeading": "投稿作品並即時追蹤進度",
+      "slugPh": "已發佈的故事代碼（slug）",
+      "joinBtn": "參加任務",
+      "signInJoin": "登入以參加",
+      "newStory": "+ 創作新故事",
+      "errMax": "已達 {{max}} 部作品投稿上限",
+      "errGeneric": "無法參加，請確認故事代碼是否正確",
+      "joinedOk": "✓ 已參加任務並解鎖 Creator Debut 徽章！",
+      "turnsWord": "回合",
+      "playersWord": "深度遊玩"
     },
     "legal": {
-      "controller": "Data Controller: {{entity}} · Effective {{date}}",
-      "retentionHeading": "Retention Schedule & Deletion Exceptions",
-      "colCategory": "Data Category",
-      "colPeriod": "Period",
-      "colBasis": "Legal Basis",
+      "controller": "資料控制者：{{entity}} · 生效日期 {{date}}",
+      "retentionHeading": "資料保存期限與例外說明",
+      "colCategory": "資料類別",
+      "colPeriod": "保存期限",
+      "colBasis": "法律依據",
       "retention": {
-        "accountProfile": "Account profile & stories",
-        "accessLogs": "Security & access logs",
-        "consentRecords": "Consent audit trail",
-        "complaintsReports": "Safety reports & disputes",
-        "billingTax": "Billing & tax records",
-        "antiFarmHash": "One-way HMAC email hash (anti-fraud)"
+        "accountProfile": "帳號資料與創作故事",
+        "accessLogs": "安全與存取紀錄",
+        "consentRecords": "同意紀錄（稽核存證）",
+        "complaintsReports": "檢舉與爭議處理紀錄",
+        "billingTax": "付款與稅務紀錄",
+        "antiFarmHash": "單向 HMAC 信箱雜湊（防刷幣）"
       },
-      "cookiesTitle": "Cookies & Analytics Gate (Zero Pre-Consent Trackers)",
-      "cookiesBody": "We never load third-party ad or analytics trackers prior to explicit opt-in consent. You may withdraw consent or delete your account anytime in Settings.",
-      "dpoLabel": "Data Protection Officer (DPO): ",
-      "viewSub": "View Subprocessors →",
-      "backPrivacy": "← Back to Privacy Policy",
-      "backTerms": "← Back to Terms of Service",
-      "updated": "Updated {{date}}",
-      "subTitle": "External Subprocessors",
-      "subDesc": "Infrastructure providers that process strictly necessary data to operate Excuse Podium. We do not train public AI models on your chats or stories.",
-      "subProvider": "Provider",
-      "subRegion": "Region",
-      "subData": "Data Processed",
-      "subPurpose": "Purpose",
-      "subNoTrain": "No AI Training",
-      "guideBadge": "Community Guidelines",
-      "guideTitle": "Community Guidelines & Safety",
-      "guideSub": "Effective with Terms {{ver}} · Reports reviewed within {{hours}} hours",
-      "guideReport": "Report abuse / takedown notice: ",
+      "cookiesTitle": "Cookie 與分析控管（未同意零追蹤）",
+      "cookiesBody": "在獲得你明確同意前，我們絕不載入第三方廣告或分析追蹤器。你隨時可在設定中撤回同意或刪除帳號。",
+      "dpoLabel": "資料保護官（DPO）：",
+      "viewSub": "查看外部資料處理商 →",
+      "backPrivacy": "← 返回隱私權政策",
+      "backTerms": "← 返回服務條款",
+      "updated": "更新於 {{date}}",
+      "subTitle": "外部資料處理商（Subprocessors）",
+      "subDesc": "僅處理維運 Excuse Podium 所需最小資料的基礎設施供應商。我們不會將你的對話或故事用於訓練公開 AI 模型。",
+      "subProvider": "供應商",
+      "subRegion": "地區",
+      "subData": "處理資料",
+      "subPurpose": "用途",
+      "subNoTrain": "不訓練 AI",
+      "guideBadge": "社群守則",
+      "guideTitle": "社群守則與安全規範",
+      "guideSub": "搭配服務條款 {{ver}} 適用 · 檢舉將於 {{hours}} 小時內審核",
+      "guideReport": "違規檢舉 / 緊急聯繫：",
       "guideRules": [
         {
-          "t": "Respect & Real-World Safety",
-          "b": "No harassment, hate speech, threats, doxxing, or non-consensual impersonation of real individuals."
+          "t": "尊重與現實安全",
+          "b": "禁止騷擾、仇恨言論、威脅、肉搜或未經同意冒充真實人物。"
         },
         {
-          "t": "Zero Tolerance for Child Harm",
-          "b": "Any sexualized or exploitative content involving minors is strictly prohibited and triggers immediate permanent suspension."
+          "t": "兒少保護零容忍",
+          "b": "嚴禁任何涉及未成年人的性暗示或剝削內容，查獲立即永久停權。"
         },
         {
-          "t": "Accurate Age Labeling (18+)",
-          "b": "Mature themes must carry accurate rating metadata and respect regional restrictions."
+          "t": "正確標示 18+ 分級",
+          "b": "成人或暗黑題材必須誠實標註分級並遵守各地區規範。"
         },
         {
-          "t": "Copyright & AI Transparency",
-          "b": "Do not steal others’ IP or strip AI-generated labels/watermarks when sharing content externally."
+          "t": "著作權與 AI 標示透明",
+          "b": "禁止盜用他人作品，對外分享時不得移除 AI 生成標示或浮水印。"
         },
         {
-          "t": "Fair Play & Anti-Farming",
-          "b": "Automated bots, delete-and-republish fraud, or fake turn farming forfeit rewards and may suspend creator privileges."
+          "t": "公平遊玩與防作弊",
+          "b": "使用機器人、刪文重發或刷回合數將取消獎勵並可能停權創作者資格。"
         }
       ],
-      "termsContact": "Support & legal contact: ",
+      "termsContact": "客服與法務聯繫：",
       "termsClauses": [
         {
-          "t": "1. Eligibility & Age Gate",
-          "b": "Users must be at least {{age}} years old (or local minimum: KR/US 14+, EU 16+). Mature (18+) stories require verified birthdate confirmation."
+          "t": "1. 使用資格與年齡門檻",
+          "b": "使用者須年滿 {{age}} 歲（依地區規定：KR/US 14+、EU 16+）。18+ 內容需驗證生日。"
         },
         {
-          "t": "2. AI-Generated Content Disclaimer",
-          "b": "All characters and dialogues are AI-generated fiction for entertainment only. They are not real humans and do not constitute medical, psychological, legal, or financial advice."
+          "t": "2. AI 生成內容免責聲明",
+          "b": "所有角色與對話皆為 AI 虛構娛樂內容，並非真人，亦不構成醫療、心理、法律或財務建議。"
         },
         {
-          "t": "3. Zero AI Model Training Pledge",
-          "b": "We do not use your private chats or stories to train or fine-tune public AI models. External AI gateway requests enforce data_collection=deny routing."
+          "t": "3. 不用於 AI 模型訓練承諾",
+          "b": "我們不會使用你的私密對話或故事來訓練公開 AI 模型，並於外部閘道強制設定 data_collection=deny。"
         },
         {
-          "t": "4. Creator-Friendly UGC Ownership",
-          "b": "You retain ownership of stories and characters you create. Excuse Podium receives only a non-exclusive, royalty-free license strictly necessary to host, display, and operate the service, and does not sell or sublicense your work for independent third-party exploitation."
+          "t": "4. 創作者友善 UGC 歸屬",
+          "b": "你保留所創作故事與角色的擁有權。Excuse Podium 僅取得提供與展示服務所需的非獨家授權。"
         },
         {
-          "t": "5. Virtual Coins & Refund Policy",
-          "b": "Free or soonest-expiring promotional coins are deducted before purchased coins. Unused purchased coins may be refunded within 7 days of purchase (subject to App Store / Google Play rules where applicable)."
+          "t": "5. 虛擬金幣與退款政策",
+          "b": "系統一律優先扣除免費或即將到期金幣。未使用的付費金幣可於購買後 7 天內申請退款（依商店規範）。"
         },
         {
-          "t": "6. Notice-and-Takedown & Governing Law",
-          "b": "Safety reports are reviewed within {{hours}} hours. Governed by {{law}}. Where translations diverge, the Thai or English text prevails."
+          "t": "6. 檢舉下架與準據法",
+          "b": "安全檢舉將於 {{hours}} 小時內審核。本條款適用 {{law}}，各語言版本若有差異，以泰文或英文版為準。"
         }
       ]
     }

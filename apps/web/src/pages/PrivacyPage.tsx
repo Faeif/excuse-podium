@@ -14,7 +14,7 @@ export function PrivacyPage() {
             <Pill tone="saved">{t('pages.privacy.badge')}</Pill>
             <Pill tone="marquee">{LEGAL_CONFIG.docVersion}</Pill>
           </div>
-          <h1 className="font-display text-display font-black text-cream italic">
+          <h1 className="font-display text-display font-bold tracking-tight text-cream">
             {t('pages.privacy.heading')}
           </h1>
           <p className="text-caption text-cream-dim">

@@ -913,7 +913,7 @@
       "tooYoung": "Must be at least {{min}} years old",
       "adultOk": "Age {{age}} · All categories unlocked (incl. 18+)",
       "standardOk": "Age {{age}} · Standard stories (<18)",
-      "locked": "🔒 Locked after saving"
+      "locked": "Birthdate cannot be changed later"
     },
     "pledge": {
       "title": "Welcome to Excuse Podium",
@@ -1036,7 +1036,28 @@
         }
       },
       "defaultNick": "friend",
-      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"]
+      "randomNames": ["Mint", "Ren", "Kin", "Luna", "Sora", "Kai", "Noah", "Yuki"],
+      "s1TabTerms": "Terms of Service",
+      "s1TabPrivacy": "Privacy Policy",
+      "s1FullDoc": "Open full doc ↗",
+      "s1AcceptAll": "Accept all required terms",
+      "s3HostReady": "Ready",
+      "s4Typing": "Typing…",
+      "s4Online": "Online",
+      "s4RandomNick": "Random nickname",
+      "s4AdultReact": "All storylines are unlocked for you.",
+      "s4YoungReact": "Sorry — you need to be at least {{min}} years old to enter.",
+      "s7Returning": "You’re all set! Your current wallet balance",
+      "s4Heading": "How should characters address you?",
+      "s5DobHeading": "What’s your date of birth?",
+      "s5DobSub": "Used only to tailor story ratings to your age — never shown publicly.",
+      "s8WelcomePre": "Welcome to the world of",
+      "s8GiftClaimed": "Your {{coins}}-coin welcome gift is in your wallet",
+      "s8Benefit1Title": "Play up to 15 full turns right away",
+      "s8Benefit1Sub": "Enough to dive deep into your first interactive storyline",
+      "s8Benefit2Title": "Check in daily for bonus coins",
+      "s8Benefit2Sub": "Keep your streak going to earn more every day",
+      "s8StartCta": "Start playing"
     },
     "events": {
       "loading": "Loading quests…",
