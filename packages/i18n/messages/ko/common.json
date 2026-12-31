@@ -315,7 +315,7 @@
     },
     "vip": {
       "title": "포디움 클럽 (VIP 등급)",
-      "subtitle": "누적 충전 기준 (฿1 = 1pt) · 등급과 배지는 영구 유지",
+      "subtitle": "평생 누적 충전 기준 (결제 지역 통화 환산) · 등급과 배지는 영구 유지",
       "viewPerksLink": "VIP 혜택 보기",
       "pointsProgress": "{{current}} / {{target}} pt",
       "pointsCount": "누적 {{pts}} pt",
@@ -323,8 +323,8 @@
       "maxRankReached": "최고 등급 달성!",
       "minPointsBadge": "{{pts}} pt",
       "activeUntil": "{{date}}까지 VIP 활성",
-      "inactiveBadge": "฿39 이상 충전 시 30일 버프 활성",
-      "hybridRuleFootnote": "등급, 배지, 음성 복제 슬롯은 영구 유지 · 할인 버프는 30일간 유지되며 ฿39 이상 충전 시 연장돼요",
+      "inactiveBadge": "조건 충족 충전 시 30일 버프 활성",
+      "hybridRuleFootnote": "등급, 배지, 음성 복제 슬롯은 영구 유지 · 할인 버프는 30일간 유지되며 조건 충족 충전 시 연장돼요",
       "rankName": {
         "lv0": "Lv.0 스튜디오 관객",
         "lv1": "Lv.1 브론즈 마이크",

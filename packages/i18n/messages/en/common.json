@@ -315,7 +315,7 @@
     },
     "vip": {
       "title": "Podium Club (VIP Ranks)",
-      "subtitle": "Lifetime cumulative top-ups (฿1 = 1 pt) · Ranks & badges are permanent",
+      "subtitle": "Lifetime cumulative top-ups (scaled to your billing region) · Ranks & badges are permanent",
       "viewPerksLink": "View VIP perks",
       "pointsProgress": "{{current}} / {{target}} pts",
       "pointsCount": "{{pts}} lifetime pts",
@@ -323,8 +323,8 @@
       "maxRankReached": "Max rank unlocked!",
       "minPointsBadge": "{{pts}} pts",
       "activeUntil": "VIP Active until {{date}}",
-      "inactiveBadge": "Top up ≥ ฿39 to activate 30d buffs",
-      "hybridRuleFootnote": "Ranks, badges & voice clone slots are permanent · Discount buffs stay active for 30 days and renew on any ≥ ฿39 top-up",
+      "inactiveBadge": "Any qualifying top-up activates 30d buffs",
+      "hybridRuleFootnote": "Ranks, badges & voice clone slots are permanent · Discount buffs stay active for 30 days and renew on any qualifying top-up",
       "rankName": {
         "lv0": "Lv.0 Studio Audience",
         "lv1": "Lv.1 Bronze Mic",

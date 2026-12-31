@@ -315,7 +315,7 @@
     },
     "vip": {
       "title": "Podium Club (Peringkat VIP)",
-      "subtitle": "Akumulasi isi ulang seumur hidup (฿1 = 1 poin) · Peringkat & lencana permanen",
+      "subtitle": "Akumulasi top-up seumur hidup (sesuai wilayah pembayaran) · Peringkat & lencana permanen",
       "viewPerksLink": "Lihat benefit VIP",
       "pointsProgress": "{{current}} / {{target}} poin",
       "pointsCount": "{{pts}} poin seumur hidup",
@@ -323,8 +323,8 @@
       "maxRankReached": "Peringkat tertinggi terbuka!",
       "minPointsBadge": "{{pts}} poin",
       "activeUntil": "VIP Aktif sampai {{date}}",
-      "inactiveBadge": "Isi ulang ≥ ฿39 untuk aktifkan buff 30 hari",
-      "hybridRuleFootnote": "Peringkat, lencana & slot klon suara permanen · Buff diskon aktif 30 hari dan diperpanjang tiap isi ulang ≥ ฿39",
+      "inactiveBadge": "Top-up memenuhi syarat untuk aktifkan buff 30 hari",
+      "hybridRuleFootnote": "Peringkat, lencana & slot klon suara permanen · Buff diskon aktif 30 hari dan diperpanjang tiap top-up yang memenuhi syarat",
       "rankName": {
         "lv0": "Lv.0 Penonton Studio",
         "lv1": "Lv.1 Mic Perunggu",

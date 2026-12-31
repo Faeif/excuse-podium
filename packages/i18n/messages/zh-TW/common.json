@@ -315,7 +315,7 @@
     },
     "vip": {
       "title": "講台俱樂部（VIP 等級）",
-      "subtitle": "終身累計儲值（฿1 = 1 點）· 等級與徽章永久保留",
+      "subtitle": "終身累積儲值（依帳單地區換算）· 等級與徽章永久保留",
       "viewPerksLink": "查看 VIP 權益",
       "pointsProgress": "{{current}} / {{target}} 點",
       "pointsCount": "終身 {{pts}} 點",
@@ -323,8 +323,8 @@
       "maxRankReached": "已解鎖最高等級！",
       "minPointsBadge": "{{pts}} 點",
       "activeUntil": "VIP 生效至 {{date}}",
-      "inactiveBadge": "儲值滿 ฿39 即可啟用 30 天加成",
-      "hybridRuleFootnote": "等級、徽章與語音克隆欄位永久有效 · 折扣加成持續 30 天，儲值滿 ฿39 即自動續期",
+      "inactiveBadge": "單筆達標儲值即可啟用 30 天加成",
+      "hybridRuleFootnote": "等級、徽章與語音複製欄位永久保留 · 折扣加成有效 30 天，單筆達標儲值即可續期",
       "rankName": {
         "lv0": "Lv.0 現場觀眾",
         "lv1": "Lv.1 青銅麥克風",

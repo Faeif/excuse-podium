@@ -23,6 +23,7 @@ import {
   type ConcurrencyLockStore,
   InMemoryConcurrencyLockStore,
 } from '../adapters/distributedLimits.ts'
+import type { FileStore } from '../adapters/fileStore.ts'
 import {
   createInMemorySagaStore,
   createPostgresSagaStore,
@@ -38,6 +39,7 @@ import {
   resolveSafeAssetUrl,
   runStreamingSagaTurn,
 } from '../domain/sagaDirector.ts'
+import { loadPublishedStoryTranslation } from '../domain/translationMemory.ts'
 import { SONIOX_TTS_MODEL } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
@@ -47,6 +49,7 @@ import type { CreatedStorySource } from './createdStories.ts'
 export interface SagaRouteDeps {
   env: ApiEnv
   pool?: Pool | undefined
+  files?: FileStore | undefined
   sagaStore?: SagaStore | undefined
   walletStore?: WalletStore | undefined
   concurrencyLocks?: ConcurrencyLockStore | undefined
@@ -194,16 +197,44 @@ const SAGA_TTS_STYLE_TAG: Record<string, string | undefined> = {
 function pickSagaVoice(
   speaker: string | undefined,
   spec: SagaSpec,
+  contentLocale = 'th',
 ): { voice: string; speed: number } {
   if (!speaker) return { voice: 'Reyna', speed: 1.0 }
   const direct = SAGA_VOICE_BY_SPEAKER[speaker.toLowerCase()]
   if (direct) return direct
   const cast = spec.castVoices[speaker]
   const raw = `${speaker} ${cast?.title ?? ''} ${cast?.archetype ?? ''}`.toLowerCase()
-  if (/(ชาย|เจ้าชาย|องค์ชาย|อาจารย์ชาย|พระเอก|prince|king|boy|man|knight)/.test(raw)) {
-    return { voice: 'Hyunwoo', speed: 1.0 }
-  }
+  const isMale = /(ชาย|เจ้าชาย|องค์ชาย|อาจารย์ชาย|พระเอก|prince|king|boy|man|knight)/.test(raw)
+  if (contentLocale === 'ko') return { voice: isMale ? 'Hyunwoo' : 'Rina', speed: 1.0 }
+  if (contentLocale === 'ja') return { voice: isMale ? 'Shane' : 'Aoi', speed: 1.02 }
+  if (contentLocale === 'id') return { voice: isMale ? 'Gilang' : 'Nina', speed: 1.0 }
+  if (isMale) return { voice: 'Hyunwoo', speed: 1.0 }
   return { voice: 'Aoi', speed: 1.02 }
+}
+
+async function readStreamBytes(stream: ReadableStream<Uint8Array>): Promise<Uint8Array | null> {
+  const reader = stream.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      total += value.byteLength
+      if (total > MAX_TTS_AUDIO_BYTES) return null
+      chunks.push(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  if (total === 0) return null
+  const out = new Uint8Array(total)
+  let offset = 0
+  for (const c of chunks) {
+    out.set(c, offset)
+    offset += c.byteLength
+  }
+  return out
 }
 
 const MAX_TTS_CACHE_ITEMS = 200
@@ -230,12 +261,32 @@ export function registerSagaRoutes(
     const catalogLocale: 'th' | 'en' = contentLocale === 'th' ? 'th' : 'en'
     const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created, catalogLocale)
     if (!found) throw new AppError(404, 'NOT_FOUND')
+    const translation = await loadPublishedStoryTranslation(deps.pool, idParsed.data, contentLocale)
+    const publicSaga = toPublicSagaSpec(found.spec)
+    if (translation) {
+      const p = translation.payload
+      if (typeof p.premise === 'string' && p.premise.trim()) {
+        publicSaga.worldBible.premise = p.premise.trim()
+      }
+      if (typeof p.coverBadge === 'string' && p.coverBadge.trim() && publicSaga.coverTypography) {
+        publicSaga.coverTypography = { ...publicSaga.coverTypography, badge: p.coverBadge.trim() }
+      }
+    }
     return c.json({
       storyId: idParsed.data,
       storyKind: found.storyKind,
       languageSupport: resolveStoryLanguageSupport(contentLocale),
       availableContentLocales: PLANNED_PUBLIC_LOCALES,
-      saga: toPublicSagaSpec(found.spec),
+      ...(translation
+        ? {
+            translation: {
+              locale: translation.locale,
+              title: translation.title,
+              tagline: translation.tagline,
+            },
+          }
+        : {}),
+      saga: publicSaga,
     })
   })
 
@@ -528,7 +579,11 @@ export function registerSagaRoutes(
     const apiKey = deps.env.VOICE_MODE === 'soniox' ? deps.env.SONIOX_API_KEY : undefined
     if (!apiKey) return c.body(null, 204)
 
-    const { voice, speed: baseSpeed } = pickSagaVoice(body.data.speaker, found.spec)
+    const { voice, speed: baseSpeed } = pickSagaVoice(
+      body.data.speaker,
+      found.spec,
+      requestedLang.locale,
+    )
     const finalSpeed = Math.max(
       0.75,
       Math.min(1.4, Number(((body.data.speed ?? 1.0) * baseSpeed).toFixed(2))),
@@ -560,9 +615,33 @@ export function registerSagaRoutes(
         headers: {
           'Content-Type': 'audio/mpeg',
           'Cache-Control': 'private, max-age=86400',
-          'X-TTS-Cache': 'HIT',
+          'X-TTS-Cache': 'RAM',
         },
       })
+    }
+
+    // Persistent cross-instance TTS cache (GCS FileStore): once synthesized, reloads cost $0 forever.
+    const storeKey = `tts/saga/${cacheKey}.mp3`
+    if (deps.files) {
+      const storedStream = await deps.files.read(storeKey).catch(() => null)
+      if (storedStream) {
+        const storedBytes = await readStreamBytes(storedStream).catch(() => null)
+        if (storedBytes) {
+          if (ttsCache.size >= MAX_TTS_CACHE_ITEMS) {
+            const oldest = ttsCache.keys().next().value
+            if (oldest) ttsCache.delete(oldest)
+          }
+          ttsCache.set(cacheKey, storedBytes)
+          return new Response(new Uint8Array(storedBytes), {
+            status: 200,
+            headers: {
+              'Content-Type': 'audio/mpeg',
+              'Cache-Control': 'public, max-age=31536000, immutable',
+              'X-TTS-Cache': 'STORE',
+            },
+          })
+        }
+      }
     }
 
     // Per-user daily TTS budget guard (120 fresh syntheses/day; cache hits are free!)
@@ -610,6 +689,11 @@ export function registerSagaRoutes(
               if (oldest) ttsCache.delete(oldest)
             }
             ttsCache.set(cacheKey, bytes)
+            if (deps.files) {
+              const copy = new Uint8Array(bytes.byteLength)
+              copy.set(bytes)
+              void deps.files.save(storeKey, copy).catch(() => {})
+            }
             return bytes
           } catch {
             // retry once on transient network/timeout

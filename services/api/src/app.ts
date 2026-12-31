@@ -597,6 +597,7 @@ export function createApp(deps: AppDeps) {
   registerSagaRoutes(app, {
     env: deps.env,
     pool: deps.pool,
+    files,
     walletStore: deps.billing?.walletStore,
     concurrencyLocks,
     created: deps.pool && getUserId ? createdStorySource(deps.pool, getUserId) : undefined,

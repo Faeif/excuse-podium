@@ -745,6 +745,13 @@
       "自由點擊選項、輸入行動，或隨時觸發 / 斜線指令",
       "解鎖 {{count}} 個劇情事件、收集 CG 插圖並發布精華短片"
     ],
-    "chatStartError": "目前無法開啟對話，請再試一次。"
+    "chatStartError": "目前無法開啟對話，請再試一次。",
+    "affinityTiers": {
+      "stranger": "戒備",
+      "curious": "產生興趣",
+      "flutter": "心動",
+      "close": "特別羈絆",
+      "devoted": "深情專屬"
+    }
   }
 }

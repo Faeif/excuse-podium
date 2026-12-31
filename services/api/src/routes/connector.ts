@@ -41,6 +41,7 @@ import {
 import { makerFor, type Workshop } from '../domain/making.ts'
 import { listOwnThings } from '../domain/ownPictures.ts'
 import { shelfWith } from '../domain/pictureLibrary.ts'
+import { clearStoryTranslationCache } from '../domain/translationMemory.ts'
 import { type AuthInstance, connectorUrl } from '../lib/auth.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
@@ -148,6 +149,7 @@ function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): 
              updated_at = now()`,
           [storyId, targetLocale, user, title, tagline, JSON.stringify(payload), status],
         )
+        clearStoryTranslationCache(storyId)
         return { ok: true as const, locale: targetLocale, status }
       }),
   }

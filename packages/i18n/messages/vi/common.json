@@ -315,7 +315,7 @@
     },
     "vip": {
       "title": "CLB Podium (Hạng VIP)",
-      "subtitle": "Tích lũy nạp trọn đời (฿1 = 1 điểm) · Hạng & huy hiệu giữ vĩnh viễn",
+      "subtitle": "Tích lũy nạp trọn đời (quy đổi theo khu vực thanh toán) · Hạng & huy hiệu vĩnh viễn",
       "viewPerksLink": "Xem đặc quyền VIP",
       "pointsProgress": "{{current}} / {{target}} điểm",
       "pointsCount": "{{pts}} điểm tích lũy",
@@ -323,8 +323,8 @@
       "maxRankReached": "Đã đạt hạng cao nhất!",
       "minPointsBadge": "{{pts}} điểm",
       "activeUntil": "VIP hiệu lực đến {{date}}",
-      "inactiveBadge": "Nạp ≥ ฿39 để kích hoạt buff 30 ngày",
-      "hybridRuleFootnote": "Hạng, huy hiệu & ô lưu giọng nhân bản giữ vĩnh viễn · Buff giảm giá có hiệu lực 30 ngày và tự gia hạn khi nạp ≥ ฿39",
+      "inactiveBadge": "Nạp gói hợp lệ để kích hoạt ưu đãi 30 ngày",
+      "hybridRuleFootnote": "Hạng, huy hiệu & ô nhân bản giọng là vĩnh viễn · Ưu đãi giảm giá kéo dài 30 ngày và gia hạn khi nạp gói hợp lệ",
       "rankName": {
         "lv0": "Lv.0 Khán Giả Trường Quay",
         "lv1": "Lv.1 Micro Đồng",

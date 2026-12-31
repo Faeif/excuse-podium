@@ -315,7 +315,7 @@
     },
     "vip": {
       "title": "Podium Club（VIPランク）",
-      "subtitle": "累計チャージ額（฿1 = 1pt）· ランクとバッジは永久保持",
+      "subtitle": "累計チャージ基準（お支払い地域通貨に換算）・ランクとバッジは永久保持",
       "viewPerksLink": "VIP特典を見る",
       "pointsProgress": "{{current}} / {{target}} pt",
       "pointsCount": "累計 {{pts}} pt",
@@ -323,8 +323,8 @@
       "maxRankReached": "最高ランク達成！",
       "minPointsBadge": "{{pts}} pt",
       "activeUntil": "{{date}} までVIP有効",
-      "inactiveBadge": "฿39以上のチャージで30日特典を有効化",
-      "hybridRuleFootnote": "ランク・バッジ・クローン枠は永久保持 · 割引特典は30日間有効で、฿39以上のチャージごとに延長",
+      "inactiveBadge": "対象チャージで30日バフを有効化",
+      "hybridRuleFootnote": "ランク・バッジ・音声クローン枠は永久保持・割引バフは30日間有効で対象チャージごとに更新されます",
       "rankName": {
         "lv0": "Lv.0 スタジオ観客",
         "lv1": "Lv.1 ブロンズマイク",

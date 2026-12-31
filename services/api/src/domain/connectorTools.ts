@@ -201,7 +201,8 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
   server.registerTool(
     'new_story',
     {
-      description: 'Start a new story with placeholders in it. `locale` is the language it is in.',
+      description:
+        'Start a new story with placeholders in it. `locale` is the base deck language (`th` or `en`). Use `save_story_translation` afterward to publish localized adaptations in `id`, `vi`, `es`, `pt-BR`, `zh-TW`, `zh`, `ko`, or `ja` with honorifics matching each locale.',
       inputSchema: z.object({ locale: Locale, title: z.string().max(80) }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
@@ -343,7 +344,7 @@ function addTranslationTool(server: McpServer, { desk }: ConnectorOptions) {
     'save_story_translation',
     {
       description:
-        'Save a localized adaptation of one of this person’s own stories (0 server coins). Target locale may be any supported or expansion locale (th, en, vi, id, zh, ja, ko).',
+        'Save a localized adaptation of one of this person’s own stories (0 server coins, cached in `story_translations` for $0 reuse across all readers). Target locale may be any supported or expansion locale (`th`, `en`, `id`, `vi`, `es`, `pt-BR`, `zh-TW`, `zh`, `ko`, `ja`). Optional `payload.glossary` locks proper-noun translations and `payload.sourceHashes` enables delta retranslation.',
       inputSchema: z
         .object({
           story_id: storyId,

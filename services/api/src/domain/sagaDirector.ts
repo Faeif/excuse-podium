@@ -1089,6 +1089,23 @@ export async function runStreamingSagaTurn(
             try {
               const delta = JSON.parse(payload) as {
                 choices?: Array<{ delta?: { content?: string } }>
+                usage?: {
+                  prompt_tokens?: number
+                  completion_tokens?: number
+                  prompt_tokens_details?: { cached_tokens?: number }
+                }
+              }
+              if (delta.usage) {
+                deps.logger?.warn(
+                  {
+                    model,
+                    contentLocale: effectiveContentLocale,
+                    promptTokens: delta.usage.prompt_tokens ?? 0,
+                    cachedTokens: delta.usage.prompt_tokens_details?.cached_tokens ?? 0,
+                    completionTokens: delta.usage.completion_tokens ?? 0,
+                  },
+                  'saga_llm_usage',
+                )
               }
               const token = delta.choices?.[0]?.delta?.content
               if (!token) continue
