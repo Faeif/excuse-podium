@@ -185,11 +185,23 @@ export function registerOgRoutes(app: Hono<{ Variables: { requestId: string } }>
     if (!summary && !ep) return c.text('Not found', 404)
 
     const title = resolveLocalizedText(
-      { th: summary?.titleTh ?? ep?.titleTh, en: summary?.titleEn ?? ep?.titleEn },
+      {
+        ...(summary?.localized
+          ? Object.fromEntries(Object.entries(summary.localized).map(([k, v]) => [k, v.title]))
+          : {}),
+        th: summary?.titleTh ?? ep?.titleTh,
+        en: summary?.titleEn ?? ep?.titleEn,
+      },
       loc,
     )
     const description = resolveLocalizedText(
-      { th: summary?.hookTh ?? ep?.hookTh, en: summary?.hookEn ?? ep?.hookEn },
+      {
+        ...(summary?.localized
+          ? Object.fromEntries(Object.entries(summary.localized).map(([k, v]) => [k, v.hook]))
+          : {}),
+        th: summary?.hookTh ?? ep?.hookTh,
+        en: summary?.hookEn ?? ep?.hookEn,
+      },
       loc,
     )
     const cover =

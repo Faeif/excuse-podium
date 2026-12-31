@@ -14,6 +14,7 @@ import {
   SagaTurnRequest,
   type SagaTurnStreamEvent,
   Slug,
+  sttHintForLocale,
 } from '@ep/contracts'
 import { getAnyCatalogSagaSpec } from '@ep/scenarios'
 import type { Hono } from 'hono'
@@ -601,7 +602,7 @@ export function registerSagaRoutes(
       : undefined
     const tag = styleTag ?? exprTag
     const spoken = tag ? `${tag} ${cleanText}` : cleanText
-    const lang = /[\u0e00-\u0e7f]/.test(cleanText) ? 'th' : body.data.locale
+    const lang = /[\u0e00-\u0e7f]/.test(cleanText) ? 'th' : sttHintForLocale(requestedLang.locale)
     const cacheKey = createHash('sha256')
       .update(`${voice}:${finalSpeed}:${lang}:${spoken}`)
       .digest('hex')

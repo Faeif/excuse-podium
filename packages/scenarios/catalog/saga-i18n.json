@@ -1,0 +1,335 @@
+{
+  "saga-01-astra-academy": {
+    "id": {
+      "title": "Akademi Pedang Astra: Gerhana Tanpa Mana",
+      "hook": "Saga Anime 60-Node · Rakyat biasa tanpa mana memecahkan kristal evaluasi kerajaan dengan fisika pedang murni di tengah rival, romansa, dan gerhana matahari.",
+      "trope": "Akademi Pedang Manhwa · Sutradara AI Live · 60 Event · 10 Akhir"
+    },
+    "vi": {
+      "title": "Học Viện Kiếm Astra: Nhật Thực Không Mana",
+      "hook": "Saga Anime 60-Node · Thường dân không mana chém vỡ pha lê đánh giá hoàng gia bằng kiếm thuật thuần túy giữa đối thủ, tình cảm và nhật thực.",
+      "trope": "Học Viện Kiếm Manhwa · Đạo Diễn AI · 60 Sự Kiện · 10 Kết Cục"
+    },
+    "es": {
+      "title": "Academia Espada Astra: Eclipse Sin Maná",
+      "hook": "Saga Anime de 60 nodos · Un plebeyo sin maná rompe el cristal real con física de espada pura entre rivales, romance y un eclipse solar.",
+      "trope": "Academia de Espada · Director IA en vivo · 60 Eventos · 10 Finales"
+    },
+    "pt-BR": {
+      "title": "Academia Lâmina Astra: Eclipse Sem Mana",
+      "hook": "Saga Anime de 60 nós · Um plebeu sem mana estilhaça o cristal real com pura física de espada entre rivais, romance e um eclipse solar.",
+      "trope": "Academia Manhwa · Diretor IA ao vivo · 60 Eventos · 10 Finais"
+    },
+    "zh-TW": {
+      "title": "阿斯特拉劍學院：無魔日蝕",
+      "hook": "60 節點王道長篇 · 毫無魔力的平民少年以純粹劍術斬碎皇家測驗水晶，捲入宿敵、戀愛與日蝕之戰。",
+      "trope": "韓漫劍術學院 · AI 即時導演 · 60 事件網 · 10 種結局"
+    },
+    "ko": {
+      "title": "아스트라 검술 아카데미: 무마나 일식",
+      "hook": "60-노드 장편 사가 · 마나 제로 평민이 순수 검술로 왕립 평가 수정을 박살 내며 라이벌, 로맨스, 일식 전쟁에 휘말린다.",
+      "trope": "먼치킨 검술 아카데미 · AI 라이브 디렉터 · 60 이벤트 · 10 엔딩"
+    },
+    "ja": {
+      "title": "アストラ剣術学院：無魔の日蝕",
+      "hook": "60ノード長編サーガ・魔力ゼロの平民が純粋な剣技で王立水晶を砕き、ライバル・恋・日蝕の戦いへ。",
+      "trope": "剣術アカデミー・AIライブ演出・60イベント・10エンディング"
+    }
+  },
+  "saga-02-velvet-contract": {
+    "id": {
+      "title": "Kontrak Beludru: 90 Hari di Bawah Neon",
+      "hook": "Saga Romantis CEO 55-Node · Pernikahan kontrak 90 hari di bawah lampu neon Bangkok dengan pewaris dingin, mantan saingan, sekretaris setia, dan sahabat tersayang.",
+      "trope": "CEO Dingin · Nikah Kontrak · 4 Rute Cinta · 8 Akhir"
+    },
+    "vi": {
+      "title": "Hợp Đồng Nhung: 90 Ngày Dưới Ánh Neon",
+      "hook": "Saga Tổng Tài 55-Node · Hôn nhân hợp đồng 90 ngày giữa ánh neon Bangkok với người thừa kế lạnh lùng, tình cũ, thư ký trung thành và bạn thân.",
+      "trope": "Tổng Tài Lạnh Lùng · Hôn Nhân Hợp Đồng · 4 Nhánh Tình · 8 Kết Cục"
+    },
+    "es": {
+      "title": "Contrato de Terciopelo: 90 Días Bajo Neón",
+      "hook": "Saga CEO de 55 nodos · Matrimonio por contrato de 90 días bajo el neón de Bangkok con un heredero frío, un ex rival, una secretaria leal y tu mejor amigo.",
+      "trope": "CEO Frío · Matrimonio Falso · 4 Intereses · 8 Finales"
+    },
+    "pt-BR": {
+      "title": "Contrato de Veludo: 90 Dias Sob Neon",
+      "hook": "Saga CEO de 55 nós · Casamento por contrato de 90 dias sob as luzes neon de Bangkok com um herdeiro frio, um ex rival, uma secretária leal e seu melhor amigo.",
+      "trope": "CEO Frio · Casamento Falso · 4 Rotas · 8 Finais"
+    },
+    "zh-TW": {
+      "title": "絲絨契約：霓虹下的九十日",
+      "hook": "55 節點總裁長篇 · 曼谷霓虹燈下的 90 天契約婚姻，面對冷面繼承人、前任宿敵、忠誠秘書與深情摯友。",
+      "trope": "冷面總裁 · 契約婚姻 · 4 條戀愛線 · 8 種結局"
+    },
+    "ko": {
+      "title": "벨벳 계약: 네온 아래 90일",
+      "hook": "55-노드 재벌 로맨스 · 방콕 네온 아래 차가운 후계자와의 90일 계약결혼, 돌아온 전 애인, 비밀을 쥔 비서, 5년 지기 남사친.",
+      "trope": "차도남 CEO · 계약결혼 · 4인 루트 · 8 엔딩"
+    },
+    "ja": {
+      "title": "ベルベット契約：ネオン下の90日",
+      "hook": "55ノード社長ロマンス・ネオン輝くバンコクで冷酷な御曹司と90日間の契約結婚。元恋人、秘書、幼馴染が交錯。",
+      "trope": "冷徹CEO・契約結婚・4ルート・8エンディング"
+    }
+  },
+  "saga-03-rain-at-bus-stop-9": {
+    "id": {
+      "title": "Hujan di Halte Bus No. 9",
+      "hook": "Saga Cinta Pertama 54-Node · Berbagi satu payung bening di Halte No. 9 dari musim hujan Juni hingga malam kembang api November.",
+      "trope": "Cinta Pertama Kampus · Nuansa Hujan Shinkai · 4 Rute · 8 Akhir"
+    },
+    "vi": {
+      "title": "Cơn Mưa Ở Trạm Xe Buýt Số 9",
+      "hook": "Saga Tình Đầu 54-Node · Chung một chiếc ô trong suốt tại trạm số 9 từ mùa mưa tháng 6 đến đêm pháo hoa tháng 11.",
+      "trope": "Tình Đầu Học Đường · Không Khí Mưa Shinkai · 4 Nhánh · 8 Kết Cục"
+    },
+    "es": {
+      "title": "Lluvia en la Parada N.º 9",
+      "hook": "Saga de Primer Amor · Comparte un paraguas transparente en la parada 9 desde las lluvias de junio hasta los fuegos artificiales de noviembre.",
+      "trope": "Primer Amor Campus · Vibe Lluvia · 4 Rutas · 8 Finales"
+    },
+    "pt-BR": {
+      "title": "Chuva no Ponto de Ônibus Nº 9",
+      "hook": "Saga Primeiro Amor · Divida um guarda-chuva transparente no Ponto 9 das chuvas de junho até a noite dos fogos em novembro.",
+      "trope": "Primeiro Amor · Clima de Chuva · 4 Rotas · 8 Finais"
+    },
+    "zh-TW": {
+      "title": "九號公車站的雨季",
+      "hook": "54 節點青春初戀 · 在九號公車站共撐一把透明傘，從六月梅雨一路走到十一月的煙火之夜。",
+      "trope": "校園初戀 · 雨景電影感 · 4 條戀愛線 · 8 種結局"
+    },
+    "ko": {
+      "title": "9번 버스 정류장의 비",
+      "hook": "54-노드 캠퍼스 첫사랑 · 6월 장마부터 11월 불꽃놀이 밤까지, 투명 우산 하나를 함께 쓰는 청춘 로맨스.",
+      "trope": "캠퍼스 첫사랑 · 감성 비 · 4인 루트 · 8 엔딩"
+    },
+    "ja": {
+      "title": "9番バス停の雨",
+      "hook": "54ノード青春初恋・6月の梅雨から11月の花火の夜まで、9番バス停で1本のビニール傘を分け合う物語。",
+      "trope": "学園初恋・雨の情景・4ルート・8エンディング"
+    }
+  },
+  "saga-04-crimson-masquerade": {
+    "id": {
+      "title": "Topeng Mawar Merah Tua",
+      "hook": "Saga Dark Romance Gothic 54-Node · Tujuh malam bulan darah di manor Duke Calix, menyeimbangkan godaan, intrik, dan kutukan 300 tahun.",
+      "trope": "Dark Romance · Vampir Gothic · 4 Rute · 8 Akhir"
+    },
+    "vi": {
+      "title": "Dạ Hội Hoa Hồng Đỏ Thẫm",
+      "hook": "Saga Tình Yêu U Tối 54-Node · Bảy đêm trăng máu tại dinh thự Công tước Calix giữa cám dỗ, âm mưu và lời nguyền 300 năm.",
+      "trope": "Tình Yêu U Tối · Ma Cà Rồng · 4 Nhánh · 8 Kết Cục"
+    },
+    "es": {
+      "title": "Baile de Máscaras Rosa Carmesí",
+      "hook": "Saga Dark Romance Gótica · Siete noches de luna de sangre en la mansión del duque Calix entre tentación, intriga y una maldición de 300 años.",
+      "trope": "Dark Romance · Vampiros Góticos · 4 Rutas · 8 Finales"
+    },
+    "pt-BR": {
+      "title": "Baile de Máscaras Rosa Carmesim",
+      "hook": "Saga Dark Romance Gótica · Sete noites de lua de sangue na mansão do Duque Calix entre tentação, intriga e uma maldição de 300 anos.",
+      "trope": "Dark Romance · Vampiros Góticos · 4 Rotas · 8 Finais"
+    },
+    "zh-TW": {
+      "title": "緋紅薔薇假面舞會",
+      "hook": "54 節點暗黑羅曼史 · 在卡利克斯公爵的血月古堡度過七夜，於誘惑、陰謀與三百年詛咒間起舞。",
+      "trope": "暗黑羅曼史 · 哥德吸血鬼 · 4 條路線 · 8 種結局"
+    },
+    "ko": {
+      "title": "진홍빛 장미 가면무도회",
+      "hook": "54-노드 다크 로맨스 · 핏빛 달이 뜨는 칼릭스 공작의 저택 7박, 유혹과 음모 그리고 300년 된 저주.",
+      "trope": "다크 로맨스 · 고딕 뱀파이어 · 4인 루트 · 8 엔딩"
+    },
+    "ja": {
+      "title": "深紅の薔薇の仮面舞踏会",
+      "hook": "54ノード・ダークロマンス。血月のカリクス公爵邸で過ごす七夜、誘惑と陰謀と300年の呪い。",
+      "trope": "ダークロマンス・ゴシック吸血鬼・4ルート・8エンディング"
+    }
+  },
+  "saga-05-backstage-idol-secret": {
+    "id": {
+      "title": "Di Balik Panggung: Dilarang Kamera",
+      "hook": "Saga Romantis Idol 54-Node · Hadapi risiko paparazzi, skandal viral, dan pengakuan cinta rahasia di belakang panggung arena.",
+      "trope": "Idol Rahasia · Paparazzi · 4 Rute · 8 Akhir"
+    },
+    "vi": {
+      "title": "Hậu Trường: Cấm Máy Ảnh",
+      "hook": "Saga Idol Bí Mật 54-Node · Đối mặt paparazzi, scandal bùng nổ và những lời tỏ tình nghẹt thở sau ánh đèn sân khấu vạn người.",
+      "trope": "Idol Giấu Mặt · Scandal · 4 Nhánh · 8 Kết Cục"
+    },
+    "es": {
+      "title": "Tras Bambalinas: Prohibido Cámaras",
+      "hook": "Saga Idol Secreta · Esquiva paparazzis, escándalos virales y confesiones prohibidas tras las luces del estadio.",
+      "trope": "Romance Idol Secreto · Paparazzi · 4 Rutas · 8 Finales"
+    },
+    "pt-BR": {
+      "title": "Bastidores: Proibido Câmeras",
+      "hook": "Saga Idol Secreta · Fuja de paparazzis, escândalos virais e confissões proibidas atrás das luzes da arena.",
+      "trope": "Idol Secreto · Paparazzi · 4 Rotas · 8 Finais"
+    },
+    "zh-TW": {
+      "title": "後台禁區：謝絕鏡頭",
+      "hook": "54 節點祕密偶像戀曲 · 在萬人舞台後躲避狗仔與炎上危機，展開令人屏息的祕密告白。",
+      "trope": "祕密偶像戀 · 狗仔危機 · 4 條路線 · 8 種結局"
+    },
+    "ko": {
+      "title": "백스테이지: 카메라 금지",
+      "hook": "54-노드 비밀 아이돌 로맨스 · 파파라치와 스캔들 사이, 만 명 함성 뒤편에서 피어나는 아슬아슬한 사내 연애.",
+      "trope": "비밀 아이돌 · 스캔들 · 4인 루트 · 8 엔딩"
+    },
+    "ja": {
+      "title": "バックステージ：撮影禁止",
+      "hook": "54ノード秘密のアイドル恋・パパラッチと炎上リスクをかわし、万人アリーナの舞台裏で交わす禁断の告白。",
+      "trope": "秘密のアイドル恋・スキャンダル・4ルート・8エンディング"
+    }
+  },
+  "saga-06-villainess-100-days": {
+    "id": {
+      "title": "100 Hari Mengubah Takdir Villainess",
+      "hook": "Saga Otome Villainess 51-Node · Bertahan 100 hari di game kencan istana mematikan dan tak sengaja membuat Pangeran, Jenderal Utara, dan Penyihir jatuh cinta.",
+      "trope": "Isekai Villainess · Hitung Mundur 100 Hari · 8 Akhir"
+    },
+    "vi": {
+      "title": "100 Ngày Viết Lại Vai Ác Nữ",
+      "hook": "Saga Xuyên Không Ác Nữ 51-Node · Sống sót 100 ngày trong game hẹn hò hoàng cung và vô tình khiến Thái tử, Tướng quân cùng Pháp sư mê mẩn.",
+      "trope": "Ác Nữ Xuyên Không · Đếm Ngược 100 Ngày · 8 Kết Cục"
+    },
+    "es": {
+      "title": "100 Días para Reescribir a la Villana",
+      "hook": "Saga Otome de Villana · Sobrevive 100 días en un sim de citas mortal mientras conquistas sin querer al Príncipe, al General del Norte y al Mago Prohibido.",
+      "trope": "Villana Isekai · Cuenta Regresiva · 8 Finales"
+    },
+    "pt-BR": {
+      "title": "100 Dias para Reescrever a Vilã",
+      "hook": "Saga Otome de Vilã · Sobreviva 100 dias em um jogo mortal enquanto conquista sem querer o Príncipe, o General do Norte e o Mago Proibido.",
+      "trope": "Vilã Isekai · Contagem de 100 Dias · 8 Finais"
+    },
+    "zh-TW": {
+      "title": "改寫惡役千金的一百天",
+      "hook": "51 節點轉生惡役 · 在致命宮廷戀愛遊戲裡求生 100 天，卻意外讓皇太子、北方將軍與禁忌法師全都愛上你！",
+      "trope": "異世界惡役千金 · 100 天倒數 · 8 種結局"
+    },
+    "ko": {
+      "title": "악녀의 운명을 바꾸는 100일",
+      "hook": "51-노드 악녀 빙의물 · 100일 뒤 파멸하는 악녀로 깨어났는데 황태자·북부대공·금지된 마법사까지 모두 집착하기 시작했다!",
+      "trope": "로판 악녀 빙의 · 100일 카운트다운 · 8 엔딩"
+    },
+    "ja": {
+      "title": "悪役令嬢を書き換える100日",
+      "hook": "51ノード悪役令嬢転生・破滅まで100日。運命に抗ううちに皇太子・北の将軍・禁術の魔導士が次々堕ちていく！",
+      "trope": "異世界悪役令嬢・100日カウントダウン・8エンディング"
+    }
+  },
+  "saga-07-midnight-izakaya-hearts": {
+    "id": {
+      "title": "Izakaya Tengah Malam: Delapan Kursi",
+      "hook": "Saga Romantis Dewasa Hangat 54-Node · Lentera kuning hangat, hujan larut malam, dan empat hati kesepian berbagi delapan kursi kayu.",
+      "trope": "Romantis Dewasa Hangat · Healing Tengah Malam · 8 Akhir"
+    },
+    "vi": {
+      "title": "Quán Izakaya Nửa Đêm: Tám Ghế Gỗ",
+      "hook": "Saga Ấm Áp 54-Node · Đèn lồng vàng dịu, mưa đêm muộn và bốn trái tim cô đơn cùng chia sẻ tám chiếc ghế gỗ.",
+      "trope": "Chữa Lành Đêm Khuya · Tình Yêu Trưởng Thành · 8 Kết Cục"
+    },
+    "es": {
+      "title": "Izakaya de Medianoche: Ocho Asientos",
+      "hook": "Saga Adulta Reconfortante · Linternas ámbar, lluvia nocturna y cuatro corazones solitarios compartiendo ocho sillas de madera.",
+      "trope": "Romance Acogedor · Sanación Nocturna · 8 Finales"
+    },
+    "pt-BR": {
+      "title": "Izakaya da Meia-Noite: Oito Assentos",
+      "hook": "Saga Adulta Aconchegante · Lanternas âmbar, chuva tarde da noite e quatro corações solitários dividindo oito banquetas de madeira.",
+      "trope": "Romance Aconchegante · Cura Noturna · 8 Finais"
+    },
+    "zh-TW": {
+      "title": "深夜居酒屋：八個木頭座位",
+      "hook": "54 節點大人系療癒 · 暖黃燈籠與深夜細雨中，四顆寂寞的心在 23:00 到 04:00 共享八張木椅。",
+      "trope": "深夜療癒 · 大人系戀愛 · 8 種結局"
+    },
+    "ko": {
+      "title": "심야 이자카야: 여덟 개의 자리",
+      "hook": "54-노드 어른의 힐링 로맨스 · 따뜻한 등불과 밤비 아래 23시부터 새벽 4시까지, 여덟 좌석을 나누는 네 사람.",
+      "trope": "심야 힐링 · 어른 로맨스 · 8 엔딩"
+    },
+    "ja": {
+      "title": "深夜居酒屋：八つの席",
+      "hook": "54ノード大人の癒やし恋・23時から4時まで、琥珀の提灯と夜雨の下で8席を分け合う4つの孤独な心。",
+      "trope": "深夜の癒やし・大人ロマンス・8エンディング"
+    }
+  },
+  "saga-08-cyber-neon-heartbreak": {
+    "id": {
+      "title": "Neon Bangkok 2099: Hati Tak Terretas",
+      "hook": "Saga Cyberpunk 52-Node · Bangkok 2099 diguyur hujan, di mana pembunuh cyborg, polisi siber, DJ bajak laut, dan rekan lama memperebutkan satu hati.",
+      "trope": "Aksi Cyberpunk × Romansa Takdir · 8 Akhir"
+    },
+    "vi": {
+      "title": "Neon Bangkok 2099: Trái Tim Không Thể Hack",
+      "hook": "Saga Cyberpunk 52-Node · Bangkok 2099 dưới mưa axit giữa sát thủ cyborg, cảnh sát mạng, DJ ngầm và người đồng đội đánh mất ký ức.",
+      "trope": "Hành Động Cyberpunk × Tình Yêu · 8 Kết Cục"
+    },
+    "es": {
+      "title": "Neón Bangkok 2099: Corazón Inhackeable",
+      "hook": "Saga Cyberpunk · Bangkok 2099 bajo lluvia ácida donde un asesino cíborg, un policía cibernético, una DJ pirata y un amor perdido luchan por un corazón.",
+      "trope": "Acción Cyberpunk × Romance · 8 Finales"
+    },
+    "pt-BR": {
+      "title": "Neon Bangkok 2099: Coração Inhackeável",
+      "hook": "Saga Cyberpunk · Bangkok 2099 sob chuva ácida onde um assassino ciborgue, um policial cibernético, uma DJ pirata e um amor perdido disputam um coração.",
+      "trope": "Ação Cyberpunk × Romance · 8 Finais"
+    },
+    "zh-TW": {
+      "title": "霓虹曼谷 2099：無法駭入的心",
+      "hook": "52 節點賽博龐克 · 2099 年酸雨曼谷中，叛逃改造殺手、網路刑警、地下 DJ 與失憶搭檔爭奪唯一無法駭入的心。",
+      "trope": "賽博動作 × 宿命戀曲 · 8 種結局"
+    },
+    "ko": {
+      "title": "네온 방콕 2099: 해킹 불가한 심장",
+      "hook": "52-노드 사이버펑크 · 산성비가 내리는 2099년 방콕, 사이보그 암살자와 사이버 형사, 해적 DJ, 잃어버린 파트너가 한 심장을 두고 맞선다.",
+      "trope": "사이버펑크 액션 × 로맨스 · 8 엔딩"
+    },
+    "ja": {
+      "title": "ネオン・バンコク2099：ハック不能の心",
+      "hook": "52ノード・サイバーパンク。酸性雨降る2099年バンコクでサイボーグ暗殺者・電脳刑事・海賊DJ・記憶喪失の相棒が交差。",
+      "trope": "サイバーパンク×運命の恋・8エンディング"
+    }
+  },
+  "saga-09-ancient-palace-lotus": {
+    "id": {
+      "title": "Paviliun Teratai di Bawah Bulan Gerhana",
+      "hook": "Saga Romantis Istana Kuno 51-Node · Intrik racun, paviliun teratai bermandi cahaya bulan, bisikan istana, dan empat hati memikat.",
+      "trope": "Romantis Istana Kuno · Misteri Herbal · 8 Akhir"
+    },
+    "vi": {
+      "title": "Liên Hoa Các Dưới Trăng Nguyệt Thực",
+      "hook": "Saga Cung Đấu Cổ Trang 51-Node · Âm mưu độc dược, hồ sen dưới trăng, lời thì thầm hậu cung và bốn trái tim đầy mê hoặc.",
+      "trope": "Cung Đấu Cổ Trang · Bí Ẩn Dược Liệu · 8 Kết Cục"
+    },
+    "es": {
+      "title": "Pabellón del Loto Bajo la Luna del Eclipse",
+      "hook": "Saga Histórica de Palacio · Complots de veneno, pabellones iluminados por la luna, susurros de la corte y cuatro corazones cautivadores.",
+      "trope": "Romance de Palacio · Misterio Herbal · 8 Finales"
+    },
+    "pt-BR": {
+      "title": "Pavilhão de Lótus Sob a Lua do Eclipse",
+      "hook": "Saga Histórica de Palácio · Tramas de veneno, pavilhões sob o luar, sussurros da corte e quatro corações cativantes.",
+      "trope": "Romance de Palácio · Mistério Herbal · 8 Finais"
+    },
+    "zh-TW": {
+      "title": "蝕月下的蓮花閣",
+      "hook": "51 節點古風宮廷 · 毒藥權謀與月下蓮亭之間，藥師少女周旋於四顆難以捉摸的悸動之心。",
+      "trope": "古風宮廷戀 · 草藥懸疑 · 8 種結局"
+    },
+    "ko": {
+      "title": "일식 달빛 아래 연화각",
+      "hook": "51-노드 궁중 사극 로맨스 · 독살 음모와 달빛 연꽃 정자, 궁중의 속삭임 속에 얽히는 네 사람의 마음.",
+      "trope": "궁중 사극 로맨스 · 약초 미스터리 · 8 엔딩"
+    },
+    "ja": {
+      "title": "蝕月の蓮花閣",
+      "hook": "51ノード宮廷時代ロマンス・毒の陰謀と月下の蓮亭、宮廷の囁きの中で交わる四つの心。",
+      "trope": "宮廷ロマンス・薬草ミステリー・8エンディング"
+    }
+  }
+}

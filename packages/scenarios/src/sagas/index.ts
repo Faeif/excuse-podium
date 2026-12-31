@@ -1,4 +1,5 @@
 import type { CatalogSummaryItem, PublicCatalogEpisode, SagaSpec } from '@ep/contracts'
+import sagaI18n from '../../catalog/saga-i18n.json' with { type: 'json' }
 import {
   ASTRA_ACADEMY_ID,
   ASTRA_ACADEMY_PUBLIC_EPISODE,
@@ -55,8 +56,19 @@ export function listCatalogSagaIds(): string[] {
   return [...CATALOG_SAGAS.keys()]
 }
 
+const SAGA_I18N = sagaI18NMap()
+function sagaI18NMap() {
+  return sagaI18n as Record<
+    string,
+    Record<string, { title?: string; hook?: string; trope?: string }>
+  >
+}
+
 export function listCatalogSagaSummaries(): CatalogSummaryItem[] {
-  return [...CATALOG_SAGAS.values()].map((entry) => entry.summary)
+  return [...CATALOG_SAGAS.values()].map((entry) => {
+    const localized = SAGA_I18N[entry.id]
+    return localized ? { ...entry.summary, localized } : entry.summary
+  })
 }
 
 export function getCatalogSagaPublicEpisode(id: string): PublicCatalogEpisode | null {

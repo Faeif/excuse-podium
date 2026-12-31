@@ -94,7 +94,7 @@ function HeroSlide({
   onSelect: (idx: number) => void
   onShuffle: () => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const count = slideIds.length
   const by = useByline(item.id)
   const { id, primaryBackdropId: place, leadAssetId: lead } = item
@@ -149,11 +149,11 @@ function HeroSlide({
           id="todays-pick"
           className="font-display text-heading font-black text-balance text-cream italic sm:text-display"
         >
-          {say(item.titleTh, item.titleEn)}
+          {item.localized?.[i18n.language]?.title ?? say(item.titleTh, item.titleEn)}
         </h2>
         <p className="-mt-1 text-label font-bold text-marquee">{by}</p>
         <p className="line-clamp-2 max-w-xl text-body text-cream max-sm:hidden">
-          {say(item.hookTh, item.hookEn)}
+          {item.localized?.[i18n.language]?.hook ?? say(item.hookTh, item.hookEn)}
         </p>
         <TryAnswer
           key={id}
