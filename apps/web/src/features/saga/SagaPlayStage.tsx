@@ -1300,7 +1300,8 @@ export function SagaPlayStage({
                 <section className="flex flex-col gap-2 rounded-xl border border-marquee/25 bg-ink/70 p-3.5">
                   <div className="flex flex-col gap-2">
                     {saga.presentation.hudMeters.map((m) => {
-                      const pct = Math.max(4, Math.min(100, Math.round((m.value / m.max) * 100)))
+                      const liveVal = session?.hudMeters?.[m.id] ?? m.value
+                      const pct = Math.max(4, Math.min(100, Math.round((liveVal / m.max) * 100)))
                       const tone = ACCENT_TONE_CLASS[m.tone]
                       return (
                         <div key={m.id} className="flex flex-col gap-1">
@@ -1309,7 +1310,7 @@ export function SagaPlayStage({
                               {locale === 'th' ? m.labelTh : m.labelEn}
                             </span>
                             <span className="font-mono text-cream-dim tabular-nums">
-                              {m.value}/{m.max}
+                              {liveVal}/{m.max}
                               {m.unit ? ` ${m.unit}` : ''}
                             </span>
                           </div>

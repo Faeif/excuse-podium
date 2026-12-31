@@ -352,12 +352,16 @@ export function registerSagaRoutes(
         role: found.spec.worldBible.personaConfig?.defaultRole,
         portrait: found.spec.worldBible.personaConfig?.defaultPortrait,
       }
+      const initialHudMeters = Object.fromEntries(
+        (found.spec.presentation?.hudMeters ?? []).map((m) => [m.id, m.value]),
+      )
       session = await activeStore.createSession({
         userId: effectiveUserId,
         storyKind: found.storyKind,
         storyId: idParsed.data,
         startNodeId,
         worldClockMin: parseStartClockMinutes(found.spec.worldBible.worldClock.startTime),
+        hudMeters: initialHudMeters,
         persona,
         modelTier,
       })

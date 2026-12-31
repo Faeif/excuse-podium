@@ -60,7 +60,18 @@ const SAGA_I18N = sagaI18NMap()
 function sagaI18NMap() {
   return sagaI18n as Record<
     string,
-    Record<string, { title?: string; hook?: string; trope?: string }>
+    Record<
+      string,
+      {
+        title?: string
+        hook?: string
+        trope?: string
+        initialStatus?: string
+        act1Header?: string
+        act1Desc?: string
+        act1LeadLine?: string
+      }
+    >
   >
 }
 

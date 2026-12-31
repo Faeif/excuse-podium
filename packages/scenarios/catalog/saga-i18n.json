@@ -3,333 +3,585 @@
     "id": {
       "title": "Akademi Pedang Astra: Gerhana Tanpa Mana",
       "hook": "Saga Anime 60-Node · Rakyat biasa tanpa mana memecahkan kristal evaluasi kerajaan dengan fisika pedang murni di tengah rival, romansa, dan gerhana matahari.",
-      "trope": "Akademi Pedang Manhwa · Sutradara AI Live · 60 Event · 10 Akhir"
+      "trope": "Akademi Pedang Manhwa · Sutradara AI Live · 60 Event · 10 Akhir",
+      "initialStatus": "Rakyat Biasa Peringkat D",
+      "act1Header": "Babak 1 · Malam Pedang Tanpa Mana",
+      "act1Desc": "Lintasi Gerbang Langit melayang, hadapi Vivienne, terima taruhan Scarlet, dan belah kayu tengah malam.",
+      "act1LeadLine": "Wah, wah... auramu menghentikan jam astral milikku."
     },
     "vi": {
       "title": "Học Viện Kiếm Astra: Nhật Thực Không Mana",
       "hook": "Saga Anime 60-Node · Thường dân không mana chém vỡ pha lê đánh giá hoàng gia bằng kiếm thuật thuần túy giữa đối thủ, tình cảm và nhật thực.",
-      "trope": "Học Viện Kiếm Manhwa · Đạo Diễn AI · 60 Sự Kiện · 10 Kết Cục"
+      "trope": "Học Viện Kiếm Manhwa · Đạo Diễn AI · 60 Sự Kiện · 10 Kết Cục",
+      "initialStatus": "Thường Dân Hạng D",
+      "act1Header": "Hồi 1 · Đêm Của Thanh Kiếm Không Mana",
+      "act1Desc": "Bước qua Cổng Trời, đối đầu Vivienne, nhận kèo cược của Scarlet và chém đôi khúc gỗ lúc nửa đêm.",
+      "act1LeadLine": "Ồ này... khí tức của bạn làm đồng hồ tinh tú của tôi ngừng chạy mất rồi."
     },
     "es": {
       "title": "Academia Espada Astra: Eclipse Sin Maná",
       "hook": "Saga Anime de 60 nodos · Un plebeyo sin maná rompe el cristal real con física de espada pura entre rivales, romance y un eclipse solar.",
-      "trope": "Academia de Espada · Director IA en vivo · 60 Eventos · 10 Finales"
+      "trope": "Academia de Espada · Director IA en vivo · 60 Eventos · 10 Finales",
+      "initialStatus": "Plebeyo de Rango D",
+      "act1Header": "Acto 1 · La Noche de la Espada sin Maná",
+      "act1Desc": "Cruza la Puerta del Cielo flotante, enfréntate a Vivienne, acepta la apuesta de Scarlet y parte el tronco a medianoche.",
+      "act1LeadLine": "Vaya, vaya... tu aura detuvo mi reloj astral."
     },
     "pt-BR": {
       "title": "Academia Lâmina Astra: Eclipse Sem Mana",
       "hook": "Saga Anime de 60 nós · Um plebeu sem mana estilhaça o cristal real com pura física de espada entre rivais, romance e um eclipse solar.",
-      "trope": "Academia Manhwa · Diretor IA ao vivo · 60 Eventos · 10 Finais"
+      "trope": "Academia Manhwa · Diretor IA ao vivo · 60 Eventos · 10 Finais",
+      "initialStatus": "Plebeu Rank D",
+      "act1Header": "Ato 1 · A Noite da Lâmina Sem Mana",
+      "act1Desc": "Atravesse o Portão Celeste flutuante, encare Vivienne, aceite a aposta de Scarlet e corte o tronco à meia-noite.",
+      "act1LeadLine": "Ora, ora... sua aura fez meu relógio astral parar."
     },
     "zh-TW": {
       "title": "阿斯特拉劍學院：無魔日蝕",
       "hook": "60 節點王道長篇 · 毫無魔力的平民少年以純粹劍術斬碎皇家測驗水晶，捲入宿敵、戀愛與日蝕之戰。",
-      "trope": "韓漫劍術學院 · AI 即時導演 · 60 事件網 · 10 種結局"
+      "trope": "韓漫劍術學院 · AI 即時導演 · 60 事件網 · 10 種結局",
+      "initialStatus": "D 級平民劍士",
+      "act1Header": "第一幕 · 無魔之刃的夜晚",
+      "act1Desc": "踏過浮空天門、正面對上薇薇安、接下史嘉蕾的賭約，並在午夜一劍斬斷圓木。",
+      "act1LeadLine": "哎呀哎呀……你的氣息竟然讓我的星辰懷錶停擺了。"
     },
     "ko": {
       "title": "아스트라 검술 아카데미: 무마나 일식",
       "hook": "60-노드 장편 사가 · 마나 제로 평민이 순수 검술로 왕립 평가 수정을 박살 내며 라이벌, 로맨스, 일식 전쟁에 휘말린다.",
-      "trope": "먼치킨 검술 아카데미 · AI 라이브 디렉터 · 60 이벤트 · 10 엔딩"
+      "trope": "먼치킨 검술 아카데미 · AI 라이브 디렉터 · 60 이벤트 · 10 엔딩",
+      "initialStatus": "D랭크 평민 검사",
+      "act1Header": "1막 · 무마나의 검이 깨어나는 밤",
+      "act1Desc": "하늘 문을 건너 비비엔과 맞서고, 스칼렛의 내기를 받아들여 한밤의 통나무를 단칼에 벤다.",
+      "act1LeadLine": "어머나… 당신 기운에 내 성운 시계가 멈춰 버렸네요."
     },
     "ja": {
       "title": "アストラ剣術学院：無魔の日蝕",
       "hook": "60ノード長編サーガ・魔力ゼロの平民が純粋な剣技で王立水晶を砕き、ライバル・恋・日蝕の戦いへ。",
-      "trope": "剣術アカデミー・AIライブ演出・60イベント・10エンディング"
+      "trope": "剣術アカデミー・AIライブ演出・60イベント・10エンディング",
+      "initialStatus": "Dランクの平民剣士",
+      "act1Header": "第1幕・魔力ゼロの刃の夜",
+      "act1Desc": "天空門を渡り、ヴィヴィアンと対峙し、スカーレットの賭けを受けて真夜中の丸太を一刀両断する。",
+      "act1LeadLine": "あらあら……あなたの気配、私の星時計を止めてしまいましたね。"
     }
   },
   "saga-02-velvet-contract": {
     "id": {
       "title": "Kontrak Beludru: 90 Hari di Bawah Neon",
       "hook": "Saga Romantis CEO 55-Node · Pernikahan kontrak 90 hari di bawah lampu neon Bangkok dengan pewaris dingin, mantan saingan, sekretaris setia, dan sahabat tersayang.",
-      "trope": "CEO Dingin · Nikah Kontrak · 4 Rute Cinta · 8 Akhir"
+      "trope": "CEO Dingin · Nikah Kontrak · 4 Rute Cinta · 8 Akhir",
+      "initialStatus": "Orang Asing yang Terikat Klausul 7",
+      "act1Header": "Babak 1 · Klausul 7",
+      "act1Desc": "Tandatangani kontrak 90 hari, masuk ke penthouse, dan lewati badai media pertama.",
+      "act1LeadLine": "Asal jangan jatuh cinta padaku."
     },
     "vi": {
       "title": "Hợp Đồng Nhung: 90 Ngày Dưới Ánh Neon",
       "hook": "Saga Tổng Tài 55-Node · Hôn nhân hợp đồng 90 ngày giữa ánh neon Bangkok với người thừa kế lạnh lùng, tình cũ, thư ký trung thành và bạn thân.",
-      "trope": "Tổng Tài Lạnh Lùng · Hôn Nhân Hợp Đồng · 4 Nhánh Tình · 8 Kết Cục"
+      "trope": "Tổng Tài Lạnh Lùng · Hôn Nhân Hợp Đồng · 4 Nhánh Tình · 8 Kết Cục",
+      "initialStatus": "Người Lạ Ràng Buộc Bởi Điều Khoản 7",
+      "act1Header": "Hồi 1 · Điều Khoản 7",
+      "act1Desc": "Ký hợp đồng 90 ngày, bước vào căn penthouse và vượt qua cơn bão truyền thông đầu tiên.",
+      "act1LeadLine": "Chỉ cần đừng yêu tôi là được."
     },
     "es": {
       "title": "Contrato de Terciopelo: 90 Días Bajo Neón",
       "hook": "Saga CEO de 55 nodos · Matrimonio por contrato de 90 días bajo el neón de Bangkok con un heredero frío, un ex rival, una secretaria leal y tu mejor amigo.",
-      "trope": "CEO Frío · Matrimonio Falso · 4 Intereses · 8 Finales"
+      "trope": "CEO Frío · Matrimonio Falso · 4 Intereses · 8 Finales",
+      "initialStatus": "Extraños Atados por la Cláusula 7",
+      "act1Header": "Acto 1 · Cláusula 7",
+      "act1Desc": "Firma el contrato de 90 días, entra al penthouse y sobrevive a la primera tormenta mediática.",
+      "act1LeadLine": "Solo no te enamores de mí."
     },
     "pt-BR": {
       "title": "Contrato de Veludo: 90 Dias Sob Neon",
       "hook": "Saga CEO de 55 nós · Casamento por contrato de 90 dias sob as luzes neon de Bangkok com um herdeiro frio, um ex rival, uma secretária leal e seu melhor amigo.",
-      "trope": "CEO Frio · Casamento Falso · 4 Rotas · 8 Finais"
+      "trope": "CEO Frio · Casamento Falso · 4 Rotas · 8 Finais",
+      "initialStatus": "Estranhos Presos à Cláusula 7",
+      "act1Header": "Ato 1 · Cláusula 7",
+      "act1Desc": "Assine o contrato de 90 dias, entre na cobertura e sobreviva à primeira tempestade da imprensa.",
+      "act1LeadLine": "Só não se apaixone por mim."
     },
     "zh-TW": {
       "title": "絲絨契約：霓虹下的九十日",
       "hook": "55 節點總裁長篇 · 曼谷霓虹燈下的 90 天契約婚姻，面對冷面繼承人、前任宿敵、忠誠秘書與深情摯友。",
-      "trope": "冷面總裁 · 契約婚姻 · 4 條戀愛線 · 8 種結局"
+      "trope": "冷面總裁 · 契約婚姻 · 4 條戀愛線 · 8 種結局",
+      "initialStatus": "被第七條款綁住的陌生人",
+      "act1Header": "第一幕 · 第七條款",
+      "act1Desc": "簽下 90 天契約、踏入頂層豪宅，並熬過第一場媒體風暴。",
+      "act1LeadLine": "別愛上我就好。"
     },
     "ko": {
       "title": "벨벳 계약: 네온 아래 90일",
       "hook": "55-노드 재벌 로맨스 · 방콕 네온 아래 차가운 후계자와의 90일 계약결혼, 돌아온 전 애인, 비밀을 쥔 비서, 5년 지기 남사친.",
-      "trope": "차도남 CEO · 계약결혼 · 4인 루트 · 8 엔딩"
+      "trope": "차도남 CEO · 계약결혼 · 4인 루트 · 8 엔딩",
+      "initialStatus": "제7조항으로 묶인 낯선 두 사람",
+      "act1Header": "1막 · 제7조항",
+      "act1Desc": "90일 계약서에 서명하고 펜트하우스에 입성해 첫 언론 폭풍을 버텨낸다.",
+      "act1LeadLine": "나한테 반하지만 마."
     },
     "ja": {
       "title": "ベルベット契約：ネオン下の90日",
       "hook": "55ノード社長ロマンス・ネオン輝くバンコクで冷酷な御曹司と90日間の契約結婚。元恋人、秘書、幼馴染が交錯。",
-      "trope": "冷徹CEO・契約結婚・4ルート・8エンディング"
+      "trope": "冷徹CEO・契約結婚・4ルート・8エンディング",
+      "initialStatus": "第7条で結ばれた他人",
+      "act1Header": "第1幕・第7条",
+      "act1Desc": "90日契約にサインし、ペントハウスへ。最初の報道嵐を乗り切る。",
+      "act1LeadLine": "俺に本気にならないでくれ。"
     }
   },
   "saga-03-rain-at-bus-stop-9": {
     "id": {
       "title": "Hujan di Halte Bus No. 9",
       "hook": "Saga Cinta Pertama 54-Node · Berbagi satu payung bening di Halte No. 9 dari musim hujan Juni hingga malam kembang api November.",
-      "trope": "Cinta Pertama Kampus · Nuansa Hujan Shinkai · 4 Rute · 8 Akhir"
+      "trope": "Cinta Pertama Kampus · Nuansa Hujan Shinkai · 4 Rute · 8 Akhir",
+      "initialStatus": "Orang Asing di Bawah Satu Payung Bening",
+      "act1Header": "Babak 1 · Juni & Payung Bening",
+      "act1Desc": "Bertemu di bawah satu payung bening dan perlahan mendekat dengan keempat hati.",
+      "act1LeadLine": "Semoga busnya agak lama datangnya."
     },
     "vi": {
       "title": "Cơn Mưa Ở Trạm Xe Buýt Số 9",
       "hook": "Saga Tình Đầu 54-Node · Chung một chiếc ô trong suốt tại trạm số 9 từ mùa mưa tháng 6 đến đêm pháo hoa tháng 11.",
-      "trope": "Tình Đầu Học Đường · Không Khí Mưa Shinkai · 4 Nhánh · 8 Kết Cục"
+      "trope": "Tình Đầu Học Đường · Không Khí Mưa Shinkai · 4 Nhánh · 8 Kết Cục",
+      "initialStatus": "Người Lạ Chung Một Chiếc Ô Trong Suốt",
+      "act1Header": "Hồi 1 · Tháng 6 & Chiếc Ô Trong",
+      "act1Desc": "Gặp nhau dưới một chiếc ô trong suốt và xích lại gần hơn với cả bốn trái tim.",
+      "act1LeadLine": "Mong là xe buýt tới trễ một chút."
     },
     "es": {
       "title": "Lluvia en la Parada N.º 9",
       "hook": "Saga de Primer Amor · Comparte un paraguas transparente en la parada 9 desde las lluvias de junio hasta los fuegos artificiales de noviembre.",
-      "trope": "Primer Amor Campus · Vibe Lluvia · 4 Rutas · 8 Finales"
+      "trope": "Primer Amor Campus · Vibe Lluvia · 4 Rutas · 8 Finales",
+      "initialStatus": "Extraños Bajo un Paraguas Transparente",
+      "act1Header": "Acto 1 · Junio y el Paraguas Claro",
+      "act1Desc": "Encuentros bajo un solo paraguas transparente mientras te acercas a cuatro corazones.",
+      "act1LeadLine": "Ojalá el autobús tarde un poco más."
     },
     "pt-BR": {
       "title": "Chuva no Ponto de Ônibus Nº 9",
       "hook": "Saga Primeiro Amor · Divida um guarda-chuva transparente no Ponto 9 das chuvas de junho até a noite dos fogos em novembro.",
-      "trope": "Primeiro Amor · Clima de Chuva · 4 Rotas · 8 Finais"
+      "trope": "Primeiro Amor · Clima de Chuva · 4 Rotas · 8 Finais",
+      "initialStatus": "Estranhos Sob o Mesmo Guarda-Chuva",
+      "act1Header": "Ato 1 · Junho e o Guarda-Chuva Claro",
+      "act1Desc": "Encontre-se sob um único guarda-chuva transparente e aproxime-se de quatro corações.",
+      "act1LeadLine": "Tomara que o ônibus demore um pouco."
     },
     "zh-TW": {
       "title": "九號公車站的雨季",
       "hook": "54 節點青春初戀 · 在九號公車站共撐一把透明傘，從六月梅雨一路走到十一月的煙火之夜。",
-      "trope": "校園初戀 · 雨景電影感 · 4 條戀愛線 · 8 種結局"
+      "trope": "校園初戀 · 雨景電影感 · 4 條戀愛線 · 8 種結局",
+      "initialStatus": "共撐一把透明傘的陌生人",
+      "act1Header": "第一幕 · 六月與透明雨傘",
+      "act1Desc": "在同一把透明傘下相遇，慢慢走進四個人的心裡。",
+      "act1LeadLine": "希望公車晚一點再來。"
     },
     "ko": {
       "title": "9번 버스 정류장의 비",
       "hook": "54-노드 캠퍼스 첫사랑 · 6월 장마부터 11월 불꽃놀이 밤까지, 투명 우산 하나를 함께 쓰는 청춘 로맨스.",
-      "trope": "캠퍼스 첫사랑 · 감성 비 · 4인 루트 · 8 엔딩"
+      "trope": "캠퍼스 첫사랑 · 감성 비 · 4인 루트 · 8 엔딩",
+      "initialStatus": "투명 우산 하나 아래의 낯선 사이",
+      "act1Header": "1막 · 6월과 투명 우산",
+      "act1Desc": "투명 우산 하나를 나눠 쓰며 네 사람의 마음에 천천히 가까워진다.",
+      "act1LeadLine": "버스가 조금 늦게 왔으면 좋겠어."
     },
     "ja": {
       "title": "9番バス停の雨",
       "hook": "54ノード青春初恋・6月の梅雨から11月の花火の夜まで、9番バス停で1本のビニール傘を分け合う物語。",
-      "trope": "学園初恋・雨の情景・4ルート・8エンディング"
+      "trope": "学園初恋・雨の情景・4ルート・8エンディング",
+      "initialStatus": "1本のビニール傘の下の他人",
+      "act1Header": "第1幕・6月とビニール傘",
+      "act1Desc": "透明な傘を分け合いながら、4つの心へと少しずつ近づいていく。",
+      "act1LeadLine": "バス、もう少し遅く来ないかな。"
     }
   },
   "saga-04-crimson-masquerade": {
     "id": {
       "title": "Topeng Mawar Merah Tua",
       "hook": "Saga Dark Romance Gothic 54-Node · Tujuh malam bulan darah di manor Duke Calix, menyeimbangkan godaan, intrik, dan kutukan 300 tahun.",
-      "trope": "Dark Romance · Vampir Gothic · 4 Rute · 8 Akhir"
+      "trope": "Dark Romance · Vampir Gothic · 4 Rute · 8 Akhir",
+      "initialStatus": "Penyusup Bertopeng",
+      "act1Header": "Babak 1 · Malam 1–2",
+      "act1Desc": "Masuki pesta topeng bulan darah dan mulailah dansa waltz berbahaya pertamamu.",
+      "act1LeadLine": "Matamu tidak bisa berbohong."
     },
     "vi": {
       "title": "Dạ Hội Hoa Hồng Đỏ Thẫm",
       "hook": "Saga Tình Yêu U Tối 54-Node · Bảy đêm trăng máu tại dinh thự Công tước Calix giữa cám dỗ, âm mưu và lời nguyền 300 năm.",
-      "trope": "Tình Yêu U Tối · Ma Cà Rồng · 4 Nhánh · 8 Kết Cục"
+      "trope": "Tình Yêu U Tối · Ma Cà Rồng · 4 Nhánh · 8 Kết Cục",
+      "initialStatus": "Kẻ Đột Nhập Đeo Mặt Nạ",
+      "act1Header": "Hồi 1 · Đêm 1–2",
+      "act1Desc": "Bước vào vũ hội trăng máu và khiêu vũ điệu valse nguy hiểm đầu tiên.",
+      "act1LeadLine": "Đôi mắt em không biết nói dối đâu."
     },
     "es": {
       "title": "Baile de Máscaras Rosa Carmesí",
       "hook": "Saga Dark Romance Gótica · Siete noches de luna de sangre en la mansión del duque Calix entre tentación, intriga y una maldición de 300 años.",
-      "trope": "Dark Romance · Vampiros Góticos · 4 Rutas · 8 Finales"
+      "trope": "Dark Romance · Vampiros Góticos · 4 Rutas · 8 Finales",
+      "initialStatus": "Intruso Enmascarado",
+      "act1Header": "Acto 1 · Noches 1–2",
+      "act1Desc": "Entra al baile de la luna de sangre y baila tu primer vals peligroso.",
+      "act1LeadLine": "Tus ojos no saben mentir."
     },
     "pt-BR": {
       "title": "Baile de Máscaras Rosa Carmesim",
       "hook": "Saga Dark Romance Gótica · Sete noites de lua de sangue na mansão do Duque Calix entre tentação, intriga e uma maldição de 300 anos.",
-      "trope": "Dark Romance · Vampiros Góticos · 4 Rotas · 8 Finais"
+      "trope": "Dark Romance · Vampiros Góticos · 4 Rotas · 8 Finais",
+      "initialStatus": "Intruso Mascarado",
+      "act1Header": "Ato 1 · Noites 1–2",
+      "act1Desc": "Entre no baile da lua de sangue e dance sua primeira valsa perigosa.",
+      "act1LeadLine": "Seus olhos não conseguem mentir."
     },
     "zh-TW": {
       "title": "緋紅薔薇假面舞會",
       "hook": "54 節點暗黑羅曼史 · 在卡利克斯公爵的血月古堡度過七夜，於誘惑、陰謀與三百年詛咒間起舞。",
-      "trope": "暗黑羅曼史 · 哥德吸血鬼 · 4 條路線 · 8 種結局"
+      "trope": "暗黑羅曼史 · 哥德吸血鬼 · 4 條路線 · 8 種結局",
+      "initialStatus": "戴著面具的闖入者",
+      "act1Header": "第一幕 · 第一至二夜",
+      "act1Desc": "踏入血月假面舞會，跳下第一支危險的華爾滋。",
+      "act1LeadLine": "你的眼睛可不會說謊。"
     },
     "ko": {
       "title": "진홍빛 장미 가면무도회",
       "hook": "54-노드 다크 로맨스 · 핏빛 달이 뜨는 칼릭스 공작의 저택 7박, 유혹과 음모 그리고 300년 된 저주.",
-      "trope": "다크 로맨스 · 고딕 뱀파이어 · 4인 루트 · 8 엔딩"
+      "trope": "다크 로맨스 · 고딕 뱀파이어 · 4인 루트 · 8 엔딩",
+      "initialStatus": "가면을 쓴 침입자",
+      "act1Header": "1막 · 첫째~둘째 밤",
+      "act1Desc": "붉은 달 무도회에 발을 들이고 첫 번째 위험한 왈츠를 춘다.",
+      "act1LeadLine": "네 눈동자는 거짓말을 못 해."
     },
     "ja": {
       "title": "深紅の薔薇の仮面舞踏会",
       "hook": "54ノード・ダークロマンス。血月のカリクス公爵邸で過ごす七夜、誘惑と陰謀と300年の呪い。",
-      "trope": "ダークロマンス・ゴシック吸血鬼・4ルート・8エンディング"
+      "trope": "ダークロマンス・ゴシック吸血鬼・4ルート・8エンディング",
+      "initialStatus": "仮面をつけた侵入者",
+      "act1Header": "第1幕・第1〜2夜",
+      "act1Desc": "血月の仮面舞踏会へ足を踏み入れ、最初の危険なワルツを踊る。",
+      "act1LeadLine": "その瞳は嘘をつけませんよ。"
     }
   },
   "saga-05-backstage-idol-secret": {
     "id": {
       "title": "Di Balik Panggung: Dilarang Kamera",
       "hook": "Saga Romantis Idol 54-Node · Hadapi risiko paparazzi, skandal viral, dan pengakuan cinta rahasia di belakang panggung arena.",
-      "trope": "Idol Rahasia · Paparazzi · 4 Rute · 8 Akhir"
+      "trope": "Idol Rahasia · Paparazzi · 4 Rute · 8 Akhir",
+      "initialStatus": "Manajer & Idol — Hubungan Terlarang",
+      "act1Header": "Babak 1 · Belakang Panggung & Kilatan Pertama",
+      "act1Desc": "Hindari kamera paparazzi, berbisik lewat in-ear, dan lewati rumor pertama.",
+      "act1LeadLine": "Jangan lepaskan tanganku."
     },
     "vi": {
       "title": "Hậu Trường: Cấm Máy Ảnh",
       "hook": "Saga Idol Bí Mật 54-Node · Đối mặt paparazzi, scandal bùng nổ và những lời tỏ tình nghẹt thở sau ánh đèn sân khấu vạn người.",
-      "trope": "Idol Giấu Mặt · Scandal · 4 Nhánh · 8 Kết Cục"
+      "trope": "Idol Giấu Mặt · Scandal · 4 Nhánh · 8 Kết Cục",
+      "initialStatus": "Quản Lý & Idol — Tuyệt Đối Cấm Kỵ",
+      "act1Header": "Hồi 1 · Hậu Trường & Đèn Flash Đầu Tiên",
+      "act1Desc": "Trốn ống kính săn ảnh, thì thầm qua tai nghe in-ear và vượt qua tin đồn đầu tiên.",
+      "act1LeadLine": "Đừng buông tay nhé."
     },
     "es": {
       "title": "Tras Bambalinas: Prohibido Cámaras",
       "hook": "Saga Idol Secreta · Esquiva paparazzis, escándalos virales y confesiones prohibidas tras las luces del estadio.",
-      "trope": "Romance Idol Secreto · Paparazzi · 4 Rutas · 8 Finales"
+      "trope": "Romance Idol Secreto · Paparazzi · 4 Rutas · 8 Finales",
+      "initialStatus": "Mánager e Idol — Estrictamente Prohibido",
+      "act1Header": "Acto 1 · Camerinos y Primer Flash",
+      "act1Desc": "Escapa de los flashes, susurra por el audífono y sobrevive al primer rumor.",
+      "act1LeadLine": "No me sueltes."
     },
     "pt-BR": {
       "title": "Bastidores: Proibido Câmeras",
       "hook": "Saga Idol Secreta · Fuja de paparazzis, escândalos virais e confissões proibidas atrás das luzes da arena.",
-      "trope": "Idol Secreto · Paparazzi · 4 Rotas · 8 Finais"
+      "trope": "Idol Secreto · Paparazzi · 4 Rotas · 8 Finais",
+      "initialStatus": "Empresário e Idol — Estritamente Proibido",
+      "act1Header": "Ato 1 · Bastidores e Primeiro Flash",
+      "act1Desc": "Fuja dos flashes, sussurre pelo ponto eletrônico e sobreviva ao primeiro boato.",
+      "act1LeadLine": "Não solte a minha mão."
     },
     "zh-TW": {
       "title": "後台禁區：謝絕鏡頭",
       "hook": "54 節點祕密偶像戀曲 · 在萬人舞台後躲避狗仔與炎上危機，展開令人屏息的祕密告白。",
-      "trope": "祕密偶像戀 · 狗仔危機 · 4 條路線 · 8 種結局"
+      "trope": "祕密偶像戀 · 狗仔危機 · 4 條路線 · 8 種結局",
+      "initialStatus": "經紀人與偶像 — 絕對禁忌",
+      "act1Header": "第一幕 · 後台與第一道閃光燈",
+      "act1Desc": "躲開狗仔鏡頭、透過耳返低語，並扛住第一場緋聞風波。",
+      "act1LeadLine": "別放開我的手。"
     },
     "ko": {
       "title": "백스테이지: 카메라 금지",
       "hook": "54-노드 비밀 아이돌 로맨스 · 파파라치와 스캔들 사이, 만 명 함성 뒤편에서 피어나는 아슬아슬한 사내 연애.",
-      "trope": "비밀 아이돌 · 스캔들 · 4인 루트 · 8 엔딩"
+      "trope": "비밀 아이돌 · 스캔들 · 4인 루트 · 8 엔딩",
+      "initialStatus": "매니저와 아이돌 — 절대 금지된 관계",
+      "act1Header": "1막 · 백스테이지와 첫 플래시",
+      "act1Desc": "플래시를 피해 도망치고 인이어로 속삭이며 첫 스캔들을 버텨낸다.",
+      "act1LeadLine": "손 놓지 마."
     },
     "ja": {
       "title": "バックステージ：撮影禁止",
       "hook": "54ノード秘密のアイドル恋・パパラッチと炎上リスクをかわし、万人アリーナの舞台裏で交わす禁断の告白。",
-      "trope": "秘密のアイドル恋・スキャンダル・4ルート・8エンディング"
+      "trope": "秘密のアイドル恋・スキャンダル・4ルート・8エンディング",
+      "initialStatus": "マネージャーとアイドル・絶対秘密",
+      "act1Header": "第1幕・舞台裏と最初のフラッシュ",
+      "act1Desc": "フラッシュをかいくぐり、イヤモニ越しに囁き合い、最初の噂を乗り切る。",
+      "act1LeadLine": "離さないでね。"
     }
   },
   "saga-06-villainess-100-days": {
     "id": {
       "title": "100 Hari Mengubah Takdir Villainess",
       "hook": "Saga Otome Villainess 51-Node · Bertahan 100 hari di game kencan istana mematikan dan tak sengaja membuat Pangeran, Jenderal Utara, dan Penyihir jatuh cinta.",
-      "trope": "Isekai Villainess · Hitung Mundur 100 Hari · 8 Akhir"
+      "trope": "Isekai Villainess · Hitung Mundur 100 Hari · 8 Akhir",
+      "initialStatus": "Dibenci Seluruh Kekaisaran",
+      "act1Header": "Babak 1 · Hari 100–75",
+      "act1Desc": "Balikkan pembatalan pertunangan dan buat semua tokoh utama terkejut.",
+      "act1LeadLine": "Aku akan menulis ulang naskah ini sendiri."
     },
     "vi": {
       "title": "100 Ngày Viết Lại Vai Ác Nữ",
       "hook": "Saga Xuyên Không Ác Nữ 51-Node · Sống sót 100 ngày trong game hẹn hò hoàng cung và vô tình khiến Thái tử, Tướng quân cùng Pháp sư mê mẩn.",
-      "trope": "Ác Nữ Xuyên Không · Đếm Ngược 100 Ngày · 8 Kết Cục"
+      "trope": "Ác Nữ Xuyên Không · Đếm Ngược 100 Ngày · 8 Kết Cục",
+      "initialStatus": "Bị Cả Đế Quốc Căm Ghét",
+      "act1Header": "Hồi 1 · Ngày 100–75",
+      "act1Desc": "Lật ngược màn hủy hôn và khiến mọi nam chính đều trở tay không kịp.",
+      "act1LeadLine": "Ta sẽ tự tay viết lại kịch bản này."
     },
     "es": {
       "title": "100 Días para Reescribir a la Villana",
       "hook": "Saga Otome de Villana · Sobrevive 100 días en un sim de citas mortal mientras conquistas sin querer al Príncipe, al General del Norte y al Mago Prohibido.",
-      "trope": "Villana Isekai · Cuenta Regresiva · 8 Finales"
+      "trope": "Villana Isekai · Cuenta Regresiva · 8 Finales",
+      "initialStatus": "Odiada por Todo el Imperio",
+      "act1Header": "Acto 1 · Días 100–75",
+      "act1Desc": "Da la vuelta a la ruptura del compromiso y sorprende a cada protagonista.",
+      "act1LeadLine": "Reescribiré este guion yo mismo."
     },
     "pt-BR": {
       "title": "100 Dias para Reescrever a Vilã",
       "hook": "Saga Otome de Vilã · Sobreviva 100 dias em um jogo mortal enquanto conquista sem querer o Príncipe, o General do Norte e o Mago Proibido.",
-      "trope": "Vilã Isekai · Contagem de 100 Dias · 8 Finais"
+      "trope": "Vilã Isekai · Contagem de 100 Dias · 8 Finais",
+      "initialStatus": "Odiada por Todo o Império",
+      "act1Header": "Ato 1 · Dias 100–75",
+      "act1Desc": "Vire o jogo no rompimento do noivado e pegue cada protagonista de surpresa.",
+      "act1LeadLine": "Eu mesmo vou reescrever este roteiro."
     },
     "zh-TW": {
       "title": "改寫惡役千金的一百天",
       "hook": "51 節點轉生惡役 · 在致命宮廷戀愛遊戲裡求生 100 天，卻意外讓皇太子、北方將軍與禁忌法師全都愛上你！",
-      "trope": "異世界惡役千金 · 100 天倒數 · 8 種結局"
+      "trope": "異世界惡役千金 · 100 天倒數 · 8 種結局",
+      "initialStatus": "被全帝國唾棄的惡役",
+      "act1Header": "第一幕 · 第 100–75 天",
+      "act1Desc": "翻轉退婚大戲，讓每一位男主角都徹底失算。",
+      "act1LeadLine": "這份劇本，由我親自改寫。"
     },
     "ko": {
       "title": "악녀의 운명을 바꾸는 100일",
       "hook": "51-노드 악녀 빙의물 · 100일 뒤 파멸하는 악녀로 깨어났는데 황태자·북부대공·금지된 마법사까지 모두 집착하기 시작했다!",
-      "trope": "로판 악녀 빙의 · 100일 카운트다운 · 8 엔딩"
+      "trope": "로판 악녀 빙의 · 100일 카운트다운 · 8 엔딩",
+      "initialStatus": "제국 전체가 미워하는 악녀",
+      "act1Header": "1막 · D-100 ~ D-75",
+      "act1Desc": "파혼 선언의 판을 뒤집어 모든 공략 캐릭터를 당황하게 만든다.",
+      "act1LeadLine": "이 대본은 내가 직접 다시 쓰겠어."
     },
     "ja": {
       "title": "悪役令嬢を書き換える100日",
       "hook": "51ノード悪役令嬢転生・破滅まで100日。運命に抗ううちに皇太子・北の将軍・禁術の魔導士が次々堕ちていく！",
-      "trope": "異世界悪役令嬢・100日カウントダウン・8エンディング"
+      "trope": "異世界悪役令嬢・100日カウントダウン・8エンディング",
+      "initialStatus": "帝国中から嫌われた悪役令嬢",
+      "act1Header": "第1幕・残り100〜75日",
+      "act1Desc": "婚約破棄の場をひっくり返し、すべての攻略対象の予想を裏切る。",
+      "act1LeadLine": "この脚本は私が自分で書き換える。"
     }
   },
   "saga-07-midnight-izakaya-hearts": {
     "id": {
       "title": "Izakaya Tengah Malam: Delapan Kursi",
       "hook": "Saga Romantis Dewasa Hangat 54-Node · Lentera kuning hangat, hujan larut malam, dan empat hati kesepian berbagi delapan kursi kayu.",
-      "trope": "Romantis Dewasa Hangat · Healing Tengah Malam · 8 Akhir"
+      "trope": "Romantis Dewasa Hangat · Healing Tengah Malam · 8 Akhir",
+      "initialStatus": "Orang Asing di Meja Konter",
+      "act1Header": "Babak 1 · 23:30 Kursi 8",
+      "act1Desc": "Bertemu di bawah lampion hangat dan rintik hujan tengah malam.",
+      "act1LeadLine": "Belum siap pulang ke rumah?"
     },
     "vi": {
       "title": "Quán Izakaya Nửa Đêm: Tám Ghế Gỗ",
       "hook": "Saga Ấm Áp 54-Node · Đèn lồng vàng dịu, mưa đêm muộn và bốn trái tim cô đơn cùng chia sẻ tám chiếc ghế gỗ.",
-      "trope": "Chữa Lành Đêm Khuya · Tình Yêu Trưởng Thành · 8 Kết Cục"
+      "trope": "Chữa Lành Đêm Khuya · Tình Yêu Trưởng Thành · 8 Kết Cục",
+      "initialStatus": "Người Lạ Bên Quầy Gỗ",
+      "act1Header": "Hồi 1 · 23:30 Ghế Số 8",
+      "act1Desc": "Gặp gỡ dưới ánh đèn lồng ấm áp và cơn mưa khuya dịu dàng.",
+      "act1LeadLine": "Vẫn chưa muốn về nhà sao?"
     },
     "es": {
       "title": "Izakaya de Medianoche: Ocho Asientos",
       "hook": "Saga Adulta Reconfortante · Linternas ámbar, lluvia nocturna y cuatro corazones solitarios compartiendo ocho sillas de madera.",
-      "trope": "Romance Acogedor · Sanación Nocturna · 8 Finales"
+      "trope": "Romance Acogedor · Sanación Nocturna · 8 Finales",
+      "initialStatus": "Extraños en la Barra",
+      "act1Header": "Acto 1 · 23:30 Asiento 8",
+      "act1Desc": "Encuentros bajo faroles ámbar y una cálida lluvia de medianoche.",
+      "act1LeadLine": "¿Aún no quieres volver a casa?"
     },
     "pt-BR": {
       "title": "Izakaya da Meia-Noite: Oito Assentos",
       "hook": "Saga Adulta Aconchegante · Lanternas âmbar, chuva tarde da noite e quatro corações solitários dividindo oito banquetas de madeira.",
-      "trope": "Romance Aconchegante · Cura Noturna · 8 Finais"
+      "trope": "Romance Aconchegante · Cura Noturna · 8 Finais",
+      "initialStatus": "Estranhos no Balcão",
+      "act1Header": "Ato 1 · 23:30 Lugar 8",
+      "act1Desc": "Encontre-se sob lanternas âmbar e a chuva morna da madrugada.",
+      "act1LeadLine": "Ainda não está pronto para ir para casa?"
     },
     "zh-TW": {
       "title": "深夜居酒屋：八個木頭座位",
       "hook": "54 節點大人系療癒 · 暖黃燈籠與深夜細雨中，四顆寂寞的心在 23:00 到 04:00 共享八張木椅。",
-      "trope": "深夜療癒 · 大人系戀愛 · 8 種結局"
+      "trope": "深夜療癒 · 大人系戀愛 · 8 種結局",
+      "initialStatus": "吧台旁的陌生人",
+      "act1Header": "第一幕 · 23:30 八號座位",
+      "act1Desc": "在琥珀燈籠與微溫夜雨下悄然相遇。",
+      "act1LeadLine": "還不想回家嗎？"
     },
     "ko": {
       "title": "심야 이자카야: 여덟 개의 자리",
       "hook": "54-노드 어른의 힐링 로맨스 · 따뜻한 등불과 밤비 아래 23시부터 새벽 4시까지, 여덟 좌석을 나누는 네 사람.",
-      "trope": "심야 힐링 · 어른 로맨스 · 8 엔딩"
+      "trope": "심야 힐링 · 어른 로맨스 · 8 엔딩",
+      "initialStatus": "카운터 옆 낯선 두 사람",
+      "act1Header": "1막 · 23:30 8번 좌석",
+      "act1Desc": "호박빛 등불과 따뜻한 밤비 아래에서 마주 앉는다.",
+      "act1LeadLine": "아직 집에 가기 싫죠?"
     },
     "ja": {
       "title": "深夜居酒屋：八つの席",
       "hook": "54ノード大人の癒やし恋・23時から4時まで、琥珀の提灯と夜雨の下で8席を分け合う4つの孤独な心。",
-      "trope": "深夜の癒やし・大人ロマンス・8エンディング"
+      "trope": "深夜の癒やし・大人ロマンス・8エンディング",
+      "initialStatus": "カウンター席の他人",
+      "act1Header": "第1幕・23:30 8番席",
+      "act1Desc": "琥珀色の提灯とあたたかい夜雨の下で出会う。",
+      "act1LeadLine": "まだ帰りたくないですか？"
     }
   },
   "saga-08-cyber-neon-heartbreak": {
     "id": {
       "title": "Neon Bangkok 2099: Hati Tak Terretas",
       "hook": "Saga Cyberpunk 52-Node · Bangkok 2099 diguyur hujan, di mana pembunuh cyborg, polisi siber, DJ bajak laut, dan rekan lama memperebutkan satu hati.",
-      "trope": "Aksi Cyberpunk × Romansa Takdir · 8 Akhir"
+      "trope": "Aksi Cyberpunk × Romansa Takdir · 8 Akhir",
+      "initialStatus": "Diburu di Seluruh Sektor 9",
+      "act1Header": "Babak 1 · Hujan Neon",
+      "act1Desc": "Lolos dari kejaran drone dan nyalakan detak jantung pertama seorang cyborg.",
+      "act1LeadLine": "Sistemku menolak untuk melepaskanmu."
     },
     "vi": {
       "title": "Neon Bangkok 2099: Trái Tim Không Thể Hack",
       "hook": "Saga Cyberpunk 52-Node · Bangkok 2099 dưới mưa axit giữa sát thủ cyborg, cảnh sát mạng, DJ ngầm và người đồng đội đánh mất ký ức.",
-      "trope": "Hành Động Cyberpunk × Tình Yêu · 8 Kết Cục"
+      "trope": "Hành Động Cyberpunk × Tình Yêu · 8 Kết Cục",
+      "initialStatus": "Bị Truy Đuổi Khắp Khu Vực 9",
+      "act1Header": "Hồi 1 · Cơn Mưa Neon",
+      "act1Desc": "Thoát khỏi drone truy sát và đánh thức nhịp tim đầu tiên của một cyborg.",
+      "act1LeadLine": "Hệ thống của tôi từ chối buông tay."
     },
     "es": {
       "title": "Neón Bangkok 2099: Corazón Inhackeable",
       "hook": "Saga Cyberpunk · Bangkok 2099 bajo lluvia ácida donde un asesino cíborg, un policía cibernético, una DJ pirata y un amor perdido luchan por un corazón.",
-      "trope": "Acción Cyberpunk × Romance · 8 Finales"
+      "trope": "Acción Cyberpunk × Romance · 8 Finales",
+      "initialStatus": "Perseguido por el Sector 9",
+      "act1Header": "Acto 1 · Lluvia de Neón",
+      "act1Desc": "Escapa de los drones y despierta el primer latido de un cíborg.",
+      "act1LeadLine": "Mi sistema se niega a soltarte."
     },
     "pt-BR": {
       "title": "Neon Bangkok 2099: Coração Inhackeável",
       "hook": "Saga Cyberpunk · Bangkok 2099 sob chuva ácida onde um assassino ciborgue, um policial cibernético, uma DJ pirata e um amor perdido disputam um coração.",
-      "trope": "Ação Cyberpunk × Romance · 8 Finais"
+      "trope": "Ação Cyberpunk × Romance · 8 Finais",
+      "initialStatus": "Caçado pelo Setor 9",
+      "act1Header": "Ato 1 · Chuva Neon",
+      "act1Desc": "Fuja dos drones e desperte o primeiro batimento cardíaco de um ciborgue.",
+      "act1LeadLine": "Meu sistema se recusa a soltar você."
     },
     "zh-TW": {
       "title": "霓虹曼谷 2099：無法駭入的心",
       "hook": "52 節點賽博龐克 · 2099 年酸雨曼谷中，叛逃改造殺手、網路刑警、地下 DJ 與失憶搭檔爭奪唯一無法駭入的心。",
-      "trope": "賽博動作 × 宿命戀曲 · 8 種結局"
+      "trope": "賽博動作 × 宿命戀曲 · 8 種結局",
+      "initialStatus": "在第九區被通緝",
+      "act1Header": "第一幕 · 霓虹夜雨",
+      "act1Desc": "甩開無人機追捕，喚醒賽博人第一次真實的心跳。",
+      "act1LeadLine": "我的系統拒絕放手。"
     },
     "ko": {
       "title": "네온 방콕 2099: 해킹 불가한 심장",
       "hook": "52-노드 사이버펑크 · 산성비가 내리는 2099년 방콕, 사이보그 암살자와 사이버 형사, 해적 DJ, 잃어버린 파트너가 한 심장을 두고 맞선다.",
-      "trope": "사이버펑크 액션 × 로맨스 · 8 엔딩"
+      "trope": "사이버펑크 액션 × 로맨스 · 8 엔딩",
+      "initialStatus": "섹터 9 전역 수배 중",
+      "act1Header": "1막 · 네온 레인",
+      "act1Desc": "드론 추격을 따돌리고 사이보그의 첫 심장 박동을 깨운다.",
+      "act1LeadLine": "내 시스템이 널 놓아주길 거부해."
     },
     "ja": {
       "title": "ネオン・バンコク2099：ハック不能の心",
       "hook": "52ノード・サイバーパンク。酸性雨降る2099年バンコクでサイボーグ暗殺者・電脳刑事・海賊DJ・記憶喪失の相棒が交差。",
-      "trope": "サイバーパンク×運命の恋・8エンディング"
+      "trope": "サイバーパンク×運命の恋・8エンディング",
+      "initialStatus": "セクター9全域で指名手配中",
+      "act1Header": "第1幕・ネオンの雨",
+      "act1Desc": "ドローンを振り切り、サイボーグの最初の鼓動を呼び覚ます。",
+      "act1LeadLine": "システムが、君を離すことを拒否している。"
     }
   },
   "saga-09-ancient-palace-lotus": {
     "id": {
       "title": "Paviliun Teratai di Bawah Bulan Gerhana",
       "hook": "Saga Romantis Istana Kuno 51-Node · Intrik racun, paviliun teratai bermandi cahaya bulan, bisikan istana, dan empat hati memikat.",
-      "trope": "Romantis Istana Kuno · Misteri Herbal · 8 Akhir"
+      "trope": "Romantis Istana Kuno · Misteri Herbal · 8 Akhir",
+      "initialStatus": "Tabib Istana yang Diawasi",
+      "act1Header": "Babak 1 · Melati Beracun",
+      "act1Desc": "Temukan racun di jamuan istana dan temui Pangeran Varin.",
+      "act1LeadLine": "Kau berbeda dari yang lain."
     },
     "vi": {
       "title": "Liên Hoa Các Dưới Trăng Nguyệt Thực",
       "hook": "Saga Cung Đấu Cổ Trang 51-Node · Âm mưu độc dược, hồ sen dưới trăng, lời thì thầm hậu cung và bốn trái tim đầy mê hoặc.",
-      "trope": "Cung Đấu Cổ Trang · Bí Ẩn Dược Liệu · 8 Kết Cục"
+      "trope": "Cung Đấu Cổ Trang · Bí Ẩn Dược Liệu · 8 Kết Cục",
+      "initialStatus": "Dược Sư Hoàng Cung Bị Giám Sát",
+      "act1Header": "Hồi 1 · Hoa Nhài Tẩm Độc",
+      "act1Desc": "Phát hiện thuốc độc trong yến tiệc và gặp gỡ Thái Tử Varin.",
+      "act1LeadLine": "Ngươi không giống bất kỳ ai khác."
     },
     "es": {
       "title": "Pabellón del Loto Bajo la Luna del Eclipse",
       "hook": "Saga Histórica de Palacio · Complots de veneno, pabellones iluminados por la luna, susurros de la corte y cuatro corazones cautivadores.",
-      "trope": "Romance de Palacio · Misterio Herbal · 8 Finales"
+      "trope": "Romance de Palacio · Misterio Herbal · 8 Finales",
+      "initialStatus": "Herbolaria Real Vigilada",
+      "act1Header": "Acto 1 · Jazmín Envenenado",
+      "act1Desc": "Detecta el veneno en el banquete y conoce al príncipe Varin.",
+      "act1LeadLine": "Eres distinta a todos los demás."
     },
     "pt-BR": {
       "title": "Pavilhão de Lótus Sob a Lua do Eclipse",
       "hook": "Saga Histórica de Palácio · Tramas de veneno, pavilhões sob o luar, sussurros da corte e quatro corações cativantes.",
-      "trope": "Romance de Palácio · Mistério Herbal · 8 Finais"
+      "trope": "Romance de Palácio · Mistério Herbal · 8 Finais",
+      "initialStatus": "Herbalista Real Sob Vigia",
+      "act1Header": "Ato 1 · Jasmim Envenenado",
+      "act1Desc": "Descubra o veneno no banquete e encontre o príncipe Varin.",
+      "act1LeadLine": "Você é diferente de todas as outras."
     },
     "zh-TW": {
       "title": "蝕月下的蓮花閣",
       "hook": "51 節點古風宮廷 · 毒藥權謀與月下蓮亭之間，藥師少女周旋於四顆難以捉摸的悸動之心。",
-      "trope": "古風宮廷戀 · 草藥懸疑 · 8 種結局"
+      "trope": "古風宮廷戀 · 草藥懸疑 · 8 種結局",
+      "initialStatus": "備受監視的宮廷醫女",
+      "act1Header": "第一幕 · 毒茉莉",
+      "act1Desc": "識破宮宴中的毒藥，初遇深不可測的瓦林皇子。",
+      "act1LeadLine": "妳與宮中任何人都不同。"
     },
     "ko": {
       "title": "일식 달빛 아래 연화각",
       "hook": "51-노드 궁중 사극 로맨스 · 독살 음모와 달빛 연꽃 정자, 궁중의 속삭임 속에 얽히는 네 사람의 마음.",
-      "trope": "궁중 사극 로맨스 · 약초 미스터리 · 8 엔딩"
+      "trope": "궁중 사극 로맨스 · 약초 미스터리 · 8 엔딩",
+      "initialStatus": "감시받는 궁중 의녀",
+      "act1Header": "1막 · 독이 든 재스민",
+      "act1Desc": "연회의 독을 간파하고 바린 왕자와 마주한다.",
+      "act1LeadLine": "너는 다른 자들과는 다르구나."
     },
     "ja": {
       "title": "蝕月の蓮花閣",
       "hook": "51ノード宮廷時代ロマンス・毒の陰謀と月下の蓮亭、宮廷の囁きの中で交わる四つの心。",
-      "trope": "宮廷ロマンス・薬草ミステリー・8エンディング"
+      "trope": "宮廷ロマンス・薬草ミステリー・8エンディング",
+      "initialStatus": "監視される宮廷薬師",
+      "act1Header": "第1幕・毒のジャスミン",
+      "act1Desc": "宴席の毒を見抜き、ヴァリン王子と出会う。",
+      "act1LeadLine": "そなたは、他の誰とも違うな。"
     }
   }
 }

@@ -47,6 +47,7 @@ export interface SagaStore {
     worldClockMin: number
     persona: SagaPersona
     modelTier: SagaModelTier
+    hudMeters?: Record<string, number>
     parentSessionId?: string | null
     forkFrameIndex?: number | null
   }): Promise<SagaSessionState>
@@ -104,6 +105,7 @@ interface SessionRow {
   exp: number
   rank_label: string
   affinities_json: Record<string, number>
+  hud_meters_json?: Record<string, number>
   persona_json: SagaPersona
   memory_note: string
   model_tier: SagaModelTier
@@ -122,6 +124,7 @@ function rowToSession(row: SessionRow): SagaSessionState {
     exp: row.exp,
     rankLabel: row.rank_label,
     affinities: row.affinities_json ?? {},
+    hudMeters: row.hud_meters_json ?? {},
     persona: row.persona_json?.name ? row.persona_json : { name: 'You' },
     memoryNote: row.memory_note ?? '',
     modelTier: row.model_tier ?? 'aurora',
@@ -216,8 +219,8 @@ export function createPostgresSagaStore(pool: Pool): SagaStore {
         const { rows } = await db.query<SessionRow>(
           `INSERT INTO story_saga_sessions (
              user_id, story_kind, story_id, parent_session_id, fork_frame_index,
-             current_node_id, unlocked_nodes, world_clock_min, persona_json, model_tier, frame_count
-           ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11)
+             current_node_id, unlocked_nodes, world_clock_min, hud_meters_json, persona_json, model_tier, frame_count
+           ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb,$11,$12)
            RETURNING *`,
           [
             input.userId,
@@ -228,6 +231,7 @@ export function createPostgresSagaStore(pool: Pool): SagaStore {
             input.startNodeId,
             [input.startNodeId],
             input.worldClockMin,
+            JSON.stringify(input.hudMeters ?? {}),
             JSON.stringify(input.persona),
             input.modelTier,
             input.forkFrameIndex ?? 0,
@@ -279,12 +283,13 @@ export function createPostgresSagaStore(pool: Pool): SagaStore {
                exp = $7,
                rank_label = $8,
                affinities_json = $9::jsonb,
-               persona_json = $10::jsonb,
-               memory_note = $11,
-               model_tier = $12,
-               frame_count = $13,
+               hud_meters_json = $10::jsonb,
+               persona_json = $11::jsonb,
+               memory_note = $12,
+               model_tier = $13,
+               frame_count = $14,
                updated_at = now()
-           WHERE id = $1 AND user_id = $14`,
+           WHERE id = $1 AND user_id = $15`,
           [
             input.session.sessionId,
             input.session.currentNodeId,
@@ -295,6 +300,7 @@ export function createPostgresSagaStore(pool: Pool): SagaStore {
             input.session.exp,
             input.session.rankLabel,
             JSON.stringify(input.session.affinities),
+            JSON.stringify(input.session.hudMeters ?? {}),
             JSON.stringify(input.session.persona),
             input.session.memoryNote,
             input.session.modelTier,
@@ -322,8 +328,8 @@ export function createPostgresSagaStore(pool: Pool): SagaStore {
           `INSERT INTO story_saga_sessions (
              user_id, story_kind, story_id, parent_session_id, fork_frame_index,
              current_node_id, turns_in_node, unlocked_nodes, world_clock_min, day_number,
-             exp, rank_label, affinities_json, persona_json, memory_note, model_tier, frame_count
-           ) VALUES ($1,$2,$3,$4,$5,$6,0,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,$14,$15,$16)
+             exp, rank_label, affinities_json, hud_meters_json, persona_json, memory_note, model_tier, frame_count
+           ) VALUES ($1,$2,$3,$4,$5,$6,0,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,$14::jsonb,$15,$16,$17)
            RETURNING *`,
           [
             userId,
@@ -338,6 +344,7 @@ export function createPostgresSagaStore(pool: Pool): SagaStore {
             parent.exp,
             parent.rank_label,
             JSON.stringify(parent.affinities_json ?? {}),
+            JSON.stringify(parent.hud_meters_json ?? {}),
             JSON.stringify(parent.persona_json ?? { name: 'You' }),
             parent.memory_note,
             parent.model_tier,
@@ -633,6 +640,7 @@ export function createInMemorySagaStore(): SagaStore {
         exp: 0,
         rankLabel: 'D',
         affinities: {},
+        hudMeters: { ...(input.hudMeters ?? {}) },
         persona: input.persona,
         memoryNote: '',
         modelTier: input.modelTier,

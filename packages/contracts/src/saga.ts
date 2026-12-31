@@ -528,6 +528,7 @@ export const SagaSessionState = z
     exp: z.number().int().min(0),
     rankLabel: z.string().min(1).max(16),
     affinities: z.record(z.string(), z.number().int().min(-100).max(100)),
+    hudMeters: z.record(z.string(), z.number().int().min(0).max(999)).optional(),
     persona: SagaPersona,
     memoryNote: z.string().max(SAGA_LIMITS.memoryNote),
     storyRecap: z.array(z.string().max(160)).max(24).optional(),
