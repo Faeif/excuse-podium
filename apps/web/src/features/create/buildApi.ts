@@ -174,16 +174,21 @@ export function streamBuildJob(
     if (closed) return
     try {
       const snap = JSON.parse((event as MessageEvent).data) as StoryBuildJobSnapshot
-      onSnapshot(snap)
-      if (snap.status === 'completed' || snap.status === 'failed' || snap.status === 'cancelled') {
+      const isTerminal =
+        snap.status === 'completed' || snap.status === 'failed' || snap.status === 'cancelled'
+      if (isTerminal) {
+        closed = true
         es.close()
+        if (pollTimer !== null) window.clearInterval(pollTimer)
       }
+      onSnapshot(snap)
     } catch {
       // ignore malformed keepalive
     }
   })
 
   es.onerror = () => {
+    if (closed) return
     es.close()
     startFallbackPoll()
   }

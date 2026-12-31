@@ -5,6 +5,7 @@ import {
   type BuildTrackProgress,
   CreatedStory,
   evaluateProductionQuality,
+  ownAsset,
   type StoryBuildJobRequest,
   type StoryBuildJobSnapshot,
   type StoryMediaAsset,
@@ -1260,11 +1261,11 @@ export async function runStoryBuildPipeline({
           .catch(() => null)
         if (!prepared) return
         if ('id' in prepared) {
-          drawnCastMap.set(primaryCast.id, `own.character.${prepared.id}`)
+          drawnCastMap.set(primaryCast.id, ownAsset(prepared.id, 'character'))
         } else {
           const outcome = await workshop.drawer.draw(prepared).catch(() => null)
           if (outcome && 'id' in outcome.result) {
-            drawnCastMap.set(primaryCast.id, `own.character.${outcome.result.id}`)
+            drawnCastMap.set(primaryCast.id, ownAsset(outcome.result.id, 'character'))
           }
         }
       }
@@ -1285,11 +1286,11 @@ export async function runStoryBuildPipeline({
           .catch(() => null)
         if (!coverPrep) return
         if ('id' in coverPrep) {
-          drawnCoverId = `own.place.${coverPrep.id}`
+          drawnCoverId = ownAsset(coverPrep.id, 'place')
         } else {
           const out = await workshop.drawer.draw(coverPrep).catch(() => null)
           if (out && 'id' in out.result) {
-            drawnCoverId = `own.place.${out.result.id}`
+            drawnCoverId = ownAsset(out.result.id, 'place')
           }
         }
       }

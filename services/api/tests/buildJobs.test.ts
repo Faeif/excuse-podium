@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { CreatedStory, evaluateProductionQuality, StoryBuildJobRequest } from '@ep/contracts'
+import {
+  CreatedStory,
+  evaluateProductionQuality,
+  ownAsset,
+  readOwnAsset,
+  StoryBuildJobRequest,
+} from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
 import { searchAssetCatalog } from '../src/domain/assetCatalog.ts'
 import {
@@ -31,9 +37,22 @@ describe('Creator Studio v4.0 Build Engine & Free Asset Catalog', () => {
       genre: 'romance',
     })
     const outline = buildFallbackOutline(req)
-    const story = compileOutlineToStory(outline, req, null, new Map(), null)
+    const castId = '11111111-2222-4333-8444-555555555555'
+    const coverId = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee'
+    const drawnCast = new Map([[outline.cast[0]?.id ?? 'lead-a', ownAsset(castId, 'character')]])
+    const story = compileOutlineToStory(outline, req, null, drawnCast, ownAsset(coverId, 'place'))
     expect(CreatedStory.safeParse(story).success).toBe(true)
     expect(story.synopsis).not.toContain('\n')
+    expect(readOwnAsset(story.cast[0]?.portrait ?? '')).toEqual({
+      id: castId,
+      kind: 'character',
+      pose: 'neutral',
+    })
+    expect(readOwnAsset(story.cover?.backdrop ?? '')).toEqual({
+      id: coverId,
+      kind: 'place',
+      pose: 'neutral',
+    })
     expect(evaluateProductionQuality(story).aiAuditPassed).toBe(true)
   })
 

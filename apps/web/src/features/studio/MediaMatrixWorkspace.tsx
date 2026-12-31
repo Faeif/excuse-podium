@@ -3,7 +3,6 @@ import {
   type CreatedStory,
   MATRIX_EMOTION_IDS,
   type MatrixEmotionId,
-  readOwnAsset,
   type StoryMediaAsset,
 } from '@ep/contracts'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -29,9 +28,7 @@ function resolveAssetSrc(assetId: string | undefined): string | undefined {
   if (!assetId) return undefined
   if (assetId.startsWith('cas.')) return `/api/assets/${assetId}`
   if (assetId.startsWith('/')) return assetId
-  const own = readOwnAsset(assetId)
-  if (own) return `/api/pictures/${own.id}/neutral.webp`
-  return hasAsset(assetId) ? assetUrl(assetId, 256) : undefined
+  return hasAsset(assetId) ? assetUrl(assetId, 512) : undefined
 }
 
 /**

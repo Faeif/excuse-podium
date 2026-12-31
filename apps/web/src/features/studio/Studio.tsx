@@ -191,31 +191,45 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     }
   }, [signedIn, savedStoryId, activeJobId])
 
+  // Keep latest callbacks in a ref so the SSE effect depends ONLY on [activeJobId]
+  // (prevents tearing down & re-opening EventSource on every setBuildJob re-render!)
+  const buildCallbacksRef = useRef({
+    edit,
+    setSaved,
+    refreshLibrary: library.refresh,
+  })
+  buildCallbacksRef.current = { edit, setSaved, refreshLibrary: library.refresh }
+
   // Stream live 6-stage Autonomous Build Job over SSE (keeps Cloud Run at 100% unthrottled CPU!)
   useEffect(() => {
     if (!activeJobId) return
     let alive = true
+    let handledTerminal = false
     const stop = streamBuildJob(activeJobId, (snap) => {
       if (!alive) return
       setBuildJob(snap)
-      if (snap.status === 'completed') {
-        void fetchMyStory(snap.storyId)
-          .catch(() => null)
-          .then((fresh) => {
-            if (alive && fresh) {
-              edit(() => fresh.draft)
-              setSaved(fresh)
-              setShowPreview(true)
+      if (snap.status === 'completed' && !handledTerminal) {
+        handledTerminal = true
+        window.history.replaceState(null, '', `/create/${snap.storyId}`)
+        void Promise.all([
+          fetchMyStory(snap.storyId).catch(() => null),
+          buildCallbacksRef.current.refreshLibrary().catch(() => undefined),
+        ]).then(([fresh]) => {
+          if (alive && fresh) {
+            buildCallbacksRef.current.edit(() => fresh.draft)
+            buildCallbacksRef.current.setSaved(fresh)
+            setShowPreview(true)
+          }
+          // Brief 100% celebration before seamlessly opening the populated Studio
+          window.setTimeout(() => {
+            if (alive) {
+              setActiveJobId(null)
+              setBuildJob(null)
             }
-            // Brief 100% celebration before seamlessly opening the populated Studio
-            window.setTimeout(() => {
-              if (alive) {
-                setActiveJobId(null)
-                setBuildJob(null)
-              }
-            }, 800)
-          })
-      } else if (snap.status === 'failed' || snap.status === 'cancelled') {
+          }, 700)
+        })
+      } else if ((snap.status === 'failed' || snap.status === 'cancelled') && !handledTerminal) {
+        handledTerminal = true
         setActiveJobId(null)
       }
     })
@@ -223,7 +237,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
       alive = false
       stop()
     }
-  }, [activeJobId, edit, setSaved])
+  }, [activeJobId])
 
   const base = useMemo(
     () => ({ story, edit: isWorking ? () => {} : edit, spot, goTo }),
@@ -487,6 +501,19 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
           <BuildProgressTheater
             job={buildJob}
             onEnterStudio={() => {
+              const targetId = buildJob.storyId
+              if (targetId) {
+                window.history.replaceState(null, '', `/create/${targetId}`)
+                void Promise.all([
+                  fetchMyStory(targetId).catch(() => null),
+                  buildCallbacksRef.current.refreshLibrary().catch(() => undefined),
+                ]).then(([fresh]) => {
+                  if (fresh) {
+                    buildCallbacksRef.current.edit(() => fresh.draft)
+                    buildCallbacksRef.current.setSaved(fresh)
+                  }
+                })
+              }
               setBuildJob(null)
               setActiveJobId(null)
             }}

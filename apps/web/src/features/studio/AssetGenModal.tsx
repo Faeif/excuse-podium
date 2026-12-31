@@ -3,8 +3,8 @@ import {
   type CreatedStory,
   drawCoins,
   type MatrixEmotionId,
+  ownAsset,
   type PictureKind,
-  readOwnAsset,
 } from '@ep/contracts'
 import { type ClipboardEvent, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -39,8 +39,6 @@ function resolveThumb(assetId: string | undefined): string | undefined {
   if (assetId.startsWith('cas.') || assetId.startsWith('/api/')) {
     return assetId.startsWith('/') ? assetId : `/api/assets/${assetId}`
   }
-  const own = readOwnAsset(assetId)
-  if (own) return `/api/pictures/${own.id}/neutral.webp`
   if (hasAsset(assetId)) return assetUrl(assetId, 512)
   return undefined
 }
@@ -157,7 +155,7 @@ export function AssetGenModal({
         )
         return
       }
-      const assetId = `own.${target.kind}.${outcome.id}`
+      const assetId = ownAsset(outcome.id, target.kind)
       onApplyAsset(assetId, name.trim() || target.defaultName)
       onClose()
     } finally {
