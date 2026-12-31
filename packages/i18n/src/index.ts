@@ -29,10 +29,12 @@ export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
 
 export function normalizeLocale(raw: string | null | undefined): SupportedLocale {
   if (!raw) return SOURCE_LOCALE
-  const prefix = raw.trim().toLowerCase().split(/[-_]/)[0]
-  return (SUPPORTED_LOCALES as readonly string[]).includes(prefix ?? '')
-    ? (prefix as SupportedLocale)
-    : SOURCE_LOCALE
+  const clean = raw.trim().toLowerCase().replaceAll('_', '-')
+  const exact = SUPPORTED_LOCALES.find((l) => l.toLowerCase() === clean)
+  if (exact) return exact
+  const prefix = clean.split('-')[0] ?? ''
+  const byPrefix = SUPPORTED_LOCALES.find((l) => l.toLowerCase() === prefix)
+  return byPrefix ?? SOURCE_LOCALE
 }
 
 type Messages = {

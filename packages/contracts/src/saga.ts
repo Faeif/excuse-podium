@@ -153,6 +153,7 @@ export const SagaTtsRequest = z
     speed: z.number().min(0.75).max(1.4).optional(),
     style: SagaTtsStyle.optional(),
     locale: Locale.default('th'),
+    contentLocale: z.string().min(2).max(16).optional(),
   })
   .strict()
 export type SagaTtsRequest = z.infer<typeof SagaTtsRequest>
@@ -484,6 +485,7 @@ export type SagaSessionState = z.infer<typeof SagaSessionState>
 export const SagaTurnRequest = z
   .object({
     locale: Locale.default('th'),
+    contentLocale: z.string().min(2).max(16).optional(),
     sessionId: z.uuid().optional(),
     modelTier: SagaModelTier.optional(),
     ttsEnabled: z.boolean().optional(),

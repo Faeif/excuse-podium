@@ -2,11 +2,27 @@
 @import "@ep/tokens/theme.css";
 
 .font-novel {
-  font-family: "IBM Plex Sans Thai", var(--font-body);
+  font-family: "IBM Plex Sans Thai", var(--font-cjk, "IBM Plex Sans Thai"), var(--font-body);
 }
 
 .font-novel-serif {
-  font-family: "Noto Serif Thai", "IBM Plex Sans Thai", serif;
+  font-family:
+    "Noto Serif Thai", var(--font-cjk, "IBM Plex Sans Thai"), "IBM Plex Sans Thai", serif;
+}
+
+/* Script-specific readability guards: prevent awkward mid-word splits in Korean & protect Thai marks */
+html[lang^="ko"] body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+html[data-cjk="true"] body {
+  font-family: var(--font-cjk), var(--font-body);
+}
+
+html[lang^="th"] .font-novel,
+html[lang^="th"] .font-novel-serif {
+  line-height: 1.6;
 }
 
 .saga-text-shadow {

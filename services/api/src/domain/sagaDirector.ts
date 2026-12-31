@@ -1,11 +1,14 @@
 import { randomBytes } from 'node:crypto'
 import {
   affinityTierFor,
+  type ContentLocale,
   type Locale,
   type MicroBeat,
+  normalizeContentLocale,
   type ResolvedBeatMedia,
   type ResolvedSagaFrame,
   rankForExp,
+  resolveBcp47,
   type SagaChoice,
   type SagaEventNode,
   type SagaModelTier,
@@ -153,20 +156,105 @@ const RawTurnEndEvent = z.object({
     .default({ timeAdvanceMin: 15, expDelta: 10, affinities: {} }),
 })
 
+export const CONTENT_LOCALE_DIRECTIVES: Record<
+  ContentLocale,
+  { label: string; rules: string; openingPrompt: string }
+> = {
+  th: {
+    label: 'Thai (ภาษาไทยธรรมชาติ ระดับไลท์โนเวล/มังฮวา)',
+    rules:
+      'Use vivid, natural spoken Thai matching each character’s social rank and intimacy tier (ฉัน/นาย/เธอ/คุณ/พี่/น้อง/ท่าน/ข้า). Never sound like translated English.',
+    openingPrompt: 'เริ่มต้นการเดินทางเข้าสู่มหากาพย์',
+  },
+  en: {
+    label: 'English (Natural Webtoon / Light-Novel Prose)',
+    rules:
+      'Write punchy, evocative English web-novel prose with crisp dialogue contractions and distinct character voices. Avoid stiff purple prose.',
+    openingPrompt: 'Begin the saga.',
+  },
+  id: {
+    label: 'Bahasa Indonesia (Natural Webtoon / Novel Remaja-Dewasa)',
+    rules:
+      'Use natural Indonesian matching relationship distance: aku/kamu for close/romantic moments, saya/Anda for cold CEO/formal hierarchy, gue/lo only for close casual friends. Avoid rigid textbook phrasing.',
+    openingPrompt: 'Mulai kisah ini.',
+  },
+  vi: {
+    label: 'Tiếng Việt (Tự nhiên phong cách manhwa/tiểu thuyết)',
+    rules:
+      'Lock Vietnamese personal pronouns (anh/em, tôi/cậu, mình/bạn, ngài/thần) strictly by age, hierarchy, and bond tier so characters NEVER abruptly swap pronouns mid-scene.',
+    openingPrompt: 'Bắt đầu câu chuyện.',
+  },
+  es: {
+    label: 'Español (Natural latinoamericano estilo webtoon)',
+    rules:
+      'Write warm, vivid neutral Latin American Spanish (tú/usted consistently according to closeness and status) with tight emotional subtext.',
+    openingPrompt: 'Comienza la historia.',
+  },
+  'pt-BR': {
+    label: 'Português do Brasil (Estilo webtoon/romance natural)',
+    rules:
+      'Write lively Brazilian Portuguese (você/senhor(a) consistently by hierarchy and bond tier), keeping dialogue expressive and un-robotic.',
+    openingPrompt: 'Comece a história.',
+  },
+  'zh-TW': {
+    label: '繁體中文（台灣自然輕小說・韓漫語感）',
+    rules:
+      'Write STRICTLY in Traditional Chinese using natural Taiwanese phrasing and punctuation (「」 for dialogue). Never mix Simplified characters or Mainland-only slang.',
+    openingPrompt: '開啟這場故事。',
+  },
+  zh: {
+    label: '简体中文（自然网文・漫剧语感）',
+    rules:
+      'Write naturally in Simplified Chinese with crisp web-novel pacing and consistent forms of address matching relationship depth.',
+    openingPrompt: '开启这段故事。',
+  },
+  ko: {
+    label: '한국어 (자연스러운 웹소설・로맨스 판타지 문체)',
+    rules:
+      'Strictly enforce Korean speech levels (존댓말 vs 반말) per character and bond tier. Shift from 존댓말 to 반말 ONLY on earned emotional turning points. Keep dialogue sharp like KakaoPage/Naver Series.',
+    openingPrompt: '이야기를 시작한다.',
+  },
+  ja: {
+    label: '日本語 (自然なライトノベル・乙女・Webtoon文体)',
+    rules:
+      'Lock each character’s first-person pronoun (俺/僕/私/あたし), ending particles, and keigo (敬語 vs タメ口) strictly by archetype and bond tier. Use 「」 for dialogue.',
+    openingPrompt: '物語を始める。',
+  },
+}
+
+export const CONTENT_LOCALE_BANNED_SLOP: Partial<Record<ContentLocale, readonly string[]>> = {
+  ko: ['알 수 없는 미소를 지었다', '공기가 무겁게 가라앉았다', '결의에 찬 눈빛'],
+  ja: ['謎めいた笑みを浮かべた', '重苦しい沈黙が流れた', '決意に満ちた瞳'],
+  'zh-TW': ['嘴角勾起一抹神秘的微笑', '空氣彷彿凝固了', '眼中閃過一絲堅定'],
+  id: ['senyum misterius tersungging di wajahnya', 'suasana menjadi sangat tegang'],
+  vi: ['một nụ cười bí ẩn hiện lên trên khuôn mặt', 'bầu không khí trở nên căng thẳng rõ rệt'],
+}
+
+const sentenceSegmenters = new Map<string, Intl.Segmenter>()
+function sentenceSegmenterFor(bcp47: string): Intl.Segmenter {
+  let seg = sentenceSegmenters.get(bcp47)
+  if (!seg) {
+    seg = new Intl.Segmenter(bcp47, { granularity: 'sentence' })
+    sentenceSegmenters.set(bcp47, seg)
+  }
+  return seg
+}
+
 /** Splits overly long prose cleanly at sentence boundaries without deleting a single word. */
-export function paginateBeatText(text: string, locale: Locale): string[] {
+export function paginateBeatText(text: string, locale: string): string[] {
   const clean = text.trim()
   if (clean.length <= MAX_BEAT_DISPLAY_CHARS) return [clean]
 
+  const bcp47 = resolveBcp47(locale)
   const segments: string[] = []
   if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
-    const seg = new Intl.Segmenter(locale === 'th' ? 'th' : 'en', { granularity: 'sentence' })
+    const seg = sentenceSegmenterFor(bcp47)
     for (const part of seg.segment(clean)) {
       const s = part.segment.trim()
       if (s) segments.push(s)
     }
   } else {
-    segments.push(...clean.split(/(?<=[.!?…。！？])\s+/).filter(Boolean))
+    segments.push(...clean.split(/(?<=[.!?…。！？])\s*/).filter(Boolean))
   }
 
   if (segments.length <= 1) {
@@ -180,13 +268,14 @@ export function paginateBeatText(text: string, locale: Locale): string[] {
     return [clean.slice(0, MAX_BEAT_DISPLAY_CHARS), clean.slice(MAX_BEAT_DISPLAY_CHARS).trim()]
   }
 
+  const joinSep = bcp47.startsWith('ja') || bcp47.startsWith('zh') ? '' : ' '
   const out: string[] = []
   let buf = ''
   for (const seg of segments) {
     if (!buf) {
       buf = seg
-    } else if (buf.length + 1 + seg.length <= MAX_BEAT_DISPLAY_CHARS) {
-      buf = `${buf} ${seg}`
+    } else if (buf.length + joinSep.length + seg.length <= MAX_BEAT_DISPLAY_CHARS) {
+      buf = `${buf}${joinSep}${seg}`
     } else {
       out.push(buf)
       buf = seg
@@ -196,9 +285,11 @@ export function paginateBeatText(text: string, locale: Locale): string[] {
   return out.length > 0 ? out : [clean]
 }
 
-export function detectBannedSlop(text: string): string[] {
+export function detectBannedSlop(text: string, locale?: string): string[] {
   const lower = text.toLowerCase()
-  return BANNED_SLOP_PHRASES.filter((phrase) => lower.includes(phrase.toLowerCase()))
+  const norm = locale ? normalizeContentLocale(locale) : null
+  const extra = norm ? (CONTENT_LOCALE_BANNED_SLOP[norm] ?? []) : []
+  return [...BANNED_SLOP_PHRASES, ...extra].filter((phrase) => lower.includes(phrase.toLowerCase()))
 }
 
 export function formatWorldClock(minutes: number): string {
@@ -463,10 +554,14 @@ export function assembleSagaPrompt(params: {
   recentFrames: readonly ResolvedSagaFrame[]
   actionText: string
   locale: Locale
+  contentLocale?: ContentLocale | undefined
 }): AssembledSagaPrompt {
   const { spec, session, currentNode, nextCandidates, mustAdvance, recentFrames, locale } = params
+  const effectiveLocale: ContentLocale = params.contentLocale ?? locale
+  const directive = CONTENT_LOCALE_DIRECTIVES[effectiveLocale]
+  const localSlop = CONTENT_LOCALE_BANNED_SLOP[effectiveLocale] ?? []
   const nonce = randomBytes(5).toString('hex')
-  const langName = locale === 'th' ? 'Thai (ภาษาไทยธรรมชาติ ระดับไลท์โนเวล/มังฮวา)' : 'English'
+  const langName = directive.label
   const slashMatch = matchSagaSlashCommand(spec, params.actionText)
   const effectivePlayerText = slashMatch
     ? slashMatch.remainder || `${slashMatch.command.command} (${slashMatch.command.label})`
@@ -484,6 +579,7 @@ export function assembleSagaPrompt(params: {
     getDirectorSkillText(),
     `=== WORLD BIBLE ===`,
     `Language: ${langName}`,
+    `LANGUAGE & HONORIFIC LAW: ${directive.rules}${localSlop.length ? ` Avoid clichés: ${localSlop.join(' | ')}.` : ''}`,
     `Premise: ${spec.worldBible.premise}`,
     `Writing Style: ${spec.worldBible.writingStyle} — ${styleProfile}`,
     `Tone: ${spec.worldBible.toneTags.join(', ')}`,
@@ -835,14 +931,14 @@ export async function runStreamingSagaTurn(
 ): Promise<StreamSagaTurnResult> {
   const { spec, session, recentFrames, request, modelTier } = params
   const locale = request.locale
+  const effectiveContentLocale: ContentLocale =
+    normalizeContentLocale(request.contentLocale) ?? locale
   const actionText =
     request.action.kind === 'freeform'
       ? request.action.text
       : request.action.kind === 'choice'
         ? request.action.label
-        : locale === 'th'
-          ? 'เริ่มต้นการเดินทางเข้าสู่มหากาพย์'
-          : 'Begin the saga.'
+        : CONTENT_LOCALE_DIRECTIVES[effectiveContentLocale].openingPrompt
 
   if (request.action.kind === 'freeform' && checkSafeText(actionText)) {
     throw new Error('UNSAFE_PLAYER_INPUT')
@@ -858,6 +954,7 @@ export async function runStreamingSagaTurn(
     recentFrames,
     actionText,
     locale,
+    contentLocale: effectiveContentLocale,
   })
 
   const frames: ResolvedSagaFrame[] = []
@@ -875,7 +972,7 @@ export async function runStreamingSagaTurn(
   let usedFallback = false
 
   const emitBeat = (beat: MicroBeat) => {
-    const pages = paginateBeatText(beat.text, locale)
+    const pages = paginateBeatText(beat.text, effectiveContentLocale)
     for (const pageText of pages) {
       const pageBeat: MicroBeat = { ...beat, text: pageText }
       const { media, unlocks } = resolveBeatMedia(spec, currentNode, pageBeat)

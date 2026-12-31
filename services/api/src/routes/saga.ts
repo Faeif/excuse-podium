@@ -2,6 +2,9 @@ import { createHash } from 'node:crypto'
 import {
   CreateFrameClipRequest,
   Locale,
+  normalizeContentLocale,
+  PLANNED_PUBLIC_LOCALES,
+  resolveStoryLanguageSupport,
   SAGA_MODEL_COIN_COST,
   SAGA_TTS_COIN_COST,
   SagaForkRequest,
@@ -222,12 +225,16 @@ export function registerSagaRoutes(
   app.get('/api/solo/:id/saga-spec', async (c) => {
     const idParsed = Slug.safeParse(c.req.param('id'))
     if (!idParsed.success) throw new AppError(400, 'BAD_REQUEST')
-    const locale = c.req.query('locale') === 'en' ? 'en' : 'th'
-    const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created, locale)
+    const rawLocale = c.req.query('locale')
+    const contentLocale = normalizeContentLocale(rawLocale) ?? 'th'
+    const catalogLocale: 'th' | 'en' = contentLocale === 'th' ? 'th' : 'en'
+    const found = await resolveSagaSpec(c.req.raw, idParsed.data, deps.created, catalogLocale)
     if (!found) throw new AppError(404, 'NOT_FOUND')
     return c.json({
       storyId: idParsed.data,
       storyKind: found.storyKind,
+      languageSupport: resolveStoryLanguageSupport(contentLocale),
+      availableContentLocales: PLANNED_PUBLIC_LOCALES,
       saga: toPublicSagaSpec(found.spec),
     })
   })
@@ -509,6 +516,14 @@ export function registerSagaRoutes(
 
     const body = SagaTtsRequest.safeParse(await c.req.json().catch(() => null))
     if (!body.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const requestedLang = resolveStoryLanguageSupport(body.data.contentLocale ?? body.data.locale)
+    if (!requestedLang.ttsVerified) {
+      return new Response(null, {
+        status: 204,
+        headers: { 'X-TTS-Status': 'unverified-locale' },
+      })
+    }
 
     const apiKey = deps.env.VOICE_MODE === 'soniox' ? deps.env.SONIOX_API_KEY : undefined
     if (!apiKey) return c.body(null, 204)

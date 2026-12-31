@@ -21,3 +21,8 @@ test.each([
 ])('saysWholeWord: %s / %s is %s', (text, word, said) => {
   expect(saysWholeWord(text, word)).toBe(said)
 })
+
+test('saysWholeWord accepts explicit locale for non-Thai segmentation', () => {
+  expect(saysWholeWord('私と彼は渋谷で会った', '渋谷', 'ja')).toBe(true)
+  expect(saysWholeWord('오늘 비가 많이 와요', '비가', 'ko')).toBe(true)
+})
