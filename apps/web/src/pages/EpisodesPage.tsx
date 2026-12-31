@@ -43,6 +43,8 @@ import { POSTER_GRID, StoryGrid } from '../features/explore/StoryGrid.tsx'
 import { type Shelves, shelvesOf } from '../features/explore/shelves.ts'
 import { TodaysPick } from '../features/explore/TodaysPick.tsx'
 import { useKeepPlace } from '../features/explore/useGrowingList.ts'
+import { CommunityPledgeModal } from '../features/onboarding/CommunityPledgeModal.tsx'
+import { SourceSurveyStrip } from '../features/onboarding/SourceSurveyStrip.tsx'
 import { FrameClipsStrip } from '../features/saga/ClipPlayerModal.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
 import { useSession } from '../lib/auth-client.ts'
@@ -114,6 +116,7 @@ export function EpisodesPage() {
 
   return (
     <StageFrame wide>
+      <CommunityPledgeModal />
       <h1 className="sr-only">{t('pages.episodes.heading')}</h1>
       <div
         className={`grid grid-cols-[minmax(0,1fr)] gap-4 transition-[grid-template-columns] duration-200 lg:gap-7 ${
@@ -540,6 +543,7 @@ function ForYou({
         />
       )}
       <MoodPicker chosen={undefined} />
+      <SourceSurveyStrip />
       {romanceItems.length > 0 && (
         <section aria-labelledby="romance-hub-heading" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-2">
