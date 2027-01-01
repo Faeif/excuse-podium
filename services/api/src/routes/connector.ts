@@ -48,7 +48,7 @@ import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
 import { addStory, changeStory, listStories } from './createdStories.ts'
 
-const MAX_BODY_BYTES = 1_000_000
+const MAX_BODY_BYTES = 3_000_000
 const CALLS_PER_MINUTE = 120
 const MINUTE_MS = 60_000
 

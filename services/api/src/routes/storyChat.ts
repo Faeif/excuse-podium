@@ -24,7 +24,7 @@ import { type ApiEnv, chatKey } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
 
-const MAX_BODY_BYTES = 1_000_000
+const MAX_BODY_BYTES = 3_000_000
 const HOUR_MS = 60 * 60_000
 /** Proxies hang up on a connection that says nothing for a minute. */
 const HEARTBEAT_MS = 15_000

@@ -61,7 +61,11 @@ import { formatMemoryPrefixLines, rankMemoriesForPrompt } from '../domain/memory
 import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { judgeExcuse } from '../domain/soloPlay.ts'
-import { generateSoulChatReply, type SoulMetaTrailer } from '../domain/soulChatEngine.ts'
+import {
+  evaluateLorebookEntries,
+  generateSoulChatReply,
+  type SoulMetaTrailer,
+} from '../domain/soulChatEngine.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
 import type { Bulkhead } from '../lib/bulkhead.ts'
 import type { ApiEnv } from '../lib/env.ts'
@@ -412,10 +416,30 @@ export function registerStoryExtrasRoutes(
     return c.json({ ok: true })
   })
 
+  const idempotencyCache = new Map<string, { expiresAt: number; payload: unknown }>()
+  const pruneIdempotencyCache = () => {
+    const now = Date.now()
+    for (const [k, v] of idempotencyCache.entries()) {
+      if (v.expiresAt <= now) idempotencyCache.delete(k)
+    }
+  }
+
   app.post('/api/inbox/:storyId/reply', limitBody, async (c) => {
     const user = await getUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
     if (!pool || !progress) throw new AppError(503, 'INTERNAL_ERROR')
+    const rawIdemKey = c.req.header('x-idempotency-key')?.trim()
+    const idemCacheKey =
+      rawIdemKey && rawIdemKey.length >= 4 && rawIdemKey.length <= 100
+        ? `${user}:${c.req.param('storyId')}:${rawIdemKey}`
+        : null
+    if (idemCacheKey) {
+      pruneIdempotencyCache()
+      const hit = idempotencyCache.get(idemCacheKey)
+      if (hit && hit.expiresAt > Date.now()) {
+        return c.json(hit.payload)
+      }
+    }
     const verdict = await rateLimiter.consume('inbox-reply', user, 15, MINUTE_MS)
     if (!verdict.allowed) {
       throw new AppError(429, 'RATE_LIMITED', undefined, rateLimitHeaders(verdict))
@@ -540,6 +564,31 @@ export function registerStoryExtrasRoutes(
       ]
 
       const activeMember = story.cast.find((m) => m.id === activeCharId) ?? story.cast[0]
+      const soulCfg = 'soulConfig' in resolved ? resolved.soulConfig : undefined
+      const activeLore =
+        soulCfg?.lorebook && soulCfg.lorebook.length > 0
+          ? evaluateLorebookEntries(
+              soulCfg.lorebook,
+              `${channelHistory
+                .slice(-6)
+                .map((m) => m.body)
+                .join('\n')}\n${text}`,
+              { turn: channelHistory.length, stickyUntil: {}, cooldownUntil: {} },
+            ).active
+          : undefined
+      const soulBioParts = [
+        activeMember?.relation,
+        activeMember?.want,
+        activeMember?.secret,
+        soulCfg?.description?.slice(0, 1800),
+        soulCfg?.bio?.slice(0, 800),
+        soulCfg?.missions && soulCfg.missions.length > 0
+          ? `Hidden Relationship Missions: ${soulCfg.missions
+              .slice(0, 5)
+              .map((m) => `${m.title} (${m.aiCondition})`)
+              .join('; ')}`
+          : '',
+      ].filter(Boolean)
       const soulReply =
         channel === 'dm' && env.OPENROUTER_API_KEY
           ? await generateSoulChatReply(
@@ -548,14 +597,15 @@ export function registerStoryExtrasRoutes(
                 threadKind,
                 modelTier,
                 characterName: activeMember?.name ?? thread.characterName,
-                characterBio:
-                  [activeMember?.relation, activeMember?.want, activeMember?.secret]
-                    .filter(Boolean)
-                    .join(' · ') || thread.storyTitle,
+                characterBio: soulBioParts.join(' · ') || thread.storyTitle,
                 storyTitle: thread.storyTitle,
                 playerName: playerName ?? (locale === 'th' ? 'คุณ' : 'You'),
                 playerPersona: thread.playerPersona,
                 memoryLines: memoryPrefix.map((m) => m.text),
+                ...(activeLore && activeLore.length > 0 ? { loreEntries: activeLore } : {}),
+                ...(soulCfg?.oocDirectives && soulCfg.oocDirectives.length > 0
+                  ? { oocDirectives: soulCfg.oocDirectives }
+                  : {}),
                 history: channelHistory.map((msg) => ({
                   sender: msg.sender,
                   body: msg.body,
@@ -718,7 +768,7 @@ export function registerStoryExtrasRoutes(
           }
         : m,
     )
-    return c.json({
+    const responsePayload = {
       thread: updated,
       newMessages: enrichedNewMessages,
       newMemories,
@@ -731,7 +781,14 @@ export function registerStoryExtrasRoutes(
         unlimited: billing.unlimited,
       },
       ...(quota ? { quota } : {}),
-    })
+    }
+    if (idemCacheKey) {
+      idempotencyCache.set(idemCacheKey, {
+        expiresAt: Date.now() + 120_000,
+        payload: responsePayload,
+      })
+    }
+    return c.json(responsePayload)
   })
 
   app.get('/api/weekly-prompt', async (c) => {

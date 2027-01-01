@@ -119,7 +119,7 @@ export function StudioChat(props: StudioChatProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       {/* 1-Click Harness & Code-Gen Quick-Action Chips */}
-      <div className="flex shrink-0 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
+      <div className="flex shrink-0 flex-wrap gap-1.5 pb-1">
         {quickChips.map(([id, label, prompt]) => (
           <button
             key={id}

@@ -6,8 +6,8 @@ export const SANDBOX_LIMITS = {
   rigs: 10,
   widgets: 10,
   knobs: 8,
-  code: 16_000,
-  totalStoryCode: 160_000,
+  code: 32_000,
+  totalStoryCode: 320_000,
 } as const
 
 export const SandboxKnob = z

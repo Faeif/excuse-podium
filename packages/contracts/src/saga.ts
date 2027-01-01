@@ -147,7 +147,7 @@ export type SagaTtsStyle = z.infer<typeof SagaTtsStyle>
 
 export const SagaTtsRequest = z
   .object({
-    text: z.string().trim().min(1).max(320),
+    text: z.string().trim().min(1).max(600),
     speaker: z.string().max(48).optional(),
     expression: z.string().max(40).optional(),
     speed: z.number().min(0.75).max(1.4).optional(),
@@ -270,7 +270,7 @@ export const SagaOpeningRoute = z
     badge: cleanSingleLineText(1, 32).optional(),
     coverAssetId: z.string().min(2).max(120),
     startNodeId: Slug.max(48),
-    scriptedFrames: z.array(MicroBeat).max(20).optional(),
+    scriptedFrames: z.array(MicroBeat).max(80).optional(),
     openingChoices: z.array(SagaChoice).max(4).optional(),
   })
   .strict()
@@ -343,7 +343,7 @@ export type SagaPresentation = z.infer<typeof SagaPresentation>
 
 export const SagaWorldBible = z
   .object({
-    premise: z.string().trim().min(20).max(1200),
+    premise: z.string().trim().min(20).max(7500),
     rules: z.array(cleanSingleLineText(4, 240)).max(16).default([]),
     toneTags: z.array(cleanSingleLineText(1, 32)).max(10).default([]),
     writingStyle: SagaWritingStyle.default('light-novel'),
@@ -379,9 +379,9 @@ export const SagaCastVoice = z
     name: cleanSingleLineText(1, 48),
     title: cleanSingleLineText(1, 64).optional(),
     archetype: cleanSingleLineText(2, 80),
-    speechStyle: z.string().trim().min(4).max(320),
+    speechStyle: z.string().trim().min(4).max(1000),
     sampleLines: z.array(cleanSingleLineText(2, 180)).min(1).max(4),
-    hiddenMotive: z.string().trim().min(4).max(320),
+    hiddenMotive: z.string().trim().min(4).max(1000),
     expressionAssets: z.record(z.string().min(1).max(32), z.string().min(1).max(120)),
     /** Pixel-locked eyes-closed cutout for natural human blinking on lead heroines. */
     blinkAssetId: z.string().min(1).max(120).optional(),
@@ -398,7 +398,7 @@ export const SagaLoreEntry = z
   .object({
     id: Slug.max(48),
     keywords: z.array(cleanSingleLineText(1, 48)).min(1).max(12),
-    content: z.string().trim().min(6).max(400),
+    content: z.string().trim().min(6).max(1024),
     priority: z.number().int().min(1).max(100).default(50),
   })
   .strict()
@@ -407,14 +407,14 @@ export type SagaLoreEntry = z.infer<typeof SagaLoreEntry>
 export const SagaEventNode = z
   .object({
     id: Slug.max(48),
-    kind: z.enum(['prologue', 'main', 'side', 'ending']),
+    kind: z.enum(['prologue', 'main', 'side', 'ending', 'side_ending']),
     act: z.number().int().min(0).max(8).default(1),
     title: cleanSingleLineText(2, 96),
     summary: cleanSingleLineText(2, 180).optional(),
-    directorBrief: z.string().trim().min(12).max(1200),
+    directorBrief: z.string().trim().min(12).max(1500),
     exitCriteria: z.string().trim().min(4).max(320),
     minTurnsInNode: z.number().int().min(0).max(10).default(2),
-    maxTurnsInNode: z.number().int().min(1).max(20).default(6),
+    maxTurnsInNode: z.number().int().min(1).max(50).default(6),
     defaultBackdrop: z.string().min(1).max(120),
     timeOfDay: SagaTimeOfDay.default('noon'),
     defaultBgmMood: SagaBgmMood.default('academy'),
@@ -448,12 +448,12 @@ export const SagaEventCg = z
 export type SagaEventCg = z.infer<typeof SagaEventCg>
 
 export const SAGA_LIMITS = {
-  castVoices: 16,
-  lorebook: 80,
-  eventNodes: 90,
-  eventEdges: 240,
-  eventCgs: 60,
-  memoryNote: 1500,
+  castVoices: 30,
+  lorebook: 100,
+  eventNodes: 150,
+  eventEdges: 400,
+  eventCgs: 100,
+  memoryNote: 3000,
   clipMinFrames: 4,
   clipMaxFrames: 60,
 } as const

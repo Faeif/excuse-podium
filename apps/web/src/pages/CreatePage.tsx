@@ -25,6 +25,7 @@ import { MyStories } from '../features/studio/MyStories.tsx'
 import { SoulAdvancedEditor } from '../features/studio/SoulAdvancedEditor.tsx'
 import { useSession } from '../lib/auth-client.ts'
 import { FieldHelpTip } from '../ui/FieldHelpTip.tsx'
+import { ObsidianSelect } from '../ui/ObsidianSelect.tsx'
 import {
   IconBolt,
   IconBookOpen,
@@ -169,26 +170,36 @@ export function CreatePage() {
   const [errMsg, setErrMsg] = useState<string | null>(null)
   const refInput = useRef<HTMLInputElement>(null)
 
-  // Surface any in-progress AI build jobs right on /create so nothing ever vanishes if user navigates away
+  // Fetch in-progress AI build jobs once on sign-in, and ONLY poll while at least 1 job is actively running
   useEffect(() => {
     if (!session?.user) {
       setActiveJobs([])
       return
     }
     let alive = true
-    const refresh = () => {
+    void listBuildJobs().then((jobs) => {
+      if (!alive) return
+      setActiveJobs(jobs.filter((j) => j.status === 'queued' || j.status === 'running'))
+    })
+    return () => {
+      alive = false
+    }
+  }, [session?.user])
+
+  useEffect(() => {
+    if (!session?.user || activeJobs.length === 0) return
+    let alive = true
+    const timer = window.setInterval(() => {
       void listBuildJobs().then((jobs) => {
         if (!alive) return
         setActiveJobs(jobs.filter((j) => j.status === 'queued' || j.status === 'running'))
       })
-    }
-    refresh()
-    const timer = window.setInterval(refresh, 4000)
+    }, 4000)
     return () => {
       alive = false
       window.clearInterval(timer)
     }
-  }, [session?.user])
+  }, [session?.user, activeJobs.length])
 
   // Zero-loss client-side draft persistence across route navigation, tab switches, and reloads
   useEffect(() => {
@@ -351,6 +362,7 @@ export function CreatePage() {
         audience,
         viewMode: kind === 'soul' ? 'chat-rp' : viewMode,
         ...(kind === 'episode' ? { gameplayStyle } : {}),
+        ...(kind === 'soul' && soulAdvanced ? { soulConfig } : {}),
         ...(stylePreset === 'procedural-3d' || effectivePackageId === 'procedural'
           ? { proceduralSubStyle }
           : {}),
@@ -904,11 +916,11 @@ export function CreatePage() {
                       onClick={() => setSoulAdvanced((v) => !v)}
                       className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3 py-1 text-micro font-semibold transition-colors ${
                         soulAdvanced
-                          ? 'bg-marquee text-ink'
-                          : 'bg-cream/[0.08] text-cream/75 hover:text-cream'
+                          ? 'bg-cream/[0.14] text-cream hover:bg-cream/[0.2]'
+                          : 'bg-marquee text-ink hover:opacity-95'
                       }`}
                     >
-                      {soulAdvanced ? t('v4.soulAdv.toggleOn') : t('v4.soulAdv.toggleOff')}
+                      {soulAdvanced ? t('close') : t('v4.soulAdv.toggleOff')}
                     </button>
                   </div>
                   {soulAdvanced && (
@@ -950,38 +962,40 @@ export function CreatePage() {
                       <FieldHelpTip text={t('v4.launcher.addonsHelp')} />
                     </span>
                     <div className="flex flex-wrap items-center gap-3">
-                      <label className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5">
                         <span>
                           {t('v4.launcher.extraCast')} (+{ADDON_COINS.extraCast})
                         </span>
-                        <select
-                          value={extraCast}
-                          onChange={(e) => setExtraCast(Number(e.target.value))}
-                          className="rounded-sm bg-cream/[0.08] px-2 py-0.5 text-cream"
-                        >
-                          {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-                            <option key={n} value={n} className="bg-ink">
-                              +{n}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <label className="flex items-center gap-1.5">
+                        <div className="w-20">
+                          <ObsidianSelect
+                            ariaLabel={t('v4.launcher.extraCast')}
+                            compact
+                            value={String(extraCast)}
+                            options={[0, 1, 2, 3, 4, 5, 6, 8, 10, 12].map((n) => ({
+                              value: String(n),
+                              label: `+${n}`,
+                            }))}
+                            onChange={(v) => setExtraCast(Number(v))}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5">
                         <span>
                           {t('v4.launcher.extraCg')} (+{ADDON_COINS.extraCg})
                         </span>
-                        <select
-                          value={extraCgs}
-                          onChange={(e) => setExtraCgs(Number(e.target.value))}
-                          className="rounded-sm bg-cream/[0.08] px-2 py-0.5 text-cream"
-                        >
-                          {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-                            <option key={n} value={n} className="bg-ink">
-                              +{n}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
+                        <div className="w-20">
+                          <ObsidianSelect
+                            ariaLabel={t('v4.launcher.extraCg')}
+                            compact
+                            value={String(extraCgs)}
+                            options={[0, 1, 2, 3, 4, 5, 6, 8, 10, 12].map((n) => ({
+                              value: String(n),
+                              label: `+${n}`,
+                            }))}
+                            onChange={(v) => setExtraCgs(Number(v))}
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -992,7 +1006,9 @@ export function CreatePage() {
 
           {/* Footer Bar: Privacy Note + Fixed-Price Action CTA */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span className="text-caption text-cream/45">{t('v4.launcher.privateNote')}</span>
+            <span className="text-caption text-cream/45">
+              {kind === 'soul' ? t('v4.launcher.soulPrivateNotice') : t('v4.launcher.privateNote')}
+            </span>
 
             <div className="flex w-full items-center gap-2 sm:w-auto">
               {mobileStep === 1 && (

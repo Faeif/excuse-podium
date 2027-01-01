@@ -56,8 +56,11 @@
   --tracking-wider: 0.12em;
   --radius-sm: 8px;
   --radius-md: 14px;
+  --radius-xl: 16px;
   --radius-card: 18px;
+  --radius-2xl: 20px;
   --radius-lg: 22px;
+  --radius-3xl: 28px;
   --radius-pill: 999px;
   --radius-device: 54px;
   --radius-bezel: 51px;

@@ -28,26 +28,26 @@ import { CastPose } from './turn.ts'
 export const FINISH = 'finish'
 
 export const CREATED_STORY_LIMITS = {
-  cast: 10,
+  cast: 24,
   meters: 5,
-  scenes: 30,
-  endings: 12,
-  lines: 16,
+  scenes: 60,
+  endings: 20,
+  lines: 32,
   options: 4,
   words: 8,
   stake: 40,
   title: 80,
   tagline: 140,
-  synopsis: 600,
+  synopsis: 3750,
   name: 40,
   sceneName: 64,
-  about: 200,
+  about: 800,
   label: 90,
   say: 320,
   word: 32,
   parts: 12,
-  tags: 6,
-  tag: 24,
+  tags: 10,
+  tag: 25,
 } as const
 const LIMITS = CREATED_STORY_LIMITS
 
@@ -266,6 +266,8 @@ export const CreatedCastMember = z
     voice: AssetId.optional(),
     about: text(LIMITS.about),
     secret: text(LIMITS.about).optional(),
+    /** Optional deep character profile (backstory, speech cadence, habits, secrets) up to 4,000 chars. */
+    fullProfile: z.string().max(4000).optional(),
     /** Up to 3 short spoken examples so AI voice/dialogue matches this character's exact cadence. */
     speechExamples: z.array(cleanSingleLineText(1, 100)).max(3).optional(),
     stressResponse: z.enum(STRESS_RESPONSES).optional(),
@@ -361,7 +363,7 @@ export const StoryMediaAsset = z
     assetId: z.string().max(160).optional(),
     bgmAssetId: z.string().max(160).optional(),
     /** Empty or omitted means available across all events; non-empty restricts AI to those event IDs. */
-    eventScope: z.array(Id).max(80).optional(),
+    eventScope: z.array(Id).max(150).optional(),
     aiVisible: z.boolean().default(true),
   })
   .strict()
@@ -371,9 +373,12 @@ export const StoryStatusVar = z
   .object({
     id: Id,
     label: cleanSingleLineText(1, 48),
-    kind: z.enum(['number', 'text']).default('text'),
+    kind: z.enum(['number', 'text', 'time']).default('text'),
     initialValue: cleanSingleLineText(0, 120).default(''),
-    rules: cleanSingleLineText(0, 600).default(''),
+    rules: cleanSingleLineText(0, 750).default(''),
+    unit: cleanSingleLineText(0, 20).optional(),
+    min: z.number().finite().optional(),
+    max: z.number().finite().optional(),
     isPrimary: z.boolean().default(false),
     showInHud: z.boolean().default(true),
   })
@@ -384,8 +389,9 @@ export const StoryPrologue = z
   .object({
     id: Id,
     title: cleanSingleLineText(1, 64),
+    description: cleanSingleLineText(0, 125).optional(),
     script: z.string().max(10_000).default(''),
-    choices: z.array(cleanSingleLineText(1, 200)).max(3).default([]),
+    choices: z.array(cleanSingleLineText(1, 500)).max(3).default([]),
     quest: cleanSingleLineText(0, 120).default(''),
   })
   .strict()
@@ -498,23 +504,30 @@ export const CreatedStory = z
     presentation: StoryPresentation.optional(),
     /** Optional Khui-AI-grade Soul Creator configuration (OOC directives, 1-3 opening scenes, missions + secret letters, RPG lorebook, 4-color flags). */
     soulConfig: SoulConfig.optional(),
-    /** Optional Story-scoped media assets (Background+BGM bundles, Event CGs, Videos) capped at 150 for AI context. */
-    mediaAssets: z.array(StoryMediaAsset).max(150).optional(),
-    /** Optional dynamic numeric/text status variables (Location, Target, Time, Bond). */
+    /** Optional Story-scoped media assets (up to 300 stored; at most 150 marked aiVisible for AI context). */
+    mediaAssets: z
+      .array(StoryMediaAsset)
+      .max(300)
+      .refine(
+        (items) => items.filter((m) => m.aiVisible !== false).length <= 150,
+        'At most 150 mediaAssets may be marked aiVisible for AI context',
+      )
+      .optional(),
+    /** Optional dynamic numeric/text/time status variables (Location, Target, Time, Bond). */
     statusVars: z.array(StoryStatusVar).max(12).optional(),
     /** Optional multi-opening prologues (1–5) using human-readable Stage Script DSL. */
     prologues: z.array(StoryPrologue).max(5).optional(),
-    /** Optional additional preview covers for Story Detail carousel (up to 5). */
-    galleryCovers: z.array(z.string().max(160)).max(5).optional(),
+    /** Optional additional preview covers for Story Detail carousel (up to 10). */
+    galleryCovers: z.array(z.string().max(160)).max(10).optional(),
     /** Optional per-event world rule overrides (inherited downstream). */
-    eventPromptOverrides: z.record(Id, z.string().max(2500)).optional(),
-    /** Optional 2D free-drag Studio Canvas node coordinates keyed by asset/node id (max 250). */
+    eventPromptOverrides: z.record(Id, z.string().max(7500)).optional(),
+    /** Optional 2D free-drag Studio Canvas node coordinates keyed by asset/node id (max 500). */
     canvasLayout: z
       .record(
         z.string().min(1).max(80),
         z.object({ x: z.number().finite(), y: z.number().finite() }).strict(),
       )
-      .refine((v) => Object.keys(v).length <= 250, 'canvasLayout may contain at most 250 entries')
+      .refine((v) => Object.keys(v).length <= 500, 'canvasLayout may contain at most 500 entries')
       .optional(),
     /** The story this one was started from. */
     basedOn: z

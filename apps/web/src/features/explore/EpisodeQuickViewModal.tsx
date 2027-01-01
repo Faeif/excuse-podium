@@ -431,7 +431,11 @@ export function EpisodeQuickViewModal({
 
         {/* Sub-Modal: Clickable CG Collection Gallery */}
         {subModal === 'cg' && episode && (
-          <div className="absolute inset-0 z-30 flex flex-col bg-ink/96 backdrop-blur-md">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="absolute inset-0 z-30 flex flex-col bg-ink/96 backdrop-blur-md"
+          >
             <div className="flex items-center justify-between border-b border-cream/[0.1] px-5 py-3.5">
               <strong className="text-small font-semibold text-cream">
                 {t('pages.quickView.cgModalTitle', {
@@ -478,7 +482,11 @@ export function EpisodeQuickViewModal({
 
         {/* Sub-Modal: Clickable Vertical Event & Ending Progress Flowchart */}
         {subModal === 'events' && episode && (
-          <div className="absolute inset-0 z-30 flex flex-col bg-ink/96 backdrop-blur-md">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="absolute inset-0 z-30 flex flex-col bg-ink/96 backdrop-blur-md"
+          >
             <div className="flex items-center justify-between border-b border-cream/[0.1] px-5 py-3.5">
               <strong className="text-small font-semibold text-cream">
                 {t('pages.quickView.eventsModalTitle', {
@@ -500,9 +508,13 @@ export function EpisodeQuickViewModal({
                   <div className="w-full rounded-card border border-cream/[0.12] bg-cream/[0.04] p-3.5">
                     <div className="flex items-center justify-between gap-2 text-micro text-marquee">
                       <span>
-                        Act {ch.actNumber} · #{idx + 1}
+                        {t('pages.quickView.actLabel', { num: ch.actNumber })} · #{idx + 1}
                       </span>
-                      <span className="uppercase">{ch.kind}</span>
+                      <span>
+                        {t(
+                          `pages.quickView.kind_${ch.kind === 'ending' ? 'ending' : ch.kind === 'interlude' ? 'branch' : 'scene'}` as never,
+                        )}
+                      </span>
                     </div>
                     <p className="mt-1 text-small font-semibold text-cream">
                       {L(ch.locationHeaderTh, ch.locationHeaderEn)}
@@ -524,7 +536,7 @@ export function EpisodeQuickViewModal({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1 text-micro">
-                        <span className="uppercase">{ed.secret ? 'SECRET' : 'ENDING'}</span>
+                        <span>{t('pages.quickView.kind_ending')}</span>
                         {found && <IconCheck size={12} className="text-saved" />}
                       </div>
                       <p className="mt-1 text-caption font-semibold">
@@ -558,11 +570,13 @@ export function EpisodeQuickViewModal({
                 <IconX size={16} />
               </button>
             </div>
-            <img
-              src={assetUrl(galleryAssets[lightboxIndex].id, 1024)}
-              alt={galleryAssets[lightboxIndex].label}
-              className="max-h-[72dvh] max-w-full rounded-card object-contain ring-1 ring-cream/15"
-            />
+            <div className="flex max-h-[72dvh] items-center justify-center overflow-hidden rounded-card border border-cream/15 bg-gradient-to-b from-ink-soft via-ink to-ink p-2 shadow-float">
+              <img
+                src={assetUrl(galleryAssets[lightboxIndex].id, 1024)}
+                alt={galleryAssets[lightboxIndex].label}
+                className="max-h-[70dvh] max-w-full rounded-md object-contain"
+              />
+            </div>
             {galleryAssets.length > 1 && (
               <div className="mt-3 flex items-center gap-3">
                 <button

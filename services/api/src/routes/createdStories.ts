@@ -39,7 +39,7 @@ import { requireAdult } from './age.ts'
 
 /** Older versions go, and only someone who stopped halfway through one of them has to start over. */
 const VERSIONS_KEPT = 20
-const MAX_STORY_BYTES = 1_000_000
+const MAX_STORY_BYTES = 3_000_000
 /** Each one has an AI read the whole story. */
 const PUBLISHES_PER_HOUR = 20
 const HOUR_MS = 60 * 60_000

@@ -658,7 +658,12 @@
       "viewAll": "ดูทั้งหมด",
       "cgModalTitle": "คอลเลกชันภาพ CG ({{unlocked}}/{{total}})",
       "lockedHint": "เล่นต่อเพื่อปลดล็อก",
-      "eventsModalTitle": "แผนผังเหตุการณ์และฉากจบ ({{unlocked}}/{{total}})"
+      "eventsModalTitle": "แผนผังเหตุการณ์และฉากจบ ({{unlocked}}/{{total}})",
+      "actLabel": "องก์ {{num}}",
+      "kind_scene": "ฉาก",
+      "kind_branch": "ทางแยก",
+      "kind_climax": "ไคลแม็กซ์",
+      "kind_ending": "ฉากจบ"
     }
   },
   "story": {

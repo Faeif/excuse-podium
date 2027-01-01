@@ -138,7 +138,7 @@ describe('Wave 5 Eval Harness, Capabilities & Sandbox Budget Gates', () => {
       endings: [{ id: 'end', title: 'Fin', text: 'Fin', tone: 'good' }],
     })
 
-    const chunk = `function drawActor(ctx, a){/*${'x'.repeat(15_900)}*/}`
+    const chunk = `function drawActor(ctx, a){/*${'x'.repeat(SANDBOX_LIMITS.code - 100)}*/}`
     for (let i = 1; i <= 10; i++) {
       const res = runStoryTool(
         story,

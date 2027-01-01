@@ -1,96 +1,222 @@
-import type { CreatedStory, StoryPrologue } from '@ep/contracts'
-import { useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import {
-  type FlowGraphEdge,
-  type FlowGraphNode,
-  VerticalEventFlowGraph,
-} from '../../components/VerticalEventFlowGraph.tsx'
+  type CreatedStory,
+  parseDirectedSceneScript,
+  type StoryPrologue,
+  serializeSceneToDirectedScript,
+} from '@ep/contracts'
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { FieldHelpTip } from '../../ui/FieldHelpTip.tsx'
 import { IconPlus, IconSparkles } from '../../ui/StudioIcons.tsx'
+import { DirectedSceneEditor } from './DirectedSceneEditor.tsx'
+import {
+  type EventNodeKind,
+  StoryFlowGraph,
+  type StoryGraphEdgeItem,
+  type StoryGraphNodeItem,
+} from './StoryFlowGraph.tsx'
+
+export type FlowSubTab = 'graph' | 'world' | 'prologue'
 
 /**
- * Tab 1: Unified "Story & Flow" Workspace (Frontia-style Vertical Event Graph + Node Inspector + World + Prologues 1/5).
- * Zero overlap with the persistent right LivePlayPreview pane.
+ * Unified "Story & Flow" Workspace (Frontia-style Interactive React Flow Graph + 0ms Synced DirectedSceneEditor
+ * + Next Events inline trigger editor + World Bible 7,500 chars + Guided Prologues 1–5).
+ * Single Source of Truth: editing `ฉากการนำเสนอ` compiles 2-way directly into `story.scenes[].lines` & `backdrop`
+ * so the right-hand LivePlayPreview reflects every single line and cursor jump in 0ms!
  */
 export function StoryFlowWorkspace({
   story,
   selectedNodeId,
+  initialSubTab = 'graph',
   onSelectNode,
+  onCursorFrameChange,
   onEdit,
   onExpandArc,
   onAskAi,
 }: {
   story: CreatedStory
   selectedNodeId: string
+  initialSubTab?: FlowSubTab | undefined
   onSelectNode: (id: string) => void
+  onCursorFrameChange?: ((beatIndex: number) => void) | undefined
   onEdit: (change: (draft: CreatedStory) => CreatedStory) => void
   onExpandArc?: ((fromNodeId: string) => void) | undefined
   onAskAi?: ((prompt: string) => void) | null | undefined
 }) {
   const { t } = useTranslation('studio')
-  const [subTab, setSubTab] = useState<'graph' | 'world' | 'prologue'>('graph')
-  const [atQuery, setAtQuery] = useState<string | null>(null)
+  const [subTab, setSubTab] = useState<FlowSubTab>(initialSubTab)
   const [activePrologueIdx, setActivePrologueIdx] = useState(0)
+  const [scriptModeByNode, setScriptModeByNode] = useState<Record<string, 'auto' | 'manual'>>({})
+
+  useEffect(() => {
+    setSubTab(initialSubTab)
+  }, [initialSubTab])
 
   const hasSagaGraph = Boolean(story.saga && story.saga.eventGraph.nodes.length > 0)
 
   const { flowNodes, flowEdges, startId } = useMemo(() => {
     if (hasSagaGraph && story.saga) {
-      const nodes: FlowGraphNode[] = story.saga.eventGraph.nodes.map((n) => ({
+      const nodes: StoryGraphNodeItem[] = story.saga.eventGraph.nodes.map((n) => ({
         id: n.id,
         title: n.title,
         subtitle: n.summary || `Act ${n.act}`,
-        actLabel: `Act ${n.act}`,
-        kind: n.kind,
-        unlocked: true,
+        act: n.act,
+        kind: (n.kind as EventNodeKind) ?? 'main',
+        position: story.canvasLayout?.[n.id],
       }))
-      const edges: FlowGraphEdge[] = story.saga.eventGraph.edges.map((e) => ({
+      const edges: StoryGraphEdgeItem[] = story.saga.eventGraph.edges.map((e, i) => ({
+        id: `e-${e.from}-${e.to}-${i}`,
         from: e.from,
         to: e.to,
         label: e.conditionHint,
       }))
       return { flowNodes: nodes, flowEdges: edges, startId: story.saga.eventGraph.startNodeId }
     }
-    const nodes: FlowGraphNode[] = story.scenes.map((sc, i) => ({
+    const nodes: StoryGraphNodeItem[] = story.scenes.map((sc, i) => ({
       id: sc.id,
       title: sc.name,
       subtitle: sc.lines[0]?.say.slice(0, 44) || '',
-      kind: i === 0 ? 'prologue' : 'scene',
-      unlocked: true,
+      kind: i === 0 ? 'prologue' : 'main',
+      position: story.canvasLayout?.[sc.id],
     }))
-    const edges: FlowGraphEdge[] = []
+    const edges: StoryGraphEdgeItem[] = []
     for (const sc of story.scenes) {
       if (sc.after.kind === 'go' && sc.after.next !== 'finish') {
-        edges.push({ from: sc.id, to: sc.after.next })
+        edges.push({ id: `e-${sc.id}-${sc.after.next}`, from: sc.id, to: sc.after.next })
       } else if (sc.after.kind === 'ask') {
-        for (const opt of sc.after.options) {
-          if (opt.next !== 'finish') edges.push({ from: sc.id, to: opt.next, label: opt.label })
-        }
+        sc.after.options.forEach((opt, idx) => {
+          if (opt.next !== 'finish') {
+            edges.push({
+              id: `e-${sc.id}-${opt.next}-${idx}`,
+              from: sc.id,
+              to: opt.next,
+              label: opt.label,
+            })
+          }
+        })
       }
     }
     return { flowNodes: nodes, flowEdges: edges, startId: story.scenes[0]?.id }
-  }, [hasSagaGraph, story.saga, story.scenes])
+  }, [hasSagaGraph, story.saga, story.scenes, story.canvasLayout])
 
   const activeId = selectedNodeId || startId || flowNodes[0]?.id || ''
   const activeSagaNode = story.saga?.eventGraph.nodes.find((n) => n.id === activeId)
   const activeScene = story.scenes.find((s) => s.id === activeId) ?? story.scenes[0]
 
-  const mediaSuggestions = useMemo(() => {
-    const media = (story.mediaAssets ?? []).map((m) => `{bg::${m.name}}`)
-    const cast = story.cast.map((c) => `${c.name}::""`)
-    return [...media, ...cast]
-  }, [story.mediaAssets, story.cast])
+  const activeNodeMode: 'auto' | 'manual' =
+    activeSagaNode?.kind === 'prologue' ? 'manual' : (scriptModeByNode[activeId] ?? 'manual')
 
-  const addNewEventNode = () => {
-    if (hasSagaGraph && story.saga) {
-      const nextNum = story.saga.eventGraph.nodes.length + 1
-      const id = `event-${nextNum}-${Date.now().toString(36).slice(-3)}`
-      const prevId = activeId || story.saga.eventGraph.nodes.at(-1)?.id
-      onEdit((draft) => {
-        if (!draft.saga) return draft
+  // Serialize current scene lines into 1-line = 1-frame Directed Scene DSL so Editor & Preview share 1 source of truth.
+  const activeSceneScript = useMemo(() => {
+    if (activeScene) {
+      return serializeSceneToDirectedScript(activeScene, {
+        cast: story.cast,
+        mediaAssets: story.mediaAssets,
+      })
+    }
+    return activeSagaNode?.directorBrief ?? ''
+  }, [activeScene, activeSagaNode, story.cast, story.mediaAssets])
+
+  const applyDirectedScriptToScene = (rawScript: string, targetId: string) => {
+    const parsed = parseDirectedSceneScript(rawScript, {
+      cast: story.cast,
+      mediaAssets: story.mediaAssets,
+    })
+    const fallbackBackdrop =
+      activeScene?.backdrop ??
+      activeSagaNode?.defaultBackdrop ??
+      story.scenes[0]?.backdrop ??
+      'backdrop.astra-grand-hall'
+    const compiledLines =
+      parsed.lines.length > 0
+        ? parsed.lines.slice(0, 32).map((l) => ({
+            ...(l.who ? { who: l.who } : {}),
+            say: l.say.slice(0, 320),
+            ...(l.pose ? { pose: l.pose } : {}),
+          }))
+        : [{ say: '' }]
+
+    onEdit((draft) => {
+      const hasMatchingScene = draft.scenes.some((s) => s.id === targetId)
+      const nextScenes = hasMatchingScene
+        ? draft.scenes.map((s) =>
+            s.id === targetId
+              ? {
+                  ...s,
+                  backdrop: parsed.backdrop ?? s.backdrop,
+                  lines: compiledLines,
+                }
+              : s,
+          )
+        : [
+            ...draft.scenes,
+            {
+              id: targetId,
+              name: activeSagaNode?.title ?? targetId,
+              backdrop: parsed.backdrop ?? fallbackBackdrop,
+              lines: compiledLines,
+              after: { kind: 'go' as const, next: 'finish' },
+            },
+          ]
+      const nextSaga = draft.saga
+        ? {
+            ...draft.saga,
+            eventGraph: {
+              ...draft.saga.eventGraph,
+              nodes: draft.saga.eventGraph.nodes.map((n) =>
+                n.id === targetId
+                  ? {
+                      ...n,
+                      defaultBackdrop: parsed.backdrop ?? n.defaultBackdrop,
+                      directorBrief:
+                        rawScript.trim().length >= 12 ? rawScript.slice(0, 1500) : n.directorBrief,
+                    }
+                  : n,
+              ),
+            },
+          }
+        : undefined
+      return {
+        ...draft,
+        scenes: nextScenes,
+        ...(nextSaga ? { saga: nextSaga } : {}),
+      }
+    })
+  }
+
+  const addNewEventNode = (kind: EventNodeKind) => {
+    const nextNum = Math.max(story.scenes.length, story.saga?.eventGraph.nodes.length ?? 0) + 1
+    const id = `event-${nextNum}-${Date.now().toString(36).slice(-3)}`
+    const prevId = activeId || flowNodes.at(-1)?.id
+    const defaultBackdrop =
+      activeScene?.backdrop ??
+      activeSagaNode?.defaultBackdrop ??
+      story.scenes[0]?.backdrop ??
+      'backdrop.astra-grand-hall'
+    const labelPrefix =
+      kind === 'ending'
+        ? t('v6.nodeKindEndingMain')
+        : kind === 'side_ending'
+          ? t('v6.nodeKindEndingSide')
+          : kind === 'side'
+            ? t('v6.nodeKindSide')
+            : t('v4.flow.newEvent')
+
+    onEdit((draft) => {
+      const nextScenes = [
+        ...draft.scenes,
+        {
+          id,
+          name: `${labelPrefix} ${nextNum}`,
+          backdrop: defaultBackdrop,
+          lines: [{ say: '' }],
+          after: { kind: 'go' as const, next: 'finish' },
+        },
+      ]
+      if (hasSagaGraph && draft.saga) {
         return {
           ...draft,
+          scenes: nextScenes,
           saga: {
             ...draft.saga,
             eventGraph: {
@@ -99,18 +225,15 @@ export function StoryFlowWorkspace({
                 ...draft.saga.eventGraph.nodes,
                 {
                   id,
-                  kind: 'main',
+                  kind,
                   act: Math.max(1, activeSagaNode?.act ?? 1),
-                  title: `${t('v4.flow.newEvent')} ${nextNum}`,
+                  title: `${labelPrefix} ${nextNum}`,
                   summary: '',
                   directorBrief: t('v4.flow.defaultBrief'),
                   exitCriteria: t('v4.flow.defaultTrigger'),
                   minTurnsInNode: 1,
                   maxTurnsInNode: 6,
-                  defaultBackdrop:
-                    activeSagaNode?.defaultBackdrop ??
-                    draft.scenes[0]?.backdrop ??
-                    'backdrop.astra-grand-hall',
+                  defaultBackdrop,
                   timeOfDay: 'noon',
                   defaultBgmMood: 'romance',
                   allowedCgIds: [],
@@ -123,27 +246,114 @@ export function StoryFlowWorkspace({
             },
           },
         }
-      })
-      onSelectNode(id)
-      return
-    }
-    const nextNum = story.scenes.length + 1
-    const id = `scene-${nextNum}`
-    onEdit((draft) => ({
-      ...draft,
-      scenes: [
-        ...draft.scenes,
-        {
-          id,
-          name: `${t('v4.flow.newEvent')} ${nextNum}`,
-          backdrop: draft.scenes[0]?.backdrop ?? 'backdrop.astra-grand-hall',
-          lines: [{ say: '' }],
-          after: { kind: 'go', next: 'finish' },
-        },
-      ],
-    }))
+      }
+      return {
+        ...draft,
+        scenes: nextScenes.map((s) =>
+          s.id === prevId && s.after.kind === 'go' && s.after.next === 'finish'
+            ? { ...s, after: { kind: 'go' as const, next: id } }
+            : s,
+        ),
+      }
+    })
     onSelectNode(id)
   }
+
+  const handleConnectEdge = (from: string, to: string) => {
+    if (from === to) return
+    onEdit((draft) => {
+      if (hasSagaGraph && draft.saga) {
+        const exists = draft.saga.eventGraph.edges.some((e) => e.from === from && e.to === to)
+        if (exists) return draft
+        return {
+          ...draft,
+          saga: {
+            ...draft.saga,
+            eventGraph: {
+              ...draft.saga.eventGraph,
+              edges: [...draft.saga.eventGraph.edges, { from, to }],
+            },
+          },
+        }
+      }
+      return {
+        ...draft,
+        scenes: draft.scenes.map((s) => {
+          if (s.id !== from) return s
+          if (s.after.kind === 'go') {
+            return { ...s, after: { kind: 'go' as const, next: to } }
+          }
+          if (s.after.kind === 'ask' && s.after.options.length < 4) {
+            const targetScene = draft.scenes.find((x) => x.id === to)
+            return {
+              ...s,
+              after: {
+                ...s.after,
+                options: [
+                  ...s.after.options,
+                  {
+                    id: `opt-${Date.now().toString(36)}`,
+                    label: targetScene?.name ?? to,
+                    next: to,
+                  },
+                ],
+              },
+            }
+          }
+          return s
+        }),
+      }
+    })
+  }
+
+  const handleDeleteEdge = (from: string, to: string) => {
+    onEdit((draft) => {
+      if (hasSagaGraph && draft.saga) {
+        return {
+          ...draft,
+          saga: {
+            ...draft.saga,
+            eventGraph: {
+              ...draft.saga.eventGraph,
+              edges: draft.saga.eventGraph.edges.filter((e) => !(e.from === from && e.to === to)),
+            },
+          },
+        }
+      }
+      return {
+        ...draft,
+        scenes: draft.scenes.map((s) => {
+          if (s.id !== from) return s
+          if (s.after.kind === 'go' && s.after.next === to) {
+            return { ...s, after: { kind: 'go' as const, next: 'finish' } }
+          }
+          if (s.after.kind === 'ask') {
+            const remaining = s.after.options.filter((o) => o.next !== to)
+            if (remaining.length >= 2) {
+              return { ...s, after: { ...s.after, options: remaining } }
+            }
+            return { ...s, after: { kind: 'go' as const, next: remaining[0]?.next ?? 'finish' } }
+          }
+          return s
+        }),
+      }
+    })
+  }
+
+  const handleMoveNode = (id: string, pos: { x: number; y: number }) => {
+    onEdit((draft) => ({
+      ...draft,
+      canvasLayout: {
+        ...(draft.canvasLayout ?? {}),
+        [id]: pos,
+      },
+    }))
+  }
+
+  const outgoingEdges = useMemo(
+    () => flowEdges.filter((e) => e.from === activeId),
+    [flowEdges, activeId],
+  )
 
   const prologues: StoryPrologue[] =
     story.prologues && story.prologues.length > 0
@@ -152,9 +362,12 @@ export function StoryFlowWorkspace({
           {
             id: 'prologue-1',
             title: story.scenes[0]?.name || t('v4.flow.prologueMain'),
-            script: (story.scenes[0]?.lines ?? [])
-              .map((l) => (l.who ? `${l.who}::"${l.say}"` : l.say))
-              .join('\n'),
+            script: story.scenes[0]
+              ? serializeSceneToDirectedScript(story.scenes[0], {
+                  cast: story.cast,
+                  mediaAssets: story.mediaAssets,
+                })
+              : '',
             choices:
               story.scenes[0]?.after.kind === 'ask'
                 ? story.scenes[0].after.options.slice(0, 3).map((o) => o.label)
@@ -176,8 +389,35 @@ export function StoryFlowWorkspace({
     onEdit((draft) => {
       const list =
         draft.prologues && draft.prologues.length > 0 ? [...draft.prologues] : [...prologues]
-      list[activePrologueIdx] = { ...currentPrologue, ...patch }
-      return { ...draft, prologues: list }
+      const updated = { ...currentPrologue, ...patch }
+      list[activePrologueIdx] = updated
+
+      // Single Source of Truth: sync Prologue #1 live into scenes[0] so Preview updates at 0ms!
+      let nextScenes = draft.scenes
+      if (activePrologueIdx === 0 && typeof patch.script === 'string' && draft.scenes[0]) {
+        const parsed = parseDirectedSceneScript(patch.script, {
+          cast: draft.cast,
+          mediaAssets: draft.mediaAssets,
+        })
+        const lines =
+          parsed.lines.length > 0
+            ? parsed.lines.slice(0, 32).map((l) => ({
+                ...(l.who ? { who: l.who } : {}),
+                say: l.say.slice(0, 320),
+                ...(l.pose ? { pose: l.pose } : {}),
+              }))
+            : [{ say: '' }]
+        nextScenes = draft.scenes.map((sc, i) =>
+          i === 0
+            ? {
+                ...sc,
+                backdrop: parsed.backdrop ?? sc.backdrop,
+                lines,
+              }
+            : sc,
+        )
+      }
+      return { ...draft, prologues: list, scenes: nextScenes }
     })
   }
 
@@ -238,24 +478,23 @@ export function StoryFlowWorkspace({
       </div>
 
       {subTab === 'graph' && (
-        <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[minmax(250px,0.95fr)_minmax(290px,1.05fr)]">
-          {/* Left: Vertical Compact Event Graph */}
+        <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[minmax(280px,1fr)_minmax(310px,1.05fr)]">
+          {/* Left: Real Interactive Drag-and-Connect React Flow Graph */}
           <div className="min-h-0 border-r border-cream/[0.08]">
-            <VerticalEventFlowGraph
+            <StoryFlowGraph
               nodes={flowNodes}
               edges={flowEdges}
               startNodeId={startId}
               selectedId={activeId}
-              mode="studio"
-              graphLabel={t('v4.flow.viewGraph')}
-              listLabel={t('v4.flow.viewList')}
-              addLabel={t('v4.flow.addEvent')}
-              onSelect={(n) => onSelectNode(n.id)}
+              onSelect={onSelectNode}
               onAddNode={addNewEventNode}
+              onConnectEdge={handleConnectEdge}
+              onDeleteEdge={handleDeleteEdge}
+              onMoveNode={handleMoveNode}
             />
           </div>
 
-          {/* Center: Clean Frontia-Style Node Inspector */}
+          {/* Center: Single-Source-of-Truth Frontia Node Inspector */}
           <div className="flex min-h-0 flex-col gap-4 overflow-y-auto p-4 [scrollbar-width:thin]">
             <div className="flex items-center justify-between gap-2">
               <input
@@ -263,10 +502,11 @@ export function StoryFlowWorkspace({
                 onChange={(e) => {
                   const val = e.target.value
                   onEdit((draft) => {
-                    if (hasSagaGraph && draft.saga) {
-                      return {
-                        ...draft,
-                        saga: {
+                    const nextScenes = draft.scenes.map((s) =>
+                      s.id === activeId ? { ...s, name: val } : s,
+                    )
+                    const nextSaga = draft.saga
+                      ? {
                           ...draft.saga,
                           eventGraph: {
                             ...draft.saga.eventGraph,
@@ -274,14 +514,12 @@ export function StoryFlowWorkspace({
                               n.id === activeId ? { ...n, title: val } : n,
                             ),
                           },
-                        },
-                      }
-                    }
+                        }
+                      : undefined
                     return {
                       ...draft,
-                      scenes: draft.scenes.map((s) =>
-                        s.id === activeId ? { ...s, name: val } : s,
-                      ),
+                      scenes: nextScenes,
+                      ...(nextSaga ? { saga: nextSaga } : {}),
                     }
                   })
                 }}
@@ -304,6 +542,34 @@ export function StoryFlowWorkspace({
                 </button>
               )}
             </div>
+
+            {/* Auto-Direct vs Manual Script Mode Toggle (Frontia style) */}
+            {activeSagaNode && activeSagaNode.kind !== 'prologue' && (
+              <div className="inline-flex self-start rounded-md bg-cream/[0.05] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setScriptModeByNode((prev) => ({ ...prev, [activeId]: 'manual' }))}
+                  className={`cursor-pointer rounded-sm px-2.5 py-1 text-micro font-medium transition-colors ${
+                    activeNodeMode === 'manual'
+                      ? 'bg-cream/[0.14] text-cream'
+                      : 'text-cream/55 hover:text-cream'
+                  }`}
+                >
+                  {t('v6.modeManualScript')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScriptModeByNode((prev) => ({ ...prev, [activeId]: 'auto' }))}
+                  className={`cursor-pointer rounded-sm px-2.5 py-1 text-micro font-medium transition-colors ${
+                    activeNodeMode === 'auto'
+                      ? 'bg-marquee/20 text-marquee'
+                      : 'text-cream/55 hover:text-cream'
+                  }`}
+                >
+                  {t('v6.modeAutoDirect')}
+                </button>
+              </div>
+            )}
 
             {/* Trigger */}
             {activeSagaNode && (
@@ -341,29 +607,35 @@ export function StoryFlowWorkspace({
               </div>
             )}
 
-            {/* Director Guide / Script with @ asset autocomplete */}
-            <div className="relative flex flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-2">
+            {/* Directed Scene Script (0ms Live Synced to Preview) OR Auto-Direct Brief */}
+            {activeNodeMode === 'manual' ? (
+              <div className="flex flex-col gap-1.5">
                 <div className="flex items-center gap-1.5 text-caption font-medium text-cream/80">
                   <span>{t('v4.flow.guideLabel')}</span>
                   <FieldHelpTip text={t('v4.flow.guideHelp')} example="{bg::Cafe}" />
                 </div>
-                <span className="text-micro text-cream/40">{t('v4.flow.atHint')}</span>
+                <DirectedSceneEditor
+                  value={activeSceneScript}
+                  cast={story.cast}
+                  mediaAssets={story.mediaAssets}
+                  placeholder={t('v4.flow.guidePlaceholder')}
+                  onChange={(nextScript) => applyDirectedScriptToScene(nextScript, activeId)}
+                  onCursorFrameChange={onCursorFrameChange}
+                />
               </div>
-              <textarea
-                rows={7}
-                value={
-                  activeSagaNode?.directorBrief ??
-                  (activeScene?.lines ?? [])
-                    .map((l) => (l.who ? `${l.who}::"${l.say}"` : l.say))
-                    .join('\n')
-                }
-                onChange={(e) => {
-                  const val = e.target.value
-                  const match = val.match(/@([^\s]*)$/)
-                  setAtQuery(match ? (match[1] ?? '') : null)
-                  onEdit((draft) => {
-                    if (hasSagaGraph && draft.saga) {
+            ) : (
+              <div className="flex flex-col gap-1.5">
+                <p className="rounded-md bg-marquee/10 px-3 py-2 text-micro text-marquee">
+                  {t('v6.autoDirectHint')}
+                </p>
+                <textarea
+                  rows={5}
+                  maxLength={1500}
+                  value={activeSagaNode?.directorBrief ?? ''}
+                  onChange={(e) => {
+                    const val = e.target.value
+                    onEdit((draft) => {
+                      if (!draft.saga) return draft
                       return {
                         ...draft,
                         saga: {
@@ -376,70 +648,84 @@ export function StoryFlowWorkspace({
                           },
                         },
                       }
-                    }
-                    const parsedLines = val
-                      .split('\n')
-                      .filter((r) => r.trim().length > 0)
-                      .slice(0, 16)
-                      .map((row) => {
-                        const m = row.match(/^([^:]+)::"?(.+?)"?$/)
-                        if (m?.[1] && m[2]) {
-                          const who = draft.cast.find(
-                            (c) => c.id === m[1]?.trim() || c.name === m[1]?.trim(),
-                          )?.id
-                          return { ...(who ? { who } : {}), say: m[2].slice(0, 320) }
-                        }
-                        return { say: row.slice(0, 320) }
-                      })
-                    return {
-                      ...draft,
-                      scenes: draft.scenes.map((s) =>
-                        s.id === activeId
-                          ? { ...s, lines: parsedLines.length > 0 ? parsedLines : [{ say: '' }] }
-                          : s,
-                      ),
-                    }
-                  })
-                }}
-                placeholder={t('v4.flow.guidePlaceholder')}
-                className="w-full rounded-md bg-cream/[0.05] p-3 font-sans text-small leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
-              />
-              {atQuery !== null && mediaSuggestions.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 rounded-md border border-cream/15 bg-ink-soft p-2">
-                  {mediaSuggestions
-                    .filter((tag) => tag.toLowerCase().includes(atQuery.toLowerCase()))
-                    .slice(0, 6)
-                    .map((tag) => (
-                      <button
-                        key={tag}
-                        type="button"
-                        onClick={() => {
-                          setAtQuery(null)
-                          if (hasSagaGraph && activeSagaNode) {
-                            const nextText = activeSagaNode.directorBrief.replace(/@[^\s]*$/, tag)
-                            onEdit((draft) =>
-                              draft.saga
-                                ? {
-                                    ...draft,
-                                    saga: {
-                                      ...draft.saga,
-                                      eventGraph: {
-                                        ...draft.saga.eventGraph,
-                                        nodes: draft.saga.eventGraph.nodes.map((n) =>
-                                          n.id === activeId ? { ...n, directorBrief: nextText } : n,
-                                        ),
-                                      },
-                                    },
-                                  }
-                                : draft,
-                            )
-                          }
-                        }}
-                        className="cursor-pointer rounded-sm bg-cream/[0.08] px-2 py-1 font-mono text-micro text-marquee hover:bg-cream/[0.15]"
+                    })
+                  }}
+                  placeholder={t('v4.flow.guidePlaceholder')}
+                  className="w-full rounded-md bg-cream/[0.05] p-3 text-small leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
+                />
+              </div>
+            )}
+
+            {/* Frontia-style Next Events Card List with Inline Trigger Editing */}
+            <div className="flex flex-col gap-2 rounded-md border border-cream/[0.08] bg-cream/[0.02] p-3">
+              <div className="flex items-center justify-between">
+                <span className="text-caption font-semibold text-cream/80">
+                  {t('v6.nextEventsHeading')} ({outgoingEdges.length})
+                </span>
+              </div>
+              {outgoingEdges.length === 0 ? (
+                <p className="text-micro text-cream/45">{t('v6.noNextEvents')}</p>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  {outgoingEdges.map((edge) => {
+                    const targetNode = flowNodes.find((n) => n.id === edge.to)
+                    return (
+                      <div
+                        key={edge.id}
+                        className="flex flex-col gap-1.5 rounded-sm border border-cream/[0.1] bg-ink p-2.5"
                       >
-                        {tag}
-                      </button>
-                    ))}
+                        <div className="flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => onSelectNode(edge.to)}
+                            className="cursor-pointer truncate text-caption font-semibold text-marquee hover:underline"
+                          >
+                            → {targetNode?.title ?? edge.to}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteEdge(edge.from, edge.to)}
+                            className="cursor-pointer text-micro text-cream/45 hover:text-onair"
+                          >
+                            {t('v6.disconnectEdge')}
+                          </button>
+                        </div>
+                        {hasSagaGraph && (
+                          <input
+                            value={edge.label ?? ''}
+                            maxLength={140}
+                            onChange={(e) => {
+                              const nextHint = e.target.value
+                              onEdit((draft) => {
+                                if (!draft.saga) return draft
+                                return {
+                                  ...draft,
+                                  saga: {
+                                    ...draft.saga,
+                                    eventGraph: {
+                                      ...draft.saga.eventGraph,
+                                      edges: draft.saga.eventGraph.edges.map((ed) =>
+                                        ed.from === edge.from && ed.to === edge.to
+                                          ? {
+                                              ...ed,
+                                              ...(nextHint.trim()
+                                                ? { conditionHint: nextHint }
+                                                : { conditionHint: undefined }),
+                                            }
+                                          : ed,
+                                      ),
+                                    },
+                                  },
+                                }
+                              })
+                            }}
+                            placeholder={t('v4.flow.triggerExample')}
+                            className="h-8 rounded-sm bg-cream/[0.04] px-2.5 text-micro text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/25 focus:outline-none"
+                          />
+                        )}
+                      </div>
+                    )
+                  })}
                 </div>
               )}
             </div>
@@ -453,6 +739,7 @@ export function StoryFlowWorkspace({
                 </div>
                 <textarea
                   rows={3}
+                  maxLength={7500}
                   value={story.eventPromptOverrides?.[activeId] ?? ''}
                   onChange={(e) => {
                     const val = e.target.value
@@ -480,22 +767,23 @@ export function StoryFlowWorkspace({
               <FieldHelpTip text={t('v4.flow.worldHelp')} />
             </div>
             <span className="font-mono text-micro text-cream/45 tabular-nums">
-              {(story.saga?.worldBible.premise ?? story.synopsis ?? '').length} / 1200
+              {(story.saga?.worldBible.premise ?? story.synopsis ?? '').length} / 7,500
             </span>
           </div>
           <textarea
-            rows={12}
+            rows={14}
+            maxLength={7500}
             value={story.saga?.worldBible.premise ?? story.synopsis ?? ''}
             onChange={(e) => {
               const val = e.target.value
               onEdit((draft) => ({
                 ...draft,
-                synopsis: val.slice(0, 600),
+                synopsis: val.slice(0, 3750),
                 ...(draft.saga
                   ? {
                       saga: {
                         ...draft.saga,
-                        worldBible: { ...draft.saga.worldBible, premise: val.slice(0, 1200) },
+                        worldBible: { ...draft.saga.worldBible, premise: val.slice(0, 7500) },
                       },
                     }
                   : {}),
@@ -541,7 +829,7 @@ export function StoryFlowWorkspace({
             ))}
           </div>
 
-          {/* Numbered Stepper Editor (Frontia 11_editor_prologue.png) */}
+          {/* Numbered Stepper Editor with Live-Synced DirectedSceneEditor */}
           <div className="flex flex-col gap-5 overflow-y-auto p-5 [scrollbar-width:thin]">
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center gap-2 text-small font-medium text-cream">
@@ -552,12 +840,13 @@ export function StoryFlowWorkspace({
                 <span className="text-marquee">*</span>
                 <FieldHelpTip text={t('v4.flow.prologueScriptHelp')} example="{bg::Lobby}" />
               </div>
-              <textarea
-                rows={8}
+              <DirectedSceneEditor
                 value={currentPrologue.script}
-                onChange={(e) => updatePrologue({ script: e.target.value })}
+                cast={story.cast}
+                mediaAssets={story.mediaAssets}
                 placeholder={t('v4.flow.guidePlaceholder')}
-                className="w-full rounded-md bg-cream/[0.05] p-3 text-small leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
+                onChange={(script) => updatePrologue({ script })}
+                onCursorFrameChange={activePrologueIdx === 0 ? onCursorFrameChange : undefined}
               />
             </div>
 
@@ -572,6 +861,7 @@ export function StoryFlowWorkspace({
               {[0, 1, 2].map((i) => (
                 <input
                   key={i}
+                  maxLength={500}
                   value={currentPrologue.choices[i] ?? ''}
                   onChange={(e) => {
                     const next = [...currentPrologue.choices]
@@ -593,6 +883,7 @@ export function StoryFlowWorkspace({
                 <FieldHelpTip text={t('v4.flow.questHelp')} />
               </div>
               <input
+                maxLength={120}
                 value={currentPrologue.quest}
                 onChange={(e) => updatePrologue({ quest: e.target.value })}
                 placeholder={t('v4.flow.questPlaceholder')}

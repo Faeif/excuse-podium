@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 const REQUEST_TIMEOUT_MS = 8_000
 const PATH = '/api/connections'
 /** An app that was just allowed in, or starts to work, shows up by itself. */
-const LOOK_AGAIN_MS = 6_000
+const LOOK_AGAIN_MS = 60_000
 
 async function request(path: string, method = 'GET', body?: object): Promise<Response> {
   const response = await fetch(path, {

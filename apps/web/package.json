@@ -27,6 +27,7 @@
     "@ep/tokens": "workspace:*",
     "@fontsource/line-seed-sans-th": "^5.2.1",
     "@fontsource/mitr": "^5.3.1",
+    "@xyflow/react": "^13.1.0",
     "better-auth": "^1.7.31",
     "i18next": "^27.2.15",
     "livekit-client": "^2.26.3",

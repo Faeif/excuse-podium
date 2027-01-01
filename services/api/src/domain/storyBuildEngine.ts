@@ -17,11 +17,11 @@ import {
 import type { Pool } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
+import { callOpenRouterChat } from './aiGateway.ts'
 import { searchAssetCatalog } from './assetCatalog.ts'
 import type { WalletStore } from './billing.ts'
 import type { Workshop } from './making.ts'
 
-const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 const ARCHITECT_MODELS = [
   'google/gemini-3.1-flash-lite',
   'google/gemini-3.8-flash',
@@ -69,8 +69,8 @@ function clampMeterLevel(v: number): number {
 const GeneratedOutline = z.object({
   title: z.string().min(1).max(78),
   tagline: z.string().min(1).max(138),
-  synopsis: z.string().min(1).max(580),
-  worldPremise: z.string().min(1).max(1800),
+  synopsis: z.string().min(1).max(1800),
+  worldPremise: z.string().min(1).max(4500),
   tone: z.string().min(1).max(200),
   openingHook: z.string().min(1).max(260),
   cast: z
@@ -81,14 +81,14 @@ const GeneratedOutline = z.object({
           .regex(/^[a-z0-9-]+$/)
           .max(32),
         name: z.string().min(1).max(38),
-        about: z.string().min(1).max(190),
-        secret: z.string().max(190).optional(),
+        about: z.string().min(1).max(600),
+        secret: z.string().max(600).optional(),
         voiceGender: z.enum(['female', 'male', 'neutral']).default('female'),
         visualWish: z.string().max(320).optional(),
       }),
     )
     .min(1)
-    .max(6),
+    .max(12),
   meters: z
     .array(
       z.object({
@@ -476,11 +476,34 @@ function pickCuratedPortrait(style: string, idx: number): string {
   )
 }
 
-function voiceForGender(gender: 'female' | 'male' | 'neutral', idx: number): string {
-  const female = ['speaker.selena', 'speaker.vivienne', 'speaker.scarlet']
-  const male = ['speaker.kirin', 'speaker.calix', 'speaker.caspian']
-  if (gender === 'male') return male[idx % male.length] ?? 'speaker.kirin'
-  return female[idx % female.length] ?? 'speaker.selena'
+function inferVoiceGender(
+  gender: 'female' | 'male' | 'neutral',
+  name: string,
+  about: string,
+): 'female' | 'male' | 'neutral' {
+  if (gender === 'male' || gender === 'female') return gender
+  const text = `${name} ${about}`.toLowerCase()
+  if (
+    /สารวัตร|นาย|คุณชาย|พี่ชาย|ท่านประธาน|พระราชา|ราชา|พ่อ|หนุ่ม|ชาย|mr\.|detective|prince|king|brother/i.test(
+      text,
+    )
+  ) {
+    return 'male'
+  }
+  return 'female'
+}
+
+function voiceForGender(
+  gender: 'female' | 'male' | 'neutral',
+  idx: number,
+  name = '',
+  about = '',
+): string {
+  const resolved = inferVoiceGender(gender, name, about)
+  const female = ['speaker.linh', 'speaker.reyna', 'speaker.sari', 'speaker.maricel']
+  const male = ['speaker.aiman', 'speaker.budi', 'speaker.gilang', 'speaker.wahyu']
+  if (resolved === 'male') return male[idx % male.length] ?? 'speaker.Aiman'
+  return female[idx % female.length] ?? 'speaker.Linh'
 }
 
 function hudPresetForGenre(
@@ -499,6 +522,126 @@ function hudPresetForGenre(
   if (g.includes('fantasy') || g.includes('action') || g.includes('rpg') || g.includes('isekai'))
     return 'rpg'
   return 'romance'
+}
+
+/** Splits node skeletons into <=chunkSize Act batches so large 16-36 node builds never hit single-shot token truncation. */
+export function chunkNodesForActs<T>(items: readonly T[], chunkSize = 8): T[][] {
+  const size = Math.max(1, chunkSize)
+  const out: T[][] = []
+  for (let i = 0; i < items.length; i += size) {
+    out.push(items.slice(i, i + size))
+  }
+  return out
+}
+
+async function generateActLinesForChunk(
+  chunk: ReadonlyArray<{
+    id: string
+    act: number
+    kind: string
+    title: string
+    summary: string
+    directorBrief: string
+    nextIds: string[]
+  }>,
+  worldTitle: string,
+  castSummary: string,
+  req: StoryBuildJobRequest,
+  apiKey: string,
+  fetchFn: typeof fetch,
+): Promise<
+  Map<
+    string,
+    {
+      lines: Array<{ who?: string; say: string }>
+      choices: Array<{
+        id: string
+        label: string
+        nextNodeId: string
+        meterDelta?: number
+        reply?: string
+      }>
+    }
+  >
+> {
+  const out = new Map<
+    string,
+    {
+      lines: Array<{ who?: string; say: string }>
+      choices: Array<{
+        id: string
+        label: string
+        nextNodeId: string
+        meterDelta?: number
+        reply?: string
+      }>
+    }
+  >()
+  const res = await callOpenRouterChat(
+    {
+      feature: 'auto_build_act_writer',
+      title: 'Excuse Podium Act Script Writer',
+      models: ARCHITECT_MODELS,
+      temperature: 0.75,
+      maxTokens: 7500,
+      timeoutMs: 42_000,
+      responseFormat: { type: 'json_object' },
+      messages: [
+        {
+          role: 'system',
+          content: [
+            `You are writing rich interactive dialogue scripts in locale="${req.locale}" for "${worldTitle}".`,
+            `Cast: ${castSummary}`,
+            'Return STRICT JSON: { "scripts": [{ "nodeId": "...", "lines": [{"who?":"castId","say":"..."}], "choices": [{"id":"c1","label":"...","nextNodeId":"...","meterDelta":2,"reply":"..."}] }] }.',
+            'Write 4-7 vivid spoken lines per node (narrator omits "who"). For non-ending nodes, connect choices to the node nextIds. Ending nodes have choices=[].',
+          ].join('\n'),
+        },
+        {
+          role: 'user',
+          content: JSON.stringify(chunk),
+        },
+      ],
+    },
+    { apiKey, fetchFn },
+  )
+  if (!res) return out
+  const parsed = extractJson(res.text)
+  if (!parsed || typeof parsed !== 'object') return out
+  const scripts = (parsed as { scripts?: unknown }).scripts
+  if (!Array.isArray(scripts)) return out
+  for (const item of scripts) {
+    if (!item || typeof item !== 'object') continue
+    const rec = item as Record<string, unknown>
+    const nodeId = typeof rec.nodeId === 'string' ? rec.nodeId : ''
+    if (!nodeId) continue
+    const lines = Array.isArray(rec.lines)
+      ? rec.lines
+          .filter((l): l is Record<string, unknown> => Boolean(l && typeof l === 'object'))
+          .map((l) => ({
+            ...(typeof l.who === 'string' && l.who.trim() ? { who: l.who.trim() } : {}),
+            say: cleanLine(l.say, 300),
+          }))
+          .filter((l) => l.say.length > 0)
+      : []
+    const choices = Array.isArray(rec.choices)
+      ? rec.choices
+          .filter((ch): ch is Record<string, unknown> => Boolean(ch && typeof ch === 'object'))
+          .map((ch, idx) => ({
+            id: toSlugId(ch.id, `c-${idx + 1}`, 32),
+            label: cleanLine(ch.label, 85),
+            nextNodeId: typeof ch.nextNodeId === 'string' ? ch.nextNodeId : '',
+            meterDelta: toFiniteNumber(ch.meterDelta, 2),
+            ...(typeof ch.reply === 'string' && ch.reply.trim()
+              ? { reply: cleanLine(ch.reply, 260) }
+              : {}),
+          }))
+          .filter((ch) => ch.label.length > 0 && ch.nextNodeId.length > 0)
+      : []
+    if (lines.length >= 2) {
+      out.set(nodeId, { lines, choices })
+    }
+  }
+  return out
 }
 
 async function callArchitectLlm(
@@ -536,37 +679,89 @@ async function callArchitectLlm(
     '\nReturn valid JSON only.',
   ].join('\n')
 
-  for (const model of ARCHITECT_MODELS) {
-    const res = await fetchFn(OPENROUTER_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://excuse-podium.app',
-        'X-Title': 'Excuse Podium Production Builder',
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.72,
-        max_tokens: 6000,
-        response_format: { type: 'json_object' },
-        provider: { data_collection: 'deny' },
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-      }),
-      signal: AbortSignal.timeout(28_000),
-    }).catch(() => null)
-    if (!res?.ok) continue
-    const body = (await res.json().catch(() => null)) as {
-      choices?: Array<{ message?: { content?: string } }>
-    } | null
-    const raw = body?.choices?.[0]?.message?.content ?? ''
-    const normalized = normalizeRawOutline(extractJson(raw), req)
-    if (normalized) return normalized
+  const useTwoStage = targetNodes > 12
+  const gatewayRes = await callOpenRouterChat(
+    {
+      feature: useTwoStage ? 'auto_build_blueprint' : 'auto_build_outline',
+      title: 'Excuse Podium Production Builder',
+      models: ARCHITECT_MODELS,
+      temperature: 0.72,
+      maxTokens: 8000,
+      timeoutMs: 45_000,
+      responseFormat: { type: 'json_object' },
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt },
+      ],
+    },
+    { apiKey, fetchFn },
+  )
+  if (!gatewayRes) return null
+  const normalized = normalizeRawOutline(extractJson(gatewayRes.text), req)
+  if (!normalized) return null
+
+  // Stage 2: For larger 16-36 node builds, enrich any thin nodes in <=8-node parallel Act chunks (concurrency 3).
+  if (useTwoStage) {
+    const thinNodes = normalized.nodes.filter((n) => n.lines.length < 4)
+    if (thinNodes.length > 0) {
+      const castSummary = normalized.cast.map((c) => `${c.id}(${c.name}): ${c.about}`).join(' | ')
+      const chunks = chunkNodesForActs(
+        thinNodes.map((n) => ({
+          id: n.id,
+          act: n.act,
+          kind: n.kind,
+          title: n.title,
+          summary: n.summary,
+          directorBrief: n.directorBrief,
+          nextIds: n.choices.map((c) => c.nextNodeId),
+        })),
+        8,
+      )
+      const enriched = new Map<
+        string,
+        {
+          lines: Array<{ who?: string; say: string }>
+          choices: Array<{
+            id: string
+            label: string
+            nextNodeId: string
+            meterDelta?: number
+            reply?: string
+          }>
+        }
+      >()
+      for (let i = 0; i < chunks.length; i += 3) {
+        const batch = chunks.slice(i, i + 3)
+        const results = await Promise.all(
+          batch.map((ch) =>
+            generateActLinesForChunk(ch, normalized.title, castSummary, req, apiKey, fetchFn),
+          ),
+        )
+        for (const map of results) {
+          for (const [k, v] of map.entries()) enriched.set(k, v)
+        }
+      }
+      if (enriched.size > 0) {
+        const validNodeIds = new Set(normalized.nodes.map((n) => n.id))
+        for (const node of normalized.nodes) {
+          const hit = enriched.get(node.id)
+          if (!hit) continue
+          node.lines = hit.lines.slice(0, 10)
+          const safeChoices = hit.choices.filter((c) => validNodeIds.has(c.nextNodeId))
+          if (node.kind !== 'ending' && safeChoices.length >= 2) {
+            node.choices = safeChoices.slice(0, 4).map((c) => ({
+              id: c.id,
+              label: c.label,
+              nextNodeId: c.nextNodeId,
+              meterDelta: c.meterDelta ?? 2,
+              ...(c.reply ? { reply: c.reply } : {}),
+            }))
+          }
+        }
+      }
+    }
   }
-  return null
+  return normalized
 }
 
 export function buildFallbackOutline(req: StoryBuildJobRequest): z.infer<typeof GeneratedOutline> {
@@ -927,7 +1122,12 @@ export function compileOutlineToStory(
       id: c.id,
       name: cleanLine(c.name, 40, `Cast ${idx + 1}`),
       portrait: safePortrait as CreatedStory['cast'][number]['portrait'],
-      voice: voiceForGender(c.voiceGender, idx) as CreatedStory['cast'][number]['voice'],
+      voice: voiceForGender(
+        c.voiceGender,
+        idx,
+        c.name,
+        c.about,
+      ) as CreatedStory['cast'][number]['voice'],
       about: cleanLine(c.about, 200, 'Key story character'),
       ...(c.secret ? { secret: cleanLine(c.secret, 200) } : {}),
       ...(visual ? { visual } : {}),
@@ -1183,6 +1383,7 @@ export function compileOutlineToStory(
     words: { must: [], banned: [] },
     rules: { judge: 'ai', rounds: 3, strictness: 'normal' },
     remix: false,
+    ...(req.soulConfig ? { soulConfig: req.soulConfig } : {}),
     styleBible: {
       preset: req.stylePreset,
       referenceAssetIds: req.referenceAssetIds,

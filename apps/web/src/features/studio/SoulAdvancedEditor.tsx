@@ -11,6 +11,7 @@ import {
 } from '@ep/contracts'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ObsidianSelect } from '../../ui/ObsidianSelect.tsx'
 import { IconFlag, IconHeart, IconPlus, IconSparkles, IconX } from '../../ui/StudioIcons.tsx'
 
 type SoulTab = 'identity' | 'openings' | 'missions' | 'lorebook' | 'tags'
@@ -334,63 +335,57 @@ export function SoulAdvancedEditor({
       {tab === 'missions' && (
         <div className="flex flex-col gap-4">
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className="flex flex-col gap-1 text-micro text-cream/70">
+            <div className="flex flex-col gap-1 text-micro text-cream/70">
               <span>{t('v4.soulAdv.initialRomantic')}</span>
-              <select
+              <ObsidianSelect
+                ariaLabel={t('v4.soulAdv.initialRomantic')}
                 value={value.initialRomantic}
-                onChange={(e) =>
+                options={SOUL_ROMANTIC_LEVELS.map((lv) => ({
+                  value: lv,
+                  label: t(`v4.soulAdv.rom_${lv}`),
+                }))}
+                onChange={(next) =>
                   patch({
-                    initialRomantic: e.target.value as SoulConfig['initialRomantic'],
+                    initialRomantic: next as SoulConfig['initialRomantic'],
                   })
                 }
-                className="h-9 rounded-sm bg-ink-soft px-2.5 text-caption text-cream focus:outline-none"
-              >
-                {SOUL_ROMANTIC_LEVELS.map((lv) => (
-                  <option key={lv} value={lv} className="bg-ink">
-                    {t(`v4.soulAdv.rom_${lv}`)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="flex flex-col gap-1 text-micro text-cream/70">
+              />
+            </div>
+            <div className="flex flex-col gap-1 text-micro text-cream/70">
               <span>{t('v4.soulAdv.initialIntimacy')}</span>
-              <select
+              <ObsidianSelect
+                ariaLabel={t('v4.soulAdv.initialIntimacy')}
                 value={value.initialIntimacy}
-                onChange={(e) =>
+                options={SOUL_INTIMACY_LEVELS.map((lv) => ({
+                  value: lv,
+                  label: t(`v4.soulAdv.int_${lv}`),
+                }))}
+                onChange={(next) =>
                   patch({
-                    initialIntimacy: e.target.value as SoulConfig['initialIntimacy'],
+                    initialIntimacy: next as SoulConfig['initialIntimacy'],
                   })
                 }
-                className="h-9 rounded-sm bg-ink-soft px-2.5 text-caption text-cream focus:outline-none"
-              >
-                {SOUL_INTIMACY_LEVELS.map((lv) => (
-                  <option key={lv} value={lv} className="bg-ink">
-                    {t(`v4.soulAdv.int_${lv}`)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="flex flex-col gap-1 text-micro text-cream/70">
+              />
+            </div>
+            <div className="flex flex-col gap-1 text-micro text-cream/70">
               <span>{t('v4.soulAdv.pastRelation')}</span>
-              <select
+              <ObsidianSelect
+                ariaLabel={t('v4.soulAdv.pastRelation')}
                 value={value.pastRelationship}
-                onChange={(e) =>
+                options={SOUL_PAST_RELATIONSHIPS.map((rel) => ({
+                  value: rel,
+                  label: t(`v6.pastRel_${rel.replace(/-/g, '_')}` as never),
+                }))}
+                onChange={(next) =>
                   patch({
-                    pastRelationship: e.target.value as SoulConfig['pastRelationship'],
+                    pastRelationship: next as SoulConfig['pastRelationship'],
                   })
                 }
-                className="h-9 rounded-sm bg-ink-soft px-2.5 text-caption text-cream focus:outline-none"
-              >
-                {SOUL_PAST_RELATIONSHIPS.map((rel) => (
-                  <option key={rel} value={rel} className="bg-ink">
-                    {rel}
-                  </option>
-                ))}
-              </select>
-            </label>
+              />
+            </div>
           </div>
 
-          {/* 4 Tri-State Personality Axes */}
+          {/* 4 Tri-State Personality Axes (100% Localized) */}
           <div className="grid gap-2 sm:grid-cols-2">
             {(
               [
@@ -423,7 +418,7 @@ export function SoulAdvancedEditor({
                           : 'text-cream/60 hover:text-cream'
                       }`}
                     >
-                      {opt}
+                      {t(`v6.axis_${opt === 'ambivert' ? 'neutral' : opt}`)}
                     </button>
                   ))}
                 </div>

@@ -18,7 +18,7 @@ test('rigCodeError & widgetCodeError enforce entrypoints, size cap, and security
   )
   expect(rigCodeError('function drawActor() { eval("1") }')).toContain('eval()')
   expect(rigCodeError('function drawActor() { while (true) {} }')).toContain('while(true)')
-  expect(rigCodeError(`function drawActor() {}${' '.repeat(17_000)}`)).toContain('exceeds 16000')
+  expect(rigCodeError(`function drawActor() {}${' '.repeat(33_000)}`)).toContain('exceeds 32000')
 
   expect(
     widgetCodeError('function drawGame(ctx, g) { g.finish("win", 10) }', 'minigame'),

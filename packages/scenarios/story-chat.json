@@ -2,8 +2,8 @@
   "usdPerCoin": 0.002222,
   "dailyUsd": 0.5,
   "paidDailyUsd": 25,
-  "maxRounds": 40,
-  "budgetCoins": { "min": 5, "default": 60, "max": 500 },
+  "maxRounds": 60,
+  "budgetCoins": { "min": 5, "default": 60, "max": 1500 },
   "messagesPerHour": 120,
   "defaultModel": "openai/gpt-6-luna",
   "recommended": [

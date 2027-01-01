@@ -915,7 +915,7 @@ export function MediaMatrixWorkspace({
                         : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
                     }`}
                   >
-                    {st}
+                    {t(`v4.media.style_${st}` as never)}
                   </button>
                 ),
               )}

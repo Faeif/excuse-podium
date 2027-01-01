@@ -102,7 +102,7 @@ export function CanvasInspector({
       </header>
 
       {card.imageUrl && (
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-cream/15 bg-ink">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card border border-cream/15 bg-ink">
           <img
             src={card.imageUrl}
             alt={card.title}
@@ -211,7 +211,7 @@ export function CanvasInspector({
               rows={3}
               value={customPrompt || card.prompt || ''}
               onChange={(e) => setCustomPrompt(e.target.value)}
-              className="rounded-xl border border-cream/20 bg-ink p-2.5 text-caption text-cream focus-visible:border-marquee focus-visible:outline-none"
+              className="rounded-card border border-cream/20 bg-ink p-2.5 text-caption text-cream focus-visible:border-marquee focus-visible:outline-none"
             />
           </label>
 
@@ -237,7 +237,7 @@ export function CanvasInspector({
                     <input
                       value={card.title}
                       onChange={(e) => onUpdateEventNode(targetNodeId, { title: e.target.value })}
-                      className="min-h-10 rounded-xl border border-cream/20 bg-ink px-3 text-small text-cream focus-visible:border-marquee focus-visible:outline-none"
+                      className="min-h-10 rounded-card border border-cream/20 bg-ink px-3 text-small text-cream focus-visible:border-marquee focus-visible:outline-none"
                     />
                   </label>
                   <label className="flex flex-col gap-1">
@@ -250,7 +250,7 @@ export function CanvasInspector({
                       onChange={(e) =>
                         onUpdateEventNode(targetNodeId, { directorBrief: e.target.value })
                       }
-                      className="rounded-xl border border-cream/20 bg-ink p-2.5 text-caption leading-relaxed text-cream focus-visible:border-marquee focus-visible:outline-none"
+                      className="rounded-card border border-cream/20 bg-ink p-2.5 text-caption leading-relaxed text-cream focus-visible:border-marquee focus-visible:outline-none"
                     />
                   </label>
                   <label className="flex flex-col gap-1">
@@ -265,7 +265,7 @@ export function CanvasInspector({
                           videoUrl: e.target.value.trim() || null,
                         })
                       }
-                      className="min-h-10 rounded-xl border border-cream/20 bg-ink px-3 font-mono text-micro text-cream focus-visible:border-marquee focus-visible:outline-none"
+                      className="min-h-10 rounded-card border border-cream/20 bg-ink px-3 font-mono text-micro text-cream focus-visible:border-marquee focus-visible:outline-none"
                     />
                   </label>
                 </>

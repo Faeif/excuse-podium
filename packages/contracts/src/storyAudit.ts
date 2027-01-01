@@ -3,6 +3,7 @@ import { type CreatedStory, DisplayViewMode, StylePresetId, VisualDna } from './
 import { findStoryProblems } from './createdStoryCheck.ts'
 import { unreachedEndings } from './createdStoryPlay.ts'
 import { Locale } from './scenario.ts'
+import { SoulConfig } from './soulConfig.ts'
 
 export const BUILD_PACKAGE_IDS = [
   'manual',
@@ -92,16 +93,18 @@ export const StoryBuildJobRequest = z
     stylePreset: StylePresetId.default('webtoon-sharp'),
     prompt: z.string().trim().min(3).max(7000),
     prologueHint: z.string().trim().max(4000).optional(),
-    referenceAssetIds: z.array(z.string().max(160)).max(4).default([]),
+    referenceAssetIds: z.array(z.string().max(160)).max(8).default([]),
     visualDna: VisualDna.optional(),
-    extraCast: z.number().int().min(0).max(6).default(0),
-    extraCgs: z.number().int().min(0).max(6).default(0),
-    customBackdrops: z.number().int().min(0).max(10).default(0),
+    extraCast: z.number().int().min(0).max(12).default(0),
+    extraCgs: z.number().int().min(0).max(12).default(0),
+    customBackdrops: z.number().int().min(0).max(20).default(0),
     includeCutscene: z.boolean().default(false),
     /** Optional gameplay mechanic focus (story VN, mystery w/ phone+evidence, RPG+minigame, party). */
     gameplayStyle: z.enum(['story', 'mystery-phone', 'rpg-minigame', 'party']).optional(),
     /** Optional procedural renderer preference when using procedural-3d style or procedural package. */
     proceduralSubStyle: z.enum(['pixel-2d', 'stickman-2d', 'blocky-3d', 'custom-rig']).optional(),
+    /** Optional Khui-AI-grade Soul Advanced configuration passed from /create in Soul mode. */
+    soulConfig: SoulConfig.optional(),
     /** For expand_arc mode: leaf node id to branch from. */
     fromNodeId: z.string().max(64).optional(),
   })

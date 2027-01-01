@@ -41,6 +41,11 @@ const TALK_TOOLS = {
       'Audit the Saga Event-Graph DAG for unreachable nodes, dead ends, missing start node, invalid turn bounds, or unknown CG/cast references.',
     input: z.object({}).strict(),
   },
+  read_scene: {
+    description:
+      'Progressive disclosure reader: inspect the full lines, choices, staging, and linked saga event node of one specific scene by id (use this on large 15-60 scene stories instead of asking for the whole JSON).',
+    input: z.object({ id: z.string().min(1).max(64) }).strict(),
+  },
   search_assets: {
     description:
       'Search 535+ free built-in backdrops, characters, props, BGM, SFX, and 3D stage presets by bucket, style, mood, timeOfDay, or keyword (0 coins). Always prefer this before drawing new generic scenes.',
@@ -148,6 +153,19 @@ const runners: {
       ? JSON.stringify(auditSagaGraph(story.saga))
       : 'no SagaSpec yet; call set_world_bible and upsert_event_node first',
   }),
+  read_scene: ({ id }, { story }) => {
+    const scene = story.scenes.find((s) => s.id === id)
+    const node = story.saga?.eventGraph.nodes.find((n) => n.id === id)
+    if (!scene && !node) {
+      return {
+        answer: `scene "${id}" not found; available ids: ${story.scenes.map((s) => s.id).join(', ')}`,
+      }
+    }
+    const edges = story.saga?.eventGraph.edges.filter((e) => e.from === id || e.to === id) ?? []
+    return {
+      answer: JSON.stringify({ ...(scene ? { scene } : {}), ...(node ? { node } : {}), edges }),
+    }
+  },
   search_assets: (query) => {
     const hits = searchAssetCatalog(query).map((a) => ({
       id: a.id,

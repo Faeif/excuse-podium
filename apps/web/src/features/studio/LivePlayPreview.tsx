@@ -1,9 +1,11 @@
 import type { CreatedStory } from '@ep/contracts'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ObsidianSelect } from '../../ui/ObsidianSelect.tsx'
 import {
   IconCrosshair,
   IconExpand,
+  IconExternal,
   IconMonitor,
   IconRefresh,
   IconSmartphone,
@@ -40,13 +42,19 @@ const DEVICE_DIMS: Record<DeviceMode, { w: number; h: number; label: string }> =
  */
 export function LivePlayPreview({
   story,
+  storyId,
   focusSceneId,
+  focusBeatIndex,
   isDraggingPane = false,
+  onSelectScene,
   onPickTarget,
 }: {
   story: CreatedStory
+  storyId?: string | undefined
   focusSceneId?: string | undefined
+  focusBeatIndex?: number | undefined
   isDraggingPane?: boolean | undefined
+  onSelectScene?: ((sceneId: string) => void) | undefined
   onPickTarget?: ((promptHint: string) => void) | undefined
 }) {
   const { t } = useTranslation('studio')
@@ -56,6 +64,62 @@ export function LivePlayPreview({
   const [selectedSceneId, setSelectedSceneId] = useState(focusSceneId || story.scenes[0]?.id || '')
   const [resetSeq, setResetSeq] = useState(0)
   const [expanded, setExpanded] = useState(false)
+
+  const sceneOptions = useMemo(
+    () =>
+      story.scenes.map((sc, i) => ({
+        value: sc.id,
+        label: `${i + 1}. ${sc.name}`,
+      })),
+    [story.scenes],
+  )
+
+  const activeSceneId = selectedSceneId || story.scenes[0]?.id || ''
+
+  const outgoingTargets = useMemo(() => {
+    const out: Array<{ id: string; label: string }> = []
+    const seen = new Set<string>()
+    if (story.saga?.eventGraph.edges) {
+      for (const edge of story.saga.eventGraph.edges) {
+        if (edge.from !== activeSceneId || seen.has(edge.to)) continue
+        const targetNode = story.saga.eventGraph.nodes.find((n) => n.id === edge.to)
+        const targetScene = story.scenes.find((s) => s.id === edge.to)
+        if (targetNode || targetScene) {
+          seen.add(edge.to)
+          out.push({ id: edge.to, label: targetNode?.title ?? targetScene?.name ?? edge.to })
+        }
+      }
+    }
+    const curScene = story.scenes.find((s) => s.id === activeSceneId)
+    if (curScene) {
+      if (curScene.after.kind === 'go') {
+        const nextId = curScene.after.next
+        if (nextId !== 'finish' && !seen.has(nextId)) {
+          const nextSc = story.scenes.find((s) => s.id === nextId)
+          if (nextSc) {
+            seen.add(nextSc.id)
+            out.push({ id: nextSc.id, label: nextSc.name })
+          }
+        }
+      } else if (curScene.after.kind === 'ask') {
+        for (const opt of curScene.after.options) {
+          if (opt.next !== 'finish' && !seen.has(opt.next)) {
+            const nextSc = story.scenes.find((s) => s.id === opt.next)
+            if (nextSc) {
+              seen.add(nextSc.id)
+              out.push({ id: nextSc.id, label: nextSc.name })
+            }
+          }
+        }
+      }
+    }
+    return out.slice(0, 4)
+  }, [story.saga, story.scenes, activeSceneId])
+
+  const jumpToScene = (id: string) => {
+    setSelectedSceneId(id)
+    onSelectScene?.(id)
+  }
 
   const toggleMuted = () => {
     setMuted((prev) => {
@@ -83,18 +147,15 @@ export function LivePlayPreview({
           <span className="truncate text-caption font-semibold text-cream/85">
             {t('v4.preview.title')}
           </span>
-          <select
-            aria-label={t('v4.preview.jumpScene')}
-            value={selectedSceneId || story.scenes[0]?.id || ''}
-            onChange={(e) => setSelectedSceneId(e.target.value)}
-            className="max-w-32 truncate rounded-sm bg-cream/[0.06] px-2 py-1 text-micro text-cream/80 focus:outline-none"
-          >
-            {story.scenes.map((sc, i) => (
-              <option key={sc.id} value={sc.id} className="bg-ink text-cream">
-                {i + 1}. {sc.name}
-              </option>
-            ))}
-          </select>
+          <div className="w-36 min-w-0">
+            <ObsidianSelect
+              ariaLabel={t('v4.preview.jumpScene')}
+              compact
+              value={activeSceneId}
+              options={sceneOptions}
+              onChange={jumpToScene}
+            />
+          </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
@@ -177,6 +238,19 @@ export function LivePlayPreview({
           >
             <IconRefresh size={14} />
           </button>
+
+          {storyId && (
+            <a
+              href={`/create/${encodeURIComponent(storyId)}/play`}
+              target="_blank"
+              rel="noreferrer"
+              title={t('v6.previewTestPlayReal')}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-sm bg-marquee/15 px-2 py-1 text-micro font-medium text-marquee transition-colors hover:bg-marquee/25"
+            >
+              <IconExternal size={12} />
+              <span className="hidden 2xl:inline">{t('v6.previewTestPlayReal')}</span>
+            </a>
+          )}
         </div>
       </div>
 
@@ -184,7 +258,8 @@ export function LivePlayPreview({
       <ScaledDeviceViewport
         device={device}
         story={story}
-        focusSceneId={selectedSceneId || story.scenes[0]?.id}
+        focusSceneId={activeSceneId}
+        focusBeatIndex={focusBeatIndex}
         pickMode={pickMode}
         muted={muted}
         resetSeq={resetSeq}
@@ -194,6 +269,25 @@ export function LivePlayPreview({
           onPickTarget?.(prompt)
         }}
       />
+
+      {/* Frontia-Style Outgoing Edge Jump Bar ("ดูต่อ → เหตุการณ์ถัดไป") */}
+      {outgoingTargets.length > 0 && (
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-t border-cream/[0.08] bg-ink-soft/40 px-3 py-2">
+          <span className="text-micro font-semibold text-cream/45">
+            {t('v6.previewContinueHeading')}
+          </span>
+          {outgoingTargets.map((target) => (
+            <button
+              key={target.id}
+              type="button"
+              onClick={() => jumpToScene(target.id)}
+              className="max-w-44 cursor-pointer truncate rounded-pill border border-cream/[0.12] bg-ink px-2.5 py-0.5 text-micro font-medium text-cream/85 transition-colors hover:border-marquee/60 hover:text-marquee"
+            >
+              → {target.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Fullscreen Theater Expand Modal (True 100% / Full Viewport Preview) */}
       {expanded && (
@@ -266,7 +360,8 @@ export function LivePlayPreview({
           <ScaledDeviceViewport
             device={device}
             story={story}
-            focusSceneId={selectedSceneId || story.scenes[0]?.id}
+            focusSceneId={activeSceneId}
+            focusBeatIndex={focusBeatIndex}
             pickMode={false}
             muted={muted}
             resetSeq={resetSeq}
@@ -283,6 +378,7 @@ function ScaledDeviceViewport({
   device,
   story,
   focusSceneId,
+  focusBeatIndex,
   pickMode,
   muted,
   resetSeq,
@@ -293,6 +389,7 @@ function ScaledDeviceViewport({
   device: DeviceMode
   story: CreatedStory
   focusSceneId?: string | undefined
+  focusBeatIndex?: number | undefined
   pickMode: boolean
   muted: boolean
   resetSeq: number
@@ -337,6 +434,7 @@ function ScaledDeviceViewport({
         type: 'ep:preview:sync',
         story,
         focusSceneId,
+        focusBeatIndex,
         pickMode,
         muted,
         frameMode: device,
@@ -344,7 +442,7 @@ function ScaledDeviceViewport({
       },
       window.location.origin,
     )
-  }, [story, focusSceneId, pickMode, muted, device, resetSeq])
+  }, [story, focusSceneId, focusBeatIndex, pickMode, muted, device, resetSeq])
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -364,7 +462,7 @@ function ScaledDeviceViewport({
 
   useEffect(() => {
     if (!iframeReady) return
-    const timer = window.setTimeout(syncToIframe, 100)
+    const timer = window.setTimeout(syncToIframe, 35)
     return () => window.clearTimeout(timer)
   }, [iframeReady, syncToIframe])
 

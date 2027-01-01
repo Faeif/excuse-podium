@@ -13,7 +13,7 @@ import { CastPose } from './turn.ts'
 export const BOND_LIMIT = 10
 const MAX_STATES_CHECKED = 200_000
 
-const Line = cleanSingleLineText(1, 320)
+const Line = cleanSingleLineText(1, 1000)
 const Label = cleanSingleLineText(1, 100)
 const Bond = z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)
 
@@ -154,7 +154,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
       kind: z.literal('scene'),
       place: Slug,
       act: Act,
-      lines: z.array(SpokenLine).min(1).max(16),
+      lines: z.array(SpokenLine).min(1).max(80),
       effect: Effect.optional(),
       next: Slug,
     })
@@ -164,7 +164,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
       id: Slug,
       kind: z.literal('chat'),
       with: Slug,
-      lines: z.array(SpokenLine).min(1).max(16),
+      lines: z.array(SpokenLine).min(1).max(80),
       effect: Effect.optional(),
       next: Slug,
     })
@@ -208,7 +208,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
     .object({
       id: Slug,
       kind: z.literal('gate'),
-      routes: z.array(z.object({ when: Condition, next: Slug }).strict()).max(12),
+      routes: z.array(z.object({ when: Condition, next: Slug }).strict()).max(32),
       otherwise: Slug,
     })
     .strict(),
@@ -262,7 +262,7 @@ export const StoryGraph = z
           .strict(),
       )
       .min(1)
-      .max(10),
+      .max(30),
     places: z
       .array(
         z
@@ -277,7 +277,7 @@ export const StoryGraph = z
           .strict(),
       )
       .min(1)
-      .max(50),
+      .max(160),
     /** Things that rise and fall without belonging to one character. */
     meters: z
       .array(z.object({ id: Slug, label: Label, start: Bond, goal: Bond, ...MeterFace }).strict())
@@ -287,7 +287,7 @@ export const StoryGraph = z
     /** Things that lie nowhere until somebody hands them over or finds them. */
     items: z.array(StoryItem).max(ITEM_LIMITS.inStory).optional(),
     start: Slug,
-    nodes: z.array(StoryNode).min(2).max(300),
+    nodes: z.array(StoryNode).min(2).max(12_000),
   })
   .strict()
 export type StoryGraph = z.infer<typeof StoryGraph>

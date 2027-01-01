@@ -11,6 +11,7 @@ import {
   CreatedStory,
   coverOf,
   type Locale,
+  type SoulConfig,
   type SpeakerKind,
   type TrophyItem,
   type TrophyShelfResponse,
@@ -43,13 +44,21 @@ export async function resolveStoryForExtras(
   slug: string,
   locale: Locale,
   version?: number | null,
-): Promise<{ story: SoloStory; isCreatorStory: boolean } | null> {
+): Promise<{
+  story: SoloStory
+  isCreatorStory: boolean
+  soulConfig?: SoulConfig | undefined
+} | null> {
   const written = getSoloStory(slug, locale)
   if (written) return { story: written, isCreatorStory: false }
   if (!pool || !z.uuid().safeParse(slug).success) return null
   const published = await findPublishedStory(pool, slug, version ?? undefined)
   if (!published) return null
-  return { story: createdSoloStory(published.story), isCreatorStory: true }
+  return {
+    story: createdSoloStory(published.story),
+    isCreatorStory: true,
+    ...(published.story.soulConfig ? { soulConfig: published.story.soulConfig } : {}),
+  }
 }
 
 export async function buildTrophyShelf(

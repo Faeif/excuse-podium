@@ -403,7 +403,7 @@ function ProfileHeader({
                 </span>
               </button>
               {breakdownOpen && (
-                <div className="absolute top-full right-0 z-30 mt-2 w-52 rounded-xl border border-cream/20 bg-ink p-3 text-left shadow-offset-onair">
+                <div className="absolute top-full right-0 z-30 mt-2 w-52 rounded-card border border-cream/20 bg-ink p-3 text-left shadow-offset-onair">
                   <div className="flex justify-between text-caption text-cream-dim">
                     <span>{tc('social.profile.stats.plays')}</span>
                     <strong className="font-mono text-cream">

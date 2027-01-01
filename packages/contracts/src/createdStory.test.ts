@@ -277,7 +277,7 @@ describe('the biggest story a creator can save', () => {
     })
     expect(findStoryProblems(biggest)).toEqual([])
     expect(compileCreatedStory(biggest).nodes).toHaveLength(scenes * 2 + 1 + endings * 2)
-    expect(Buffer.byteLength(JSON.stringify(biggest))).toBeLessThan(1_000_000)
+    expect(Buffer.byteLength(JSON.stringify(biggest))).toBeLessThan(3_000_000)
   })
 })
 

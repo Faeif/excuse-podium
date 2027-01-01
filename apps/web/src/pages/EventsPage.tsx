@@ -232,7 +232,7 @@ export function EventsPage() {
                   {entries.map((entry) => (
                     <li
                       key={entry.story_id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cream/10 bg-ink px-4 py-3 text-small"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-cream/10 bg-ink px-4 py-3 text-small"
                     >
                       <span className="font-mono font-bold text-cream">{entry.story_id}</span>
                       <span className="font-mono text-caption text-cream-dim tabular-nums">

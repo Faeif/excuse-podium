@@ -179,6 +179,9 @@ export function createApp(deps: AppDeps) {
       c.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
     }
     await next()
+    if (c.res.status >= 400) {
+      c.res.headers.set('Cache-Control', 'no-store')
+    }
     deps.logger.info({
       requestId,
       traceId: trace.traceId,

@@ -767,7 +767,7 @@ export function SagaBoardCanvas({
           ref={minimapRef}
           width={176}
           height={112}
-          className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-xl border border-cream/20 bg-ink/85 shadow-float backdrop-blur-sm max-sm:hidden"
+          className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-card border border-cream/20 bg-ink/85 shadow-float backdrop-blur-sm max-sm:hidden"
         />
       </div>
 

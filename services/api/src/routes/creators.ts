@@ -123,13 +123,13 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   })
 
   app.get('/api/creators', async (c) => {
-    c.header('Cache-Control', FOR_A_MINUTE)
     const locale = localeOf(c)
     const combined = await cachedPublic(`creators:${locale}`, 15_000, async () => {
       const players = await rankCreators(pool, locale, rules)
       const ours = await rankPenNames(pool, penNames, locale)
       return [...players, ...ours].slice(0, rules.creatorsShown)
     })
+    c.header('Cache-Control', FOR_A_MINUTE)
     return c.json(combined)
   })
   app.get('/api/creators/:id', async (c) => {

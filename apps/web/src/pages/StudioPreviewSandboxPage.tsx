@@ -1,6 +1,8 @@
+import { assetUrl, hasAsset } from '@ep/assets'
 import type { CreatedStory } from '@ep/contracts'
 import { type CSSProperties, type FormEvent, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { RichRoleplayText } from '../features/chat/RichRoleplayText.tsx'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { StoryTeller } from '../features/solo/StoryTeller.tsx'
@@ -12,12 +14,13 @@ import {
   initialPreviewState,
   type LocalPreviewState,
 } from '../features/studio/previewRuntime.ts'
-import { IconSend } from '../ui/StudioIcons.tsx'
+import { IconSend, IconSparkles } from '../ui/StudioIcons.tsx'
 
 interface PreviewSyncPayload {
   type: 'ep:preview:sync'
   story: CreatedStory
   focusSceneId?: string | undefined
+  focusBeatIndex?: number | undefined
   pickMode?: boolean | undefined
   resetSeq?: number | undefined
   muted?: boolean | undefined
@@ -41,6 +44,9 @@ export function StudioPreviewSandboxPage() {
   const [sim, setSim] = useState<LocalPreviewState | null>(null)
   const [beat, setBeat] = useState(0)
   const [freeText, setFreeText] = useState('')
+  const [soulMessages, setSoulMessages] = useState<
+    Array<{ id: string; sender: 'character' | 'player'; text: string }>
+  >([])
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -56,16 +62,20 @@ export function StudioPreviewSandboxPage() {
       setFocusSceneId((prevFocus) => {
         if (data.focusSceneId && data.focusSceneId !== prevFocus) {
           setSim(initialPreviewState(data.story, data.focusSceneId))
-          setBeat(0)
+          setBeat(typeof data.focusBeatIndex === 'number' ? Math.max(0, data.focusBeatIndex) : 0)
         }
         return data.focusSceneId
       })
+      if (typeof data.focusBeatIndex === 'number' && Number.isFinite(data.focusBeatIndex)) {
+        setBeat(Math.max(0, Math.floor(data.focusBeatIndex)))
+      }
       if (typeof data.resetSeq === 'number') {
         setResetSeq((prevSeq) => {
           if (data.resetSeq !== prevSeq) {
             setSim(initialPreviewState(data.story, data.focusSceneId))
             setBeat(0)
             setFreeText('')
+            setSoulMessages([])
           }
           return data.resetSeq ?? prevSeq
         })
@@ -101,6 +111,136 @@ export function StudioPreviewSandboxPage() {
     '--ep-safe-top': frameMode === 'iphone' ? '44px' : '0px',
     '--ep-safe-bottom': frameMode === 'iphone' ? '18px' : '0px',
   } as CSSProperties
+
+  const isSoulPreview = Boolean(
+    story &&
+      (story.format === 'chat-rp' ||
+        story.presentation?.viewMode === 'chat-rp' ||
+        story.presentation?.isSoulOnly),
+  )
+
+  if (story && isSoulPreview) {
+    const lead = story.cast[0]
+    const resolvePic = (id?: string) =>
+      !id ? '' : hasAsset(id) ? assetUrl(id) : id.startsWith('cas.') ? `/api/assets/${id}` : ''
+    const portraitUrl = resolvePic(lead?.portrait)
+    const backdropUrl = resolvePic(story.scenes[0]?.backdrop)
+    const openingGreeting =
+      story.soulConfig?.openingScenes?.[0]?.greeting?.trim() ||
+      story.scenes[0]?.lines?.[0]?.say?.trim() ||
+      story.tagline?.trim() ||
+      t('v4.preview.emptyLine')
+    const statusLine = story.tagline?.trim() || lead?.about?.slice(0, 72) || story.title
+    const displayed = [
+      { id: 'opening', sender: 'character' as const, text: openingGreeting },
+      ...soulMessages,
+    ]
+    const sendSoulTest = (e: FormEvent) => {
+      e.preventDefault()
+      const q = freeText.trim()
+      if (!q) return
+      const name = lead?.name || story.title
+      setSoulMessages((prev) => [
+        ...prev,
+        { id: `p-${Date.now()}`, sender: 'player', text: q },
+        {
+          id: `c-${Date.now() + 1}`,
+          sender: 'character',
+          text: t('v4.preview.freeTextEcho', { name, quote: q.slice(0, 60) }),
+        },
+      ])
+      setFreeText('')
+    }
+
+    return (
+      <div
+        key={resetSeq}
+        style={safeStyle}
+        className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-ink pt-[var(--ep-safe-top,0px)] pb-[var(--ep-safe-bottom,0px)]"
+      >
+        {/* Full-Bleed Atmospheric Character Backdrop */}
+        {(portraitUrl || backdropUrl) && (
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <img
+              src={portraitUrl || backdropUrl}
+              alt=""
+              className="h-full w-full object-cover object-top opacity-45"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/55 to-ink/95" />
+          </div>
+        )}
+
+        {/* Soul Room Header */}
+        <header className="relative z-10 flex shrink-0 items-center gap-3 border-b border-cream/[0.1] bg-ink/60 px-4 py-3 backdrop-blur-md">
+          {portraitUrl ? (
+            <img
+              src={portraitUrl}
+              alt={lead?.name ?? story.title}
+              className="size-10 shrink-0 rounded-pill border border-cream/20 object-cover object-top"
+            />
+          ) : (
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-marquee/20 text-marquee">
+              <IconSparkles size={16} />
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-small font-semibold text-cream">
+              {lead?.name || story.title}
+            </p>
+            <p className="truncate text-micro text-cream/65">{statusLine}</p>
+          </div>
+          <span className="shrink-0 rounded-pill bg-saved/20 px-2 py-0.5 text-micro font-medium text-saved">
+            {t('v6.previewSoulBanner')}
+          </span>
+        </header>
+
+        {/* Scrollable Soul Chat Stream */}
+        <div className="relative z-10 flex flex-1 flex-col gap-3 overflow-y-auto px-3.5 py-4">
+          {displayed.map((msg) => (
+            <div
+              key={msg.id}
+              className={`flex ${msg.sender === 'player' ? 'justify-end' : 'justify-start'}`}
+            >
+              <div
+                className={
+                  msg.sender === 'player'
+                    ? 'max-w-[82%] rounded-bubble rounded-br-tail bg-marquee px-3.5 py-2.5 text-small text-ink shadow-note'
+                    : 'max-w-[86%] rounded-bubble rounded-bl-tail border border-cream/[0.14] bg-ink/85 px-3.5 py-2.5 text-small text-cream shadow-note backdrop-blur-md'
+                }
+              >
+                <RichRoleplayText
+                  text={msg.text}
+                  tone={msg.sender === 'player' ? 'player' : 'character'}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 0-Coin Live Soul Composer */}
+        <form
+          onSubmit={sendSoulTest}
+          className="relative z-10 mx-3 mb-3 flex items-center gap-1.5 rounded-pill border border-cream/[0.16] bg-ink/90 px-3 py-1.5 backdrop-blur-md"
+        >
+          <input
+            value={freeText}
+            onChange={(e) => setFreeText(e.target.value)}
+            maxLength={240}
+            placeholder={t('v4.preview.freeTextPlaceholder')}
+            className="min-w-0 flex-1 bg-transparent px-1 text-caption text-cream placeholder:text-cream/45 focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={!freeText.trim()}
+            aria-label={t('v4.preview.freeTextSend')}
+            className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-marquee text-ink transition-opacity hover:opacity-90 disabled:opacity-35"
+          >
+            <IconSend size={14} />
+          </button>
+        </form>
+      </div>
+    )
+  }
 
   if (!story || !turn || !activeSim) {
     return (

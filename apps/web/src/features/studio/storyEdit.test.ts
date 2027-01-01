@@ -156,29 +156,12 @@ describe('several lines at once', () => {
   const who = blank.cast[0]?.id as string
 
   test('copies go behind the chosen line, as many as fit', () => {
-    const copied = Array.from({ length: 16 }, (_, i) => ({ say: `${i}` }))
+    const copied = Array.from({ length: 32 }, (_, i) => ({ say: `${i}` }))
     const story = edit(says('ก', 'ข'), pasteLines('scene', 'scene-1', 0, copied))
-    expect(said(story)).toEqual([
-      'ก',
-      '0',
-      '1',
-      '2',
-      '3',
-      '4',
-      '5',
-      '6',
-      '7',
-      '8',
-      '9',
-      '10',
-      '11',
-      '12',
-      '13',
-      'ข',
-    ])
+    expect(said(story)).toEqual(['ก', ...Array.from({ length: 30 }, (_, i) => `${i}`), 'ข'])
     expect(
       edit(says('ก'), pasteLines('ending', 'ending-1', -1, copied)).endings[0]?.lines,
-    ).toHaveLength(16)
+    ).toHaveLength(32)
   })
 
   test('a line from another story leaves its strangers behind', () => {

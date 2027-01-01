@@ -12,6 +12,7 @@ const COLOR_LITERAL =
 const ARBITRARY_TOKEN_NUMBER =
   /\b(?:text|rounded(?:-[trblse]{1,2})?|border(?:-[trblxyse])?|shadow|p[trblxyse]?|m[trblxyse]?|gap(?:-[xy])?|space-[xy]|translate-[xy]|ring|outline)-\[-?\.?\d[^\]]*\]/g
 const THAI_TEXT_LITERAL = /[\u0E00-\u0E7F]+/g
+const RAW_STUDIO_SELECT = /<select\b/g
 // Block internal engineering/dev jargon from leaking into user-facing @ep/i18n message values.
 const INTERNAL_UI_JARGON =
   /\b(?:ADR-\d+|GP-\d+|OPS-\d+|AI-\d+|CORE-\d+|DEMO-\d+|VOICE_MODE|LLM_MODE|LIVE_MODE|CREATE_MODE|PLAY_MODES|Better Auth|Soniox|LiveKit|OpenRouter|PgBouncer|PostgreSQL|Postgres|Redis|WebRTC|SSE|Cloud Run|Proxmox|K3s|Tailscale|Purist|Full-Duplex|Teammate slot|TODO|FIXME)\b|\??fake=1\b|\[[^\]]*\bSlot\b[^\]]*\]|\bFake\s+(?:Room|Phone)\b/g
@@ -107,7 +108,7 @@ export function findInternalJargon(text) {
   return hits
 }
 
-/** @param {string} target @returns {{ file: string, line: number, match: string, kind: 'token' | 'i18n' | 'jargon' }[]} */
+/** @param {string} target @returns {{ file: string, line: number, match: string, kind: 'token' | 'i18n' | 'jargon' | 'select' }[]} */
 export function scanDir(target) {
   if (!existsSync(target)) return []
   const st = statSync(target)
@@ -136,7 +137,21 @@ export function scanDir(target) {
           kind: /** @type {const} */ ('i18n'),
           ...hit,
         }))
-    return [...tokenHits, ...thaiHits]
+    const enforceZeroNativeSelect =
+      target.includes('/features/studio/') || name === 'CreatePage.tsx'
+    const selectHits = enforceZeroNativeSelect
+      ? stripComments(content)
+          .split('\n')
+          .flatMap((lineText, i) =>
+            [...lineText.matchAll(RAW_STUDIO_SELECT)].map((m) => ({
+              file: target,
+              kind: /** @type {const} */ ('select'),
+              line: i + 1,
+              match: m[0],
+            })),
+          )
+      : []
+    return [...tokenHits, ...thaiHits, ...selectHits]
   }
   return readdirSync(target, { withFileTypes: true }).flatMap((entry) => {
     const path = join(target, entry.name)
@@ -156,7 +171,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         ? 'move UI copy to @ep/i18n and render via t(...)'
         : h.kind === 'jargon'
           ? 'remove internal dev/ADR/ticket/vendor jargon from user-facing UI copy'
-          : 'use a token from @ep/tokens'
+          : h.kind === 'select'
+            ? 'use <ObsidianSelect /> instead of native <select> in Studio/Create'
+            : 'use a token from @ep/tokens'
     console.error(`${h.file}:${h.line}  ${h.match}  → ${hint}`)
   }
   if (hits.length > 0) process.exit(1)

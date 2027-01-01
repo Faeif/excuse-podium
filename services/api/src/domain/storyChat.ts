@@ -68,10 +68,19 @@ const showStory = (story: CreatedStory, focus?: StoryChatRequest['only']) => {
   if (raw.length <= COMPACT_STORY_CHARS) {
     return `<${mark}>${raw}</${mark}>`
   }
-  // Auto-compact large 16-36 event sagas so input tokens stay lean while keeping full active detail.
+  // Graph-Neighborhood Compactor: keep focused scene + its parent/child neighbors + entry/tail scenes in full;
+  // collapse distant scenes to a compact manifest (AI can inspect any scene on demand via `read_scene`).
   const focusedSceneId = focus?.part === 'scene' ? focus.id : undefined
+  const neighborIds = new Set<string>()
+  if (focusedSceneId && story.saga?.eventGraph.edges) {
+    for (const edge of story.saga.eventGraph.edges) {
+      if (edge.from === focusedSceneId) neighborIds.add(edge.to)
+      if (edge.to === focusedSceneId) neighborIds.add(edge.from)
+    }
+  }
   const keepSceneIds = new Set<string>([
     ...(focusedSceneId ? [focusedSceneId] : []),
+    ...neighborIds,
     ...story.scenes.slice(0, 1).map((s) => s.id),
     ...story.scenes.slice(-2).map((s) => s.id),
   ])

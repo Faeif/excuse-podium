@@ -658,7 +658,12 @@
       "viewAll": "View all",
       "cgModalTitle": "CG & Illustration Collection ({{unlocked}}/{{total}})",
       "lockedHint": "Play to unlock",
-      "eventsModalTitle": "Events & Endings Progress ({{unlocked}}/{{total}})"
+      "eventsModalTitle": "Events & Endings Progress ({{unlocked}}/{{total}})",
+      "actLabel": "Act {{num}}",
+      "kind_scene": "Scene",
+      "kind_branch": "Branch",
+      "kind_climax": "Climax",
+      "kind_ending": "Ending"
     }
   },
   "story": {

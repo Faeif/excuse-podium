@@ -33,6 +33,11 @@ export function CastVoice() {
         accent: t(`voice.accents.${speaker.accent}`),
       })
     }
+    if (voice?.startsWith('speaker.')) {
+      const cleanName = voice.slice('speaker.'.length)
+      const pretty = cleanName ? `${cleanName[0]?.toUpperCase() ?? ''}${cleanName.slice(1)}` : voice
+      return t('voice.of', { name: pretty })
+    }
     if (voice) return t('voice.of', { name: name(libraryKey(voice) as never) as string })
     return t(isMissing ? 'voice.missing' : 'voice.byLooks')
   }

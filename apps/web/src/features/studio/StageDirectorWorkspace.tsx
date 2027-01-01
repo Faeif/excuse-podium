@@ -7,6 +7,7 @@ import {
 import { stageLine } from '@ep/contracts/story-edit'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ObsidianSelect } from '../../ui/ObsidianSelect.tsx'
 import { IconCheck, IconSparkles, IconStage } from '../../ui/StudioIcons.tsx'
 import { DirectPanel } from './DirectPanel.tsx'
 import { StudioStage } from './StudioStage.tsx'
@@ -79,38 +80,33 @@ export function StageDirectorWorkspace({
             <IconStage size={15} className="text-marquee" />
             {t('v4.tabs.stage')}
           </span>
-          <select
-            aria-label={t('v4.preview.jumpScene')}
-            value={scene.id}
-            onChange={(e) => {
-              const id = e.target.value
-              onSelectScene?.(id)
-              goTo({ scene: id, line: 0 })
-            }}
-            className="h-8 max-w-48 truncate rounded-sm bg-cream/[0.06] px-2.5 text-caption text-cream focus:outline-none"
-          >
-            {story.scenes.map((sc, idx) => (
-              <option key={sc.id} value={sc.id} className="bg-ink text-cream">
-                {idx + 1}. {sc.name}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label={t('v4.stage.lineSelect')}
-            value={at}
-            onChange={(e) => goTo({ line: Number(e.target.value) })}
-            className="h-8 max-w-44 truncate rounded-sm bg-cream/[0.06] px-2.5 text-caption text-cream focus:outline-none"
-          >
-            {lines.map((ln, idx) => (
-              <option
-                key={`${scene.id}-${ln.who ?? 'n'}-${ln.say.slice(0, 20)}-${lines.indexOf(ln)}`}
-                value={idx}
-                className="bg-ink text-cream"
-              >
-                #{idx + 1}: {(ln.say || t('empty.line')).slice(0, 26)}
-              </option>
-            ))}
-          </select>
+          <div className="w-44 min-w-0">
+            <ObsidianSelect
+              ariaLabel={t('v4.preview.jumpScene')}
+              compact
+              value={scene.id}
+              options={story.scenes.map((sc, idx) => ({
+                value: sc.id,
+                label: `${idx + 1}. ${sc.name}`,
+              }))}
+              onChange={(id) => {
+                onSelectScene?.(id)
+                goTo({ scene: id, line: 0 })
+              }}
+            />
+          </div>
+          <div className="w-44 min-w-0">
+            <ObsidianSelect
+              ariaLabel={t('v4.stage.lineSelect')}
+              compact
+              value={String(at)}
+              options={lines.map((ln, idx) => ({
+                value: String(idx),
+                label: `#${idx + 1}: ${(ln.say || t('empty.line')).slice(0, 26)}`,
+              }))}
+              onChange={(val) => goTo({ line: Number(val) })}
+            />
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -169,16 +165,20 @@ export function StageDirectorWorkspace({
                 {/* Top HUD No-Go Zone */}
                 <div
                   style={{ height: `${STAGE_SAFE_ZONE.topHudPct}%` }}
-                  className="absolute inset-x-0 top-0 flex items-end justify-center border-b border-dashed border-onair/60 bg-onair/[0.07] pb-0.5 text-micro text-onair/80"
+                  className="absolute inset-x-0 top-0 flex items-end justify-center border-b border-dashed border-onair/70 bg-onair/[0.08] pb-1"
                 >
-                  {t('v4.stage.topNoGo')}
+                  <span className="rounded-pill bg-ink/85 px-2.5 py-0.5 text-micro font-medium text-onair shadow-sm backdrop-blur-sm">
+                    {t('v4.stage.topNoGo')}
+                  </span>
                 </div>
                 {/* Bottom Dialogue & Choice No-Go Zone */}
                 <div
                   style={{ height: `${100 - STAGE_SAFE_ZONE.bottomDialoguePct}%` }}
-                  className="absolute inset-x-0 bottom-0 flex items-start justify-center border-t border-dashed border-marquee/60 bg-marquee/[0.06] pt-0.5 text-micro text-marquee/80"
+                  className="absolute inset-x-0 bottom-0 flex items-start justify-center border-t border-dashed border-marquee/70 bg-marquee/[0.07] pt-1"
                 >
-                  {t('v4.stage.bottomNoGo')}
+                  <span className="rounded-pill bg-ink/85 px-2.5 py-0.5 text-micro font-medium text-marquee shadow-sm backdrop-blur-sm">
+                    {t('v4.stage.bottomNoGo')}
+                  </span>
                 </div>
                 {/* Left / Right 390px Crop Margin */}
                 <div

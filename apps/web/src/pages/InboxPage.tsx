@@ -65,8 +65,37 @@ import {
 } from '../ui/ExploreIcons.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
-import { IconFlame, IconHeart, IconPin, IconRefresh, IconSparkles } from '../ui/StudioIcons.tsx'
+import {
+  IconFlame,
+  IconGift,
+  IconHeart,
+  IconImage,
+  IconPin,
+  IconRefresh,
+  IconShare,
+  IconSparkles,
+} from '../ui/StudioIcons.tsx'
 import { noteCoinsSpent } from '../voice/useCoinWallet.ts'
+
+const CHAT_GIFTS = [
+  { id: 'boba', assetId: 'prop.boba', key: 'inbox.gift_boba' },
+  { id: 'chicken', assetId: 'prop.fried-chicken', key: 'inbox.gift_chicken' },
+  { id: 'mookata', assetId: 'prop.mookata', key: 'inbox.gift_mookata' },
+  { id: 'cake', assetId: 'prop.cake-eaten', key: 'inbox.gift_cake' },
+  { id: 'letter', assetId: 'prop.envelope-sealed', key: 'inbox.gift_letter' },
+  { id: 'photo', assetId: 'prop.photo-strip', key: 'inbox.gift_photo' },
+] as const
+
+const KNOWN_MOODS = new Set([
+  'neutral',
+  'happy',
+  'blush',
+  'thinking',
+  'sad',
+  'angry',
+  'shocked',
+  'smirk',
+])
 
 type InboxFilterTab = 'primary' | 'episode_dm' | 'soul_rp' | 'unread'
 
@@ -149,6 +178,8 @@ export function InboxPage() {
   const reducedMotion = useReducedMotion()
   const [params, setParams] = useSearchParams()
   const requestedStory = params.get('story')
+  const requestedChar = params.get('char')
+  const isPullAside = params.get('pullAside') === '1'
   const { catalog } = useCatalog()
   const { heard, listen, stop } = useListen()
 
@@ -179,6 +210,10 @@ export function InboxPage() {
   const [pinnedIds, setPinnedIds] = useState<string[]>(() => readStringList(PINNED_THREADS_KEY))
   const [rpRoomIds, setRpRoomIds] = useState<string[]>(() => readStringList(RP_ROOMS_KEY))
   const [modelTier, setModelTier] = useState<ChatModelTier>(() => readModelTier())
+  const [backdropOverride, setBackdropOverride] = useState<boolean | null>(null)
+  const [giftMenuOpen, setGiftMenuOpen] = useState(false)
+  const [copiedQuoteId, setCopiedQuoteId] = useState<string | null>(null)
+  const [switchingCharId, setSwitchingCharId] = useState<string | null>(null)
   const [latestMeta, setLatestMeta] = useState<{
     mood?: string
     heart?: number
@@ -380,6 +415,83 @@ export function InboxPage() {
 
   const selectedThreadKind: ChatThreadKind = selected ? getThreadKind(selected) : 'episode_dm'
   const isSoulRp = selectedThreadKind === 'soul_rp'
+  const showCharBackdrop = backdropOverride ?? (isSoulRp || isPullAside)
+
+  // When arriving from Group Scene "Pull Aside" (?char=alice), switch active DM character to that exact cast member
+  useEffect(() => {
+    if (!selected || !requestedChar) return
+    if (selected.characterId === requestedChar) return
+    const existsInCast = selected.cast?.some((m) => m.id === requestedChar)
+    if (!existsInCast) return
+    let active = true
+    setSwitchingCharId(requestedChar)
+    void startInboxThread(selected.story, { locale, characterId: requestedChar })
+      .then((res) => {
+        if (!active || res === 'signedOut') return
+        setState((prev) =>
+          prev.status !== 'ready'
+            ? prev
+            : {
+                status: 'ready',
+                threads: prev.threads.map((item) =>
+                  item.story === res.thread.story ? res.thread : item,
+                ),
+                quota: res.quota ?? prev.quota,
+              },
+        )
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setSwitchingCharId(null)
+      })
+    return () => {
+      active = false
+    }
+  }, [selected, requestedChar, locale])
+
+  async function onSwitchCastMember(memberId: string) {
+    if (!selected || selected.characterId === memberId || switchingCharId) return
+    setSwitchingCharId(memberId)
+    try {
+      const res = await startInboxThread(selected.story, { locale, characterId: memberId })
+      if (res === 'signedOut') return
+      setState((prev) =>
+        prev.status !== 'ready'
+          ? prev
+          : {
+              status: 'ready',
+              threads: prev.threads.map((item) =>
+                item.story === res.thread.story ? res.thread : item,
+              ),
+              quota: res.quota ?? prev.quota,
+            },
+      )
+      setParams({ story: selected.story, char: memberId }, { replace: true })
+    } catch {
+      // keep current character on transient error
+    } finally {
+      setSwitchingCharId(null)
+    }
+  }
+
+  async function onShareQuote(msgId: string, body: string) {
+    if (!selected) return
+    const quote = `“${body
+      .replace(/\*[^*]+\*/g, '')
+      .trim()
+      .slice(0, 220)}” — ${selected.characterName} (Excuse Podium)`
+    try {
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share({ text: quote, url: window.location.href })
+      } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(quote)
+      }
+      setCopiedQuoteId(msgId)
+      setTimeout(() => setCopiedQuoteId((cur) => (cur === msgId ? null : cur)), 1800)
+    } catch {
+      // user cancelled share sheet
+    }
+  }
 
   const todayThreads = filteredThreads.filter((th) => isToday(th.updatedAt))
   const olderThreads = filteredThreads.filter((th) => !isToday(th.updatedAt))
@@ -408,6 +520,7 @@ export function InboxPage() {
         locale,
         text,
         channel: 'dm',
+        targetCharacterId: selected.characterId,
         threadKind: selectedThreadKind,
         modelTier,
         action,
@@ -682,26 +795,26 @@ export function InboxPage() {
             </span>
             <div className="flex gap-2.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
               {catalog.items.slice(0, 8).map((item) => {
-                const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
+                const leadName = pickLocale(i18n.language, item.leadNameTh, item.leadNameEn)
                 return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => void onStartDirectChat(item)}
-                    className="group flex w-13 shrink-0 cursor-pointer flex-col items-center gap-1"
+                    className="group flex w-14 shrink-0 cursor-pointer flex-col items-center gap-1"
                   >
                     <span className="relative size-11 overflow-hidden rounded-pill bg-ink ring-2 ring-marquee/55 transition-transform group-hover:scale-105">
                       {hasAsset(item.leadAssetId) && (
                         <img
                           src={assetUrl(item.leadAssetId, 160)}
-                          alt={title}
+                          alt={leadName}
                           loading="lazy"
                           className="size-full object-cover object-top"
                         />
                       )}
                     </span>
-                    <span className="w-full truncate text-center text-micro text-cream/75 group-hover:text-cream">
-                      {title}
+                    <span className="w-full truncate text-center text-micro text-cream/80 group-hover:text-cream">
+                      {leadName}
                     </span>
                   </button>
                 )
@@ -749,17 +862,48 @@ export function InboxPage() {
         </div>
       </aside>
 
-      {/* CENTER COLUMN — Pure Minimalist Private DM Messenger (Hiyam Frame 018 + iMessage/LINE) */}
+      {/* CENTER COLUMN — Immersive Character Chat (Khui AI Backdrop × Hiyam Messenger) */}
       <main
-        className={`relative flex min-h-0 min-w-0 flex-1 flex-col bg-ink ${
+        className={`relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-ink ${
           !mobileShowThread && selected ? 'hidden md:flex' : 'flex'
         }`}
       >
         {selected ? (
           <>
-            {/* Clean Native Chat Header */}
-            <header className="z-10 flex shrink-0 items-center justify-between gap-2 border-b border-cream/10 bg-ink/95 px-3 py-2.5 backdrop-blur-md sm:px-4">
-              <div className="flex min-w-0 items-center gap-2.5">
+            {/* Full-Bleed Atmospheric Character Backdrop Layer (auto ON in Soul RP & Pull-Aside, 1-click toggle) */}
+            {showCharBackdrop && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+              >
+                {(() => {
+                  const bg =
+                    plateForStagePreset(selected.stagePreset) ??
+                    (hasAsset(selected.backdrop) ? selected.backdrop : undefined)
+                  return bg ? (
+                    <img
+                      src={assetUrl(bg, 1024)}
+                      alt=""
+                      className="absolute inset-0 size-full scale-105 object-cover opacity-35 blur-xs brightness-50"
+                    />
+                  ) : null
+                })()}
+                <div className="absolute inset-0 flex items-start justify-center pt-12">
+                  <ActorAvatar
+                    visual={selected.visual}
+                    portrait={selected.portrait}
+                    alt=""
+                    pose="neutral"
+                    className="h-[88%] max-w-none object-contain object-top opacity-45 drop-shadow-2xl sm:opacity-55"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/65 to-ink/95" />
+              </div>
+            )}
+
+            {/* Clean Native Chat Header (Zero 390px overlap!) */}
+            <header className="z-10 flex shrink-0 items-center justify-between gap-2 border-b border-cream/10 bg-ink/85 px-3 py-2.5 backdrop-blur-md sm:px-4">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setMobileShowThread(false)}
@@ -781,9 +925,9 @@ export function InboxPage() {
                     className="absolute right-0 bottom-0 size-2.5 rounded-pill border-2 border-ink bg-saved"
                   />
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <h2 className="truncate font-display text-label font-black text-cream sm:text-lead">
+                    <h2 className="min-w-0 truncate font-display text-label font-black text-cream sm:text-lead">
                       {keepThaiWords(selected.characterName)}
                     </h2>
                     <span className="shrink-0 rounded-pill bg-marquee/15 px-1.5 py-0.5 font-mono text-micro font-bold text-marquee">
@@ -803,11 +947,25 @@ export function InboxPage() {
               <div className="flex shrink-0 items-center gap-1.5">
                 <button
                   type="button"
+                  onClick={() => setBackdropOverride((cur) => !(cur ?? showCharBackdrop))}
+                  aria-label={t('inbox.toggleBackdrop')}
+                  aria-pressed={showCharBackdrop}
+                  title={t('inbox.toggleBackdrop')}
+                  className={`flex size-9 cursor-pointer items-center justify-center rounded-pill border transition-colors ${
+                    showCharBackdrop
+                      ? 'border-marquee/60 bg-marquee/15 text-marquee'
+                      : 'border-cream/15 text-cream-dim hover:border-marquee hover:text-cream'
+                  }`}
+                >
+                  <IconImage size={15} />
+                </button>
+                <button
+                  type="button"
                   onClick={() => togglePinThread(selected.story)}
                   aria-label={t('inbox.pinThread')}
                   aria-pressed={pinnedIds.includes(selected.story)}
                   title={t('inbox.pinThread')}
-                  className={`flex size-9 cursor-pointer items-center justify-center rounded-pill border transition-colors ${
+                  className={`hidden size-9 cursor-pointer items-center justify-center rounded-pill border transition-colors sm:flex ${
                     pinnedIds.includes(selected.story)
                       ? 'border-marquee bg-marquee/15 text-marquee'
                       : 'border-cream/15 text-cream-dim hover:border-marquee hover:text-cream'
@@ -820,23 +978,25 @@ export function InboxPage() {
                   onClick={() =>
                     setThreadRoomKind(selected.story, isSoulRp ? 'episode_dm' : 'soul_rp')
                   }
-                  className={`inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-pill border px-2.5 text-micro font-semibold transition-colors ${
+                  aria-label={isSoulRp ? t('inbox.modeSoulRp') : t('inbox.switchToSoulRp')}
+                  className={`inline-flex min-h-9 cursor-pointer items-center justify-center gap-1 rounded-pill border px-2.5 text-micro font-semibold transition-colors ${
                     isSoulRp
                       ? 'border-marquee bg-marquee text-ink'
                       : 'border-cream/15 bg-ink-soft text-cream/80 hover:border-marquee hover:text-cream'
                   }`}
                 >
-                  <IconSparkles size={12} />
+                  <IconSparkles size={13} />
                   <span className="max-sm:hidden">
                     {isSoulRp ? t('inbox.modeSoulRp') : t('inbox.switchToSoulRp')}
                   </span>
                 </button>
                 <Link
                   href={`/inbox/${encodeURIComponent(selected.story)}/scene`}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-3 font-display text-caption font-black text-marquee transition-colors hover:bg-marquee hover:text-ink focus-visible:outline-2 focus-visible:outline-cream"
+                  aria-label={t('inbox.enterSceneCta')}
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-pill border border-marquee/60 bg-marquee/15 px-2.5 font-display text-caption font-black text-marquee transition-colors hover:bg-marquee hover:text-ink focus-visible:outline-2 focus-visible:outline-cream sm:px-3"
                 >
                   <IconFilm size={14} />
-                  <span>{t('inbox.enterSceneCta')}</span>
+                  <span className="max-sm:hidden">{t('inbox.enterSceneCta')}</span>
                 </Link>
                 <button
                   type="button"
@@ -854,23 +1014,61 @@ export function InboxPage() {
               </div>
             </header>
 
+            {/* Multi-Cast Switcher Strip — 1-tap switch or Pull-Aside into any cast member */}
+            {selected.cast && selected.cast.length > 1 && (
+              <div className="z-10 flex shrink-0 items-center gap-2 overflow-x-auto border-b border-cream/[0.08] bg-ink/75 px-3 py-1.5 backdrop-blur-md sm:px-4 [scrollbar-width:none]">
+                <span className="shrink-0 text-micro font-semibold text-cream/55">
+                  {t('inbox.castSwitcherLabel')}
+                </span>
+                {selected.cast.map((member) => {
+                  const isCurrent = member.id === selected.characterId
+                  return (
+                    <button
+                      key={member.id}
+                      type="button"
+                      disabled={Boolean(switchingCharId)}
+                      onClick={() => void onSwitchCastMember(member.id)}
+                      className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-pill border py-0.5 pr-2.5 pl-1 text-micro font-semibold transition-colors ${
+                        isCurrent
+                          ? 'border-marquee bg-marquee text-ink'
+                          : 'border-cream/15 bg-ink-soft/80 text-cream/80 hover:border-marquee hover:text-cream'
+                      }`}
+                    >
+                      <span className="size-5 overflow-hidden rounded-pill bg-ink">
+                        <ActorAvatar
+                          visual={member.visual}
+                          portrait={member.portrait}
+                          alt=""
+                          pose="neutral"
+                          className="size-full object-cover object-top"
+                        />
+                      </span>
+                      <span>{keepThaiWords(member.name)}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+
             {/* Message Stream */}
             <div
               ref={scrollContainerRef}
               onScroll={onMessagesScroll}
-              className="relative flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4 sm:px-6 [scrollbar-width:thin]"
+              className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4 sm:px-6 [scrollbar-width:thin]"
             >
               <div className="mx-auto flex w-full max-w-2xl flex-col gap-1.5 pb-4">
-                <p className="mx-auto mb-3 rounded-pill border border-cream/10 bg-ink-soft/80 px-3.5 py-1 text-center text-micro text-cream-dim">
-                  {selected.isDirectChat
-                    ? t('inbox.directChatBanner', {
-                        name: selected.characterName,
-                        title: selected.storyTitle,
-                      })
-                    : t('inbox.fromStory', {
-                        title: selected.storyTitle,
-                        ending: selected.endingTitle,
-                      })}
+                <p className="mx-auto mb-3 rounded-pill border border-cream/15 bg-ink/75 px-3.5 py-1 text-center text-micro text-cream-dim backdrop-blur-md">
+                  {isPullAside
+                    ? t('inbox.pullAsideBanner', { name: selected.characterName })
+                    : selected.isDirectChat
+                      ? t('inbox.directChatBanner', {
+                          name: selected.characterName,
+                          title: selected.storyTitle,
+                        })
+                      : t('inbox.fromStory', {
+                          title: selected.storyTitle,
+                          ending: selected.endingTitle,
+                        })}
                 </p>
 
                 <AnimatePresence initial={false}>
@@ -884,10 +1082,14 @@ export function InboxPage() {
                     const isListening =
                       heard?.key === `msg:${msg.id}` && heard.status === 'speaking'
                     const menuOpen = activeBubbleMenu === msg.id
+                    const moodKey =
+                      latestMeta?.mood && KNOWN_MOODS.has(latestMeta.mood.toLowerCase())
+                        ? `inbox.mood_${latestMeta.mood.toLowerCase()}`
+                        : null
 
                     const radius = isPlayer
-                      ? `${samePrev ? 'rounded-tr-md' : 'rounded-tr-2xl'} ${sameNext ? 'rounded-br-md' : 'rounded-br-sm'} rounded-l-2xl`
-                      : `${samePrev ? 'rounded-tl-md' : 'rounded-tl-2xl'} ${sameNext ? 'rounded-bl-md' : 'rounded-bl-sm'} rounded-r-2xl`
+                      ? `${samePrev ? 'rounded-tr-sm' : 'rounded-tr-bubble'} ${sameNext ? 'rounded-br-sm' : 'rounded-br-tail'} rounded-l-bubble`
+                      : `${samePrev ? 'rounded-tl-sm' : 'rounded-tl-bubble'} ${sameNext ? 'rounded-bl-sm' : 'rounded-bl-tail'} rounded-r-bubble`
 
                     return (
                       <motion.div
@@ -907,7 +1109,7 @@ export function InboxPage() {
                         >
                           {!isPlayer && (
                             <span
-                              className={`size-8 shrink-0 overflow-hidden rounded-pill border border-cream/15 bg-ink-soft ${sameNext ? 'invisible' : ''}`}
+                              className={`size-8 shrink-0 overflow-hidden rounded-pill border border-cream/20 bg-ink-soft ${sameNext ? 'invisible' : ''}`}
                             >
                               <ActorAvatar
                                 visual={selected.visual}
@@ -920,14 +1122,20 @@ export function InboxPage() {
                           )}
 
                           <div
-                            className={`relative px-4 py-2.5 text-body leading-relaxed shadow-sm ${radius} ${
+                            className={`relative px-4 py-2.5 text-body leading-relaxed ${radius} ${
                               isPlayer
-                                ? 'bg-marquee font-medium text-ink'
-                                : 'border border-cream/10 bg-ink-soft text-cream'
+                                ? 'bg-marquee font-medium text-ink shadow-sm'
+                                : showCharBackdrop
+                                  ? 'border border-cream/15 bg-ink-soft/80 text-cream shadow-float backdrop-blur-md'
+                                  : 'border border-cream/12 bg-ink-soft text-cream shadow-sm'
                             }`}
                           >
                             {isPlayer ? (
-                              <p className="whitespace-pre-wrap">{keepThaiWords(msg.body)}</p>
+                              <RichRoleplayText
+                                text={msg.body}
+                                tone="player"
+                                giftSentLabel={t('inbox.giftSentLabel')}
+                              />
                             ) : (
                               <button
                                 type="button"
@@ -937,7 +1145,10 @@ export function InboxPage() {
                                 className="flex w-full cursor-pointer flex-col gap-2 text-left focus-visible:outline-none"
                               >
                                 {isSoulRp ? (
-                                  <RichRoleplayText text={msg.body} />
+                                  <RichRoleplayText
+                                    text={msg.body}
+                                    giftSentLabel={t('inbox.giftSentLabel')}
+                                  />
                                 ) : (
                                   <span className="whitespace-pre-wrap">
                                     {keepThaiWords(msg.body)}
@@ -948,15 +1159,15 @@ export function InboxPage() {
                                   msg.id === displayMessages.at(-1)?.id &&
                                   latestMeta?.mood &&
                                   hasAsset(selected.portrait) && (
-                                    <div className="mt-1 flex items-center gap-2.5 self-start rounded-card border border-cream/15 bg-ink/70 p-2 backdrop-blur-sm">
+                                    <div className="mt-1 flex items-center gap-2.5 self-start rounded-card border border-cream/15 bg-ink/75 p-2 backdrop-blur-sm">
                                       <img
                                         src={assetUrl(selected.portrait, 256)}
                                         alt={selected.characterName}
                                         className="size-20 rounded-md object-cover object-top"
                                       />
-                                      <div className="flex flex-col gap-1 pr-1">
-                                        <span className="text-micro font-semibold text-marquee uppercase">
-                                          {latestMeta.mood}
+                                      <div className="flex flex-col gap-1 pr-1.5">
+                                        <span className="text-micro font-semibold text-marquee">
+                                          {moodKey ? t(moodKey as never) : latestMeta.mood}
                                         </span>
                                         {(latestMeta.heart !== undefined ||
                                           latestMeta.trust !== undefined) && (
@@ -987,11 +1198,11 @@ export function InboxPage() {
                               </button>
                             )}
 
-                            {/* Floating hover / tap action pill for character bubbles (clean iMessage style) */}
+                            {/* Floating hover / tap action pill for character bubbles (Pin + Share Quote + Listen) */}
                             {!isPlayer && (
                               <div
                                 className={`absolute -top-3.5 right-2 flex items-center gap-1 rounded-pill border border-cream/15 bg-ink px-1.5 py-0.5 shadow-float transition-opacity ${
-                                  menuOpen || isListening
+                                  menuOpen || isListening || copiedQuoteId === msg.id
                                     ? 'opacity-100'
                                     : 'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100'
                                 }`}
@@ -1006,6 +1217,22 @@ export function InboxPage() {
                                   className="cursor-pointer rounded-pill px-1.5 py-0.5 text-micro font-bold text-cream-dim hover:text-marquee"
                                 >
                                   {t('inbox.pinnedBadge')}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    void onShareQuote(msg.id, msg.body)
+                                  }}
+                                  aria-label={t('inbox.shareQuote')}
+                                  className="inline-flex cursor-pointer items-center gap-1 rounded-pill px-1.5 py-0.5 text-micro font-bold text-cream-dim hover:text-marquee"
+                                >
+                                  <IconShare size={11} />
+                                  <span>
+                                    {copiedQuoteId === msg.id
+                                      ? t('inbox.quoteCopied')
+                                      : t('inbox.shareQuote')}
+                                  </span>
                                 </button>
                                 <button
                                   type="button"
@@ -1036,7 +1263,7 @@ export function InboxPage() {
 
                         {!sameNext && (
                           <div
-                            className={`mt-1 flex items-center gap-1 text-micro text-cream-dim/70 ${isPlayer ? 'pr-1' : 'pl-10'}`}
+                            className={`mt-1 flex items-center gap-1 text-micro text-cream-dim/75 ${isPlayer ? 'pr-1' : 'pl-10'}`}
                           >
                             <span>{formatClock(msg.createdAt, i18n.language)}</span>
                             {isLatestPlayer && (
@@ -1071,7 +1298,7 @@ export function InboxPage() {
                           className="size-full object-cover object-top"
                         />
                       </span>
-                      <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-cream/10 bg-ink-soft px-4 py-3">
+                      <div className="flex items-center gap-1.5 rounded-bubble rounded-bl-tail border border-cream/15 bg-ink-soft/85 px-4 py-3 backdrop-blur-md">
                         {[0, 1, 2].map((dot) => (
                           <motion.span
                             key={dot}
@@ -1098,7 +1325,7 @@ export function InboxPage() {
                       initial={reducedMotion ? false : { opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="mx-auto mt-2 flex items-center gap-1.5 rounded-pill border border-marquee/40 bg-marquee/10 px-3 py-1 text-micro font-bold text-marquee"
+                      className="mx-auto mt-2 flex items-center gap-1.5 rounded-pill border border-marquee/40 bg-marquee/15 px-3 py-1 text-micro font-bold text-marquee backdrop-blur-md"
                     >
                       <IconSpark size={12} />
                       <span className="line-clamp-1">
@@ -1129,8 +1356,8 @@ export function InboxPage() {
               </AnimatePresence>
             </div>
 
-            {/* Bottom Composer with safe-area padding & single-row quick replies */}
-            <div className="z-10 shrink-0 border-t border-cream/10 bg-ink/95 px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:px-5">
+            {/* Bottom Composer with Hiyam Gift Drawer & YOUR MOVE cards */}
+            <div className="relative z-10 shrink-0 border-t border-cream/10 bg-ink/85 px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:px-5">
               <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
                 {sendError === 'coins' ? (
                   <div
@@ -1148,23 +1375,104 @@ export function InboxPage() {
                   </p>
                 ) : null}
 
-                {/* Single-row scrollable quick replies (auto-hides once user starts typing) */}
+                {/* Hiyam Gift / Comedy Bribe Drawer Popover */}
+                <AnimatePresence>
+                  {giftMenuOpen && (
+                    <motion.div
+                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      className="rounded-card border border-marquee/35 bg-ink-soft/95 p-3 shadow-float backdrop-blur-md"
+                    >
+                      <div className="mb-2 flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 text-caption font-bold text-marquee">
+                          <IconGift size={14} />
+                          {t('inbox.giftHeading')}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setGiftMenuOpen(false)}
+                          aria-label={t('common.close', { ns: 'common' })}
+                          className="cursor-pointer rounded-pill p-1 text-cream-dim hover:text-cream"
+                        >
+                          <IconX size={14} />
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                        {CHAT_GIFTS.map((gift) => {
+                          const label = t(gift.key as never) as string
+                          return (
+                            <button
+                              key={gift.id}
+                              type="button"
+                              disabled={sending}
+                              onClick={() => {
+                                setGiftMenuOpen(false)
+                                void sendText(`[GIFT:${gift.assetId}|${label}] *${label}*`)
+                              }}
+                              className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-md border border-cream/12 bg-ink/80 p-2 text-center transition-colors hover:border-marquee hover:bg-marquee/10 disabled:opacity-45"
+                            >
+                              {hasAsset(gift.assetId) && (
+                                <img
+                                  src={assetUrl(gift.assetId, 160)}
+                                  alt={label}
+                                  className="size-11 object-contain transition-transform group-hover:scale-110"
+                                />
+                              )}
+                              <span className="line-clamp-2 text-micro leading-tight font-medium text-cream/85">
+                                {label}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Hiyam YOUR MOVE Cards (Soul RP) or Compact Quick Replies (DM) */}
                 {!draft.trim() && !sending && (
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
-                    {quickReplies.map((reply) => (
-                      <button
-                        key={reply}
-                        type="button"
-                        onClick={() => void sendText(reply)}
-                        className="shrink-0 cursor-pointer rounded-pill border border-cream/15 bg-ink-soft px-3 py-1 text-caption text-cream-dim transition-colors hover:border-marquee hover:text-cream"
-                      >
-                        {reply}
-                      </button>
-                    ))}
+                  <div className="flex flex-col gap-1">
+                    {isSoulRp && (
+                      <span className="px-1 font-mono text-micro font-bold tracking-wider text-marquee/80 uppercase">
+                        {t('inbox.yourMoveLabel')}
+                      </span>
+                    )}
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
+                      {quickReplies.map((reply) => (
+                        <button
+                          key={reply}
+                          type="button"
+                          onClick={() => void sendText(reply)}
+                          className={`shrink-0 cursor-pointer transition-colors ${
+                            isSoulRp
+                              ? 'rounded-card border border-cream/15 bg-ink-soft/85 px-3.5 py-1.5 text-caption font-medium text-cream backdrop-blur-sm hover:border-marquee hover:bg-marquee/15'
+                              : 'rounded-pill border border-cream/15 bg-ink-soft px-3 py-1 text-caption text-cream-dim hover:border-marquee hover:text-cream'
+                          }`}
+                        >
+                          {reply}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
 
                 <form onSubmit={onReplySubmit} className="flex items-end gap-2">
+                  <button
+                    type="button"
+                    disabled={sending}
+                    onClick={() => setGiftMenuOpen((v) => !v)}
+                    aria-label={t('inbox.giftBtn')}
+                    aria-pressed={giftMenuOpen}
+                    title={t('inbox.giftBtn')}
+                    className={`flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill border transition-colors ${
+                      giftMenuOpen
+                        ? 'border-marquee bg-marquee text-ink'
+                        : 'border-cream/15 bg-ink-soft text-cream-dim hover:border-marquee hover:text-marquee'
+                    }`}
+                  >
+                    <IconGift size={18} />
+                  </button>
                   <textarea
                     ref={textareaRef}
                     rows={1}
@@ -1174,14 +1482,14 @@ export function InboxPage() {
                     placeholder={t('inbox.replyPlaceholder', { name: selected.characterName })}
                     maxLength={isSoulRp ? 1000 : 240}
                     disabled={sending}
-                    className="min-h-11 max-h-30 flex-1 resize-none rounded-2xl border border-cream/15 bg-ink-soft px-4 py-2.5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+                    className="min-h-11 max-h-30 flex-1 resize-none rounded-bubble border border-cream/15 bg-ink-soft/90 px-4 py-2.5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
                   />
                   <Button
                     type="submit"
                     size="sm"
                     disabled={sending || !draft.trim()}
                     aria-label={t('inbox.send')}
-                    className="min-h-11 shrink-0 gap-1.5 rounded-2xl px-4"
+                    className="min-h-11 shrink-0 gap-1.5 rounded-pill px-4"
                   >
                     <IconSend size={16} />
                     <span className="max-sm:hidden">{t('inbox.send')}</span>
@@ -1306,7 +1614,7 @@ export function InboxPage() {
               </button>
             </div>
 
-            <div className="relative isolate aspect-[4/3] w-full overflow-hidden rounded-lg border-2 border-marquee/50 bg-ink">
+            <div className="relative isolate aspect-[3/4] max-h-64 w-full shrink-0 overflow-hidden rounded-card border border-marquee/45 bg-ink shadow-float">
               {(() => {
                 const bg =
                   plateForStagePreset(selected.stagePreset) ??
@@ -1315,7 +1623,7 @@ export function InboxPage() {
                   <img
                     src={assetUrl(bg, 512)}
                     alt=""
-                    className="absolute inset-0 -z-10 size-full object-cover brightness-80"
+                    className="absolute inset-0 -z-10 size-full object-cover brightness-75"
                   />
                 ) : null
               })()}
@@ -1324,19 +1632,38 @@ export function InboxPage() {
                 portrait={selected.portrait}
                 alt={selected.characterName}
                 pose="neutral"
-                className="mx-auto h-full w-4/5 object-contain object-bottom drop-shadow-md"
+                className="mx-auto size-full object-cover object-top drop-shadow-md"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink via-ink/60 to-transparent"
               />
             </div>
 
-            <div className="flex flex-col gap-1">
-              <h3 className="font-display text-title font-black text-cream">
-                {keepThaiWords(selected.characterName)}
-              </h3>
-              <p className="text-caption text-cream-dim">{selected.storyTitle}</p>
+            <div className="flex shrink-0 items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate font-display text-title font-black text-cream">
+                  {keepThaiWords(selected.characterName)}
+                </h3>
+                <p className="truncate text-caption text-cream-dim">{selected.storyTitle}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => togglePinThread(selected.story)}
+                aria-label={t('inbox.pinThread')}
+                aria-pressed={pinnedIds.includes(selected.story)}
+                className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill border transition-colors ${
+                  pinnedIds.includes(selected.story)
+                    ? 'border-marquee bg-marquee/15 text-marquee'
+                    : 'border-cream/15 text-cream-dim hover:border-marquee hover:text-cream'
+                }`}
+              >
+                <IconPin size={13} />
+              </button>
             </div>
 
             {/* Bond Level */}
-            <div className="flex flex-col gap-1.5 rounded-lg border border-cream/10 bg-ink p-3">
+            <div className="flex shrink-0 flex-col gap-1.5 rounded-card border border-cream/10 bg-ink p-3">
               <div className="flex items-center justify-between text-caption">
                 <span className="font-display font-bold text-cream">{t('inbox.bondLabel')}</span>
                 <span className="font-mono font-bold text-marquee">
@@ -1350,7 +1677,9 @@ export function InboxPage() {
                 />
               </div>
               <p className="text-micro text-cream-dim">
-                {t('inbox.statusLabel', { status: selected.endingTitle })}
+                {t('inbox.statusLabel', {
+                  status: isSoulRp ? t('inbox.modeSoulRp') : selected.endingTitle,
+                })}
               </p>
             </div>
 
@@ -1582,7 +1911,7 @@ function ThreadGroup({
           return (
             <li key={th.story} className="relative">
               <div
-                className={`group flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors ${
+                className={`group flex items-center gap-2.5 rounded-card px-2.5 py-2 transition-colors ${
                   active ? 'bg-marquee/15 ring-1 ring-marquee/50' : 'hover:bg-cream/5'
                 }`}
               >

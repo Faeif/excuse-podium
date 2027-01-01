@@ -31,10 +31,12 @@ import {
   type ToolCategory,
   VALID_DOCS_SECTIONS,
 } from '../features/studio/CreatorGuideData.ts'
+import { DirectedScenePlayground } from '../features/studio/DirectedScenePlayground.tsx'
 import { Pixel2DRenderer } from '../stage/renderers/Pixel2DRenderer.tsx'
 import { Stickman2DRenderer } from '../stage/renderers/Stickman2DRenderer.tsx'
 import { LazyThreeStage } from '../stage/three/LazyThreeStage.tsx'
 import { Button, buttonClass } from '../ui/index.ts'
+import { IconBolt, IconCopy } from '../ui/StudioIcons.tsx'
 
 const POSES: readonly CastPose[] = ['neutral', 'roast-laugh', 'shocked-rage', 'facepalm-done']
 const FLAT_SECTIONS = DOCS_NAV_GROUPS.flatMap((g) => g.items)
@@ -241,7 +243,7 @@ export function CreatorGuidePage() {
               onClick={() => copy('llm-page', buildLlmMarkdownSummary(origin))}
               className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-cream/15 bg-ink-soft px-2.5 text-cream hover:border-marquee hover:text-marquee"
             >
-              <span>📋</span>
+              <IconCopy size={13} />
               <span>
                 {copiedId === 'llm-page' ? t('guide.docs.copiedLlm') : t('guide.docs.copyForLlm')}
               </span>
@@ -260,7 +262,7 @@ export function CreatorGuidePage() {
               onClick={() => goSection('connect-mcp')}
               className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-cream/15 bg-ink-soft px-2.5 text-cream-dim hover:border-cream/40 hover:text-cream"
             >
-              <span>⚡</span>
+              <IconBolt size={13} />
               <span>{t('guide.nav.connectMcp')}</span>
             </button>
           </div>
@@ -273,7 +275,10 @@ export function CreatorGuidePage() {
           {activeSection === 'mechanics' && <MechanicsSection />}
           {activeSection === 'saga-canvas' && <SagaCanvasSection onGo={goSection} />}
           {activeSection === 'playground' && (
-            <PlaygroundSection copiedId={copiedId} onCopy={copy} />
+            <>
+              <DirectedScenePlayground />
+              <PlaygroundSection copiedId={copiedId} onCopy={copy} />
+            </>
           )}
           {activeSection === 'mcp-tools' && <McpToolsSection />}
           {activeSection === 'skills' && <SkillsSection />}

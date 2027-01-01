@@ -23,7 +23,7 @@ export interface RoutePolicy {
 }
 
 export const DEFAULT_MAX_BODY_BYTES = 64 * 1024
-const ONE_MB = 1_000_000
+const THREE_MB = 3_000_000
 const MINUTE_MS = 60_000
 
 const TIER_LIMITS: Record<
@@ -75,7 +75,7 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/auth/*', 'auth'),
   policy('POST', '/api/auth/*', 'auth'),
   policy('GET', '/.well-known/*', 'public_read'),
-  policy('ALL', '/api/mcp', 'mcp', { maxBodyBytes: ONE_MB, streaming: true }),
+  policy('ALL', '/api/mcp', 'mcp', { maxBodyBytes: THREE_MB, streaming: true }),
 
   // Catalog & static stage info
   policy('GET', '/api/catalog', 'public_read'),
@@ -139,13 +139,13 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
 
   // Created stories, listings, reviews & creators
   policy('GET', '/api/my-stories', 'auth_read'),
-  policy('POST', '/api/my-stories', 'write', { maxBodyBytes: ONE_MB }),
-  policy('POST', '/api/my-stories/try', 'expensive', { maxBodyBytes: ONE_MB }),
+  policy('POST', '/api/my-stories', 'write', { maxBodyBytes: THREE_MB }),
+  policy('POST', '/api/my-stories/try', 'expensive', { maxBodyBytes: THREE_MB }),
   policy('POST', '/api/my-stories/listen', 'expensive'),
   policy('GET', '/api/my-stories/:id', 'auth_read'),
   policy('GET', '/api/my-stories/:id/plays', 'auth_read'),
-  policy('PUT', '/api/my-stories/:id', 'write', { maxBodyBytes: ONE_MB }),
-  policy('PATCH', '/api/my-stories/:id/canvas-layout', 'write', { maxBodyBytes: 64 * 1024 }),
+  policy('PUT', '/api/my-stories/:id', 'write', { maxBodyBytes: THREE_MB }),
+  policy('PATCH', '/api/my-stories/:id/canvas-layout', 'write', { maxBodyBytes: 256 * 1024 }),
   policy('DELETE', '/api/my-stories/:id', 'write'),
   policy('POST', '/api/my-stories/:id/publish', 'expensive'),
   policy('GET', '/api/my-stories/:id/listing', 'auth_read'),
@@ -214,7 +214,7 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/clips/:file', 'public_read'),
   policy('GET', '/api/pictures/:id/:file', 'public_read'),
   policy('GET', '/api/create/chat/models', 'public_read'),
-  policy('POST', '/api/create/chat', 'expensive', { maxBodyBytes: ONE_MB, streaming: true }),
+  policy('POST', '/api/create/chat', 'expensive', { maxBodyBytes: THREE_MB, streaming: true }),
   policy('GET', '/api/create/assets/catalog', 'public_read'),
   policy('POST', '/api/create/analyze-reference', 'expensive', { maxBodyBytes: 12_000_000 }),
   policy('POST', '/api/create/build-jobs', 'expensive', { maxBodyBytes: 128 * 1024 }),
@@ -225,9 +225,9 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
 
   // Legacy custom episodes
   policy('GET', '/api/episodes', 'auth_read'),
-  policy('POST', '/api/episodes', 'write', { maxBodyBytes: ONE_MB }),
+  policy('POST', '/api/episodes', 'write', { maxBodyBytes: THREE_MB }),
   policy('GET', '/api/episodes/:id', 'auth_read'),
-  policy('PUT', '/api/episodes/:id', 'write', { maxBodyBytes: ONE_MB }),
+  policy('PUT', '/api/episodes/:id', 'write', { maxBodyBytes: THREE_MB }),
   policy('DELETE', '/api/episodes/:id', 'write'),
   policy('POST', '/api/episodes/:id/remix', 'write'),
   policy('GET', '/api/shared-episodes/:slug', 'public_read'),
@@ -268,7 +268,10 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/inbox/:storyId/memories', 'auth_read'),
   policy('POST', '/api/inbox/:storyId/memories', 'write', { maxBodyBytes: 16 * 1024 }),
   policy('DELETE', '/api/inbox/:storyId/memories/:memoryId', 'write'),
-  policy('POST', '/api/inbox/:storyId/reply', 'expensive', { maxBodyBytes: 16 * 1024 }),
+  policy('POST', '/api/inbox/:storyId/reply', 'expensive', {
+    maxBodyBytes: 16 * 1024,
+    streaming: true,
+  }),
   policy('GET', '/api/weekly-prompt', 'public_read'),
   policy('POST', '/api/watch', 'write', { maxBodyBytes: 16 * 1024 }),
   policy('POST', '/api/watch/:code/sync', 'realtime', { maxBodyBytes: 16 * 1024 }),

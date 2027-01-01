@@ -410,7 +410,7 @@ export function InboxScenePage() {
                     key={msg.id}
                     initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="rounded-xl border border-marquee/35 bg-ink/80 px-4 py-3 backdrop-blur-md"
+                    className="rounded-card border border-marquee/35 bg-ink/80 px-4 py-3 backdrop-blur-md"
                   >
                     <div className="mb-1 flex items-center gap-1.5 font-mono text-micro font-black text-marquee">
                       <IconFilm size={12} />
@@ -429,7 +429,7 @@ export function InboxScenePage() {
                     key={msg.id}
                     initial={reducedMotion ? false : { opacity: 0, y: 8, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="self-end rounded-2xl rounded-br-sm bg-marquee px-4 py-2.5 text-body font-medium text-ink shadow-sm"
+                    className="self-end rounded-bubble rounded-br-tail bg-marquee px-4 py-2.5 text-body font-medium text-ink shadow-sm"
                   >
                     {keepThaiWords(msg.body)}
                   </motion.div>
@@ -441,7 +441,7 @@ export function InboxScenePage() {
                   key={msg.id}
                   initial={reducedMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="group flex items-start gap-2.5 rounded-2xl border border-cream/15 bg-ink-soft/85 p-3.5 backdrop-blur-md"
+                  className="group flex items-start gap-2.5 rounded-card border border-cream/15 bg-ink-soft/85 p-3.5 backdrop-blur-md"
                 >
                   {speaker && (
                     <span className="size-10 shrink-0 overflow-hidden rounded-pill border border-marquee/50 bg-ink">
@@ -553,14 +553,14 @@ export function InboxScenePage() {
               placeholder={t('inbox.scenePlaceholder')}
               maxLength={240}
               disabled={sending}
-              className="min-h-11 max-h-28 flex-1 resize-none rounded-2xl border border-cream/20 bg-ink-soft px-4 py-2.5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+              className="min-h-11 max-h-28 flex-1 resize-none rounded-bubble border border-cream/20 bg-ink-soft px-4 py-2.5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
             />
             <Button
               type="submit"
               size="sm"
               disabled={sending || !draft.trim()}
               aria-label={t('inbox.send')}
-              className="min-h-11 shrink-0 gap-1.5 rounded-2xl px-4"
+              className="min-h-11 shrink-0 gap-1.5 rounded-pill px-4"
             >
               <IconSend size={16} />
               <span className="max-sm:hidden">{t('inbox.send')}</span>
@@ -572,11 +572,26 @@ export function InboxScenePage() {
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => navigate(`/inbox?story=${encodeURIComponent(thread.story)}`)}
-                className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-pill border border-cream/20 bg-ink-soft px-3 font-display text-micro font-bold text-cream hover:border-marquee hover:text-marquee"
+                onClick={() => {
+                  const pulledId = targetCastId ?? castList[0]?.id
+                  const pulledTarget = castList.find((c) => c.id === pulledId)
+                  const qs = new URLSearchParams({ story: thread.story, pullAside: '1' })
+                  if (pulledTarget) qs.set('char', pulledTarget.id)
+                  void startInboxThread(thread.story, {
+                    locale,
+                    ...(pulledTarget ? { characterId: pulledTarget.id } : {}),
+                  })
+                    .catch(() => null)
+                    .finally(() => navigate(`/chat?${qs.toString()}`))
+                }}
+                className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-pill border border-marquee/40 bg-ink-soft px-3 font-display text-micro font-bold text-cream hover:border-marquee hover:text-marquee"
               >
                 <IconChat size={13} />
-                {t('inbox.pullAsideCta')}
+                {targetCastId
+                  ? t('inbox.pullAsideNamed', {
+                      name: castList.find((c) => c.id === targetCastId)?.name ?? '',
+                    })
+                  : t('inbox.pullAsideCta')}
               </button>
               <button
                 type="button"

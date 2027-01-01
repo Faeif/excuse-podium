@@ -16,6 +16,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'wouter'
 import { FieldHelpTip } from '../../ui/FieldHelpTip.tsx'
+import { ObsidianSelect } from '../../ui/ObsidianSelect.tsx'
 import {
   IconBookOpen,
   IconCube,
@@ -297,26 +298,23 @@ export function SettingsPublishWorkspace({
           </label>
         </div>
 
-        {/* Classic Rules & Judging Controls (absorbed from retired Pro RulesPanel) */}
+        {/* Classic Rules & Judging Controls (Zero Native <select>) */}
         <div className="grid gap-2.5 rounded-md bg-cream/[0.03] p-3.5 sm:grid-cols-3">
-          <label className="flex flex-col gap-1 text-micro text-cream/70">
+          <div className="flex flex-col gap-1 text-micro text-cream/70">
             <span>{t('rules.judge')}</span>
-            <select
+            <ObsidianSelect
+              ariaLabel={t('rules.judge')}
               value={story.rules.judge}
-              onChange={(e) => {
-                const judge = e.target.value as 'ai' | 'words'
+              options={[
+                { value: 'ai', label: 'AI' },
+                { value: 'words', label: t('rules.judges.words') },
+              ]}
+              onChange={(val) => {
+                const judge = val as 'ai' | 'words'
                 onEdit((draft) => ({ ...draft, rules: { ...draft.rules, judge } }))
               }}
-              className="h-9 rounded-sm bg-ink/80 px-2.5 text-caption text-cream focus:outline-none"
-            >
-              <option value="ai" className="bg-ink">
-                AI
-              </option>
-              <option value="words" className="bg-ink">
-                {t('rules.judges.words')}
-              </option>
-            </select>
-          </label>
+            />
+          </div>
           <label className="flex flex-col gap-1 text-micro text-cream/70">
             <span>{t('rules.rounds')}</span>
             <input
@@ -331,27 +329,22 @@ export function SettingsPublishWorkspace({
               className="h-9 rounded-sm bg-ink/80 px-2.5 text-caption text-cream focus:outline-none"
             />
           </label>
-          <label className="flex flex-col gap-1 text-micro text-cream/70">
+          <div className="flex flex-col gap-1 text-micro text-cream/70">
             <span>{t('rules.strictness')}</span>
-            <select
+            <ObsidianSelect
+              ariaLabel={t('rules.strictness')}
               value={story.rules.strictness}
-              onChange={(e) => {
-                const strictness = e.target.value as 'easy' | 'normal' | 'strict'
+              options={[
+                { value: 'easy', label: t('rules.strict.easy') },
+                { value: 'normal', label: t('rules.strict.normal') },
+                { value: 'strict', label: t('rules.strict.strict') },
+              ]}
+              onChange={(val) => {
+                const strictness = val as 'easy' | 'normal' | 'strict'
                 onEdit((draft) => ({ ...draft, rules: { ...draft.rules, strictness } }))
               }}
-              className="h-9 rounded-sm bg-ink/80 px-2.5 text-caption text-cream focus:outline-none"
-            >
-              <option value="easy" className="bg-ink">
-                {t('rules.strict.easy')}
-              </option>
-              <option value="normal" className="bg-ink">
-                {t('rules.strict.normal')}
-              </option>
-              <option value="strict" className="bg-ink">
-                {t('rules.strict.strict')}
-              </option>
-            </select>
-          </label>
+            />
+          </div>
         </div>
       </section>
 

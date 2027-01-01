@@ -49,8 +49,11 @@ export const tracking = {
 export const radius = {
   sm: '8px',
   md: '14px',
+  xl: '16px',
   card: '18px',
+  '2xl': '20px',
   lg: '22px',
+  '3xl': '28px',
   pill: '999px',
   // The phone inside the game: its body, bezel and glass, and what is drawn on it.
   device: '54px',

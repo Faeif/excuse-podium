@@ -410,3 +410,63 @@ export function IconStage({ size = 16, ...props }: IconProps) {
     </svg>
   )
 }
+
+export function IconGift({ size = 16, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+      <path d="M12 8v13" />
+      <path d="M12 8H8.5a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8z" />
+      <path d="M12 8h3.5a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8z" />
+    </svg>
+  )
+}
+
+export function IconShare({ size = 14, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+    </svg>
+  )
+}
+
+export function IconCopy({ size = 14, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  )
+}
+
+export function IconPlay({ size = 14, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <polygon points="6 4 20 12 6 20 6 4" />
+    </svg>
+  )
+}
+
+export function IconExternal({ size = 14, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M14 3h7v7" />
+      <path d="M10 14L21 3" />
+      <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+    </svg>
+  )
+}
+
+export function IconTrash({ size = 14, ...props }: IconProps) {
+  return (
+    <svg aria-hidden="true" {...stroke(size)} {...props}>
+      <path d="M3 6h18" />
+      <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    </svg>
+  )
+}

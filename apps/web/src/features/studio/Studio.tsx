@@ -30,7 +30,7 @@ import { PublishDialog } from './PublishDialog.tsx'
 import { SettingsPublishWorkspace } from './SettingsPublishWorkspace.tsx'
 import { ShortcutsDialog } from './ShortcutsDialog.tsx'
 import { StageDirectorWorkspace } from './StageDirectorWorkspace.tsx'
-import { StoryFlowWorkspace } from './StoryFlowWorkspace.tsx'
+import { type FlowSubTab, StoryFlowWorkspace } from './StoryFlowWorkspace.tsx'
 import { StudioChat, useStudioChat } from './StudioChat.tsx'
 import { chosenLine, moveTo, type Spot, StudioContext } from './studioContext.ts'
 import { useLineTools } from './useLineTools.ts'
@@ -63,6 +63,9 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const [primaryTab, setPrimaryTab] = useState<PrimaryWorkspaceTab>(
     wantsPublishTab ? 'settings' : 'flow',
   )
+  const [flowSubTab, setFlowSubTab] = useState<FlowSubTab>('graph')
+  const [advancedOpen, setAdvancedOpen] = useState(true)
+  const [focusBeatIndex, setFocusBeatIndex] = useState<number | undefined>(undefined)
   const [showAiRail, setShowAiRail] = useState(Boolean(idea) || query.get('mode') === 'plan')
   const [showPreview, setShowPreview] = useState(true)
   const [aiWidth, setAiWidth] = useState<number>(() => {
@@ -447,8 +450,144 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             }}
           />
         ) : (
-          /* Unified v5 Split Workspace: Resizable Left AI | Center Active Tab (Strictly Unmounted When Inactive) | Resizable Right 1:1 Device Preview */
+          /* Unified v6 Split Workspace: Frontia 3-Group Sidebar | Resizable AI Rail | Active Workspace | Resizable 1:1 Live Preview */
           <main className="flex min-h-0 flex-1 flex-col lg:flex-row">
+            {/* Calm Frontia 3-Group Left Navigation Sidebar */}
+            <aside className="hidden w-48 shrink-0 flex-col gap-4 overflow-y-auto border-r border-cream/[0.08] bg-ink px-2.5 py-3 [scrollbar-width:thin] xl:flex">
+              {/* Group 1: พื้นฐาน (Basics) */}
+              <div className="flex flex-col gap-0.5">
+                <p className="px-2 pb-1 text-micro font-semibold tracking-wide text-cream/40">
+                  {t('v6.groupBasics')}
+                </p>
+                {(
+                  [
+                    [
+                      'world',
+                      t('v6.navWorld'),
+                      () => {
+                        setPrimaryTab('flow')
+                        setFlowSubTab('world')
+                      },
+                    ],
+                    ['cast', t('v6.navCast'), () => setPrimaryTab('media')],
+                    ['media', t('v6.navMedia'), () => setPrimaryTab('media')],
+                    [
+                      'prologue',
+                      t('v6.navPrologue'),
+                      () => {
+                        setPrimaryTab('flow')
+                        setFlowSubTab('prologue')
+                      },
+                    ],
+                  ] as const
+                ).map(([id, label, onClick]) => {
+                  const active =
+                    (id === 'world' && primaryTab === 'flow' && flowSubTab === 'world') ||
+                    (id === 'prologue' && primaryTab === 'flow' && flowSubTab === 'prologue') ||
+                    (id === 'cast' && primaryTab === 'media')
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={onClick}
+                      className={`cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
+                        active
+                          ? 'bg-cream/[0.12] text-cream'
+                          : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Group 2: ตั้งค่าตอน (Episode Settings) */}
+              <div className="flex flex-col gap-0.5 border-t border-cream/[0.07] pt-3">
+                <p className="px-2 pb-1 text-micro font-semibold tracking-wide text-cream/40">
+                  {t('v6.groupEpisode')}
+                </p>
+                {(
+                  [
+                    ['presentation', t('v6.navPresentation')],
+                    ['ai', t('v6.navAiSettings')],
+                    ['publish', t('v6.navPublish')],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setPrimaryTab('settings')}
+                    className={`cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
+                      primaryTab === 'settings' && id === 'presentation'
+                        ? 'bg-cream/[0.12] text-cream'
+                        : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Group 3: ฟีเจอร์ขั้นสูง (Advanced — Collapsible) */}
+              <div className="flex flex-col gap-0.5 border-t border-cream/[0.07] pt-3">
+                <button
+                  type="button"
+                  onClick={() => setAdvancedOpen((v) => !v)}
+                  className="flex cursor-pointer items-center justify-between px-2 pb-1 text-micro font-semibold tracking-wide text-cream/45 hover:text-cream/75"
+                >
+                  <span>{t('v6.groupAdvanced')}</span>
+                  <span>{advancedOpen ? '▾' : '▸'}</span>
+                </button>
+                {advancedOpen && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPrimaryTab('flow')
+                        setFlowSubTab('graph')
+                      }}
+                      className={`cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
+                        primaryTab === 'flow' && flowSubTab === 'graph'
+                          ? 'bg-marquee/15 text-marquee'
+                          : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                      }`}
+                    >
+                      {t('v6.navStoryDesign')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPrimaryTab('stage')}
+                      className={`cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
+                        primaryTab === 'stage'
+                          ? 'bg-marquee/15 text-marquee'
+                          : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                      }`}
+                    >
+                      {t('v6.navStagePro')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPrimaryTab('settings')}
+                      className="cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium text-cream/65 transition-colors hover:bg-cream/[0.05] hover:text-cream"
+                    >
+                      {t('v6.navSoulSettings')}
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Bottom Director Guide Link */}
+              <div className="mt-auto border-t border-cream/[0.07] pt-3">
+                <Link
+                  href="/docs"
+                  className="block rounded-sm px-2.5 py-1.5 text-micro font-medium text-cream/55 transition-colors hover:bg-cream/[0.05] hover:text-marquee"
+                >
+                  {t('bar.guide', { defaultValue: 'Director Guide ↗' })}
+                </Link>
+              </div>
+            </aside>
+
             {/* Collapsible & Resizable Left AI Co-Director Rail */}
             {offer && (showAiRail || mobilePane === 'ai') && (
               <>
@@ -502,7 +641,12 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                 <StoryFlowWorkspace
                   story={story}
                   selectedNodeId={selectedNodeId}
-                  onSelectNode={setSelectedNodeId}
+                  initialSubTab={flowSubTab}
+                  onSelectNode={(id) => {
+                    setSelectedNodeId(id)
+                    setFocusBeatIndex(0)
+                  }}
+                  onCursorFrameChange={setFocusBeatIndex}
                   onEdit={isWorking ? () => {} : edit}
                   onExpandArc={signedIn ? (fromId) => void handleExpandArc(fromId) : undefined}
                   onAskAi={askAi}
@@ -564,8 +708,14 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                 >
                   <LivePlayPreview
                     story={story}
+                    storyId={studio.saved?.id}
                     focusSceneId={selectedNodeId}
+                    focusBeatIndex={focusBeatIndex}
                     isDraggingPane={draggingPane !== null}
+                    onSelectScene={(id) => {
+                      setSelectedNodeId(id)
+                      setFocusBeatIndex(0)
+                    }}
                     onPickTarget={askAi ?? undefined}
                   />
                 </aside>

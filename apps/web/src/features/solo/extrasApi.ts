@@ -21,6 +21,7 @@ import {
 } from '@ep/contracts'
 
 const REQUEST_TIMEOUT_MS = 10_000
+const REPLY_TIMEOUT_MS = 45_000
 
 async function readJson<T>(res: Response): Promise<T> {
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -174,6 +175,7 @@ export async function deleteInboxMemory(storyId: string, memoryId: string): Prom
 export async function replyInbox(
   storyId: string,
   body: CharacterReplyRequest,
+  idempotencyKey?: string,
 ): Promise<{
   thread: CharacterThread
   newMessages?: CharacterThread['messages']
@@ -181,12 +183,20 @@ export async function replyInbox(
   billing?: CharacterReplyBilling
   quota?: InboxQuotaStatus
 }> {
+  const idem =
+    idempotencyKey ??
+    (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`)
   const res = await fetch(`/api/inbox/${encodeURIComponent(storyId)}/reply`, {
     method: 'POST',
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Idempotency-Key': idem,
+    },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    signal: AbortSignal.timeout(REPLY_TIMEOUT_MS),
   })
   if (!res.ok) throw new InboxReplyError(res.status, `HTTP ${res.status}`)
   return (await res.json()) as {
