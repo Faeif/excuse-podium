@@ -15,12 +15,12 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   },
   "dependencies": {
-    "@better-auth/oauth-provider": "1.7.31",
+    "@better-auth/oauth-provider": "1.7.32",
     "@ep/assets": "workspace:*",
     "@ep/contracts": "workspace:*",
     "@ep/i18n": "workspace:*",
@@ -28,14 +28,14 @@
     "@fontsource/line-seed-sans-th": "^5.2.1",
     "@fontsource/mitr": "^5.3.1",
     "@xyflow/react": "^13.1.0",
-    "better-auth": "^1.7.31",
-    "i18next": "^27.2.15",
+    "better-auth": "^1.7.32",
+    "i18next": "^27.2.17",
     "livekit-client": "^2.26.3",
     "motion": "^15.0.3",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^18.0.4",
+    "react-i18next": "^18.0.5",
     "three": "^0.188.0",
     "wouter": "^3.13.0",
     "zod": "^4.6.7"
