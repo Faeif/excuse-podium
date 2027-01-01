@@ -172,6 +172,9 @@ export function Composer({
         target={target.name}
         extras={extras}
         onChange={setExtras}
+        onInsertPrompt={(snippet) =>
+          setText((prev) => `${prev ? `${prev}\n` : ''}${snippet}`.slice(0, STORY_CHAT_LIMITS.text))
+        }
       />
     </form>
   )

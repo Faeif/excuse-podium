@@ -260,6 +260,28 @@ function earlyLies(story: CreatedStory): StoryProblem[] {
 /** What has to be fixed before anyone else can play the story. Fast enough to run on every edit. */
 export function findStoryProblems(story: CreatedStory): StoryProblem[] {
   const { cast, meters, words, rules, scenes } = story
+  const isSoul = Boolean(story.presentation?.isSoulOnly || story.format === 'chat-rp')
+  if (isSoul) {
+    const lead = cast[0]
+    const hasOpening = Boolean(
+      story.soulConfig?.openingScenes?.some((o) => o.greeting.trim().length > 0) ||
+        scenes[0]?.lines?.some((l) => l.say.trim().length > 0) ||
+        story.tagline.trim().length > 0,
+    )
+    const hasIdentity = Boolean(
+      story.soulConfig?.description?.trim() ||
+        story.soulConfig?.bio?.trim() ||
+        lead?.about?.trim() ||
+        story.synopsis?.trim(),
+    )
+    return [
+      ...(story.title.trim() && hasOpening && hasIdentity
+        ? []
+        : [{ code: 'empty-text' as const, at: 'story' }]),
+      ...(!lead?.name.trim() ? [{ code: 'empty-text' as const, at: lead?.id ?? 'story' }] : []),
+      ...repeatedNames(story),
+    ]
+  }
   const hasTalk = scenes.some(({ after }) => after.kind === 'ask' && after.say)
   return [
     ...(story.title &&

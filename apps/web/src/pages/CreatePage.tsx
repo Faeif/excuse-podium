@@ -126,9 +126,16 @@ export function CreatePage() {
   const locale = normalizeLocale(i18n.language)
 
   const remixOf = new URLSearchParams(search).get('remixOf')
+  const urlKind = new URLSearchParams(search).get('kind')
   const [initialDraft] = useState<Partial<SavedCreateDraft>>(() => loadSavedCreateDraft())
 
-  const [kind, setKind] = useState<'episode' | 'soul'>(initialDraft.kind ?? 'episode')
+  const [kind, setKind] = useState<'episode' | 'soul'>(
+    urlKind === 'soul'
+      ? 'soul'
+      : urlKind === 'episode'
+        ? 'episode'
+        : (initialDraft.kind ?? 'episode'),
+  )
   const [buildMode, setBuildMode] = useState<'instant' | 'plan'>(
     initialDraft.buildMode ?? 'instant',
   )
@@ -577,13 +584,13 @@ export function CreatePage() {
 
           {/* Step 1 block (always shown on desktop, Step 1 on mobile) */}
           <div className={`flex flex-col gap-4 ${mobileStep === 2 ? 'hidden sm:flex' : 'flex'}`}>
-            {/* Genre Pills */}
+            {/* Genre Pills (Soul hides Episode-only Party genre) */}
             <div className="flex flex-col gap-2">
               <span className="text-caption font-medium text-cream/70">
-                {t('v4.launcher.genreLabel')}
+                {kind === 'soul' ? t('v6.createSoulToneLabel') : t('v4.launcher.genreLabel')}
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {GENRE_PILLS.map((g) => (
+                {GENRE_PILLS.filter((g) => (kind === 'soul' ? g !== 'party' : true)).map((g) => (
                   <button
                     key={g}
                     type="button"
@@ -667,7 +674,11 @@ export function CreatePage() {
                   maxLength={2500}
                   onPaste={handlePaste}
                   onChange={(e) => setPrompt(e.target.value)}
-                  placeholder={t('v4.launcher.promptPlaceholder')}
+                  placeholder={
+                    kind === 'soul'
+                      ? t('v6.createSoulPromptPlaceholder')
+                      : t('v4.launcher.promptPlaceholder')
+                  }
                   className="w-full rounded-md bg-ink/85 p-3.5 pb-7 text-body leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
                 />
                 <span className="pointer-events-none absolute right-3 bottom-2 font-mono text-micro text-cream/40 tabular-nums">
@@ -725,51 +736,94 @@ export function CreatePage() {
           <div
             className={`flex flex-col gap-4 border-t border-cream/[0.08] pt-4 ${mobileStep === 1 ? 'hidden sm:flex' : 'flex'}`}
           >
-            {/* View Mode + Gameplay Focus (Episode only) */}
+            {/* Unified 6 Real Episode Format Presets (Zero Conflict between View, Gameplay, and 3D Style!) */}
             {kind === 'episode' && (
-              <div className="flex flex-col gap-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-caption text-cream/65">{t('v4.launcher.viewLabel')}</span>
+              <div className="flex flex-col gap-2">
+                <span className="text-caption font-medium text-cream/75">
+                  {t('v4.launcher.gameplayLabel')}
+                </span>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {(
                     [
-                      ['drama', IconFilm],
-                      ['novel', IconBookOpen],
-                      ['game-stage', IconCube],
+                      {
+                        id: 'anime-vn',
+                        icon: IconFilm,
+                        vm: 'drama' as const,
+                        gs: 'story' as const,
+                        lock3d: false,
+                      },
+                      {
+                        id: 'mystery-escape',
+                        icon: IconMapBranch,
+                        vm: 'drama' as const,
+                        gs: 'mystery-phone' as const,
+                        lock3d: false,
+                      },
+                      {
+                        id: 'rpg-battle',
+                        icon: IconSparkles,
+                        vm: 'drama' as const,
+                        gs: 'rpg-minigame' as const,
+                        lock3d: false,
+                      },
+                      {
+                        id: 'viral-shorts',
+                        icon: IconCube,
+                        vm: 'game-stage' as const,
+                        gs: 'story' as const,
+                        lock3d: true,
+                      },
+                      {
+                        id: 'party-social',
+                        icon: IconMessageCircle,
+                        vm: 'game-stage' as const,
+                        gs: 'party' as const,
+                        lock3d: false,
+                      },
+                      {
+                        id: 'webtoon',
+                        icon: IconBookOpen,
+                        vm: 'novel' as const,
+                        gs: 'story' as const,
+                        lock3d: false,
+                      },
                     ] as const
-                  ).map(([vm, Icon]) => (
-                    <button
-                      key={vm}
-                      type="button"
-                      onClick={() => setViewMode(vm)}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3 py-1.5 text-caption font-medium transition-colors ${
-                        viewMode === vm
-                          ? 'bg-cream text-ink'
-                          : 'bg-cream/[0.05] text-cream/70 hover:text-cream'
-                      }`}
-                    >
-                      <Icon size={14} />
-                      {t(`v4.modes.${vm}.title`)}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-caption text-cream/60">
-                    {t('v4.launcher.gameplayLabel')}
-                  </span>
-                  {(['story', 'mystery-phone', 'rpg-minigame', 'party'] as const).map((gs) => (
-                    <button
-                      key={gs}
-                      type="button"
-                      onClick={() => setGameplayStyle(gs)}
-                      className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
-                        gameplayStyle === gs
-                          ? 'bg-cream/[0.16] text-cream ring-1 ring-cream/40'
-                          : 'bg-cream/[0.04] text-cream/55 hover:text-cream'
-                      }`}
-                    >
-                      {t(`v4.launcher.gameplay.${gs}`)}
-                    </button>
-                  ))}
+                  ).map((preset) => {
+                    const Icon = preset.icon
+                    const active =
+                      (preset.lock3d && stylePreset === 'procedural-3d') ||
+                      (!preset.lock3d &&
+                        stylePreset !== 'procedural-3d' &&
+                        viewMode === preset.vm &&
+                        gameplayStyle === preset.gs)
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => {
+                          setViewMode(preset.vm)
+                          setGameplayStyle(preset.gs)
+                          if (preset.lock3d) {
+                            setStylePreset('procedural-3d')
+                            setPackageId('procedural')
+                          } else if (stylePreset === 'procedural-3d') {
+                            setStylePreset('webtoon-sharp')
+                            setPackageId('quick-2d')
+                          }
+                        }}
+                        className={`flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left transition-colors ${
+                          active
+                            ? 'bg-cream/[0.14] text-cream ring-1 ring-marquee'
+                            : 'bg-cream/[0.04] text-cream/70 hover:bg-cream/[0.08] hover:text-cream'
+                        }`}
+                      >
+                        <Icon size={15} className="shrink-0 text-marquee" />
+                        <span className="truncate text-caption font-medium">
+                          {t(`v6.epFormat.${preset.id}.title`)}
+                        </span>
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
             )}

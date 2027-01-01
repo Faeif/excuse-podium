@@ -10,7 +10,8 @@
     "joinRoom": "加入房間",
     "hostProfileAlt": "房主個人資料",
     "primaryLabel": "主要導覽",
-    "chat": "角色聊天"
+    "chat": "角色聊天",
+    "souls": "AI 角色"
   },
   "joinModal": {
     "title": "加入朋友的房間",

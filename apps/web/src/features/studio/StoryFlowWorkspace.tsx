@@ -4,7 +4,7 @@ import {
   type StoryPrologue,
   serializeSceneToDirectedScript,
 } from '@ep/contracts'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FieldHelpTip } from '../../ui/FieldHelpTip.tsx'
 import { IconPlus, IconSparkles } from '../../ui/StudioIcons.tsx'
@@ -47,6 +47,19 @@ export function StoryFlowWorkspace({
   const [subTab, setSubTab] = useState<FlowSubTab>(initialSubTab)
   const [activePrologueIdx, setActivePrologueIdx] = useState(0)
   const [scriptModeByNode, setScriptModeByNode] = useState<Record<string, 'auto' | 'manual'>>({})
+  const [graphSplitMode, setGraphSplitMode] = useState<'split' | 'graph-only' | 'editor-only'>(
+    'split',
+  )
+  const [graphRatio, setGraphRatio] = useState<number>(() => {
+    try {
+      const saved = Number(window.localStorage.getItem('ep:studio:graphRatio'))
+      return Number.isFinite(saved) && saved >= 24 && saved <= 72 ? saved : 46
+    } catch {
+      return 46
+    }
+  })
+  const splitContainerRef = useRef<HTMLDivElement>(null)
+  const splitDraggingRef = useRef(false)
 
   useEffect(() => {
     setSubTab(initialSubTab)
@@ -465,297 +478,375 @@ export function StoryFlowWorkspace({
           ))}
         </div>
 
-        {onExpandArc && (
-          <button
-            type="button"
-            onClick={() => onExpandArc(activeId)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-marquee/15 px-3 py-1.5 text-caption font-medium text-marquee transition-colors hover:bg-marquee/25"
-          >
-            <IconSparkles size={14} />
-            {t('v4.flow.expandArc')}
-          </button>
-        )}
-      </div>
-
-      {subTab === 'graph' && (
-        <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[minmax(280px,1fr)_minmax(310px,1.05fr)]">
-          {/* Left: Real Interactive Drag-and-Connect React Flow Graph */}
-          <div className="min-h-0 border-r border-cream/[0.08]">
-            <StoryFlowGraph
-              nodes={flowNodes}
-              edges={flowEdges}
-              startNodeId={startId}
-              selectedId={activeId}
-              onSelect={onSelectNode}
-              onAddNode={addNewEventNode}
-              onConnectEdge={handleConnectEdge}
-              onDeleteEdge={handleDeleteEdge}
-              onMoveNode={handleMoveNode}
-            />
-          </div>
-
-          {/* Center: Single-Source-of-Truth Frontia Node Inspector */}
-          <div className="flex min-h-0 flex-col gap-4 overflow-y-auto p-4 [scrollbar-width:thin]">
-            <div className="flex items-center justify-between gap-2">
-              <input
-                value={activeSagaNode?.title ?? activeScene?.name ?? ''}
-                onChange={(e) => {
-                  const val = e.target.value
-                  onEdit((draft) => {
-                    const nextScenes = draft.scenes.map((s) =>
-                      s.id === activeId ? { ...s, name: val } : s,
-                    )
-                    const nextSaga = draft.saga
-                      ? {
-                          ...draft.saga,
-                          eventGraph: {
-                            ...draft.saga.eventGraph,
-                            nodes: draft.saga.eventGraph.nodes.map((n) =>
-                              n.id === activeId ? { ...n, title: val } : n,
-                            ),
-                          },
-                        }
-                      : undefined
-                    return {
-                      ...draft,
-                      scenes: nextScenes,
-                      ...(nextSaga ? { saga: nextSaga } : {}),
-                    }
-                  })
-                }}
-                className="min-w-0 flex-1 rounded-sm bg-transparent text-lead font-semibold text-cream focus:bg-cream/[0.05] focus:px-2 focus:outline-none"
-              />
-              {onAskAi && (
+        <div className="flex items-center gap-2">
+          {subTab === 'graph' && (
+            <div className="hidden items-center rounded-md bg-cream/[0.05] p-0.5 md:inline-flex">
+              {(
+                [
+                  ['graph-only', t('v6.paneGraphFull')],
+                  ['split', t('v6.paneSplit')],
+                  ['editor-only', t('v6.paneEditorFull')],
+                ] as const
+              ).map(([mode, label]) => (
                 <button
+                  key={mode}
                   type="button"
-                  onClick={() =>
-                    onAskAi(
-                      t('v4.flow.askAiPolishNode', {
-                        title: activeSagaNode?.title ?? activeScene?.name ?? '',
-                      }),
-                    )
-                  }
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md bg-cream/[0.07] px-2.5 py-1 text-micro font-medium text-cream/85 hover:bg-cream/[0.12]"
-                >
-                  <IconSparkles size={13} />
-                  {t('v4.flow.aiPolish')}
-                </button>
-              )}
-            </div>
-
-            {/* Auto-Direct vs Manual Script Mode Toggle (Frontia style) */}
-            {activeSagaNode && activeSagaNode.kind !== 'prologue' && (
-              <div className="inline-flex self-start rounded-md bg-cream/[0.05] p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setScriptModeByNode((prev) => ({ ...prev, [activeId]: 'manual' }))}
-                  className={`cursor-pointer rounded-sm px-2.5 py-1 text-micro font-medium transition-colors ${
-                    activeNodeMode === 'manual'
+                  onClick={() => setGraphSplitMode(mode)}
+                  className={`cursor-pointer rounded-tail px-2 py-1 text-micro font-medium transition-colors ${
+                    graphSplitMode === mode
                       ? 'bg-cream/[0.14] text-cream'
                       : 'text-cream/55 hover:text-cream'
                   }`}
                 >
-                  {t('v6.modeManualScript')}
+                  {label}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setScriptModeByNode((prev) => ({ ...prev, [activeId]: 'auto' }))}
-                  className={`cursor-pointer rounded-sm px-2.5 py-1 text-micro font-medium transition-colors ${
-                    activeNodeMode === 'auto'
-                      ? 'bg-marquee/20 text-marquee'
-                      : 'text-cream/55 hover:text-cream'
-                  }`}
-                >
-                  {t('v6.modeAutoDirect')}
-                </button>
-              </div>
-            )}
+              ))}
+            </div>
+          )}
+          {onExpandArc && (
+            <button
+              type="button"
+              onClick={() => onExpandArc(activeId)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-marquee/15 px-3 py-1.5 text-caption font-medium text-marquee transition-colors hover:bg-marquee/25"
+            >
+              <IconSparkles size={14} />
+              {t('v4.flow.expandArc')}
+            </button>
+          )}
+        </div>
+      </div>
 
-            {/* Trigger */}
-            {activeSagaNode && (
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5 text-caption font-medium text-cream/80">
-                  <span>{t('v4.flow.triggerLabel')}</span>
-                  <FieldHelpTip
-                    text={t('v4.flow.triggerHelp')}
-                    example={t('v4.flow.triggerExample')}
+      {subTab === 'graph' && (
+        <div ref={splitContainerRef} className="flex min-h-0 flex-1 flex-col md:flex-row">
+          {/* Left: Resizable Interactive Drag-and-Connect React Flow Graph */}
+          {graphSplitMode !== 'editor-only' && (
+            <div
+              style={
+                graphSplitMode === 'split' ? { flexBasis: `${graphRatio}%` } : { flexBasis: '100%' }
+              }
+              className="min-h-0 min-w-0 shrink-0 grow-0 border-b border-cream/[0.08] md:border-r md:border-b-0"
+            >
+              <StoryFlowGraph
+                nodes={flowNodes}
+                edges={flowEdges}
+                startNodeId={startId}
+                selectedId={activeId}
+                onSelect={onSelectNode}
+                onAddNode={addNewEventNode}
+                onConnectEdge={handleConnectEdge}
+                onDeleteEdge={handleDeleteEdge}
+                onMoveNode={handleMoveNode}
+              />
+            </div>
+          )}
+
+          {/* Drag Resize Handle between Graph and Node Inspector */}
+          {graphSplitMode === 'split' && (
+            <button
+              type="button"
+              aria-label={t('v6.resizeGraphSplit')}
+              title={t('v6.resizeGraphSplit')}
+              onDoubleClick={() => {
+                setGraphRatio(46)
+                try {
+                  window.localStorage.removeItem('ep:studio:graphRatio')
+                } catch {}
+              }}
+              onPointerDown={(e) => {
+                e.preventDefault()
+                splitDraggingRef.current = true
+                e.currentTarget.setPointerCapture(e.pointerId)
+              }}
+              onPointerMove={(e) => {
+                if (!splitDraggingRef.current || !splitContainerRef.current) return
+                const rect = splitContainerRef.current.getBoundingClientRect()
+                if (rect.width <= 0) return
+                const pct = Math.max(
+                  24,
+                  Math.min(72, Math.round(((e.clientX - rect.left) / rect.width) * 100)),
+                )
+                setGraphRatio(pct)
+                try {
+                  window.localStorage.setItem('ep:studio:graphRatio', String(pct))
+                } catch {}
+              }}
+              onPointerUp={(e) => {
+                splitDraggingRef.current = false
+                if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                  e.currentTarget.releasePointerCapture(e.pointerId)
+                }
+              }}
+              onPointerCancel={() => {
+                splitDraggingRef.current = false
+              }}
+              className="group hidden w-1.5 shrink-0 cursor-col-resize items-center justify-center bg-transparent transition-colors hover:bg-marquee/35 md:flex"
+            >
+              <span className="h-8 w-0.5 rounded-pill bg-cream/20 transition-colors group-hover:bg-marquee" />
+            </button>
+          )}
+
+          {/* Center: Single-Source-of-Truth Frontia Node Inspector */}
+          {graphSplitMode !== 'graph-only' && (
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-4 [scrollbar-width:thin]">
+              <div className="flex items-center justify-between gap-2">
+                <input
+                  value={activeSagaNode?.title ?? activeScene?.name ?? ''}
+                  onChange={(e) => {
+                    const val = e.target.value
+                    onEdit((draft) => {
+                      const nextScenes = draft.scenes.map((s) =>
+                        s.id === activeId ? { ...s, name: val } : s,
+                      )
+                      const nextSaga = draft.saga
+                        ? {
+                            ...draft.saga,
+                            eventGraph: {
+                              ...draft.saga.eventGraph,
+                              nodes: draft.saga.eventGraph.nodes.map((n) =>
+                                n.id === activeId ? { ...n, title: val } : n,
+                              ),
+                            },
+                          }
+                        : undefined
+                      return {
+                        ...draft,
+                        scenes: nextScenes,
+                        ...(nextSaga ? { saga: nextSaga } : {}),
+                      }
+                    })
+                  }}
+                  className="min-w-0 flex-1 rounded-sm bg-transparent text-lead font-semibold text-cream focus:bg-cream/[0.05] focus:px-2 focus:outline-none"
+                />
+                {onAskAi && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onAskAi(
+                        t('v4.flow.askAiPolishNode', {
+                          title: activeSagaNode?.title ?? activeScene?.name ?? '',
+                        }),
+                      )
+                    }
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md bg-cream/[0.07] px-2.5 py-1 text-micro font-medium text-cream/85 hover:bg-cream/[0.12]"
+                  >
+                    <IconSparkles size={13} />
+                    {t('v4.flow.aiPolish')}
+                  </button>
+                )}
+              </div>
+
+              {/* Auto-Direct vs Manual Script Mode Toggle (Frontia style) */}
+              {activeSagaNode && activeSagaNode.kind !== 'prologue' && (
+                <div className="inline-flex self-start rounded-md bg-cream/[0.05] p-0.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setScriptModeByNode((prev) => ({ ...prev, [activeId]: 'manual' }))
+                    }
+                    className={`cursor-pointer rounded-sm px-2.5 py-1 text-micro font-medium transition-colors ${
+                      activeNodeMode === 'manual'
+                        ? 'bg-cream/[0.14] text-cream'
+                        : 'text-cream/55 hover:text-cream'
+                    }`}
+                  >
+                    {t('v6.modeManualScript')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setScriptModeByNode((prev) => ({ ...prev, [activeId]: 'auto' }))}
+                    className={`cursor-pointer rounded-sm px-2.5 py-1 text-micro font-medium transition-colors ${
+                      activeNodeMode === 'auto'
+                        ? 'bg-marquee/20 text-marquee'
+                        : 'text-cream/55 hover:text-cream'
+                    }`}
+                  >
+                    {t('v6.modeAutoDirect')}
+                  </button>
+                </div>
+              )}
+
+              {/* Trigger */}
+              {activeSagaNode && (
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center gap-1.5 text-caption font-medium text-cream/80">
+                    <span>{t('v4.flow.triggerLabel')}</span>
+                    <FieldHelpTip
+                      text={t('v4.flow.triggerHelp')}
+                      example={t('v4.flow.triggerExample')}
+                    />
+                  </div>
+                  <input
+                    value={activeSagaNode.exitCriteria}
+                    onChange={(e) => {
+                      const val = e.target.value
+                      onEdit((draft) => {
+                        if (!draft.saga) return draft
+                        return {
+                          ...draft,
+                          saga: {
+                            ...draft.saga,
+                            eventGraph: {
+                              ...draft.saga.eventGraph,
+                              nodes: draft.saga.eventGraph.nodes.map((n) =>
+                                n.id === activeId ? { ...n, exitCriteria: val } : n,
+                              ),
+                            },
+                          },
+                        }
+                      })
+                    }}
+                    placeholder={t('v4.flow.triggerExample')}
+                    className="h-10 rounded-md bg-cream/[0.05] px-3 text-small text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
                   />
                 </div>
-                <input
-                  value={activeSagaNode.exitCriteria}
-                  onChange={(e) => {
-                    const val = e.target.value
-                    onEdit((draft) => {
-                      if (!draft.saga) return draft
-                      return {
-                        ...draft,
-                        saga: {
-                          ...draft.saga,
-                          eventGraph: {
-                            ...draft.saga.eventGraph,
-                            nodes: draft.saga.eventGraph.nodes.map((n) =>
-                              n.id === activeId ? { ...n, exitCriteria: val } : n,
-                            ),
-                          },
-                        },
-                      }
-                    })
-                  }}
-                  placeholder={t('v4.flow.triggerExample')}
-                  className="h-10 rounded-md bg-cream/[0.05] px-3 text-small text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
-                />
-              </div>
-            )}
+              )}
 
-            {/* Directed Scene Script (0ms Live Synced to Preview) OR Auto-Direct Brief */}
-            {activeNodeMode === 'manual' ? (
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5 text-caption font-medium text-cream/80">
-                  <span>{t('v4.flow.guideLabel')}</span>
-                  <FieldHelpTip text={t('v4.flow.guideHelp')} example="{bg::Cafe}" />
+              {/* Directed Scene Script (0ms Live Synced to Preview — single clean header inside editor) */}
+              {activeNodeMode === 'manual' ? (
+                <div className="flex flex-col gap-1.5">
+                  <DirectedSceneEditor
+                    value={activeSceneScript}
+                    cast={story.cast}
+                    mediaAssets={story.mediaAssets}
+                    placeholder={t('v4.flow.guidePlaceholder')}
+                    onChange={(nextScript) => applyDirectedScriptToScene(nextScript, activeId)}
+                    onCursorFrameChange={onCursorFrameChange}
+                  />
                 </div>
-                <DirectedSceneEditor
-                  value={activeSceneScript}
-                  cast={story.cast}
-                  mediaAssets={story.mediaAssets}
-                  placeholder={t('v4.flow.guidePlaceholder')}
-                  onChange={(nextScript) => applyDirectedScriptToScene(nextScript, activeId)}
-                  onCursorFrameChange={onCursorFrameChange}
-                />
-              </div>
-            ) : (
-              <div className="flex flex-col gap-1.5">
-                <p className="rounded-md bg-marquee/10 px-3 py-2 text-micro text-marquee">
-                  {t('v6.autoDirectHint')}
-                </p>
-                <textarea
-                  rows={5}
-                  maxLength={1500}
-                  value={activeSagaNode?.directorBrief ?? ''}
-                  onChange={(e) => {
-                    const val = e.target.value
-                    onEdit((draft) => {
-                      if (!draft.saga) return draft
-                      return {
-                        ...draft,
-                        saga: {
-                          ...draft.saga,
-                          eventGraph: {
-                            ...draft.saga.eventGraph,
-                            nodes: draft.saga.eventGraph.nodes.map((n) =>
-                              n.id === activeId ? { ...n, directorBrief: val } : n,
-                            ),
-                          },
-                        },
-                      }
-                    })
-                  }}
-                  placeholder={t('v4.flow.guidePlaceholder')}
-                  className="w-full rounded-md bg-cream/[0.05] p-3 text-small leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
-                />
-              </div>
-            )}
-
-            {/* Frontia-style Next Events Card List with Inline Trigger Editing */}
-            <div className="flex flex-col gap-2 rounded-md border border-cream/[0.08] bg-cream/[0.02] p-3">
-              <div className="flex items-center justify-between">
-                <span className="text-caption font-semibold text-cream/80">
-                  {t('v6.nextEventsHeading')} ({outgoingEdges.length})
-                </span>
-              </div>
-              {outgoingEdges.length === 0 ? (
-                <p className="text-micro text-cream/45">{t('v6.noNextEvents')}</p>
               ) : (
-                <div className="flex flex-col gap-2">
-                  {outgoingEdges.map((edge) => {
-                    const targetNode = flowNodes.find((n) => n.id === edge.to)
-                    return (
-                      <div
-                        key={edge.id}
-                        className="flex flex-col gap-1.5 rounded-sm border border-cream/[0.1] bg-ink p-2.5"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => onSelectNode(edge.to)}
-                            className="cursor-pointer truncate text-caption font-semibold text-marquee hover:underline"
-                          >
-                            → {targetNode?.title ?? edge.to}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteEdge(edge.from, edge.to)}
-                            className="cursor-pointer text-micro text-cream/45 hover:text-onair"
-                          >
-                            {t('v6.disconnectEdge')}
-                          </button>
-                        </div>
-                        {hasSagaGraph && (
-                          <input
-                            value={edge.label ?? ''}
-                            maxLength={140}
-                            onChange={(e) => {
-                              const nextHint = e.target.value
-                              onEdit((draft) => {
-                                if (!draft.saga) return draft
-                                return {
-                                  ...draft,
-                                  saga: {
-                                    ...draft.saga,
-                                    eventGraph: {
-                                      ...draft.saga.eventGraph,
-                                      edges: draft.saga.eventGraph.edges.map((ed) =>
-                                        ed.from === edge.from && ed.to === edge.to
-                                          ? {
-                                              ...ed,
-                                              ...(nextHint.trim()
-                                                ? { conditionHint: nextHint }
-                                                : { conditionHint: undefined }),
-                                            }
-                                          : ed,
-                                      ),
+                <div className="flex flex-col gap-1.5">
+                  <p className="rounded-md bg-marquee/10 px-3 py-2 text-micro text-marquee">
+                    {t('v6.autoDirectHint')}
+                  </p>
+                  <textarea
+                    rows={5}
+                    maxLength={1500}
+                    value={activeSagaNode?.directorBrief ?? ''}
+                    onChange={(e) => {
+                      const val = e.target.value
+                      onEdit((draft) => {
+                        if (!draft.saga) return draft
+                        return {
+                          ...draft,
+                          saga: {
+                            ...draft.saga,
+                            eventGraph: {
+                              ...draft.saga.eventGraph,
+                              nodes: draft.saga.eventGraph.nodes.map((n) =>
+                                n.id === activeId ? { ...n, directorBrief: val } : n,
+                              ),
+                            },
+                          },
+                        }
+                      })
+                    }}
+                    placeholder={t('v4.flow.guidePlaceholder')}
+                    className="w-full rounded-md bg-cream/[0.05] p-3 text-small leading-relaxed text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
+                  />
+                </div>
+              )}
+
+              {/* Frontia-style Next Events Card List with Inline Trigger Editing */}
+              <div className="flex flex-col gap-2 rounded-md border border-cream/[0.08] bg-cream/[0.02] p-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-caption font-semibold text-cream/80">
+                    {t('v6.nextEventsHeading')} ({outgoingEdges.length})
+                  </span>
+                </div>
+                {outgoingEdges.length === 0 ? (
+                  <p className="text-micro text-cream/45">{t('v6.noNextEvents')}</p>
+                ) : (
+                  <div className="flex flex-col gap-2">
+                    {outgoingEdges.map((edge) => {
+                      const targetNode = flowNodes.find((n) => n.id === edge.to)
+                      return (
+                        <div
+                          key={edge.id}
+                          className="flex flex-col gap-1.5 rounded-sm border border-cream/[0.1] bg-ink p-2.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => onSelectNode(edge.to)}
+                              className="cursor-pointer truncate text-caption font-semibold text-marquee hover:underline"
+                            >
+                              → {targetNode?.title ?? edge.to}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteEdge(edge.from, edge.to)}
+                              className="cursor-pointer text-micro text-cream/45 hover:text-onair"
+                            >
+                              {t('v6.disconnectEdge')}
+                            </button>
+                          </div>
+                          {hasSagaGraph && (
+                            <input
+                              value={edge.label ?? ''}
+                              maxLength={140}
+                              onChange={(e) => {
+                                const nextHint = e.target.value
+                                onEdit((draft) => {
+                                  if (!draft.saga) return draft
+                                  return {
+                                    ...draft,
+                                    saga: {
+                                      ...draft.saga,
+                                      eventGraph: {
+                                        ...draft.saga.eventGraph,
+                                        edges: draft.saga.eventGraph.edges.map((ed) =>
+                                          ed.from === edge.from && ed.to === edge.to
+                                            ? {
+                                                ...ed,
+                                                ...(nextHint.trim()
+                                                  ? { conditionHint: nextHint }
+                                                  : { conditionHint: undefined }),
+                                              }
+                                            : ed,
+                                        ),
+                                      },
                                     },
-                                  },
-                                }
-                              })
-                            }}
-                            placeholder={t('v4.flow.triggerExample')}
-                            className="h-8 rounded-sm bg-cream/[0.04] px-2.5 text-micro text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/25 focus:outline-none"
-                          />
-                        )}
-                      </div>
-                    )
-                  })}
+                                  }
+                                })
+                              }}
+                              placeholder={t('v4.flow.triggerExample')}
+                              className="h-8 rounded-sm bg-cream/[0.04] px-2.5 text-micro text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/25 focus:outline-none"
+                            />
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Event World Prompt Override */}
+              {activeSagaNode && (
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center gap-1.5 text-caption font-medium text-cream/80">
+                    <span>{t('v4.flow.eventOverrideLabel')}</span>
+                    <FieldHelpTip text={t('v4.flow.eventOverrideHelp')} />
+                  </div>
+                  <textarea
+                    rows={3}
+                    maxLength={7500}
+                    value={story.eventPromptOverrides?.[activeId] ?? ''}
+                    onChange={(e) => {
+                      const val = e.target.value
+                      onEdit((draft) => {
+                        const next = { ...(draft.eventPromptOverrides ?? {}) }
+                        if (val.trim()) next[activeId] = val
+                        else delete next[activeId]
+                        return { ...draft, eventPromptOverrides: next }
+                      })
+                    }}
+                    placeholder={t('v4.flow.eventOverridePlaceholder')}
+                    className="w-full rounded-md bg-cream/[0.04] p-3 text-caption text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
+                  />
                 </div>
               )}
             </div>
-
-            {/* Event World Prompt Override */}
-            {activeSagaNode && (
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5 text-caption font-medium text-cream/80">
-                  <span>{t('v4.flow.eventOverrideLabel')}</span>
-                  <FieldHelpTip text={t('v4.flow.eventOverrideHelp')} />
-                </div>
-                <textarea
-                  rows={3}
-                  maxLength={7500}
-                  value={story.eventPromptOverrides?.[activeId] ?? ''}
-                  onChange={(e) => {
-                    const val = e.target.value
-                    onEdit((draft) => {
-                      const next = { ...(draft.eventPromptOverrides ?? {}) }
-                      if (val.trim()) next[activeId] = val
-                      else delete next[activeId]
-                      return { ...draft, eventPromptOverrides: next }
-                    })
-                  }}
-                  placeholder={t('v4.flow.eventOverridePlaceholder')}
-                  className="w-full rounded-md bg-cream/[0.04] p-3 text-caption text-cream placeholder:text-cream/35 focus:ring-1 focus:ring-cream/30 focus:outline-none"
-                />
-              </div>
-            )}
-          </div>
+          )}
         </div>
       )}
 

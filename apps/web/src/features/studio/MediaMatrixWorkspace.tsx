@@ -95,17 +95,25 @@ function guessEmotionFromFilename(filename: string): string {
  */
 export function MediaMatrixWorkspace({
   story,
+  initialTab,
   onEdit,
   onAskAi,
 }: {
   story: CreatedStory
+  initialTab?: 'cast' | 'board' | 'backdrop' | 'cg' | 'cover' | undefined
   onEdit: (change: (draft: CreatedStory) => CreatedStory) => void
   onAskAi?: ((prompt: string) => void) | null | undefined
 }) {
   const { t, i18n } = useTranslation('studio')
   const { goTo } = useStudioContext()
   const isTh = i18n.language.startsWith('th')
-  const [subTab, setSubTab] = useState<'cast' | 'board' | 'backdrop' | 'cg' | 'cover'>('cast')
+  const [subTab, setSubTab] = useState<'cast' | 'board' | 'backdrop' | 'cg' | 'cover'>(
+    initialTab ?? 'cast',
+  )
+  const [showAdvancedRenderer, setShowAdvancedRenderer] = useState(false)
+  useEffect(() => {
+    if (initialTab) setSubTab(initialTab)
+  }, [initialTab])
   const [selectedCastId, setSelectedCastId] = useState(story.cast[0]?.id ?? '')
   const [selectedMediaId, setSelectedMediaId] = useState<string | null>(null)
   const [uploadingStatus, setUploadingStatus] = useState<string | null>(null)
@@ -434,49 +442,64 @@ export function MediaMatrixWorkspace({
                 />
               </div>
 
-              {/* 7 Flexible Actor Renderers + Voice Picker (including Soniox Cloned Voices & Audio Preview) */}
-              <div className="grid gap-3 rounded-md border border-cream/[0.08] bg-cream/[0.02] p-3.5 lg:grid-cols-[1.2fr_1fr]">
-                <div className="flex flex-col gap-2">
-                  <span className="text-caption font-medium text-cream/75">
-                    {t('v4.media.rendererLabel')}
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {ACTOR_RENDERER_KINDS.map((kind) => {
-                      const activeKind = activeCast.visual?.kind ?? 'portrait'
-                      const selected = activeKind === kind
-                      return (
-                        <button
-                          key={kind}
-                          type="button"
-                          onClick={() => {
-                            const nextVisual =
-                              kind === 'portrait'
-                                ? undefined
-                                : DEFAULT_ACTOR_VISUALS[kind](story.rigs?.[0]?.id)
-                            onEdit((draft) => ({
-                              ...draft,
-                              cast: draft.cast.map((c) => {
-                                if (c.id !== activeCast.id) return c
-                                const { visual: _drop, ...rest } = c
-                                return nextVisual ? { ...rest, visual: nextVisual } : rest
-                              }),
-                            }))
-                          }}
-                          className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
-                            selected
-                              ? 'bg-marquee text-ink'
-                              : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
-                          }`}
-                        >
-                          {t(`v4.media.renderer_${kind}`)}
-                        </button>
-                      )
-                    })}
+              {/* Voice Picker + Collapsible Advanced Renderer (Calm Frontia default: 2D Portrait + Voice; 7 Renderers opt-in) */}
+              <div className="flex flex-col gap-3 rounded-md border border-cream/[0.08] bg-cream/[0.02] p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <CastVoice />
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowAdvancedRenderer((v) => !v)}
+                    className="cursor-pointer rounded-pill bg-cream/[0.06] px-2.5 py-1 text-micro font-medium text-cream/65 transition-colors hover:bg-cream/[0.12] hover:text-cream"
+                  >
+                    {showAdvancedRenderer ||
+                    (activeCast.visual?.kind && activeCast.visual.kind !== 'portrait')
+                      ? t('v6.hideAdvancedRenderer')
+                      : t('v6.showAdvancedRenderer')}
+                  </button>
                 </div>
-                <div className="border-t border-cream/[0.08] pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-3.5">
-                  <CastVoice />
-                </div>
+                {(showAdvancedRenderer ||
+                  (activeCast.visual?.kind && activeCast.visual.kind !== 'portrait')) && (
+                  <div className="flex flex-col gap-2 border-t border-cream/[0.07] pt-3">
+                    <span className="text-caption font-medium text-cream/75">
+                      {t('v4.media.rendererLabel')}
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {ACTOR_RENDERER_KINDS.map((kind) => {
+                        const activeKind = activeCast.visual?.kind ?? 'portrait'
+                        const selected = activeKind === kind
+                        return (
+                          <button
+                            key={kind}
+                            type="button"
+                            onClick={() => {
+                              const nextVisual =
+                                kind === 'portrait'
+                                  ? undefined
+                                  : DEFAULT_ACTOR_VISUALS[kind](story.rigs?.[0]?.id)
+                              onEdit((draft) => ({
+                                ...draft,
+                                cast: draft.cast.map((c) => {
+                                  if (c.id !== activeCast.id) return c
+                                  const { visual: _drop, ...rest } = c
+                                  return nextVisual ? { ...rest, visual: nextVisual } : rest
+                                }),
+                              }))
+                            }}
+                            className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                              selected
+                                ? 'bg-marquee text-ink'
+                                : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                            }`}
+                          >
+                            {t(`v4.media.renderer_${kind}`)}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* 2D Outfit x 8 Emotions Matrix Table */}

@@ -19,6 +19,7 @@ import {
 } from '../adapters/distributedLimits.ts'
 import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
+import type { AiGatewayLogger } from '../domain/aiGateway.ts'
 import { type CatalogAssetBucket, searchAssetCatalog } from '../domain/assetCatalog.ts'
 import type { WalletStore } from '../domain/billing.ts'
 import { MAX_IMAGE_UPLOAD_BYTES, processUploadedImage } from '../domain/imageProcessor.ts'
@@ -40,13 +41,14 @@ export interface BuildJobRouteDeps {
   getAuthUserId?: ((req: Request) => Promise<string | null>) | undefined
   rateLimiter?: RateLimiterStore | undefined
   fetchFn?: typeof fetch
+  logger?: AiGatewayLogger | undefined
 }
 
 export function registerBuildJobRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
   deps: BuildJobRouteDeps,
 ): void {
-  const { env, pool, files, walletStore, workshop, getAuthUserId, fetchFn = fetch } = deps
+  const { env, pool, files, walletStore, workshop, getAuthUserId, fetchFn = fetch, logger } = deps
   const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   // 1. Free Curated Asset Catalog Browser (535+ tagged built-in backdrops, characters, BGM, SFX, 3D stages)
@@ -352,6 +354,7 @@ export function registerBuildJobRoutes<E extends { Variables: { requestId: strin
                 walletStore,
                 workshop,
                 fetchFn,
+                logger,
                 onProgress: (snap) => emit('progress', snap),
               })
             } else {

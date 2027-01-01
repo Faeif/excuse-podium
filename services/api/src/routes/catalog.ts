@@ -58,9 +58,17 @@ async function queryTurnCounts(pool: Pool, slugs: readonly string[]): Promise<Ma
   try {
     const res = await Promise.race([
       pool.query<{ slug: string; turns: number }>(
-        `SELECT slug, COALESCE(SUM(GREATEST(turns, 1)), 0)::int AS turns
-         FROM story_plays
-         WHERE slug = ANY($1::text[])
+        `SELECT slug, SUM(turns)::int AS turns FROM (
+           SELECT slug, COALESCE(SUM(GREATEST(turns, 1)), 0)::int AS turns
+           FROM story_plays
+           WHERE slug = ANY($1::text[])
+           GROUP BY slug
+           UNION ALL
+           SELECT story_id AS slug, COALESCE(SUM(GREATEST(frame_count, 1)), 0)::int AS turns
+           FROM story_saga_sessions
+           WHERE story_id = ANY($1::text[])
+           GROUP BY story_id
+         ) combined
          GROUP BY slug`,
         [slugs],
       ),
@@ -81,8 +89,11 @@ export function registerCatalogRoutes<E extends { Variables: { requestId: string
   deps: CatalogRouteDeps = {},
 ): void {
   const allCatalogSlugs = [
-    ...listCatalogSummaries({}).map((item) => item.id),
-    ...listUnchainedCatalogSummaries({}).map((item) => item.id),
+    ...new Set([
+      ...listCatalogSummaries({}).map((item) => item.id),
+      ...listUnchainedCatalogSummaries({}).map((item) => item.id),
+      ...listCatalogSagaSummaries().map((item) => item.id),
+    ]),
   ]
   let cachedTurns = new Map<string, number>()
   let cacheExpiresAt = 0

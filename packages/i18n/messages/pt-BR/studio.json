@@ -2508,6 +2508,144 @@
     "axis_open": "Open",
     "axis_guarded": "Guarded",
     "axis_devoted": "Devoted",
-    "axis_flirty": "Flirty"
+    "axis_flirty": "Flirty",
+    "previewAiTyping": "{{name}} is replying...",
+    "previewAiError": "Could not reach live preview AI. Please try again.",
+    "previewRateLimit": "Hourly free AI preview quota reached (30/hr). Try again later.",
+    "studioBadgeSoul": "Soul Studio",
+    "studioBadgeEpisode": "Episode Studio",
+    "collapseSidebar": "Collapse sidebar to icons",
+    "expandSidebar": "Expand sidebar",
+    "soulNavProfile": "Profile & Portrait",
+    "soulNavOpenings": "Opening Scenes (1–3)",
+    "soulNavMissions": "Bond & Missions",
+    "soulNavLorebook": "RPG Lorebook",
+    "soulNavPublish": "AI & Publish Soul",
+    "soulProfileDesc": "Set portrait, voice, identity, and OOC directives for 1:1 Soul chat.",
+    "soulGenPortrait": "Generate Portrait",
+    "soulNameLabel": "Character Name",
+    "soulNamePlaceholder": "e.g., Kirin, Elena, Ren",
+    "soulStatusLabel": "Short Status Message",
+    "soulStatusPlaceholder": "e.g., Waiting for your reply...",
+    "soulShortAboutLabel": "Card Teaser Bio",
+    "soulShortAboutPlaceholder": "1–2 crisp sentences introducing who they are and their bond with the player.",
+    "soulPublishHeading": "Publish Soul to AI Chat Hub",
+    "soulPublishSubtitle": "Once published, your character goes live on /souls and opens straight into 1:1 chat.",
+    "soulPublishCta": "Publish Soul & Start Chatting",
+    "soulPublishIncomplete": "Please add a character name, identity description, and opening greeting first.",
+    "settingsLookTitle": "Episode Format, Dialogue Skin & Active Meters",
+    "settingsBoxStyle": "Dialogue Box Style",
+    "meterStart": "Start",
+    "meterGoal": "Goal",
+    "epFormat": {
+      "anime-vn": {
+        "title": "Drama & Romance",
+        "desc": "Visual novel portraits & bond meters"
+      },
+      "webtoon": {
+        "title": "Webtoon & Novel",
+        "desc": "Comic bubbles & serialized reading"
+      },
+      "mystery-escape": {
+        "title": "Mystery & Investigation",
+        "desc": "Evidence, hidden clues & courtroom"
+      },
+      "rpg-battle": {
+        "title": "RPG & Fantasy",
+        "desc": "HP/Rank bars, items & minigames"
+      },
+      "viral-shorts": {
+        "title": "2.5D Shorts & 3D World",
+        "desc": "Stickman / Pixel / Blocky 3D stages"
+      },
+      "party-social": {
+        "title": "Party & Social Play",
+        "desc": "Multiplayer excuses, votes & twists"
+      },
+      "learning-lab": {
+        "title": "Interactive Lab",
+        "desc": "Answer checks, sliders & rubrics"
+      }
+    },
+    "boxStyle": {
+      "showtime": "Showtime (Default)",
+      "vn-classic": "Visual Novel (Gold Frame)",
+      "comic-bubble": "Comic / Webtoon",
+      "retro-rpg": "Retro Pixel RPG",
+      "chat-phone": "Phone Chat",
+      "terminal": "Terminal / Sci-Fi",
+      "cinema-sub": "Cinema Subtitle",
+      "courtroom": "Courtroom / Detective",
+      "viral-shorts": "Viral 2.5D Captions"
+    },
+    "hudStyle": {
+      "podium": "Podium (Default)",
+      "rpg-bars": "RPG Bars",
+      "hearts": "Bond Hearts",
+      "gauge": "Trust Gauge",
+      "minimal": "Minimal",
+      "hidden": "Hidden"
+    },
+    "createSoulToneLabel": "Character Tone",
+    "createSoulPromptPlaceholder": "Describe their name, personality, voice, relationship to {{user}}, and opening scene...",
+    "hideAdvancedRenderer": "Hide Advanced Renderers",
+    "showAdvancedRenderer": "Advanced Renderers (3D / Pixel / Stickman)",
+    "paneGraphFull": "Full Graph",
+    "paneSplit": "Split",
+    "paneEditorFull": "Full Editor",
+    "resizeGraphSplit": "Drag to resize Graph & Editor (double-click to reset)",
+    "chatAttachRefImage": "Attach Ref Image (Visual DNA)",
+    "chatAttachPlotFile": "Import Plot File (.txt/.md)",
+    "i18nHeading": "Multi-Language Localization (9 Languages)",
+    "i18nSubtitle": "Publish in your base language for 0 coins, or localize with AI (15 coins/lang or 60 coins for all 8) and inspect/edit any language for free.",
+    "i18nAllBundleBtn": "Translate All Languages",
+    "i18nTranslating": "Translating...",
+    "i18nSourceBadge": "Original",
+    "i18nSelectForAi": "Select for AI translation",
+    "i18nInspect": "Inspect / Edit ($0)",
+    "i18nEditManual": "Write ($0)",
+    "i18nSelectedCount": "{{count}} language(s) selected",
+    "i18nTranslateSelected": "Translate Selected ({{coins}} coins)",
+    "i18nInspectTitle": "Inspect & Edit {{locale}} Translation (Free)",
+    "i18nSynopsisPlaceholder": "Synopsis in this language...",
+    "i18nOpeningPlaceholder": "Opening line or first greeting in this language...",
+    "i18nSaveManualBtn": "Save Translation (0 coins)",
+    "i18nSaveFirst": "Please sign in and save your draft first.",
+    "i18nTranslateError": "Translation failed. Please try again.",
+    "i18nTranslateDone": "Translated {{count}} language(s) ({{coins}} coins). Click any pill to inspect.",
+    "i18nManualSaved": "Saved {{locale}} translation.",
+    "soulsCreateBtn": "Create Soul",
+    "soulsPrivateChats": "Private Chats",
+    "soulsOpenAllChats": "Open Inbox",
+    "soulsSearchChats": "Search chats...",
+    "soulsNoChatsYet": "No chats yet — pick any character on the right to start talking.",
+    "soulsSignInToSeeChats": "Sign in to see your character chat history.",
+    "soulsSearchPlaceholder": "Search characters, tropes, or tags...",
+    "soulsSwipeBtn": "Swipe Souls",
+    "soulsSortNewest": "Newest",
+    "soulsSortTrending": "Trending",
+    "soulsSortPopular": "Popular",
+    "soulsFilterFlag": "Flag",
+    "soulsFilterRole": "Role & Genre",
+    "soulsEmpty": "No characters match these filters yet.",
+    "soulsFlag": {
+      "all": "All",
+      "red": "Red Flag",
+      "green": "Green Flag",
+      "yellow": "Yellow Flag",
+      "white": "White Flag"
+    },
+    "soulsRole": {
+      "all": "All",
+      "romance": "Romance",
+      "fantasy": "Fantasy",
+      "mystery": "Mystery",
+      "horror": "Horror",
+      "campus": "Campus",
+      "tsundere": "Tsundere",
+      "protective": "Protective",
+      "villain": "Villain",
+      "idol": "Idol"
+    }
   }
 }

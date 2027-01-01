@@ -10,7 +10,8 @@
     "joinRoom": "เข้าห้อง",
     "hostProfileAlt": "โปรไฟล์โฮสต์",
     "primaryLabel": "แถบนำทางหลัก",
-    "chat": "แชตตัวละคร"
+    "chat": "แชตตัวละคร",
+    "souls": "คุยกับ AI"
   },
   "joinModal": {
     "title": "เข้าห้องเล่นกับเพื่อน",

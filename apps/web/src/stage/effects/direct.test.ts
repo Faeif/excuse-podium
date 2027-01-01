@@ -140,3 +140,29 @@ test.each(shelves)('%s: varied openings, never two strong lines in a row', (_, i
   }
   expect(wrong).toEqual([])
 })
+
+test('handles throne, cozy, and every backdrop theme without throwing on opening narration', () => {
+  const probeBackdrops = [
+    'backdrop.astra-arena-day',
+    'backdrop.astra-grand-hall',
+    'backdrop.board-game-cafe',
+    'backdrop.rainy-cafe',
+    'backdrop.classroom-r301',
+    'backdrop.unknown-custom-bg',
+  ] as const
+  for (const backdrop of probeBackdrops) {
+    const out = direct([
+      {
+        say: 'บรรยากาศรอบตัวเงียบลงชั่วขณะ เมื่อประตูบานใหญ่ค่อยๆ เปิดออก',
+        place: { name: 'Opening', backdrop: backdrop as SoloBeat['place']['backdrop'] },
+      },
+      {
+        who: 'lead-a',
+        say: 'พร้อมเริ่มต้นเรื่องราวของเราหรือยัง?',
+        place: { name: 'Opening', backdrop: backdrop as SoloBeat['place']['backdrop'] },
+      },
+    ])
+    expect(out).toHaveLength(2)
+    expect(out[0]?.shots?.length).toBeGreaterThan(0)
+  }
+})

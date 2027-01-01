@@ -37,6 +37,7 @@ import { InMemoryLiveMeterLeaseStore, type LiveMeterLeaseStore } from './domain/
 import { clearClips } from './domain/ownClips.ts'
 import { clearPictures } from './domain/ownPictures.ts'
 import { planOf } from './domain/plan.ts'
+import type { DistributedIdempotencyStore } from './domain/redisGuard.ts'
 import { withVoices } from './domain/roomStory.ts'
 import { DEFAULT_MAX_BODY_BYTES, matchRoutePolicy } from './domain/routePolicy.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
@@ -128,6 +129,7 @@ export type AppDeps = {
   pushStore?: PushSubscriptionStore
   pushGuards?: PushGuardStore
   pushDispatcher?: WebPushDispatcher
+  inboxIdempotencyStore?: DistributedIdempotencyStore
 }
 
 type AppVariables = {
@@ -447,6 +449,9 @@ export function createApp(deps: AppDeps) {
     createEnabled: deps.env.flags.createMode === 'on',
     rateLimiter,
     publicReadBulkhead,
+    openRouterApiKey: deps.env.OPENROUTER_API_KEY,
+    fetchFn: deps.fetchFn,
+    walletStore: deps.billing?.walletStore,
     whyNot: (story, requestId) =>
       whyNotForPlayers(story, {
         env: deps.env,
@@ -544,6 +549,7 @@ export function createApp(deps: AppDeps) {
     push: pushDispatcher,
     walletStore: deps.billing?.walletStore,
     userQuotas: deps.userQuotas,
+    idempotencyStore: deps.inboxIdempotencyStore,
   })
   if (includeRealtime) {
     registerSoloWatchRoutes(app, {
@@ -577,6 +583,7 @@ export function createApp(deps: AppDeps) {
       getAuthUserId: getUserId,
       rateLimiter,
       fetchFn: deps.fetchFn,
+      logger: deps.logger,
     })
     if (deps.connector && deps.pool && getUserId && deps.billing?.walletStore) {
       registerConnectorRoutes(app, {

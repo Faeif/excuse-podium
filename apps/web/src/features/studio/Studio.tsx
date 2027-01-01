@@ -7,14 +7,21 @@ import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState }
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
 import {
+  IconBookOpen,
+  IconFilm,
+  IconHeart,
+  IconImage,
   IconMapBranch,
+  IconMessageCircle,
   IconPalette,
   IconPanelLeft,
   IconPanelRight,
   IconRedo,
   IconSliders,
+  IconSparkles,
   IconStage,
   IconUndo,
+  IconUsers,
 } from '../../ui/StudioIcons.tsx'
 import { Dot } from '../connections/AppStatus.tsx'
 import { useConnections } from '../connections/connectionsApi.ts'
@@ -27,8 +34,9 @@ import { BuildProgressTheater } from './BuildProgressTheater.tsx'
 import { LivePlayPreview } from './LivePlayPreview.tsx'
 import { MediaMatrixWorkspace } from './MediaMatrixWorkspace.tsx'
 import { PublishDialog } from './PublishDialog.tsx'
-import { SettingsPublishWorkspace } from './SettingsPublishWorkspace.tsx'
+import { type SettingsFocusSection, SettingsPublishWorkspace } from './SettingsPublishWorkspace.tsx'
 import { ShortcutsDialog } from './ShortcutsDialog.tsx'
+import { type SoulStudioSection, SoulStudioWorkspace } from './SoulStudioWorkspace.tsx'
 import { StageDirectorWorkspace } from './StageDirectorWorkspace.tsx'
 import { type FlowSubTab, StoryFlowWorkspace } from './StoryFlowWorkspace.tsx'
 import { StudioChat, useStudioChat } from './StudioChat.tsx'
@@ -64,6 +72,20 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     wantsPublishTab ? 'settings' : 'flow',
   )
   const [flowSubTab, setFlowSubTab] = useState<FlowSubTab>('graph')
+  const [mediaSubTab, setMediaSubTab] = useState<'cast' | 'backdrop'>('cast')
+  const [settingsSection, setSettingsSection] = useState<SettingsFocusSection>(
+    wantsPublishTab ? 'publish' : 'look',
+  )
+  const [soulSection, setSoulSection] = useState<SoulStudioSection>(
+    wantsPublishTab ? 'publish' : 'profile',
+  )
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('ep:studio:sidebarCollapsed') === '1'
+    } catch {
+      return false
+    }
+  })
   const [advancedOpen, setAdvancedOpen] = useState(true)
   const [focusBeatIndex, setFocusBeatIndex] = useState<number | undefined>(undefined)
   const [showAiRail, setShowAiRail] = useState(Boolean(idea) || query.get('mode') === 'plan')
@@ -289,11 +311,22 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
 
   const apps = typeof connections === 'object' ? connections.apps : null
   const time = savedAt?.toLocaleTimeString(i18n.language, { timeStyle: 'short' })
+  const isSoulProject = Boolean(story.presentation?.isSoulOnly || story.format === 'chat-rp')
+
+  const toggleSidebarCollapsed = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev
+      try {
+        window.localStorage.setItem('ep:studio:sidebarCollapsed', next ? '1' : '0')
+      } catch {}
+      return next
+    })
+  }
 
   return (
     <StudioContext value={context}>
       <div className="flex h-dvh flex-col overflow-hidden bg-ink font-sans text-cream">
-        {/* Clean 52px Unified Studio Top Bar (4 Unified Obsidian Tabs, Zero Split-Brain) */}
+        {/* Clean 52px Frontia Top Bar (Zero Duplicate Navigation Tabs — Left Sidebar is Single Navigation Source) */}
         <header className="flex h-13 shrink-0 items-center justify-between gap-2 border-b border-cream/[0.08] bg-ink px-3">
           <div className="flex min-w-0 items-center gap-2">
             <Link
@@ -308,8 +341,11 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
               value={story.title}
               onChange={(e) => edit((d) => ({ ...d, title: e.target.value.slice(0, 80) }))}
               placeholder={t('empty.title')}
-              className="w-36 truncate rounded-sm bg-transparent px-1.5 py-1 text-small font-semibold text-cream hover:bg-cream/[0.05] focus:bg-cream/[0.08] focus:outline-none sm:w-52"
+              className="w-40 truncate rounded-sm bg-transparent px-1.5 py-1 text-small font-semibold text-cream hover:bg-cream/[0.05] focus:bg-cream/[0.08] focus:outline-none sm:w-64"
             />
+            <span className="hidden rounded-pill bg-cream/[0.06] px-2 py-0.5 text-micro font-medium text-cream/70 sm:inline-flex">
+              {isSoulProject ? t('v6.studioBadgeSoul') : t('v6.studioBadgeEpisode')}
+            </span>
             <span className="hidden items-center gap-1.5 rounded-pill bg-cream/[0.04] px-2.5 py-1 text-micro text-cream/55 md:inline-flex">
               <span
                 className={`size-1.5 rounded-pill ${
@@ -319,33 +355,6 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
               {status === 'saved' && time ? t('save.savedAt', { time }) : t(`save.${status}`)}
             </span>
           </div>
-
-          {/* Center: 4 Zero-Overlap Unified Obsidian Workspace Tabs */}
-          <nav className="hidden items-center rounded-md bg-cream/[0.05] p-0.5 lg:flex">
-            {(
-              [
-                ['flow', IconMapBranch, t('v4.tabs.flow')],
-                ['stage', IconStage, t('v4.tabs.stage')],
-                ['media', IconPalette, t('v4.tabs.media')],
-                ['settings', IconSliders, t('v4.tabs.settings')],
-              ] as const
-            ).map(([id, Icon, label]) => {
-              const active = primaryTab === id
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setPrimaryTab(id)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3 py-1 text-caption font-medium transition-colors ${
-                    active ? 'bg-cream/[0.14] text-cream' : 'text-cream/60 hover:text-cream'
-                  }`}
-                >
-                  <Icon size={14} />
-                  {label}
-                </button>
-              )
-            })}
-          </nav>
 
           {/* Right Controls: Undo/Redo, AI Rail, Preview Pane, MCP dot, Publish */}
           <div className="flex shrink-0 items-center gap-1.5">
@@ -411,13 +420,22 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
 
             <button
               type="button"
-              onClick={() => setPrimaryTab('settings')}
+              onClick={() => {
+                if (isSoulProject) {
+                  setSoulSection('publish')
+                } else {
+                  setPrimaryTab('settings')
+                  setSettingsSection('publish')
+                }
+              }}
               className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-3.5 text-caption font-semibold text-ink transition-opacity hover:opacity-95"
             >
               <span>{t('bar.publish')}</span>
-              <span className="rounded-pill bg-ink/15 px-1.5 py-0.5 font-mono text-micro tabular-nums">
-                {readiness.score}
-              </span>
+              {!isSoulProject && (
+                <span className="rounded-pill bg-ink/15 px-1.5 py-0.5 font-mono text-micro tabular-nums">
+                  {readiness.score}
+                </span>
+              )}
             </button>
           </div>
         </header>
@@ -452,140 +470,245 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
         ) : (
           /* Unified v6 Split Workspace: Frontia 3-Group Sidebar | Resizable AI Rail | Active Workspace | Resizable 1:1 Live Preview */
           <main className="flex min-h-0 flex-1 flex-col lg:flex-row">
-            {/* Calm Frontia 3-Group Left Navigation Sidebar */}
-            <aside className="hidden w-48 shrink-0 flex-col gap-4 overflow-y-auto border-r border-cream/[0.08] bg-ink px-2.5 py-3 [scrollbar-width:thin] xl:flex">
-              {/* Group 1: พื้นฐาน (Basics) */}
-              <div className="flex flex-col gap-0.5">
-                <p className="px-2 pb-1 text-micro font-semibold tracking-wide text-cream/40">
-                  {t('v6.groupBasics')}
-                </p>
-                {(
-                  [
-                    [
-                      'world',
-                      t('v6.navWorld'),
-                      () => {
-                        setPrimaryTab('flow')
-                        setFlowSubTab('world')
-                      },
-                    ],
-                    ['cast', t('v6.navCast'), () => setPrimaryTab('media')],
-                    ['media', t('v6.navMedia'), () => setPrimaryTab('media')],
-                    [
-                      'prologue',
-                      t('v6.navPrologue'),
-                      () => {
-                        setPrimaryTab('flow')
-                        setFlowSubTab('prologue')
-                      },
-                    ],
-                  ] as const
-                ).map(([id, label, onClick]) => {
-                  const active =
-                    (id === 'world' && primaryTab === 'flow' && flowSubTab === 'world') ||
-                    (id === 'prologue' && primaryTab === 'flow' && flowSubTab === 'prologue') ||
-                    (id === 'cast' && primaryTab === 'media')
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={onClick}
-                      className={`cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
-                        active
-                          ? 'bg-cream/[0.12] text-cream'
-                          : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Group 2: ตั้งค่าตอน (Episode Settings) */}
-              <div className="flex flex-col gap-0.5 border-t border-cream/[0.07] pt-3">
-                <p className="px-2 pb-1 text-micro font-semibold tracking-wide text-cream/40">
-                  {t('v6.groupEpisode')}
-                </p>
-                {(
-                  [
-                    ['presentation', t('v6.navPresentation')],
-                    ['ai', t('v6.navAiSettings')],
-                    ['publish', t('v6.navPublish')],
-                  ] as const
-                ).map(([id, label]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setPrimaryTab('settings')}
-                    className={`cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
-                      primaryTab === 'settings' && id === 'presentation'
-                        ? 'bg-cream/[0.12] text-cream'
-                        : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Group 3: ฟีเจอร์ขั้นสูง (Advanced — Collapsible) */}
-              <div className="flex flex-col gap-0.5 border-t border-cream/[0.07] pt-3">
+            {/* Collapsible Frontia Left Navigation Sidebar (52px Icon Rail <-> 196px Full, 100% Working Items w/ Icons!) */}
+            <aside
+              className={`hidden shrink-0 flex-col gap-3 overflow-y-auto border-r border-cream/[0.08] bg-ink py-3 transition-[width] duration-150 [scrollbar-width:thin] lg:flex ${
+                sidebarCollapsed ? 'w-13 items-center px-1.5' : 'w-49 px-2.5'
+              }`}
+            >
+              {/* Collapse/Expand Rail Toggle */}
+              <div
+                className={`flex w-full items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between px-1.5'}`}
+              >
+                {!sidebarCollapsed && (
+                  <span className="text-micro font-semibold tracking-wide text-cream/40">
+                    {isSoulProject ? t('v6.studioBadgeSoul') : t('v6.studioBadgeEpisode')}
+                  </span>
+                )}
                 <button
                   type="button"
-                  onClick={() => setAdvancedOpen((v) => !v)}
-                  className="flex cursor-pointer items-center justify-between px-2 pb-1 text-micro font-semibold tracking-wide text-cream/45 hover:text-cream/75"
+                  onClick={toggleSidebarCollapsed}
+                  title={sidebarCollapsed ? t('v6.expandSidebar') : t('v6.collapseSidebar')}
+                  aria-label={sidebarCollapsed ? t('v6.expandSidebar') : t('v6.collapseSidebar')}
+                  className="flex size-7 cursor-pointer items-center justify-center rounded-sm text-cream/55 hover:bg-cream/[0.07] hover:text-cream"
                 >
-                  <span>{t('v6.groupAdvanced')}</span>
-                  <span>{advancedOpen ? '▾' : '▸'}</span>
+                  <IconPanelLeft size={14} />
                 </button>
-                {advancedOpen && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPrimaryTab('flow')
-                        setFlowSubTab('graph')
-                      }}
-                      className={`cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
-                        primaryTab === 'flow' && flowSubTab === 'graph'
-                          ? 'bg-marquee/15 text-marquee'
-                          : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
-                      }`}
-                    >
-                      {t('v6.navStoryDesign')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPrimaryTab('stage')}
-                      className={`cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
-                        primaryTab === 'stage'
-                          ? 'bg-marquee/15 text-marquee'
-                          : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
-                      }`}
-                    >
-                      {t('v6.navStagePro')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPrimaryTab('settings')}
-                      className="cursor-pointer rounded-sm px-2.5 py-1.5 text-left text-caption font-medium text-cream/65 transition-colors hover:bg-cream/[0.05] hover:text-cream"
-                    >
-                      {t('v6.navSoulSettings')}
-                    </button>
-                  </>
-                )}
               </div>
 
+              {isSoulProject ? (
+                /* Calm Frontia × Khui AI 5-Item Soul Sidebar (Zero Episode Clutter) */
+                <div className="flex w-full flex-col gap-1">
+                  {(
+                    [
+                      ['profile', IconUsers, t('v6.soulNavProfile')],
+                      ['openings', IconMessageCircle, t('v6.soulNavOpenings')],
+                      ['missions', IconHeart, t('v6.soulNavMissions')],
+                      ['lorebook', IconBookOpen, t('v6.soulNavLorebook')],
+                      ['publish', IconSparkles, t('v6.soulNavPublish')],
+                    ] as const
+                  ).map(([id, Icon, label]) => {
+                    const active = soulSection === id
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        title={label}
+                        onClick={() => setSoulSection(id)}
+                        className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-2 text-left text-caption font-medium transition-colors ${
+                          sidebarCollapsed ? 'justify-center px-0' : ''
+                        } ${
+                          active
+                            ? 'bg-marquee/15 text-marquee'
+                            : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                        }`}
+                      >
+                        <Icon size={15} className="shrink-0" />
+                        {!sidebarCollapsed && <span className="truncate">{label}</span>}
+                      </button>
+                    )
+                  })}
+                </div>
+              ) : (
+                /* Frontia Episode Studio 3-Group Sidebar (100% Wired to Real Sub-Tabs & Sections!) */
+                <>
+                  {/* Group 1: พื้นฐาน (Basics) */}
+                  <div className="flex w-full flex-col gap-0.5">
+                    {!sidebarCollapsed && (
+                      <p className="px-2 pb-1 text-micro font-semibold tracking-wide text-cream/40">
+                        {t('v6.groupBasics')}
+                      </p>
+                    )}
+                    {(
+                      [
+                        [
+                          'world',
+                          IconBookOpen,
+                          t('v6.navWorld'),
+                          primaryTab === 'flow' && flowSubTab === 'world',
+                          () => {
+                            setPrimaryTab('flow')
+                            setFlowSubTab('world')
+                          },
+                        ],
+                        [
+                          'cast',
+                          IconUsers,
+                          t('v6.navCast'),
+                          primaryTab === 'media' && mediaSubTab === 'cast',
+                          () => {
+                            setPrimaryTab('media')
+                            setMediaSubTab('cast')
+                          },
+                        ],
+                        [
+                          'media',
+                          IconImage,
+                          t('v6.navMedia'),
+                          primaryTab === 'media' && mediaSubTab === 'backdrop',
+                          () => {
+                            setPrimaryTab('media')
+                            setMediaSubTab('backdrop')
+                          },
+                        ],
+                        [
+                          'prologue',
+                          IconFilm,
+                          t('v6.navPrologue'),
+                          primaryTab === 'flow' && flowSubTab === 'prologue',
+                          () => {
+                            setPrimaryTab('flow')
+                            setFlowSubTab('prologue')
+                          },
+                        ],
+                      ] as const
+                    ).map(([id, Icon, label, active, onClick]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        title={label}
+                        onClick={onClick}
+                        className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
+                          sidebarCollapsed ? 'justify-center px-0 py-2' : ''
+                        } ${
+                          active
+                            ? 'bg-cream/[0.12] text-cream'
+                            : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                        }`}
+                      >
+                        <Icon size={15} className="shrink-0" />
+                        {!sidebarCollapsed && <span className="truncate">{label}</span>}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Group 2: ตั้งค่าตอน (Episode Settings — Real Runtime Controls!) */}
+                  <div className="flex w-full flex-col gap-0.5 border-t border-cream/[0.07] pt-3">
+                    {!sidebarCollapsed && (
+                      <p className="px-2 pb-1 text-micro font-semibold tracking-wide text-cream/40">
+                        {t('v6.groupEpisode')}
+                      </p>
+                    )}
+                    {(
+                      [
+                        ['look', IconPalette, t('v6.navPresentation')],
+                        ['ai', IconSliders, t('v6.navAiSettings')],
+                        ['publish', IconSparkles, t('v6.navPublish')],
+                      ] as const
+                    ).map(([sec, Icon, label]) => {
+                      const active = primaryTab === 'settings' && settingsSection === sec
+                      return (
+                        <button
+                          key={sec}
+                          type="button"
+                          title={label}
+                          onClick={() => {
+                            setPrimaryTab('settings')
+                            setSettingsSection(sec)
+                          }}
+                          className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
+                            sidebarCollapsed ? 'justify-center px-0 py-2' : ''
+                          } ${
+                            active
+                              ? 'bg-cream/[0.12] text-cream'
+                              : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                          }`}
+                        >
+                          <Icon size={15} className="shrink-0" />
+                          {!sidebarCollapsed && <span className="truncate">{label}</span>}
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  {/* Group 3: ฟีเจอร์ขั้นสูง (Advanced — Collapsible) */}
+                  <div className="flex w-full flex-col gap-0.5 border-t border-cream/[0.07] pt-3">
+                    {!sidebarCollapsed && (
+                      <button
+                        type="button"
+                        onClick={() => setAdvancedOpen((v) => !v)}
+                        className="flex cursor-pointer items-center justify-between px-2 pb-1 text-micro font-semibold tracking-wide text-cream/45 hover:text-cream/75"
+                      >
+                        <span>{t('v6.groupAdvanced')}</span>
+                        <span>{advancedOpen ? '▾' : '▸'}</span>
+                      </button>
+                    )}
+                    {(sidebarCollapsed || advancedOpen) && (
+                      <>
+                        <button
+                          type="button"
+                          title={t('v6.navStoryDesign')}
+                          onClick={() => {
+                            setPrimaryTab('flow')
+                            setFlowSubTab('graph')
+                          }}
+                          className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
+                            sidebarCollapsed ? 'justify-center px-0 py-2' : ''
+                          } ${
+                            primaryTab === 'flow' && flowSubTab === 'graph'
+                              ? 'bg-marquee/15 text-marquee'
+                              : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                          }`}
+                        >
+                          <IconMapBranch size={15} className="shrink-0" />
+                          {!sidebarCollapsed && (
+                            <span className="truncate">{t('v6.navStoryDesign')}</span>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          title={t('v6.navStagePro')}
+                          onClick={() => setPrimaryTab('stage')}
+                          className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
+                            sidebarCollapsed ? 'justify-center px-0 py-2' : ''
+                          } ${
+                            primaryTab === 'stage'
+                              ? 'bg-marquee/15 text-marquee'
+                              : 'text-cream/65 hover:bg-cream/[0.05] hover:text-cream'
+                          }`}
+                        >
+                          <IconStage size={15} className="shrink-0" />
+                          {!sidebarCollapsed && (
+                            <span className="truncate">{t('v6.navStagePro')}</span>
+                          )}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </>
+              )}
+
               {/* Bottom Director Guide Link */}
-              <div className="mt-auto border-t border-cream/[0.07] pt-3">
-                <Link
-                  href="/docs"
-                  className="block rounded-sm px-2.5 py-1.5 text-micro font-medium text-cream/55 transition-colors hover:bg-cream/[0.05] hover:text-marquee"
-                >
-                  {t('bar.guide', { defaultValue: 'Director Guide ↗' })}
-                </Link>
-              </div>
+              {!sidebarCollapsed && (
+                <div className="mt-auto w-full border-t border-cream/[0.07] pt-3">
+                  <Link
+                    href="/docs"
+                    className="block rounded-sm px-2.5 py-1.5 text-micro font-medium text-cream/55 transition-colors hover:bg-cream/[0.05] hover:text-marquee"
+                  >
+                    {t('bar.guide', { defaultValue: 'Director Guide ↗' })}
+                  </Link>
+                </div>
+              )}
             </aside>
 
             {/* Collapsible & Resizable Left AI Co-Director Rail */}
@@ -631,49 +754,65 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
               </>
             )}
 
-            {/* Center Workspace (4 Zero-Overlap Unified Obsidian Tabs — Inactive Tabs Unmounted for Low RAM) */}
+            {/* Center Workspace: Strictly Separated Soul Studio vs Episode Studio (Inactive Tabs Unmounted for Low RAM) */}
             <section
               className={`min-h-0 min-w-0 flex-1 ${
                 mobilePane === 'ai' || mobilePane === 'preview' ? 'hidden lg:block' : 'block'
               }`}
             >
-              {primaryTab === 'flow' && (
-                <StoryFlowWorkspace
-                  story={story}
-                  selectedNodeId={selectedNodeId}
-                  initialSubTab={flowSubTab}
-                  onSelectNode={(id) => {
-                    setSelectedNodeId(id)
-                    setFocusBeatIndex(0)
-                  }}
-                  onCursorFrameChange={setFocusBeatIndex}
-                  onEdit={isWorking ? () => {} : edit}
-                  onExpandArc={signedIn ? (fromId) => void handleExpandArc(fromId) : undefined}
-                  onAskAi={askAi}
-                />
-              )}
-              {primaryTab === 'stage' && (
-                <StageDirectorWorkspace
-                  selectedSceneId={selectedNodeId}
-                  onSelectScene={setSelectedNodeId}
-                />
-              )}
-              {primaryTab === 'media' && (
-                <MediaMatrixWorkspace
-                  story={story}
-                  onEdit={isWorking ? () => {} : edit}
-                  onAskAi={askAi}
-                />
-              )}
-              {primaryTab === 'settings' && (
-                <SettingsPublishWorkspace
+              {isSoulProject ? (
+                <SoulStudioWorkspace
                   story={story}
                   saved={studio.saved}
                   signedIn={signedIn}
+                  section={soulSection}
                   persist={persist}
                   onEdit={isWorking ? () => {} : edit}
                   onPublished={studio.setSaved}
                 />
+              ) : (
+                <>
+                  {primaryTab === 'flow' && (
+                    <StoryFlowWorkspace
+                      story={story}
+                      selectedNodeId={selectedNodeId}
+                      initialSubTab={flowSubTab}
+                      onSelectNode={(id) => {
+                        setSelectedNodeId(id)
+                        setFocusBeatIndex(0)
+                      }}
+                      onCursorFrameChange={setFocusBeatIndex}
+                      onEdit={isWorking ? () => {} : edit}
+                      onExpandArc={signedIn ? (fromId) => void handleExpandArc(fromId) : undefined}
+                      onAskAi={askAi}
+                    />
+                  )}
+                  {primaryTab === 'stage' && (
+                    <StageDirectorWorkspace
+                      selectedSceneId={selectedNodeId}
+                      onSelectScene={setSelectedNodeId}
+                    />
+                  )}
+                  {primaryTab === 'media' && (
+                    <MediaMatrixWorkspace
+                      story={story}
+                      initialTab={mediaSubTab}
+                      onEdit={isWorking ? () => {} : edit}
+                      onAskAi={askAi}
+                    />
+                  )}
+                  {primaryTab === 'settings' && (
+                    <SettingsPublishWorkspace
+                      story={story}
+                      saved={studio.saved}
+                      signedIn={signedIn}
+                      focusSection={settingsSection}
+                      persist={persist}
+                      onEdit={isWorking ? () => {} : edit}
+                      onPublished={studio.setSaved}
+                    />
+                  )}
+                </>
               )}
             </section>
 

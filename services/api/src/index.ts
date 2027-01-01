@@ -29,6 +29,11 @@ import { SoloWatchHub } from './adapters/soloWatch.ts'
 import { PostgresWalletStore } from './adapters/wallet.ts'
 import { createRedisPushGuardStore } from './adapters/webPush.ts'
 import { createApp } from './app.ts'
+import { setDefaultAiHealthStore } from './domain/aiGateway.ts'
+import {
+  createDistributedIdempotencyStore,
+  createSharedAiHealthStore,
+} from './domain/redisGuard.ts'
 import { createAuth } from './lib/auth.ts'
 import { parseApiEnv } from './lib/env.ts'
 import { createLogger } from './lib/logger.ts'
@@ -105,6 +110,8 @@ const rateLimiter = redisRateLimiterStore(redis, { logger })
 const edgeRateLimiter = new InMemoryRateLimiterStore()
 const concurrencyLocks = redisConcurrencyLocks(redis, { logger })
 const orderResultStore = redisOrderResultStore(redis, logger)
+setDefaultAiHealthStore(createSharedAiHealthStore(redis))
+const inboxIdempotencyStore = createDistributedIdempotencyStore(redis)
 
 const checkWorkerHeartbeat = async (): Promise<number | null> => {
   const raw = await redis.get('ep:worker:hb:latest')
@@ -146,6 +153,7 @@ const app = createApp({
   soloWatchHub,
   pushStore,
   pushGuards: createRedisPushGuardStore(redis),
+  inboxIdempotencyStore,
   voiceClone: {
     clonedVoiceStore,
     walletStore,

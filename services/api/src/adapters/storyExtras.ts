@@ -13,6 +13,7 @@ import {
   type Locale,
   type SoulConfig,
   type SpeakerKind,
+  type StoryPresentation,
   type TrophyItem,
   type TrophyShelfResponse,
   type WeeklyPromptEntry,
@@ -48,6 +49,7 @@ export async function resolveStoryForExtras(
   story: SoloStory
   isCreatorStory: boolean
   soulConfig?: SoulConfig | undefined
+  presentation?: StoryPresentation | undefined
 } | null> {
   const written = getSoloStory(slug, locale)
   if (written) return { story: written, isCreatorStory: false }
@@ -58,6 +60,7 @@ export async function resolveStoryForExtras(
     story: createdSoloStory(published.story),
     isCreatorStory: true,
     ...(published.story.soulConfig ? { soulConfig: published.story.soulConfig } : {}),
+    ...(published.story.presentation ? { presentation: published.story.presentation } : {}),
   }
 }
 

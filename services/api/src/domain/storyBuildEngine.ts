@@ -17,7 +17,7 @@ import {
 import type { Pool } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
-import { callOpenRouterChat } from './aiGateway.ts'
+import { type AiGatewayLogger, callOpenRouterChat } from './aiGateway.ts'
 import { searchAssetCatalog } from './assetCatalog.ts'
 import type { WalletStore } from './billing.ts'
 import type { Workshop } from './making.ts'
@@ -467,12 +467,27 @@ function pickCuratedBackdrop(
   }
 }
 
-function pickCuratedPortrait(style: string, idx: number): string {
-  const hits = searchAssetCatalog({ bucket: 'character', style, limit: 12 })
-  const fallback = searchAssetCatalog({ bucket: 'character', limit: 20 })
+function pickCuratedPortrait(
+  style: string,
+  idx: number,
+  gender: 'female' | 'male' | 'neutral' = 'neutral',
+): string {
+  const hits = searchAssetCatalog({ bucket: 'character', style, limit: 24 })
+  const fallback = searchAssetCatalog({ bucket: 'character', limit: 32 })
+  const pool = hits.length > 0 ? hits : fallback
+  const femaleRe =
+    /selena|aria|mirei|linh|sari|luna|evelyn|hana|mei|yuna|rin|elena|nina|iris|chloe/i
+  const maleRe = /caspian|kael|ren|dante|lucas|leo|jin|sora|kai|noah|ethan|alex|viktor|marcus/i
+  const filtered =
+    gender === 'female'
+      ? pool.filter((x) => femaleRe.test(x.id) || femaleRe.test(x.labelEn))
+      : gender === 'male'
+        ? pool.filter((x) => maleRe.test(x.id) || maleRe.test(x.labelEn))
+        : []
+  const chosen = filtered.length > 0 ? filtered : pool
   return (
-    (hits[idx % Math.max(1, hits.length)] ?? fallback[idx % Math.max(1, fallback.length)])?.id ??
-    'cast.astra.selena.neutral'
+    chosen[idx % Math.max(1, chosen.length)]?.id ??
+    (gender === 'male' ? 'cast.astra.caspian.neutral' : 'cast.astra.selena.neutral')
   )
 }
 
@@ -502,8 +517,8 @@ function voiceForGender(
   const resolved = inferVoiceGender(gender, name, about)
   const female = ['speaker.linh', 'speaker.reyna', 'speaker.sari', 'speaker.maricel']
   const male = ['speaker.aiman', 'speaker.budi', 'speaker.gilang', 'speaker.wahyu']
-  if (resolved === 'male') return male[idx % male.length] ?? 'speaker.Aiman'
-  return female[idx % female.length] ?? 'speaker.Linh'
+  if (resolved === 'male') return male[idx % male.length] ?? 'speaker.aiman'
+  return female[idx % female.length] ?? 'speaker.linh'
 }
 
 function hudPresetForGenre(
@@ -648,6 +663,7 @@ async function callArchitectLlm(
   req: StoryBuildJobRequest,
   apiKey: string,
   fetchFn: typeof fetch,
+  logger?: AiGatewayLogger | undefined,
 ): Promise<z.infer<typeof GeneratedOutline> | null> {
   const pkg = BUILD_PACKAGES[req.packageId]
   const targetNodes = req.isSoulOnly
@@ -694,7 +710,7 @@ async function callArchitectLlm(
         { role: 'user', content: userPrompt },
       ],
     },
-    { apiKey, fetchFn },
+    { apiKey, fetchFn, logger },
   )
   if (!gatewayRes) return null
   const normalized = normalizeRawOutline(extractJson(gatewayRes.text), req)
@@ -1075,9 +1091,14 @@ export function compileOutlineToStory(
   }
 
   const cast = outline.cast.map((c, idx) => {
+    const resolvedGender = inferVoiceGender(c.voiceGender, c.name, c.about)
     const portrait =
-      drawnCastMap.get(c.id) ?? req.referenceAssetIds[idx] ?? pickCuratedPortrait(styleKey, idx)
-    const safePortrait = portrait.startsWith('cas.') ? pickCuratedPortrait(styleKey, idx) : portrait
+      drawnCastMap.get(c.id) ??
+      req.referenceAssetIds[idx] ??
+      pickCuratedPortrait(styleKey, idx, resolvedGender)
+    const safePortrait = portrait.startsWith('cas.')
+      ? pickCuratedPortrait(styleKey, idx, resolvedGender)
+      : portrait
     let visual: CreatedStory['cast'][number]['visual']
     if (useProcedural) {
       if (procSub === 'pixel-2d') {
@@ -1492,6 +1513,7 @@ export async function runStoryBuildPipeline({
   walletStore,
   workshop,
   fetchFn = fetch,
+  logger,
   onProgress,
 }: {
   jobId: string
@@ -1505,6 +1527,7 @@ export async function runStoryBuildPipeline({
   walletStore?: Pick<WalletStore, 'settleAiCoins'> | undefined
   workshop?: Workshop | undefined
   fetchFn?: typeof fetch
+  logger?: AiGatewayLogger | undefined
   onProgress?: ((snapshot: StoryBuildJobSnapshot) => void) | undefined
 }): Promise<void> {
   const tracks = initialTracks()
@@ -1576,21 +1599,39 @@ export async function runStoryBuildPipeline({
       ? (CreatedStory.safeParse(existingRow.rows[0].draft).data ?? null)
       : null
 
-    const outline =
-      (apiKey ? await callArchitectLlm(request, apiKey, fetchFn) : null) ??
-      buildFallbackOutline(request)
+    const llmOutline = apiKey ? await callArchitectLlm(request, apiKey, fetchFn, logger) : null
+    const usedFallbackOutline = llmOutline === null
+    if (usedFallbackOutline && apiKey) {
+      logger?.warn?.(
+        {
+          jobId,
+          storyId,
+          packageId: request.packageId,
+          quotedCoins,
+        },
+        'story_build_llm_fallback',
+      )
+    }
+    const outline = llmOutline ?? buildFallbackOutline(request)
 
-    mark('outline', 'done', `${outline.nodes.length} nodes · ${outline.cast.length} cast`)
+    mark(
+      'outline',
+      'done',
+      usedFallbackOutline
+        ? `Starter blueprint (${outline.nodes.length} nodes · 0 coins billed)`
+        : `${outline.nodes.length} nodes · ${outline.cast.length} cast`,
+    )
 
-    // Stage 2: Cast Anchors (uses curated library or generates custom portraits for paid 2D tiers)
+    // Stage 2: Cast Anchors (uses curated library or generates custom portraits for paid 2D tiers including 50-coin Souls)
     mark('cast_anchors', 'running', 'Locking character anchors')
     await updateJob('running', 'cast_anchors')
     const drawnCastMap = new Map<string, string>()
     let drawnCoverId: string | null = null
 
     const shouldDrawCustomArt =
+      !usedFallbackOutline &&
       Boolean(workshop) &&
-      quotedCoins >= 100 &&
+      quotedCoins >= 50 &&
       request.packageId !== 'procedural' &&
       request.packageId !== 'manual'
 
@@ -1786,12 +1827,19 @@ export async function runStoryBuildPipeline({
       ),
     )
 
-    settled = quotedCoins
-    mark('quality_audit', 'done', `Score ${audit.score}/100 (${audit.tier})`)
+    // Refund 100% if AI architect fell back to starter template (never charge coins for fallback!)
+    settled = usedFallbackOutline ? 0 : quotedCoins
+    mark(
+      'quality_audit',
+      'done',
+      usedFallbackOutline
+        ? `Starter draft ready (0 coins billed — AI busy)`
+        : `Score ${audit.score}/100 (${audit.tier})`,
+    )
     await updateJob('completed', 'done', {
       productionScore: audit.score,
       settledCoins: settled,
-      errorCode: null,
+      errorCode: usedFallbackOutline && quotedCoins > 0 ? 'AI_FALLBACK_REFUNDED' : null,
     })
   } catch (err) {
     const code = err instanceof Error ? err.message.slice(0, 80) : 'BUILD_FAILED'

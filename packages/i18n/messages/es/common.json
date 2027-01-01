@@ -10,7 +10,8 @@
     "joinRoom": "Unirse",
     "hostProfileAlt": "Perfil del anfitrión",
     "primaryLabel": "Navegación principal",
-    "chat": "Chat"
+    "chat": "Chat",
+    "souls": "Almas IA"
   },
   "joinModal": {
     "title": "Únete a la sala de un amigo",

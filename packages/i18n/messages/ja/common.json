@@ -10,7 +10,8 @@
     "joinRoom": "ルーム参加",
     "hostProfileAlt": "ホストプロフィール",
     "primaryLabel": "メインナビゲーション",
-    "chat": "チャット"
+    "chat": "チャット",
+    "souls": "AIソウル"
   },
   "joinModal": {
     "title": "友達のルームに参加",

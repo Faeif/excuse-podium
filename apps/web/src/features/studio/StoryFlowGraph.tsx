@@ -345,7 +345,7 @@ function StoryFlowGraphInner({
             className="inline-flex cursor-pointer items-center gap-1 rounded-sm bg-cream/[0.08] px-2.5 py-1 text-micro font-semibold text-cream hover:bg-cream/[0.15]"
           >
             <IconPlus size={12} />
-            {t('v6.addNodeMenu')}
+            {t('v6.addNodeMenu').replace(/^\+\s*/, '')}
           </button>
 
           {showAddMenu && (

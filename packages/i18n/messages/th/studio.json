@@ -2508,6 +2508,144 @@
     "axis_open": "เปิดใจง่าย",
     "axis_guarded": "ระวังตัว",
     "axis_devoted": "รักเดียวใจเดียว",
-    "axis_flirty": "เจ้าชู้ขี้เล่น"
+    "axis_flirty": "เจ้าชู้ขี้เล่น",
+    "previewAiTyping": "{{name}} กำลังพิมพ์ตอบ...",
+    "previewAiError": "เชื่อมต่อ AI พรีวิวไม่สำเร็จ ลองส่งอีกครั้งได้เลย",
+    "previewRateLimit": "ทดสอบพรีวิว AI ครบโควตาชั่วโมงนี้แล้ว (30 ครั้ง/ชม.) ลองใหม่อีกครั้งภายหลัง",
+    "studioBadgeSoul": "Soul Studio",
+    "studioBadgeEpisode": "Episode Studio",
+    "collapseSidebar": "พับแถบเมนูเป็นไอคอน",
+    "expandSidebar": "ขยายแถบเมนู",
+    "soulNavProfile": "ข้อมูล & รูปตัวละคร",
+    "soulNavOpenings": "ฉากเปิดเรื่อง (1–3)",
+    "soulNavMissions": "ความสัมพันธ์ & ภารกิจ",
+    "soulNavLorebook": "คลังเรื่องเล่า (Lorebook)",
+    "soulNavPublish": "AI & เผยแพร่โซล",
+    "soulProfileDesc": "ตั้งชื่อ รูปโปรไฟล์ เสียงพากย์ และตัวตนของตัวละครสำหรับคุย 1:1",
+    "soulGenPortrait": "เจนรูปตัวละครด้วย AI",
+    "soulNameLabel": "ชื่อตัวละคร",
+    "soulNamePlaceholder": "เช่น คิรินทร์, เอเลน่า, แทนคุณ",
+    "soulStatusLabel": "สเตตัสข้อความสั้น (เหมือน LINE)",
+    "soulStatusPlaceholder": "เช่น กำลังรอคุณตอบอยู่นะ...",
+    "soulShortAboutLabel": "คำโปรยสั้นๆ บนการ์ดตัวละคร",
+    "soulShortAboutPlaceholder": "เล่าสั้นๆ 1–2 ประโยคว่าตัวละครนี้เป็นใครและมีความสัมพันธ์กับผู้เล่นอย่างไร",
+    "soulPublishHeading": "เผยแพร่โซลขึ้นคลังคุยกับ AI",
+    "soulPublishSubtitle": "เมื่อเผยแพร่แล้ว ตัวละครจะขึ้นหน้าคลังคุยกับ AI (/souls) และเปิดห้องคุย 1:1 ได้ทันที",
+    "soulPublishCta": "เผยแพร่โซลและเปิดห้องแชตเลย",
+    "soulPublishIncomplete": "กรุณากรอกชื่อตัวละคร คำอธิบายตัวตน และคำทักทายแรกก่อนเผยแพร่",
+    "settingsLookTitle": "รูปแบบตอน สไตล์กล่องบทพูด & แถบสถานะ",
+    "settingsBoxStyle": "สไตล์กล่องบทพูด",
+    "meterStart": "เริ่ม",
+    "meterGoal": "เป้า",
+    "epFormat": {
+      "anime-vn": {
+        "title": "ดราม่า & โรแมนซ์",
+        "desc": "วิชวลโนเวล ฉากภาพสวย แถบความผูกพัน"
+      },
+      "webtoon": {
+        "title": "เว็บตูน & นิยายภาพ",
+        "desc": "กรอบคำพูดสไตล์คอมิก อ่านเพลิน"
+      },
+      "mystery-escape": {
+        "title": "สืบสวน & มือถือลับ",
+        "desc": "ยื่นหลักฐาน ค้นของ สอบปากคำในศาล"
+      },
+      "rpg-battle": {
+        "title": "RPG & แฟนตาซี",
+        "desc": "แถบ HP/พลัง ไอเทม มินิเกม ต่อสู้"
+      },
+      "viral-shorts": {
+        "title": "คลิปสั้น 2.5D & โลก 3D",
+        "desc": "Stickman / Pixel / Blocky 3D ฉาก Three.js"
+      },
+      "party-social": {
+        "title": "ปาร์ตี้ & แก้ตัวกับเพื่อน",
+        "desc": "เล่นหลายคน โหวต จับพิรุธ แก้ตัวสด"
+      },
+      "learning-lab": {
+        "title": "บทเรียน & แล็บโต้ตอบ",
+        "desc": "ตรวจคำตอบ สไลเดอร์ จำลองสถานการณ์"
+      }
+    },
+    "boxStyle": {
+      "showtime": "โชว์ไทม์ (มาตรฐาน)",
+      "vn-classic": "วิชวลโนเวล (ขอบทอง)",
+      "comic-bubble": "คอมิก / เว็บตูน",
+      "retro-rpg": "เรโทร RPG พิกเซล",
+      "chat-phone": "แชตมือถือ",
+      "terminal": "เทอร์มินัล / ไซไฟ",
+      "cinema-sub": "ซับภาพยนตร์",
+      "courtroom": "ห้องพิจารณาคดี / สืบสวน",
+      "viral-shorts": "ซับไวรัล 2.5D"
+    },
+    "hudStyle": {
+      "podium": "โพเดียม (มาตรฐาน)",
+      "rpg-bars": "แถบ HP / RPG",
+      "hearts": "แถบความผูกพัน / หัวใจ",
+      "gauge": "เกจความเชื่อใจ / สืบสวน",
+      "minimal": "มินิมอล",
+      "hidden": "ซ่อนแถบสถานะ"
+    },
+    "createSoulToneLabel": "โทนตัวละคร",
+    "createSoulPromptPlaceholder": "เล่าชื่อ บุคลิก น้ำเสียง คำติดปาก ความสัมพันธ์กับ {{user}} และฉากแรกที่อยากให้ตัวละครทักทาย...",
+    "hideAdvancedRenderer": "ซ่อนตั้งค่าเรนเดอร์ขั้นสูง",
+    "showAdvancedRenderer": "เรนเดอร์ขั้นสูง (3D / พิกเซล / Stickman)",
+    "paneGraphFull": "กราฟเต็มจอ",
+    "paneSplit": "แบ่งครึ่ง",
+    "paneEditorFull": "เขียนบทเต็มจอ",
+    "resizeGraphSplit": "ลากปรับขนาดกราฟกับตัวแก้ไขบท (ดับเบิลคลิกเพื่อรีเซ็ต)",
+    "chatAttachRefImage": "แนบรูป Ref (อ่านสไตล์)",
+    "chatAttachPlotFile": "นำเข้าไฟล์บท (.txt/.md)",
+    "i18nHeading": "แปลหลายภาษาเพื่อเผยแพร่ทั่วโลก (9 ภาษา)",
+    "i18nSubtitle": "เผยแพร่ภาษาต้นฉบับได้ฟรี 0 เหรียญ หรือเลือกแปลด้วย AI (15 เหรียญ/ภาษา หรือเหมาครบทุกภาษา 60 เหรียญ) และตรวจแก้คำแปลเองได้ฟรีทุกภาษา",
+    "i18nAllBundleBtn": "แปลครบทุกภาษาที่เหลือ",
+    "i18nTranslating": "กำลังแปลภาษา...",
+    "i18nSourceBadge": "ต้นฉบับ",
+    "i18nSelectForAi": "ติ๊กเพื่อแปลด้วย AI",
+    "i18nInspect": "ตรวจ/แก้ฟรี",
+    "i18nEditManual": "เขียนเองฟรี",
+    "i18nSelectedCount": "เลือกแปล {{count}} ภาษา",
+    "i18nTranslateSelected": "แปลภาษาที่เลือก ({{coins}} เหรียญ)",
+    "i18nInspectTitle": "ตรวจและแก้ไขคำแปลภาษา {{locale}} (ฟรี 0 เหรียญ)",
+    "i18nSynopsisPlaceholder": "เรื่องย่อในภาษานี้...",
+    "i18nOpeningPlaceholder": "คำเปิดเรื่องหรือประโยคทักทายแรกในภาษานี้...",
+    "i18nSaveManualBtn": "บันทึกคำแปลนี้ (0 เหรียญ)",
+    "i18nSaveFirst": "กรุณาล็อกอินและบันทึกดราฟต์ก่อนแปล",
+    "i18nTranslateError": "แปลภาษาไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
+    "i18nTranslateDone": "แปลเสร็จ {{count}} ภาษา (ใช้ {{coins}} เหรียญ) — กดตรวจแก้ได้ฟรีเลย",
+    "i18nManualSaved": "บันทึกคำแปลภาษา {{locale}} เรียบร้อยแล้ว",
+    "soulsCreateBtn": "สร้างตัวละคร",
+    "soulsPrivateChats": "แชตส่วนตัว",
+    "soulsOpenAllChats": "เปิดหน้าแชต",
+    "soulsSearchChats": "ค้นหาแชต...",
+    "soulsNoChatsYet": "ยังไม่มีประวัติแชต — กดเลือกตัวละครฝั่งขวาเพื่อเริ่มคุยได้เลย",
+    "soulsSignInToSeeChats": "เข้าสู่ระบบเพื่อดูประวัติแชตตัวละครของคุณ",
+    "soulsSearchPlaceholder": "ค้นหาชื่อตัวละคร แนวเรื่อง หรือแท็ก...",
+    "soulsSwipeBtn": "ปัดหาตัวละคร",
+    "soulsSortNewest": "ใหม่ล่าสุด",
+    "soulsSortTrending": "มาแรง",
+    "soulsSortPopular": "ยอดนิยม",
+    "soulsFilterFlag": "ระดับธง",
+    "soulsFilterRole": "บทบาท & แนว",
+    "soulsEmpty": "ยังไม่พบตัวละครที่ตรงกับตัวกรองนี้",
+    "soulsFlag": {
+      "all": "ทั้งหมด",
+      "red": "ธงแดง",
+      "green": "ธงเขียว",
+      "yellow": "ธงเหลือง",
+      "white": "ธงขาว"
+    },
+    "soulsRole": {
+      "all": "ทั้งหมด",
+      "romance": "โรแมนซ์",
+      "fantasy": "แฟนตาซี",
+      "mystery": "สืบสวน",
+      "horror": "สยองขวัญ",
+      "campus": "นักศึกษา",
+      "tsundere": "ซึนเดเระ",
+      "protective": "สายปกป้อง",
+      "villain": "ตัวร้าย",
+      "idol": "ไอดอล"
+    }
   }
 }

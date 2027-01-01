@@ -140,14 +140,14 @@ export function LivePlayPreview({
   }, [focusSceneId, story.scenes])
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-ink">
-      {/* Compact Device & Scene Toolbar */}
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-cream/[0.08] px-3 py-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-caption font-semibold text-cream/85">
+    <div className="@container flex h-full min-h-0 flex-col bg-ink">
+      {/* Container-Aware Device & Scene Toolbar (adapts to pane width, never squishes on narrow panes) */}
+      <div className="flex shrink-0 items-center justify-between gap-1.5 border-b border-cream/[0.08] px-2.5 py-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5">
+          <span className="hidden truncate text-caption font-semibold text-cream/85 @min-[420px]:inline">
             {t('v4.preview.title')}
           </span>
-          <div className="w-36 min-w-0">
+          <div className="min-w-0 flex-1 @min-[360px]:max-w-40">
             <ObsidianSelect
               ariaLabel={t('v4.preview.jumpScene')}
               compact
@@ -193,14 +193,14 @@ export function LivePlayPreview({
               type="button"
               onClick={() => setPickMode((v) => !v)}
               title={t('v4.preview.pointEditHint')}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1 text-micro font-medium transition-colors ${
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-1.5 py-1 text-micro font-medium transition-colors @min-[460px]:px-2 ${
                 pickMode
                   ? 'bg-marquee text-ink'
                   : 'bg-cream/[0.06] text-cream/70 hover:bg-cream/[0.12] hover:text-cream'
               }`}
             >
               <IconCrosshair size={13} />
-              <span className="hidden xl:inline">{t('v4.preview.pointEdit')}</span>
+              <span className="hidden @min-[460px]:inline">{t('v4.preview.pointEdit')}</span>
             </button>
           )}
 
@@ -245,10 +245,10 @@ export function LivePlayPreview({
               target="_blank"
               rel="noreferrer"
               title={t('v6.previewTestPlayReal')}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-sm bg-marquee/15 px-2 py-1 text-micro font-medium text-marquee transition-colors hover:bg-marquee/25"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-sm bg-marquee/15 px-1.5 py-1 text-micro font-medium text-marquee transition-colors hover:bg-marquee/25 @min-[520px]:px-2"
             >
               <IconExternal size={12} />
-              <span className="hidden 2xl:inline">{t('v6.previewTestPlayReal')}</span>
+              <span className="hidden @min-[520px]:inline">{t('v6.previewTestPlayReal')}</span>
             </a>
           )}
         </div>
@@ -591,13 +591,15 @@ function ScaledDeviceViewport({
         </div>
       </div>
 
-      {/* Live Scale & True-1:1 Indicator Footer */}
-      <div className="mt-2 flex shrink-0 items-center gap-2 text-micro text-cream/45 tabular-nums">
-        <span>{dims.label}</span>
+      {/* Single-line Container-Aware Scale Footer */}
+      <div className="mt-2 flex max-w-full shrink-0 items-center justify-center gap-1.5 overflow-hidden text-micro text-cream/45 tabular-nums">
+        <span className="truncate">{dims.label}</span>
         <span>·</span>
-        <span>{pct}%</span>
-        <span>·</span>
-        <span>{t('v4.preview.freeSandboxBadge')}</span>
+        <span className="shrink-0">{pct}%</span>
+        <span className="hidden @min-[360px]:inline">·</span>
+        <span className="hidden truncate @min-[360px]:inline">
+          {t('v4.preview.freeSandboxBadge')}
+        </span>
       </div>
     </div>
   )

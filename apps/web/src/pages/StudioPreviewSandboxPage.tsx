@@ -44,6 +44,8 @@ export function StudioPreviewSandboxPage() {
   const [sim, setSim] = useState<LocalPreviewState | null>(null)
   const [beat, setBeat] = useState(0)
   const [freeText, setFreeText] = useState('')
+  const [sendingPreview, setSendingPreview] = useState(false)
+  const [previewError, setPreviewError] = useState<string | null>(null)
   const [soulMessages, setSoulMessages] = useState<
     Array<{ id: string; sender: 'character' | 'player'; text: string }>
   >([])
@@ -135,21 +137,72 @@ export function StudioPreviewSandboxPage() {
       { id: 'opening', sender: 'character' as const, text: openingGreeting },
       ...soulMessages,
     ]
-    const sendSoulTest = (e: FormEvent) => {
+    const sendSoulTest = async (e: FormEvent) => {
       e.preventDefault()
       const q = freeText.trim()
-      if (!q) return
-      const name = lead?.name || story.title
-      setSoulMessages((prev) => [
-        ...prev,
-        { id: `p-${Date.now()}`, sender: 'player', text: q },
-        {
-          id: `c-${Date.now() + 1}`,
-          sender: 'character',
-          text: t('v4.preview.freeTextEcho', { name, quote: q.slice(0, 60) }),
-        },
-      ])
+      if (!q || sendingPreview) return
+      setPreviewError(null)
+      const nextHistory = [
+        ...soulMessages,
+        { id: `p-${Date.now()}`, sender: 'player' as const, text: q },
+      ]
+      setSoulMessages(nextHistory)
       setFreeText('')
+      setSendingPreview(true)
+      try {
+        const bioParts = [
+          lead?.about,
+          lead?.secret,
+          story.soulConfig?.description,
+          story.soulConfig?.bio,
+          story.synopsis,
+        ].filter(Boolean)
+        const res = await fetch('/api/my-stories/preview-reply', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            locale: story.locale,
+            threadKind: 'soul_rp',
+            storyTitle: story.title || 'Soul Preview',
+            characterName: lead?.name || story.title || 'Character',
+            characterBio: bioParts.join('\n\n').slice(0, 3900),
+            reduceProtagonistSpeech: story.presentation?.reduceProtagonistSpeech ?? true,
+            oocDirectives: story.soulConfig?.oocDirectives?.slice(0, 8),
+            lorebook: story.soulConfig?.lorebook?.slice(0, 100),
+            history: [
+              { sender: 'character', body: openingGreeting.slice(0, 750) },
+              ...soulMessages.slice(-7).map((m) => ({
+                sender: m.sender,
+                body: m.text.slice(0, 750),
+              })),
+            ],
+            playerText: q.slice(0, 400),
+          }),
+        })
+        if (!res.ok) {
+          setPreviewError(res.status === 429 ? t('v6.previewRateLimit') : t('v6.previewAiError'))
+          return
+        }
+        const data = (await res.json()) as { bubbles?: string[] }
+        const bubbles = Array.isArray(data.bubbles) ? data.bubbles.filter(Boolean) : []
+        if (bubbles.length === 0) {
+          setPreviewError(t('v6.previewAiError'))
+          return
+        }
+        setSoulMessages((prev) => [
+          ...prev,
+          ...bubbles.map((text, idx) => ({
+            id: `c-${Date.now()}-${idx}`,
+            sender: 'character' as const,
+            text,
+          })),
+        ])
+      } catch {
+        setPreviewError(t('v6.previewAiError'))
+      } finally {
+        setSendingPreview(false)
+      }
     }
 
     return (
@@ -215,23 +268,37 @@ export function StudioPreviewSandboxPage() {
               </div>
             </div>
           ))}
+          {sendingPreview && (
+            <div className="flex justify-start">
+              <div className="inline-flex items-center gap-1.5 rounded-bubble rounded-bl-tail border border-cream/[0.14] bg-ink/85 px-3.5 py-2.5 text-caption text-cream/70 backdrop-blur-md">
+                <span className="size-1.5 animate-pulse rounded-pill bg-marquee" />
+                <span>{t('v6.previewAiTyping', { name: lead?.name || story.title })}</span>
+              </div>
+            </div>
+          )}
+          {previewError && (
+            <p className="rounded-md bg-onair/15 px-3 py-2 text-center text-micro text-onair">
+              {previewError}
+            </p>
+          )}
         </div>
 
         {/* 0-Coin Live Soul Composer */}
         <form
-          onSubmit={sendSoulTest}
+          onSubmit={(e) => void sendSoulTest(e)}
           className="relative z-10 mx-3 mb-3 flex items-center gap-1.5 rounded-pill border border-cream/[0.16] bg-ink/90 px-3 py-1.5 backdrop-blur-md"
         >
           <input
             value={freeText}
             onChange={(e) => setFreeText(e.target.value)}
             maxLength={240}
+            disabled={sendingPreview}
             placeholder={t('v4.preview.freeTextPlaceholder')}
-            className="min-w-0 flex-1 bg-transparent px-1 text-caption text-cream placeholder:text-cream/45 focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent px-1 text-caption text-cream placeholder:text-cream/45 focus:outline-none disabled:opacity-50"
           />
           <button
             type="submit"
-            disabled={!freeText.trim()}
+            disabled={!freeText.trim() || sendingPreview}
             aria-label={t('v4.preview.freeTextSend')}
             className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-marquee text-ink transition-opacity hover:opacity-90 disabled:opacity-35"
           >
@@ -264,17 +331,71 @@ export function StudioPreviewSandboxPage() {
     setFreeText('')
   }
 
+  const sendLiveEpisodeReply = async (spoken: string, hush: () => void) => {
+    const q = spoken.trim()
+    if (!q || sendingPreview) return
+    hush()
+    setPreviewError(null)
+    setSendingPreview(true)
+    setFreeText('')
+    try {
+      const scene = story.scenes.find((s) => s.id === activeSim.sceneId) ?? story.scenes[0]
+      const speakerId =
+        [...(scene?.lines ?? [])].reverse().find((l) => l.who)?.who ?? story.cast[0]?.id
+      const speaker = story.cast.find((c) => c.id === speakerId) ?? story.cast[0]
+      const sceneText = (scene?.lines ?? [])
+        .map((l) => (l.who ? `${l.who}: ${l.say}` : l.say))
+        .join('\n')
+        .slice(0, 1400)
+      const res = await fetch('/api/my-stories/preview-reply', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          locale: story.locale,
+          threadKind: 'episode_dm',
+          storyTitle: story.title || 'Episode Preview',
+          characterName: speaker?.name || story.title || 'Character',
+          characterBio: [speaker?.about, speaker?.secret, story.synopsis]
+            .filter(Boolean)
+            .join('\n\n')
+            .slice(0, 3900),
+          activeSceneText: sceneText,
+          reduceProtagonistSpeech: story.presentation?.reduceProtagonistSpeech ?? true,
+          oocDirectives: story.soulConfig?.oocDirectives?.slice(0, 8),
+          history: activeSim.sandboxExchange
+            ? [
+                { sender: 'player', body: activeSim.sandboxExchange.playerText.slice(0, 750) },
+                { sender: 'character', body: activeSim.sandboxExchange.replyText.slice(0, 750) },
+              ]
+            : [],
+          playerText: q.slice(0, 400),
+        }),
+      })
+      if (!res.ok) {
+        setPreviewError(res.status === 429 ? t('v6.previewRateLimit') : t('v6.previewAiError'))
+        return
+      }
+      const data = (await res.json()) as { bubbles?: string[] }
+      const reply = (data.bubbles ?? []).join(' ').trim()
+      if (!reply) {
+        setPreviewError(t('v6.previewAiError'))
+        return
+      }
+      const nextSim = advancePreviewFreeText(story, activeSim, q, () => reply)
+      setSim(nextSim)
+      const nextTurn = buildLocalPreviewTurn(story, nextSim, t('v4.preview.emptyLine'))
+      setBeat(Math.max(0, nextTurn.beats.length - 1))
+    } catch {
+      setPreviewError(t('v6.previewAiError'))
+    } finally {
+      setSendingPreview(false)
+    }
+  }
+
   const handleFreeTextSubmit = (e: FormEvent, hush: () => void) => {
     e.preventDefault()
-    if (!freeText.trim()) return
-    hush()
-    const nextSim = advancePreviewFreeText(story, activeSim, freeText, (name, quote) =>
-      t('v4.preview.freeTextEcho', { name, quote }),
-    )
-    setSim(nextSim)
-    const nextTurn = buildLocalPreviewTurn(story, nextSim, t('v4.preview.emptyLine'))
-    setBeat(Math.max(0, nextTurn.beats.length - 1))
-    setFreeText('')
+    void sendLiveEpisodeReply(freeText, hush)
   }
 
   return (
@@ -397,25 +518,17 @@ export function StudioPreviewSandboxPage() {
                     setBeat(0)
                   }}
                   onSay={(spoken) => {
-                    voice.hush()
-                    const nextSim = advancePreviewFreeText(
-                      story,
-                      activeSim,
-                      spoken,
-                      (name, quote) => t('v4.preview.freeTextEcho', { name, quote }),
-                    )
-                    setSim(nextSim)
-                    const nextTurn = buildLocalPreviewTurn(
-                      story,
-                      nextSim,
-                      t('v4.preview.emptyLine'),
-                    )
-                    setBeat(Math.max(0, nextTurn.beats.length - 1))
+                    void sendLiveEpisodeReply(spoken, voice.hush)
                   }}
                 />
               )}
 
-              {/* Always-available 0-coin Interactive Player Free-Text Reply Bar */}
+              {/* Always-available 0-coin Interactive Live AI Player Free-Text Reply Bar */}
+              {previewError && (
+                <p className="rounded-md bg-onair/15 px-3 py-1.5 text-center text-micro text-onair">
+                  {previewError}
+                </p>
+              )}
               <form
                 onSubmit={(e) => handleFreeTextSubmit(e, voice.hush)}
                 className="flex items-center gap-1.5 rounded-pill border border-cream/[0.14] bg-ink/85 px-2.5 py-1.5 backdrop-blur-md"
@@ -424,12 +537,17 @@ export function StudioPreviewSandboxPage() {
                   value={freeText}
                   onChange={(e) => setFreeText(e.target.value)}
                   maxLength={240}
-                  placeholder={t('v4.preview.freeTextPlaceholder')}
-                  className="min-w-0 flex-1 bg-transparent px-1.5 text-caption text-cream placeholder:text-cream/45 focus:outline-none"
+                  disabled={sendingPreview}
+                  placeholder={
+                    sendingPreview
+                      ? t('v6.previewAiTyping', { name: currentCastName || story.title })
+                      : t('v4.preview.freeTextPlaceholder')
+                  }
+                  className="min-w-0 flex-1 bg-transparent px-1.5 text-caption text-cream placeholder:text-cream/45 focus:outline-none disabled:opacity-50"
                 />
                 <button
                   type="submit"
-                  disabled={!freeText.trim()}
+                  disabled={!freeText.trim() || sendingPreview}
                   aria-label={t('v4.preview.freeTextSend')}
                   className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-marquee text-ink transition-opacity hover:opacity-90 disabled:opacity-35"
                 >

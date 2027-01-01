@@ -1,7 +1,15 @@
 import { randomUUID } from 'node:crypto'
 import type { ChatModelTier } from '@ep/contracts'
+import type { SharedAiHealthStore } from './redisGuard.ts'
 
 export const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions'
+
+let defaultHealthStore: SharedAiHealthStore | undefined
+
+/** Wires the shared multi-instance Redis AI health store into every gateway call at process boot. */
+export function setDefaultAiHealthStore(store: SharedAiHealthStore | undefined): void {
+  defaultHealthStore = store
+}
 
 /**
  * FinOps Token Budgets per Chat Model Tier (derived from `usdPerCoin = $0.002222` to preserve >=60% gross margin
@@ -122,32 +130,91 @@ export async function callOpenRouterChat(
   if (!apiKey || req.models.length === 0) return null
   const doFetch = deps.fetchFn ?? fetch
   const traceId = req.traceId ?? randomUUID()
-  const primary = req.models[0] ?? ''
+  const rankedModels = defaultHealthStore
+    ? await defaultHealthStore.rankModels(req.models)
+    : [...req.models]
   const started = Date.now()
 
-  const body: Record<string, unknown> = {
-    model: primary,
-    ...(req.models.length > 1 ? { models: [...req.models] } : {}),
-    temperature: req.temperature ?? 0.75,
-    max_tokens: req.maxTokens,
-    provider: { data_collection: 'deny' },
-    messages: req.messages,
-  }
-  if (req.responseFormat) {
-    body.response_format = req.responseFormat
+  // OpenRouter enforces max 3 items in `models[]`. Sending >3 triggers HTTP 400!
+  const routedModels = rankedModels.slice(0, 3)
+  const primary = routedModels[0] ?? ''
+
+  const sendAttempt = async (opts: {
+    model: string
+    models?: string[] | undefined
+    includeResponseFormat: boolean
+  }) => {
+    const body: Record<string, unknown> = {
+      model: opts.model,
+      ...(opts.models && opts.models.length > 1 ? { models: opts.models } : {}),
+      temperature: req.temperature ?? 0.75,
+      max_tokens: req.maxTokens,
+      provider: { data_collection: 'deny' },
+      messages: req.messages,
+    }
+    if (opts.includeResponseFormat && req.responseFormat) {
+      body.response_format = req.responseFormat
+    }
+    const res = await doFetch(OPENROUTER_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': 'https://excuse-podium.app',
+        'X-Title': req.title ?? 'Excuse Podium AI Gateway',
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(req.timeoutMs ?? 35_000),
+    }).catch(() => null)
+    return res
   }
 
-  const res = await doFetch(OPENROUTER_CHAT_URL, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://excuse-podium.app',
-      'X-Title': req.title ?? 'Excuse Podium AI Gateway',
-    },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(req.timeoutMs ?? 35_000),
-  }).catch(() => null)
+  let res = await sendAttempt({
+    model: primary,
+    models: routedModels,
+    includeResponseFormat: Boolean(req.responseFormat),
+  })
+
+  // Self-healing fallback: if routed call fails (e.g., 400 from response_format or provider quirk),
+  // retry cleanly with single models in ranked order (dropping response_format if 400/422).
+  if (!res?.ok) {
+    const errStatus = res?.status ?? 0
+    const errSnippet = res ? (await res.text().catch(() => '')).slice(0, 200) : 'network_or_timeout'
+    deps.logger?.warn?.(
+      {
+        traceId,
+        feature: req.feature,
+        modelRequested: primary,
+        status: errStatus,
+        errSnippet,
+        totalMs: Date.now() - started,
+      },
+      'ai_gateway_upstream_error',
+    )
+    if (
+      defaultHealthStore &&
+      primary &&
+      (errStatus >= 500 || errStatus === 429 || errStatus === 0)
+    ) {
+      void defaultHealthStore.recordFailure(primary)
+    }
+
+    const dropFormat = errStatus === 400 || errStatus === 422
+    for (const fallbackModel of rankedModels) {
+      const retry = await sendAttempt({
+        model: fallbackModel,
+        includeResponseFormat: !dropFormat && Boolean(req.responseFormat),
+      })
+      if (retry?.ok) {
+        res = retry
+        break
+      }
+      const rStatus = retry?.status ?? 0
+      if (defaultHealthStore && (rStatus >= 500 || rStatus === 429 || rStatus === 0)) {
+        void defaultHealthStore.recordFailure(fallbackModel)
+      }
+    }
+  }
 
   const totalMs = Date.now() - started
   if (!res?.ok) {
@@ -159,7 +226,7 @@ export async function callOpenRouterChat(
         status: res?.status ?? 0,
         totalMs,
       },
-      'ai_gateway_upstream_error',
+      'ai_gateway_all_attempts_failed',
     )
     return null
   }
@@ -199,6 +266,9 @@ export async function callOpenRouterChat(
   deps.logger?.info?.({ ...telemetry }, 'ai_gateway_call')
 
   if (!text) return null
+  if (defaultHealthStore && modelServed) {
+    void defaultHealthStore.recordSuccess(modelServed)
+  }
   return { text, modelServed, finishReason, telemetry }
 }
 

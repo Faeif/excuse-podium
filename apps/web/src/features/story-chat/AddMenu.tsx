@@ -1,8 +1,11 @@
 import { SKILL_IDS, type SkillId } from '@ep/contracts'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Tick } from '../../ui/Choice.tsx'
 import { Modal } from '../../ui/Modal.tsx'
+import { IconImport, IconUpload } from '../../ui/StudioIcons.tsx'
+import { analyzeReferenceFile } from '../create/buildApi.ts'
 
 const MOST_SKILLS = 3
 
@@ -18,12 +21,48 @@ interface AddMenuProps {
   target: string
   extras: Extras
   onChange: (extras: Extras) => void
+  onInsertPrompt?: ((snippet: string) => void) | undefined
 }
 
-/** What can go along with a message: where it applies, and skills to use. */
-export function AddMenu({ isOpen, onClose, target, extras, onChange }: AddMenuProps) {
+/** What can go along with a message: reference image Visual DNA, plot file import, target scope, and AI skills. */
+export function AddMenu({
+  isOpen,
+  onClose,
+  target,
+  extras,
+  onChange,
+  onInsertPrompt,
+}: AddMenuProps) {
   const { t } = useTranslation('studio')
   const { isNarrow, skills } = extras
+  const imgRef = useRef<HTMLInputElement>(null)
+  const docRef = useRef<HTMLInputElement>(null)
+  const [busyMsg, setBusyMsg] = useState<string | null>(null)
+
+  const handleImageFile = async (file: File | undefined) => {
+    if (!file || !onInsertPrompt) return
+    setBusyMsg(t('v4.launcher.analyzingRef'))
+    try {
+      const analyzed = await analyzeReferenceFile(file)
+      const dna = analyzed.visualDna
+      const summary = `[Ref Image: ${analyzed.assetId}] Style: ${dna.artStyle} · Lighting: ${dna.lighting} · Atmosphere: ${dna.atmosphere}${dna.characterNotes ? ` · Character: ${dna.characterNotes}` : ''}`
+      onInsertPrompt(summary)
+      setBusyMsg(null)
+      onClose()
+    } catch {
+      setBusyMsg(t('v4.launcher.refError'))
+    }
+  }
+
+  const handlePlotFile = async (file: File | undefined) => {
+    if (!file || !onInsertPrompt) return
+    const text = (await file.text()).trim().slice(0, 1400)
+    if (text) {
+      onInsertPrompt(`[Imported ${file.name}]\n${text}`)
+      onClose()
+    }
+  }
+
   const toggle = (id: SkillId) =>
     onChange({
       ...extras,
@@ -32,6 +71,42 @@ export function AddMenu({ isOpen, onClose, target, extras, onChange }: AddMenuPr
   return (
     <Modal open={isOpen} title={t('chat.add.heading')} onClose={onClose}>
       <div className="flex flex-col gap-4">
+        {/* Direct Lovable/Cursor-style Attachments: Reference Image (Visual DNA) & Plot File (.txt/.md) */}
+        {onInsertPrompt && (
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              ref={imgRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => void handleImageFile(e.target.files?.[0])}
+            />
+            <input
+              ref={docRef}
+              type="file"
+              accept=".txt,.md,text/plain,text/markdown"
+              className="hidden"
+              onChange={(e) => void handlePlotFile(e.target.files?.[0])}
+            />
+            <button
+              type="button"
+              onClick={() => imgRef.current?.click()}
+              className="flex cursor-pointer items-center gap-2 rounded-md border border-cream/15 bg-ink px-3 py-2.5 text-left text-caption font-medium text-cream hover:border-marquee"
+            >
+              <IconUpload size={15} className="shrink-0 text-marquee" />
+              <span className="truncate">{t('v6.chatAttachRefImage')}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => docRef.current?.click()}
+              className="flex cursor-pointer items-center gap-2 rounded-md border border-cream/15 bg-ink px-3 py-2.5 text-left text-caption font-medium text-cream hover:border-marquee"
+            >
+              <IconImport size={15} className="shrink-0 text-marquee" />
+              <span className="truncate">{t('v6.chatAttachPlotFile')}</span>
+            </button>
+          </div>
+        )}
+        {busyMsg && <p className="text-micro text-marquee">{busyMsg}</p>}
         <Row
           name={t('chat.only', { name: target })}
           about={t('chat.add.onlyHint')}

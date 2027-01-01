@@ -29,9 +29,13 @@ import {
 import { withUserScope } from '../adapters/postgres.ts'
 import { relist } from '../adapters/storyListings.ts'
 import { countPlays, recordTurn } from '../adapters/storyPlays.ts'
+import { callOpenRouterChat } from '../domain/aiGateway.ts'
+import type { WalletStore } from '../domain/billing.ts'
 import { findClonedVoices, voicesFor } from '../domain/clonedVoices.ts'
 import { findClips } from '../domain/ownClips.ts'
 import { findOwn } from '../domain/ownPictures.ts'
+import { evaluateLorebookEntries, generateSoulChatReply } from '../domain/soulChatEngine.ts'
+import { checkSafeText } from '../domain/textSafety.ts'
 import type { Bulkhead } from '../lib/bulkhead.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
@@ -323,6 +327,9 @@ type Deps = Pick<AccountRouteDeps, 'pool' | 'getAuthUserId'> & {
   clearPictures: (user: string, story: CreatedStory, requestId: string) => Promise<string[]>
   rateLimiter?: RateLimiterStore | undefined
   publicReadBulkhead?: Bulkhead | undefined
+  openRouterApiKey?: string | undefined
+  fetchFn?: typeof fetch
+  walletStore?: Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'> | undefined
 }
 
 export function registerCreatedStoryRoutes<E extends { Variables: { requestId: string } }>(
@@ -336,6 +343,9 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
     clearPictures,
     rateLimiter: providedLimiter,
     publicReadBulkhead,
+    openRouterApiKey,
+    fetchFn = fetch,
+    walletStore,
   }: Deps,
 ): void {
   const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
@@ -427,7 +437,7 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
             z.string().min(1).max(80),
             z.object({ x: z.number().finite(), y: z.number().finite() }).strict(),
           )
-          .refine((v) => Object.keys(v).length <= 250),
+          .refine((v) => Object.keys(v).length <= 500),
       })
       .strict()
     const parsed = LayoutSchema.safeParse(await c.req.json().catch(() => null))
@@ -442,6 +452,43 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
          RETURNING id, rev`,
         [id, user, JSON.stringify(parsed.data.layout)],
       )
+      return found(rows[0])
+    })
+    return c.json({ ok: true, id: row.id as string, rev: row.rev as number })
+  })
+  app.patch('/api/my-stories/:id/world', limitBody, async (c) => {
+    const id = uuid(c.req.param('id'))
+    const WorldPatchSchema = z
+      .object({
+        premise: z.string().max(7500),
+        expectedRev: z.number().int().min(0).optional(),
+      })
+      .strict()
+    const parsed = WorldPatchSchema.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const synopsis = parsed.data.premise.slice(0, 3750)
+    const row = await asCreator(c, async (db, user) => {
+      // Section-scoped delta autosave with optional optimistic concurrency guard (409 on stale rev).
+      const { rows } = await db.query(
+        `UPDATE created_stories
+         SET draft = CASE
+           WHEN draft ? 'saga' THEN
+             jsonb_set(
+               jsonb_set(draft, '{synopsis}', to_jsonb($3::text), true),
+               '{saga,worldBible,premise}', to_jsonb($4::text), true
+             )
+           ELSE jsonb_set(draft, '{synopsis}', to_jsonb($3::text), true)
+         END,
+             rev = rev + 1,
+             updated_at = now()
+         WHERE id = $1 AND author_id = $2
+           AND ($5::int IS NULL OR rev = $5::int)
+         RETURNING id, rev`,
+        [id, user, synopsis, parsed.data.premise, parsed.data.expectedRev ?? null],
+      )
+      if (!rows[0] && parsed.data.expectedRev !== undefined) {
+        throw new AppError(409, 'BAD_REQUEST')
+      }
       return found(rows[0])
     })
     return c.json({ ok: true, id: row.id as string, rev: row.rev as number })
@@ -481,5 +528,388 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
       : null
     if (!slug.success || !published) throw new AppError(404, 'NOT_FOUND')
     return c.json(toPoster(slug.data, published.story, published.artists))
+  })
+
+  // Real 0-Coin Live AI Draft Preview (Replaces fake echo replies inside Studio iPhone & Desktop Preview!)
+  const PreviewReplyBody = z
+    .object({
+      locale: z.enum(['th', 'en', 'ja', 'ko', 'zh-TW', 'es', 'pt-BR', 'vi', 'id']).default('th'),
+      threadKind: z.enum(['soul_rp', 'episode_dm']).default('soul_rp'),
+      storyTitle: z.string().min(1).max(120),
+      characterName: z.string().min(1).max(80),
+      characterBio: z.string().max(4000).default(''),
+      activeSceneText: z.string().max(1500).optional(),
+      playerName: z.string().max(60).optional(),
+      reduceProtagonistSpeech: z.boolean().default(true),
+      oocDirectives: z.array(z.string().max(400)).max(8).optional(),
+      lorebook: z
+        .array(
+          z
+            .object({
+              id: z.string().max(64),
+              title: z.string().max(80),
+              keywords: z.array(z.string().max(60)).max(12),
+              content: z.string().max(800),
+              enabled: z.boolean().default(true),
+              priority: z.number().int().min(0).max(100).default(10),
+              stickyTurns: z.number().int().min(0).max(20).default(0),
+              cooldownTurns: z.number().int().min(0).max(20).default(0),
+            })
+            .strict(),
+        )
+        .max(100)
+        .optional(),
+      history: z
+        .array(
+          z
+            .object({
+              sender: z.enum(['player', 'character']),
+              body: z.string().max(800),
+            })
+            .strict(),
+        )
+        .max(8)
+        .default([]),
+      playerText: z.string().min(1).max(400),
+    })
+    .strict()
+
+  app.post('/api/my-stories/preview-reply', async (c) => {
+    const user = await creatorOf(c)
+    await enforceLimit(rateLimiter, 'preview-reply', user, 30, HOUR_MS)
+    const parsed = PreviewReplyBody.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const d = parsed.data
+    if (checkSafeText(d.playerText)) throw new AppError(422, 'CONTENT_REFUSED')
+    if (!openRouterApiKey) throw new AppError(503, 'INTERNAL_ERROR')
+
+    const activeLore =
+      d.lorebook && d.lorebook.length > 0
+        ? evaluateLorebookEntries(
+            d.lorebook,
+            `${d.history.map((h) => h.body).join('\n')}\n${d.playerText}`,
+            { turn: d.history.length, stickyUntil: {}, cooldownUntil: {} },
+          ).active
+        : undefined
+
+    const bio = [d.characterBio, d.activeSceneText ? `Current Scene: ${d.activeSceneText}` : '']
+      .filter(Boolean)
+      .join('\n\n')
+    const res = await generateSoulChatReply(
+      {
+        locale: d.locale === 'th' ? 'th' : 'en',
+        threadKind: d.threadKind,
+        modelTier: 'economy',
+        characterName: d.characterName,
+        characterBio: bio || d.storyTitle,
+        storyTitle: d.storyTitle,
+        playerName: d.playerName || (d.locale === 'th' ? 'คุณ' : 'You'),
+        memoryLines: [],
+        reduceProtagonistSpeech: d.reduceProtagonistSpeech,
+        ...(activeLore && activeLore.length > 0 ? { loreEntries: activeLore } : {}),
+        ...(d.oocDirectives && d.oocDirectives.length > 0
+          ? { oocDirectives: d.oocDirectives }
+          : {}),
+        history: d.history,
+        playerText: d.playerText,
+      },
+      { apiKey: openRouterApiKey, fetchFn },
+    )
+    if (!res || res.bubbles.length === 0) {
+      throw new AppError(503, 'INTERNAL_ERROR')
+    }
+    return c.json({
+      bubbles: res.bubbles,
+      mood: res.meta.mood ?? 'neutral',
+      choices: res.meta.choices ?? [],
+      modelUsed: res.modelUsed,
+    })
+  })
+
+  // Public Souls Discovery Feed (/souls Khui-AI-style portrait cards — 100% real published Souls!)
+  app.get('/api/souls', async (c) => {
+    if (!pool) return c.json({ items: [] })
+    const sort = c.req.query('sort') ?? 'popular'
+    const orderSql =
+      sort === 'newest'
+        ? 's.updated_at DESC'
+        : sort === 'trending'
+          ? 'hearts DESC, plays DESC, s.updated_at DESC'
+          : 'plays DESC, hearts DESC, s.updated_at DESC'
+    const items = await runPublic(async () => {
+      const { rows } = await pool.query<{
+        slug: string
+        story: unknown
+        plays: number
+        hearts: number
+        updated_at: Date
+      }>(
+        `SELECT s.slug, v.story, s.updated_at,
+           (SELECT count(*)::int FROM story_plays p WHERE p.slug = s.slug::text) AS plays,
+           (SELECT count(*)::int FROM story_hearts h WHERE h.slug = s.slug) AS hearts
+         FROM created_stories s
+         JOIN created_story_versions v ON v.slug = s.slug AND v.version = s.version
+         LEFT JOIN story_listings l ON l.slug = s.slug
+         WHERE COALESCE(l.state, 'link') <> 'removed'
+           AND (
+             v.story->>'format' = 'chat-rp'
+             OR COALESCE((v.story->'presentation'->>'isSoulOnly')::boolean, false) = true
+           )
+         ORDER BY ${orderSql}
+         LIMIT 60`,
+      )
+      return rows.flatMap((row) => {
+        const parsed = CreatedStory.safeParse(row.story)
+        if (!parsed.success) return []
+        const st = parsed.data
+        const lead = st.cast[0]
+        const greeting =
+          st.soulConfig?.openingScenes?.[0]?.greeting?.trim() ||
+          st.scenes[0]?.lines?.[0]?.say?.trim() ||
+          st.tagline
+        return [
+          {
+            id: row.slug,
+            storySlug: row.slug,
+            title: st.title,
+            characterId: lead?.id ?? 'lead',
+            characterName: lead?.name ?? st.title,
+            portrait: lead?.portrait ?? coverOf(st).portrait ?? 'cast.astra.selena.neutral',
+            backdrop: coverOf(st).backdrop,
+            tagline: st.tagline,
+            greeting: greeting.slice(0, 220),
+            flag: st.soulConfig?.flagLevel ?? 'green',
+            rating: st.soulConfig?.contentRating ?? 'pg',
+            tags: st.soulConfig?.tags ?? st.tags ?? [],
+            genre: st.genre ?? 'romance',
+            plays: Number(row.plays ?? 0),
+            hearts: Number(row.hearts ?? 0),
+            updatedAt: row.updated_at.toISOString(),
+            isCommunity: true,
+          },
+        ]
+      })
+    })
+    return c.json({ items })
+  })
+
+  // Creator Story Translations: Inspect ($0), Manual Edit ($0), and 1-Click AI Localization (15 coins/locale or 60 coins for all 8)
+  const ALL_TRANSLATION_LOCALES = [
+    'th',
+    'en',
+    'ja',
+    'ko',
+    'zh-TW',
+    'es',
+    'pt-BR',
+    'vi',
+    'id',
+  ] as const
+
+  app.get('/api/my-stories/:id/translations', async (c) => {
+    const id = uuid(c.req.param('id'))
+    const items = await asCreator(c, async (db, user) => {
+      const own = await db.query('SELECT id FROM created_stories WHERE id=$1 AND author_id=$2', [
+        id,
+        user,
+      ])
+      found(own.rows[0])
+      const { rows } = await db.query<{
+        locale: string
+        title: string
+        tagline: string
+        payload: Record<string, unknown>
+        source: string
+        status: string
+        updated_at: Date
+      }>(
+        `SELECT DISTINCT ON (locale) locale, title, tagline, payload, source, status, updated_at
+         FROM story_translations
+         WHERE story_id = $1 AND author_id = $2
+         ORDER BY locale, version DESC, updated_at DESC`,
+        [id, user],
+      )
+      return rows.map((r) => ({
+        locale: r.locale,
+        title: r.title,
+        tagline: r.tagline,
+        payload: r.payload ?? {},
+        source: r.source,
+        status: r.status,
+        updatedAt: r.updated_at instanceof Date ? r.updated_at.toISOString() : String(r.updated_at),
+      }))
+    })
+    return c.json({ items })
+  })
+
+  const SaveTranslationBody = z
+    .object({
+      title: z.string().min(1).max(160),
+      tagline: z.string().max(280).default(''),
+      synopsis: z.string().max(4000).optional(),
+      openingLine: z.string().max(600).optional(),
+    })
+    .strict()
+
+  app.put('/api/my-stories/:id/translations/:locale', async (c) => {
+    const id = uuid(c.req.param('id'))
+    const targetLocale = z.enum(ALL_TRANSLATION_LOCALES).safeParse(c.req.param('locale'))
+    if (!targetLocale.success) throw new AppError(400, 'BAD_REQUEST')
+    const parsed = SaveTranslationBody.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const d = parsed.data
+    const payload = {
+      ...(d.synopsis !== undefined ? { synopsis: d.synopsis } : {}),
+      ...(d.openingLine !== undefined ? { openingLine: d.openingLine } : {}),
+    }
+    const saved = await asCreator(c, async (db, user) => {
+      const own = await db.query<{ version: number | null }>(
+        'SELECT version FROM created_stories WHERE id=$1 AND author_id=$2',
+        [id, user],
+      )
+      const storyRow = found(own.rows[0])
+      const ver = storyRow.version ?? 0
+      await db.query(
+        `INSERT INTO story_translations (story_id, version, locale, author_id, title, tagline, payload, source, status)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, 'creator', 'published')
+         ON CONFLICT (story_id, version, locale)
+         DO UPDATE SET title=EXCLUDED.title, tagline=EXCLUDED.tagline, payload=story_translations.payload || EXCLUDED.payload, source='creator', updated_at=now()`,
+        [id, ver, targetLocale.data, user, d.title, d.tagline, JSON.stringify(payload)],
+      )
+      return { locale: targetLocale.data, title: d.title, tagline: d.tagline, payload }
+    })
+    return c.json(saved)
+  })
+
+  const TranslateRequestBody = z
+    .object({
+      locales: z.array(z.enum(ALL_TRANSLATION_LOCALES)).min(1).max(8),
+    })
+    .strict()
+
+  app.post('/api/my-stories/:id/translate', async (c) => {
+    const id = uuid(c.req.param('id'))
+    const user = await creatorOf(c)
+    if (!pool || !openRouterApiKey) throw new AppError(503, 'INTERNAL_ERROR')
+    await enforceLimit(rateLimiter, 'story-translate', user, 15, HOUR_MS)
+    const parsed = TranslateRequestBody.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const storyRow = await asCreator(c, async (db, u) => {
+      const { rows } = await db.query<{ draft: unknown; version: number | null }>(
+        'SELECT draft, version FROM created_stories WHERE id=$1 AND author_id=$2',
+        [id, u],
+      )
+      return found(rows[0])
+    })
+    const draft = CreatedStory.parse(storyRow.draft)
+    const targets = [...new Set(parsed.data.locales)].filter((loc) => loc !== draft.locale)
+    if (targets.length === 0) return c.json({ translated: [], coinsCharged: 0 })
+
+    // Pricing: 15 coins per language, capped at 60 coins bundle for 4+ / all 8 languages
+    const quotedCoins = Math.min(60, targets.length * 15)
+    const holdKey = `translate:${id}:${Date.now()}`
+    if (walletStore && quotedCoins > 0) {
+      const held = await walletStore.holdAiCoins(user, holdKey, quotedCoins)
+      if (held < quotedCoins) {
+        if (held > 0) await walletStore.settleAiCoins(user, holdKey, 0)
+        return c.json({ error: 'INSUFFICIENT_COINS', required: quotedCoins, available: held }, 402)
+      }
+    }
+
+    const openingLine =
+      draft.soulConfig?.openingScenes?.[0]?.greeting ||
+      draft.scenes[0]?.lines?.[0]?.say ||
+      draft.tagline
+    const sourcePack = {
+      title: draft.title,
+      tagline: draft.tagline,
+      synopsis: (draft.synopsis ?? '').slice(0, 1800),
+      openingLine: openingLine.slice(0, 500),
+      endings: draft.endings
+        .slice(0, 10)
+        .map((e) => ({ id: e.id, title: e.title, text: e.text.slice(0, 220) })),
+      scenes: draft.scenes.slice(0, 12).map((s) => ({
+        id: s.id,
+        name: s.name,
+        lines: s.lines.slice(0, 6).map((l) => l.say.slice(0, 220)),
+      })),
+    }
+
+    const translated: Array<{
+      locale: string
+      title: string
+      tagline: string
+      payload: Record<string, unknown>
+    }> = []
+
+    try {
+      for (const loc of targets) {
+        const res = await callOpenRouterChat(
+          {
+            feature: 'story_translate',
+            title: 'Excuse Podium Story Localization',
+            models: ['google/gemini-3.1-flash-lite', 'openai/gpt-4o-mini'],
+            temperature: 0.3,
+            maxTokens: 3200,
+            timeoutMs: 35_000,
+            responseFormat: { type: 'json_object' },
+            messages: [
+              {
+                role: 'system',
+                content: `You are a native literary & visual novel translator. Translate the JSON fields naturally into locale="${loc}" preserving dramatic tone, honorifics, and character voice. Return STRICT JSON with exact keys: { "title", "tagline", "synopsis", "openingLine", "endings": [{"id","title","text"}], "scenes": [{"id","name","lines":[]}] }.`,
+              },
+              { role: 'user', content: JSON.stringify(sourcePack) },
+            ],
+          },
+          { apiKey: openRouterApiKey, fetchFn },
+        )
+        if (!res?.text) continue
+        try {
+          const clean = res.text
+            .replace(/^```(?:json)?\s*/i, '')
+            .replace(/\s*```$/i, '')
+            .trim()
+          const obj = JSON.parse(clean) as Record<string, unknown>
+          const title =
+            typeof obj.title === 'string' && obj.title.trim()
+              ? obj.title.trim().slice(0, 160)
+              : draft.title
+          const tagline =
+            typeof obj.tagline === 'string' ? obj.tagline.trim().slice(0, 280) : draft.tagline
+          const payload = {
+            synopsis: typeof obj.synopsis === 'string' ? obj.synopsis.trim().slice(0, 4000) : '',
+            openingLine:
+              typeof obj.openingLine === 'string' ? obj.openingLine.trim().slice(0, 600) : '',
+            endings: Array.isArray(obj.endings) ? obj.endings : [],
+            scenes: Array.isArray(obj.scenes) ? obj.scenes : [],
+          }
+          const ver = storyRow.version ?? 0
+          await withUserScope(pool, user, (db) =>
+            db.query(
+              `INSERT INTO story_translations (story_id, version, locale, author_id, title, tagline, payload, source, status)
+               VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, 'ai', 'published')
+               ON CONFLICT (story_id, version, locale)
+               DO UPDATE SET title=EXCLUDED.title, tagline=EXCLUDED.tagline, payload=EXCLUDED.payload, source='ai', updated_at=now()`,
+              [id, ver, loc, user, title, tagline, JSON.stringify(payload)],
+            ),
+          )
+          translated.push({ locale: loc, title, tagline, payload })
+        } catch {
+          // skip malformed locale JSON
+        }
+      }
+
+      const settled = translated.length > 0 ? Math.min(60, translated.length * 15) : 0
+      if (walletStore && quotedCoins > 0) {
+        await walletStore.settleAiCoins(user, holdKey, settled).catch(() => undefined)
+      }
+      return c.json({ translated, coinsCharged: settled })
+    } catch (err) {
+      if (walletStore && quotedCoins > 0) {
+        await walletStore.settleAiCoins(user, holdKey, 0).catch(() => undefined)
+      }
+      throw err
+    }
   })
 }

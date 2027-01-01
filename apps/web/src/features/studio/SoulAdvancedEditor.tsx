@@ -49,12 +49,17 @@ const CURATED_SOUL_TAGS = [
 export function SoulAdvancedEditor({
   value,
   onChange,
+  lockedTab,
 }: {
   value: SoulConfig
   onChange: (next: SoulConfig) => void
+  /** When mounted inside dedicated SoulStudioWorkspace sidebar, pins a specific tab and hides redundant inner tab strip. */
+  lockedTab?: SoulTab | undefined
 }) {
   const { t } = useTranslation('studio')
-  const [tab, setTab] = useState<SoulTab>('identity')
+  const [internalTab, setInternalTab] = useState<SoulTab>(lockedTab ?? 'identity')
+  const tab: SoulTab = lockedTab ?? internalTab
+  const setTab = setInternalTab
   const [showOocModal, setShowOocModal] = useState(false)
 
   const patch = (partial: Partial<SoulConfig>) => onChange({ ...value, ...partial })
@@ -70,35 +75,37 @@ export function SoulAdvancedEditor({
 
   return (
     <div className="flex flex-col gap-4 rounded-card border border-cream/[0.12] bg-ink/80 p-4">
-      {/* Top 5-Tab Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/[0.08] pb-3">
-        <div className="flex flex-wrap gap-1 rounded-md bg-cream/[0.05] p-0.5">
-          {(
-            [
-              ['identity', t('v4.soulAdv.tabIdentity')],
-              ['openings', `${t('v4.soulAdv.tabOpenings')} (${value.openingScenes.length}/3)`],
-              ['missions', `${t('v4.soulAdv.tabMissions')} (${value.missions.length}/10)`],
-              ['lorebook', `${t('v4.soulAdv.tabLorebook')} (${value.lorebook.length})`],
-              ['tags', t('v4.soulAdv.tabTags')],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setTab(id)}
-              className={`cursor-pointer rounded-sm px-2.5 py-1 text-micro font-semibold transition-colors ${
-                tab === id ? 'bg-marquee text-ink' : 'text-cream/65 hover:text-cream'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+      {/* Top 5-Tab Bar (hidden when controlled by SoulStudioWorkspace Left Sidebar) */}
+      {!lockedTab && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/[0.08] pb-3">
+          <div className="flex flex-wrap gap-1 rounded-md bg-cream/[0.05] p-0.5">
+            {(
+              [
+                ['identity', t('v4.soulAdv.tabIdentity')],
+                ['openings', `${t('v4.soulAdv.tabOpenings')} (${value.openingScenes.length}/3)`],
+                ['missions', `${t('v4.soulAdv.tabMissions')} (${value.missions.length}/10)`],
+                ['lorebook', `${t('v4.soulAdv.tabLorebook')} (${value.lorebook.length})`],
+                ['tags', t('v4.soulAdv.tabTags')],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setTab(id)}
+                className={`cursor-pointer rounded-sm px-2.5 py-1 text-micro font-semibold transition-colors ${
+                  tab === id ? 'bg-marquee text-ink' : 'text-cream/65 hover:text-cream'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-pill bg-marquee/15 px-2.5 py-0.5 text-micro font-medium text-marquee">
+            <IconSparkles size={11} />
+            {t('v4.soulAdv.advancedBadge')}
+          </span>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-pill bg-marquee/15 px-2.5 py-0.5 text-micro font-medium text-marquee">
-          <IconSparkles size={11} />
-          {t('v4.soulAdv.advancedBadge')}
-        </span>
-      </div>
+      )}
 
       {/* TAB 1: Identity & OOC Directives */}
       {tab === 'identity' && (

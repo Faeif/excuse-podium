@@ -10,7 +10,8 @@
     "joinRoom": "방 입장",
     "hostProfileAlt": "호스트 프로필",
     "primaryLabel": "주요 내비게이션",
-    "chat": "채팅"
+    "chat": "채팅",
+    "souls": "AI 소울"
   },
   "joinModal": {
     "title": "친구 방 입장",

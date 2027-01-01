@@ -8,6 +8,8 @@ import {
 } from '@ep/contracts'
 import { type ClipboardEvent, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { MakerLogo } from '../../ui/Logo.tsx'
+import { makerOf } from '../../ui/makers.ts'
 import {
   IconCoin,
   IconPalette,
@@ -324,7 +326,13 @@ export function AssetGenModal({
                               : 'bg-ink/70 text-cream/70 ring-1 ring-cream/[0.08] hover:text-cream'
                           }`}
                         >
-                          <span className="truncate font-medium">{m.name}</span>
+                          <span className="flex min-w-0 items-center gap-1.5">
+                            <MakerLogo
+                              maker={makerOf({ id: m.id, name: m.name })}
+                              className="size-4 shrink-0"
+                            />
+                            <span className="truncate font-medium">{m.name}</span>
+                          </span>
                           <span className="shrink-0 font-mono text-micro text-marquee tabular-nums">
                             {drawCoins(m, target.kind, validDrawRefCount)}
                           </span>

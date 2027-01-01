@@ -10,8 +10,11 @@ import type {
 } from '@ep/contracts'
 import { isStrong } from './catalogue.ts'
 
-type Theme = Exclude<StageMusic, 'quiet'>
-const themeOf = (backdrop: string): Theme => sceneSoundOf(backdrop)?.theme ?? 'playful'
+type Theme = Exclude<StageMusic, 'quiet'> | 'throne' | 'cozy'
+const themeOf = (backdrop: string): Theme => {
+  const raw = sceneSoundOf(backdrop)?.theme
+  return raw && raw in PLANS ? (raw as Theme) : 'playful'
+}
 
 /** What the stage does while one line is said. */
 export interface Direction {
@@ -131,6 +134,16 @@ const PLANS: Record<Theme, readonly (readonly StageShot[])[]> = {
     ['whip', 'hand'],
     ['cuts', 'whip'],
   ],
+  throne: [
+    ['rise', 'pull'],
+    ['cuts', 'closer'],
+    ['pan', 'rise', 'closer'],
+  ],
+  cozy: [
+    ['blur', 'pull'],
+    ['pan', 'closer'],
+    ['sway', 'pull'],
+  ],
 }
 
 const CUTS: Record<Theme, readonly StageCut[]> = {
@@ -150,6 +163,8 @@ const CUTS: Record<Theme, readonly StageCut[]> = {
   detective: ['blinds', 'black'],
   dreamy: ['iris', 'white'],
   chase: ['wipe', 'white'],
+  throne: ['curtain', 'doors'],
+  cozy: ['black', 'page'],
 }
 
 const LETTERS_PER_SHOT = 60
@@ -171,12 +186,15 @@ function feelingOf({ say, pose }: SoloBeat, theme: Theme): Feeling {
 }
 
 function open(line: string, theme: Theme): Direction {
-  const shots = pick(PLANS[theme], line)
-  const isQuiet = theme === 'spooky' || theme === 'tense' || theme === 'romantic'
+  const plans = PLANS[theme] ?? PLANS.playful
+  const cuts = CUTS[theme] ?? CUTS.playful
+  const shots = pick(plans, line)
+  const isQuiet =
+    theme === 'spooky' || theme === 'tense' || theme === 'romantic' || theme === 'cozy'
   return {
     effects: theme === 'spooky' ? [{ id: 'flicker' }] : [],
     shots: shots.slice(0, Math.max(1, Math.ceil(line.length / LETTERS_PER_SHOT))),
-    cut: pick(CUTS[theme], line),
+    cut: pick(cuts, line),
     opening: isQuiet ? 'stamp' : 'band',
   }
 }

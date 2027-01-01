@@ -10,7 +10,8 @@
     "joinRoom": "Vào phòng",
     "hostProfileAlt": "Hồ sơ chủ phòng",
     "primaryLabel": "Điều hướng chính",
-    "chat": "Trò chuyện"
+    "chat": "Trò chuyện",
+    "souls": "Trò chuyện AI"
   },
   "joinModal": {
     "title": "Vào phòng của bạn bè",

@@ -28,6 +28,7 @@ export const InsideAppShell = createContext(false)
 
 const NAV_ITEMS = [
   { href: '/', labelKey: 'nav.episodes' },
+  { href: '/souls', labelKey: 'nav.souls' },
   { href: '/create', labelKey: 'nav.create' },
   { href: '/settings', labelKey: 'nav.settings' },
 ] as const

@@ -10,7 +10,8 @@
     "joinRoom": "Join room",
     "hostProfileAlt": "Host profile",
     "primaryLabel": "Primary Navigation",
-    "chat": "Chat"
+    "chat": "Chat",
+    "souls": "AI Souls"
   },
   "joinModal": {
     "title": "Join a friend's room",

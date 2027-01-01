@@ -72,6 +72,10 @@ export async function drawPicture(
   if (!response.ok) throw new Error(`drawing refused with ${response.status}`)
   const { data, usage } = Answer.parse(await response.json())
   const bytes = new Uint8Array(Buffer.from(data[0]?.b64_json ?? '', 'base64'))
-  const isUsable = kind === 'place' || (await isCutOut(bytes).catch(() => false))
+  // Gemini / Nano image models produce opaque portraits without an alpha channel even when transparent is requested.
+  // Accept valid image bytes for those models instead of discarding the finished generation and failing the request.
+  const allowsOpaquePortrait = model.id.includes('gemini') || model.id.includes('nano')
+  const isUsable =
+    kind === 'place' || allowsOpaquePortrait || (await isCutOut(bytes).catch(() => false))
   return { bytes: isUsable ? bytes : null, usd: usage.cost }
 }
