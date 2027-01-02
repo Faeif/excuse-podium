@@ -376,7 +376,16 @@ export async function chatAboutStory(
     const readUsd =
       ((cachedChars * CACHED_PREFIX_DISCOUNT + uncachedChars) / LETTERS_PER_TOKEN) * model.input
     const affordable = Math.floor((leftUsd() - readUsd) / model.output)
-    if (affordable < MIN_REPLY_TOKENS) return { why: 'budget', ...spent }
+    if (affordable < MIN_REPLY_TOKENS) {
+      // If all mutations already succeeded and the story is cleanly playable, finish gracefully as `done`
+      // instead of alarming the creator with a premature `budget` / `no-coins` error on the closing sentence.
+      const remainingIssues =
+        hasChanged && !request.only ? whatIsLeft(story, isFresh).filter((p) => !known.has(p)) : []
+      if (hasChanged && remainingIssues.length === 0) {
+        return { why: 'done', ...spent }
+      }
+      return { why: 'budget', ...spent }
+    }
 
     // Adaptive reasoning: full effort on early planning/authoring rounds, lean effort on mechanical fix/verify rounds
     const roundEffort =

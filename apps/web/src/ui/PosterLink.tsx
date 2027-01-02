@@ -25,6 +25,13 @@ interface PosterLinkProps {
   children?: ReactNode
 }
 
+function resolvePosterImg(id: string | undefined): string | null {
+  if (!id) return null
+  if (id.startsWith('cas.')) return `/api/assets/${id}`
+  if (id.startsWith('/')) return id
+  return hasAsset(id) ? assetUrl(id, 512) : null
+}
+
 /** A story as a poster: its place, its main character, and what it is about. */
 export function PosterLink({
   href,
@@ -40,6 +47,8 @@ export function PosterLink({
   onOpen,
   children,
 }: PosterLinkProps) {
+  const backdropSrc = resolvePosterImg(backdrop)
+  const portraitSrc = resolvePosterImg(portrait)
   return (
     <Link
       href={href}
@@ -57,18 +66,18 @@ export function PosterLink({
           visualArt
         ) : (
           <>
-            {hasAsset(backdrop) && (
+            {backdropSrc && (
               <img
-                src={assetUrl(backdrop, 512)}
+                src={backdropSrc}
                 alt=""
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 size-full object-cover brightness-75"
               />
             )}
-            {hasAsset(portrait) && (
+            {portraitSrc && (
               <img
-                src={assetUrl(portrait, 512)}
+                src={portraitSrc}
                 alt=""
                 loading="lazy"
                 decoding="async"

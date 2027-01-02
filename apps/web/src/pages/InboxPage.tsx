@@ -265,19 +265,45 @@ export function InboxPage() {
     let active = true
     setState({ status: 'loading' })
     fetchInbox(locale).then(
-      (res) => {
+      async (res) => {
         if (!active) return
-        if (res === 'signedOut') setState({ status: 'signedOut' })
-        else {
-          setState({ status: 'ready', threads: res.threads, quota: res.quota })
-          setActiveStory((cur) => {
-            if (requestedStory && res.threads.some((th) => th.story === requestedStory)) {
-              return requestedStory
+        if (res === 'signedOut') {
+          setState({ status: 'signedOut' })
+          return
+        }
+        let nextThreads = res.threads
+        let nextQuota = res.quota
+        const requestedKind = params.get('kind') === 'soul_rp' ? 'soul_rp' : undefined
+        // When arriving from `/souls` -> "Start Chat" on a new character not yet in inbox, auto-initialize their thread!
+        if (requestedStory && !nextThreads.some((th) => th.story === requestedStory)) {
+          try {
+            const started = await startInboxThread(requestedStory, { locale })
+            if (active && started !== 'signedOut' && started?.thread) {
+              nextThreads = [
+                started.thread,
+                ...nextThreads.filter((th) => th.story !== started.thread.story),
+              ]
+              if (started.quota) nextQuota = started.quota
+              if (requestedKind === 'soul_rp') {
+                setThreadRoomKind(started.thread.story, 'soul_rp')
+              }
             }
-            if (cur && res.threads.some((th) => th.story === cur)) return cur
-            return res.threads[0]?.story ?? null
-          })
-          if (requestedStory) setMobileShowThread(true)
+          } catch {
+            // If slug cannot be started, fall through to existing threads gracefully
+          }
+        }
+        if (!active) return
+        setState({ status: 'ready', threads: nextThreads, quota: nextQuota })
+        setActiveStory((cur) => {
+          if (requestedStory && nextThreads.some((th) => th.story === requestedStory)) {
+            return requestedStory
+          }
+          if (cur && nextThreads.some((th) => th.story === cur)) return cur
+          return nextThreads[0]?.story ?? null
+        })
+        if (requestedStory) {
+          if (requestedKind === 'soul_rp') setThreadRoomKind(requestedStory, 'soul_rp')
+          setMobileShowThread(true)
         }
       },
       () => active && setState({ status: 'failed' }),

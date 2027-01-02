@@ -102,6 +102,28 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
       return 420
     }
   })
+  const [viewportW, setViewportW] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1440,
+  )
+  useEffect(() => {
+    const onResize = () => setViewportW(window.innerWidth)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  // Mathematically guarantee the center workspace stays >= 460px wide even when AI Rail + Preview are both open on 1280-1366px laptops!
+  const effectiveSidebarCollapsed =
+    sidebarCollapsed || (showAiRail && showPreview && viewportW < 1500)
+  const reservedSidebarW = effectiveSidebarCollapsed ? 56 : 200
+  const maxSideTotal = Math.max(540, viewportW - reservedSidebarW - 460)
+  const effectiveAiWidth =
+    showAiRail && showPreview
+      ? Math.max(260, Math.min(aiWidth, Math.floor(maxSideTotal * 0.48)))
+      : aiWidth
+  const effectivePreviewWidth =
+    showAiRail && showPreview
+      ? Math.max(280, Math.min(previewWidth, Math.floor(maxSideTotal * 0.52)))
+      : previewWidth
   const [draggingPane, setDraggingPane] = useState<'ai' | 'preview' | null>(null)
   const [mobilePane, setMobilePane] = useState<'ai' | 'flow' | 'stage' | 'media' | 'preview'>(
     idea ? 'ai' : 'flow',
@@ -463,14 +485,14 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             {/* Collapsible Frontia Left Navigation Sidebar (52px Icon Rail <-> 196px Full, 100% Working Items w/ Icons!) */}
             <aside
               className={`hidden shrink-0 flex-col gap-3 overflow-y-auto border-r border-cream/[0.08] bg-ink py-3 transition-[width] duration-150 [scrollbar-width:thin] lg:flex ${
-                sidebarCollapsed ? 'w-13 items-center px-1.5' : 'w-49 px-2.5'
+                effectiveSidebarCollapsed ? 'w-13 items-center px-1.5' : 'w-49 px-2.5'
               }`}
             >
               {/* Collapse/Expand Rail Toggle */}
               <div
-                className={`flex w-full items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between px-1.5'}`}
+                className={`flex w-full items-center ${effectiveSidebarCollapsed ? 'justify-center' : 'justify-between px-1.5'}`}
               >
-                {!sidebarCollapsed && (
+                {!effectiveSidebarCollapsed && (
                   <span className="text-micro font-semibold tracking-wide text-cream/40">
                     {isSoulProject ? t('v6.studioBadgeSoul') : t('v6.studioBadgeEpisode')}
                   </span>
@@ -478,8 +500,12 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                 <button
                   type="button"
                   onClick={toggleSidebarCollapsed}
-                  title={sidebarCollapsed ? t('v6.expandSidebar') : t('v6.collapseSidebar')}
-                  aria-label={sidebarCollapsed ? t('v6.expandSidebar') : t('v6.collapseSidebar')}
+                  title={
+                    effectiveSidebarCollapsed ? t('v6.expandSidebar') : t('v6.collapseSidebar')
+                  }
+                  aria-label={
+                    effectiveSidebarCollapsed ? t('v6.expandSidebar') : t('v6.collapseSidebar')
+                  }
                   className="flex size-7 cursor-pointer items-center justify-center rounded-sm text-cream/55 hover:bg-cream/[0.07] hover:text-cream"
                 >
                   <IconPanelLeft size={14} />
@@ -506,7 +532,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                         title={label}
                         onClick={() => setSoulSection(id)}
                         className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-2 text-left text-caption font-medium transition-colors ${
-                          sidebarCollapsed ? 'justify-center px-0' : ''
+                          effectiveSidebarCollapsed ? 'justify-center px-0' : ''
                         } ${
                           active
                             ? 'bg-marquee/15 text-marquee'
@@ -514,7 +540,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                         }`}
                       >
                         <Icon size={15} className="shrink-0" />
-                        {!sidebarCollapsed && <span className="truncate">{label}</span>}
+                        {!effectiveSidebarCollapsed && <span className="truncate">{label}</span>}
                       </button>
                     )
                   })}
@@ -524,7 +550,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                 <>
                   {/* Group 1: พื้นฐาน (Basics) */}
                   <div className="flex w-full flex-col gap-0.5">
-                    {!sidebarCollapsed && (
+                    {!effectiveSidebarCollapsed && (
                       <p className="px-2 pb-1 text-micro font-semibold tracking-wide text-cream/40">
                         {t('v6.groupBasics')}
                       </p>
@@ -579,7 +605,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                         title={label}
                         onClick={onClick}
                         className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
-                          sidebarCollapsed ? 'justify-center px-0 py-2' : ''
+                          effectiveSidebarCollapsed ? 'justify-center px-0 py-2' : ''
                         } ${
                           active
                             ? 'bg-cream/[0.12] text-cream'
@@ -587,14 +613,14 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                         }`}
                       >
                         <Icon size={15} className="shrink-0" />
-                        {!sidebarCollapsed && <span className="truncate">{label}</span>}
+                        {!effectiveSidebarCollapsed && <span className="truncate">{label}</span>}
                       </button>
                     ))}
                   </div>
 
                   {/* Group 2: ตั้งค่าตอน (Episode Settings — Real Runtime Controls!) */}
                   <div className="flex w-full flex-col gap-0.5 border-t border-cream/[0.07] pt-3">
-                    {!sidebarCollapsed && (
+                    {!effectiveSidebarCollapsed && (
                       <p className="px-2 pb-1 text-micro font-semibold tracking-wide text-cream/40">
                         {t('v6.groupEpisode')}
                       </p>
@@ -617,7 +643,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                             setSettingsSection(sec)
                           }}
                           className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
-                            sidebarCollapsed ? 'justify-center px-0 py-2' : ''
+                            effectiveSidebarCollapsed ? 'justify-center px-0 py-2' : ''
                           } ${
                             active
                               ? 'bg-cream/[0.12] text-cream'
@@ -625,7 +651,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                           }`}
                         >
                           <Icon size={15} className="shrink-0" />
-                          {!sidebarCollapsed && <span className="truncate">{label}</span>}
+                          {!effectiveSidebarCollapsed && <span className="truncate">{label}</span>}
                         </button>
                       )
                     })}
@@ -633,7 +659,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
 
                   {/* Group 3: ฟีเจอร์ขั้นสูง (Advanced — Collapsible) */}
                   <div className="flex w-full flex-col gap-0.5 border-t border-cream/[0.07] pt-3">
-                    {!sidebarCollapsed && (
+                    {!effectiveSidebarCollapsed && (
                       <button
                         type="button"
                         onClick={() => setAdvancedOpen((v) => !v)}
@@ -643,7 +669,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                         <span>{advancedOpen ? '▾' : '▸'}</span>
                       </button>
                     )}
-                    {(sidebarCollapsed || advancedOpen) && (
+                    {(effectiveSidebarCollapsed || advancedOpen) && (
                       <>
                         <button
                           type="button"
@@ -653,7 +679,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                             setFlowSubTab('graph')
                           }}
                           className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
-                            sidebarCollapsed ? 'justify-center px-0 py-2' : ''
+                            effectiveSidebarCollapsed ? 'justify-center px-0 py-2' : ''
                           } ${
                             primaryTab === 'flow' && flowSubTab === 'graph'
                               ? 'bg-marquee/15 text-marquee'
@@ -661,7 +687,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                           }`}
                         >
                           <IconMapBranch size={15} className="shrink-0" />
-                          {!sidebarCollapsed && (
+                          {!effectiveSidebarCollapsed && (
                             <span className="truncate">{t('v6.navStoryDesign')}</span>
                           )}
                         </button>
@@ -670,7 +696,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                           title={t('v6.navStagePro')}
                           onClick={() => setPrimaryTab('stage')}
                           className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-left text-caption font-medium transition-colors ${
-                            sidebarCollapsed ? 'justify-center px-0 py-2' : ''
+                            effectiveSidebarCollapsed ? 'justify-center px-0 py-2' : ''
                           } ${
                             primaryTab === 'stage'
                               ? 'bg-marquee/15 text-marquee'
@@ -678,7 +704,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                           }`}
                         >
                           <IconStage size={15} className="shrink-0" />
-                          {!sidebarCollapsed && (
+                          {!effectiveSidebarCollapsed && (
                             <span className="truncate">{t('v6.navStagePro')}</span>
                           )}
                         </button>
@@ -689,7 +715,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
               )}
 
               {/* Bottom Director Guide Link */}
-              {!sidebarCollapsed && (
+              {!effectiveSidebarCollapsed && (
                 <div className="mt-auto w-full border-t border-cream/[0.07] pt-3">
                   <Link
                     href="/docs"
@@ -705,7 +731,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             {offer && (showAiRail || mobilePane === 'ai') && (
               <>
                 <aside
-                  style={{ '--ai-w': `${aiWidth}px` } as CSSProperties}
+                  style={{ '--ai-w': `${effectiveAiWidth}px` } as CSSProperties}
                   className={`flex min-h-0 flex-col border-r border-cream/[0.08] bg-ink p-3 lg:w-[var(--ai-w)] lg:shrink-0 ${
                     mobilePane === 'ai' ? 'flex-1 lg:flex-none' : 'hidden lg:flex'
                   }`}
@@ -830,7 +856,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                   }}
                 />
                 <aside
-                  style={{ '--pv-w': `${previewWidth}px` } as CSSProperties}
+                  style={{ '--pv-w': `${effectivePreviewWidth}px` } as CSSProperties}
                   className={`min-h-0 border-l border-cream/[0.08] lg:w-[var(--pv-w)] lg:shrink-0 ${
                     mobilePane === 'preview' ? 'flex-1 lg:flex-none' : 'hidden lg:block'
                   }`}

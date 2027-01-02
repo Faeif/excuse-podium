@@ -17,6 +17,9 @@ const withDashes = (hex: string) =>
   hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5')
 
 const OWN = new RegExp(`^own\\.([0-9a-f]{32})(?:\\.(${CAST_POSES.join('|')}))?$`)
+const OWN_LEGACY = new RegExp(
+  `^own\\.(place|character)\\.([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{32})(?:\\.(${CAST_POSES.join('|')}))?$`,
+)
 
 /** The asset name a story uses for somebody's own picture. Only characters have expressions. */
 export const ownAsset = (id: string, kind: PictureKind): `own.${string}` =>
@@ -25,11 +28,20 @@ export const ownAsset = (id: string, kind: PictureKind): `own.${string}` =>
 /** Which own picture an asset name means, or nothing for one of the game's. */
 export function readOwnAsset(asset: string) {
   const [, hex, pose] = OWN.exec(asset) ?? []
-  if (!hex) return null
+  if (hex) {
+    return {
+      id: withDashes(hex),
+      kind: pose ? ('character' as const) : ('place' as const),
+      pose: (pose ?? 'neutral') as CastPose,
+    }
+  }
+  const [, legacyKind, rawId, legacyPose] = OWN_LEGACY.exec(asset) ?? []
+  if (!legacyKind || !rawId) return null
+  const cleanHex = rawId.replaceAll('-', '')
   return {
-    id: withDashes(hex),
-    kind: pose ? ('character' as const) : ('place' as const),
-    pose: (pose ?? 'neutral') as CastPose,
+    id: withDashes(cleanHex),
+    kind: legacyKind as PictureKind,
+    pose: (legacyPose ?? 'neutral') as CastPose,
   }
 }
 
