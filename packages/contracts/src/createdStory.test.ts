@@ -332,4 +332,26 @@ describe('things in a scene', () => {
     )
     expect(problems({ scenes: scenes(shoe, ['ghost']), endings })).toContain('unknown-name kitchen')
   })
+
+  it('compiles cast members with fullProfile and creator-only metadata without throwing', () => {
+    const rich = story({
+      cast: [
+        {
+          id: 'mom',
+          name: 'แม่',
+          portrait: 'cast.mom.neutral',
+          about: 'อยากรู้ว่าใครกินเค้ก',
+          secret: '',
+          fullProfile: 'รายละเอียดตัวละครแบบยาวสำหรับ AI Director',
+          speechExamples: ['ใครกินเค้ก?'],
+          stressResponse: 'fight',
+          tensions: [],
+          outfitSprites: { default: { neutral: ['cast.mom.neutral'] } },
+        },
+      ],
+    })
+    const graph = compileCreatedStory(rich)
+    expect(graph.cast[0]?.id).toBe('mom')
+    expect(unreachedEndings(rich)).toEqual([])
+  })
 })

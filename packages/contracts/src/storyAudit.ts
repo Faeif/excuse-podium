@@ -196,12 +196,19 @@ export function evaluateProductionQuality(
   story: CreatedStory,
   opts?: { playtestPassed?: boolean | undefined; safetyPassed?: boolean | undefined },
 ): ProductionAuditReport {
+  const isSoul = Boolean(story.presentation?.isSoulOnly || story.format === 'chat-rp')
   const problems = findStoryProblems(story)
-  const unreached = problems.length === 0 ? (unreachedEndings(story) ?? []) : []
+  let unreached: string[] = []
+  if (!isSoul && problems.length === 0) {
+    try {
+      unreached = unreachedEndings(story) ?? []
+    } catch {
+      unreached = []
+    }
+  }
   const sagaNodes = story.saga?.eventGraph.nodes ?? []
   const sagaEdges = story.saga?.eventGraph.edges ?? []
   const nodeCount = Math.max(story.scenes.length, sagaNodes.length)
-  const isSoul = Boolean(story.presentation?.isSoulOnly || story.format === 'chat-rp')
 
   // 1. Graph & Playability (30 pts)
   let graphPts = 0

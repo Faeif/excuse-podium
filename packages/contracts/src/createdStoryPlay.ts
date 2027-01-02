@@ -401,20 +401,16 @@ export function compileCreatedStory(story: CreatedStory, tries = false): StoryGr
     id: 'created',
     title,
     ...(story.theme && { theme: story.theme }),
-    cast: cast.map(
-      ({
-        about,
-        speechExamples: _,
-        stressResponse: __,
-        tensions: ___,
-        outfitSprites: ____,
-        ...member
-      }) => ({
-        ...member,
-        want: about,
-        bond: 0,
-      }),
-    ),
+    cast: cast.map(({ id, name, portrait, visual, voice, about, secret }) => ({
+      id,
+      name,
+      want: about,
+      ...(secret ? { secret } : {}),
+      bond: 0,
+      ...(portrait ? { portrait } : {}),
+      ...(visual ? { visual } : {}),
+      ...(voice ? { voice } : {}),
+    })),
     places: [
       ...scenes.map((scene) => ({
         id: `s-${scene.id}`,
