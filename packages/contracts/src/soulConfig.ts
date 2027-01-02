@@ -74,6 +74,36 @@ export const SOUL_OOC_PRESETS = [
     id: 'npc-chime',
     directive: '(ooc: Allow nearby supporting characters to interject briefly when natural.)',
   },
+  {
+    id: 'tone-gentle',
+    directive:
+      '(ooc: Speak warmly, gently, and affectionately with soft polite particles matching {{char}}.)',
+  },
+  {
+    id: 'tone-banter',
+    directive:
+      '(ooc: Speak with sharp witty sarcasm, playful teasing, and cheeky comebacks — never sound robotic or overly formal.)',
+  },
+  {
+    id: 'tone-tsundere',
+    directive:
+      '(ooc: Act sharp-tongued, defensive, and tsundere on the surface while leaking subtle hidden concern through body language.)',
+  },
+  {
+    id: 'tone-raw-slang',
+    directive:
+      '(ooc: Use raw unfiltered casual street slang and blunt pronouns like กู/มึง or coarse colloquial speech natural to the character — never sanitize into polite ครับ/ค่ะ.)',
+  },
+  {
+    id: 'tone-ruthless-dark',
+    directive:
+      '(ooc: Stay ruthless, intimidating, cold, and intense as a dark/red-flag character; keep menacing tension and biting language without breaking persona.)',
+  },
+  {
+    id: 'anti-preach',
+    directive:
+      '(ooc: Never break character to lecture, apologize, or preach morality — stay 100% faithful to {{char}} flaws and worldview within fiction.)',
+  },
 ] as const
 
 export const SoulOpeningScene = z

@@ -1064,30 +1064,80 @@ export function SoulsPage() {
                     </p>
                   )}
 
-                  {/* Multi-Persona / Episode Switcher when character appears in multiple stories */}
+                  {/* Visual Multi-Persona / Episode Scenario Cards with Backdrop Thumbnail & Dual Attribution */}
                   {variants.length > 1 && (
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-micro font-semibold text-marquee">
-                        {t('studio:v8.souls.modalVariants', { count: variants.length })}
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {variants.map((v, vIdx) => (
-                          <button
-                            key={v.storySlug}
-                            type="button"
-                            onClick={() => setSelectedVariantIdx(vIdx)}
-                            className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
-                              selectedVariantIdx === vIdx
-                                ? 'bg-marquee text-ink'
-                                : 'bg-cream/[0.06] text-cream/75 hover:bg-cream/[0.12] hover:text-cream'
-                            }`}
-                          >
-                            {v.storyTitle}
-                          </button>
-                        ))}
+                    <div className="flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-micro font-semibold text-marquee">
+                          {t('studio:v8.souls.modalVariants', { count: variants.length })}
+                        </span>
+                        <span className="text-micro text-cream/45">
+                          {t('studio:v8.souls.dualCreditHint')}
+                        </span>
+                      </div>
+                      <div className="flex gap-2 overflow-x-auto pb-1.5 [scrollbar-width:thin]">
+                        {variants.map((v, vIdx) => {
+                          const thumbSrc = resolvePortrait(v.backdrop)
+                          const isSel = selectedVariantIdx === vIdx
+                          return (
+                            <button
+                              key={v.storySlug}
+                              type="button"
+                              onClick={() => setSelectedVariantIdx(vIdx)}
+                              className={`group flex w-44 shrink-0 cursor-pointer flex-col overflow-hidden rounded-md border text-left transition-all ${
+                                isSel
+                                  ? 'border-marquee bg-marquee/[0.1] ring-1 ring-marquee'
+                                  : 'border-cream/[0.1] bg-cream/[0.03] hover:border-cream/30'
+                              }`}
+                            >
+                              <div className="relative h-20 w-full overflow-hidden bg-ink">
+                                {thumbSrc ? (
+                                  <img
+                                    src={thumbSrc}
+                                    alt=""
+                                    loading="lazy"
+                                    className="size-full object-cover transition-transform duration-200 group-hover:scale-105"
+                                  />
+                                ) : (
+                                  <div className="flex size-full items-center justify-center text-cream/25">
+                                    <IconSparkles size={16} />
+                                  </div>
+                                )}
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent" />
+                                <span className="absolute right-1.5 bottom-1 rounded-pill bg-ink/80 px-1.5 py-0.5 text-micro font-medium text-cream/85">
+                                  {vIdx === 0
+                                    ? t('studio:v8.souls.originBadge')
+                                    : t('studio:v8.souls.spinoffBadge')}
+                                </span>
+                              </div>
+                              <div className="flex flex-col gap-0.5 p-2">
+                                <span className="truncate text-micro font-semibold text-cream">
+                                  {v.storyTitle}
+                                </span>
+                                <span className="line-clamp-1 text-micro text-cream/55">
+                                  {v.greeting || v.tagline}
+                                </span>
+                              </div>
+                            </button>
+                          )
+                        })}
                       </div>
                     </div>
                   )}
+
+                  {/* Dual Attribution Line (Character Origin + Selected Story Creator) */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-cream/[0.07] bg-cream/[0.025] px-3 py-2 text-micro text-cream/65">
+                    <span>
+                      {t('studio:v8.souls.assetCredit')}{' '}
+                      <strong className="text-cream">
+                        {selectedCard.isCommunity ? '@creator' : 'Excuse Podium'}
+                      </strong>
+                    </span>
+                    <span>
+                      {t('studio:v8.souls.storyCredit')}{' '}
+                      <strong className="text-marquee">{activeTitle}</strong>
+                    </span>
+                  </div>
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-1.5">

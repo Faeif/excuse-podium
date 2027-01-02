@@ -4,6 +4,7 @@ import {
   defaultSoulConfig,
   findStoryProblems,
   type SavedStory,
+  SOUL_OOC_PRESETS,
   type SoulConfig,
   type StoryPresentation,
 } from '@ep/contracts'
@@ -11,7 +12,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'wouter'
 import { FieldHelpTip } from '../../ui/FieldHelpTip.tsx'
-import { IconSparkles, IconWand } from '../../ui/StudioIcons.tsx'
+import { IconImage, IconSparkles, IconWand } from '../../ui/StudioIcons.tsx'
 import { runStoryAudit } from '../create/buildApi.ts'
 import { publishMyStory } from '../create/madeStories.ts'
 import { AssetGenModal, type AssetGenTarget } from './AssetGenModal.tsx'
@@ -217,6 +218,25 @@ export function SoulStudioWorkspace({
                     </div>
                   )}
                 </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setGenTarget({
+                      kind: 'place',
+                      slotLabel: t('v8.soulTone.chatBackdropBtn'),
+                      defaultName: `${lead.name || story.title || 'Soul'} BG`.slice(0, 40),
+                      defaultWish:
+                        story.synopsis ||
+                        soulCfg.description.slice(0, 180) ||
+                        'Moody atmospheric interior backdrop for 1:1 character chat',
+                      initialRefs: [],
+                    })
+                  }
+                  className="inline-flex h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-md border border-cream/15 bg-ink/80 px-2 text-micro font-medium text-cream/80 transition-colors hover:border-marquee/60 hover:text-cream"
+                >
+                  <IconImage size={12} />
+                  {t('v8.soulTone.chatBackdropBtn')}
+                </button>
               </div>
 
               {/* Frontia Soul Profile Fields */}
@@ -268,6 +288,64 @@ export function SoulStudioWorkspace({
 
                 <div className="rounded-md bg-ink/60 p-3">
                   <CastVoice />
+                </div>
+
+                {/* 1-Click Speech Tone & Intensity Presets (Polite -> Banter -> Tsundere -> Raw Slang -> Ruthless Dark + Anti-Preach) */}
+                <div className="flex flex-col gap-2 rounded-md border border-cream/[0.08] bg-ink/55 p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-micro font-semibold text-cream/80">
+                      {t('v8.soulTone.heading')}
+                    </span>
+                    <span className="text-micro text-cream/45">{t('v8.soulTone.hint')}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(
+                      [
+                        'tone-gentle',
+                        'tone-banter',
+                        'tone-tsundere',
+                        'tone-raw-slang',
+                        'tone-ruthless-dark',
+                        'anti-preach',
+                      ] as const
+                    ).map((presetId) => {
+                      const spec = SOUL_OOC_PRESETS.find((p) => p.id === presetId)
+                      if (!spec) return null
+                      const active = soulCfg.oocDirectives.includes(spec.directive)
+                      const isEdgy =
+                        presetId === 'tone-raw-slang' || presetId === 'tone-ruthless-dark'
+                      return (
+                        <button
+                          key={presetId}
+                          type="button"
+                          onClick={() => {
+                            const nextOoc = active
+                              ? soulCfg.oocDirectives.filter((d) => d !== spec.directive)
+                              : [...soulCfg.oocDirectives, spec.directive].slice(0, 12)
+                            updateSoul({
+                              ...soulCfg,
+                              oocDirectives: nextOoc,
+                              ...(isEdgy && !active
+                                ? {
+                                    contentRating: 'mature-drama',
+                                    flagLevel: presetId === 'tone-ruthless-dark' ? 'red' : 'yellow',
+                                  }
+                                : {}),
+                            })
+                          }}
+                          className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                            active
+                              ? isEdgy
+                                ? 'bg-onair text-ink'
+                                : 'bg-marquee text-ink'
+                              : 'bg-cream/[0.06] text-cream/75 hover:bg-cream/[0.12] hover:text-cream'
+                          }`}
+                        >
+                          {t(`v4.soulAdv.ooc_${presetId}`)}
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
@@ -356,7 +434,22 @@ export function SoulStudioWorkspace({
           onClose={() => setGenTarget(null)}
           onOpenFreeLibrary={() => setGenTarget(null)}
           onApplyAsset={(assetId) => {
-            updateLead({ portrait: assetId as CreatedStory['cast'][number]['portrait'] })
+            if (genTarget.kind === 'place') {
+              onEdit((d) => ({
+                ...d,
+                cover: {
+                  ...(d.cover ?? {}),
+                  backdrop: assetId as CreatedStory['scenes'][number]['backdrop'],
+                },
+                scenes: d.scenes.map((sc, idx) =>
+                  idx === 0
+                    ? { ...sc, backdrop: assetId as CreatedStory['scenes'][number]['backdrop'] }
+                    : sc,
+                ),
+              }))
+            } else {
+              updateLead({ portrait: assetId as CreatedStory['cast'][number]['portrait'] })
+            }
             setGenTarget(null)
           }}
         />

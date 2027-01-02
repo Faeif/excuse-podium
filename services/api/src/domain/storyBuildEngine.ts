@@ -639,7 +639,7 @@ async function generateBespokeSandboxCode(
 ): Promise<string | null> {
   const fnSignature =
     kind === 'minigame'
-      ? 'function drawGame(ctx, g) { ... } — MUST call g.finish("win"|"lose", score) when player taps (g.taps.length > 0 || g.pointer?.down || g.keys["Space"]).'
+      ? 'function drawGame(ctx, g) { ... } — Build a REAL stateful arcade or deduction minigame (e.g. 3-stage directional boss parry, 4-slot timing rush, memory sequence lock, or moving hazard dodge with 3 HP and multi-step win progress). FORBIDDEN: lazy single-bar "tap in green zone" or "drag slider to target 50" baby games! Track `let seenTaps = 0;` outside drawGame so each tap in `g.taps` fires once. Call `g.finish("great"|"win"|"lose", score)` on victory/defeat.'
       : kind === 'rig'
         ? 'function drawActor(ctx, s) { ... } — draws an expressive animated character centered at (s.width*0.5, s.height*0.58) using Canvas 2D + EP.limb / EP.mouth / EP.clamp / EP.lerp, reacting to s.speaking and s.pose.'
         : 'function draw(ctx, s) { ... } — draws a subtle atmospheric Canvas 2D overlay (rain, neon scanlines, embers, sakura petals, or dust motes) at <=40 particles using s.width, s.height, s.ms without blocking dialogue.'
