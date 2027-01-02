@@ -128,7 +128,8 @@ export function registerStoryChatRoutes(
     if (!lockToken) throw new AppError(409, 'INVALID_PHASE')
 
     const { min, max, default: usual } = rules.budgetCoins
-    const wish = Math.min(max, Math.max(min, request.budget ?? usual))
+    const explicitBudget =
+      request.budget !== undefined ? Math.min(max, Math.max(min, request.budget)) : null
     c.header('Content-Type', 'application/x-ndjson; charset=utf-8')
     c.header('Cache-Control', 'no-store')
     c.header('X-Accel-Buffering', 'no')
@@ -142,7 +143,8 @@ export function registerStoryChatRoutes(
         )
       const heartbeat = setInterval(() => void out.write('\n'), HEARTBEAT_MS)
       const start = performance.now()
-      const holdKey = `story-chat:${randomUUID()}`
+      const runId = randomUUID()
+      const holdKey = `story-chat:${runId}`
       let held = 0
       let used = 0
       let activePurse = purse
@@ -156,16 +158,33 @@ export function registerStoryChatRoutes(
             ? 'paid'
             : 'free'
         activePurse = purse.forTier ? purse.forTier(tier) : purse
+        // Continuous wallet-backed run: when no manual cap is set, allow up to the user's real wallet balance
+        // (capped at rules.budgetCoins.max) so AI finishes the full checklist instead of aborting after 1 edit.
+        const walletAvailable = snap
+          ? Math.max(0, (snap.paidBalance ?? 0) + (snap.aiTrialBalance ?? 0))
+          : usual
+        const wish = explicitBudget ?? Math.min(max, Math.max(usual, walletAvailable))
         held = await walletStore.holdAiCoins(user, holdKey, wish)
         if (held === 0) return void (await end('no-coins'))
         const budgetUsd = held * rules.usdPerCoin
         if (!(await activePurse.hold(budgetUsd))) return void (await end('day-full'))
+        if (pool) {
+          void withUserScope(pool, user, (db) =>
+            db.query(
+              `INSERT INTO story_chat_runs(id,user_id,model,status,before_snapshot,latest_story)
+               VALUES($1,$2,$3,'running',$4::jsonb,$4::jsonb)`,
+              [runId, user, model.id, JSON.stringify(request.story)],
+            ),
+          ).catch(() => undefined)
+        }
         const listOwn = async () =>
           pool
             ? withUserScope(pool, user, (db) => listOwnThings(db, user))
             : { pictures: [], clips: [] }
         const { workshop } = deps
         const { usdPerCoin } = rules
+        let finalRounds = 0
+        let latestStorySnapshot = request.story
         const result = await chatAboutStory(request, {
           shelf: shelfWith(await listOwn()),
           making: workshop && { ...workshop, usdPerCoin, user, listOwn },
@@ -178,6 +197,21 @@ export function registerStoryChatRoutes(
           fetchFn,
           send,
           signal: AbortSignal.any([left.signal, AbortSignal.timeout(prompt.timeoutMs)]),
+          onRoundCheckpoint: ({ story: nextStory, usd: spentUsd, rounds }) => {
+            finalRounds = rounds
+            latestStorySnapshot = nextStory
+            if (pool) {
+              const coinsSoFar = Math.min(held, inCoins(spentUsd))
+              void withUserScope(pool, user, (db) =>
+                db.query(
+                  `UPDATE story_chat_runs
+                   SET latest_story=$3::jsonb, coins_spent=$4, rounds=$5, updated_at=now()
+                   WHERE id=$1 AND user_id=$2`,
+                  [runId, user, JSON.stringify(nextStory), coinsSoFar, rounds],
+                ),
+              ).catch(() => undefined)
+            }
+          },
           onFailure: (reason) =>
             logger?.warn(
               { requestId: c.get('requestId'), model: model.id, reason },
@@ -189,8 +223,19 @@ export function registerStoryChatRoutes(
         await record(user, model.id, request.recipe, Math.round(performance.now() - start), result)
         // An answer that broke is on us.
         used = result.why === 'failed' ? 0 : Math.min(held, inCoins(usd + pictures.priceUsd))
-        const isBroke = result.why === 'budget' && held < wish
-        await end(isBroke ? 'no-coins' : result.why, used)
+        const isBroke = result.why === 'budget' && (held < wish || explicitBudget === null)
+        const finalWhy = isBroke ? 'no-coins' : result.why
+        if (pool) {
+          void withUserScope(pool, user, (db) =>
+            db.query(
+              `UPDATE story_chat_runs
+               SET status=$3, latest_story=$4::jsonb, coins_spent=$5, rounds=$6, updated_at=now()
+               WHERE id=$1 AND user_id=$2`,
+              [runId, user, finalWhy, JSON.stringify(latestStorySnapshot), used, finalRounds],
+            ),
+          ).catch(() => undefined)
+        }
+        await end(finalWhy, used)
       } finally {
         if (held > 0) await walletStore.settleAiCoins(user, holdKey, used)
         clearInterval(heartbeat)

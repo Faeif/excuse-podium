@@ -60,6 +60,22 @@ export function StoryFlowWorkspace({
   })
   const splitContainerRef = useRef<HTMLDivElement>(null)
   const splitDraggingRef = useRef(false)
+  const [narrowPane, setNarrowPane] = useState(false)
+
+  useEffect(() => {
+    if (subTab !== 'graph') return
+    const el = splitContainerRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width ?? 900
+      setNarrowPane(width < 640)
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [subTab])
+
+  const effectiveSplitMode: 'split' | 'graph-only' | 'editor-only' =
+    narrowPane && graphSplitMode === 'split' ? 'editor-only' : graphSplitMode
 
   useEffect(() => {
     setSubTab(initialSubTab)
@@ -455,45 +471,35 @@ export function StoryFlowWorkspace({
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-ink">
-      {/* Clean Sub-Nav */}
+      {/* Compact Frontia Workspace Header (no duplicate World/Prologue tabs — Left Sidebar is the single nav!) */}
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-cream/[0.08] px-4 py-2">
-        <div className="inline-flex rounded-md bg-cream/[0.05] p-0.5">
-          {(
-            [
-              ['graph', t('v4.flow.graphTab')],
-              ['world', t('v4.flow.worldTab')],
-              ['prologue', `${t('v4.flow.prologueTab')} (${prologues.length}/5)`],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setSubTab(id)}
-              className={`cursor-pointer rounded-sm px-3 py-1.5 text-caption font-medium transition-colors ${
-                subTab === id ? 'bg-cream/[0.12] text-cream' : 'text-cream/55 hover:text-cream'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="truncate text-caption font-semibold text-cream">
+            {subTab === 'world'
+              ? t('v4.flow.worldTab')
+              : subTab === 'prologue'
+                ? `${t('v4.flow.prologueTab')} (${prologues.length}/5)`
+                : t('v4.flow.graphTab')}
+          </span>
           {subTab === 'graph' && (
-            <div className="hidden items-center rounded-md bg-cream/[0.05] p-0.5 md:inline-flex">
-              {(
-                [
-                  ['graph-only', t('v6.paneGraphFull')],
-                  ['split', t('v6.paneSplit')],
-                  ['editor-only', t('v6.paneEditorFull')],
-                ] as const
+            <div className="inline-flex shrink-0 items-center rounded-md bg-cream/[0.05] p-0.5">
+              {(narrowPane
+                ? ([
+                    ['graph-only', t('v6.paneGraphFull')],
+                    ['editor-only', t('v6.paneEditorFull')],
+                  ] as const)
+                : ([
+                    ['graph-only', t('v6.paneGraphFull')],
+                    ['split', t('v6.paneSplit')],
+                    ['editor-only', t('v6.paneEditorFull')],
+                  ] as const)
               ).map(([mode, label]) => (
                 <button
                   key={mode}
                   type="button"
                   onClick={() => setGraphSplitMode(mode)}
-                  className={`cursor-pointer rounded-tail px-2 py-1 text-micro font-medium transition-colors ${
-                    graphSplitMode === mode
+                  className={`cursor-pointer whitespace-nowrap rounded-tail px-2 py-1 text-micro font-medium transition-colors ${
+                    effectiveSplitMode === mode
                       ? 'bg-cream/[0.14] text-cream'
                       : 'text-cream/55 hover:text-cream'
                   }`}
@@ -503,11 +509,14 @@ export function StoryFlowWorkspace({
               ))}
             </div>
           )}
-          {onExpandArc && (
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          {onExpandArc && subTab === 'graph' && (
             <button
               type="button"
               onClick={() => onExpandArc(activeId)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-marquee/15 px-3 py-1.5 text-caption font-medium text-marquee transition-colors hover:bg-marquee/25"
+              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md bg-marquee/15 px-3 py-1.5 text-caption font-medium text-marquee transition-colors hover:bg-marquee/25"
             >
               <IconSparkles size={14} />
               {t('v4.flow.expandArc')}
@@ -519,10 +528,12 @@ export function StoryFlowWorkspace({
       {subTab === 'graph' && (
         <div ref={splitContainerRef} className="flex min-h-0 flex-1 flex-col md:flex-row">
           {/* Left: Resizable Interactive Drag-and-Connect React Flow Graph */}
-          {graphSplitMode !== 'editor-only' && (
+          {effectiveSplitMode !== 'editor-only' && (
             <div
               style={
-                graphSplitMode === 'split' ? { flexBasis: `${graphRatio}%` } : { flexBasis: '100%' }
+                effectiveSplitMode === 'split'
+                  ? { flexBasis: `${graphRatio}%` }
+                  : { flexBasis: '100%' }
               }
               className="min-h-0 min-w-0 shrink-0 grow-0 border-b border-cream/[0.08] md:border-r md:border-b-0"
             >
@@ -541,7 +552,7 @@ export function StoryFlowWorkspace({
           )}
 
           {/* Drag Resize Handle between Graph and Node Inspector */}
-          {graphSplitMode === 'split' && (
+          {effectiveSplitMode === 'split' && (
             <button
               type="button"
               aria-label={t('v6.resizeGraphSplit')}
@@ -586,7 +597,7 @@ export function StoryFlowWorkspace({
           )}
 
           {/* Center: Single-Source-of-Truth Frontia Node Inspector */}
-          {graphSplitMode !== 'graph-only' && (
+          {effectiveSplitMode !== 'graph-only' && (
             <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-4 [scrollbar-width:thin]">
               <div className="flex items-center justify-between gap-2">
                 <input

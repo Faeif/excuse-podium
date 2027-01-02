@@ -26,7 +26,7 @@ import {
   setCatalogHeart,
   setPenNameFollowing,
 } from '../adapters/penNames.ts'
-import { listedStories } from '../adapters/storyListings.ts'
+import { creatorPublishedStories } from '../adapters/storyListings.ts'
 import type { WalletStore } from '../domain/billing.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
 import type { Bulkhead } from '../lib/bulkhead.ts'
@@ -100,15 +100,13 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   app.get('/api/creators/by-handle/:handle', async (c) => {
     const handle = c.req.param('handle')
     const user = await getUserId(c.req.raw)
-    const locale = localeOf(c)
     const creatorId = await runPublic(() => findCreatorIdByHandle(pool, handle))
     if (!creatorId) throw new AppError(404, 'NOT_FOUND')
     return c.json(
       await runPublic(async () => {
         const page = await readCreator(pool, creatorId, user)
         const withAdult = await isAdult(pool, user)
-        const wanted = { locale, after: null, withAdult, sort: 'new', creator: creatorId } as const
-        const { stories } = await listedStories(pool, wanted, rules.ranking)
+        const stories = await creatorPublishedStories(pool, { creator: creatorId, withAdult })
         return { ...page, gift, stories }
       }),
     )
@@ -145,8 +143,7 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
       await runPublic(async () => {
         const page = await readCreator(pool, creator, user)
         const withAdult = await isAdult(pool, user)
-        const wanted = { locale, after: null, withAdult, sort: 'new', creator } as const
-        const { stories } = await listedStories(pool, wanted, rules.ranking)
+        const stories = await creatorPublishedStories(pool, { creator, withAdult })
         return { ...page, gift, stories }
       }),
     )

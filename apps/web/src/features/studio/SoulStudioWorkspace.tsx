@@ -53,6 +53,7 @@ export function SoulStudioWorkspace({
   const { t } = useTranslation('studio')
   const [, navigate] = useLocation()
   const [genTarget, setGenTarget] = useState<AssetGenTarget | null>(null)
+  const [advancedMode, setAdvancedMode] = useState(false)
   const [publishing, setPublishing] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
@@ -145,7 +146,33 @@ export function SoulStudioWorkspace({
             : 'identity'
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-4xl flex-col gap-6 overflow-y-auto p-5 pb-16 [scrollbar-width:thin]">
+    <div className="mx-auto flex h-full w-full max-w-4xl flex-col gap-5 overflow-y-auto p-5 pb-16 [scrollbar-width:thin]">
+      {/* Khui-AI-Style Top Mode Switch (Simple 1-Page vs Advanced Khui AI) */}
+      {section === 'profile' && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/[0.08] pb-3">
+          <div className="inline-flex rounded-pill bg-cream/[0.06] p-0.5">
+            <button
+              type="button"
+              onClick={() => setAdvancedMode(false)}
+              className={`cursor-pointer rounded-pill px-3.5 py-1.5 text-caption font-semibold transition-colors ${
+                !advancedMode ? 'bg-cream text-ink' : 'text-cream/65 hover:text-cream'
+              }`}
+            >
+              {t('v7.soulStudio.modeSimple')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setAdvancedMode(true)}
+              className={`cursor-pointer rounded-pill px-3.5 py-1.5 text-caption font-semibold transition-colors ${
+                advancedMode ? 'bg-marquee text-ink' : 'text-cream/65 hover:text-cream'
+              }`}
+            >
+              {t('v7.soulStudio.modeAdvanced')}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Section 1: Frontia Calm 1-Page Soul Profile Card */}
       {section === 'profile' && (
         <>
@@ -246,7 +273,9 @@ export function SoulStudioWorkspace({
             </div>
           </section>
 
-          <SoulAdvancedEditor value={soulCfg} onChange={updateSoul} lockedTab="identity" />
+          {advancedMode && (
+            <SoulAdvancedEditor value={soulCfg} onChange={updateSoul} lockedTab="identity" />
+          )}
         </>
       )}
 

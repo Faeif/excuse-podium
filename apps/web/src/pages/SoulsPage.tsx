@@ -1,20 +1,25 @@
 import { assetUrl, hasAsset } from '@ep/assets'
 import type { CharacterThread, SoulFlagLevel } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
-import { pickLocale } from '../components/StageLorePanels.tsx'
+import { pickLocalized } from '../components/StageLorePanels.tsx'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { fetchInbox } from '../features/solo/extrasApi.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { IconSearch } from '../ui/ExploreIcons.tsx'
 import {
+  IconCheck,
   IconFlag,
   IconFlame,
+  IconHeart,
   IconMessageCircle,
   IconPlus,
+  IconShare,
+  IconSliders,
   IconSparkles,
+  IconX,
 } from '../ui/StudioIcons.tsx'
 
 interface PublicSoulItem {
@@ -50,6 +55,7 @@ const ROLE_FILTERS = [
   'villain',
   'idol',
 ] as const
+const TIME_WINDOWS = ['today', 'week', 'month', 'all'] as const
 
 const FLAG_DOT: Record<Exclude<SoulFlagLevel, never>, string> = {
   red: 'bg-onair',
@@ -65,11 +71,93 @@ function resolvePortrait(id?: string): string | undefined {
   return hasAsset(id) ? assetUrl(id, 512) : undefined
 }
 
+function groupRecency(iso?: string): 'today' | 'yesterday' | 'earlier' {
+  if (!iso) return 'earlier'
+  const t = Date.parse(iso)
+  if (!Number.isFinite(t)) return 'earlier'
+  const now = new Date()
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  if (t >= startOfToday) return 'today'
+  if (t >= startOfToday - 86_400_000) return 'yesterday'
+  return 'earlier'
+}
+
+function SoulCardTile({
+  card,
+  dense = false,
+  onlyOnLabel,
+  onSelect,
+}: {
+  card: PublicSoulItem
+  dense?: boolean | undefined
+  onlyOnLabel: string
+  onSelect: (card: PublicSoulItem) => void
+}) {
+  const imgSrc = resolvePortrait(card.portrait) ?? resolvePortrait(card.backdrop)
+  return (
+    <button
+      type="button"
+      data-soul-card
+      onClick={() => onSelect(card)}
+      className={`group flex cursor-pointer flex-col text-left transition-transform duration-150 hover:-translate-y-0.5 ${
+        dense ? 'w-38 shrink-0 sm:w-44' : 'w-full'
+      }`}
+    >
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-card bg-ink-soft ring-1 ring-cream/[0.06] transition-all group-hover:ring-cream/25">
+        {imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={card.characterName}
+            loading="lazy"
+            className="size-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex size-full items-center justify-center text-cream/25">
+            <IconSparkles size={24} />
+          </div>
+        )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" />
+
+        {/* Subtle Top-Left Badge */}
+        <div className="absolute top-2 left-2 flex items-center gap-1">
+          <span className="rounded-pill bg-ink/75 px-2 py-0.5 text-micro font-semibold tracking-tight text-cream/90 backdrop-blur-xs">
+            {card.isCommunity ? 'Soul' : onlyOnLabel}
+          </span>
+        </div>
+
+        {/* Bottom Flag + Rating + Message Count Pill (Khui AI Density) */}
+        <div className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-1">
+          <span className="inline-flex items-center gap-1 rounded-pill bg-ink/70 px-1.5 py-0.5 text-micro font-medium text-cream/85 backdrop-blur-xs">
+            {card.flag !== 'none' ? (
+              <span className={`size-1.5 rounded-pill ${FLAG_DOT[card.flag]}`} />
+            ) : (
+              <IconFlag size={9} />
+            )}
+            <span>{card.rating.toUpperCase()}</span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-pill bg-ink/80 px-2 py-0.5 font-mono text-micro font-medium text-cream/90 tabular-nums backdrop-blur-xs">
+            <IconMessageCircle size={10} />
+            {card.plays > 0 ? card.plays.toLocaleString() : 'NEW'}
+          </span>
+        </div>
+      </div>
+
+      <h3 className="mt-2 truncate text-caption font-semibold text-cream transition-colors group-hover:text-marquee">
+        {card.characterName}
+      </h3>
+      <p className="mt-0.5 line-clamp-2 text-micro leading-snug text-cream/55">
+        {card.greeting || card.tagline}
+      </p>
+    </button>
+  )
+}
+
 /**
- * Dedicated Khui-AI-Style 1:1 Soul Discovery & Chat Hub (`/souls`):
- * - Left Rail: `+ สร้างตัวละคร` shortcut + Live Personal Chat History (Zero Mock)
- * - Main Grid: Portrait 3:4 Character Cards + Sort (`ใหม่ล่าสุด` / `มาแรง` / `ยอดนิยม`) + Flag & Role Filters
- * - Click any card to jump straight into immersive 1:1 Soul Chat (`/chat?story=...&kind=soul_rp`).
+ * Khui-AI-Grade 1:1 Soul Discovery & Chat Hub (`/souls`):
+ * - Deep Obsidian surface, crisp 3:4 full-bleed cards, hidden Filter Popover (`🎛`),
+ * - Curated Horizontal Shelves (`For You`, `Popular`) + Time Tabs + Full Discovery Grid,
+ * - Left Rail with Private/World tabs & Recency Grouping (`Today / Yesterday / Earlier`),
+ * - Rich Character Profile Modal before entering `/chat`.
  */
 export function SoulsPage() {
   const { t, i18n } = useTranslation(['studio', 'common'])
@@ -79,14 +167,21 @@ export function SoulsPage() {
   const locale = normalizeLocale(i18n.language)
 
   const [sort, setSort] = useState<'popular' | 'trending' | 'newest'>('popular')
+  const [timeWindow, setTimeWindow] = useState<(typeof TIME_WINDOWS)[number]>('week')
+  const [railTab, setRailTab] = useState<'private' | 'worlds'>('private')
   const [search, setSearch] = useState('')
   const [chatSearch, setChatSearch] = useState('')
   const [flagFilter, setFlagFilter] = useState<(typeof FLAG_FILTERS)[number]>('all')
   const [roleFilter, setRoleFilter] = useState<(typeof ROLE_FILTERS)[number]>('all')
+  const [filterOpen, setFilterOpen] = useState(false)
   const [communitySouls, setCommunitySouls] = useState<PublicSoulItem[]>([])
   const [threads, setThreads] = useState<CharacterThread[]>([])
+  const [selectedCard, setSelectedCard] = useState<PublicSoulItem | null>(null)
+  const [modalTab, setModalTab] = useState<'profile' | 'opening'>('profile')
+  const [copiedSlug, setCopiedSlug] = useState(false)
+  const forYouRef = useRef<HTMLDivElement>(null)
+  const popularRef = useRef<HTMLDivElement>(null)
 
-  // Fetch real published Community Souls from Postgres `/api/souls`
   useEffect(() => {
     let alive = true
     void fetch(`/api/souls?sort=${encodeURIComponent(sort)}`)
@@ -100,7 +195,6 @@ export function SoulsPage() {
     }
   }, [sort])
 
-  // Fetch real user chat history for the Khui-AI-style Left Chat Rail
   useEffect(() => {
     if (!session?.user) {
       setThreads([])
@@ -117,15 +211,22 @@ export function SoulsPage() {
     }
   }, [session?.user, locale])
 
-  // Map real flagship catalog lead characters into playable Soul cards (100% real cast — zero mocks)
+  // Real flagship catalog characters (zero mocks, deduped by portrait, type-safe locale picking)
   const catalogSouls = useMemo<PublicSoulItem[]>(() => {
     const items = catalog?.items ?? []
-    return items.slice(0, 24).map((ep, idx) => {
+    const seenPortraits = new Set<string>()
+    const mapped: PublicSoulItem[] = []
+    for (const ep of items) {
+      if (mapped.length >= 24) break
+      const portraitId = ep.leadAssetId || ep.primaryBackdropId
+      if (portraitId && seenPortraits.has(portraitId)) continue
+      if (portraitId) seenPortraits.add(portraitId)
+
       const locMeta = ep.localized?.[locale]
-      const title = locMeta?.title ?? pickLocale(ep.titleTh, ep.titleEn, locale)
-      const hook = locMeta?.hook ?? pickLocale(ep.hookTh, ep.hookEn, locale)
-      const leadName = pickLocale(ep.leadNameTh, ep.leadNameEn, locale)
-      const leadLine = pickLocale(ep.leadLineTh, ep.leadLineEn, locale)
+      const title = locMeta?.title ?? pickLocalized({ locale, th: ep.titleTh, en: ep.titleEn })
+      const hook = locMeta?.hook ?? pickLocalized({ locale, th: ep.hookTh, en: ep.hookEn })
+      const leadName = pickLocalized({ locale, th: ep.leadNameTh, en: ep.leadNameEn })
+      const leadLine = pickLocalized({ locale, th: ep.leadLineTh, en: ep.leadLineEn })
       const flagCycle: SoulFlagLevel[] = ['green', 'red', 'yellow', 'white']
       const inferredTags: string[] = []
       const raw = `${ep.id} ${ep.titleEn} ${ep.hookEn}`.toLowerCase()
@@ -137,13 +238,14 @@ export function SoulsPage() {
       if (/villain/.test(raw)) inferredTags.push('villain')
       if (/idol|backstage/.test(raw)) inferredTags.push('idol')
       if (inferredTags.length === 0) inferredTags.push('romance')
-      return {
+      const idx = mapped.length
+      mapped.push({
         id: `cat-${ep.id}`,
         storySlug: ep.id,
         title,
         characterId: ep.id,
         characterName: leadName || title,
-        portrait: ep.leadAssetId || ep.primaryBackdropId,
+        portrait: portraitId,
         backdrop: ep.primaryBackdropId,
         tagline: hook,
         greeting: leadLine || hook,
@@ -155,8 +257,9 @@ export function SoulsPage() {
         hearts: 0,
         updatedAt: '2026-01-01T00:00:00Z',
         isCommunity: false,
-      }
-    })
+      })
+    }
+    return mapped
   }, [catalog?.items, locale])
 
   const allSouls = useMemo(() => {
@@ -187,107 +290,239 @@ export function SoulsPage() {
     return [...filtered].sort((a, b) => b.plays - a.plays)
   }, [communitySouls, catalogSouls, search, flagFilter, roleFilter, sort])
 
-  const visibleThreads = useMemo(() => {
+  const forYouShelf = useMemo(() => {
+    const offset =
+      timeWindow === 'today' ? 0 : timeWindow === 'week' ? 2 : timeWindow === 'month' ? 4 : 0
+    return [...allSouls.slice(offset), ...allSouls.slice(0, offset)].slice(0, 12)
+  }, [allSouls, timeWindow])
+
+  const popularShelf = useMemo(
+    () => [...allSouls].sort((a, b) => b.plays - a.plays).slice(0, 12),
+    [allSouls],
+  )
+
+  const activeFilterCount = (flagFilter !== 'all' ? 1 : 0) + (roleFilter !== 'all' ? 1 : 0)
+  const isFiltering = Boolean(search.trim()) || activeFilterCount > 0
+
+  const groupedThreads = useMemo(() => {
     const q = chatSearch.trim().toLowerCase()
-    if (!q) return threads.slice(0, 12)
-    return threads
-      .filter((th) => `${th.characterName} ${th.storyTitle}`.toLowerCase().includes(q))
-      .slice(0, 12)
-  }, [threads, chatSearch])
+    const list = threads
+      .filter((th) => {
+        if (railTab === 'private' && th.threadKind === 'episode_dm') return false
+        if (railTab === 'worlds' && th.threadKind === 'soul_rp') return false
+        if (!q) return true
+        return `${th.characterName} ${th.storyTitle}`.toLowerCase().includes(q)
+      })
+      .slice(0, 16)
+    const buckets: Record<'today' | 'yesterday' | 'earlier', CharacterThread[]> = {
+      today: [],
+      yesterday: [],
+      earlier: [],
+    }
+    for (const item of list) {
+      buckets[groupRecency(item.updatedAt)].push(item)
+    }
+    return buckets
+  }, [threads, chatSearch, railTab])
 
   const openSoulChat = (storySlug: string) => {
+    setSelectedCard(null)
     navigate(`/chat?story=${encodeURIComponent(storySlug)}&kind=soul_rp`)
   }
 
+  const scrollRow = (ref: React.RefObject<HTMLDivElement | null>, dir: -1 | 1) => {
+    ref.current?.scrollBy({ left: dir * 520, behavior: 'smooth' })
+  }
+
+  const shareSoul = async (card: PublicSoulItem) => {
+    const url = `${window.location.origin}/chat?story=${encodeURIComponent(card.storySlug)}&kind=soul_rp`
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopiedSlug(true)
+      window.setTimeout(() => setCopiedSlug(false), 1800)
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
+  const onlyOnLabel = t('studio:v7.souls.onlyOnEp')
+
   return (
     <div className="min-h-dvh bg-ink font-sans text-cream">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col lg:flex-row">
+      <div className="mx-auto flex w-full max-w-[1480px] flex-col lg:flex-row">
         {/* Khui-AI-Style Left Chat & Create Rail */}
-        <aside className="flex w-full shrink-0 flex-col gap-3 border-b border-cream/[0.08] bg-ink px-4 py-4 lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:w-64 lg:border-r lg:border-b-0">
+        <aside className="flex w-full shrink-0 flex-col gap-3 border-b border-cream/[0.08] bg-ink-soft/45 px-3.5 py-4 lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:w-64 lg:border-r lg:border-b-0">
           <Link
             href="/create?kind=soul"
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-cream font-semibold text-small text-ink transition-opacity hover:opacity-90"
+            className="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-cream font-semibold text-caption text-ink transition-opacity hover:opacity-90"
           >
-            <IconPlus size={16} />
+            <IconPlus size={15} />
             {t('studio:v6.soulsCreateBtn')}
           </Link>
 
-          <div className="flex items-center justify-between pt-1">
-            <span className="text-caption font-semibold text-cream/85">
+          {/* Segmented Private vs Worlds Chat Switcher */}
+          <div className="grid grid-cols-2 rounded-md bg-cream/[0.05] p-0.5 text-micro font-semibold">
+            <button
+              type="button"
+              onClick={() => setRailTab('private')}
+              className={`cursor-pointer rounded-sm py-1.5 transition-colors ${
+                railTab === 'private'
+                  ? 'bg-cream/[0.14] text-cream'
+                  : 'text-cream/55 hover:text-cream'
+              }`}
+            >
               {t('studio:v6.soulsPrivateChats')}
-            </span>
-            <Link href="/chat" className="text-micro text-marquee hover:underline">
+            </button>
+            <button
+              type="button"
+              onClick={() => setRailTab('worlds')}
+              className={`cursor-pointer rounded-sm py-1.5 transition-colors ${
+                railTab === 'worlds'
+                  ? 'bg-cream/[0.14] text-cream'
+                  : 'text-cream/55 hover:text-cream'
+              }`}
+            >
+              {t('studio:v7.souls.tabWorlds')}
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <div className="relative flex-1">
+              <IconSearch className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-cream/40" />
+              <input
+                value={chatSearch}
+                onChange={(e) => setChatSearch(e.target.value)}
+                placeholder={t('studio:v6.soulsSearchChats')}
+                className="h-8 w-full rounded-pill bg-cream/[0.06] pr-3 pl-8 text-micro text-cream placeholder:text-cream/40 focus:ring-1 focus:ring-marquee/60 focus:outline-none"
+              />
+            </div>
+            <Link
+              href="/chat"
+              title={t('studio:v6.soulsOpenAllChats')}
+              className="inline-flex h-8 shrink-0 items-center rounded-pill bg-cream/[0.06] px-2.5 text-micro text-cream/70 transition-colors hover:bg-cream/[0.12] hover:text-cream"
+            >
               {t('studio:v6.soulsOpenAllChats')}
             </Link>
           </div>
 
-          <div className="relative">
-            <IconSearch className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-cream/40" />
-            <input
-              value={chatSearch}
-              onChange={(e) => setChatSearch(e.target.value)}
-              placeholder={t('studio:v6.soulsSearchChats')}
-              className="h-9 w-full rounded-pill bg-cream/[0.06] pr-3 pl-8 text-caption text-cream placeholder:text-cream/40 focus:ring-1 focus:ring-marquee/60 focus:outline-none"
-            />
-          </div>
-
-          <div className="flex max-h-48 flex-col gap-1 overflow-y-auto lg:max-h-none lg:flex-1 [scrollbar-width:thin]">
-            {visibleThreads.length === 0 ? (
+          {/* Recency-Grouped Personal Chat History */}
+          <div className="flex max-h-48 flex-col gap-2.5 overflow-y-auto lg:max-h-none lg:flex-1 [scrollbar-width:thin]">
+            {threads.length === 0 ? (
               <p className="rounded-md bg-cream/[0.03] p-3 text-micro text-cream/45">
                 {session?.user
                   ? t('studio:v6.soulsNoChatsYet')
                   : t('studio:v6.soulsSignInToSeeChats')}
               </p>
             ) : (
-              visibleThreads.map((th) => {
-                const avatar = resolvePortrait(th.portrait)
+              (['today', 'yesterday', 'earlier'] as const).map((bucket) => {
+                const items = groupedThreads[bucket]
+                if (items.length === 0) return null
+                const labelKey =
+                  bucket === 'today'
+                    ? 'studio:v7.souls.groupToday'
+                    : bucket === 'yesterday'
+                      ? 'studio:v7.souls.groupYesterday'
+                      : 'studio:v7.souls.groupEarlier'
                 return (
-                  <button
-                    key={th.story}
-                    type="button"
-                    onClick={() => openSoulChat(th.story)}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-2 text-left transition-colors hover:bg-cream/[0.07]"
-                  >
-                    {avatar ? (
-                      <img
-                        src={avatar}
-                        alt=""
-                        loading="lazy"
-                        className="size-9 shrink-0 rounded-pill object-cover object-top"
-                      />
-                    ) : (
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-pill bg-marquee/15 text-marquee">
-                        <IconMessageCircle size={15} />
-                      </span>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-caption font-semibold text-cream">
-                        {th.characterName}
-                      </p>
-                      <p className="truncate text-micro text-cream/50">
-                        {th.messages.at(-1)?.body ?? th.storyTitle}
-                      </p>
-                    </div>
-                  </button>
+                  <div key={bucket} className="flex flex-col gap-1">
+                    <span className="px-2 text-micro font-medium text-cream/40">{t(labelKey)}</span>
+                    {items.map((th) => {
+                      const avatar = resolvePortrait(th.portrait)
+                      return (
+                        <button
+                          key={th.story}
+                          type="button"
+                          onClick={() => openSoulChat(th.story)}
+                          className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-cream/[0.07]"
+                        >
+                          {avatar ? (
+                            <img
+                              src={avatar}
+                              alt=""
+                              loading="lazy"
+                              className="size-8 shrink-0 rounded-pill object-cover object-top"
+                            />
+                          ) : (
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-pill bg-marquee/15 text-marquee">
+                              <IconMessageCircle size={14} />
+                            </span>
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-caption font-semibold text-cream">
+                              {th.characterName}
+                            </p>
+                            <p className="truncate text-micro text-cream/45">
+                              {th.messages.at(-1)?.body ?? th.storyTitle}
+                            </p>
+                          </div>
+                        </button>
+                      )
+                    })}
+                  </div>
                 )
               })
             )}
           </div>
         </aside>
 
-        {/* Main Khui-AI Portrait Cards Discovery Feed */}
-        <main className="flex min-w-0 flex-1 flex-col gap-5 px-4 pt-5 pb-24 sm:px-6 lg:pb-12">
-          {/* Top Search + Swipe Quick Action */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative min-w-56 flex-1">
-              <IconSearch className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-cream/45" />
+        {/* Main Khui-AI Curated Discovery Feed */}
+        <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 pt-5 pb-24 sm:px-6 lg:pb-14">
+          {/* Row 1: Category / Sort Pills */}
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                ['popular', IconMessageCircle, t('studio:v6.soulsSortPopular')],
+                ['trending', IconFlame, t('studio:v6.soulsSortTrending')],
+                ['newest', IconSparkles, t('studio:v6.soulsSortNewest')],
+              ] as const
+            ).map(([id, Icon, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setSort(id)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-4 py-1.5 text-caption font-semibold transition-colors ${
+                  sort === id
+                    ? 'bg-gradient-to-r from-onair to-marquee text-ink'
+                    : 'bg-cream/[0.06] text-cream/70 hover:bg-cream/[0.1] hover:text-cream'
+                }`}
+              >
+                <Icon size={14} />
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* Row 2: Compact Filter Trigger + Single Search Bar + Swipe CTA (No 2-Row Filter Clutter!) */}
+          <div className="relative flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setFilterOpen((v) => !v)}
+              aria-expanded={filterOpen}
+              className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-pill border px-3.5 text-caption font-medium transition-colors ${
+                filterOpen || activeFilterCount > 0
+                  ? 'border-marquee/60 bg-marquee/15 text-marquee'
+                  : 'border-cream/[0.1] bg-cream/[0.05] text-cream/75 hover:bg-cream/[0.1] hover:text-cream'
+              }`}
+            >
+              <IconSliders size={15} />
+              <span>{t('studio:v7.souls.filterBtn')}</span>
+              {activeFilterCount > 0 && (
+                <span className="rounded-pill bg-marquee px-1.5 py-0.2 text-micro font-bold text-ink">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+
+            <div className="relative min-w-52 flex-1">
+              <IconSearch className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-cream/40" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t('studio:v6.soulsSearchPlaceholder')}
-                className="h-11 w-full rounded-pill border border-cream/[0.1] bg-cream/[0.05] pr-4 pl-10 text-small text-cream placeholder:text-cream/40 focus:border-marquee/60 focus:outline-none"
+                className="h-11 w-full rounded-pill border border-cream/[0.1] bg-cream/[0.04] pr-4 pl-10 text-small text-cream placeholder:text-cream/40 focus:border-marquee/60 focus:outline-none"
               />
             </div>
+
             <Link
               href="/swipe"
               className="inline-flex h-11 items-center gap-2 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-4 text-caption font-semibold text-ink transition-opacity hover:opacity-95"
@@ -295,155 +530,390 @@ export function SoulsPage() {
               <IconSparkles size={15} />
               {t('studio:v6.soulsSwipeBtn')}
             </Link>
+
+            {/* Clean Popover Filter Panel (Flag 4 Colors + Role/Genre) */}
+            {filterOpen && (
+              <div className="absolute top-full left-0 z-30 mt-2 flex w-full max-w-2xl flex-col gap-3 rounded-card border border-cream/[0.14] bg-ink-soft p-4 shadow-stage">
+                <div className="flex items-center justify-between">
+                  <span className="text-caption font-semibold text-cream">
+                    {t('studio:v7.souls.filterBtn')}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {activeFilterCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFlagFilter('all')
+                          setRoleFilter('all')
+                        }}
+                        className="cursor-pointer text-micro text-marquee hover:underline"
+                      >
+                        {t('studio:v7.souls.filterReset')}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setFilterOpen(false)}
+                      aria-label={t('studio:close')}
+                      className="cursor-pointer rounded-sm p-1 text-cream/60 hover:text-cream"
+                    >
+                      <IconX size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-micro font-medium text-cream/50">
+                    {t('studio:v6.soulsFilterFlag')}:
+                  </span>
+                  {FLAG_FILTERS.map((fl) => (
+                    <button
+                      key={fl}
+                      type="button"
+                      onClick={() => setFlagFilter(fl)}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                        flagFilter === fl
+                          ? 'bg-cream text-ink'
+                          : 'bg-cream/[0.06] text-cream/75 hover:bg-cream/[0.12]'
+                      }`}
+                    >
+                      {fl !== 'all' && <span className={`size-2 rounded-pill ${FLAG_DOT[fl]}`} />}
+                      {t(`studio:v6.soulsFlag.${fl}`)}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-micro font-medium text-cream/50">
+                    {t('studio:v6.soulsFilterRole')}:
+                  </span>
+                  {ROLE_FILTERS.map((role) => (
+                    <button
+                      key={role}
+                      type="button"
+                      onClick={() => setRoleFilter(role)}
+                      className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                        roleFilter === role
+                          ? 'bg-marquee text-ink'
+                          : 'bg-cream/[0.06] text-cream/75 hover:bg-cream/[0.12]'
+                      }`}
+                    >
+                      {t(`studio:v6.soulsRole.${role}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Sort Tabs + Flag & Role Filters (Khui AI Style) */}
-          <div className="flex flex-col gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              {(
-                [
-                  ['newest', IconSparkles, t('studio:v6.soulsSortNewest')],
-                  ['trending', IconFlame, t('studio:v6.soulsSortTrending')],
-                  ['popular', IconMessageCircle, t('studio:v6.soulsSortPopular')],
-                ] as const
-              ).map(([id, Icon, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setSort(id)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3.5 py-1.5 text-caption font-semibold transition-colors ${
-                    sort === id
-                      ? 'bg-cream/[0.16] text-cream ring-1 ring-marquee/60'
-                      : 'bg-cream/[0.04] text-cream/60 hover:text-cream'
-                  }`}
-                >
-                  <Icon size={13} />
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            {/* 4-Color Flag Filters */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-micro font-medium text-cream/50">
-                {t('studio:v6.soulsFilterFlag')}:
-              </span>
-              {FLAG_FILTERS.map((fl) => (
-                <button
-                  key={fl}
-                  type="button"
-                  onClick={() => setFlagFilter(fl)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
-                    flagFilter === fl
-                      ? 'bg-cream text-ink'
-                      : 'bg-cream/[0.05] text-cream/70 hover:bg-cream/[0.1] hover:text-cream'
-                  }`}
-                >
-                  {fl !== 'all' && <span className={`size-2 rounded-pill ${FLAG_DOT[fl]}`} />}
-                  {t(`studio:v6.soulsFlag.${fl}`)}
-                </button>
-              ))}
-            </div>
-
-            {/* Role / Theme Filters */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-micro font-medium text-cream/50">
-                {t('studio:v6.soulsFilterRole')}:
-              </span>
-              {ROLE_FILTERS.map((role) => (
-                <button
-                  key={role}
-                  type="button"
-                  onClick={() => setRoleFilter(role)}
-                  className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
-                    roleFilter === role
-                      ? 'bg-marquee text-ink'
-                      : 'bg-cream/[0.05] text-cream/70 hover:bg-cream/[0.1] hover:text-cream'
-                  }`}
-                >
-                  {t(`studio:v6.soulsRole.${role}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Portrait 3:4 Character Cards Grid (Khui AI Aesthetic) */}
-          {allSouls.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-3 rounded-card border border-cream/[0.08] bg-cream/[0.02] py-16 text-center">
-              <p className="text-small text-cream/65">{t('studio:v6.soulsEmpty')}</p>
-              <Link
-                href="/create?kind=soul"
-                className="inline-flex items-center gap-1.5 rounded-pill bg-marquee px-4 py-2 text-caption font-semibold text-ink hover:opacity-95"
-              >
-                <IconPlus size={14} />
-                {t('studio:v6.soulsCreateBtn')}
-              </Link>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-              {allSouls.map((card) => {
-                const imgSrc = resolvePortrait(card.portrait) ?? resolvePortrait(card.backdrop)
-                return (
-                  <button
-                    key={card.id}
-                    type="button"
-                    onClick={() => openSoulChat(card.storySlug)}
-                    className="group flex cursor-pointer flex-col text-left transition-transform duration-150 hover:-translate-y-0.5"
-                  >
-                    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-cream/[0.1] bg-ink-soft">
-                      {imgSrc ? (
-                        <img
-                          src={imgSrc}
-                          alt={card.characterName}
-                          loading="lazy"
-                          className="size-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex size-full items-center justify-center text-cream/30">
-                          <IconSparkles size={24} />
-                        </div>
-                      )}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" />
-
-                      {/* Top Badges */}
-                      <div className="absolute top-2 left-2 flex items-center gap-1">
-                        {card.isCommunity && (
-                          <span className="rounded-pill bg-ink/75 px-2 py-0.5 text-micro font-semibold text-marquee backdrop-blur-xs">
-                            Soul
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Bottom Flag + Play Count */}
-                      <div className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-1">
-                        <span className="inline-flex items-center gap-1 rounded-pill bg-ink/70 px-1.5 py-0.5 text-micro text-cream/85 backdrop-blur-xs">
-                          {card.flag !== 'none' ? (
-                            <span className={`size-2 rounded-pill ${FLAG_DOT[card.flag]}`} />
-                          ) : (
-                            <IconFlag size={10} />
+          {/* Curated Horizontal Shelves (Khui AI Feed Style — shown when not actively searching/filtering) */}
+          {!isFiltering && allSouls.length > 0 && (
+            <>
+              <section className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 className="inline-flex items-center gap-1.5 text-lead font-bold text-cream">
+                      <IconSparkles size={16} className="text-marquee" />
+                      {t('studio:v7.souls.shelfForYou')}
+                    </h2>
+                    <div className="flex items-center gap-1">
+                      {TIME_WINDOWS.map((win) => (
+                        <button
+                          key={win}
+                          type="button"
+                          onClick={() => setTimeWindow(win)}
+                          className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                            timeWindow === win
+                              ? 'bg-cream/[0.14] text-marquee'
+                              : 'text-cream/45 hover:text-cream/80'
+                          }`}
+                        >
+                          {t(
+                            `studio:v7.souls.time${win.charAt(0).toUpperCase()}${win.slice(1)}` as never,
                           )}
-                          <span>{card.rating.toUpperCase()}</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded-pill bg-ink/75 px-2 py-0.5 font-mono text-micro text-cream/90 tabular-nums backdrop-blur-xs">
-                          <IconMessageCircle size={10} />
-                          {card.plays > 0 ? card.plays : 'NEW'}
-                        </span>
-                      </div>
+                        </button>
+                      ))}
                     </div>
+                  </div>
+                  <div className="hidden items-center gap-1 sm:flex">
+                    <button
+                      type="button"
+                      aria-label="Scroll left"
+                      onClick={() => scrollRow(forYouRef, -1)}
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-pill bg-cream/[0.06] text-cream/70 hover:bg-cream/[0.14] hover:text-cream"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Scroll right"
+                      onClick={() => scrollRow(forYouRef, 1)}
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-pill bg-cream/[0.06] text-cream/70 hover:bg-cream/[0.14] hover:text-cream"
+                    >
+                      ›
+                    </button>
+                  </div>
+                </div>
 
-                    <h3 className="mt-2 truncate text-small font-semibold text-cream group-hover:text-marquee">
-                      {card.characterName}
-                    </h3>
-                    <p className="mt-0.5 line-clamp-2 text-micro leading-snug text-cream/55">
-                      {card.greeting || card.tagline}
-                    </p>
-                  </button>
-                )
-              })}
-            </div>
+                <div
+                  ref={forYouRef}
+                  className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none]"
+                >
+                  {forYouShelf.map((card) => (
+                    <SoulCardTile
+                      key={`fy-${card.id}`}
+                      card={card}
+                      dense
+                      onlyOnLabel={onlyOnLabel}
+                      onSelect={(c) => {
+                        setModalTab('profile')
+                        setSelectedCard(c)
+                      }}
+                    />
+                  ))}
+                </div>
+              </section>
+
+              <section className="flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="inline-flex items-center gap-1.5 text-lead font-bold text-cream">
+                    <IconFlame size={16} className="text-onair" />
+                    {t('studio:v7.souls.shelfPopular')}
+                  </h2>
+                  <div className="hidden items-center gap-1 sm:flex">
+                    <button
+                      type="button"
+                      aria-label="Scroll left"
+                      onClick={() => scrollRow(popularRef, -1)}
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-pill bg-cream/[0.06] text-cream/70 hover:bg-cream/[0.14] hover:text-cream"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Scroll right"
+                      onClick={() => scrollRow(popularRef, 1)}
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-pill bg-cream/[0.06] text-cream/70 hover:bg-cream/[0.14] hover:text-cream"
+                    >
+                      ›
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  ref={popularRef}
+                  className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none]"
+                >
+                  {popularShelf.map((card) => (
+                    <SoulCardTile
+                      key={`pop-${card.id}`}
+                      card={card}
+                      dense
+                      onlyOnLabel={onlyOnLabel}
+                      onSelect={(c) => {
+                        setModalTab('profile')
+                        setSelectedCard(c)
+                      }}
+                    />
+                  ))}
+                </div>
+              </section>
+            </>
           )}
+
+          {/* Full Dense Grid (All Souls or Filtered Results) */}
+          <section className="flex flex-col gap-3">
+            <h2 className="text-small font-semibold text-cream/80">
+              {t('studio:v7.souls.shelfAll')} ({allSouls.length})
+            </h2>
+            {allSouls.length === 0 ? (
+              <div className="flex flex-col items-center justify-center gap-3 rounded-card border border-cream/[0.08] bg-cream/[0.02] py-16 text-center">
+                <p className="text-small text-cream/65">{t('studio:v6.soulsEmpty')}</p>
+                <Link
+                  href="/create?kind=soul"
+                  className="inline-flex items-center gap-1.5 rounded-pill bg-marquee px-4 py-2 text-caption font-semibold text-ink hover:opacity-95"
+                >
+                  <IconPlus size={14} />
+                  {t('studio:v6.soulsCreateBtn')}
+                </Link>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                {allSouls.map((card) => (
+                  <SoulCardTile
+                    key={card.id}
+                    card={card}
+                    onlyOnLabel={onlyOnLabel}
+                    onSelect={(c) => {
+                      setModalTab('profile')
+                      setSelectedCard(c)
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
         </main>
       </div>
+
+      {/* Khui-AI-Style Character Profile Sheet Modal (Inspect before entering /chat) */}
+      {selectedCard && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCard.characterName}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
+        >
+          <button
+            type="button"
+            aria-label={t('studio:close')}
+            onClick={() => setSelectedCard(null)}
+            className="absolute inset-0 cursor-default"
+          />
+          <div className="relative z-10 flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-panel border border-cream/[0.14] bg-ink-soft shadow-stage">
+            {/* Hero Artwork */}
+            <div className="relative h-64 w-full shrink-0 overflow-hidden bg-ink-soft">
+              {(resolvePortrait(selectedCard.portrait) ??
+                resolvePortrait(selectedCard.backdrop)) && (
+                <img
+                  src={
+                    resolvePortrait(selectedCard.portrait) ?? resolvePortrait(selectedCard.backdrop)
+                  }
+                  alt={selectedCard.characterName}
+                  className="size-full object-cover object-top"
+                />
+              )}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-soft via-ink-soft/35 to-ink/40" />
+
+              {/* Top Controls */}
+              <div className="absolute inset-x-3 top-3 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCard(null)}
+                  aria-label={t('studio:close')}
+                  className="flex size-8 cursor-pointer items-center justify-center rounded-pill bg-ink/65 text-cream backdrop-blur-xs hover:bg-ink/85"
+                >
+                  <IconX size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void shareSoul(selectedCard)}
+                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-pill bg-ink/65 px-3 text-micro font-medium text-cream backdrop-blur-xs hover:bg-ink/85"
+                >
+                  {copiedSlug ? (
+                    <IconCheck size={13} className="text-saved" />
+                  ) : (
+                    <IconShare size={13} />
+                  )}
+                  {copiedSlug ? t('studio:v7.souls.modalCopied') : ''}
+                </button>
+              </div>
+
+              {/* Character Title Overlay */}
+              <div className="absolute inset-x-4 bottom-3">
+                <h2 className="text-heading font-bold text-cream">{selectedCard.characterName}</h2>
+                <p className="truncate text-caption text-cream/70">{selectedCard.title}</p>
+              </div>
+            </div>
+
+            {/* Body */}
+            <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 pt-3 pb-20 [scrollbar-width:thin]">
+              {selectedCard.tagline && (
+                <p className="rounded-md bg-cream/[0.06] px-3.5 py-2.5 text-center text-caption text-cream/90">
+                  {selectedCard.tagline}
+                </p>
+              )}
+
+              {/* Tags */}
+              <div className="flex flex-wrap gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-pill bg-cream/[0.08] px-2.5 py-0.5 text-micro text-cream/85">
+                  {selectedCard.flag !== 'none' && (
+                    <span className={`size-1.5 rounded-pill ${FLAG_DOT[selectedCard.flag]}`} />
+                  )}
+                  {selectedCard.flag !== 'none'
+                    ? t(`studio:v6.soulsFlag.${selectedCard.flag}`)
+                    : selectedCard.rating.toUpperCase()}
+                </span>
+                {selectedCard.tags.slice(0, 6).map((tg) => (
+                  <span
+                    key={tg}
+                    className="rounded-pill bg-cream/[0.06] px-2.5 py-0.5 text-micro text-cream/70"
+                  >
+                    #{tg}
+                  </span>
+                ))}
+              </div>
+
+              {/* 3-Column Stats Strip */}
+              <div className="grid grid-cols-3 divide-x divide-cream/[0.08] rounded-md bg-cream/[0.03] py-2.5 text-center">
+                <div>
+                  <p className="text-micro text-cream/50">{t('studio:v7.souls.modalStatTurns')}</p>
+                  <p className="font-mono text-small font-bold text-cream tabular-nums">
+                    {selectedCard.plays.toLocaleString()}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-micro text-cream/50">{t('studio:v7.souls.modalStatHearts')}</p>
+                  <p className="inline-flex items-center gap-1 font-mono text-small font-bold text-cream tabular-nums">
+                    <IconHeart size={12} className="text-onair" />
+                    {selectedCard.hearts.toLocaleString()}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-micro text-cream/50">{t('studio:v7.souls.modalStatRating')}</p>
+                  <p className="font-mono text-small font-bold text-cream">
+                    {selectedCard.rating.toUpperCase()}
+                  </p>
+                </div>
+              </div>
+
+              {/* Profile vs Opening Scene Tabs */}
+              <div className="flex gap-2 border-b border-cream/[0.08] pb-2">
+                <button
+                  type="button"
+                  onClick={() => setModalTab('profile')}
+                  className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-semibold transition-colors ${
+                    modalTab === 'profile'
+                      ? 'bg-gradient-to-r from-onair to-marquee text-ink'
+                      : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
+                  }`}
+                >
+                  {t('studio:v7.souls.modalProfile')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setModalTab('opening')}
+                  className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-semibold transition-colors ${
+                    modalTab === 'opening'
+                      ? 'bg-gradient-to-r from-onair to-marquee text-ink'
+                      : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
+                  }`}
+                >
+                  {t('studio:v7.souls.modalOpening')}
+                </button>
+              </div>
+
+              <div className="rounded-md bg-cream/[0.03] p-3.5 text-small leading-relaxed text-cream/85">
+                {modalTab === 'profile'
+                  ? selectedCard.tagline || selectedCard.greeting
+                  : selectedCard.greeting || selectedCard.tagline}
+              </div>
+            </div>
+
+            {/* Sticky Bottom Start Chat CTA */}
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-end border-t border-cream/[0.08] bg-ink-soft/95 px-5 py-3 backdrop-blur-md">
+              <button
+                type="button"
+                onClick={() => openSoulChat(selectedCard.storySlug)}
+                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee font-semibold text-small text-ink shadow-float transition-opacity hover:opacity-95"
+              >
+                <IconMessageCircle size={16} />
+                {t('studio:v7.souls.modalStartChat')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

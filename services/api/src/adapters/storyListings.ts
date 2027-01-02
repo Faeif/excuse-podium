@@ -145,6 +145,59 @@ export async function listedStories(
   }
 }
 
+/**
+ * All published (non-blocked) stories belonging to a specific creator for their `/@handle` profile.
+ * Unlike `listedStories`, this does NOT hide freshly published works behind manual global-feed
+ * approval (`story_listings.state='listed'`) or drop stories written in another locale.
+ */
+export async function creatorPublishedStories(
+  pool: Pool,
+  { creator, withAdult }: { creator: string; withAdult: boolean },
+): Promise<ListedStory[]> {
+  const { rows } = await pool.query<ListedRow>(
+    `SELECT latest.slug, latest.version, latest.story,
+       COALESCE(p.plays, 0)::int AS plays,
+       COALESCE(p.turns, 0)::int AS turns,
+       COALESCE(h.hearts, 0)::int AS hearts,
+       json_build_object('id', c.id, 'name', c.name, 'face', c.face, 'frame', c.frame) AS creator
+     FROM creators c
+     JOIN LATERAL (
+       SELECT DISTINCT ON (v.slug) v.slug, v.version, v.story, v.published_at
+       FROM created_story_versions v
+       WHERE v.author_id = c.user_id
+       ORDER BY v.slug, v.version DESC
+     ) latest ON true
+     LEFT JOIN story_listings l ON l.slug = latest.slug
+     LEFT JOIN LATERAL (
+       SELECT
+         COUNT(*)::int AS plays,
+         COALESCE(SUM(GREATEST(turns, 1)), 0)::int AS turns
+       FROM story_plays
+       WHERE slug = latest.slug::text
+     ) p ON true
+     LEFT JOIN LATERAL (
+       SELECT COUNT(*)::int AS hearts
+       FROM story_hearts
+       WHERE slug = latest.slug
+     ) h ON true
+     WHERE c.id = $1
+       AND COALESCE(l.state, 'link') <> 'blocked'
+       AND ($2 OR COALESCE(latest.story->>'adult', 'false') = 'false')
+     ORDER BY latest.published_at DESC
+     LIMIT 48`,
+    [creator, withAdult],
+  )
+  const out: ListedStory[] = []
+  for (const row of rows) {
+    try {
+      out.push(toCard(row))
+    } catch {
+      // Skip legacy/malformed draft versions without crashing the profile page
+    }
+  }
+  return out
+}
+
 type ListedRow = Pick<ListedStory, 'slug' | 'plays' | 'turns' | 'hearts' | 'creator'> & {
   version: number
   story: unknown

@@ -59,6 +59,7 @@ export function SoloHud({
   carries,
   onTakeOut,
   extra,
+  belowMeters,
 }: {
   /** Where leaving goes, if this is the place to leave from. */
   home?: string | undefined
@@ -68,6 +69,7 @@ export function SoloHud({
   carries?: { bag: number; hasMap: boolean; news: number }
   onTakeOut?: (what: Carried) => void
   extra?: ReactNode
+  belowMeters?: ReactNode
 }) {
   const { t } = useTranslation('solo')
   const { now, total } = turn.act
@@ -121,13 +123,18 @@ export function SoloHud({
           </Link>
         )}
       </div>
-      <ul className="flex min-w-0 gap-2 md:w-96">
-        {turn.meters.map((meter, index) => (
-          <li key={meter.label} className="min-w-0 flex-1 rounded-md bg-ink/80 px-3 py-2">
-            <MeterBar meter={meter} index={index} isBrief />
-          </li>
-        ))}
-      </ul>
+      <div className="flex min-w-0 flex-col gap-2 md:w-96">
+        {turn.meters.length > 0 && (
+          <ul className="flex min-w-0 gap-2">
+            {turn.meters.map((meter, index) => (
+              <li key={meter.label} className="min-w-0 flex-1 rounded-md bg-ink/80 px-3 py-2">
+                <MeterBar meter={meter} index={index} isBrief />
+              </li>
+            ))}
+          </ul>
+        )}
+        {belowMeters}
+      </div>
     </header>
   )
 }

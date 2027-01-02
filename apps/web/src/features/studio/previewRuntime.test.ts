@@ -6,6 +6,7 @@ import {
   advancePreviewMechanic,
   buildLocalPreviewTurn,
   initialPreviewState,
+  isBlankPreviewDraft,
 } from './previewRuntime.ts'
 
 const SAMPLE_STORY: CreatedStory = CreatedStory.parse({
@@ -105,5 +106,26 @@ describe('previewRuntime (Wave 1)', () => {
     }
     const turn = buildLocalPreviewTurn(soulStory, initialPreviewState(soulStory), 'empty')
     expect(turn.meters).toHaveLength(0)
+  })
+
+  it('never emits dummy arrow choice options on go-scenes and detects blank drafts', () => {
+    const blank: CreatedStory = {
+      ...SAMPLE_STORY,
+      title: '',
+      tagline: '',
+      scenes: [
+        {
+          id: 'scene-1',
+          name: 'Opening',
+          backdrop: 'backdrop.classroom-r301',
+          lines: [{ say: '' }],
+          after: { kind: 'go', next: 'finish' },
+        },
+      ],
+    }
+    expect(isBlankPreviewDraft(blank)).toBe(true)
+    expect(isBlankPreviewDraft(SAMPLE_STORY)).toBe(false)
+    const turn = buildLocalPreviewTurn(blank, initialPreviewState(blank), 'empty')
+    expect(turn.next.kind === 'answer' ? turn.next.options : []).toHaveLength(0)
   })
 })

@@ -9,6 +9,19 @@ export function pickLocale(language: string, th: string, en: string): string {
   return language.startsWith('th') ? th : en
 }
 
+/** Named-parameter variant so callers can never accidentally swap `(th, en, locale)`. */
+export function pickLocalized({
+  locale,
+  th,
+  en,
+}: {
+  locale: string
+  th: string
+  en: string
+}): string {
+  return locale.startsWith('th') ? th : en
+}
+
 interface OpeningScenesPanelProps {
   scenes: readonly OpeningScene[]
   playerName: string

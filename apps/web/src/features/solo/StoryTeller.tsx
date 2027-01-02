@@ -119,6 +119,11 @@ export function StoryTeller({
           soundOn={voice.soundOn}
           onToggleSound={voice.toggleSound}
           extra={hudExtra}
+          belowMeters={
+            !before && past.length === 0 && isLeadIn(turn, beat) ? (
+              <MeterGoals meters={turn.meters} />
+            ) : null
+          }
           {...(carried && {
             carries: {
               bag: bag.length,
@@ -139,7 +144,6 @@ export function StoryTeller({
           {/* No height of its own, so the cast keeps standing behind the words; right above the reading buttons. */}
           <div className="pointer-events-none relative z-10 h-0 w-full">
             <div className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2">
-              {past.length === 0 && isLeadIn(turn, beat) && <MeterGoals meters={turn.meters} />}
               {flying}
               {beat <= 1 && verdict}
               {beat <= 1 && (

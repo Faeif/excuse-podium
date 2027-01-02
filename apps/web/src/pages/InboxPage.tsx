@@ -415,7 +415,7 @@ export function InboxPage() {
 
   const selectedThreadKind: ChatThreadKind = selected ? getThreadKind(selected) : 'episode_dm'
   const isSoulRp = selectedThreadKind === 'soul_rp'
-  const showCharBackdrop = backdropOverride ?? (isSoulRp || isPullAside)
+  const showCharBackdrop = backdropOverride ?? true
 
   // When arriving from Group Scene "Pull Aside" (?char=alice), switch active DM character to that exact cast member
   useEffect(() => {

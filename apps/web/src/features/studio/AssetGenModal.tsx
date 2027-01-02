@@ -28,6 +28,10 @@ export interface AssetGenTarget {
   defaultName: string
   defaultWish: string
   initialRefs: string[]
+  /** Initial tab when opened from Upload-first flows. */
+  initialTab?: 'ai' | 'upload' | undefined
+  /** Existing image in this slot (enables Clear Slot button). */
+  existingAssetId?: string | undefined
   /** When generating for an existing character outfit × emotion cell. */
   castId?: string | undefined
   outfitKey?: string | undefined
@@ -56,22 +60,31 @@ export function AssetGenModal({
   story,
   target,
   onApplyAsset,
+  onSavePrompt,
+  onClearAsset,
   onOpenFreeLibrary,
   onClose,
 }: {
   story: CreatedStory
   target: AssetGenTarget
   onApplyAsset: (assetId: string, label: string) => void
+  onSavePrompt?: ((promptText: string) => void) | undefined
+  onClearAsset?: (() => void) | undefined
   onOpenFreeLibrary: () => void
   onClose: () => void
 }) {
   const { t } = useTranslation('studio')
   const drawCatalog = useDrawModels()
   const models = Array.isArray(drawCatalog) ? drawCatalog : []
-  const [tab, setTab] = useState<'ai' | 'upload'>('ai')
+  const [tab, setTab] = useState<'ai' | 'upload'>(target.initialTab ?? 'ai')
   const [selectedModel, setSelectedModel] = useState<string>('')
   const [name, setName] = useState(target.defaultName)
   const [wish, setWish] = useState(target.defaultWish)
+  const emotionChips = useMemo(() => {
+    if (!target.emotion) return [] as string[]
+    const raw = t(`v7.cast.chips.${target.emotion}`, { returnObjects: true })
+    return Array.isArray(raw) ? raw.map(String).filter(Boolean) : []
+  }, [target.emotion, t])
   const [refs, setRefs] = useState<Array<{ id: string; preview: string }>>(() =>
     target.initialRefs
       .slice(0, 4)
@@ -158,6 +171,7 @@ export function AssetGenModal({
         return
       }
       const assetId = ownAsset(outcome.id, target.kind)
+      onSavePrompt?.(wish.trim())
       onApplyAsset(assetId, name.trim() || target.defaultName)
       onClose()
     } finally {
@@ -343,10 +357,10 @@ export function AssetGenModal({
                 </div>
               )}
 
-              {/* Name + Prompt */}
+              {/* Name + Per-Emotion Prompt + Quick Detail Chips */}
               <div className="flex flex-col gap-1.5">
                 <span className="text-caption font-medium text-cream/80">
-                  {t('v4.assetGen.promptLabel')}
+                  {target.emotion ? t('v7.cast.emotionPromptLabel') : t('v4.assetGen.promptLabel')}
                 </span>
                 <input
                   value={name}
@@ -354,42 +368,86 @@ export function AssetGenModal({
                   maxLength={40}
                   className="h-9 rounded-sm bg-ink px-3 text-caption text-cream ring-1 ring-cream/[0.1] focus:ring-marquee focus:outline-none"
                 />
+                {emotionChips.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    <span className="text-micro text-cream/45">
+                      {t('v7.cast.quickChipsLabel')}:
+                    </span>
+                    {emotionChips.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() =>
+                          setWish((prev) =>
+                            prev.includes(chip)
+                              ? prev
+                              : `${prev.trim()}${prev.trim() ? ', ' : ''}${chip}`.slice(0, 390),
+                          )
+                        }
+                        className="cursor-pointer rounded-pill bg-cream/[0.06] px-2.5 py-0.5 text-micro text-cream/80 transition-colors hover:bg-marquee/20 hover:text-marquee"
+                      >
+                        + {chip}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <textarea
                   rows={4}
                   value={wish}
                   onChange={(e) => setWish(e.target.value)}
                   onPaste={handlePaste}
                   maxLength={390}
-                  placeholder={t('v4.assetGen.promptPlaceholder')}
+                  placeholder={
+                    target.emotion
+                      ? t('v7.cast.emotionPromptPlaceholder')
+                      : t('v4.assetGen.promptPlaceholder')
+                  }
                   className="resize-y rounded-sm bg-ink p-3 text-caption leading-relaxed text-cream ring-1 ring-cream/[0.1] placeholder:text-cream/35 focus:ring-marquee focus:outline-none"
                 />
               </div>
 
               {errMsg && <p className="text-caption text-onair">{errMsg}</p>}
 
-              <div className="flex items-center justify-end gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="h-10 cursor-pointer rounded-pill bg-cream/[0.08] px-4 text-caption text-cream hover:bg-cream/[0.14]"
-                >
-                  {t('close')}
-                </button>
-                <button
-                  type="button"
-                  disabled={busy || !wish.trim() || !activeModel}
-                  onClick={() => void handleGenerate()}
-                  className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-5 text-caption font-semibold text-ink transition-opacity hover:opacity-95 disabled:opacity-40"
-                >
-                  <IconSparkles size={14} />
-                  <span>{busy ? t('v4.assetGen.generating') : t('v4.assetGen.generateBtn')}</span>
-                  {coinCost !== null && (
-                    <span className="inline-flex items-center gap-1 rounded-pill bg-ink/15 px-2 py-0.5 font-mono text-micro tabular-nums">
-                      <IconCoin size={11} />
-                      {coinCost}
-                    </span>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div>
+                  {target.existingAssetId && onClearAsset && (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => {
+                        onClearAsset()
+                        onClose()
+                      }}
+                      className="h-9 cursor-pointer rounded-pill bg-onair/15 px-3.5 text-caption font-medium text-onair hover:bg-onair/25 disabled:opacity-40"
+                    >
+                      {t('v7.cast.clearSlot')}
+                    </button>
                   )}
-                </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="h-10 cursor-pointer rounded-pill bg-cream/[0.08] px-4 text-caption text-cream hover:bg-cream/[0.14]"
+                  >
+                    {t('close')}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy || !wish.trim() || !activeModel}
+                    onClick={() => void handleGenerate()}
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-5 text-caption font-semibold text-ink transition-opacity hover:opacity-95 disabled:opacity-40"
+                  >
+                    <IconSparkles size={14} />
+                    <span>{busy ? t('v4.assetGen.generating') : t('v4.assetGen.generateBtn')}</span>
+                    {coinCost !== null && (
+                      <span className="inline-flex items-center gap-1 rounded-pill bg-ink/15 px-2 py-0.5 font-mono text-micro tabular-nums">
+                        <IconCoin size={11} />
+                        {coinCost}
+                      </span>
+                    )}
+                  </button>
+                </div>
               </div>
             </>
           ) : (

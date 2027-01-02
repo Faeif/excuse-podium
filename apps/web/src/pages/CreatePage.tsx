@@ -4,9 +4,7 @@ import {
   BUILD_PACKAGES,
   type BuildPackageId,
   type DisplayViewMode,
-  defaultSoulConfig,
   quoteBuildCoins,
-  type SoulConfig,
   type StoryBuildJobSnapshot,
   type StylePresetId,
   type VisualDna,
@@ -22,7 +20,6 @@ import { loginPath } from '../features/entry/returnPath.ts'
 import { keepIdea } from '../features/story-chat/chatLog.ts'
 import { computeBuildPercent } from '../features/studio/BuildProgressTheater.tsx'
 import { MyStories } from '../features/studio/MyStories.tsx'
-import { SoulAdvancedEditor } from '../features/studio/SoulAdvancedEditor.tsx'
 import { useSession } from '../lib/auth-client.ts'
 import { FieldHelpTip } from '../ui/FieldHelpTip.tsx'
 import { ObsidianSelect } from '../ui/ObsidianSelect.tsx'
@@ -156,8 +153,6 @@ export function CreatePage() {
   )
   const [packageId, setPackageId] = useState<BuildPackageId>(initialDraft.packageId ?? 'quick-2d')
   const [prompt, setPrompt] = useState(initialDraft.prompt ?? '')
-  const [soulAdvanced, setSoulAdvanced] = useState(false)
-  const [soulConfig, setSoulConfig] = useState<SoulConfig>(() => defaultSoulConfig())
   const [extraCast, setExtraCast] = useState(initialDraft.extraCast ?? 0)
   const [extraCgs, setExtraCgs] = useState(initialDraft.extraCgs ?? 0)
 
@@ -275,9 +270,7 @@ export function CreatePage() {
   }
 
   const effectivePackageId: BuildPackageId =
-    kind === 'soul' && (packageId === 'custom-ref' || packageId === 'epic-saga')
-      ? 'quick-2d'
-      : packageId
+    kind === 'soul' && packageId !== 'manual' && packageId !== 'quick-2d' ? 'quick-2d' : packageId
 
   const quotedCoins = quoteBuildCoins({
     packageId: effectivePackageId,
@@ -369,8 +362,8 @@ export function CreatePage() {
         audience,
         viewMode: kind === 'soul' ? 'chat-rp' : viewMode,
         ...(kind === 'episode' ? { gameplayStyle } : {}),
-        ...(kind === 'soul' && soulAdvanced ? { soulConfig } : {}),
-        ...(stylePreset === 'procedural-3d' || effectivePackageId === 'procedural'
+        ...(kind === 'episode' &&
+        (stylePreset === 'procedural-3d' || effectivePackageId === 'procedural')
           ? { proceduralSubStyle }
           : {}),
         stylePreset,
@@ -837,34 +830,36 @@ export function CreatePage() {
                 <FieldHelpTip text={t('v4.launcher.styleHelp')} />
               </div>
               <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
-                {STYLE_CARDS.map((card) => {
-                  const active = stylePreset === card.id
-                  return (
-                    <button
-                      key={card.id}
-                      type="button"
-                      onClick={() => {
-                        setStylePreset(card.id)
-                        setPackageId(card.packageDefault)
-                      }}
-                      className={`group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-md text-left transition-all ${
-                        active
-                          ? 'ring-2 ring-marquee'
-                          : 'opacity-80 ring-1 ring-cream/10 hover:opacity-100'
-                      }`}
-                    >
-                      <img
-                        src={card.img}
-                        alt=""
-                        loading="lazy"
-                        className="absolute inset-0 size-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                      />
-                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent px-2 pt-6 pb-2 text-micro font-semibold text-cream">
-                        {t(`v4.styles.${card.id}`)}
-                      </span>
-                    </button>
-                  )
-                })}
+                {STYLE_CARDS.filter((card) => kind !== 'soul' || card.id !== 'procedural-3d').map(
+                  (card) => {
+                    const active = stylePreset === card.id
+                    return (
+                      <button
+                        key={card.id}
+                        type="button"
+                        onClick={() => {
+                          setStylePreset(card.id)
+                          setPackageId(kind === 'soul' ? 'quick-2d' : card.packageDefault)
+                        }}
+                        className={`group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-md text-left transition-all ${
+                          active
+                            ? 'ring-2 ring-marquee'
+                            : 'opacity-80 ring-1 ring-cream/10 hover:opacity-100'
+                        }`}
+                      >
+                        <img
+                          src={card.img}
+                          alt=""
+                          loading="lazy"
+                          className="absolute inset-0 size-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent px-2 pt-6 pb-2 text-micro font-semibold text-cream">
+                          {t(`v4.styles.${card.id}`)}
+                        </span>
+                      </button>
+                    )
+                  },
+                )}
               </div>
             </div>
 
@@ -909,77 +904,64 @@ export function CreatePage() {
               </div>
             )}
 
-            {/* Procedural Sub-Style Picker (shown when 3D & Pixel style is active) */}
-            {(stylePreset === 'procedural-3d' || effectivePackageId === 'procedural') && (
-              <div className="flex flex-wrap items-center gap-1.5 rounded-md bg-ink/60 px-3 py-2">
-                <span className="text-caption text-cream/65">
-                  {t('v4.launcher.proceduralLabel')}
-                </span>
-                {(['pixel-2d', 'stickman-2d', 'blocky-3d', 'custom-rig'] as const).map((sub) => (
-                  <button
-                    key={sub}
-                    type="button"
-                    onClick={() => setProceduralSubStyle(sub)}
-                    className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
-                      proceduralSubStyle === sub
-                        ? 'bg-marquee text-ink'
-                        : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
-                    }`}
-                  >
-                    {t(`v4.launcher.procedural.${sub}`)}
-                  </button>
-                ))}
-              </div>
-            )}
+            {/* Procedural Sub-Style Picker (Episode only — hidden for 1:1 Soul Chat) */}
+            {kind === 'episode' &&
+              (stylePreset === 'procedural-3d' || effectivePackageId === 'procedural') && (
+                <div className="flex flex-wrap items-center gap-1.5 rounded-md bg-ink/60 px-3 py-2">
+                  <span className="text-caption text-cream/65">
+                    {t('v4.launcher.proceduralLabel')}
+                  </span>
+                  {(['pixel-2d', 'stickman-2d', 'blocky-3d', 'custom-rig'] as const).map((sub) => (
+                    <button
+                      key={sub}
+                      type="button"
+                      onClick={() => setProceduralSubStyle(sub)}
+                      className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                        proceduralSubStyle === sub
+                          ? 'bg-marquee text-ink'
+                          : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                      }`}
+                    >
+                      {t(`v4.launcher.procedural.${sub}`)}
+                    </button>
+                  ))}
+                </div>
+              )}
 
             {/* Package Tier & Transparent Dynamic Quote — strictly separated for Episode vs Soul */}
             {buildMode === 'instant' &&
               (kind === 'soul' ? (
-                <div className="flex flex-col gap-2.5 rounded-md bg-ink/70 p-3.5">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {(
-                      [
-                        ['manual', 'v4.launcher.soulPkgFree', 0],
-                        ['procedural', 'v4.launcher.soulPkgProcedural', 30],
-                        ['quick-2d', 'v4.launcher.soulPkgArt', 50],
-                      ] as const
-                    ).map(([pkg, labelKey, coins]) => (
-                      <button
-                        key={pkg}
-                        type="button"
-                        onClick={() => setPackageId(pkg)}
-                        className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
-                          effectivePackageId === pkg
-                            ? 'bg-marquee text-ink'
-                            : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
-                        }`}
-                      >
-                        {t(labelKey)} · {coins}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="text-caption text-cream/80">{t('v4.launcher.soulPkgDesc')}</p>
-                  <div className="flex items-center justify-between border-t border-cream/[0.08] pt-2.5">
-                    <span className="text-caption font-medium text-cream/85">
-                      {t('v4.soulAdv.toggleLabel')}
-                    </span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={soulAdvanced}
-                      onClick={() => setSoulAdvanced((v) => !v)}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-pill px-3 py-1 text-micro font-semibold transition-colors ${
-                        soulAdvanced
-                          ? 'bg-cream/[0.14] text-cream hover:bg-cream/[0.2]'
-                          : 'bg-marquee text-ink hover:opacity-95'
-                      }`}
+                <div className="flex flex-col gap-3 rounded-md bg-ink/70 p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {(
+                        [
+                          ['manual', 'v4.launcher.soulPkgFree', 0],
+                          ['quick-2d', 'v4.launcher.soulPkgArt', 50],
+                        ] as const
+                      ).map(([pkg, labelKey, coins]) => (
+                        <button
+                          key={pkg}
+                          type="button"
+                          onClick={() => setPackageId(pkg)}
+                          className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
+                            effectivePackageId === pkg
+                              ? 'bg-marquee text-ink'
+                              : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                          }`}
+                        >
+                          {t(labelKey)} · {coins}
+                        </button>
+                      ))}
+                    </div>
+                    <Link
+                      href="/create/new?kind=soul"
+                      className="inline-flex items-center gap-1 text-caption font-medium text-marquee hover:underline"
                     >
-                      {soulAdvanced ? t('close') : t('v4.soulAdv.toggleOff')}
-                    </button>
+                      {t('v7.soulStudio.openFullStudio')} →
+                    </Link>
                   </div>
-                  {soulAdvanced && (
-                    <SoulAdvancedEditor value={soulConfig} onChange={setSoulConfig} />
-                  )}
+                  <p className="text-caption text-cream/75">{t('v4.launcher.soulPkgDesc')}</p>
                 </div>
               ) : (
                 <div className="flex flex-col gap-3 rounded-md bg-ink/70 p-3.5">

@@ -57,25 +57,25 @@ const EventNodeCard = memo(function EventNodeCard({ data }: NodeProps<Node<Event
   const accent = KIND_ACCENT[data.kind] ?? 'border-l-logic'
   return (
     <div
-      className={`group relative w-52 rounded-md border border-l-4 px-3 py-2.5 shadow-note transition-colors ${accent} ${
+      className={`group relative w-44 rounded-md border border-l-2 px-2.5 py-2 transition-colors ${accent} ${
         data.selected
-          ? 'border-marquee bg-ink-soft ring-1 ring-marquee/40'
-          : 'border-cream/[0.14] bg-ink hover:border-cream/30'
+          ? 'border-marquee/80 bg-ink-soft shadow-note'
+          : 'border-cream/[0.12] bg-ink hover:border-cream/25'
       }`}
     >
       {/* Target drop handle on left edge */}
       <Handle
         type="target"
         position={Position.Left}
-        className="!size-2.5 !border-2 !border-ink !bg-cream/55 transition-transform group-hover:!scale-125 group-hover:!bg-marquee"
+        className="!size-2 !border !border-ink !bg-cream/55 transition-transform group-hover:!scale-125 group-hover:!bg-marquee"
       />
 
       <div className="flex items-center justify-between gap-1.5">
-        <span className="text-micro font-semibold text-cream/55">{data.kindLabel}</span>
+        <span className="text-micro font-medium text-cream/50">{data.kindLabel}</span>
         {data.isOrphan && (
           <span
             title={data.orphanLabel}
-            className="rounded-pill bg-onair/20 px-1.5 py-0.5 text-micro font-semibold text-onair"
+            className="rounded-pill bg-onair/20 px-1.5 py-0.2 text-micro font-semibold text-onair"
           >
             !
           </span>
@@ -88,7 +88,7 @@ const EventNodeCard = memo(function EventNodeCard({ data }: NodeProps<Node<Event
       <Handle
         type="source"
         position={Position.Right}
-        className="!size-3 !border-2 !border-ink !bg-marquee opacity-75 transition-all group-hover:!scale-125 group-hover:opacity-100"
+        className="!size-2.5 !border !border-ink !bg-marquee opacity-70 transition-all group-hover:!scale-125 group-hover:opacity-100"
       />
     </div>
   )

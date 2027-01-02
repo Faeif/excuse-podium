@@ -22,6 +22,12 @@ function toMeterPercent(level: number): number {
   return Math.round(((clamped + BOND_LIMIT) / (2 * BOND_LIMIT)) * 100)
 }
 
+/** True when the creator has not written any dialogue or title yet (show clean Frontia starter preview instead of default classroom + dummy choices). */
+export function isBlankPreviewDraft(story: CreatedStory): boolean {
+  const hasAnyLine = story.scenes.some((sc) => sc.lines.some((ln) => ln.say.trim().length > 0))
+  return !hasAnyLine && !story.title.trim() && !story.tagline.trim()
+}
+
 export function initialPreviewState(story: CreatedStory, focusSceneId?: string): LocalPreviewState {
   const sceneId =
     (focusSceneId && story.scenes.some((s) => s.id === focusSceneId)
@@ -303,12 +309,7 @@ export function buildLocalPreviewTurn(
       : {
           kind: 'answer',
           prompt: scene?.name || '',
-          options:
-            scene?.after.kind === 'go' && scene.after.next !== FINISH
-              ? [{ index: 0, label: '→' }]
-              : story.endings.length > 0
-                ? [{ index: 0, label: story.endings[0]?.title || '→' }]
-                : [],
+          options: [],
         }
 
   return {

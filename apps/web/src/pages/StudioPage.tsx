@@ -1,4 +1,10 @@
-import { CatalogSeasonId, type Locale, PromptWeek, StoryMood } from '@ep/contracts'
+import {
+  CatalogSeasonId,
+  defaultSoulConfig,
+  type Locale,
+  PromptWeek,
+  StoryMood,
+} from '@ep/contracts'
 import { type BlankCopy, blankStory, nextPartOf } from '@ep/contracts/story-edit'
 import { normalizeLocale } from '@ep/i18n'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
@@ -31,12 +37,14 @@ async function open(
     promptWeek,
     genre,
     mood,
+    kind,
   }: {
     copyOf: string | null
     partOf: string | null
     promptWeek: string | null
     genre: string | null
     mood: string | null
+    kind: string | null
   },
   hasIdea: boolean,
   locale: Locale,
@@ -48,7 +56,9 @@ async function open(
   const validWeek = PromptWeek.safeParse(promptWeek).data
   const validGenre = CatalogSeasonId.safeParse(genre).data
   const validMood = StoryMood.safeParse(mood).data
-  const isFresh = hasIdea || copyOf !== null || partOf !== null || validWeek !== undefined
+  const wantsSoul = kind === 'soul'
+  const isFresh =
+    hasIdea || copyOf !== null || partOf !== null || validWeek !== undefined || wantsSoul
   const left = isFresh ? null : readLocalDraft()
   if (isFresh || (!left && isAboutAnother(readChat(NEW)))) forgetChat(NEW)
   if (partOf) {
@@ -56,6 +66,29 @@ async function open(
     return { story: nextPartOf(draft, slug, copy), saved: null }
   }
   if (copyOf) return { story: await copyStory(copyOf, locale), saved: null }
+  if (wantsSoul) {
+    const base = blankStory(locale, copy)
+    return {
+      story: {
+        ...base,
+        format: 'chat-rp',
+        soulConfig: defaultSoulConfig(),
+        presentation: {
+          viewMode: 'chat-rp',
+          isSoulOnly: true,
+          castLayout: 'focus',
+          hudPreset: 'clean',
+          showStatusToast: false,
+          reduceProtagonistSpeech: true,
+          enableDice: false,
+          protagonistMode: 'custom',
+          storyAiTier: 'balanced',
+        },
+      },
+      saved: null,
+      isBlank: true,
+    }
+  }
   if (validWeek) {
     const base = blankStory(locale, copy)
     return {
@@ -80,6 +113,7 @@ export function StudioPage() {
   const promptWeek = query.get('promptWeek')
   const genre = query.get('genre')
   const mood = query.get('mood')
+  const kind = query.get('kind')
   // Kept from the first look at it: once the story has an address, the idea is used up.
   const [idea] = useState(() => (id === NEW && query.has('idea') ? readIdea() : null))
   const { t, i18n } = useTranslation('studio')
@@ -100,7 +134,7 @@ export function StudioPage() {
     let current = true
     setOpening('loading')
     const copy = { scene: t('blank.scene'), lead: t('blank.lead'), meter: t('blank.meter') }
-    open(id, { copyOf, partOf, promptWeek, genre, mood }, idea !== null, locale, copy).then(
+    open(id, { copyOf, partOf, promptWeek, genre, mood, kind }, idea !== null, locale, copy).then(
       (next) => {
         if (!current) return
         forgetIdea()

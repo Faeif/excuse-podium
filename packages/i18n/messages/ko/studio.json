@@ -2647,5 +2647,109 @@
       "villain": "Villain",
       "idol": "Idol"
     }
+  },
+  "v7": {
+    "souls": {
+      "tabCharacters": "Characters",
+      "tabWorlds": "Worlds",
+      "filterBtn": "Filters",
+      "filterReset": "Reset",
+      "shelfForYou": "For You",
+      "shelfPopular": "Popular on Excuse Podium",
+      "shelfAll": "Explore All",
+      "timeToday": "Today",
+      "timeWeek": "This Week",
+      "timeMonth": "This Month",
+      "timeAll": "All Time",
+      "groupToday": "Today",
+      "groupYesterday": "Yesterday",
+      "groupEarlier": "Earlier",
+      "modalProfile": "Character Info",
+      "modalOpening": "Opening Scene",
+      "modalStartChat": "Start Chat",
+      "modalStatTurns": "Messages",
+      "modalStatHearts": "Likes",
+      "modalStatRating": "Rating",
+      "modalCopied": "Link copied",
+      "onlyOnEp": "Only on EP"
+    },
+    "soulStudio": {
+      "modeSimple": "Simple Mode",
+      "modeAdvanced": "Advanced Mode (Khui AI)",
+      "openFullStudio": "Build in Full Soul Studio",
+      "openEpisodeStudio": "Build in Episode Studio",
+      "moreOptions": "More Options (Advanced)"
+    },
+    "cast": {
+      "addModalTitle": "Add New Character",
+      "addModalSubtitle": "Generate an original character with AI, upload your own art, or pick from the free library.",
+      "modeAiTitle": "Generate Original with AI",
+      "modeAiDesc": "Name your character, describe their look, and lock their face as an anchor for all 8 expressions.",
+      "modeUploadTitle": "Upload Your Own Art",
+      "modeUploadDesc": "Give them a name and upload a portrait directly from your device.",
+      "modeLibraryTitle": "Pick from Free Library",
+      "modeLibraryDesc": "Choose a ready-made character with built-in expressions (0 coins).",
+      "namePlaceholder": "Character name, e.g. Rin or Captain Lucian...",
+      "lookPlaceholder": "Describe face, hair, outfit, and vibe, e.g. short violet hair, glasses, white suit...",
+      "createAndGen": "Create & Generate Portrait",
+      "createAndUpload": "Create & Upload Portrait",
+      "emotionPromptLabel": "Custom Detail for This Expression (Saved)",
+      "emotionPromptPlaceholder": "e.g. heavy blush, looking away shyly, tugging collar...",
+      "quickChipsLabel": "Quick Details",
+      "batchBtn": "Batch Expressions (Per-Slot Prompts)",
+      "batchTitle": "Batch Generate Expressions with Custom Prompts",
+      "batchSubtitle": "Face & outfit stay locked to the main portrait. Runs sequentially, stop anytime, charged only on success.",
+      "batchStart": "Generate {{count}} Expressions (~{{coins}} coins)",
+      "batchStop": "Stop After Current",
+      "batchRunning": "Generating {{done}}/{{total}}: {{slot}}",
+      "batchDone": "Generated {{done}} expressions!",
+      "clearSlot": "Remove image",
+      "chips": {
+        "neutral": [
+          "soft calm smile",
+          "composed gaze",
+          "slight head tilt",
+          "confident crossed arms"
+        ],
+        "happy": ["bright wide smile", "joyful laugh", "cheerful peace sign", "sparkling eyes"],
+        "blush": [
+          "deep blush looking away",
+          "covering cheeks shyly",
+          "bashful smile tugging sleeve",
+          "flustered tsundere"
+        ],
+        "thinking": [
+          "hand on chin pondering",
+          "slight serious furrow",
+          "gazing up in thought",
+          "holding notebook"
+        ],
+        "sad": ["teary eyes", "head lowered softly", "bittersweet smile", "somber gaze"],
+        "angry": [
+          "sharp fierce glare",
+          "puffed sulky cheeks",
+          "gritted teeth rage",
+          "pointing accusingly"
+        ],
+        "shocked": [
+          "wide-eyed shock",
+          "jaw dropped gasp",
+          "stepping back startled",
+          "pale nervous sweat"
+        ],
+        "smirk": [
+          "mischievous side smirk",
+          "playful wink",
+          "raised eyebrow tease",
+          "confident sly grin"
+        ]
+      }
+    },
+    "ai": {
+      "continuousMode": "Continuous run until complete",
+      "walletEmptyResume": "Wallet ran out of coins — progress saved! Top up to continue from the exact checkpoint.",
+      "resumeAfterTopup": "Continue from checkpoint",
+      "stuckCircuit": "AI paused after repeating the same failed edit. Adjust the prompt or try a fresh instruction."
+    }
   }
 }

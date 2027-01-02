@@ -12,6 +12,7 @@ import {
   advancePreviewMechanic,
   buildLocalPreviewTurn,
   initialPreviewState,
+  isBlankPreviewDraft,
   type LocalPreviewState,
 } from '../features/studio/previewRuntime.ts'
 import { IconSend, IconSparkles } from '../ui/StudioIcons.tsx'
@@ -316,6 +317,47 @@ export function StudioPreviewSandboxPage() {
         className="flex min-h-dvh items-center justify-center bg-ink p-6 text-center font-sans text-caption text-cream/55"
       >
         {t('v4.preview.emptyLine')}
+      </div>
+    )
+  }
+
+  // Frontia-style Clean Dark Starter Preview when the episode draft has no script lines yet
+  // (avoids flashing default classroom backdrop, fake meter bar, or empty "(1) ->" choices)
+  if (isBlankPreviewDraft(story) && !activeSim.sandboxExchange) {
+    const activeScene = story.scenes.find((s) => s.id === activeSim.sceneId) ?? story.scenes[0]
+    return (
+      <div
+        key={resetSeq}
+        style={safeStyle}
+        className="flex min-h-dvh w-full flex-col justify-between bg-ink px-5 pt-[calc(var(--ep-safe-top,0px)+1.5rem)] pb-[calc(var(--ep-safe-bottom,0px)+1.5rem)] font-sans text-cream"
+      >
+        <div className="flex flex-col gap-2">
+          {[1, 2, 3].map((idx) => (
+            <div
+              key={idx}
+              className="rounded-md border border-cream/[0.08] bg-cream/[0.03] px-3.5 py-2.5 text-caption text-cream/35"
+            >
+              {t('v4.preview.starterChoiceHint', {
+                n: idx,
+                defaultValue: `AI Choice Slot ${idx}`,
+              })}
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col items-center gap-2 text-center">
+          <span className="rounded-pill border border-cream/[0.12] bg-cream/[0.05] px-3 py-1 text-micro font-medium text-cream/70">
+            {activeScene?.name || t('v6.nodeKindPrologue')}
+          </span>
+          <p className="max-w-xs text-small font-medium text-cream/80">
+            {story.title.trim() || activeScene?.name || t('v6.nodeKindPrologue')}
+          </p>
+          <p className="max-w-xs text-caption text-cream/45">{t('v4.preview.emptyLine')}</p>
+        </div>
+
+        <p className="text-center text-micro text-cream/35">
+          {t('v4.preview.starterFooter', { defaultValue: 'Interactive AI Episode Preview' })}
+        </p>
       </div>
     )
   }

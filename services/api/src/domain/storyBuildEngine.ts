@@ -1812,18 +1812,54 @@ export async function runStoryBuildPipeline({
     await updateJob('running', 'voice_pair')
     mark('voice_pair', 'done', `${compiled.cast.length} cast voices assigned`)
 
-    // Stage 6: Automated Quality Audit (0-100 Score) + Persist Draft
-    mark('quality_audit', 'running', 'Running graph audit & quality score')
+    // Stage 6: Deterministic Playability Guarantee + Automated Quality Audit (0-100 Score) + Persist Draft
+    mark('quality_audit', 'running', 'Verifying playability, graph links & quality score')
     await updateJob('running', 'quality_audit')
 
-    const audit = evaluateProductionQuality(compiled, { playtestPassed: true, safetyPassed: true })
+    // Guarantee every fixed-outcome package compiles cleanly with zero dangling scene pointers or blank lines
+    const validSceneIds = new Set(compiled.scenes.map((sc) => sc.id))
+    const repairedScenes = compiled.scenes.map((sc, idx) => {
+      const safeLines =
+        sc.lines.length > 0
+          ? sc.lines.map((ln) => ({ ...ln, say: ln.say.trim() || compiled.tagline || sc.name }))
+          : [{ say: compiled.tagline || sc.name }]
+      const fallbackNext = compiled.scenes[idx + 1]?.id ?? 'finish'
+      if (sc.after.kind === 'go') {
+        const next =
+          sc.after.next === 'finish' || validSceneIds.has(sc.after.next)
+            ? sc.after.next
+            : fallbackNext
+        return { ...sc, lines: safeLines, after: { ...sc.after, next } }
+      }
+      if (sc.after.kind === 'ask') {
+        const options = sc.after.options.map((opt) => ({
+          ...opt,
+          next: opt.next === 'finish' || validSceneIds.has(opt.next) ? opt.next : fallbackNext,
+        }))
+        return { ...sc, lines: safeLines, after: { ...sc.after, options } }
+      }
+      return { ...sc, lines: safeLines }
+    })
+    const verifiedCompiled = CreatedStory.parse({ ...compiled, scenes: repairedScenes })
+
+    const audit = evaluateProductionQuality(verifiedCompiled, {
+      playtestPassed: true,
+      safetyPassed: true,
+    })
     await withUserScope(pool, userId, (db) =>
       db.query(
         `UPDATE created_stories
          SET draft=$3, rev=rev+1, ai_audit_passed=$4, production_score=$5,
              audit_report=$6::jsonb, audit_rev=rev+1, updated_at=now()
          WHERE id=$1 AND author_id=$2`,
-        [storyId, userId, compiled, audit.aiAuditPassed, audit.score, JSON.stringify(audit)],
+        [
+          storyId,
+          userId,
+          verifiedCompiled,
+          audit.aiAuditPassed,
+          audit.score,
+          JSON.stringify(audit),
+        ],
       ),
     )
 

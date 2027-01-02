@@ -1,8 +1,4 @@
-import {
-  evaluateProductionQuality,
-  findStoryProblems,
-  type StoryBuildJobSnapshot,
-} from '@ep/contracts'
+import { findStoryProblems, type StoryBuildJobSnapshot } from '@ep/contracts'
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
@@ -144,7 +140,6 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const [publishingModal, setPublishingModal] = useState(false)
   const [isHelping, setHelping] = useState(false)
   const problems = useMemo(() => findStoryProblems(story), [story])
-  const readiness = useMemo(() => evaluateProductionQuality(story), [story])
   const library = useLibrary(signedIn)
   const onDrawn = () => void library.refresh()
   const { chat, offer } = useStudioChat({ studio, idea, goTo, onDrawn })
@@ -428,14 +423,9 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
                   setSettingsSection('publish')
                 }
               }}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-3.5 text-caption font-semibold text-ink transition-opacity hover:opacity-95"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-4 text-caption font-semibold text-ink transition-opacity hover:opacity-95"
             >
               <span>{t('bar.publish')}</span>
-              {!isSoulProject && (
-                <span className="rounded-pill bg-ink/15 px-1.5 py-0.5 font-mono text-micro tabular-nums">
-                  {readiness.score}
-                </span>
-              )}
             </button>
           </div>
         </header>

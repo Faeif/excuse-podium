@@ -25,6 +25,7 @@ import {
   fetchFreeAssetCatalog,
 } from '../create/buildApi.ts'
 import { AssetGenModal, type AssetGenTarget } from './AssetGenModal.tsx'
+import { BatchEmotionModal } from './BatchEmotionModal.tsx'
 import { CastVoice } from './CastVoice.tsx'
 import { PuristMediaBoard } from './PuristMediaBoard.tsx'
 import { useStudioContext } from './studioContext.ts'
@@ -58,12 +59,11 @@ function mapCatalogPosesToMatrix(
   if (!poses) return row
   const assign = (slot: MatrixEmotionId, assetId: string | undefined) => {
     if (!assetId) return
-    const cur = row[slot] ?? []
-    if (!cur.includes(assetId)) row[slot] = [...cur, assetId]
+    if (!row[slot] || row[slot].length === 0) row[slot] = [assetId]
   }
   for (const [poseKey, assetId] of Object.entries(poses)) {
     const k = poseKey.toLowerCase()
-    if (k === 'neutral' || k === 'blink' || k === 'speaking') assign('neutral', assetId)
+    if (k === 'neutral') assign('neutral', assetId)
     else if (k === 'happy' || k === 'teasing' || k === 'roast-laugh' || k === 'smile')
       assign('happy', assetId)
     else if (k === 'blush' || k === 'shy') assign('blush', assetId)
@@ -97,7 +97,7 @@ export function MediaMatrixWorkspace({
   story,
   initialTab,
   onEdit,
-  onAskAi,
+  onAskAi: _onAskAi,
 }: {
   story: CreatedStory
   initialTab?: 'cast' | 'board' | 'backdrop' | 'cg' | 'cover' | undefined
@@ -122,6 +122,10 @@ export function MediaMatrixWorkspace({
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogItems, setCatalogItems] = useState<FreeCatalogItem[]>([])
   const [genTarget, setGenTarget] = useState<AssetGenTarget | null>(null)
+  const [showAddCastModal, setShowAddCastModal] = useState(false)
+  const [newCastName, setNewCastName] = useState('')
+  const [newCastLook, setNewCastLook] = useState('')
+  const [showBatchEmotions, setShowBatchEmotions] = useState(false)
   const bulkInputRef = useRef<HTMLInputElement>(null)
   const bulkModeRef = useRef<'cast' | 'backdrop' | 'cg'>('backdrop')
 
@@ -333,7 +337,11 @@ export function MediaMatrixWorkspace({
               </span>
               <button
                 type="button"
-                onClick={() => setCatalogDrawer('character')}
+                onClick={() => {
+                  setNewCastName('')
+                  setNewCastLook('')
+                  setShowAddCastModal(true)
+                }}
                 className="inline-flex cursor-pointer items-center gap-1 rounded-sm bg-cream/[0.08] px-2 py-1 text-micro text-cream hover:bg-cream/[0.14]"
               >
                 <IconPlus size={12} />
@@ -405,18 +413,14 @@ export function MediaMatrixWorkspace({
                     <IconUpload size={14} />
                     {t('v4.media.bulkUploadCast')}
                   </button>
-                  {onAskAi && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onAskAi(t('v4.media.genMatrixPrompt', { name: activeCast.name }))
-                      }
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-marquee/15 px-3 py-1.5 text-caption font-medium text-marquee hover:bg-marquee/25"
-                    >
-                      <IconSparkles size={14} />
-                      {t('v4.media.gen4Emotions')}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowBatchEmotions(true)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-marquee/15 px-3 py-1.5 text-caption font-medium text-marquee hover:bg-marquee/25"
+                  >
+                    <IconSparkles size={14} />
+                    {t('v7.cast.batchBtn')}
+                  </button>
                 </div>
               </div>
 
@@ -565,16 +569,21 @@ export function MediaMatrixWorkspace({
                               <td key={em} className="p-1">
                                 <button
                                   type="button"
-                                  onClick={() =>
+                                  onClick={() => {
+                                    const savedEmotionDetail =
+                                      activeCast.emotionPrompts?.[outfit]?.[em]
+                                    const defaultDetail =
+                                      savedEmotionDetail ??
+                                      `${activeCast.name}, ${em} expression, ${outfit === 'default' ? 'main outfit' : outfit}${activeCast.about ? `. ${activeCast.about}` : ''}`.slice(
+                                        0,
+                                        360,
+                                      )
                                     setGenTarget({
                                       kind: 'character',
                                       slotLabel: `${activeCast.name} · ${t(`v4.emotions.${em}`)}`,
                                       defaultName: `${activeCast.name} (${em})`.slice(0, 40),
-                                      defaultWish:
-                                        `${activeCast.name}, ${em} facial expression, ${outfit === 'default' ? 'main outfit' : outfit}. ${activeCast.about}`.slice(
-                                          0,
-                                          360,
-                                        ),
+                                      defaultWish: defaultDetail,
+                                      existingAssetId: cellIds[0],
                                       initialRefs: [
                                         activeCast.portrait,
                                         ...(story.styleBible?.referenceAssetIds ?? []),
@@ -583,23 +592,16 @@ export function MediaMatrixWorkspace({
                                       outfitKey: outfit,
                                       emotion: em,
                                     })
-                                  }
+                                  }}
                                   className="group relative flex aspect-[3/4] w-full cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-cream/[0.08] bg-ink-soft transition-colors hover:border-marquee/60"
                                 >
                                   {primarySrc ? (
-                                    <>
-                                      <img
-                                        src={primarySrc}
-                                        alt=""
-                                        loading="lazy"
-                                        className="size-full object-cover object-top"
-                                      />
-                                      {cellIds.length > 1 && (
-                                        <span className="absolute right-1 bottom-1 rounded-tail bg-ink/80 px-1.5 py-0.5 text-micro text-cream">
-                                          {cellIds.length}
-                                        </span>
-                                      )}
-                                    </>
+                                    <img
+                                      src={primarySrc}
+                                      alt=""
+                                      loading="lazy"
+                                      className="size-full object-cover object-top"
+                                    />
                                   ) : (
                                     <IconPlus
                                       size={14}
@@ -951,7 +953,7 @@ export function MediaMatrixWorkspace({
               {t('close')}
             </button>
           </div>
-          <div className="grid flex-1 grid-cols-2 gap-3 overflow-y-auto p-4 sm:grid-cols-4 md:grid-cols-5 [scrollbar-width:thin]">
+          <div className="grid flex-1 content-start grid-cols-2 gap-3 overflow-y-auto p-4 sm:grid-cols-4 md:grid-cols-5 [scrollbar-width:thin]">
             {catalogItems.map((item) => {
               const src = item.bucket === 'bgm' ? undefined : resolveAssetSrc(item.id)
               const poseCount = item.poses ? Object.keys(item.poses).length : 0
@@ -989,6 +991,180 @@ export function MediaMatrixWorkspace({
         </div>
       )}
 
+      {/* 3-Way Add Character Modal (AI Generate / Direct Upload / Free Library) */}
+      {showAddCastModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('v7.cast.addModalTitle')}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
+        >
+          <div className="flex w-full max-w-lg flex-col gap-4 rounded-panel border border-cream/[0.15] bg-ink-soft p-5 shadow-stage">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-lead font-semibold text-cream">{t('v7.cast.addModalTitle')}</h3>
+                <p className="mt-0.5 text-caption text-cream/55">{t('v7.cast.addModalSubtitle')}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAddCastModal(false)}
+                className="cursor-pointer rounded-sm px-2 py-1 text-caption text-cream/60 hover:bg-cream/[0.08] hover:text-cream"
+              >
+                {t('close')}
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-2.5 rounded-md border border-cream/[0.09] bg-ink/70 p-3.5">
+              <input
+                value={newCastName}
+                onChange={(e) => setNewCastName(e.target.value.slice(0, 36))}
+                placeholder={t('v7.cast.namePlaceholder')}
+                className="h-10 rounded-sm bg-cream/[0.05] px-3 text-small text-cream placeholder:text-cream/40 focus:ring-1 focus:ring-marquee focus:outline-none"
+              />
+              <textarea
+                rows={2}
+                value={newCastLook}
+                onChange={(e) => setNewCastLook(e.target.value.slice(0, 200))}
+                placeholder={t('v7.cast.lookPlaceholder')}
+                className="w-full rounded-sm bg-cream/[0.05] p-2.5 text-caption text-cream placeholder:text-cream/40 focus:ring-1 focus:ring-marquee focus:outline-none"
+              />
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const id = `cast-${Date.now().toString(36)}`
+                    const name = newCastName.trim() || `Character ${story.cast.length + 1}`
+                    const about = newCastLook.trim()
+                    onEdit((draft) => ({
+                      ...draft,
+                      cast: [
+                        ...draft.cast,
+                        {
+                          id,
+                          name,
+                          about,
+                          portrait:
+                            'cast.astra.selena.neutral' as CreatedStory['cast'][number]['portrait'],
+                          outfitSprites: { default: {} },
+                        },
+                      ],
+                    }))
+                    setSelectedCastId(id)
+                    setShowAddCastModal(false)
+                    setGenTarget({
+                      kind: 'character',
+                      slotLabel: `${name} · ${t('v4.emotions.neutral')}`,
+                      defaultName: name,
+                      defaultWish:
+                        about || `${name}, upper-body anime portrait, neutral expression`,
+                      initialRefs: [...(story.styleBible?.referenceAssetIds ?? [])],
+                      castId: id,
+                      outfitKey: 'default',
+                      emotion: 'neutral',
+                    })
+                  }}
+                  className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee px-4 text-caption font-semibold text-ink hover:opacity-95"
+                >
+                  <IconWand size={14} />
+                  {t('v7.cast.createAndGen')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const id = `cast-${Date.now().toString(36)}`
+                    const name = newCastName.trim() || `Character ${story.cast.length + 1}`
+                    const about = newCastLook.trim()
+                    onEdit((draft) => ({
+                      ...draft,
+                      cast: [
+                        ...draft.cast,
+                        {
+                          id,
+                          name,
+                          about,
+                          portrait:
+                            'cast.astra.selena.neutral' as CreatedStory['cast'][number]['portrait'],
+                          outfitSprites: { default: {} },
+                        },
+                      ],
+                    }))
+                    setSelectedCastId(id)
+                    setShowAddCastModal(false)
+                    setGenTarget({
+                      kind: 'character',
+                      initialTab: 'upload',
+                      slotLabel: `${name} · ${t('v4.emotions.neutral')}`,
+                      defaultName: name,
+                      defaultWish: about,
+                      initialRefs: [],
+                      castId: id,
+                      outfitKey: 'default',
+                      emotion: 'neutral',
+                    })
+                  }}
+                  className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-pill bg-cream/[0.1] px-4 text-caption font-medium text-cream hover:bg-cream/[0.16]"
+                >
+                  <IconUpload size={14} />
+                  {t('v7.cast.createAndUpload')}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setShowAddCastModal(false)
+                setCatalogDrawer('character')
+              }}
+              className="flex cursor-pointer items-center justify-between gap-3 rounded-md border border-cream/[0.09] bg-cream/[0.03] px-4 py-3 text-left transition-colors hover:border-marquee/50 hover:bg-cream/[0.07]"
+            >
+              <div>
+                <p className="text-small font-semibold text-cream">
+                  {t('v7.cast.modeLibraryTitle')}
+                </p>
+                <p className="text-micro text-cream/55">{t('v7.cast.modeLibraryDesc')}</p>
+              </div>
+              <IconFolder size={18} className="shrink-0 text-marquee" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Batch Sequential Emotion Generator Modal (Editable Per-Slot Prompts) */}
+      {showBatchEmotions && activeCast && (
+        <BatchEmotionModal
+          story={story}
+          castMember={activeCast}
+          outfitKey={outfitKeys[0] ?? 'default'}
+          onClose={() => setShowBatchEmotions(false)}
+          onApplySlot={(em, assetId, promptText) => {
+            const targetOutfit = outfitKeys[0] ?? 'default'
+            onEdit((draft) => ({
+              ...draft,
+              cast: draft.cast.map((member) => {
+                if (member.id !== activeCast.id) return member
+                const nextMatrix = { ...(member.outfitSprites ?? {}) }
+                const row = { ...(nextMatrix[targetOutfit] ?? {}) }
+                row[em] = [assetId]
+                nextMatrix[targetOutfit] = row
+                const nextPrompts = { ...(member.emotionPrompts ?? {}) }
+                const pRow = { ...(nextPrompts[targetOutfit] ?? {}) }
+                if (promptText) pRow[em] = promptText.slice(0, 280)
+                nextPrompts[targetOutfit] = pRow
+                return {
+                  ...member,
+                  ...(targetOutfit === 'default' && em === 'neutral'
+                    ? { portrait: assetId as CreatedStory['cast'][number]['portrait'] }
+                    : {}),
+                  outfitSprites: nextMatrix,
+                  emotionPrompts: nextPrompts,
+                }
+              }),
+            }))
+          }}
+        />
+      )}
+
       {/* Purist-Style Reference-Locked AI Asset Generator + Upload Modal */}
       {genTarget && (
         <AssetGenModal
@@ -996,6 +1172,46 @@ export function MediaMatrixWorkspace({
           target={genTarget}
           onOpenFreeLibrary={() =>
             setCatalogDrawer(genTarget.kind === 'character' ? 'character' : 'backdrop')
+          }
+          onSavePrompt={(promptText) => {
+            if (!genTarget.castId || !genTarget.outfitKey || !genTarget.emotion || !promptText) {
+              return
+            }
+            const targetCastId = genTarget.castId
+            const targetOutfit = genTarget.outfitKey
+            const targetEmotion = genTarget.emotion
+            onEdit((draft) => ({
+              ...draft,
+              cast: draft.cast.map((member) => {
+                if (member.id !== targetCastId) return member
+                const nextPrompts = { ...(member.emotionPrompts ?? {}) }
+                const row = { ...(nextPrompts[targetOutfit] ?? {}) }
+                row[targetEmotion] = promptText.slice(0, 280)
+                nextPrompts[targetOutfit] = row
+                return { ...member, emotionPrompts: nextPrompts }
+              }),
+            }))
+          }}
+          onClearAsset={
+            genTarget.castId && genTarget.outfitKey && genTarget.emotion
+              ? () => {
+                  const targetCastId = genTarget.castId
+                  const targetOutfit = genTarget.outfitKey
+                  const targetEmotion = genTarget.emotion
+                  if (!targetCastId || !targetOutfit || !targetEmotion) return
+                  onEdit((draft) => ({
+                    ...draft,
+                    cast: draft.cast.map((member) => {
+                      if (member.id !== targetCastId) return member
+                      const nextMatrix = { ...(member.outfitSprites ?? {}) }
+                      const row = { ...(nextMatrix[targetOutfit] ?? {}) }
+                      delete row[targetEmotion]
+                      nextMatrix[targetOutfit] = row
+                      return { ...member, outfitSprites: nextMatrix }
+                    }),
+                  }))
+                }
+              : undefined
           }
           onApplyAsset={(assetId, label) => {
             if (genTarget.castId && genTarget.outfitKey && genTarget.emotion) {
@@ -1008,10 +1224,7 @@ export function MediaMatrixWorkspace({
                   if (member.id !== targetCastId) return member
                   const nextMatrix = { ...(member.outfitSprites ?? {}) }
                   const row = { ...(nextMatrix[targetOutfit] ?? {}) }
-                  row[targetEmotion] = [
-                    assetId,
-                    ...(row[targetEmotion] ?? []).filter((x) => x !== assetId),
-                  ].slice(0, 6)
+                  row[targetEmotion] = [assetId]
                   nextMatrix[targetOutfit] = row
                   return {
                     ...member,

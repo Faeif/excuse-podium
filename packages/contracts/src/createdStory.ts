@@ -276,6 +276,8 @@ export const CreatedCastMember = z
     outfitSprites: z
       .record(Slug.max(32), z.record(Slug.max(32), z.array(z.string().max(140)).max(6)))
       .optional(),
+    /** Saved creator prompts per outfit × emotion slot so each of the 8 expressions can be customized and regenerated cleanly. */
+    emotionPrompts: z.record(Slug.max(32), z.record(Slug.max(32), z.string().max(280))).optional(),
   })
   .strict()
 
