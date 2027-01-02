@@ -145,7 +145,7 @@ export function StudioPage() {
     return () => {
       current = false
     }
-  }, [id, copyOf, partOf, promptWeek, genre, mood, isPending, needsAccount, attempt])
+  }, [id, copyOf, partOf, promptWeek, genre, mood, kind, isPending, needsAccount, attempt])
 
   if (needsAccount && !isPending) {
     return (

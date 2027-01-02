@@ -165,4 +165,63 @@ describe('Wave 5 Eval Harness, Capabilities & Sandbox Budget Gates', () => {
       expect(overflow.why).toContain(String(SANDBOX_LIMITS.totalStoryCode))
     }
   })
+
+  it('attaches source code on rig/widget changes and never reports upsert/set tools as removed', () => {
+    const base = CreatedStory.parse({
+      locale: 'th',
+      title: 'Diff Accuracy Test',
+      tagline: 'Ensure no false removed labels',
+      cast: [
+        {
+          id: 'rin',
+          name: 'ริน',
+          portrait: 'cast.classroom-r301.ajarn-pae.neutral',
+          about: 'Lead',
+        },
+      ],
+      meters: [],
+      scenes: [
+        {
+          id: 's1',
+          name: 'Start',
+          backdrop: 'backdrop.classroom-r301',
+          lines: [{ who: 'rin', say: 'สวัสดี' }],
+          after: { kind: 'go', next: FINISH },
+        },
+      ],
+      endings: [{ id: 'end', title: 'จบ', text: 'จบ', tone: 'good' }],
+    })
+
+    const rigCode = 'function drawActor(ctx, a){ ctx.fillRect(0,0,10,10); }'
+    const rigRes = runStoryTool(
+      base,
+      'put_actor_rig',
+      { id: 'rig-rin', name: 'Rin Rig', code: rigCode },
+      { hasPicture: () => true },
+    )
+    expect(rigRes.ok).toBe(true)
+    if (!rigRes.ok) return
+    expect(rigRes.change.did).toBe('added')
+    expect(rigRes.change.code).toBe(rigCode)
+
+    const edgeRes = runStoryTool(
+      rigRes.story,
+      'connect_event_edge',
+      { from: 'n1', to: 'n2', conditionHint: 'next' },
+      { hasPicture: () => true },
+    )
+    expect(edgeRes.ok).toBe(true)
+    if (!edgeRes.ok) return
+    expect(edgeRes.change.did).toBe('added')
+
+    const prolRes = runStoryTool(
+      edgeRes.story,
+      'set_prologue',
+      { id: 'p1', title: 'บทนำ 1', script: '{bg::backdrop.classroom-r301}\nrin::"เริ่มเรื่อง"' },
+      { hasPicture: () => true },
+    )
+    expect(prolRes.ok).toBe(true)
+    if (!prolRes.ok) return
+    expect(prolRes.change.did).toBe('added')
+  })
 })

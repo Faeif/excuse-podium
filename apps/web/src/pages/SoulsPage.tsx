@@ -179,6 +179,8 @@ export function SoulsPage() {
   const [selectedCard, setSelectedCard] = useState<PublicSoulItem | null>(null)
   const [modalTab, setModalTab] = useState<'profile' | 'opening'>('profile')
   const [copiedSlug, setCopiedSlug] = useState(false)
+  const [showCreateMenu, setShowCreateMenu] = useState(false)
+  const createMenuRef = useRef<HTMLDivElement>(null)
   const forYouRef = useRef<HTMLDivElement>(null)
   const popularRef = useRef<HTMLDivElement>(null)
 
@@ -345,6 +347,24 @@ export function SoulsPage() {
     }
   }
 
+  useEffect(() => {
+    if (!showCreateMenu) return
+    const onPointerDown = (e: MouseEvent) => {
+      if (createMenuRef.current && !createMenuRef.current.contains(e.target as Node)) {
+        setShowCreateMenu(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowCreateMenu(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [showCreateMenu])
+
   const onlyOnLabel = t('studio:v7.souls.onlyOnEp')
 
   return (
@@ -352,13 +372,60 @@ export function SoulsPage() {
       <div className="mx-auto flex w-full max-w-[1480px] flex-col lg:flex-row">
         {/* Khui-AI-Style Left Chat & Create Rail */}
         <aside className="flex w-full shrink-0 flex-col gap-3 border-b border-cream/[0.08] bg-ink-soft/45 px-3.5 py-4 lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:w-64 lg:border-r lg:border-b-0">
-          <Link
-            href="/create?kind=soul"
-            className="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-cream font-semibold text-caption text-ink transition-opacity hover:opacity-90"
-          >
-            <IconPlus size={15} />
-            {t('studio:v6.soulsCreateBtn')}
-          </Link>
+          <div ref={createMenuRef} className="relative">
+            <button
+              type="button"
+              aria-expanded={showCreateMenu}
+              aria-haspopup="menu"
+              onClick={() => setShowCreateMenu((v) => !v)}
+              className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-cream font-semibold text-caption text-ink transition-opacity hover:opacity-90"
+            >
+              <IconPlus size={15} />
+              <span>{t('studio:v6.soulsCreateBtn')}</span>
+              <span aria-hidden="true" className="text-micro opacity-65">
+                ▾
+              </span>
+            </button>
+            {showCreateMenu && (
+              <div
+                role="menu"
+                className="absolute inset-x-0 z-40 mt-2 flex flex-col gap-1 rounded-card border border-cream/15 bg-ink-soft p-2 shadow-xl"
+              >
+                <Link
+                  role="menuitem"
+                  href="/create/new?kind=soul"
+                  onClick={() => setShowCreateMenu(false)}
+                  className="flex items-start gap-2 rounded-md p-2 text-left transition-colors hover:bg-cream/[0.08]"
+                >
+                  <IconSliders size={15} className="mt-0.5 shrink-0 text-marquee" />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-caption font-semibold text-cream">
+                      {t('studio:v7.createMenu.soulTitle')}
+                    </span>
+                    <span className="text-micro text-cream/60">
+                      {t('studio:v7.createMenu.soulDesc')}
+                    </span>
+                  </span>
+                </Link>
+                <Link
+                  role="menuitem"
+                  href="/create?kind=soul"
+                  onClick={() => setShowCreateMenu(false)}
+                  className="flex items-start gap-2 rounded-md p-2 text-left transition-colors hover:bg-cream/[0.08]"
+                >
+                  <IconSparkles size={15} className="mt-0.5 shrink-0 text-marquee" />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-caption font-semibold text-cream">
+                      {t('studio:v7.createMenu.soulAiTitle')}
+                    </span>
+                    <span className="text-micro text-cream/60">
+                      {t('studio:v7.createMenu.soulAiDesc')}
+                    </span>
+                  </span>
+                </Link>
+              </div>
+            )}
+          </div>
 
           {/* Segmented Private vs Worlds Chat Switcher */}
           <div className="grid grid-cols-2 rounded-md bg-cream/[0.05] p-0.5 text-micro font-semibold">

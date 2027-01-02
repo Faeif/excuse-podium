@@ -119,6 +119,7 @@ const Change = z.object({
   id: z.string(),
   did: z.enum(['added', 'changed', 'removed']),
   name: z.string(),
+  code: z.string().optional(),
 })
 const Kept = z.array(
   z.object({

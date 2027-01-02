@@ -64,12 +64,30 @@ export function useStoryChat({ storyId, story, edit, onChange, onDrawn }: Studio
     ])
     let now = before
     const end = (why: StopReason, coins = 0, model = '') =>
-      patch(id, ({ doing, ...entry }) => ({
-        ...entry,
-        steps: endThought(entry.steps, Date.now()),
-        after: now,
-        end: { why, coins, model, ms: Date.now() - since },
-      }))
+      patch(id, ({ doing, ...entry }) => {
+        const closed = endThought(entry.steps, Date.now())
+        const hasChanged = closed.some((step) => step.kind === 'change')
+        const steps =
+          why === 'done' && hasChanged
+            ? closed.map((step) =>
+                step.kind === 'plan'
+                  ? {
+                      ...step,
+                      plan: {
+                        ...step.plan,
+                        steps: step.plan.steps.map((item) => ({ ...item, state: 'done' as const })),
+                      },
+                    }
+                  : step,
+              )
+            : closed
+        return {
+          ...entry,
+          steps,
+          after: now,
+          end: { why, coins, model, ms: Date.now() - since },
+        }
+      })
     try {
       const request = {
         ...order,

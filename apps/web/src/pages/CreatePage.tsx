@@ -163,8 +163,28 @@ export function CreatePage() {
   const [analyzingRef, setAnalyzingRef] = useState(false)
 
   const [showImport, setShowImport] = useState(false)
+  const [showBlankMenu, setShowBlankMenu] = useState(false)
+  const blankMenuRef = useRef<HTMLDivElement>(null)
   const [importText, setImportText] = useState(initialDraft.importText ?? '')
   const [importPrologue, setImportPrologue] = useState(initialDraft.importPrologue ?? '')
+
+  useEffect(() => {
+    if (!showBlankMenu) return
+    const onPointerDown = (e: MouseEvent) => {
+      if (blankMenuRef.current && !blankMenuRef.current.contains(e.target as Node)) {
+        setShowBlankMenu(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowBlankMenu(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [showBlankMenu])
 
   const [bottomTab, setBottomTab] = useState<'mine' | 'reference'>('mine')
   const [activeJobs, setActiveJobs] = useState<StoryBuildJobSnapshot[]>([])
@@ -450,13 +470,60 @@ export function CreatePage() {
               <IconImport size={15} />
               {t('v4.launcher.importBtn')}
             </button>
-            <Link
-              href="/create/new"
-              className="inline-flex items-center gap-1.5 rounded-pill bg-cream/[0.06] px-3.5 py-2 text-caption font-medium text-cream/85 transition-colors hover:bg-cream/[0.12]"
-            >
-              <IconPlus size={15} />
-              {t('v4.launcher.blankBtn')}
-            </Link>
+            <div ref={blankMenuRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={showBlankMenu}
+                aria-haspopup="menu"
+                onClick={() => setShowBlankMenu((v) => !v)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-pill bg-cream/[0.08] px-3.5 py-2 text-caption font-medium text-cream transition-colors hover:bg-cream/[0.15]"
+              >
+                <IconPlus size={15} />
+                <span>{t('v4.launcher.blankBtn')}</span>
+                <span aria-hidden="true" className="text-micro text-cream/60">
+                  ▾
+                </span>
+              </button>
+              {showBlankMenu && (
+                <div
+                  role="menu"
+                  className="absolute left-0 z-40 mt-2 flex w-72 flex-col gap-1 rounded-card border border-cream/15 bg-ink-soft p-2 shadow-xl"
+                >
+                  <Link
+                    role="menuitem"
+                    href="/create/new"
+                    onClick={() => setShowBlankMenu(false)}
+                    className="flex items-start gap-2.5 rounded-md p-2.5 text-left transition-colors hover:bg-cream/[0.08]"
+                  >
+                    <IconMapBranch size={16} className="mt-0.5 shrink-0 text-marquee" />
+                    <span className="flex flex-col gap-0.5">
+                      <span className="text-caption font-semibold text-cream">
+                        {t('v7.createMenu.episodeTitle')}
+                      </span>
+                      <span className="text-micro text-cream/60">
+                        {t('v7.createMenu.episodeDesc')}
+                      </span>
+                    </span>
+                  </Link>
+                  <Link
+                    role="menuitem"
+                    href="/create/new?kind=soul"
+                    onClick={() => setShowBlankMenu(false)}
+                    className="flex items-start gap-2.5 rounded-md p-2.5 text-left transition-colors hover:bg-cream/[0.08]"
+                  >
+                    <IconMessageCircle size={16} className="mt-0.5 shrink-0 text-marquee" />
+                    <span className="flex flex-col gap-0.5">
+                      <span className="text-caption font-semibold text-cream">
+                        {t('v7.createMenu.soulTitle')}
+                      </span>
+                      <span className="text-micro text-cream/60">
+                        {t('v7.createMenu.soulDesc')}
+                      </span>
+                    </span>
+                  </Link>
+                </div>
+              )}
+            </div>
             <Link
               href="/docs"
               className="inline-flex items-center gap-1.5 rounded-pill bg-cream/[0.04] px-3.5 py-2 text-caption text-cream/60 transition-colors hover:text-cream"
@@ -932,34 +999,26 @@ export function CreatePage() {
             {buildMode === 'instant' &&
               (kind === 'soul' ? (
                 <div className="flex flex-col gap-3 rounded-md bg-ink/70 p-3.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {(
-                        [
-                          ['manual', 'v4.launcher.soulPkgFree', 0],
-                          ['quick-2d', 'v4.launcher.soulPkgArt', 50],
-                        ] as const
-                      ).map(([pkg, labelKey, coins]) => (
-                        <button
-                          key={pkg}
-                          type="button"
-                          onClick={() => setPackageId(pkg)}
-                          className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
-                            effectivePackageId === pkg
-                              ? 'bg-marquee text-ink'
-                              : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
-                          }`}
-                        >
-                          {t(labelKey)} · {coins}
-                        </button>
-                      ))}
-                    </div>
-                    <Link
-                      href="/create/new?kind=soul"
-                      className="inline-flex items-center gap-1 text-caption font-medium text-marquee hover:underline"
-                    >
-                      {t('v7.soulStudio.openFullStudio')} →
-                    </Link>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(
+                      [
+                        ['manual', 'v4.launcher.soulPkgFree', 0],
+                        ['quick-2d', 'v4.launcher.soulPkgArt', 50],
+                      ] as const
+                    ).map(([pkg, labelKey, coins]) => (
+                      <button
+                        key={pkg}
+                        type="button"
+                        onClick={() => setPackageId(pkg)}
+                        className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-medium transition-colors ${
+                          effectivePackageId === pkg
+                            ? 'bg-marquee text-ink'
+                            : 'bg-cream/[0.06] text-cream/70 hover:text-cream'
+                        }`}
+                      >
+                        {t(labelKey)} · {coins}
+                      </button>
+                    ))}
                   </div>
                   <p className="text-caption text-cream/75">{t('v4.launcher.soulPkgDesc')}</p>
                 </div>

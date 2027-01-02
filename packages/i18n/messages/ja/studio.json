@@ -493,7 +493,21 @@
       "connect_event_edge": "分岐を接続中",
       "register_event_cg": "イベントCGを紐付け中",
       "set_manhwa_cover": "表紙スタイルを設定中",
-      "audit_saga_graph": "イベントグラフを監査中"
+      "audit_saga_graph": "イベントグラフを監査中",
+      "put_effect": "Coding a custom stage effect",
+      "remove_effect": "Removing a stage effect",
+      "change_many": "Applying batched edits",
+      "set_saga_openings": "Setting opening routes",
+      "upsert_saga_command": "Configuring slash commands",
+      "set_node_video": "Attaching node cutscene video",
+      "set_style_bible": "Setting the art style bible",
+      "set_presentation": "Configuring presentation settings",
+      "put_cast_matrix_cell": "Updating character expression grid",
+      "put_media_asset": "Adding scene media asset",
+      "upsert_status_var": "Updating status variable",
+      "set_prologue": "Writing opening prologue",
+      "prepare_publish_story": "Checking publish readiness",
+      "search_assets": "Searching curated media library"
     },
     "effort": {
       "heading": "思考の深さ",
@@ -651,6 +665,13 @@
         "name": "一緒に練る",
         "about": "鋭い質問を1つずつ出し、率直な意見を伝えながらアイデアを固めます。"
       }
+    },
+    "code": {
+      "show": "View code",
+      "hide": "Hide code",
+      "copy": "Copy",
+      "copied": "Copied",
+      "lines": "{{count}} lines"
     }
   },
   "idea": {
@@ -2750,6 +2771,14 @@
       "walletEmptyResume": "Wallet ran out of coins — progress saved! Top up to continue from the exact checkpoint.",
       "resumeAfterTopup": "Continue from checkpoint",
       "stuckCircuit": "AI paused after repeating the same failed edit. Adjust the prompt or try a fresh instruction."
+    },
+    "createMenu": {
+      "episodeTitle": "Episode Studio (Interactive Story)",
+      "episodeDesc": "Design event graphs, scenes, cast, minigames, and endings from scratch",
+      "soulTitle": "Soul Studio (1:1 AI Character)",
+      "soulDesc": "Full-page persona, chat backdrop, openings, and Lorebook editor",
+      "soulAiTitle": "Generate with AI from Prompt",
+      "soulAiDesc": "Describe an idea and let AI build a ready-to-chat character"
     }
   }
 }

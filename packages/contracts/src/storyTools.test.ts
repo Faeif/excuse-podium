@@ -106,7 +106,13 @@ describe('story tools', () => {
 
     const written = runStoryTool(story, 'put_effect', effect, { ...limits, codeError })
     if (!written.ok) throw new Error(written.why)
-    expect(written.change).toEqual({ part: 'effect', id: 'glass', did: 'added', name: 'กระจกแตก' })
+    expect(written.change).toEqual({
+      part: 'effect',
+      id: 'glass',
+      did: 'added',
+      name: 'กระจกแตก',
+      code: effect.code,
+    })
     const played = runStoryTool(written.story, 'direct_line', line, limits)
     if (!played.ok) throw new Error(played.why)
     expect(played.story.scenes[0]?.lines[0]?.stage).toEqual({ own: [{ id: 'glass' }] })

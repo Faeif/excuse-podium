@@ -182,7 +182,7 @@ test.describe('v7 Create, Souls & Events Visual + Overlap Gate', () => {
     expect(errors).toEqual([])
   })
 
-  test('/create?kind=soul is clean (no cramped SoulAdvancedEditor) and links to Full Soul Studio', async ({
+  test('/create?kind=soul is clean and + Blank popover offers direct Episode & Soul Studio entry', async ({
     page,
   }) => {
     const errors: string[] = []
@@ -192,11 +192,14 @@ test.describe('v7 Create, Souls & Events Visual + Overlap Gate', () => {
     await page.addInitScript(() => window.localStorage.setItem('i18nextLng', 'th'))
     await page.goto('/create?kind=soul', { waitUntil: 'networkidle' })
 
-    await expect(page.locator('a[href="/create/new?kind=soul"]')).toBeVisible()
+    // Open + Blank Studio chooser popover and verify both direct Episode & Soul Studio routes
+    await page.locator('button[aria-haspopup="menu"]', { hasText: /สร้างเปล่า|Blank/ }).click()
+    await expect(page.locator('[role="menu"] a[href="/create/new"]')).toBeVisible()
+    await expect(page.locator('[role="menu"] a[href="/create/new?kind=soul"]')).toBeVisible()
     await page.screenshot({ path: `${SHOT_DIR}/03-create-soul-clean.png` })
 
-    // Open Full Soul Studio directly
-    await page.goto('/create/new?kind=soul', { waitUntil: 'networkidle' })
+    // Click Soul Studio directly from popover
+    await page.locator('[role="menu"] a[href="/create/new?kind=soul"]').click()
     await expect(page.locator('button', { hasText: /โหมดทั่วไป|Simple Mode/ })).toBeVisible()
     await page.screenshot({ path: `${SHOT_DIR}/04-soul-studio.png` })
     expect(errors).toEqual([])

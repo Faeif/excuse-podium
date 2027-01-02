@@ -80,6 +80,8 @@ export interface StoryTarget {
 export interface StoryChange extends StoryTarget {
   did: 'added' | 'changed' | 'removed'
   name: string
+  /** Source code written by AI when adding/updating a custom rig, widget, or stage effect. */
+  code?: string | undefined
 }
 
 interface Tool<Input extends z.ZodType> {
@@ -772,16 +774,59 @@ const isToolName = (name: string): name is StoryToolName => Object.hasOwn(STORY_
 
 const itemsOf = (story: CreatedStory, part: StoryPart): { id: string; name: string }[] => {
   if (part === 'cast') return story.cast
-  if (part === 'meter') return story.meters.map(({ id, label }) => ({ id, name: label }))
-  if (part === 'scene') return story.scenes
+  if (part === 'meter') {
+    return [
+      ...story.meters.map(({ id, label }) => ({ id, name: label })),
+      ...(story.statusVars ?? []).map(({ id, label }) => ({ id, name: label })),
+    ]
+  }
+  if (part === 'scene') {
+    return [
+      ...story.scenes,
+      ...(story.prologues ?? []).map(({ id, title }) => ({ id: `prologue:${id}`, name: title })),
+    ]
+  }
   if (part === 'effect') return story.effects ?? []
   if (part === 'rig') return story.rigs ?? []
   if (part === 'widget') return story.widgets ?? []
   if (part === 'thing') return thingsIn(story)
   if (part === 'item') return story.items ?? []
   if (part === 'ending') return story.endings.map(({ id, title }) => ({ id, name: title }))
-  if (part === 'saga') return [{ id: 'saga', name: story.title }]
-  return [{ id: 'story', name: story.title }]
+  if (part === 'saga') {
+    const saga = story.saga
+    return [
+      { id: 'saga', name: story.title },
+      ...(saga?.eventGraph.nodes ?? []).map(({ id, title }) => ({ id, name: title })),
+      ...(saga?.eventGraph.edges ?? []).map(({ from, to, conditionHint }) => ({
+        id: `${from}--${to}`,
+        name: conditionHint ? `${from} → ${to} (${conditionHint})` : `${from} → ${to}`,
+      })),
+      ...(saga?.lorebook ?? []).map(({ id, keywords }) => ({ id, name: keywords[0] ?? id })),
+      ...(saga?.eventCgs ?? []).map(({ id, caption }) => ({ id, name: caption || id })),
+      ...(saga?.coverTypography ? [{ id: 'cover-typography', name: story.title }] : []),
+      ...(saga?.worldBible.openings?.length ? [{ id: 'openings', name: story.title }] : []),
+      ...(saga?.worldBible.commands ?? []).map(({ command, label }) => ({
+        id: `cmd:${command}`,
+        name: label || command,
+      })),
+      ...(saga?.eventGraph.nodes ?? [])
+        .filter((n) => Boolean(n.videoUrl))
+        .map(({ id, title }) => ({ id: `video:${id}`, name: title })),
+    ]
+  }
+  return [
+    { id: 'story', name: story.title },
+    ...(story.styleBible ? [{ id: 'styleBible', name: story.styleBible.preset }] : []),
+    ...(story.presentation ? [{ id: 'presentation', name: story.presentation.viewMode }] : []),
+    ...(story.mediaAssets ?? []).map(({ id, name }) => ({ id: `media:${id}`, name })),
+  ]
+}
+
+function codeOf(story: CreatedStory, target: StoryTarget): string | undefined {
+  if (target.part === 'rig') return story.rigs?.find((r) => r.id === target.id)?.code
+  if (target.part === 'widget') return story.widgets?.find((w) => w.id === target.id)?.code
+  if (target.part === 'effect') return story.effects?.find((e) => e.id === target.id)?.code
+  return undefined
 }
 
 export interface StoryToolLimits {
@@ -876,12 +921,19 @@ export function runStoryTool(
   if (clip && !limits.hasPicture(clip)) return no(`there is no clip called ${clip}`)
   const find = (from: CreatedStory) => itemsOf(from, target.part).find(({ id }) => id === target.id)
   const [before, after] = [find(story), find(next.data)]
-  if (name.startsWith('remove_') && (!before || after))
+  const isRemove = name.startsWith('remove_')
+  if (isRemove && (!before || after))
     return no(before ? 'a story needs at least one' : `there is no ${target.part} "${target.id}"`)
-  const did = !after ? 'removed' : before ? 'changed' : 'added'
+  const did: StoryChange['did'] = isRemove ? 'removed' : before ? 'changed' : 'added'
+  const code = did !== 'removed' ? codeOf(next.data, target) : undefined
   return {
     ok: true,
     story: next.data,
-    change: { ...target, did, name: (after ?? before)?.name ?? '' },
+    change: {
+      ...target,
+      did,
+      name: (after ?? before)?.name ?? target.id,
+      ...(code ? { code } : {}),
+    },
   }
 }

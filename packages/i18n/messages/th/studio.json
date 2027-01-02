@@ -493,7 +493,28 @@
       "connect_event_edge": "กำลังเชื่อมเส้นทางเนื้อเรื่อง",
       "register_event_cg": "กำลังผูกภาพ Action CG",
       "set_manhwa_cover": "กำลังตั้งค่าปกมังฮวา",
-      "audit_saga_graph": "กำลังตรวจแผนผังเหตุการณ์"
+      "audit_saga_graph": "กำลังตรวจแผนผังเหตุการณ์",
+      "put_effect": "กำลังเขียนโค้ดเอฟเฟกต์เวที",
+      "remove_effect": "กำลังลบเอฟเฟกต์เวที",
+      "change_many": "กำลังอัปเดตหลายส่วนพร้อมกัน",
+      "set_saga_openings": "กำลังตั้งค่าฉากเปิดเรื่อง",
+      "upsert_saga_command": "กำลังตั้งค่าคำสั่งพิเศษ",
+      "set_node_video": "กำลังเชื่อมวิดีโอคัตซีน",
+      "set_style_bible": "กำลังกำหนดสไตล์ภาพรวม",
+      "set_presentation": "กำลังตั้งค่าการนำเสนอ",
+      "put_cast_matrix_cell": "กำลังจัดตารางสีหน้าตัวละคร",
+      "put_media_asset": "กำลังเพิ่มสื่อประกอบฉาก",
+      "upsert_status_var": "กำลังตั้งค่าตัวแปรสถานะ",
+      "set_prologue": "กำลังเขียนบทนำเปิดเรื่อง",
+      "prepare_publish_story": "กำลังตรวจความพร้อมก่อนเผยแพร่",
+      "search_assets": "กำลังค้นหาภาพจากคลัง"
+    },
+    "code": {
+      "show": "ดูโค้ด",
+      "hide": "ซ่อนโค้ด",
+      "copy": "คัดลอก",
+      "copied": "คัดลอกแล้ว",
+      "lines": "{{count}} บรรทัด"
     },
     "effort": {
       "heading": "คิดนานแค่ไหน",
@@ -2679,6 +2700,14 @@
       "openFullStudio": "สร้างเองใน Soul Studio เต็มหน้า",
       "openEpisodeStudio": "สร้างเองใน Episode Studio",
       "moreOptions": "ปรับแต่งเพิ่มเติม (ขั้นสูง)"
+    },
+    "createMenu": {
+      "episodeTitle": "Episode Studio (ตอนเนื้อเรื่อง)",
+      "episodeDesc": "สร้างกราฟเหตุการณ์ ฉาก ตัวละคร มินิเกม และฉากจบเองทั้งหมด",
+      "soulTitle": "Soul Studio (ตัวละครแชต 1:1)",
+      "soulDesc": "ตั้งค่าบุคลิก พื้นหลังแชต ฉากเปิด และ Lorebook เต็มหน้า",
+      "soulAiTitle": "ให้ AI ช่วยร่างจากพรอมต์",
+      "soulAiDesc": "พิมพ์ไอเดียสั้นๆ ให้ AI สร้างตัวละครแชตพร้อมคุยทันที"
     },
     "cast": {
       "addModalTitle": "เพิ่มตัวละครใหม่",

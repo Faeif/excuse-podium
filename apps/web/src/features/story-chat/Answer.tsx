@@ -2,6 +2,7 @@ import { STORY_PARTS, type StoryChange } from '@ep/contracts/story-tools'
 import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
+import { IconCheck, IconCopy } from '../../ui/StudioIcons.tsx'
 import { PictureCard, PlanCard, PlayedCard, QuestionCard, SkillRow } from './Cards.tsx'
 import type { AiEntry, Step, StopReason } from './chatLog.ts'
 import { Fold } from './Fold.tsx'
@@ -63,10 +64,16 @@ export function Answer({
         if (block.kind === 'skill') return <SkillRow key={key} skill={block.skill} />
         if (block.kind === 'picture') return <PictureCard key={key} picture={block.picture} />
         if (block.kind === 'played') return <PlayedCard key={key} played={block.played} />
-        if (block.kind === 'plan')
-          return (
-            <PlanCard key={key} plan={block.plan} isWaiting={isWaiting} onReply={actions.onReply} />
-          )
+        if (block.kind === 'plan') {
+          const plan =
+            end?.why === 'done' && steps.some((s) => s.kind === 'change')
+              ? {
+                  ...block.plan,
+                  steps: block.plan.steps.map((item) => ({ ...item, state: 'done' as const })),
+                }
+              : block.plan
+          return <PlanCard key={key} plan={plan} isWaiting={isWaiting} onReply={actions.onReply} />
+        }
         if (block.kind === 'publish_card')
           return (
             <div
@@ -215,6 +222,62 @@ function lastPerItem(changes: readonly StoryChange[]): StoryChange[] {
   return [...byItem.values()]
 }
 
+function CodeChangeBox({
+  code,
+  isLive,
+  part,
+}: {
+  code: string
+  isLive: boolean
+  part: StoryChange['part']
+}) {
+  const { t } = useTranslation('studio')
+  const [open, setOpen] = useState(() => isLive)
+  const [copied, setCopied] = useState(false)
+  const lineCount = code.split('\n').length
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+  return (
+    <div className="mx-2 mb-2 overflow-hidden rounded-md border border-cream/15 bg-ink">
+      <div className="flex items-center justify-between gap-2 border-b border-cream/10 px-2.5 py-1.5">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-micro text-marquee hover:underline"
+        >
+          <span className="rounded-sm bg-marquee/15 px-1.5 py-0.5 text-marquee">
+            {part === 'widget' ? 'WIDGET JS' : part === 'rig' ? 'RIG JS' : 'FX JS'}
+          </span>
+          <span className="text-cream/70 tabular-nums">
+            {t('chat.code.lines', { count: lineCount })}
+          </span>
+          <span>{open ? t('chat.code.hide') : t('chat.code.show')}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => void copy()}
+          className="inline-flex cursor-pointer items-center gap-1 rounded-sm px-1.5 py-0.5 text-micro text-cream/65 hover:bg-cream/10 hover:text-cream"
+        >
+          {copied ? <IconCheck size={12} /> : <IconCopy size={12} />}
+          <span>{copied ? t('chat.code.copied') : t('chat.code.copy')}</span>
+        </button>
+      </div>
+      {open && (
+        <pre className="max-h-60 overflow-auto p-2.5 font-mono text-micro leading-relaxed text-cream/90 [scrollbar-width:thin]">
+          <code>{code}</code>
+        </pre>
+      )}
+    </div>
+  )
+}
+
 function Changes({
   changes,
   isLive,
@@ -227,11 +290,12 @@ function Changes({
   const { t } = useTranslation('studio')
   const [wish, setWish] = useState<boolean | null>(null)
   const rows = lastPerItem(changes)
+  const hasCode = rows.some((row) => Boolean(row.code))
   const summary = STORY_PARTS.flatMap((part) => {
     const count = rows.filter((row) => row.part === part).length
     return count > 0 ? [t(`chat.count.${part}`, { count })] : []
   }).join(' · ')
-  const isOpen = wish ?? (isLive || rows.length <= MANY_ROWS)
+  const isOpen = wish ?? (isLive || hasCode || rows.length <= MANY_ROWS)
   return (
     <Fold
       title={
@@ -266,6 +330,13 @@ function Changes({
                 {change.part !== 'story' && change.name}
               </span>
             </button>
+            {change.code && (
+              <CodeChangeBox
+                code={change.code}
+                isLive={isLive || rows.length <= 2}
+                part={change.part}
+              />
+            )}
           </li>
         ))}
       </ul>
@@ -276,6 +347,7 @@ function Changes({
 const SECOND = 1000
 const TOOLS = [
   'set_story',
+  'set_theme',
   'put_character',
   'remove_character',
   'put_meter',
@@ -284,6 +356,39 @@ const TOOLS = [
   'remove_scene',
   'put_ending',
   'remove_ending',
+  'put_thing',
+  'remove_thing',
+  'put_item',
+  'remove_item',
+  'put_effect',
+  'remove_effect',
+  'put_actor_rig',
+  'remove_actor_rig',
+  'put_widget',
+  'remove_widget',
+  'set_deals',
+  'set_map',
+  'set_old_lies',
+  'set_world_bible',
+  'upsert_cast_voice',
+  'upsert_lore_entry',
+  'upsert_event_node',
+  'connect_event_edge',
+  'register_event_cg',
+  'set_manhwa_cover',
+  'set_saga_openings',
+  'upsert_saga_command',
+  'set_node_video',
+  'set_style_bible',
+  'set_presentation',
+  'put_cast_matrix_cell',
+  'put_media_asset',
+  'upsert_status_var',
+  'set_prologue',
+  'change_many',
+  'audit_saga_graph',
+  'prepare_publish_story',
+  'search_assets',
   'direct_line',
   'plan_work',
   'ask_creator',

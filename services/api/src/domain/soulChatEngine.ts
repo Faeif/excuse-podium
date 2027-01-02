@@ -320,7 +320,7 @@ export async function generateSoulChatReply(
   const maxTokens =
     input.threadKind === 'soul_rp'
       ? Math.min(2000, budget.maxOutputTokens)
-      : Math.min(450, budget.maxOutputTokens)
+      : Math.min(1200, budget.maxOutputTokens)
 
   const remainingForHistory = Math.max(
     400,
