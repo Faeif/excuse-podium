@@ -619,24 +619,33 @@ export function SoulAdvancedEditor({
                 </button>
               </div>
               <input
-                value={entry.keywords.join(', ')}
+                defaultValue={entry.keywords.join(', ')}
+                key={`${entry.id}-kw`}
                 placeholder={t('v4.soulAdv.loreKeywordsPlaceholder')}
-                onChange={(e) =>
+                onBlur={(e) => {
+                  const parsed = e.target.value
+                    .split(/[,，\n]+/)
+                    .map((k) => k.trim())
+                    .filter(Boolean)
+                    .slice(0, 10)
                   patch({
                     lorebook: value.lorebook.map((x) =>
-                      x.id === entry.id
-                        ? {
-                            ...x,
-                            keywords: e.target.value
-                              .split(',')
-                              .map((k) => k.trim())
-                              .filter(Boolean)
-                              .slice(0, 10),
-                          }
-                        : x,
+                      x.id === entry.id ? { ...x, keywords: parsed } : x,
                     ),
                   })
-                }
+                }}
+                onChange={(e) => {
+                  const parsed = e.target.value
+                    .split(/[,，\n]+/)
+                    .map((k) => k.trim())
+                    .filter(Boolean)
+                    .slice(0, 10)
+                  patch({
+                    lorebook: value.lorebook.map((x) =>
+                      x.id === entry.id ? { ...x, keywords: parsed } : x,
+                    ),
+                  })
+                }}
                 className="h-8 rounded-sm bg-ink px-2.5 text-micro text-cream placeholder:text-cream/40 focus:outline-none"
               />
               <textarea

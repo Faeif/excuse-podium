@@ -75,9 +75,20 @@ export function VoicePicker({
     }))
     const characterItems: VoiceOption[] = CHARACTERS.map((id) => {
       const meta = PORTRAIT_VOICES[id]
+      const rawKey = libraryKey(id)
+      const translated = name(rawKey as never) as string
+      const humanTitle =
+        translated === rawKey || translated.startsWith('character.')
+          ? id
+              .replace(/^cast\.[^.]+\./, '')
+              .replace(/^(character|avatar)\./, '')
+              .replace(/\.neutral$/, '')
+              .replace(/[-_]+/g, ' ')
+              .replace(/\b\w/g, (ch) => ch.toUpperCase())
+          : translated
       return {
         id: id as string,
-        title: name(libraryKey(id) as never) as string,
+        title: humanTitle,
         kind: 'character',
         ...(meta ? { accent: meta.accent, gender: meta.gender } : {}),
       }

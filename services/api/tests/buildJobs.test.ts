@@ -8,7 +8,13 @@ import {
   StoryBuildJobRequest,
 } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
-import { searchAssetCatalog } from '../src/domain/assetCatalog.ts'
+import {
+  inferStoryEra,
+  isFantasyAssetId,
+  pickSemanticBackdrop,
+  pickSemanticProp,
+  searchAssetCatalog,
+} from '../src/domain/assetCatalog.ts'
 import {
   buildFallbackOutline,
   compileOutlineToStory,
@@ -16,6 +22,111 @@ import {
 } from '../src/domain/storyBuildEngine.ts'
 
 describe('Creator Studio v4.0 Build Engine & Free Asset Catalog', () => {
+  test('v8.0 era-locked semantic asset matching never puts fantasy astra palaces in modern stories', () => {
+    expect(inferStoryEra('คดีห้องแล็บปิดตาย คณะวิศวะ มหาวิทยาลัยเที่ยงคืน', 'mystery')).toBe('modern')
+    expect(inferStoryEra('เจ้าหญิงผู้ถูกเนรเทศกับดยุคแดนเหนือ', 'romance-fantasy')).toBe('fantasy')
+
+    const mookataBg = pickSemanticBackdrop({
+      hint: 'ศึกชิงโต๊ะหมูกระทะ',
+      promptText: 'ศึกชิงโต๊ะหมูกระทะนาทีทอง 5 นาทีสุดท้ายก่อนร้านปิด',
+      genre: 'comedy',
+      era: 'modern',
+      fallbackIndex: 0,
+    })
+    expect(mookataBg.id).toBe('backdrop.rooftop-mookata')
+
+    const labBg = pickSemanticBackdrop({
+      hint: 'ห้องแล็บวิศวะยามดึก',
+      promptText: 'คดีห้องแล็บปิดตาย มหาวิทยาลัยเที่ยงคืน',
+      genre: 'mystery',
+      era: 'modern',
+      fallbackIndex: 0,
+    })
+    expect(isFantasyAssetId(labBg.id)).toBe(false)
+
+    const clueProp = pickSemanticProp('แฟ้มหลักฐานลับ', 0)
+    expect(clueProp.startsWith('prop.')).toBe(true)
+  })
+
+  test('v8.0 resolves Thai speaker names to cast slugs, generates mystery phone clues, and auto-populates Episode->Soul config', () => {
+    const req = StoryBuildJobRequest.parse({
+      idempotencyKey: 'test-v8-mystery',
+      prompt: 'คดีห้องแล็บปิดตาย มหาวิทยาลัยเที่ยงคืน กับ น้ำฟ้า และ ภูมิ',
+      packageId: 'quick-2d',
+      viewMode: 'drama',
+      gameplayStyle: 'mystery-phone',
+      stylePreset: 'webtoon-sharp',
+      genre: 'mystery',
+    })
+    const outline = normalizeRawOutline(
+      {
+        title: 'เงาในห้องแล็บเที่ยงคืน',
+        tagline: 'ความลับหลังประตูแล็บปิดตาย',
+        synopsis: 'คดีหายตัวไปของโปรเจกต์ AI',
+        worldPremise: 'ห้องแล็บวิศวะยามดึกที่ระบบล็อกประตูอัตโนมัติทำงานเอง',
+        cast: [
+          { id: 'namfah', name: 'น้ำฟ้า', about: 'ผู้ช่วยวิจัยสาว', secret: 'ซ่อนคีย์สำรองไว้' },
+          { id: 'phum', name: 'ภูมิ', about: 'เพื่อนร่วมทีมหนุ่ม', secret: 'ส่งแชตลับตอนเที่ยงคืน' },
+        ],
+        nodes: [
+          {
+            id: 'n1',
+            act: 0,
+            kind: 'prologue',
+            title: 'ห้องแล็บปิดตาย',
+            summary: 'พบมือถือตกอยู่กลางห้อง',
+            backdropHint: 'university lab night',
+            lines: [
+              { say: 'ไฟในห้องแล็บกระพริบ' },
+              { who: 'น้ำฟ้า', say: 'ฉันไม่ได้แตะเซิร์ฟเวอร์เลยนะคะ!' },
+              { who: 'ภูมิ', say: 'อย่ามองผมแบบนั้นสิ!' },
+            ],
+            choices: [
+              { id: 'c1', label: 'เช็กมือถือ', nextNodeId: 'n2', meterDelta: 2 },
+              { id: 'c2', label: 'ซักน้ำฟ้า', nextNodeId: 'n3', meterDelta: 1 },
+            ],
+          },
+          {
+            id: 'n2',
+            act: 1,
+            kind: 'main',
+            title: 'แชตลับ',
+            summary: 'เปิดแชตในมือถือ',
+            backdropHint: 'office night',
+            lines: [{ who: 'namfah', say: 'นั่นไม่ใช่ข้อความของฉัน!' }],
+            choices: [],
+          },
+          {
+            id: 'n3',
+            act: 2,
+            kind: 'ending',
+            title: 'เปิดโปงความจริง',
+            summary: 'จับคนร้ายได้สำเร็จ',
+            backdropHint: 'courtroom',
+            lines: [{ who: 'phum', say: 'ผมยอมรับก็ได้...' }],
+            choices: [],
+          },
+        ],
+        endings: [
+          { id: 'end-good', title: 'ไขคดีสำเร็จ', epilogue: 'ความจริงเปิดเผย', minMeter: 1 },
+          { id: 'end-bad', title: 'คดีปิดตาย', epilogue: 'ความลับยังคงอยู่' },
+        ],
+      },
+      req,
+    )
+    expect(outline).not.toBeNull()
+    if (!outline) return
+    const story = compileOutlineToStory(outline, req, null, new Map(), null)
+    expect(story.scenes[0]?.lines[1]?.who).toBe('namfah')
+    expect(story.scenes[0]?.lines[2]?.who).toBe('phum')
+    expect(isFantasyAssetId(story.scenes[0]?.backdrop ?? '')).toBe(false)
+    expect(
+      story.scenes[0]?.things?.some((th) => Boolean(th.phone) && th.asset.startsWith('prop.')),
+    ).toBe(true)
+    expect(story.soulConfig?.openingScenes.length).toBeGreaterThanOrEqual(1)
+    expect(story.remix).toBe(true)
+  })
+
   test('catalog-meta exposes 500+ free tagged assets across buckets', () => {
     const backdrops = searchAssetCatalog({ bucket: 'backdrop', limit: 200 })
     const chars = searchAssetCatalog({ bucket: 'character', limit: 200 })

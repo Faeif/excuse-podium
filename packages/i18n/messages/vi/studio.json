@@ -2780,5 +2780,35 @@
       "soulAiTitle": "Generate with AI from Prompt",
       "soulAiDesc": "Describe an idea and let AI build a ready-to-chat character"
     }
+  },
+  "v8": {
+    "made": {
+      "chatCharacter": "Chat 1:1 with Cast"
+    },
+    "souls": {
+      "variantsBadge": "{{count}} Personas",
+      "worldsHeading": "Universes & Cast Packs",
+      "worldsEmpty": "No matching story packs found",
+      "worldsCount": "{{count}} chars",
+      "modalVariants": "Pick Persona / Episode ({{count}})",
+      "modalPlayEpisode": "Play Episode",
+      "modalRemixBtn": "Remix Character",
+      "modalRemixSoul": "New Persona (Soul AU)",
+      "modalRemixEpisode": "Use in Episode (Spin-Off)"
+    },
+    "swipe": {
+      "chatNow": "Chat 1:1",
+      "playNow": "Play Episode",
+      "universeBtn": "Universe",
+      "likeBtn": "Like",
+      "shareBtn": "Share",
+      "copied": "Copied",
+      "audioOn": "Sound on",
+      "audioOff": "Muted",
+      "soulTag": "1:1 Soul",
+      "episodeTag": "Episode",
+      "swipeHint": "Swipe up/down or press ↑ ↓ for next character",
+      "variantsCount": "In {{count}} stories"
+    }
   }
 }

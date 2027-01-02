@@ -487,7 +487,7 @@ export function CreatePage() {
               {showBlankMenu && (
                 <div
                   role="menu"
-                  className="absolute left-0 z-40 mt-2 flex w-72 flex-col gap-1 rounded-card border border-cream/15 bg-ink-soft p-2 shadow-xl"
+                  className="absolute right-0 z-40 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-card border border-cream/15 bg-ink-soft p-2 shadow-xl sm:right-auto sm:left-0"
                 >
                   <Link
                     role="menuitem"

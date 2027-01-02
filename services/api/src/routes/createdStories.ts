@@ -537,11 +537,11 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
       threadKind: z.enum(['soul_rp', 'episode_dm']).default('soul_rp'),
       storyTitle: z.string().min(1).max(120),
       characterName: z.string().min(1).max(80),
-      characterBio: z.string().max(4000).default(''),
+      characterBio: z.string().max(10000).default(''),
       activeSceneText: z.string().max(1500).optional(),
       playerName: z.string().max(60).optional(),
       reduceProtagonistSpeech: z.boolean().default(true),
-      oocDirectives: z.array(z.string().max(400)).max(8).optional(),
+      oocDirectives: z.array(z.string().max(400)).max(12).optional(),
       lorebook: z
         .array(
           z
@@ -549,13 +549,15 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
               id: z.string().max(64),
               title: z.string().max(80),
               keywords: z.array(z.string().max(60)).max(12),
-              content: z.string().max(800),
+              content: z.string().max(1024),
+              isSecret: z.boolean().optional(),
+              probability: z.number().min(0).max(100).optional(),
               enabled: z.boolean().default(true),
               priority: z.number().int().min(0).max(100).default(10),
               stickyTurns: z.number().int().min(0).max(20).default(0),
               cooldownTurns: z.number().int().min(0).max(20).default(0),
             })
-            .strict(),
+            .passthrough(),
         )
         .max(100)
         .optional(),

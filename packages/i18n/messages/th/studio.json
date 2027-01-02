@@ -2750,5 +2750,35 @@
       "resumeAfterTopup": "ทำต่อจากจุดเดิม",
       "stuckCircuit": "AI หยุดชั่วคราวเพราะแก้จุดเดิมไม่ผ่านซ้ำ ลองสั่งใหม่หรือปรับคำใบ้ได้เลย"
     }
+  },
+  "v8": {
+    "made": {
+      "chatCharacter": "คุย 1:1 กับตัวละคร"
+    },
+    "souls": {
+      "variantsBadge": "{{count}} บุคลิก",
+      "worldsHeading": "จักรวาล & แพ็กตัวละคร",
+      "worldsEmpty": "ยังไม่มีแพ็กจักรวาลที่ตรงกับคำค้น",
+      "worldsCount": "{{count}} ตัวละคร",
+      "modalVariants": "เลือกบุคลิก / ด่าน ({{count}})",
+      "modalPlayEpisode": "เล่นด่านนี้",
+      "modalRemixBtn": "ต่อยอดตัวละครนี้",
+      "modalRemixSoul": "สร้างบุคลิกใหม่ (Soul AU)",
+      "modalRemixEpisode": "พาเข้าด่านใหม่ (Spin-Off)"
+    },
+    "swipe": {
+      "chatNow": "คุย 1:1 เลย",
+      "playNow": "เล่นด่านนี้",
+      "universeBtn": "จักรวาล",
+      "likeBtn": "ถูกใจ",
+      "shareBtn": "แชร์",
+      "copied": "คัดลอกแล้ว",
+      "audioOn": "เปิดเสียง",
+      "audioOff": "ปิดเสียง",
+      "soulTag": "Soul 1:1",
+      "episodeTag": "ด่านเนื้อเรื่อง",
+      "swipeHint": "ปัดขึ้น-ลง หรือกด ↑ ↓ เพื่อดูตัวละครถัดไป",
+      "variantsCount": "โผล่ใน {{count}} ด่าน"
+    }
   }
 }

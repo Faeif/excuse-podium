@@ -172,6 +172,7 @@ function StoryFlowGraphInner({
   const { t } = useTranslation('studio')
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph')
   const [layoutMode, setLayoutMode] = useState<'auto' | 'manual'>('auto')
+  const [dragPositions, setDragPositions] = useState<Record<string, { x: number; y: number }>>({})
   const [showAddMenu, setShowAddMenu] = useState(false)
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null)
 
@@ -208,14 +209,16 @@ function StoryFlowGraphInner({
     () =>
       nodes.map((n) => {
         const autoPos = autoPositions.get(n.id) ?? { x: 24, y: 24 }
-        const pos = layoutMode === 'manual' && n.position ? n.position : autoPos
+        const livePos = dragPositions[n.id]
+        const pos =
+          layoutMode === 'manual' ? (livePos ?? n.position ?? autoPos) : (livePos ?? autoPos)
         const isRoot = n.id === (startNodeId || nodes[0]?.id)
         const isOrphan = !isRoot && !incomingSet.has(n.id)
         return {
           id: n.id,
           type: 'eventCard',
           position: pos,
-          draggable: layoutMode === 'manual',
+          draggable: true,
           data: {
             title: n.title,
             subtitle: n.subtitle ?? '',
@@ -227,7 +230,17 @@ function StoryFlowGraphInner({
           },
         }
       }),
-    [nodes, autoPositions, layoutMode, startNodeId, incomingSet, kindLabelOf, t, selectedId],
+    [
+      nodes,
+      autoPositions,
+      dragPositions,
+      layoutMode,
+      startNodeId,
+      incomingSet,
+      kindLabelOf,
+      t,
+      selectedId,
+    ],
   )
 
   const rfEdges: Edge[] = useMemo(
@@ -268,15 +281,25 @@ function StoryFlowGraphInner({
     [onConnectEdge],
   )
 
+  const handleNodeDrag = useCallback((_: unknown, node: Node<EventCardData>) => {
+    setLayoutMode('manual')
+    setDragPositions((prev) => ({
+      ...prev,
+      [node.id]: { x: node.position.x, y: node.position.y },
+    }))
+  }, [])
+
   const handleNodeDragStop = useCallback(
     (_: unknown, node: Node<EventCardData>) => {
-      if (layoutMode !== 'manual' || !onMoveNode) return
-      onMoveNode(node.id, {
+      const rounded = {
         x: Math.round(node.position.x),
         y: Math.round(node.position.y),
-      })
+      }
+      setLayoutMode('manual')
+      setDragPositions((prev) => ({ ...prev, [node.id]: rounded }))
+      onMoveNode?.(node.id, rounded)
     },
-    [layoutMode, onMoveNode],
+    [onMoveNode],
   )
 
   return (
@@ -312,7 +335,14 @@ function StoryFlowGraphInner({
           {viewMode === 'graph' && (
             <button
               type="button"
-              onClick={() => setLayoutMode((m) => (m === 'auto' ? 'manual' : 'auto'))}
+              onClick={() => {
+                if (layoutMode === 'manual') {
+                  setDragPositions({})
+                  setLayoutMode('auto')
+                } else {
+                  setLayoutMode('manual')
+                }
+              }}
               className={`cursor-pointer rounded-sm px-2 py-1 text-micro font-medium transition-colors ${
                 layoutMode === 'manual'
                   ? 'bg-marquee/15 text-marquee'
@@ -388,6 +418,7 @@ function StoryFlowGraphInner({
             }}
             onEdgeClick={(_, edge) => setSelectedEdgeId(edge.id)}
             onPaneClick={() => setSelectedEdgeId(null)}
+            onNodeDrag={handleNodeDrag}
             onConnect={handleConnect}
             onNodeDragStop={handleNodeDragStop}
             fitView

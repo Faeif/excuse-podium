@@ -878,9 +878,14 @@ export function StoryFlowWorkspace({
             value={story.saga?.worldBible.premise ?? story.synopsis ?? ''}
             onChange={(e) => {
               const val = e.target.value
+              const singleLineSynopsis = val
+                .replace(/[\r\n\t]+/g, ' ')
+                .replace(/\s{2,}/g, ' ')
+                .trim()
+                .slice(0, 3750)
               onEdit((draft) => ({
                 ...draft,
-                synopsis: val.slice(0, 3750),
+                synopsis: singleLineSynopsis,
                 ...(draft.saga
                   ? {
                       saga: {

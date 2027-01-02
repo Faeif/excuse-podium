@@ -296,21 +296,34 @@ export function buildLocalPreviewTurn(
         text: ending.text || fallbackEmptyLine,
         total: Math.max(1, story.endings.length),
       }
-    : scene?.after.kind === 'ask' && scene.after.options.length > 0
+    : scene?.after.kind === 'minigame'
       ? {
           kind: 'answer',
           prompt: scene.after.prompt || scene.name || '',
-          options: scene.after.options.map((opt, index) => ({
-            index,
-            label: opt.label || `Choice ${index + 1}`,
-            ...(opt.tone ? { tone: opt.tone } : {}),
-          })),
-        }
-      : {
-          kind: 'answer',
-          prompt: scene?.name || '',
           options: [],
+          challenge: {
+            kind: 'minigame',
+            widgetId: scene.after.widgetId,
+            timerSec: scene.after.timerSec ?? 20,
+            winOption: 0,
+            loseOption: 1,
+          },
         }
+      : scene?.after.kind === 'ask' && scene.after.options.length > 0
+        ? {
+            kind: 'answer',
+            prompt: scene.after.prompt || scene.name || '',
+            options: scene.after.options.map((opt, index) => ({
+              index,
+              label: opt.label || `Choice ${index + 1}`,
+              ...(opt.tone ? { tone: opt.tone } : {}),
+            })),
+          }
+        : {
+            kind: 'answer',
+            prompt: scene?.name || '',
+            options: [],
+          }
 
   return {
     title: story.title || 'Preview',

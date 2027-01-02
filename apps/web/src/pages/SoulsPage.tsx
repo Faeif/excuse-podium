@@ -14,13 +14,24 @@ import {
   IconFlag,
   IconFlame,
   IconHeart,
+  IconMapBranch,
   IconMessageCircle,
+  IconPlay,
   IconPlus,
   IconShare,
   IconSliders,
   IconSparkles,
   IconX,
 } from '../ui/StudioIcons.tsx'
+
+interface PublicSoulVariant {
+  storySlug: string
+  storyTitle: string
+  characterName: string
+  greeting: string
+  tagline: string
+  backdrop?: string | undefined
+}
 
 interface PublicSoulItem {
   id: string
@@ -36,10 +47,12 @@ interface PublicSoulItem {
   rating: string
   tags: string[]
   genre: string
+  seasonId?: string | undefined
   plays: number
   hearts: number
   updatedAt: string
   isCommunity: boolean
+  variants?: PublicSoulVariant[] | undefined
 }
 
 const FLAG_FILTERS = ['all', 'red', 'green', 'yellow', 'white'] as const
@@ -86,14 +99,19 @@ function SoulCardTile({
   card,
   dense = false,
   onlyOnLabel,
+  variantsBadgeLabel,
   onSelect,
 }: {
   card: PublicSoulItem
   dense?: boolean | undefined
   onlyOnLabel: string
+  variantsBadgeLabel?: string | undefined
   onSelect: (card: PublicSoulItem) => void
 }) {
-  const imgSrc = resolvePortrait(card.portrait) ?? resolvePortrait(card.backdrop)
+  const portraitSrc = resolvePortrait(card.portrait)
+  const backdropSrc = resolvePortrait(card.backdrop)
+  const showLayeredBg = Boolean(backdropSrc && portraitSrc && backdropSrc !== portraitSrc)
+  const imgSrc = portraitSrc ?? backdropSrc
   return (
     <button
       type="button"
@@ -103,31 +121,52 @@ function SoulCardTile({
         dense ? 'w-38 shrink-0 sm:w-44' : 'w-full'
       }`}
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-card bg-ink-soft ring-1 ring-cream/[0.06] transition-all group-hover:ring-cream/25">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-card bg-ink-soft ring-1 ring-cream/[0.08] transition-all group-hover:ring-marquee/45">
+        {/* Atmospheric Story Backdrop behind transparent character portraits */}
+        {showLayeredBg && backdropSrc && (
+          <>
+            <img
+              src={backdropSrc}
+              alt=""
+              loading="lazy"
+              aria-hidden="true"
+              className="absolute inset-0 size-full scale-110 object-cover opacity-55 blur-[2px] transition-transform duration-300 group-hover:scale-115"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-ink/30" />
+          </>
+        )}
         {imgSrc ? (
           <img
             src={imgSrc}
             alt={card.characterName}
             loading="lazy"
-            className="size-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+            className={`relative z-10 size-full transition-transform duration-300 group-hover:scale-105 ${
+              showLayeredBg ? 'object-contain object-bottom pt-4' : 'object-cover object-top'
+            }`}
           />
         ) : (
           <div className="flex size-full items-center justify-center text-cream/25">
             <IconSparkles size={24} />
           </div>
         )}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-ink/95 via-ink/45 to-transparent" />
 
-        {/* Subtle Top-Left Badge */}
-        <div className="absolute top-2 left-2 flex items-center gap-1">
-          <span className="rounded-pill bg-ink/75 px-2 py-0.5 text-micro font-semibold tracking-tight text-cream/90 backdrop-blur-xs">
+        {/* Top Badges: Origin + Multi-Persona Stack Count */}
+        <div className="absolute inset-x-2 top-2 z-20 flex items-center justify-between gap-1">
+          <span className="shrink-0 whitespace-nowrap rounded-pill bg-ink/75 px-2 py-0.5 text-micro font-semibold tracking-tight text-cream/90 backdrop-blur-xs">
             {card.isCommunity ? 'Soul' : onlyOnLabel}
           </span>
+          {variantsBadgeLabel && (
+            <span className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-pill bg-marquee/90 px-1.5 py-0.5 text-micro font-bold text-ink shadow-sm">
+              <IconSparkles size={9} />
+              {variantsBadgeLabel}
+            </span>
+          )}
         </div>
 
         {/* Bottom Flag + Rating + Message Count Pill (Khui AI Density) */}
-        <div className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-1">
-          <span className="inline-flex items-center gap-1 rounded-pill bg-ink/70 px-1.5 py-0.5 text-micro font-medium text-cream/85 backdrop-blur-xs">
+        <div className="absolute inset-x-2 bottom-2 z-20 flex items-center justify-between gap-1">
+          <span className="inline-flex items-center gap-1 rounded-pill bg-ink/75 px-1.5 py-0.5 text-micro font-medium text-cream/85 backdrop-blur-xs">
             {card.flag !== 'none' ? (
               <span className={`size-1.5 rounded-pill ${FLAG_DOT[card.flag]}`} />
             ) : (
@@ -177,7 +216,9 @@ export function SoulsPage() {
   const [communitySouls, setCommunitySouls] = useState<PublicSoulItem[]>([])
   const [threads, setThreads] = useState<CharacterThread[]>([])
   const [selectedCard, setSelectedCard] = useState<PublicSoulItem | null>(null)
+  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0)
   const [modalTab, setModalTab] = useState<'profile' | 'opening'>('profile')
+  const [showRemixMenu, setShowRemixMenu] = useState(false)
   const [copiedSlug, setCopiedSlug] = useState(false)
   const [showCreateMenu, setShowCreateMenu] = useState(false)
   const createMenuRef = useRef<HTMLDivElement>(null)
@@ -213,22 +254,34 @@ export function SoulsPage() {
     }
   }, [session?.user, locale])
 
-  // Real flagship catalog characters (zero mocks, deduped by portrait, type-safe locale picking)
+  // All catalog characters grouped into Canonical Stack Cards (1 face = 1 card, multi-story AU variants selectable in modal!)
   const catalogSouls = useMemo<PublicSoulItem[]>(() => {
     const items = catalog?.items ?? []
-    const seenPortraits = new Set<string>()
+    const byPortrait = new Map<string, PublicSoulItem>()
     const mapped: PublicSoulItem[] = []
     for (const ep of items) {
-      if (mapped.length >= 24) break
       const portraitId = ep.leadAssetId || ep.primaryBackdropId
-      if (portraitId && seenPortraits.has(portraitId)) continue
-      if (portraitId) seenPortraits.add(portraitId)
-
       const locMeta = ep.localized?.[locale]
       const title = locMeta?.title ?? pickLocalized({ locale, th: ep.titleTh, en: ep.titleEn })
       const hook = locMeta?.hook ?? pickLocalized({ locale, th: ep.hookTh, en: ep.hookEn })
       const leadName = pickLocalized({ locale, th: ep.leadNameTh, en: ep.leadNameEn })
       const leadLine = pickLocalized({ locale, th: ep.leadLineTh, en: ep.leadLineEn })
+      const variant: PublicSoulVariant = {
+        storySlug: ep.id,
+        storyTitle: title,
+        characterName: leadName || title,
+        greeting: leadLine || hook,
+        tagline: hook,
+        backdrop: ep.primaryBackdropId,
+      }
+
+      const existing = portraitId ? byPortrait.get(portraitId) : undefined
+      if (existing) {
+        existing.variants = [...(existing.variants ?? []), variant]
+        existing.plays += ep.turns ?? 0
+        continue
+      }
+
       const flagCycle: SoulFlagLevel[] = ['green', 'red', 'yellow', 'white']
       const inferredTags: string[] = []
       const raw = `${ep.id} ${ep.titleEn} ${ep.hookEn}`.toLowerCase()
@@ -241,7 +294,7 @@ export function SoulsPage() {
       if (/idol|backstage/.test(raw)) inferredTags.push('idol')
       if (inferredTags.length === 0) inferredTags.push('romance')
       const idx = mapped.length
-      mapped.push({
+      const item: PublicSoulItem = {
         id: `cat-${ep.id}`,
         storySlug: ep.id,
         title,
@@ -255,14 +308,37 @@ export function SoulsPage() {
         rating: 'pg',
         tags: inferredTags,
         genre: inferredTags[0] ?? 'romance',
+        seasonId: ep.seasonId,
         plays: ep.turns ?? 0,
         hearts: 0,
         updatedAt: '2026-01-01T00:00:00Z',
         isCommunity: false,
-      })
+        variants: [variant],
+      }
+      if (portraitId) byPortrait.set(portraitId, item)
+      mapped.push(item)
     }
     return mapped
   }, [catalog?.items, locale])
+
+  // Real Universe / Story Packs for the Left Rail `จักรวาล` tab
+  const universePacks = useMemo(() => {
+    const seasons = catalog?.seasons ?? []
+    const q = chatSearch.trim().toLowerCase()
+    const packs = seasons
+      .map((season) => {
+        const name = pickLocalized({ locale, th: season.titleTh, en: season.titleEn })
+        const members = catalogSouls.filter((s) => s.seasonId === season.id)
+        return { id: season.id, name, members }
+      })
+      .filter((p) => p.members.length > 0)
+    if (!q) return packs
+    return packs.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.members.some((m) => m.characterName.toLowerCase().includes(q)),
+    )
+  }, [catalog?.seasons, catalogSouls, locale, chatSearch])
 
   const allSouls = useMemo(() => {
     const merged = [...communitySouls, ...catalogSouls]
@@ -289,7 +365,10 @@ export function SoulsPage() {
     if (sort === 'trending') {
       return [...filtered].sort((a, b) => b.hearts + b.plays - (a.hearts + a.plays))
     }
-    return [...filtered].sort((a, b) => b.plays - a.plays)
+    // Prioritize Standalone Community Souls on tie / top showcase, then plays
+    return [...filtered].sort(
+      (a, b) => Number(b.isCommunity) - Number(a.isCommunity) || b.plays - a.plays,
+    )
   }, [communitySouls, catalogSouls, search, flagFilter, roleFilter, sort])
 
   const forYouShelf = useMemo(() => {
@@ -472,9 +551,61 @@ export function SoulsPage() {
             </Link>
           </div>
 
-          {/* Recency-Grouped Personal Chat History */}
-          <div className="flex max-h-48 flex-col gap-2.5 overflow-y-auto lg:max-h-none lg:flex-1 [scrollbar-width:thin]">
-            {threads.length === 0 ? (
+          {/* Recency-Grouped Personal Chat History OR Real Universe Cast Packs */}
+          <div className="flex max-h-56 flex-col gap-2.5 overflow-y-auto lg:max-h-none lg:flex-1 [scrollbar-width:thin]">
+            {railTab === 'worlds' ? (
+              universePacks.length === 0 ? (
+                <p className="rounded-md bg-cream/[0.03] p-3 text-micro text-cream/45">
+                  {t('studio:v8.souls.worldsEmpty')}
+                </p>
+              ) : (
+                universePacks.map((pack) => (
+                  <div
+                    key={pack.id}
+                    className="flex flex-col gap-2 rounded-md border border-cream/[0.07] bg-cream/[0.03] p-2.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-caption font-semibold text-cream">
+                        {pack.name}
+                      </span>
+                      <span className="shrink-0 rounded-pill bg-marquee/15 px-1.5 py-0.5 font-mono text-micro text-marquee">
+                        {t('studio:v8.souls.worldsCount', { count: pack.members.length })}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {pack.members.slice(0, 6).map((member) => {
+                        const av = resolvePortrait(member.portrait)
+                        return (
+                          <button
+                            key={member.id}
+                            type="button"
+                            onClick={() => {
+                              setModalTab('profile')
+                              setSelectedVariantIdx(0)
+                              setShowRemixMenu(false)
+                              setSelectedCard(member)
+                            }}
+                            className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-pill bg-ink/80 py-0.5 pr-2 pl-0.5 text-micro text-cream/85 ring-1 ring-cream/10 transition-colors hover:bg-cream/[0.12] hover:text-cream"
+                          >
+                            {av ? (
+                              <img
+                                src={av}
+                                alt=""
+                                loading="lazy"
+                                className="size-5 rounded-pill object-cover object-top"
+                              />
+                            ) : (
+                              <span className="size-5 rounded-pill bg-marquee/20" />
+                            )}
+                            <span className="truncate">{member.characterName}</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ))
+              )
+            ) : threads.length === 0 ? (
               <p className="rounded-md bg-cream/[0.03] p-3 text-micro text-cream/45">
                 {session?.user
                   ? t('studio:v6.soulsNoChatsYet')
@@ -777,8 +908,17 @@ export function SoulsPage() {
                       card={card}
                       dense
                       onlyOnLabel={onlyOnLabel}
+                      variantsBadgeLabel={
+                        (card.variants?.length ?? 0) > 1
+                          ? t('studio:v8.souls.variantsBadge', {
+                              count: card.variants?.length ?? 1,
+                            })
+                          : undefined
+                      }
                       onSelect={(c) => {
                         setModalTab('profile')
+                        setSelectedVariantIdx(0)
+                        setShowRemixMenu(false)
                         setSelectedCard(c)
                       }}
                     />
@@ -811,8 +951,17 @@ export function SoulsPage() {
                     key={card.id}
                     card={card}
                     onlyOnLabel={onlyOnLabel}
+                    variantsBadgeLabel={
+                      (card.variants?.length ?? 0) > 1
+                        ? t('studio:v8.souls.variantsBadge', {
+                            count: card.variants?.length ?? 1,
+                          })
+                        : undefined
+                    }
                     onSelect={(c) => {
                       setModalTab('profile')
+                      setSelectedVariantIdx(0)
+                      setShowRemixMenu(false)
                       setSelectedCard(c)
                     }}
                   />
@@ -823,164 +972,260 @@ export function SoulsPage() {
         </main>
       </div>
 
-      {/* Khui-AI-Style Character Profile Sheet Modal (Inspect before entering /chat) */}
-      {selectedCard && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedCard.characterName}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
-        >
-          <button
-            type="button"
-            aria-label={t('studio:close')}
-            onClick={() => setSelectedCard(null)}
-            className="absolute inset-0 cursor-default"
-          />
-          <div className="relative z-10 flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-panel border border-cream/[0.14] bg-ink-soft shadow-stage">
-            {/* Hero Artwork */}
-            <div className="relative h-64 w-full shrink-0 overflow-hidden bg-ink-soft">
-              {(resolvePortrait(selectedCard.portrait) ??
-                resolvePortrait(selectedCard.backdrop)) && (
-                <img
-                  src={
-                    resolvePortrait(selectedCard.portrait) ?? resolvePortrait(selectedCard.backdrop)
-                  }
-                  alt={selectedCard.characterName}
-                  className="size-full object-cover object-top"
-                />
-              )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-soft via-ink-soft/35 to-ink/40" />
-
-              {/* Top Controls */}
-              <div className="absolute inset-x-3 top-3 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => setSelectedCard(null)}
-                  aria-label={t('studio:close')}
-                  className="flex size-8 cursor-pointer items-center justify-center rounded-pill bg-ink/65 text-cream backdrop-blur-xs hover:bg-ink/85"
-                >
-                  <IconX size={16} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void shareSoul(selectedCard)}
-                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-pill bg-ink/65 px-3 text-micro font-medium text-cream backdrop-blur-xs hover:bg-ink/85"
-                >
-                  {copiedSlug ? (
-                    <IconCheck size={13} className="text-saved" />
-                  ) : (
-                    <IconShare size={13} />
-                  )}
-                  {copiedSlug ? t('studio:v7.souls.modalCopied') : ''}
-                </button>
-              </div>
-
-              {/* Character Title Overlay */}
-              <div className="absolute inset-x-4 bottom-3">
-                <h2 className="text-heading font-bold text-cream">{selectedCard.characterName}</h2>
-                <p className="truncate text-caption text-cream/70">{selectedCard.title}</p>
-              </div>
-            </div>
-
-            {/* Body */}
-            <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 pt-3 pb-20 [scrollbar-width:thin]">
-              {selectedCard.tagline && (
-                <p className="rounded-md bg-cream/[0.06] px-3.5 py-2.5 text-center text-caption text-cream/90">
-                  {selectedCard.tagline}
-                </p>
-              )}
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5">
-                <span className="inline-flex items-center gap-1 rounded-pill bg-cream/[0.08] px-2.5 py-0.5 text-micro text-cream/85">
-                  {selectedCard.flag !== 'none' && (
-                    <span className={`size-1.5 rounded-pill ${FLAG_DOT[selectedCard.flag]}`} />
-                  )}
-                  {selectedCard.flag !== 'none'
-                    ? t(`studio:v6.soulsFlag.${selectedCard.flag}`)
-                    : selectedCard.rating.toUpperCase()}
-                </span>
-                {selectedCard.tags.slice(0, 6).map((tg) => (
-                  <span
-                    key={tg}
-                    className="rounded-pill bg-cream/[0.06] px-2.5 py-0.5 text-micro text-cream/70"
-                  >
-                    #{tg}
-                  </span>
-                ))}
-              </div>
-
-              {/* 3-Column Stats Strip */}
-              <div className="grid grid-cols-3 divide-x divide-cream/[0.08] rounded-md bg-cream/[0.03] py-2.5 text-center">
-                <div>
-                  <p className="text-micro text-cream/50">{t('studio:v7.souls.modalStatTurns')}</p>
-                  <p className="font-mono text-small font-bold text-cream tabular-nums">
-                    {selectedCard.plays.toLocaleString()}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-micro text-cream/50">{t('studio:v7.souls.modalStatHearts')}</p>
-                  <p className="inline-flex items-center gap-1 font-mono text-small font-bold text-cream tabular-nums">
-                    <IconHeart size={12} className="text-onair" />
-                    {selectedCard.hearts.toLocaleString()}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-micro text-cream/50">{t('studio:v7.souls.modalStatRating')}</p>
-                  <p className="font-mono text-small font-bold text-cream">
-                    {selectedCard.rating.toUpperCase()}
-                  </p>
-                </div>
-              </div>
-
-              {/* Profile vs Opening Scene Tabs */}
-              <div className="flex gap-2 border-b border-cream/[0.08] pb-2">
-                <button
-                  type="button"
-                  onClick={() => setModalTab('profile')}
-                  className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-semibold transition-colors ${
-                    modalTab === 'profile'
-                      ? 'bg-gradient-to-r from-onair to-marquee text-ink'
-                      : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
-                  }`}
-                >
-                  {t('studio:v7.souls.modalProfile')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setModalTab('opening')}
-                  className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-semibold transition-colors ${
-                    modalTab === 'opening'
-                      ? 'bg-gradient-to-r from-onair to-marquee text-ink'
-                      : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
-                  }`}
-                >
-                  {t('studio:v7.souls.modalOpening')}
-                </button>
-              </div>
-
-              <div className="rounded-md bg-cream/[0.03] p-3.5 text-small leading-relaxed text-cream/85">
-                {modalTab === 'profile'
-                  ? selectedCard.tagline || selectedCard.greeting
-                  : selectedCard.greeting || selectedCard.tagline}
-              </div>
-            </div>
-
-            {/* Sticky Bottom Start Chat CTA */}
-            <div className="absolute inset-x-0 bottom-0 flex items-center justify-end border-t border-cream/[0.08] bg-ink-soft/95 px-5 py-3 backdrop-blur-md">
+      {/* Khui-AI-Style Character Universe & Multi-Persona Modal (Inspect before entering /chat) */}
+      {selectedCard &&
+        (() => {
+          const variants = selectedCard.variants ?? []
+          const activeVariant = variants[selectedVariantIdx] ?? null
+          const activeSlug = activeVariant?.storySlug ?? selectedCard.storySlug
+          const activeTitle = activeVariant?.storyTitle ?? selectedCard.title
+          const activeTagline = activeVariant?.tagline ?? selectedCard.tagline
+          const activeGreeting = activeVariant?.greeting ?? selectedCard.greeting
+          const activeBgSrc = resolvePortrait(activeVariant?.backdrop ?? selectedCard.backdrop)
+          const activePortraitSrc = resolvePortrait(selectedCard.portrait)
+          const showModalLayeredBg = Boolean(
+            activeBgSrc && activePortraitSrc && activeBgSrc !== activePortraitSrc,
+          )
+          return (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedCard.characterName}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
+            >
               <button
                 type="button"
-                onClick={() => openSoulChat(selectedCard.storySlug)}
-                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee font-semibold text-small text-ink shadow-float transition-opacity hover:opacity-95"
-              >
-                <IconMessageCircle size={16} />
-                {t('studio:v7.souls.modalStartChat')}
-              </button>
+                aria-label={t('studio:close')}
+                onClick={() => setSelectedCard(null)}
+                className="absolute inset-0 cursor-default"
+              />
+              <div className="relative z-10 flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-panel border border-cream/[0.14] bg-ink-soft shadow-stage">
+                {/* Layered Hero Artwork (Story Backdrop + Character Portrait) */}
+                <div className="relative h-64 w-full shrink-0 overflow-hidden bg-ink-soft">
+                  {showModalLayeredBg && activeBgSrc && (
+                    <img
+                      src={activeBgSrc}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 size-full scale-105 object-cover opacity-60 blur-[2px]"
+                    />
+                  )}
+                  {(activePortraitSrc ?? activeBgSrc) && (
+                    <img
+                      src={activePortraitSrc ?? activeBgSrc}
+                      alt={selectedCard.characterName}
+                      className={`relative z-10 size-full ${
+                        showModalLayeredBg
+                          ? 'object-contain object-bottom pt-4'
+                          : 'object-cover object-top'
+                      }`}
+                    />
+                  )}
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-ink-soft via-ink-soft/35 to-ink/40" />
+
+                  {/* Top Controls */}
+                  <div className="absolute inset-x-3 top-3 z-20 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCard(null)}
+                      aria-label={t('studio:close')}
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-pill bg-ink/65 text-cream backdrop-blur-xs hover:bg-ink/85"
+                    >
+                      <IconX size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void shareSoul({ ...selectedCard, storySlug: activeSlug })}
+                      className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-pill bg-ink/65 px-3 text-micro font-medium text-cream backdrop-blur-xs hover:bg-ink/85"
+                    >
+                      {copiedSlug ? (
+                        <IconCheck size={13} className="text-saved" />
+                      ) : (
+                        <IconShare size={13} />
+                      )}
+                      {copiedSlug ? t('studio:v7.souls.modalCopied') : ''}
+                    </button>
+                  </div>
+
+                  {/* Character Title Overlay */}
+                  <div className="absolute inset-x-4 bottom-3 z-20">
+                    <h2 className="text-heading font-bold text-cream">
+                      {selectedCard.characterName}
+                    </h2>
+                    <p className="truncate text-caption text-cream/75">{activeTitle}</p>
+                  </div>
+                </div>
+
+                {/* Body */}
+                <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 pt-3 pb-24 [scrollbar-width:thin]">
+                  {activeTagline && (
+                    <p className="rounded-md bg-cream/[0.06] px-3.5 py-2.5 text-center text-caption text-cream/90">
+                      {activeTagline}
+                    </p>
+                  )}
+
+                  {/* Multi-Persona / Episode Switcher when character appears in multiple stories */}
+                  {variants.length > 1 && (
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-micro font-semibold text-marquee">
+                        {t('studio:v8.souls.modalVariants', { count: variants.length })}
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {variants.map((v, vIdx) => (
+                          <button
+                            key={v.storySlug}
+                            type="button"
+                            onClick={() => setSelectedVariantIdx(vIdx)}
+                            className={`cursor-pointer rounded-pill px-2.5 py-1 text-micro font-medium transition-colors ${
+                              selectedVariantIdx === vIdx
+                                ? 'bg-marquee text-ink'
+                                : 'bg-cream/[0.06] text-cream/75 hover:bg-cream/[0.12] hover:text-cream'
+                            }`}
+                          >
+                            {v.storyTitle}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-pill bg-cream/[0.08] px-2.5 py-0.5 text-micro text-cream/85">
+                      {selectedCard.flag !== 'none' && (
+                        <span className={`size-1.5 rounded-pill ${FLAG_DOT[selectedCard.flag]}`} />
+                      )}
+                      {selectedCard.flag !== 'none'
+                        ? t(`studio:v6.soulsFlag.${selectedCard.flag}`)
+                        : selectedCard.rating.toUpperCase()}
+                    </span>
+                    {selectedCard.tags.slice(0, 6).map((tg) => (
+                      <span
+                        key={tg}
+                        className="rounded-pill bg-cream/[0.06] px-2.5 py-0.5 text-micro text-cream/70"
+                      >
+                        #{tg}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* 3-Column Stats Strip */}
+                  <div className="grid grid-cols-3 divide-x divide-cream/[0.08] rounded-md bg-cream/[0.03] py-2.5 text-center">
+                    <div>
+                      <p className="text-micro text-cream/50">
+                        {t('studio:v7.souls.modalStatTurns')}
+                      </p>
+                      <p className="font-mono text-small font-bold text-cream tabular-nums">
+                        {selectedCard.plays.toLocaleString()}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-micro text-cream/50">
+                        {t('studio:v7.souls.modalStatHearts')}
+                      </p>
+                      <p className="inline-flex items-center gap-1 font-mono text-small font-bold text-cream tabular-nums">
+                        <IconHeart size={12} className="text-onair" />
+                        {selectedCard.hearts.toLocaleString()}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-micro text-cream/50">
+                        {t('studio:v7.souls.modalStatRating')}
+                      </p>
+                      <p className="font-mono text-small font-bold text-cream">
+                        {selectedCard.rating.toUpperCase()}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Profile vs Opening Scene Tabs */}
+                  <div className="flex gap-2 border-b border-cream/[0.08] pb-2">
+                    <button
+                      type="button"
+                      onClick={() => setModalTab('profile')}
+                      className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-semibold transition-colors ${
+                        modalTab === 'profile'
+                          ? 'bg-gradient-to-r from-onair to-marquee text-ink'
+                          : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
+                      }`}
+                    >
+                      {t('studio:v7.souls.modalProfile')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setModalTab('opening')}
+                      className={`cursor-pointer rounded-pill px-3 py-1 text-caption font-semibold transition-colors ${
+                        modalTab === 'opening'
+                          ? 'bg-gradient-to-r from-onair to-marquee text-ink'
+                          : 'bg-cream/[0.06] text-cream/65 hover:text-cream'
+                      }`}
+                    >
+                      {t('studio:v7.souls.modalOpening')}
+                    </button>
+                  </div>
+
+                  <div className="rounded-md bg-cream/[0.03] p-3.5 text-small leading-relaxed text-cream/85">
+                    {modalTab === 'profile'
+                      ? activeTagline || activeGreeting
+                      : activeGreeting || activeTagline}
+                  </div>
+
+                  {/* 2-Way Character Remix / Spin-Off Drawer */}
+                  <div className="flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setShowRemixMenu((v) => !v)}
+                      className="inline-flex w-fit cursor-pointer items-center gap-1.5 text-micro font-medium text-cream/65 hover:text-marquee"
+                    >
+                      <IconMapBranch size={13} />
+                      <span>{t('studio:v8.souls.modalRemixBtn')}</span>
+                    </button>
+                    {showRemixMenu && (
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        <Link
+                          href="/create/new?kind=soul"
+                          onClick={() => setSelectedCard(null)}
+                          className="rounded-md border border-cream/12 bg-cream/[0.04] px-2.5 py-2 text-center text-micro font-medium text-cream hover:border-marquee/60"
+                        >
+                          {t('studio:v8.souls.modalRemixSoul')}
+                        </Link>
+                        <Link
+                          href={`/create/new?from=${encodeURIComponent(activeSlug)}`}
+                          onClick={() => setSelectedCard(null)}
+                          className="rounded-md border border-cream/12 bg-cream/[0.04] px-2.5 py-2 text-center text-micro font-medium text-cream hover:border-marquee/60"
+                        >
+                          {t('studio:v8.souls.modalRemixEpisode')}
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Sticky Bottom Actions: Play Episode + Start 1:1 Chat */}
+                <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 border-t border-cream/[0.08] bg-ink-soft/95 px-4 py-3 backdrop-blur-md">
+                  {!selectedCard.isCommunity && (
+                    <Link
+                      href={`/stories/${encodeURIComponent(activeSlug)}/play`}
+                      onClick={() => setSelectedCard(null)}
+                      className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-pill border border-cream/20 bg-cream/[0.06] px-4 text-caption font-semibold text-cream transition-colors hover:bg-cream/[0.14]"
+                    >
+                      <IconPlay size={14} />
+                      {t('studio:v8.souls.modalPlayEpisode')}
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => openSoulChat(activeSlug)}
+                    className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-pill bg-gradient-to-r from-onair via-chaos to-marquee font-semibold text-small text-ink shadow-float transition-opacity hover:opacity-95"
+                  >
+                    <IconMessageCircle size={16} />
+                    {t('studio:v7.souls.modalStartChat')}
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          )
+        })()}
     </div>
   )
 }

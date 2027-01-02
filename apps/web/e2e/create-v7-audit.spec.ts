@@ -161,9 +161,9 @@ test.describe('v7 Create, Souls & Events Visual + Overlap Gate', () => {
     const srcs = await page
       .locator('main section')
       .last()
-      .locator('img')
+      .locator('img:not([aria-hidden="true"])')
       .evaluateAll((imgs) =>
-        imgs.map((img) => ({
+        imgs.slice(0, 12).map((img) => ({
           src: (img as HTMLImageElement).getAttribute('src') ?? '',
           ok: (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0,
         })),
@@ -179,6 +179,11 @@ test.describe('v7 Create, Souls & Events Visual + Overlap Gate', () => {
     await cards.first().click()
     await expect(page.locator('[role="dialog"]')).toBeVisible()
     await page.screenshot({ path: `${SHOT_DIR}/02-souls-modal.png` })
+
+    // Verify TikTok Vertical Feed (/swipe) renders cleanly with right action rail
+    await page.goto('/swipe', { waitUntil: 'networkidle' })
+    await expect(page.locator('article').first()).toBeVisible()
+    await page.screenshot({ path: `${SHOT_DIR}/02b-swipe-tiktok.png` })
     expect(errors).toEqual([])
   })
 

@@ -185,7 +185,11 @@ const __epStart = (() => {
     }
   }
 
-  return (fn) => { paint = fn; tell({ kind: 'frame' }) }
+  return (fn) => {
+    paint = fn
+    tell({ kind: 'frame' })
+    if (ctx && cfg && !done) step()
+  }
 })();
 `
 
@@ -204,9 +208,10 @@ function boot(msg) {
   if (worker || !canvas) return
   const width = Math.max(64, Math.min(MAX_W, Math.round(msg.width || 640)))
   const height = Math.max(64, Math.min(MAX_H, Math.round(msg.height || 360)))
-  const ratio = Math.min(window.devicePixelRatio || 1, 2, MAX_W / width, MAX_H / height)
-  canvas.width = Math.round(width * ratio)
-  canvas.height = Math.round(height * ratio)
+  // Keep physical buffer dimensions equal to logical width/height so both `g.width` and `ctx.canvas.width` match 1:1 without 2x DPR cropping.
+  const ratio = 1
+  canvas.width = width
+  canvas.height = height
 
   const entry =
     msg.mode === 'actor'
@@ -222,7 +227,7 @@ function boot(msg) {
   })
   const url = URL.createObjectURL(blob)
   worker = new Worker(url)
-  URL.revokeObjectURL(url)
+  setTimeout(() => { try { URL.revokeObjectURL(url) } catch {} }, 5000)
 
   let seen = performance.now()
   let paused = false

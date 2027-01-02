@@ -133,6 +133,7 @@ export function BatchEmotionModal({
       onApplySlot(em, assetId, slotDetail)
       completed += 1
       setDoneSlots((prev) => ({ ...prev, [em]: 'ok' }))
+      setSelected((prev) => ({ ...prev, [em]: false }))
     }
     setProgress({ done: completed, total: checkedEmotions.length, slot: '' })
     setRunning(false)

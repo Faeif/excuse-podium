@@ -480,7 +480,7 @@ export function StudioPreviewSandboxPage() {
         {(voice) =>
           turn.next.kind === 'answer' ? (
             <div className="flex w-full max-w-3xl flex-col gap-2.5">
-              {turn.next.options.length > 0 && (
+              {(turn.next.options.length > 0 || Boolean(turn.next.challenge)) && (
                 <SoloAnswer
                   meters={turn.meters}
                   near={[]}

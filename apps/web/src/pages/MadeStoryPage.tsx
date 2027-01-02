@@ -74,6 +74,12 @@ function MadeStory({ slug, story }: { slug: string; story: Poster }) {
         storyId={slug}
         after={story.part && { id: story.part.after, title: story.part.title }}
       />
+      <Link
+        href={`/chat?story=${encodeURIComponent(slug)}&kind=soul_rp`}
+        className={`${buttonClass('secondary', 'lg')} max-sm:w-full`}
+      >
+        {t('v8.made.chatCharacter', { ns: 'studio' })}
+      </Link>
       {!story.adult && !story.part && (
         <Button variant="secondary" size="lg" className="max-sm:w-full" onClick={copyShare}>
           {t(copied ? 'preview.linkCopied' : 'preview.shareLink', { ns: 'solo' })}

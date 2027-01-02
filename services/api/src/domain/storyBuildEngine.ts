@@ -6,6 +6,7 @@ import {
   type BuildTrackProgress,
   CreatedStory,
   DEFAULT_ACTOR_VISUALS,
+  defaultSoulConfig,
   evaluateProductionQuality,
   ownAsset,
   STARTER_SANDBOX_RIG_CODE,
@@ -18,8 +19,14 @@ import type { Pool } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
 import { type AiGatewayLogger, callOpenRouterChat } from './aiGateway.ts'
-import { searchAssetCatalog } from './assetCatalog.ts'
+import {
+  inferStoryEra,
+  pickSemanticBackdrop,
+  pickSemanticPortrait,
+  pickSemanticProp,
+} from './assetCatalog.ts'
 import type { WalletStore } from './billing.ts'
+import { codeError, rigCodeError, widgetCodeError } from './effectCode.ts'
 import type { Workshop } from './making.ts'
 
 const ARCHITECT_MODELS = [
@@ -199,16 +206,24 @@ export function normalizeRawOutline(
     let slug = toSlugId(origId, `cast-${idx + 1}`, 30)
     while (usedCastIds.has(slug)) slug = `${slug.slice(0, 26)}-${idx + 1}`
     usedCastIds.add(slug)
+    const name = cleanLine(c.name, 38, isTh ? `ตัวละคร ${idx + 1}` : `Character ${idx + 1}`)
     castIdMap.set(origId, slug)
     castIdMap.set(origId.toLowerCase(), slug)
-    const rawGender = String(c.voiceGender ?? 'female').toLowerCase()
+    castIdMap.set(name, slug)
+    castIdMap.set(name.toLowerCase(), slug)
+    const firstWord = name.split(/\s+/)[0]
+    if (firstWord && firstWord.length >= 2) {
+      castIdMap.set(firstWord, slug)
+      castIdMap.set(firstWord.toLowerCase(), slug)
+    }
+    const rawGender = String(c.voiceGender ?? 'neutral').toLowerCase()
     const voiceGender =
-      rawGender === 'male' || rawGender === 'neutral' ? rawGender : ('female' as const)
+      rawGender === 'male' || rawGender === 'female' ? rawGender : ('neutral' as const)
     const secret = cleanLine(c.secret, 190)
     const visualWish = cleanLine(c.visualWish, 320)
     return {
       id: slug,
-      name: cleanLine(c.name, 38, isTh ? `ตัวละคร ${idx + 1}` : `Character ${idx + 1}`),
+      name,
       about: cleanLine(
         c.about,
         190,
@@ -446,51 +461,6 @@ function styleBucketHint(preset: StoryBuildJobRequest['stylePreset']): string {
   return 'all'
 }
 
-function pickCuratedBackdrop(
-  hint: string,
-  style: string,
-  fallbackIndex: number,
-): {
-  id: string
-  bgm?: string
-  label: string
-} {
-  const byQuery = searchAssetCatalog({ bucket: 'backdrop', query: hint, limit: 5 })
-  const pick =
-    byQuery[0] ??
-    searchAssetCatalog({ bucket: 'backdrop', style, limit: 12 })[fallbackIndex % 12] ??
-    searchAssetCatalog({ bucket: 'backdrop', limit: 20 })[fallbackIndex % 20]
-  return {
-    id: pick?.id ?? 'backdrop.astra-grand-hall',
-    ...(pick?.pairedBgmId ? { bgm: pick.pairedBgmId } : {}),
-    label: pick?.labelTh ?? pick?.labelEn ?? 'Scene',
-  }
-}
-
-function pickCuratedPortrait(
-  style: string,
-  idx: number,
-  gender: 'female' | 'male' | 'neutral' = 'neutral',
-): string {
-  const hits = searchAssetCatalog({ bucket: 'character', style, limit: 24 })
-  const fallback = searchAssetCatalog({ bucket: 'character', limit: 32 })
-  const pool = hits.length > 0 ? hits : fallback
-  const femaleRe =
-    /selena|aria|mirei|linh|sari|luna|evelyn|hana|mei|yuna|rin|elena|nina|iris|chloe/i
-  const maleRe = /caspian|kael|ren|dante|lucas|leo|jin|sora|kai|noah|ethan|alex|viktor|marcus/i
-  const filtered =
-    gender === 'female'
-      ? pool.filter((x) => femaleRe.test(x.id) || femaleRe.test(x.labelEn))
-      : gender === 'male'
-        ? pool.filter((x) => maleRe.test(x.id) || maleRe.test(x.labelEn))
-        : []
-  const chosen = filtered.length > 0 ? filtered : pool
-  return (
-    chosen[idx % Math.max(1, chosen.length)]?.id ??
-    (gender === 'male' ? 'cast.astra.caspian.neutral' : 'cast.astra.selena.neutral')
-  )
-}
-
 function inferVoiceGender(
   gender: 'female' | 'male' | 'neutral',
   name: string,
@@ -499,7 +469,7 @@ function inferVoiceGender(
   if (gender === 'male' || gender === 'female') return gender
   const text = `${name} ${about}`.toLowerCase()
   if (
-    /สารวัตร|นาย|คุณชาย|พี่ชาย|ท่านประธาน|พระราชา|ราชา|พ่อ|หนุ่ม|ชาย|mr\.|detective|prince|king|brother/i.test(
+    /สารวัตร|นาย|คุณชาย|พี่ชาย|ท่านประธาน|พระราชา|ราชา|พ่อ|หนุ่ม|ชาย|ดยุค|แม่ทัพ|คุณปู่|ลุง|บอส|ผู้ชาย|พระเอก|เจ้าชาย|องค์ชาย|สถาปนิกหนุ่ม|ภูมิ|คีริน|ธันวา|ไคโร|บอมบ์|เซบาสเตียน|โบลต์|mr\.|sir|duke|general|detective|prince|king|brother|male|man|boy/i.test(
       text,
     )
   ) {
@@ -659,6 +629,75 @@ async function generateActLinesForChunk(
   return out
 }
 
+async function generateBespokeSandboxCode(
+  kind: 'minigame' | 'rig' | 'effect',
+  storyTitle: string,
+  prompt: string,
+  genre: string,
+  apiKey: string,
+  fetchFn: typeof fetch,
+): Promise<string | null> {
+  const fnSignature =
+    kind === 'minigame'
+      ? 'function drawGame(ctx, g) { ... } — MUST call g.finish("win"|"lose", score) when player taps (g.taps.length > 0 || g.pointer?.down || g.keys["Space"]).'
+      : kind === 'rig'
+        ? 'function drawActor(ctx, s) { ... } — draws an expressive animated character centered at (s.width*0.5, s.height*0.58) using Canvas 2D + EP.limb / EP.mouth / EP.clamp / EP.lerp, reacting to s.speaking and s.pose.'
+        : 'function draw(ctx, s) { ... } — draws a subtle atmospheric Canvas 2D overlay (rain, neon scanlines, embers, sakura petals, or dust motes) at <=40 particles using s.width, s.height, s.ms without blocking dialogue.'
+  const validator = (code: string) =>
+    kind === 'minigame'
+      ? widgetCodeError(code, 'minigame')
+      : kind === 'rig'
+        ? rigCodeError(code)
+        : codeError(code)
+
+  let lastError: string | undefined
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await callOpenRouterChat(
+      {
+        feature: `auto_build_codegen_${kind}`,
+        title: `Excuse Podium ${kind} Codegen`,
+        models: ARCHITECT_MODELS,
+        temperature: 0.65,
+        maxTokens: 2200,
+        timeoutMs: 25_000,
+        messages: [
+          {
+            role: 'system',
+            content: [
+              'You write clean, self-contained, 60fps Canvas 2D JavaScript for a hardened Web Worker sandbox.',
+              'FORBIDDEN: window, document, fetch, eval, Function, setTimeout, while(true), shadowBlur.',
+              `REQUIRED entrypoint: ${fnSignature}`,
+              'Return ONLY raw JavaScript code (no markdown fences, no prose). Keep under 3500 chars.',
+            ].join('\n'),
+          },
+          {
+            role: 'user',
+            content: [
+              `Story: "${storyTitle}" (${genre})`,
+              `Creator brief: ${prompt.slice(0, 500)}`,
+              lastError
+                ? `Fix this exact sandbox validation error from your previous attempt: ${lastError}`
+                : '',
+            ]
+              .filter(Boolean)
+              .join('\n'),
+          },
+        ],
+      },
+      { apiKey, fetchFn },
+    )
+    if (!res?.text) continue
+    const stripped = res.text
+      .replace(/^```(?:js|javascript)?\s*/i, '')
+      .replace(/```\s*$/i, '')
+      .trim()
+    const err = validator(stripped)
+    if (!err) return stripped
+    lastError = err
+  }
+  return null
+}
+
 async function callArchitectLlm(
   req: StoryBuildJobRequest,
   apiKey: string,
@@ -681,9 +720,12 @@ async function callArchitectLlm(
     req.visualDna
       ? `Creator uploaded a Visual Reference DNA: artStyle="${req.visualDna.artStyle}", lighting="${req.visualDna.lighting}", atmosphere="${req.visualDna.atmosphere}", characterNotes="${req.visualDna.characterNotes ?? ''}". Integrate this aesthetic organically.`
       : '',
-    `Create ${targetCast} distinct, memorable characters and ${targetNodes} connected Event Graph nodes (1 prologue + branching main/side events + 2-3 distinct endings).`,
-    'Every non-ending node MUST include 3-6 rich spoken lines (narrator lines omit "who", character lines use character id) and 2-3 meaningful choices whose nextNodeId points to another node id in the array.',
-    'Ending nodes have kind="ending" and choices=[]. Ensure EVERY node is reachable from node 0 and at least 2 endings are reachable.',
+    `Create ${targetCast} distinct, memorable NON-PLAYER NPC characters from the prompt (do NOT create a cast entry named "คุณ"/"You") and ${targetNodes} connected Event Graph nodes (1 hook-first In Medias Res prologue + branching main/side events + 2-3 distinct endings).`,
+    'CRITICAL RULES:',
+    '1. Every spoken dialogue line MUST set "who" to the exact cast "id" slug (e.g. "namfah"). Only pure narrator lines omit "who".',
+    '2. Set "backdropHint" on every node in SHORT ENGLISH KEYWORDS describing the exact physical setting (e.g. "modern university lab night", "rooftop mookata bbq", "cozy cafe rain", "cyberpunk neon alley", "hotel lobby night") so our semantic asset library picks the exact right background.',
+    '3. Set accurate "voiceGender" ("male" or "female") for every character.',
+    '4. Every non-ending node MUST have 4-6 vivid lines and 2-3 meaningful choices pointing to valid node ids. Ending nodes have kind="ending" and choices=[]. Every node and at least 2 endings must be reachable from node 0.',
     'JSON schema keys: { title, tagline, synopsis, worldPremise, tone, openingHook, cast:[{id,name,about,secret,voiceGender,visualWish}], meters:[{id,label,start,goal}], nodes:[{id,act,kind,title,summary,trigger,quest,directorBrief,backdropHint,lines:[{who?,say}],choices:[{id,label,nextNodeId,meterDelta,reply?}]}], endings:[{id,title,epilogue,minMeter?}] }.',
   ]
     .filter(Boolean)
@@ -696,24 +738,34 @@ async function callArchitectLlm(
   ].join('\n')
 
   const useTwoStage = targetNodes > 12
-  const gatewayRes = await callOpenRouterChat(
-    {
-      feature: useTwoStage ? 'auto_build_blueprint' : 'auto_build_outline',
-      title: 'Excuse Podium Production Builder',
-      models: ARCHITECT_MODELS,
-      temperature: 0.72,
-      maxTokens: 8000,
-      timeoutMs: 45_000,
-      responseFormat: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
-      ],
-    },
-    { apiKey, fetchFn, logger },
-  )
-  if (!gatewayRes) return null
-  const normalized = normalizeRawOutline(extractJson(gatewayRes.text), req)
+  let normalized: z.infer<typeof GeneratedOutline> | null = null
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const gatewayRes = await callOpenRouterChat(
+      {
+        feature: useTwoStage ? 'auto_build_blueprint' : 'auto_build_outline',
+        title: 'Excuse Podium Production Builder',
+        models: ARCHITECT_MODELS,
+        temperature: attempt === 0 ? 0.72 : 0.45,
+        maxTokens: 8000,
+        timeoutMs: 48_000,
+        responseFormat: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: systemPrompt },
+          {
+            role: 'user',
+            content:
+              attempt === 0
+                ? userPrompt
+                : `${userPrompt}\n\nIMPORTANT: Return complete, valid JSON with at least ${targetCast} cast entries, ${targetNodes} nodes, and 2 endings.`,
+          },
+        ],
+      },
+      { apiKey, fetchFn, logger },
+    )
+    if (!gatewayRes) continue
+    normalized = normalizeRawOutline(extractJson(gatewayRes.text), req)
+    if (normalized) break
+  }
   if (!normalized) return null
 
   // Stage 2: For larger 16-36 node builds, enrich any thin nodes in <=8-node parallel Act chunks (concurrency 3).
@@ -1064,47 +1116,81 @@ export function compileOutlineToStory(
   baseStory: CreatedStory | null,
   drawnCastMap: Map<string, string>,
   drawnCoverId: string | null,
+  customCode?: {
+    rigCode?: string | null
+    widgetCode?: string | null
+    effectCode?: string | null
+  },
 ): CreatedStory {
   const styleKey = styleBucketHint(req.stylePreset)
+  const era = inferStoryEra(`${req.prompt} ${outline.title} ${outline.worldPremise}`, req.genre)
   const useProcedural =
     BUILD_PACKAGES[req.packageId].usesProcedural || req.stylePreset === 'procedural-3d'
   const procSub = req.proceduralSubStyle ?? 'blocky-3d'
   const generatedRigs: NonNullable<CreatedStory['rigs']> = []
   const generatedWidgets: NonNullable<CreatedStory['widgets']> = []
+  const generatedEffects: NonNullable<CreatedStory['effects']> = []
 
   if (useProcedural && procSub === 'custom-rig') {
     generatedRigs.push({
       id: 'rig-lead',
       name: cleanLine(outline.cast[0]?.name ?? 'Lead Rig', 40, 'Lead Rig'),
-      code: STARTER_SANDBOX_RIG_CODE,
+      code: customCode?.rigCode || STARTER_SANDBOX_RIG_CODE,
       knobs: [],
     })
   }
-  if (req.gameplayStyle === 'rpg-minigame') {
+  if (req.gameplayStyle === 'rpg-minigame' || customCode?.widgetCode) {
     generatedWidgets.push({
       id: 'timing-duel',
-      name: req.locale === 'th' ? 'ดวลจับจังหวะ' : 'Timing Challenge',
+      name: req.locale === 'th' ? 'มินิเกมประจำด่าน' : 'Stage Challenge',
       kind: 'minigame',
-      code: STARTER_TIMING_MINIGAME_CODE,
+      code: customCode?.widgetCode || STARTER_TIMING_MINIGAME_CODE,
+      knobs: [],
+    })
+  }
+  if (customCode?.effectCode) {
+    generatedEffects.push({
+      id: 'story-fx',
+      name: req.locale === 'th' ? 'บรรยากาศพิเศษประจำเรื่อง' : 'Signature Atmosphere FX',
+      code: customCode.effectCode,
       knobs: [],
     })
   }
 
+  const usedPortraitIds = new Set<string>()
   const cast = outline.cast.map((c, idx) => {
     const resolvedGender = inferVoiceGender(c.voiceGender, c.name, c.about)
     const portrait =
       drawnCastMap.get(c.id) ??
       req.referenceAssetIds[idx] ??
-      pickCuratedPortrait(styleKey, idx, resolvedGender)
+      pickSemanticPortrait({
+        era,
+        style: era === 'fantasy' ? styleKey : 'all',
+        gender: resolvedGender,
+        idx,
+        usedIds: usedPortraitIds,
+      })
     const safePortrait = portrait.startsWith('cas.')
-      ? pickCuratedPortrait(styleKey, idx, resolvedGender)
+      ? pickSemanticPortrait({
+          era,
+          style: era === 'fantasy' ? styleKey : 'all',
+          gender: resolvedGender,
+          idx,
+          usedIds: usedPortraitIds,
+        })
       : portrait
+    usedPortraitIds.add(safePortrait)
     let visual: CreatedStory['cast'][number]['visual']
     if (useProcedural) {
       if (procSub === 'pixel-2d') {
+        const palettes = [
+          ['#1e1b4b', '#facc15', '#38bdf8', '#f8fafc'],
+          ['#3f1d2e', '#fb7185', '#fde047', '#fff1f2'],
+          ['#14332b', '#34d399', '#a7f3d0', '#f0fdf4'],
+        ]
         visual = {
           kind: 'pixel-2d' as const,
-          palette: ['#1e1b4b', '#facc15', '#38bdf8', '#f8fafc'],
+          palette: palettes[idx % palettes.length] ?? ['#1e1b4b', '#facc15', '#38bdf8', '#f8fafc'],
           archetype: idx === 0 ? 'hero' : 'detective',
           prop: idx === 0 ? 'sword' : 'flashlight',
         }
@@ -1144,7 +1230,7 @@ export function compileOutlineToStory(
       name: cleanLine(c.name, 40, `Cast ${idx + 1}`),
       portrait: safePortrait as CreatedStory['cast'][number]['portrait'],
       voice: voiceForGender(
-        c.voiceGender,
+        resolvedGender,
         idx,
         c.name,
         c.about,
@@ -1156,21 +1242,41 @@ export function compileOutlineToStory(
   })
 
   const castIds = new Set(cast.map((c) => c.id))
+  const castByName = new Map<string, string>()
+  for (const c of cast) {
+    castByName.set(c.id.toLowerCase(), c.id)
+    castByName.set(c.name.toLowerCase(), c.id)
+  }
   const validNodeIds = new Set(outline.nodes.map((n) => n.id))
   const primaryMeterId = outline.meters[0]?.id ?? 'bond'
   const mediaAssets: StoryMediaAsset[] = []
   const seenMedia = new Set<string>()
+  const usedBackdropIds = new Set<string>()
 
   const scenes: CreatedStory['scenes'] = outline.nodes.map((node, idx) => {
-    const pickedBg = pickCuratedBackdrop(node.backdropHint, styleKey, idx)
-    if (!seenMedia.has(pickedBg.id)) {
-      seenMedia.add(pickedBg.id)
+    const pickedMeta = pickSemanticBackdrop({
+      hint: node.backdropHint,
+      promptText: `${req.prompt} ${node.title} ${node.summary}`,
+      genre: req.genre,
+      era,
+      style: era === 'fantasy' ? styleKey : 'all',
+      usedIds: usedBackdropIds,
+      fallbackIndex: idx,
+    })
+    const bgId = req.isSoulOnly && drawnCoverId ? drawnCoverId : pickedMeta.id
+    usedBackdropIds.add(bgId)
+    const bgLabel =
+      req.isSoulOnly && drawnCoverId
+        ? cleanLine(outline.title, 40, 'Cover')
+        : (pickedMeta.labelTh ?? pickedMeta.labelEn ?? 'Scene')
+    if (!seenMedia.has(bgId)) {
+      seenMedia.add(bgId)
       mediaAssets.push({
         id: `bg-${idx + 1}`,
-        name: pickedBg.label.slice(0, 60),
+        name: bgLabel.slice(0, 60),
         bucket: 'backdrop',
-        assetId: pickedBg.id,
-        ...(pickedBg.bgm ? { bgmAssetId: pickedBg.bgm } : {}),
+        assetId: bgId,
+        ...(pickedMeta.pairedBgmId ? { bgmAssetId: pickedMeta.pairedBgmId } : {}),
         aiVisible: true,
       })
     }
@@ -1179,13 +1285,51 @@ export function compileOutlineToStory(
     )
     const nextNode = outline.nodes[idx + 1]
     const isEndingNode = node.kind === 'ending' || (!nextNode && validChoices.length === 0)
-    const lines = node.lines.map((l) => ({
-      ...(l.who && castIds.has(l.who) ? { who: l.who } : {}),
-      say: cleanLine(l.say, 320, '...'),
-    }))
+    const lines = node.lines.map((l, lineIdx) => {
+      const resolvedWho = l.who
+        ? castIds.has(l.who)
+          ? l.who
+          : castByName.get(l.who.toLowerCase())
+        : undefined
+      const isOpeningBeat = lineIdx === 0 && !req.isSoulOnly
+      const stageEffects: Array<{
+        id: 'bars' | 'shake' | 'petals' | 'sparks' | 'glitch'
+        at: number
+      }> = []
+      if (isOpeningBeat && idx === 0) {
+        stageEffects.push({
+          id:
+            req.genre.includes('horror') || era === 'scifi'
+              ? 'glitch'
+              : req.genre.includes('action') || req.genre.includes('mystery')
+                ? 'bars'
+                : 'petals',
+          at: 0,
+        })
+      } else if (isOpeningBeat && idx === Math.floor(outline.nodes.length / 2)) {
+        stageEffects.push({ id: 'shake', at: 0 })
+      }
+      const stage =
+        isOpeningBeat && (stageEffects.length > 0 || generatedEffects.length > 0 || idx > 0)
+          ? {
+              ...(idx === 0 || idx === Math.floor(outline.nodes.length / 2)
+                ? { card: cleanLine(node.title, 44) }
+                : {}),
+              ...(stageEffects.length > 0 ? { effects: stageEffects } : {}),
+              ...(idx === 0 && generatedEffects[0]
+                ? { own: [{ id: generatedEffects[0].id }] }
+                : {}),
+            }
+          : undefined
+      return {
+        ...(resolvedWho ? { who: resolvedWho } : {}),
+        say: cleanLine(l.say, 320, '...'),
+        ...(stage ? { stage } : {}),
+      }
+    })
     const nextIdForMechanic = validChoices[0]?.nextNodeId ?? nextNode?.id ?? 'finish'
     const wantMinigameHere =
-      req.gameplayStyle === 'rpg-minigame' &&
+      (req.gameplayStyle === 'rpg-minigame' || Boolean(customCode?.widgetCode)) &&
       !isEndingNode &&
       idx === Math.min(1, outline.nodes.length - 2) &&
       generatedWidgets.length > 0
@@ -1197,7 +1341,7 @@ export function compileOutlineToStory(
             prompt: cleanLine(
               node.quest || node.summary,
               140,
-              req.locale === 'th' ? 'กดให้ตรงจังหวะสีเขียว!' : 'Hit the green zone!',
+              req.locale === 'th' ? 'กดให้ตรงจังหวะเพื่อผ่านด่าน!' : 'Complete the challenge!',
             ),
             widgetId: 'timing-duel',
             timerSec: 15,
@@ -1241,18 +1385,73 @@ export function compileOutlineToStory(
       req.gameplayStyle === 'mystery-phone' && idx === 0
         ? autoArrangeSceneThings([
             {
-              id: 'clue-file',
-              name: req.locale === 'th' ? 'แฟ้มหลักฐานลับ' : 'Hidden Case File',
-              asset: 'backdrop.classroom-r301',
+              id: 'secret-phone',
+              name: req.locale === 'th' ? 'มือถือลับในที่เกิดเหตุ' : 'Secret Phone Clue',
+              asset: pickSemanticProp('phone smartphone keypad', 0),
               note: cleanLine(
                 outline.openingHook,
+                200,
+                req.locale === 'th'
+                  ? 'ข้อความสุดท้ายที่ถูกส่งก่อนเกิดเหตุ'
+                  : 'Final encrypted chat sent before the incident.',
+              ),
+              phone: {
+                owner: cleanLine(cast[0]?.name ?? 'Unknown', 32, 'Unknown'),
+                chats: [
+                  {
+                    with: cleanLine(cast[1]?.name ?? cast[0]?.name ?? 'Witness', 32, 'Witness'),
+                    messages: [
+                      {
+                        text: cleanLine(
+                          cast[0]?.secret || outline.openingHook,
+                          180,
+                          req.locale === 'th'
+                            ? 'อย่าบอกใครเรื่องไฟล์ที่ซ่อนไว้ในห้องนี้เด็ดขาด!'
+                            : 'Tell no one about the hidden file in this room!',
+                        ),
+                        at: '00:12',
+                      },
+                      {
+                        mine: true as const,
+                        text: cleanLine(
+                          node.quest || node.summary,
+                          180,
+                          req.locale === 'th'
+                            ? 'เจอกันก่อนตีหนึ่ง ฉันเก็บหลักฐานสำรองไว้แล้ว'
+                            : 'Meet before 1 AM, I saved a backup copy.',
+                        ),
+                        at: '00:15',
+                      },
+                    ],
+                  },
+                ],
+                photos: [],
+                calls: [],
+                notes: [
+                  {
+                    title: req.locale === 'th' ? 'บันทึกลับก่อนเกิดเหตุ' : 'Encrypted Note',
+                    text: cleanLine(outline.synopsis, 300, outline.tagline),
+                  },
+                ],
+              },
+              x: 24,
+              y: 52,
+              size: 18,
+              act: 'look',
+            },
+            {
+              id: 'clue-file',
+              name: req.locale === 'th' ? 'แฟ้มหลักฐานลับ' : 'Hidden Case File',
+              asset: pickSemanticProp('blueprint folder file keycard', 1),
+              note: cleanLine(
+                cast[1]?.secret || outline.synopsis,
                 200,
                 req.locale === 'th'
                   ? 'เอกสารที่มีลายมือแก้ไขซ่อนอยู่'
                   : 'A tampered document with hidden handwriting.',
               ),
-              x: 28,
-              y: 54,
+              x: 72,
+              y: 56,
               size: 18,
               act: 'look',
             },
@@ -1262,7 +1461,7 @@ export function compileOutlineToStory(
     return {
       id: node.id,
       name: cleanLine(node.title, 64, `Scene ${idx + 1}`),
-      backdrop: pickedBg.id as CreatedStory['scenes'][number]['backdrop'],
+      backdrop: bgId as CreatedStory['scenes'][number]['backdrop'],
       ...(stageVisual ? { stageVisual } : {}),
       ...(clueThings ? { things: clueThings } : {}),
       lines,
@@ -1364,6 +1563,7 @@ export function compileOutlineToStory(
     theme: themeForRequest(req, useProcedural),
     ...(generatedRigs.length > 0 ? { rigs: generatedRigs } : {}),
     ...(generatedWidgets.length > 0 ? { widgets: generatedWidgets } : {}),
+    ...(generatedEffects.length > 0 ? { effects: generatedEffects } : {}),
     mood: req.genre.includes('horror')
       ? 'spooky'
       : req.genre.includes('comedy')
@@ -1385,16 +1585,22 @@ export function compileOutlineToStory(
     scenes,
     endings: outline.endings.map((e, idx) => {
       const cleanEpilogue = cleanLine(e.epilogue, 320, 'The finale of your journey.')
+      const isCatchAll = idx === outline.endings.length - 1
       return {
         id: e.id,
         title: cleanLine(e.title, 80, `Ending ${idx + 1}`),
         text: cleanEpilogue,
         tone: (idx === 0 ? 'good' : 'secret') as 'good' | 'secret',
         lines: [{ say: cleanEpilogue }],
-        ...(idx < outline.endings.length - 1 && typeof e.minMeter === 'number'
+        ...(!isCatchAll
           ? {
               when: {
-                meters: [{ id: primaryMeterId, min: clampMeterLevel(e.minMeter) }],
+                meters: [
+                  {
+                    id: primaryMeterId,
+                    min: clampMeterLevel(typeof e.minMeter === 'number' ? e.minMeter : idx + 1),
+                  },
+                ],
                 picked: [],
               },
             }
@@ -1403,8 +1609,58 @@ export function compileOutlineToStory(
     }),
     words: { must: [], banned: [] },
     rules: { judge: 'ai', rounds: 3, strictness: 'normal' },
-    remix: false,
-    ...(req.soulConfig ? { soulConfig: req.soulConfig } : {}),
+    remix: true,
+    soulConfig: (() => {
+      const baseSoul = req.soulConfig ?? defaultSoulConfig()
+      const lead = cast[0]
+      const openingGreeting =
+        outline.nodes[0]?.lines.find((l) => l.who === lead?.id)?.say ??
+        outline.openingHook ??
+        outline.tagline
+      const hasOpenings = (baseSoul.openingScenes?.length ?? 0) > 0
+      return {
+        ...baseSoul,
+        description:
+          baseSoul.description ||
+          cleanLine(`${lead?.about ?? ''} ${outline.worldPremise}`.trim(), 1200, outline.synopsis),
+        bio: baseSoul.bio || cleanLine(outline.synopsis, 600, outline.tagline),
+        openingScenes: hasOpenings
+          ? baseSoul.openingScenes
+          : [
+              {
+                id: 'sc-1',
+                title: cleanLine(outline.nodes[0]?.title ?? outline.title, 44, 'Opening'),
+                roleName: '{{user}}',
+                roleDetail: cleanLine(outline.nodes[0]?.quest ?? outline.tagline, 300),
+                allowPlayerEditRole: true,
+                scenarioTitle: cleanLine(outline.nodes[0]?.title ?? outline.title, 60, 'Scene 1'),
+                scenarioDetail: cleanLine(outline.nodes[0]?.summary ?? outline.tagline, 400),
+                allowPlayerEditScenario: true,
+                greeting: cleanLine(openingGreeting, 600, outline.openingHook),
+              },
+            ],
+        lorebook:
+          (baseSoul.lorebook?.length ?? 0) > 0
+            ? baseSoul.lorebook
+            : lead?.secret
+              ? [
+                  {
+                    id: 'lore-secret-1',
+                    title: cleanLine(
+                      req.locale === 'th' ? `ความลับของ${lead.name}` : `${lead.name}'s Secret`,
+                      80,
+                    ),
+                    keywords: [lead.name.slice(0, 36), req.locale === 'th' ? 'ความลับ' : 'secret'],
+                    content: cleanLine(lead.secret, 400),
+                    secret: true,
+                    probability: 100,
+                    stickyTurns: 2,
+                    cooldownTurns: 3,
+                  },
+                ]
+              : [],
+      }
+    })(),
     styleBible: {
       preset: req.stylePreset,
       referenceAssetIds: req.referenceAssetIds,
@@ -1600,7 +1856,7 @@ export async function runStoryBuildPipeline({
       : null
 
     const llmOutline = apiKey ? await callArchitectLlm(request, apiKey, fetchFn, logger) : null
-    const usedFallbackOutline = llmOutline === null
+    let usedFallbackOutline = llmOutline === null
     if (usedFallbackOutline && apiKey) {
       logger?.warn?.(
         {
@@ -1622,7 +1878,7 @@ export async function runStoryBuildPipeline({
         : `${outline.nodes.length} nodes · ${outline.cast.length} cast`,
     )
 
-    // Stage 2: Cast Anchors (uses curated library or generates custom portraits for paid 2D tiers including 50-coin Souls)
+    // Stage 2: Full-Cast Anchors & Custom Art Factory (draws ALL included cast slots + 3:4 Cover in parallel!)
     mark('cast_anchors', 'running', 'Locking character anchors')
     await updateJob('running', 'cast_anchors')
     const drawnCastMap = new Map<string, string>()
@@ -1635,25 +1891,100 @@ export async function runStoryBuildPipeline({
       request.packageId !== 'procedural' &&
       request.packageId !== 'manual'
 
+    const wantCustomCode =
+      !usedFallbackOutline &&
+      Boolean(apiKey) &&
+      (request.gameplayStyle === 'rpg-minigame' ||
+        request.proceduralSubStyle === 'custom-rig' ||
+        /มินิเกม|minigame|แฮก|hack|ดวล|duel|เอฟเฟกต์|effect|โค้ด|rig/i.test(request.prompt))
+
+    const customCode: {
+      rigCode?: string | null
+      widgetCode?: string | null
+      effectCode?: string | null
+    } = {}
+
+    const codegenTask = async () => {
+      if (!wantCustomCode || !apiKey) return
+      const jobs: Promise<void>[] = []
+      if (request.proceduralSubStyle === 'custom-rig') {
+        jobs.push(
+          generateBespokeSandboxCode(
+            'rig',
+            outline.title,
+            request.prompt,
+            request.genre,
+            apiKey,
+            fetchFn,
+          )
+            .then((code) => {
+              if (code) customCode.rigCode = code
+            })
+            .catch(() => undefined),
+        )
+      }
+      if (
+        request.gameplayStyle === 'rpg-minigame' ||
+        /มินิเกม|minigame|แฮก|hack|ดวล|duel/i.test(request.prompt)
+      ) {
+        jobs.push(
+          generateBespokeSandboxCode(
+            'minigame',
+            outline.title,
+            request.prompt,
+            request.genre,
+            apiKey,
+            fetchFn,
+          )
+            .then((code) => {
+              if (code) customCode.widgetCode = code
+            })
+            .catch(() => undefined),
+        )
+      }
+      if (!request.isSoulOnly) {
+        jobs.push(
+          generateBespokeSandboxCode(
+            'effect',
+            outline.title,
+            request.prompt,
+            request.genre,
+            apiKey,
+            fetchFn,
+          )
+            .then((code) => {
+              if (code) customCode.effectCode = code
+            })
+            .catch(() => undefined),
+        )
+      }
+      await Promise.all(jobs)
+    }
+
     if (shouldDrawCustomArt && workshop) {
       const stylePrompt =
         workshop.drawRules.stylePresets?.[request.stylePreset] ??
         'High-craft Korean romance-fantasy webtoon manhwa illustration.'
       const defaultModelId = workshop.drawRules.models[0]?.id ?? 'bytedance-seed/seedream-5-5'
-      const primaryCast = outline.cast[0]
+      const includedCastQuota = request.isSoulOnly
+        ? 1
+        : Math.min(
+            outline.cast.length,
+            BUILD_PACKAGES[request.packageId].includedCast + request.extraCast,
+            4,
+          )
+      const castToDraw = outline.cast.slice(0, includedCastQuota)
 
-      // Render primary cast anchor + 3:4 key visual cover in parallel using valid UUID request_keys
-      const drawCastTask = async () => {
-        if (!primaryCast) return
+      const drawCastTasks = castToDraw.map(async (member) => {
         const castWish = cleanLine(
-          `${stylePrompt} ${primaryCast.visualWish ?? `${primaryCast.name}, ${primaryCast.about}`}`,
+          `${stylePrompt} ${member.visualWish ?? `${member.name}, ${member.about}`}`,
           390,
         )
         const prepared = await workshop.drawer
           .prepare(userId, randomUUID(), {
             what: 'new',
             kind: 'character',
-            name: cleanLine(primaryCast.name, 40, 'Lead'),
+            name: cleanLine(member.name, 40, 'Lead'),
             wish: castWish,
             model: defaultModelId,
             refs: [],
@@ -1661,14 +1992,14 @@ export async function runStoryBuildPipeline({
           .catch(() => null)
         if (!prepared) return
         if ('id' in prepared) {
-          drawnCastMap.set(primaryCast.id, ownAsset(prepared.id, 'character'))
+          drawnCastMap.set(member.id, ownAsset(prepared.id, 'character'))
         } else {
           const outcome = await workshop.drawer.draw(prepared).catch(() => null)
           if (outcome && 'id' in outcome.result) {
-            drawnCastMap.set(primaryCast.id, ownAsset(outcome.result.id, 'character'))
+            drawnCastMap.set(member.id, ownAsset(outcome.result.id, 'character'))
           }
         }
-      }
+      })
 
       const drawCoverTask = async () => {
         const coverPrep = await workshop.drawer
@@ -1695,23 +2026,30 @@ export async function runStoryBuildPipeline({
         }
       }
 
-      mark('art_factory', 'running', 'Rendering custom cast anchor & 3:4 cover')
+      mark(
+        'art_factory',
+        'running',
+        `Rendering ${castToDraw.length} custom cast anchors & 3:4 cover`,
+      )
       await updateJob('running', 'art_factory')
-      await Promise.all([drawCastTask(), drawCoverTask()])
+      await Promise.all([...drawCastTasks, drawCoverTask(), codegenTask()])
 
       mark(
         'cast_anchors',
         'done',
-        drawnCastMap.size > 0 ? 'Custom anchor locked' : 'Curated anchors ready',
+        drawnCastMap.size > 0
+          ? `${drawnCastMap.size}/${castToDraw.length} custom anchors locked`
+          : 'Curated anchors ready',
       )
       mark(
         'art_factory',
         'done',
-        drawnCoverId ? 'Custom cover + free backdrops' : 'Curated backdrops matched',
+        drawnCoverId ? 'Custom cover + era-matched backdrops' : 'Era-matched backdrops ready',
       )
     } else {
-      mark('cast_anchors', 'done', 'Curated / procedural anchors ready')
-      mark('art_factory', 'done', 'Curated free backdrop & BGM library matched')
+      await codegenTask()
+      mark('cast_anchors', 'done', 'Era-matched / procedural anchors ready')
+      mark('art_factory', 'done', 'Era-matched free backdrop & BGM library ready')
     }
 
     // Stage 4 & 5: Compile scripts, voices & media assets
@@ -1720,7 +2058,14 @@ export async function runStoryBuildPipeline({
 
     let freshCompiled: CreatedStory
     try {
-      freshCompiled = compileOutlineToStory(outline, request, baseStory, drawnCastMap, drawnCoverId)
+      freshCompiled = compileOutlineToStory(
+        outline,
+        request,
+        baseStory,
+        drawnCastMap,
+        drawnCoverId,
+        customCode,
+      )
       const preCheck = evaluateProductionQuality(freshCompiled, {
         playtestPassed: true,
         safetyPassed: true,
@@ -1728,11 +2073,11 @@ export async function runStoryBuildPipeline({
       if (!preCheck.aiAuditPassed) {
         // Auto-heal unreachable endings or disconnected choices from LLM output
         const healedEndings = freshCompiled.endings.map((e, idx) =>
-          idx === 0
+          idx < freshCompiled.endings.length - 1
             ? {
                 ...e,
                 when: {
-                  meters: [{ id: freshCompiled.meters[0]?.id ?? 'bond', min: 1 }],
+                  meters: [{ id: freshCompiled.meters[0]?.id ?? 'bond', min: idx + 1 }],
                   picked: [],
                 },
               }
@@ -1743,17 +2088,33 @@ export async function runStoryBuildPipeline({
           playtestPassed: true,
           safetyPassed: true,
         })
-        freshCompiled = healedCheck.aiAuditPassed
-          ? healed
-          : compileOutlineToStory(
-              buildFallbackOutline(request),
-              request,
-              baseStory,
-              drawnCastMap,
-              drawnCoverId,
-            )
+        if (healedCheck.aiAuditPassed) {
+          freshCompiled = healed
+        } else {
+          usedFallbackOutline = true
+          logger?.warn?.(
+            { jobId, storyId, checks: healedCheck.checks },
+            'story_build_audit_fallback',
+          )
+          freshCompiled = compileOutlineToStory(
+            buildFallbackOutline(request),
+            request,
+            baseStory,
+            drawnCastMap,
+            drawnCoverId,
+          )
+        }
       }
-    } catch {
+    } catch (compileErr) {
+      usedFallbackOutline = true
+      logger?.warn?.(
+        {
+          jobId,
+          storyId,
+          err: compileErr instanceof Error ? compileErr.message : String(compileErr),
+        },
+        'story_build_compile_fallback',
+      )
       freshCompiled = compileOutlineToStory(
         buildFallbackOutline(request),
         request,
